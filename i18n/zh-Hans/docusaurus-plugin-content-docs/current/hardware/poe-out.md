@@ -7,11 +7,11 @@ tags:
   - 'poe'
   - 'power-over-ethernet'
 source: https://manual.mikrotik.com/docs/hardware/poe-out
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 ---
 
 ## 摘要 {#summary}
@@ -36,14 +36,14 @@ MikroTik 设备可支持以下 PoE 标准中的部分或全部——既可为其
 
 802.3 PoE 标准定义了功率等级，用于描述 PSE 向 PD 提供的最大功率：
 
-| Class | Standard | PSE output power | PD available power |
+| 等级 | 标准 | PSE 输出功率 | PD 可用功率 |
 | :-- | :-- | :-- | :-- |
-| 0-3 | 802.3af (Type 1) | 15.4 W | 12.95 W |
-| 4 | 802.3at (Type 2) | 30 W | 25.5 W |
-| 5 | 802.3bt (Type 3) | 45 W | 40 W |
-| 6 | 802.3bt (Type 3) | 60 W | 51 W |
-| 7 | 802.3bt (Type 4) | 75 W | 62 W |
-| 8 | 802.3bt (Type 4) | 90 W | 71.3 W |
+| 0-3 | 802.3af（Type 1） | 15.4 W | 12.95 W |
+| 4 | 802.3at（Type 2） | 30 W | 25.5 W |
+| 5 | 802.3bt（Type 3） | 45 W | 40 W |
+| 6 | 802.3bt（Type 3） | 60 W | 51 W |
+| 7 | 802.3bt（Type 4） | 75 W | 62 W |
+| 8 | 802.3bt（Type 4） | 90 W | 71.3 W |
 
 PSE 和 PD 使用等级来协商可提供的功率大小：PD 上报自身等级，PSE 随后分配相应的功率预算。
 
@@ -57,59 +57,39 @@ PSE 和 PD 使用等级来协商可提供的功率大小：PD 上报自身等级
 
 ### RouterOS
 
-**Sub-menu:** `/interface/ethernet/poe`
+RouterOS 在 WinBox、WebFig 和 CLI 中配置和监视 PoE，菜单位于 `/interface/ethernet/poe`：
 
-#### 用法 {#usage}
-
-RouterOS 提供了通过 Winbox、Webfig 和 CLI 配置和监控 PoE 的选项。使用 CLI 的基本命令如下
-
-| 属性 | 说明 |
-| :-- | :-- |
-| **print** () | 打印 PoE 相关设置。 |
-| **export** () | PoE 配置在 `/interface/ethernet` 菜单下导出。 |
-| **monitor** (*string\| interface*) | 监控指定端口的 PoE 状态：PoE 输出端口上的 `poe-out-status`、电压、电流和功率，以及 PoE 输入端口上协商的功率相关信息。可使用 `/interface/ethernet/poe/monitor [find]` 监控所有端口。 |
-| **power-cycle** (*duration: 0..1m*；默认：**5s**) | 在指定时间段内禁用 PoE 输出端口的供电。 |
+- `print` 显示端口的 PoE 设置。
+- `monitor` 显示端口的 PoE 状态：`poe-out-status`、PoE out 端口上的电压、电流和功率，以及 PoE in 端口上协商的功率信息。`/interface/ethernet/poe/monitor [find]` 监视所有端口。
+- `power-cycle` 在 `duration`（0 到 1 分钟，默认 5 秒）时间内关闭 PoE out 端口的 PoE 输出供电，然后重新开启。
+- `export` 显示 `/interface ethernet poe` 部分中已更改的 PoE 设置。
 
 ### SwOS
 
-SwOS 界面提供基本的 PoE 输出配置和监控选项，更多详情请参阅 [SwOS 手册](/docs/bridging-and-switching/swos)。
+SwOS 界面提供基本的 PoE 输出配置和监控选项，更多详情请参阅 [SwOS 手册](../bridging-and-switching/swos.md)。
 
-## 监控 {#monitoring}
+## 监视 PoE 端口 {#monitor-poe-ports}
 
-**Sub-menu:** `/interface/ethernet/poe/monitor`
-
-| 属性 | 描述 |
-| :-- | :-- |
-| **name** () | 接口名称。 |
-| **port-type** () | 显示该接口是否支持 PoE out、PoE in 或两者兼有（**poe-out**、**poe-in**、**poe-in/poe-out**）。 |
-| **poe-out** () | 显示 PoE out 状态。 |
-| **poe-voltage** () | 显示 PoE out 电压选择（**auto**、**low**、**high**）。 |
-| **poe-out-status** () | 显示端口当前的 PoE out 状态（见下方的[状态列表](/docs/hardware/poe-out#poe-out-statuses)）。 |
-| **poe-out-voltage** () | 显示施加到 PD 的电压。 |
-| **poe-out-current** () | 显示 PD 汲取的端口电流（mA）。 |
-| **poe-out-power** () | 显示 PD 的功耗。 |
-| **poe-out-power-pair()** | 显示 PSE 通过哪些供电线对向 PD 传输电力：**a** - 1,2 (+) 3,6 (-)；**b** - 4,5 (+) 7,8 (-)；**bt** - 全部 4 个线对。 |
-| **power-cycle-host-alive** (*yes \| no*) | 显示受监控主机是否可达（在启用 [power-cycle-ping](/docs/hardware/poe-out#power-cycle-settings) 功能时显示）。只读。 |
-| **power-cycle-after** (*time*) | 显示端口将执行断电重启的时间（在启用 [power-cycle-ping](/docs/hardware/poe-out#power-cycle-settings) 功能时显示）。只读。 |
+`/interface/ethernet/poe/monitor` 显示每个端口的 PoE 状态：端口类型（`poe-out`、`poe-in` 或 `poe-in/poe-out`）、配置的 `poe-out` 模式和 `poe-voltage`，以及 `poe-out-status`。当端口为 PD 供电时，还会显示施加到 PD 的电压、PD 消耗的电流（mA）和功率，并在 `poe-out-power-pair` 中显示 PSE 通过哪些线对供电：`a` - 1,2 (+) 3,6 (-)；`b` - 4,5 (+) 7,8 (-)；`bt` - 全部 4 对。启用 power-cycle ping watchdog 后，监视结果还会显示被监视主机是否可达（`power-cycle-host-alive`），以及端口在多长时间后执行电源循环（`power-cycle-after`）。在电压不可切换的 PSE 上（例如 hAP ac³），不显示 `poe-voltage` 字段。
 
 ### PoE out 状态 {#poe-out-statuses}
 
-- **powered-on** - 端口已供电，PoE out 正常工作。
-- **waiting-for-load** - PSE 尝试检测是否可以对该端口供电。供电时，电阻应在 3kΩ 至 26.5kΩ 范围内。
-- **short-circuit** - 在 PoE out 端口上检测到短路；电源已关闭，仅进行低电压检测。这也可能意味着所连接的设备不支持 PoE。
-- **overload** - 超出 PoE out 电流限制，端口已关闭供电。端口限制请参阅各型号的规格。
+- **powered-on** - 已向端口供电，PoE out 按预期工作。
+- **waiting-for-load** - PSE 尝试检测是否可以向端口供电。供电时，电阻应在 3kΩ 至 26.5kΩ 范围内。
+- **short-circuit** - 在 PoE out 端口检测到短路；电源被切断，仅进行低电压检测。这也可能表示所连接的设备不支持 PoE。
+- **overload** - 超出 PoE out 电流限制，端口的电源被切断。各型号的端口限制请参阅对应规格。
 - **voltage-too-low** - PD 无法使用 PSE 提供的电压供电（例如，Vmin =>30V，但仅提供 24V）。
-- **voltage-too-high** - 所连接的设备被检测为 PoE in 设备，但 PSE 的输出电压高于 PD 支持的范围。
-- **current-too-low** - PD 汲取的电流（低于 10 mA）小于正常 PoE out 设备应汲取的电流。
-- **no-valid-PSU** - 未检测到有效的电源单元：PSE 没有足够或具备供电能力的电源来为该端口提供 PoE out，因此不供电。受支持的电源组合请参阅[供电要求](/docs/hardware/poe-out#powering-requirements)。
-- **lldp-power-off** - 设备通过 PoE in 供电，且从上游 PSE 收到的 LLDP 批准功率预算不足以给设备自身的 PoE out 端口供电。
-- **low-voltage-pd-detected** - 所连接的 PD 仅支持低电压，无法使用当前选定的电压由该 PSE 供电。为避免损坏 PD，不供电。请使用低电压 PSE 为 PD 供电，或在支持可切换电压模式的 PSE 上将端口切换为低电压（`poe-voltage=low`）。
-- **voltage-on-poe-in** - 在 PoE out 端口上意外检测到电压，可能有两种情况：
+- **voltage-too-high** - 所连接设备被检测为 PoE in 设备，但 PSE 的输出电压高于 PD 支持的范围。
+- **current-too-low** - PD 消耗的电流（低于 10 mA）低于 PD 应有的电流。
+- **no-valid-PSU** - 未检测到有效的电源单元：PSE 没有足够或具备供电能力的电源来为该端口提供 PoE out，因此不供电。支持的电源组合请参阅电源要求。
+- **lldp-power-off** - 板卡通过 PoE in 供电，且从上游 PSE 收到的经 LLDP 批准的功率预算不足以给板卡自身的 PoE out 端口供电。
+- **low-voltage-pd-detected** - 所连接的 PD 仅支持低电压，无法在所选电压下由此 PSE 供电。为避免损坏 PD，不供电。请使用低电压 PSE 为 PD 供电，或在支持可切换电压模式的 PSE 上将端口切换为低电压（`poe-voltage=low`）。
+- **voltage-on-poe-in** - 在 PoE out 端口意外检测到电压，可能有两种情况：
   - **External power source** - 另一台设备正在向该端口供电（PoE in 电压）。
-  - **Internal fault** - 端口上的 PoE out 电路可能已损坏。
+  - **Internal fault** - 该端口的 PoE out 电路可能已损坏。
 - **low-voltage-too-low** - PSE 上的低输入电压过低，无法为 PD 供电；不供电。
 - **disabled** - 该端口的所有检测和供电均已关闭（`poe-out=off`）。
-- **power_reset** - PSE 控制器正在重置电源，例如在 PoE 控制器升级期间、执行断电重启命令时或 Ping 失败时（power-cycle-ping）。
+- **power-cycle** - PSE 控制器正在重置电源，例如在 PoE 控制器升级期间、运行 power-cycle 命令时，或 Ping 失败时（power-cycle-ping）。日志和接口注释将此状态称为 `power_reset`。
 - **controller-init** - PSE 控制器初始化。
 - **controller-upgrade** - PSE 控制器正在升级。
 - **controller-error** - PSE 控制器无响应。
@@ -120,7 +100,7 @@ SwOS 界面提供基本的 PoE 输出配置和监控选项，更多详情请参�
 PoE in 监控仅在支持带 LLDP 的 PoE in 的设备上可用。较旧的设备不会在监控中显示 PoE in 端口。
 :::
 
-监控 **PoE in** 端口（`port-type: poe-in`）时，监控会显示设备通过 PoE 获得供电的相关信息，例如在支持 802.3bt PoE in 的板卡上：
+监控 **PoE in** 端口（`port-type: poe-in`）时，monitor 会显示设备通过 PoE 接收的电源信息，例如在支持 802.3bt PoE in 的板卡上：
 
 ```ros
 /interface/ethernet/poe/monitor ether1
@@ -135,44 +115,45 @@ PoE in 监控仅在支持带 LLDP 的 PoE in 的设备上可用。较旧的设�
 
 ### SNMP
 
-可通过 SNMP 协议监控 PoE 输出值。PSE 上必须启用 [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp)。
+PoE out 值也可以通过 SNMP 监控。必须在 PSE 上启用 [SNMP](../diagnostics-monitoring-and-troubleshooting/snmp.md)。
 
 可用的 SNMP OID：
 
 | OID | Value |
 | :-- | :-- |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.1 | 接口 ID |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.2 | 接口名称 |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.3 | PoE 输出状态（取值与 [monitor](/docs/hardware/poe-out#monitoring) `poe-out-status` 显示的相同） |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.4 | 电压，单位 dV（分伏） |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.5 | 电流，单位 mA |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.6 | 功耗，单位 dW（分瓦） |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.1 | interface ID |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.2 | interface name |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.3 | PoE out status (same values as `poe-out-status` in the monitor) |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.4 | voltage in dV (decivolt) |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.5 | current in mA |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.6 | power usage in dW (deciwatt) |
 
 也可以从 RouterOS 请求 SNMP 值，例如，`snmp-walk` 将输出所有可用 PoE 输出端口的电流值（mA）：
 
 ```ros
-/tool/snmp-walk address=10.155.149.252 oid=1.3.6.1.4.1.14988.1.1.15.1.1.5
+/tool/snmp-walk address=192.168.99.2 oid=1.3.6.1.4.1.14988.1.1.15.1.1.5
 ```
 
 要获取非常具体的 OID 值，请使用 `snmp-get` 工具（显示 ether3 接口上的当前 mA）：
 
 ```ros
-/tool/snmp-get address=10.155.149.252 oid=1.3.6.1.4.1.14988.1.1.15.1.1.5.3
+/tool/snmp-get address=192.168.99.2 oid=1.3.6.1.4.1.14988.1.1.15.1.1.5.3
 ```
 
-## 日志记录与通知 {#logging-and-notifications}
+## 日志和通知 {#logs-and-notifications}
 
-### Logging
+### Logs
 
-PoE 事件默认会[记录](/docs/diagnostics-monitoring-and-troubleshooting/log)日志。PoE 输出状态变化使用 `poe-out` 主题，PoE 输入事件（例如，在通过 PoE 供电的板卡上进行 LLDP 功率协商）使用 `poe-in` 主题。重要事件（例如过载或短路）使用 “warning” 主题记录，信息性状态变化使用 “info” 主题记录，例如：
+PoE 事件默认会被[记录](../diagnostics-monitoring-and-troubleshooting/log.md)。PoE out 状态变化使用 `poe-out` 主题，PoE in 事件（例如在使用 PoE 供电的板卡上进行的 LLDP 功率协商）使用 `poe-in` 主题。重要事件（例如过载、短路或电源重置）使用 “warning” 主题记录，信息性状态变化使用 “info” 主题记录。日志中的状态名称以下划线表示，例如：
 
 ```text
-2026-10-08 11:42:45 poe-out,info ether16 detected poe-out status: on
+ 2026-12-17 20:28:23 poe-out,info ether2 detected poe-out status: powered_on
+ 2026-12-18 15:34:27 poe-out,warning ether20 detected poe-out status: power_reset
 ```
 
-在 PD 因 current-too-low 而未供电的情况下，为避免不必要的日志记录，RouterOS 将过滤此类事件，并每 512 个 current-too-low 事件添加一条日志。
+为避免 PD 因 current-too-low 而未供电时产生不必要的日志，RouterOS 会过滤此类事件，并且每 512 次 current-too-low 事件添加一条日志记录。
 
-`poe-out` 和 `poe-in` 主题遵循标准的[日志](/docs/diagnostics-monitoring-and-troubleshooting/log)机制：可将其排除、按严重级别过滤，或像其他任何主题一样发送到单独的日志目标。
+`poe-out` 和 `poe-in` 主题遵循标准的[日志](../diagnostics-monitoring-and-troubleshooting/log.md)机制：可将其排除、按严重级别过滤，或像其他任何主题一样发送到单独的日志目标。
 
 详细的 LLDP 功率协商消息使用“debug”主题，例如：
 
@@ -193,22 +174,23 @@ LLDP 功率请求被拒绝的可能原因：
 
 ### GUI/CLI 警告 {#guicli-warnings}
 
-重要的 PoE 相关问题会以警告形式显示：在 WinBox / WebFig 的接口列表（位于 Interfaces 下）中，在 CLI 的接口打印输出中作为标志注释，在[监视](/docs/hardware/poe-out#monitoring)中作为端口状态，以及在[日志](/docs/hardware/poe-out#logging-and-notifications)中。
+重要的 PoE 相关问题以警告形式显示：在 WinBox 和 WebFig 的接口列表中（位于 Interfaces 下）、在 CLI 打印输出中作为注释（例如 `/interface/ethernet/poe/print` 中的 `;;; poe-out status: power_reset`）、在 monitor 中作为端口状态，以及在日志中。
 
 触发警告的 PoE 输出状态：
 
 | 状态 | 说明 |
 | :-- | :-- |
-| **overload** | 超出 PoE 输出电流限制。 |
+| **overload** | 超出 PoE out 电流限制。 |
 | **short-circuit** | 在端口上检测到短路。 |
-| **current-too-low** | 已连接的 PD 消耗的电流低于应有值。 |
-| **voltage-on-poe-in** | 在端口上检测到意外电压（例如，另一台设备正在向其供电）。 |
+| **current-too-low** | 连接的 PD 汲取的电流低于应有的值。 |
+| **voltage-on-poe-in** | 在端口上检测到意外电压（例如其他设备正在为其供电）。 |
+| **power-cycle** | PoE out 被关闭后再次开启，例如通过 `power-cycle` 或 power-cycle ping。注释和日志将其显示为 `power_reset`。 |
 
 ## PoE out
 
 ### 如何选择 PoE PSE {#how-to-choose-your-poe-pse}
 
-下表可帮助您选择最适合自身需求的 PSE 设备。
+下表可帮助您选择适合需求的 PSE 设备。
 
 <WideTable>
 
@@ -239,49 +221,37 @@ LLDP 功率请求被拒绝的可能原因：
 
 #### 全局设置 {#global-settings}
 
-**Sub-menu:** `/interface/ethernet/poe/settings`
+部分 MikroTik PoE out 设备在 `/interface/ethernet/poe/settings` 中提供全局 PoE 设置；在其他设备（例如 CRS328-24P-4S+ 和 hAP ac³）上，该菜单不存在。根据设备不同，该菜单包含：
 
-部分 MikroTik PoE 输出设备支持全局 PoE 设置
+- 每个电源（PSU、DC 插孔或 2 针端子；默认 96 W）可提供的最大功率（单位：瓦），以及为设备供电的 PoE 注入器的最大功率（`poe-in-max-power`）。
+- `ether1-poe-in-long-cable`：当设备通过长线缆以 PoE in 供电时，该参数会禁用严格的输入电流监控。
+- 只读功率限制：板卡自身预留的功率、板卡在无 PoE out 时的最大功耗、PoE out 总预算，以及每个电源的 PoE out 限制。在由 PSU 功率决定预算的设备上，PoE 预算 = PSU 功率 − RouterBOARD 功耗。
+- PoE 控制器（ATtiny）的固件版本。
 
-| 属性 | 描述 |
-| :-- | :-- |
-| **ether1-poe-in-long-cable** (*yes \| no*) | 当设备本身通过长线缆以 PoE in 供电时，将其设置为 “yes”。该选项会关闭严格的输入电流监控（短路检测），以免长线缆被错误地判定为短路。**这是一项有潜在危险的设置，请谨慎使用。** 它还会影响由 DC 接头供电的 PSE 上的 PoE out 行为 |
-| <strong>psuX-max-power</strong><br/><strong>jack-max-power</strong><br/><strong>2pin-max-power</strong> | Specifies the maximum power in watts that can be drawn from the given power source (PSU, DC jack or 2-pin terminal). Default: **96W** |
-| **poe-in-max-power** | 指定当设备（PSE）本身以 PoE in 供电时，PoE injector（例如 802.3bt）可提供的最大功率，单位为瓦特 |
-| **routerboard-max-self-power** | 指定设备为自身运行所预留的功率。只读。 |
-| **routerboard-max-total-power** | 板卡自身的最大功耗，不含 PoE out。在由 PSU 功率决定预算的设备上，该值用于计算 PoE out 预算（PoE 预算 = PSU 功率 − routerboard 功率）。只读。 |
-| **poe-out-limit-power** | PoE out 总预算上限。只读。 |
-| <strong>psuX-poe-out-max-power</strong><br/><strong>jack-poe-out-max-power</strong><br/><strong>2pin-poe-out-max-power</strong><br/><strong>poe-in-poe-out-max-power</strong> | PoE out limit in watts per power source (PSU, DC jack, 2-pin terminal or PoE in injector). Read-only. |
-| **version** | PoE 控制器（ATtiny）固件版本。只读。 |
+:::warning
+`ether1-poe-in-long-cable` 是一项潜在危险的设置：请谨慎使用。它还可能影响通过 DC 连接器供电的 PSE 上的 PoE out 行为。
+:::
 
 #### 端口设置 {#port-settings}
 
-**Sub-menu:** `/interface/ethernet/poe`
+PoE out 在 `/interface/ethernet/poe` 中按端口配置，每个端口独立控制：
 
-在此菜单中，可按端口配置 PoE 输出。每个端口均可独立控制。
+- `poe-out` - PoE out 模式：`auto-on`（默认）、`forced-on` 或 `off`，请参阅 PoE out 模式。支持 802.3bt PoE out 的 PSE 还有两个状态：`forced-on-a`（与 `forced-on` 相同，但在 A 线对上供电）和 `forced-on-bt`（在所有 4 个线对上供电，仅可通过 CLI 使用）。无论何种模式，短路和过载保护始终启用。
+- `poe-priority` - 端口的重要性，从 0（最高）到 99（最低），默认 10。达到 PoE out 总限制时，优先级最低的端口最先断电。优先级相同时，端口号较小的端口优先级更高。每 6 秒重新检查一次因优先级而被关闭的端口。
+- `poe-voltage` - `auto`（默认）、`low` 或 `high`：在具有可切换电压模式的 PSE 上切换两种输出电压（[CRS112-8P-4S-IN](https://mikrotik.com/product/crs112_8p_4s_in)、[CRS328-24P-4S+RM](https://mikrotik.com/product/crs328_24p_4s_rm)、[netPower 16P](https://mikrotik.com/product/netpower_16p)、[CRS354-48P-4S+2Q+RM](https://mikrotik.com/product/crs354_48p_4s_2q_rm)）。其他 PSE 没有此设置。
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **name** () | 接口名称。 |
-| **port-type** () | 显示端口支持 PoE 输出、PoE 输入还是两者兼有（poe-out、poe-in、poe-in/poe-out）。只读。 |
-| **poe-out**（*auto-on \| forced-on \| forced-on-a \| forced-on-bt \| off*；默认：**auto-on**） | 指定 PoE 输出状态<ul><li>auto-on - 首先检查端口上的电阻，仅当电阻在 3kΩ 至 26.5kΩ 范围内时才供电</li><li>forced-on - 禁用电阻检测，并始终在 B 线对（alt）上供电</li><li>off - 关闭此端口的所有检测和供电</li></ul>对于支持 802.3bt PoE 输出的 PSE，还有以下附加状态：<ul><li>forced-on-a - 与 forced-on 相同，但在 A 线对（main）上供电</li><li>forced-on-bt - 与 forced-on 相同，但在全部 4 个线对上供电（仅可从 CLI 使用，无法在 Winbox/WebFig 中选择此状态）</li></ul><strong>注意：</strong>无论选择哪种 PoE 输出状态，短路和过载保护始终开启。 |
-| **poe-priority**（*integer: 0..99*；默认：**10**） | poe-priority 指定 PoE 输出端口的重要性。当达到 PoE 输出总限制时，端口优先级最低的接口将首先断电。最高优先级为 0，最低优先级为 99。如果有 2 个或更多端口具有相同优先级，则端口号最小的端口优先级更高。<br/>每 6 秒检查一次因端口优先级而被关闭的端口能否恢复 PoE 输出。 |
-| **poe-voltage**（*auto \| low \| high*；默认：**auto**） | 该功能允许在 PoE 输出端口上手动切换两种电压输出。仅对具有可切换电压模式的 PSE 生效（[CRS112-8P-4S-IN](https://mikrotik.com/product/crs112_8p_4s_in)、[CRS328-24P-4S+RM](https://mikrotik.com/product/crs328_24p_4s_rm)、[netPower 16P](https://mikrotik.com/product/netpower_16p)、[CRS354-48P-4S+2Q+RM](https://mikrotik.com/product/crs354_48p_4s_2q_rm)）。 |
-
-从 RouterOS 7.15 开始，旧的 **poe-lldp-enabled** 端口属性已被移除。PSE 与 PD 之间的 LLDP 功率协商通过 [Neighbor Discovery](/docs/cli-reference/ip/neighbor/discovery-settings) 的 `lldp-poe-power` 属性进行配置。
+当 PSE 与 PD 之间通过 LLDP 协商供电时，使用 [Neighbor Discovery](../cli-reference/ip/neighbor/discovery-settings.md) 的 `lldp-poe-power` 属性进行配置；端口没有 `poe-lldp-enabled` 属性。
 
 #### 电源循环设置 {#power-cycle-settings}
 
-RouterOS 支持使用 Ping 监控 PD，并在主机无响应时对 PoE 输出端口执行断电重启。可在 `/interface/ethernet/poe` 菜单下启用 power-cycle-ping 功能。
+RouterOS 可以使用 Ping 监控 PD，并在主机无响应时对 PoE out 端口执行断电重启。断电重启 Ping Watchdog 在 `/interface/ethernet/poe` 中按端口启用：
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **power-cycle-ping-enabled** (*yes \| no*；默认值：**no**) | 启用 Ping watchdog；如果主机不响应 ICMP 或 MAC-Telnet 数据包，则对端口执行断电重启。 |
-| **power-cycle-ping-address** (*IPv4 \| IPv6 \| MAC*) | 要监控的地址。自 RouterOS 6.46beta16 起，如果配置了 IP 地址，则需要有一条通往 PD 的活动路由，因此请确保 PSE 能够访问 PD。如果指定的是 MAC 地址，PSE 将仅从指定的以太网接口发送 MAC-Telnet Ping 请求。配置 [bridge vlan-filtering](/docs/bridging-and-switching#bridge-vlan-filtering) 或某种 [VLAN 交换](/docs/bridging-and-switching/user-guides/basic-vlan-switching) 方式时，建议使用 IP 地址监控 PD。 |
-| **power-cycle-ping-timeout** (*time: 0..1h*；默认值：**5s**) | 如果主机无响应的时长超过超时时间，则关闭 PoE 输出端口 5s。 |
-| **power-cycle-interval** (*time \| none*；默认值：**none**) | 按指定间隔定期对 PoE 输出端口执行断电重启（关闭电源 5s 后再重新开启）。与 power-cycle-ping 功能无关。 |
+- `power-cycle-ping-enabled` - 启用 Watchdog（默认 `no`）。如果主机未响应 ICMP 或 MAC-Telnet 数据包，端口将断电重启。
+- `power-cycle-ping-address` - 要监控的 IPv4、IPv6 或 MAC 地址。使用 IP 地址时，PSE 需要有一条到达 PD 的活动路由。使用 MAC 地址时，PSE 仅从该以太网接口发送 MAC-Telnet Ping 请求。使用 [bridge VLAN filtering](../bridging-and-switching.md#bridge-vlan-filtering) 或其他 [基础 VLAN 交换](../bridging-and-switching/user-guides/basic-vlan-switching.md) 时，请通过 IP 地址监控 PD。
+- `power-cycle-ping-timeout` - 当主机无响应的时长超过该时间（0 到 1 小时，默认 5 秒）时，端口上的 PoE out 会关闭 5 秒。
+- `power-cycle-interval` - 按此间隔周期性地对端口执行断电重启（关闭电源 5 秒后再开启）。默认 `none`。与 Ping Watchdog 无关。
 
-如果启用了 power-cycle-ping 功能，[监控](/docs/hardware/poe-out#monitoring)还会显示受监控主机的状态以及距离下一次断电重启的时间。
+启用 Watchdog 后，监控项还会显示被监控主机的状态以及距离下一次断电重启的时间。
 
 ### LEDs
 
@@ -289,10 +259,10 @@ RouterOS 支持使用 Ping 监控 PD，并在主机无响应时对 PoE 输出端
 
 | LED | PoE 输出状态 |
 | :-- | :-- |
-| Red | **Powered-on** - red regardless of voltage on models without voltage selection; on models with voltage selection and on 802.3bt models, the PD is powered with high voltage (802.3af/at) |
-| Green | **Powered-on**, PD uses low voltage (models with selectable voltage output) |
-| Purple | **Powered-on**, PD is powered with all 4 pairs (802.3bt) |
-| Blinking (any color) | **Short-circuit** or **overload** |
+| 红色 | **已通电**：在无电压选择的型号上，无论电压为何均显示红色；在具有电压选择的型号以及 802.3bt 型号上，PD 以高电压（802.3af/at）供电 |
+| 绿色 | **已通电**，PD 使用低电压（具有可选电压输出的型号） |
+| 紫色 | **已通电**，PD 由全部 4 对线对供电（802.3bt） |
+| 闪烁（任意颜色） | **短路**或**过载** |
 
 #### 特定型号的 LED 行为 {#model-specific-led-behavior}
 
@@ -323,9 +293,9 @@ RouterOS 支持使用 Ping 监控 PD，并在主机无响应时对 PoE 输出端
 
 PSE 具有以下安全特性：
 
-- **兼容性检测** - 在 auto-on 模式下，首先检查端口上的电阻，只有当电阻处于 3kΩ 至 26.5kΩ 的允许范围内时才施加供电。超出该范围的非标准 PD 不会获得供电。
-- **过载保护** - PoE 输出端口供电期间，会持续检查是否过载。如果检测到过载，该端口的 PoE 输出会关闭，以避免损坏 PD 或 PSE，几秒后再次开启供电，以检查情况是否已改变。
-- **短路检测** - 在 PoE 输出端口施加供电期间，PSE 会持续检查是否短路。如果检测到短路，该端口会关闭供电，以避免对 PD 和 PSE 造成进一步损坏，并持续检查该端口，直到环境恢复正常。
+- **兼容性检测** - 在 auto-on 模式下，先检查端口上的电阻，仅当电阻处于 3kΩ 至 26.5kΩ 的允许范围内时才供电。超出该范围的非标准 PD 不会供电。
+- **过载保护** - PoE 输出端口供电期间，会持续检查是否过载。如果检测到过载，则关闭该端口的 PoE 输出，以避免损坏 PD 或 PSE，并在几秒后重新供电以检查情况是否发生变化。
+- **短路检测** - PoE 输出端口供电期间，PSE 会持续检查是否短路。如果检测到短路，则关闭该端口的供电，以避免对 PD 和 PSE 造成进一步损坏，并继续检查该端口，直到故障消除。
 
 #### 型号特定功能 {#model-specific-features}
 
@@ -339,45 +309,45 @@ MikroTik 设备自身也可通过以太网供电，充当 PD（受电设备）�
 
 ### 配置 {#configuration-1}
 
-PoE 的相关选项属于 [Global Settings](/docs/hardware/poe-out#global-settings)，例如：
+PoE 输入相关选项属于全局设置的一部分，例如：
 
 - **poe-in-max-power** - 告知设备为其供电的 PoE 注入器的最大功率（例如 802.3bt），以便正确计算 PoE 输出功率预算；
 - **ether1-poe-in-long-cable** - 当设备通过长电缆供电时，禁用严格的输入/输出电流监测。
 
-### 供电要求 {#powering-requirements}
+### 电源要求 {#power-requirements}
 
 使用 PoE in 为设备供电时，电源必须与设备输入相匹配。请查阅设备规格页面，了解支持的 PoE in 电压范围和标准：
 
-- PSU 或 PoE 注入器的输出电压必须在设备输入电压范围内（例如，被动 PoE 型号为 8-30 V 或 12-57 V）。电压过低会导致设备无法启动或负载下重启，电压过高则可能损坏设备。
-- 电源必须提供足够的功率，既要满足设备自身需求，也要满足设备为其他设备供电时的 PoE out 预算要求 - 预算的计算方法请参阅 [PoE out 限制](/docs/hardware/poe-out#poe-out-limits)和[设置](/docs/hardware/poe-out#global-settings)。
-- MikroTik 设备上的被动 PoE 输入使用 Mode B 极性（引脚 4,5 (+) 和 7,8 (-)），但支持 802.3bt PoE 输入的设备除外，此类设备可通过全部四对线接受供电。
-- 使用 802.3af/at PSE 或被动式 2 对线注入器为支持 PoE out 和 802.3bt（PoE++）PoE 输入的设备供电不视为有效的电源：PoE out 将无法工作，且监视器会在 PoE out 端口上显示 `no-valid-PSU` 状态。请改用 802.3bt PSE 或 4 对线被动式注入器。
+- PSU 或 PoE 注入器输出电压必须在设备输入电压范围内（例如，无源 PoE 型号上为 8-30 V 或 12-57 V）。电压过低可能导致设备无法启动或在负载下重启，电压过高则可能损坏设备。
+- 电源必须为设备本身提供足够功率；如果设备还为其他设备供电，则还必须满足 PoE out 预算——有关预算的计算方式，请参阅 PoE out 限制和全局设置。
+- MikroTik 设备上的无源 PoE in 使用 Mode B 极性（引脚 4,5 (+) 和 7,8 (-)），但支持 802.3bt PoE in 的设备除外，这些设备可通过全部四对线接受供电。
+- 使用 802.3af/at PSE 或无源 2 对 PoE 注入器为支持 PoE out 和 802.3bt（PoE++）PoE in 的设备供电，不视为有效电源：PoE out 将无法工作，并且监视器会在 PoE out 端口上显示 `no-valid-PSU` 状态。请改用 802.3bt PSE 或 4 对无源注入器。
 
-当设备自身通过 PoE 供电并启用 LLDP 功率协商时（请参阅 [Neighbor Discovery](/docs/cli-reference/ip/neighbor/discovery-settings) 的 `lldp-poe-power`），设备会向上游 PSE 通报其请求的功率，由 PSE 据此批准供电。如果批准的功率低于请求的功率，监视器会显示 `power-limiting port` 消息（请参阅 [PoE in 端口](/docs/hardware/poe-out#poe-in-ports)），并且部分 PoE out 端口可能无法获得供电。
+当设备本身通过 PoE 供电并使用 LLDP 功率协商时（请参阅 [Neighbor Discovery](../cli-reference/ip/neighbor/discovery-settings.md) `lldp-poe-power`），设备会将其请求的功率告知上游 PSE，后者据此批准功率。如果批准的功率低于请求的功率，监视器会显示 `power-limiting port` 消息（请参阅 PoE in 端口），并且部分 PoE out 端口可能无法供电。
 
 ## 示例 {#examples}
 
 ### PoE out
 
-#### 为非标准 PD 供电（forced-on） {#powering-non-standard-pds-forced-on}
+#### 为非标准 PD 供电（forced-on） {#power-non-standard-pds-forced-on}
 
 对于未提供所需电阻（3kΩ 至 26.5kΩ）的 PD，在 `auto-on` 模式下不会供电。请改用 `forced-on` 为其供电：
 
 ```ros
-/interface/ethernet/poe set ether5 poe-out=forced-on
+/interface/ethernet/poe/set ether5 poe-out=forced-on
 ```
 
-在支持 802.3bt 的 PSE 上，`forced-on-a` 和 `forced-on-bt` 可通过线对 A 或全部四对线为 PD 供电（仅限 CLI，详情请参阅 [端口设置](/docs/hardware/poe-out#port-settings)）。为节省电力并提高安全性，请使用 `poe-out=off` 禁用未使用端口上的 PoE 输出。
+在支持 802.3bt 的 PSE 上，`forced-on-a` 和 `forced-on-bt` 通过 A 对或全部四对线为 PD 供电（`forced-on-bt` 仅可通过 CLI 使用）。其他 PSE 会拒绝这些值。为节省功率并提高安全性，请使用 `poe-out=off` 禁用未使用端口上的 PoE out。
 
 #### 端口优先级 {#port-priorities}
 
 PoE 输出优先级决定在达到 PoE 输出总限制时哪些端口先断电。*0* 为最高优先级，*99* 为最低优先级：
 
 ```ros
-/interface/ethernet/poe set ether2 poe-priority=10
-/interface/ethernet/poe set ether3 poe-priority=13
-/interface/ethernet/poe set ether4 poe-priority=11
-/interface/ethernet/poe set ether5 poe-priority=14
+/interface/ethernet/poe/set ether2 poe-priority=10
+/interface/ethernet/poe/set ether3 poe-priority=13
+/interface/ethernet/poe/set ether4 poe-priority=11
+/interface/ethernet/poe/set ether5 poe-priority=14
 ```
 
 如果超出总限制，则优先级最低的端口先被禁用（先 ether5，再 ether3）。被禁用的端口每隔几秒重新检查一次；一旦功率预算允许，就会按相反顺序重新供电。
@@ -386,44 +356,51 @@ PoE 输出优先级决定在达到 PoE 输出总限制时哪些端口先断电�
 
 #### 定时断电重启 {#scheduled-power-cycle}
 
-通过 [power-cycle-interval](/docs/hardware/poe-out#power-cycle-settings) 定期对 PoE out 端口执行断电重启，例如每天重启一次所连接的设备：
+使用 `power-cycle-interval` 定期对 PoE out 端口执行断电重启，例如每天重启一次连接的设备：
 
 ```ros
-/interface/ethernet/poe set ether5 power-cycle-interval=1d
+/interface/ethernet/poe/set ether5 power-cycle-interval=1d
 ```
+
+要执行一次端口断电重启，请运行 `/interface/ethernet/poe/power-cycle ether5`。断电重启期间，监视器显示状态 `power-cycle`。
 
 #### 电源循环 Watchdog（power-cycle-ping） {#power-cycle-watchdog-power-cycle-ping}
 
 监控所连接的 PD，并在主机无响应时对该端口执行断电重启：
 
 ```ros
-/interface/ethernet/poe set ether1 power-cycle-ping-enabled=yes power-cycle-ping-address=192.168.88.10 power-cycle-ping-timeout=30s
+/interface/ethernet/poe/set ether1 power-cycle-ping-enabled=yes \
+    power-cycle-ping-address=192.168.99.10 power-cycle-ping-timeout=30s
 ```
 
-使用 ICMP Ping 监控 ether1 上的 PD。如果 192.168.88.10 上的主机超过 30 秒无响应，则该端口的 PoE out 将关闭 5 秒。
+ether1 上的 PD 通过 ICMP Ping 进行监控。如果 192.168.99.10 上的主机超过 30 秒无响应，则该端口的 PoE out 会关闭 5 秒。
 
-#### 监控 PoE out {#monitoring-poe-out}
+#### 监控 PoE out {#monitor-poe-out}
+
+监控为 PD 供电的 CRS328-24P-4S+ 端口：
 
 ```ros
-/interface/ethernet/poe/monitor ether9
+/interface/ethernet/poe/monitor ether2 once
 ```
 
 ```text
-                name: ether9
-             poe-out: auto-on
+                name: ether2    
+           port-type: poe-out   
+             poe-out: auto-on   
+         poe-voltage: auto      
       poe-out-status: powered-on
-     poe-out-voltage: 54.2V
-     poe-out-current: 449mA
-       poe-out-power: 24.3W
-  poe-out-power-pair: b
+     poe-out-voltage: 52.3V     
+     poe-out-current: 118mA     
+       poe-out-power: 6.1W      
+  poe-out-power-pair: b         
 ```
 
-#### 检查功率限制 {#checking-the-power-limits}
+#### 检查功率限制 {#check-the-power-limits}
 
 使用全局设置查看 PoE out 预算以及设备的只读功率限制：
 
 ```ros
-/interface/ethernet/poe settings print
+/interface/ethernet/poe/settings/print
 ```
 
 ```text
@@ -440,29 +417,29 @@ PoE 输出优先级决定在达到 PoE 输出总限制时哪些端口先断电�
 
 ### PoE in
 
-当设备自身通过 PoE 供电器（例如 802.3bt）供电时，请使用 [poe-in-max-power](/docs/hardware/poe-out#global-settings) 全局设置声明供电器的功率，以便正确计算 PoE out 的功率预算：
+当设备本身通过 PoE 供电器（例如 802.3bt）供电时，使用 `poe-in-max-power` 全局设置声明供电器的功率，以便正确计算 PoE 输出预算：
 
 ```ros
-/interface/ethernet/poe settings set poe-in-max-power=144
+/interface/ethernet/poe/settings/set poe-in-max-power=144
 ```
 
 ## 故障排除 {#troubleshooting}
 
 如果 PD 在使用 PoE 输出供电时无法上电或意外重启，请按以下清单逐项排查：
 
-1. **首先检查端口状态。** 在端口上运行 `/interface/ethernet/poe/monitor`，`poe-out-status` 的值通常直接指出问题所在，例如 `overload`、`short-circuit`、`voltage-too-low` 或 `no-valid-PSU`。完整[状态列表](/docs/hardware/poe-out#poe-out-statuses)见链接。
-2. **检查日志。** PoE 状态变化会以 `poe-out` 主题记录，见[日志](/docs/hardware/poe-out#logging)。
-3. **尝试更换网线。** 在 PSE 处直接使用短且质量良好的跳线，以排除布线问题。
-4. **检查 PSE 的电源。** 使用 `/interface/ethernet/poe settings print` 查看限制：
-   - PSU 必须覆盖 PSE 自身、所有受电 PD 的功耗，并留出约 10% 的余量。
-   - 输入电压过低可能导致 PD 出现 `voltage-too-low` 状态（例如，DC 线缆过长或 PSU 负载过大）。
-   - 在支持 802.3bt PoE in 的板卡上，确保设备由有效电源供电，否则会出现 `no-valid-PSU` 状态且 PoE out 保持关闭，见[供电要求](/docs/hardware/poe-out#powering-requirements)。
-5. **对照 PD 的数据手册检查兼容性：**
-   - 同时检查 PSE 和 PD 的规格：无源 PoE in 设备（例如输入最高 30 V）不能由更高电压的电源供电。无源 PSE 的 PoE out 电压与 PSE 输入电压相同，因此使用 48 V PSU 供电的 PSE 也会在其 PoE out 端口输出 48 V，对于低电压 PD，应使用低电压 PSU 或具有可选电压输出的 PSE。
+1. **先检查端口状态。** 对该端口运行 `/interface/ethernet/poe/monitor`，`poe-out-status` 的值通常直接指向问题所在，例如 `overload`、`short-circuit`、`voltage-too-low` 或 `no-valid-PSU`。查看 PoE 输出状态的完整列表。
+2. **检查日志。** PoE 状态变化会记录在 `poe-out` 主题下，请参阅日志。
+3. **尝试使用其他网线。** 直接在 PSE 处使用短而优质的跳线，以排除布线问题。
+4. **检查 PSE 的电源。** 使用 `/interface/ethernet/poe/settings/print` 查看限制：
+   - PSU 必须覆盖 PSE 自身的功耗、所有已供电 PD 的功耗，以及约 10% 的余量。
+   - 输入电压过低会导致 PD 上出现 `voltage-too-low` 状态（例如，DC 线缆过长或 PSU 负载过大）。
+   - 在具有 802.3bt PoE 输入的板卡上，确保设备由有效电源供电，否则会出现 `no-valid-PSU` 状态且 PoE 输出保持关闭 - 请参阅电源要求。
+5. **对照 PD 的数据表检查兼容性：**
+   - 同时检查 PSE 和 PD 的规格：被动 PoE 输入设备（例如输入电压最高 30 V）不能由更高电压的电源供电。在被动 PSE 上，PoE 输出电压与 PSE 输入电压相同，因此由 48 V PSU 供电的 PSE 也会在其 PoE 输出端口上输出 48 V - 对于低电压 PD，请使用低电压 PSU 或具有可选输出电压的 PSE。
    - PD 支持的输入电压必须与 PSE 输出电压匹配。
-   - PSE 和 PD 之间的引脚极性差异（Mode A 或反接）。
-6. 对于非标准 PD，在确认 PD 支持 PSE 的电压和极性后，尝试 `forced-on`（见[示例](/docs/hardware/poe-out#powering-non-standard-pds-forced-on)）。
-7. **更新 RouterOS。** PoE 功能会定期获得修复和更新，确保运行的是最新 [RouterOS 版本](https://mikrotik.com/download)。
-8. **隔离 PD。** 使用匹配的无源 PoE 注入器为其供电。如果通过注入器可正常工作，但通过 PSE 端口无法工作，则问题在于该端口或其配置。
+   - PSE 与 PD 之间的引脚极性差异（Mode A 或反接）。
+6. **尝试使用 `forced-on`** 以支持非标准 PD，但需先确认 PD 支持 PSE 的电压和极性（请参阅为非标准 PD 供电）。
+7. **更新 RouterOS。** PoE 功能会定期获得修复和更新，请确保运行最新的 [RouterOS 版本](https://mikrotik.com/download)。
+8. **隔离 PD。** 使用匹配的被动 PoE 供电器为其供电。如果通过供电器可以正常工作，但通过 PSE 端口不能正常工作，则问题出在该端口或其配置。
 
-如果以上步骤都无法解决问题，请收集 monitor 的输出和日志，生成 [supout.rif 文件](/docs/cli-reference/system/sup-output)，并联系 MikroTik 支持。
+如果以上步骤都无法解决问题，请收集 monitor 的输出和日志，生成 [supout.rif 文件](../cli-reference/system/sup-output.md)，并联系 MikroTik 支持。

@@ -7,18 +7,14 @@ tags:
   - 'eoip'
   - 'bridging'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/eoip
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 EoIP（Ethernet over IP）是一种 MikroTik RouterOS 协议，用于在两台路由器之间通过 IP 网络创建以太网隧道。它基于 GRE 封装（RFC 1701 和 RFC 1702），通过路由式 IP 基础设施传输完整的以太网帧，从而在远程站点之间有效地扩展一个二层网络。EoIP 使用其自己的 GRE 协议类型，因此 EoIP 隧道不会与通用 GRE 或 Ethernet-over-GRE 隧道互通。EoIP 是 MikroTik 的协议，未发布规范。其他一些系统包含各自非官方的实现，例如 OpenBSD 中的 `eoip` 接口；MikroTik 不维护这些实现，也不保证与之兼容。
 
 EoIP 隧道接口在 RouterOS 中显示为虚拟以太网接口。将其加入网桥后，它会转发所有以太网流量——广播、组播和非 IP 协议——就如同两端点通过物理以太网链路连接一样。RouterOS 通过任意 IP 传输（直连链路或互联网）连接两个端点，因此 EoIP 通常用于跨路由网络或无线链路桥接 LAN 网段，并与 IPsec 结合时用于跨加密隧道扩展 LAN。
 
-EoIP 在 [`/interface/eoip`](/docs/virtual-private-networks/eoip)（基于 IPv4）和 [`/interface/eoipv6`](/docs/cli-reference/interface/eoipv6)（基于 IPv6）菜单中配置。
+EoIP 在 [`/interface/eoip`](./eoip.md)（基于 IPv4）和 [`/interface/eoipv6`](../cli-reference/interface/eoipv6.md)（基于 IPv6）菜单中配置。
 
 ## 隧道工作原理 {#how-the-tunnel-works}
 
@@ -34,7 +30,7 @@ EoIP 在 [`/interface/eoip`](/docs/virtual-private-networks/eoip)（基于 IPv4�
 EoIP 会为其发送的每个隧道帧增加 42 字节（8 字节带密钥的 GRE 头、14 字节内层以太网头、20 字节外层 IP 头）。使用默认的 `mtu=auto` 时，路由器会相应计算隧道大小：在 1500 字节路径上，EoIP over IPv4 的 `actual-mtu` 为 1458。EoIP over IPv6 增加 56 字节（2 字节 EoIPv6 头、14 字节内层以太网头、40 字节 IPv6 头），因此其 `actual-mtu` 为 1444。两种情况下 `l2mtu` 均保持为 65535。使用默认的 `dont-fragment=no` 时，大于路径可不分片承载的帧会在外层数据包上被拆分为 IP 分片（若 `dont-fragment=inherit` 且设置了 DF 位，则该帧会被丢弃）。网桥转发的帧最大可达 `l2mtu`（65535），因此超大帧会到达隧道并在外层数据包上被分片——应确保底层路径 MTU 足够大，能承载你桥接的帧，并且在巨型帧或全尺寸帧必须穿越隧道时，避免依赖分片。
 :::
 
-所有 EoIP 属性均在 [`/interface/eoip`](/docs/virtual-private-networks/eoip) 和 [`/interface/eoipv6`](/docs/cli-reference/interface/eoipv6) CLI 参考中说明。
+所有 EoIP 属性均在 [`/interface/eoip`](./eoip.md) 和 [`/interface/eoipv6`](../cli-reference/interface/eoipv6.md) CLI 参考中说明。
 
 ## MAC 地址 {#mac-addresses}
 

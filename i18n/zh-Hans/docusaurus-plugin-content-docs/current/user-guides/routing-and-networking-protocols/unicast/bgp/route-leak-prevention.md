@@ -8,17 +8,13 @@ tags:
   - 'bgp'
   - 'rfc-9234'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "路由泄漏防护"
 ---
 
 当 BGP 发言者向某个对等体通告路由，而根据双方的业务关系该对等体本不应收到这些路由时，就会发生路由泄漏。例如，客户将一个中转提供商的路由通告给另一个提供商，就可能使第二个提供商的流量经过自己的网络。
 
-[RFC 9234](https://datatracker.ietf.org/doc/rfc9234/) *Route Leak Prevention and Detection Using Roles in UPDATE and OPEN Messages* 为每个 eBGP 会话分配一个角色，用于描述两个对等体之间的关系。对等体在会话启动时检查彼此的角色，路由中的 Only to Customer (OTC) 属性可阻止路由回传给提供商和对等体。在 RouterOS 中，该角色是连接的 [`local.role`](/docs/cli-reference/routing/bgp/connection#local.role) 参数，每个连接都必须具备该角色。
+[RFC 9234](https://datatracker.ietf.org/doc/rfc9234/) *Route Leak Prevention and Detection Using Roles in UPDATE and OPEN Messages* 为每个 eBGP 会话分配一个角色，用于描述两个对等体之间的关系。对等体在会话启动时检查彼此的角色，路由中的 Only to Customer (OTC) 属性可阻止路由回传给提供商和对等体。在 RouterOS 中，该角色是连接的 [`local.role`](../../../../cli-reference/routing/bgp/connection.md#local.role) 参数，每个连接都必须具备该角色。
 
 ## 角色 {#roles}
 
@@ -45,7 +41,7 @@ sidebar_label: "路由泄漏防护"
 - 横向对等体：两个网络仅交换各自的路由及其客户的路由，通常无需付费
   （免费对等互联）。任何一方都不会向对方发送其从提供商或其他对等体学到的路由。
 
-该角色同时也是 [ASPA 验证](/docs/user-guides/routing-and-networking-protocols/unicast/rpki#aspa-validation) 的输入：ASPA 根据会话的本地角色检查路由的 AS 路径。
+该角色同时也是 [ASPA 验证](../rpki.md#aspa-validation) 的输入：ASPA 根据会话的本地角色检查路由的 AS 路径。
 
 ## 角色协商 {#role-negotiation}
 
@@ -62,11 +58,11 @@ sidebar_label: "路由泄漏防护"
 - 向客户、横向对等体或路由服务器客户端发送路由时，会添加 OTC 并携带自身的 AS 号（RFC 9234 保留路由中已有的 OTC 值）。
 - 不会将带有 OTC 的路由发送给提供商、横向对等体或路由服务器。
 
-因此，发往客户或跨向对等体的路由不会再次向上或横向转发。同时拥有横向对等体的客户无需配置输出过滤器，也不会将提供商的路由传给对等体，或将对等体的路由传给提供商。前缀过滤器、[RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) 和 ASPA 仍然需要。
+因此，发往客户或跨向对等体的路由不会再次向上或横向转发。同时拥有横向对等体的客户无需配置输出过滤器，也不会将提供商的路由传给对等体，或将对等体的路由传给提供商。前缀过滤器、[RPKI](../rpki.md) 和 ASPA 仍然需要。
 
 ## 配置角色 {#configure-the-roles}
 
-在 [`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection) 中设置 `local.role`。在本示例中，R1（AS 64500）是 R2（AS 64501）的传输提供商，R2 拥有横向对等体 R3（AS 64502）。每台路由器通告一个前缀。
+在 [`/routing/bgp/connection`](../../../../cli-reference/routing/bgp/connection.md) 中设置 `local.role`。在本示例中，R1（AS 64500）是 R2（AS 64501）的传输提供商，R2 拥有横向对等体 R3（AS 64502）。每台路由器通告一个前缀。
 
 R1，提供商：
 
@@ -109,7 +105,7 @@ R3，R2 的横向对等体：
 
 ### 检查角色 {#check-the-roles}
 
-在 [`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session) 中，当对等体发送 Role capability 时，`remote.capabilities` 包含 `role`，`remote.role` 显示对等体的角色，`local.role` 显示本地角色：
+在 [`/routing/bgp/session`](../../../../cli-reference/routing/bgp/session.md) 中，当对等体发送 Role capability 时，`remote.capabilities` 包含 `role`，`remote.role` 显示对等体的角色，`local.role` 显示本地角色：
 
 ```ros
 [admin@MikroTik] > /routing/bgp/session/print
@@ -221,4 +217,4 @@ Flags: E - ESTABLISHED
 
 ### iBGP 和路由反射器 {#ibgp-and-route-reflectors}
 
-iBGP 会话使用 `ibgp` 角色，路由反射器在与客户端建立的连接上使用 `ibgp-rr`。这些角色不协商 RFC 9234 角色。有关 iBGP 和路由反射器的示例，请参阅 [对等会话](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions)。
+iBGP 会话使用 `ibgp` 角色，路由反射器在与客户端建立的连接上使用 `ibgp-rr`。这些角色不协商 RFC 9234 角色。有关 iBGP 和路由反射器的示例，请参阅 [对等会话](./peering-sessions.md)。

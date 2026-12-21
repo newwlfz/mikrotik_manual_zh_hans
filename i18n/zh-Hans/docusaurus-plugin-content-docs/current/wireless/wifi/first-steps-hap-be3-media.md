@@ -8,11 +8,7 @@ tags:
   - 'wifi7'
   - 'hap'
 source: https://manual.mikrotik.com/docs/wireless/wifi/first-steps-hap-be3-media
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T14:08:08.082Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "hAP be³ Media 入门指南"
 ---
 
@@ -75,7 +71,7 @@ Columns: INTERFACE, STATUS
 159.148.172.205
 ```
 
-如果状态一直为 `searching...`，请检查网线，并确认您的运营商是否通过 DHCP 分配地址；其他连接类型请参阅 [PPPoE](/docs/virtual-private-networks/pppoe)。
+如果状态一直为 `searching...`，请检查网线，并确认您的运营商是否通过 DHCP 分配地址；其他连接类型请参阅 [PPPoE](../../virtual-private-networks/pppoe.md)。
 
 ## 设置 Wi-Fi 网络 {#set-up-your-wi-fi-network}
 
@@ -188,11 +184,11 @@ Columns: ADDRESS, MAC-ADDRESS, HOST-NAME, SERVER, STATUS, LAST-SEEN
 0 D 192.168.88.254  12:B9:D2:57:71:58  iPhone     defconf  bound   7s       
 ```
 
-Wi-Fi 7 设备连接到 MLD 接口 `mld1`。运行 `/interface/wifi/registration-table/print detail`，可查看其使用的频段和射频。手机在此处显示的 MAC 地址可能与其自身设置中的不同：iPhone 和其他手机为每个网络使用私有地址。详情请参阅[多链路操作](/docs/wireless/wifi/multi-link-operation)。
+Wi-Fi 7 设备连接到 MLD 接口 `mld1`。运行 `/interface/wifi/registration-table/print detail`，可查看其使用的频段和射频。手机在此处显示的 MAC 地址可能与其自身设置中的不同：iPhone 和其他手机为每个网络使用私有地址。详情请参阅[多链路操作](./multi-link-operation.md)。
 
 ## 后续步骤 {#next-steps}
 
-- 保持 RouterOS 为最新版本：参阅[软件包](/docs/getting-started/installation-and-upgrade/packages)和[升级 RouterOS](/docs/cli-reference/interface/wifi/capsman/remote-cap/upgrade)。
-- 保护路由器：参阅[保护路由器](/docs/getting-started/securing-your-router)。
+- 保持 RouterOS 为最新版本：参阅[软件包](../../getting-started/installation-and-upgrade/packages.md)和[升级 RouterOS](../../cli-reference/interface/wifi/capsman/remote-cap/upgrade.md)。
+- 保护路由器：参阅[保护路由器](../../getting-started/securing-your-router.md)。
 - 其他 Wi-Fi 设置：参阅[WiFi](/docs/wireless/wifi/docs/wireless/wifi)。
-- CLI 参考：[`/interface/wifi/network`](/docs/cli-reference/interface/wifi/network)、[`/interface/wifi/network/radio`](/docs/cli-reference/interface/wifi/network/radio)。
+- CLI 参考：[`/interface/wifi/network`](../../cli-reference/interface/wifi/network.md)、[`/interface/wifi/network/radio`](../../cli-reference/interface/wifi/network/radio.md)。

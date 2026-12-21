@@ -6,11 +6,7 @@ description: "Fetch 通过 HTTP、HTTPS、FTP、TFTP 和 SFTP 传输文件，并
 tags:
   - 'fetch'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/fetch
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Fetch 可通过 HTTP、HTTPS、FTP、TFTP 和 SFTP 下载和上传文件，并向远程服务器发起 HTTP 请求（GET、POST、PUT 等）。它可在控制台和脚本中运行，实时打印状态，并将结果保存到文件或返回到脚本变量。
@@ -42,7 +38,7 @@ Fetch 可通过 HTTP、HTTPS、FTP、TFTP 和 SFTP 下载和上传文件，并�
     dst-path=backup.rsc
 ```
 
-`mode=tftp` 从 TFTP 服务器下载，例如另一台路由器上的 [`/ip/tftp`](/docs/system-information-and-utilities/tftp)：
+`mode=tftp` 从 TFTP 服务器下载，例如另一台路由器上的 [`/ip/tftp`](./tftp.md)：
 
 ```ros
 /tool/fetch address=192.168.88.2 mode=tftp src-path=conf.rsc \
@@ -50,7 +46,7 @@ Fetch 可通过 HTTP、HTTPS、FTP、TFTP 和 SFTP 下载和上传文件，并�
 ```
 
 :::note
-在新安装的系统上，SFTP 主机密钥验证处于启用状态，而在升级的路由器上则保持禁用（[`/ip/ssh`](/docs/cli-reference/ip/ssh) 中的 `known-hosts-validation` 设置）。启用验证后，若目标服务器的密钥不在 [`/ip/ssh/known-hosts`](/docs/cli-reference/ip/ssh/known-hosts) 中，fetch 将失败并提示 `host key not trusted`；`sftp-known-hosts-ignore=yes` 可在单次传输中绕过此检查，`known-hosts-trusted-subnets` 则对整个子网跳过该检查。
+在新安装的系统上，SFTP 主机密钥验证处于启用状态，而在升级的路由器上则保持禁用（[`/ip/ssh`](../cli-reference/ip/ssh.md) 中的 `known-hosts-validation` 设置）。启用验证后，若目标服务器的密钥不在 [`/ip/ssh/known-hosts`](../cli-reference/ip/ssh/known-hosts.md) 中，fetch 将失败并提示 `host key not trusted`；`sftp-known-hosts-ignore=yes` 可在单次传输中绕过此检查，`known-hosts-trusted-subnets` 则对整个子网跳过该检查。
 :::
 
 ## 发起 HTTP 请求 {#make-http-requests}
@@ -69,7 +65,7 @@ Fetch 可通过 HTTP、HTTPS、FTP、TFTP 和 SFTP 下载和上传文件，并�
     duration: 1s
 ```
 
-默认情况下，fetch 不验证 TLS 证书：未设置 `check-certificate` 时，即使服务器的证书已过期或是自签名证书，fetch 仍会连接。对于你所依赖的 HTTPS 下载，请设置 `check-certificate=yes`；在导入或运行所下载的内容之前，更应如此。RouterOS 自带包含公共根证书的内置信任存储（`/certificate/settings` 中的 `builtin-trust-store`），因此访问公共站点无需额外导入。对于使用自有证书颁发机构证书的服务器，请通过 `/certificate/import` 导入该机构的证书；详情请参阅[证书](/docs/authentication-authorization-accounting/certificates)。该检查还会验证 URL 中的主机名，并将证书日期与路由器的时钟进行比较，因此在依赖该检查之前，请先设置时钟（例如使用 [NTP 客户端](/docs/system-information-and-utilities/ntp)）。证书无效会导致 fetch 失败：
+默认情况下，fetch 不验证 TLS 证书：未设置 `check-certificate` 时，即使服务器的证书已过期或是自签名证书，fetch 仍会连接。对于你所依赖的 HTTPS 下载，请设置 `check-certificate=yes`；在导入或运行所下载的内容之前，更应如此。RouterOS 自带包含公共根证书的内置信任存储（`/certificate/settings` 中的 `builtin-trust-store`），因此访问公共站点无需额外导入。对于使用自有证书颁发机构证书的服务器，请通过 `/certificate/import` 导入该机构的证书；详情请参阅[证书](../authentication-authorization-accounting/certificates.md)。该检查还会验证 URL 中的主机名，并将证书日期与路由器的时钟进行比较，因此在依赖该检查之前，请先设置时钟（例如使用 [NTP 客户端](./ntp.md)）。证书无效会导致 fetch 失败：
 
 ```text
 failure: SSL: ssl: cert not valid (after: Sun Apr 12 23:59:59 2015 < now: Tue Sep 29 06:51:00 2026) - "OU=PositiveSSL Wildcard, CN=*.badssl.com" (6)
@@ -102,13 +98,13 @@ HTTP 重定向会被自动跟随。`http-max-redirect-count` 限制 fetch 跟随
 }
 ```
 
-该方式适用于不超过 60000 字节的文件，即在 `http-data` 的 64 KB 上限之内。更大的文件请改用 FTP 或 SFTP 上传。如需调用另一台 RouterOS 设备的 REST API，请参阅 [REST API](/docs/developer-guides/rest-api)。
+该方式适用于不超过 60000 字节的文件，即在 `http-data` 的 64 KB 上限之内。更大的文件请改用 FTP 或 SFTP 上传。如需调用另一台 RouterOS 设备的 REST API，请参阅 [REST API](../developer-guides/rest-api.md)。
 
 ## 自动化常见任务 {#automate-common-tasks}
 
 ### 将备份上传到服务器 {#upload-a-backup-to-a-server}
 
-保存加密备份并将其上传到 SFTP 服务器。`/system/backup/save` 会在下一条命令运行前完成。若要在路由器之外保留每晚的副本，请在 [scheduler](/docs/system-information-and-utilities/scheduler) 脚本中运行这些命令：
+保存加密备份并将其上传到 SFTP 服务器。`/system/backup/save` 会在下一条命令运行前完成。若要在路由器之外保留每晚的副本，请在 [scheduler](./scheduler.md) 脚本中运行这些命令：
 
 ```ros
 /system/backup/save name=nightly password="backup-file-password"
@@ -116,7 +112,7 @@ HTTP 重定向会被自动跟随。`http-max-redirect-count` 限制 fetch 跟随
     src-path=nightly.backup user=backup password="server-password"
 ```
 
-有关备份包含哪些内容以及如何恢复，请参阅 [备份](/docs/getting-started/configuration-management/backup)。
+有关备份包含哪些内容以及如何恢复，请参阅 [备份](../getting-started/configuration-management/backup.md)。
 
 ### 下载并运行脚本 {#download-and-run-a-script}
 
@@ -145,7 +141,7 @@ HTTP 重定向会被自动跟随。`http-max-redirect-count` 限制 fetch 跟随
 
 ## 在脚本中使用 fetch {#use-fetch-in-scripts}
 
-使用 `as-value` 时，fetch 返回数组，而不是打印到控制台。有关 `:local` 变量、`{ }` 代码块和 `:onerror` 的说明，请参阅 [Scripting](/docs/developer-guides/scripting)。`output` 决定响应正文的输出位置：
+使用 `as-value` 时，fetch 返回数组，而不是打印到控制台。有关 `:local` 变量、`{ }` 代码块和 `:onerror` 的说明，请参阅 [脚本](../developer-guides/scripting.md)。`output` 决定响应正文的输出位置：
 
 - `file`（默认）- 文件，即 `dst-path` 或 URL 中的名称。
 - `none` - 不输出。
@@ -188,7 +184,7 @@ Cache-Control: no-store;Connection: Keep-Alive;Content-Length: 99;Content-Type: 
 
 ## 在 VRF 中运行 fetch {#run-fetch-in-a-vrf}
 
-要让 fetch 使用 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf)，请在 `@` 之后将 VRF 名称追加到 `address` 参数。两种形式均可用：
+要让 fetch 使用 [VRF](../user-guides/routing-and-networking-protocols/vrf.md)，请在 `@` 之后将 VRF 名称追加到 `address` 参数。两种形式均可用：
 
 ```ros
 /tool/fetch url="ftp://admin:mypassword@192.168.88.2/conf.rsc" \
@@ -206,4 +202,4 @@ VRF 无法直接写入 URL 本身：在 `url="http://192.168.88.2@vrf1/…"` 中
 - 在 ARM64 和 x86/CHR 设备上使用 HTTPS 时，可以使用 `http-version=http2`；HTTP/2 响应会使用 HTTP/2 伪首部（如 `:status`）来表示其头部。
 - 当脚本将 `as-value` 与 `address=` 和 `src-path=` 组合使用时，Fetch 会失败并提示 `Conflicting remote paths provided in URI and parameter`。请使用 `url` 形式，或去掉 `as-value`。
 
-所有属性请参阅 CLI 参考中的 [`/tool/fetch`](/docs/system-information-and-utilities/fetch)。
+所有属性请参阅 CLI 参考中的 [`/tool/fetch`](./fetch.md)。

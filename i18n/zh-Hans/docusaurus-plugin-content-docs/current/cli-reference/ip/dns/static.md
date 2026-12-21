@@ -3,7 +3,10 @@ sidebar_key: "cli-reference/ip/dns/static"
 sidebar_position: 4
 title: "static"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dns/static
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
@@ -11,7 +14,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 ## ip/dns/static 
 **类型：** 目录
 
-静态 DNS 条目。路由器自行应答针对这些名称的查询，无需询问上游服务器，并且这些条目也应用于上游 CNAME 应答的目标。对于带有静态条目的名称，其他记录类型的查询会发往上游服务器，路由器再转发其应答；当上游服务器没有该记录时，路由器返回 NOERROR 且不含任何记录。每个名称和记录类型使用一个条目。同名同类型的条目会被接受，其地址会一并返回，但为保证配置可预期，建议只保留一个。重叠的条目（例如 `match-subdomain=yes` 的条目与其下级名称的条目）没有先后顺序：列表顺序并不决定由哪个条目应答。由 DHCP 或邻居发现创建的动态条目，对每个名称和类型只创建一个条目，并跳过后续的重复项。请参阅 DHCP Server 和邻居发现的相关文档。示例请参阅 [DNS](/docs/network-management)。
+静态 DNS 条目。路由器自行应答针对这些名称的查询，无需询问上游服务器，并且这些条目也应用于上游 CNAME 应答的目标。对于带有静态条目的名称，其他记录类型的查询会发往上游服务器，路由器再转发其应答；当上游服务器没有该记录时，路由器返回 NOERROR 且不含任何记录。每个名称和记录类型使用一个条目。同名同类型的条目会被接受，其地址会一并返回，但为保证配置可预期，建议只保留一个。重叠的条目（例如 `match-subdomain=yes` 的条目与其下级名称的条目）没有先后顺序：列表顺序并不决定由哪个条目应答。由 DHCP 或邻居发现创建的动态条目，对每个名称和类型只创建一个条目，并跳过后续的重复项。请参阅 DHCP Server 和邻居发现的相关文档。示例请参阅 [DNS](../../../network-management.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The entry was added by another service, not by a user.</ArgTableRow>

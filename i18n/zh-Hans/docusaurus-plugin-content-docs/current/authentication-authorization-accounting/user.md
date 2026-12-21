@@ -8,14 +8,11 @@ tags:
   - 'radius'
   - 'user-groups'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "用户"
 ---
 
-`/user` 中的路由器用户功能用于管理通过管理工具访问路由器的账户：WinBox、WebFig、通过 SSH 或 Telnet 访问的控制台、API 和 REST API。RouterOS 使用本地用户数据库或 RADIUS 服务器对用户进行认证。每个用户只能属于一个用户组，该组的策略定义用户可在路由器上执行的操作。有关加固建议（每位管理员独立账户、密钥登录、服务限制），请参阅[保护路由器](/docs/getting-started/securing-your-router)。
+`/user` 中的路由器用户功能用于管理通过管理工具访问路由器的账户：WinBox、WebFig、通过 SSH 或 Telnet 访问的控制台、API 和 REST API。RouterOS 使用本地用户数据库或 RADIUS 服务器对用户进行认证。每个用户只能属于一个用户组，该组的策略定义用户可在路由器上执行的操作。有关加固建议（每位管理员独立账户、密钥登录、服务限制），请参阅[保护路由器](../getting-started/securing-your-router.md)。
 
 ## 创建用户 {#create-a-user}
 
@@ -77,7 +74,7 @@ Columns: NAME, GROUP, ADDRESS, INACTIVITY-POLICY
 
 下次交互式登录时，路由器会要求用户设置新密码；管理员设置的新密码也会清除 `E` 标志。
 
-通过 [`/user/settings`](/docs/cli-reference/user/settings) 中的复杂度设置强制使用更强的密码：`minimum-password-length` 和 `minimum-categories`（即密码必须包含数字、小写字母、大写字母和符号中的多少组）。
+通过 [`/user/settings`](../cli-reference/user/settings.md) 中的复杂度设置强制使用更强的密码：`minimum-password-length` 和 `minimum-categories`（即密码必须包含数字、小写字母、大写字母和符号中的多少组）。
 
 ## 用户组 {#user-groups}
 
@@ -129,7 +126,7 @@ RouterOS 有三个无法删除的默认用户组：
 `/user/ssh-keys` 菜单存储分配给用户的 SSH 公钥，而 `/user/ssh-keys/private` 存储用于标识路由器自身的私钥；当路由器通过 SSH 连接其他设备时（例如使用 `/system/ssh` 或 `/tool/fetch`）会使用这些私钥。
 
 :::warning
-当为用户分配了 SSH 密钥后，SSH 将不再接受该用户的密码认证。支持的配置请参阅 [SSH](/docs/management-tools/ssh) 页面。
+当为用户分配了 SSH 密钥后，SSH 将不再接受该用户的密码认证。支持的配置请参阅 [SSH](../management-tools/ssh.md) 页面。
 :::
 
 将密钥文件上传到路由器，然后为用户导入：
@@ -155,7 +152,7 @@ Columns: USER, KEY-TYPE, BITS, INFO
 /user/ssh-keys/private/import private-key-file=routerkey.pem user=john passphrase=keypass
 ```
 
-OpenSSH 格式的私钥（`BEGIN OPENSSH PRIVATE KEY`）不被接受。有关所有属性，请参阅 CLI 参考中的 [`/user/ssh-keys`](/docs/cli-reference/user/ssh-keys) 和 [`/user/ssh-keys/private`](/docs/cli-reference/user/ssh-keys/private)。
+OpenSSH 格式的私钥（`BEGIN OPENSSH PRIVATE KEY`）不被接受。有关所有属性，请参阅 CLI 参考中的 [`/user/ssh-keys`](../cli-reference/user/ssh-keys.md) 和 [`/user/ssh-keys/private`](../cli-reference/user/ssh-keys/private.md)。
 
 :::info
 公钥指数较弱（7 或更低）的 RSA 密钥仍可继续使用，但会在 `/user/ssh-keys` 和 `/user/ssh-keys/private` 的 print 输出中显示 `key uses insecure RSA public exponent!` 注释标记。请将此类密钥对替换为更强的密钥对。
@@ -163,7 +160,7 @@ OpenSSH 格式的私钥（`BEGIN OPENSSH PRIVATE KEY`）不被接受。有关所
 
 ## RADIUS 认证 {#radius-authentication}
 
-路由器用户的远程 AAA 会通过 RADIUS 服务器对管理登录进行认证，并向其发送计费记录。请先配置 RADIUS 客户端：添加一个带有 `service=login` 的 [`/radius`](./radius.md) 条目，然后启用 [`/user/aaa`](/docs/cli-reference/user/aaa)。对于 RADIUS 服务器，任何装有 [用户管理器](./user-manager.md) 软件包的 RouterOS 均可使用：
+路由器用户的远程 AAA 会通过 RADIUS 服务器对管理登录进行认证，并向其发送计费记录。请先配置 RADIUS 客户端：添加一个带有 `service=login` 的 [`/radius`](./radius.md) 条目，然后启用 [`/user/aaa`](../cli-reference/user/aaa.md)。对于 RADIUS 服务器，任何装有 [用户管理器](./user-manager.md) 软件包的 RouterOS 均可使用：
 
 ```ros
 # 在 RADIUS 服务器上
@@ -200,7 +197,7 @@ Columns: WHEN, NAME, ADDRESS, VIA
 /user/active/remove [find name=john-remote]
 ```
 
-有关会话属性，包括 `M`（by-romon）标志和完整的 `via` 列表，请参阅 [`/user/active`](/docs/cli-reference/user/active)。
+有关会话属性，包括 `M`（by-romon）标志和完整的 `via` 列表，请参阅 [`/user/active`](../cli-reference/user/active.md)。
 
 ## 技术细节 {#technical-details}
 
@@ -216,7 +213,7 @@ Columns: WHEN, NAME, ADDRESS, VIA
 
 ## 阅读更多 {#read-more}
 
-- [`/user`](./user.md)、[`/user/settings`](/docs/cli-reference/user/settings)、[`/user/group`](/docs/authentication-authorization-accounting/docs/cli-reference/user/group)、[`/user/active`](/docs/cli-reference/user/active)、[`/user/aaa`](/docs/cli-reference/user/aaa)、[`/user/ssh-keys`](/docs/cli-reference/user/ssh-keys) 在 CLI 参考中
+- [`/user`](./user.md)、[`/user/settings`](../cli-reference/user/settings.md)、[`/user/group`](/docs/authentication-authorization-accounting/docs/cli-reference/user/group)、[`/user/active`](../cli-reference/user/active.md)、[`/user/aaa`](../cli-reference/user/aaa.md)、[`/user/ssh-keys`](../cli-reference/user/ssh-keys.md) 在 CLI 参考中
 - [RADIUS 客户端](./radius.md)
 - [用户管理器](./user-manager.md)
-- [SSH](/docs/management-tools/ssh)
+- [SSH](../management-tools/ssh.md)

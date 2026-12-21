@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/sniffer/protocol"
 sidebar_position: 4
 title: "protocol"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/protocol
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:22:55.830Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## tool/sniffer/protocol
 **类型：** 目录
 
-按 MAC 协议、IP 协议和端口分别统计最近一次捕获的数据包数和字节数，并显示每行占全部已捕获字节数的比例。一个数据包计入其所属的每一行：对于 TCP 数据包，计入 `ip` 行、`ip`/`tcp` 行，以及该数据包的每个端口对应的一行。参见 [数据包嗅探器](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer)。
+按 MAC 协议、IP 协议和端口分别统计最近一次捕获的数据包数和字节数，并显示每行占全部已捕获字节数的比例。一个数据包计入其所属的每一行：对于 TCP 数据包，计入 `ip` 行、`ip`/`tcp` 行，以及该数据包的每个端口对应的一行。参见 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="protocol" typ="enum ()">MAC (L2) protocol, for example `ip`, `arp`, `ipv6` or `802.2`.</ArgTableRow>

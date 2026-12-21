@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/user/ssh-keys"
 title: "ssh-keys"
 source: https://manual.mikrotik.com/docs/cli-reference/user/ssh-keys
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T02:21:11.372Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## user/ssh-keys
 **类型：** 目录
 
-分配给用户的公共 SSH 密钥，用于验证用户的入站 SSH 登录。当用户分配了至少一个密钥时，SSH 服务器会拒绝该用户的密码认证，仅提供公共密钥认证。完整指南请参阅 [用户](/docs/authentication-authorization-accounting)。
+分配给用户的公共 SSH 密钥，用于验证用户的入站 SSH 登录。当用户分配了至少一个密钥时，SSH 服务器会拒绝该用户的密码认证，仅提供公共密钥认证。完整指南请参阅 [用户](../../authentication-authorization-accounting.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="user" typ="enum">System user the key is assigned to.</ArgTableRow>

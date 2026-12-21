@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/ipv6/dhcp-client/option"
 sidebar_position: 1
 title: "option"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-client/option
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T12:49:20.527Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## ipv6/dhcp-client/option
 **类型：** 目录
 
-DHCPv6 客户端可以向 DHCPv6 Server 发送的选项。客户端发送其 `dhcp-options` 属性中列出的选项。详情请参阅 [DHCPv6 Client](/docs/network-management/dhcp/dhcpv6-client)。
+DHCPv6 客户端可以向 DHCPv6 Server 发送的选项。客户端发送其 `dhcp-options` 属性中列出的选项。详情请参阅 [DHCPv6 客户端](../../../network-management/dhcp/dhcpv6-client.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">Predefined option.</ArgTableRow>

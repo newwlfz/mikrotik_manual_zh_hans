@@ -3,11 +3,11 @@ sidebar_key: "cli-reference/interface/ethernet/switch/port-isolation"
 sidebar_position: 15
 title: "port-isolation"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port-isolation
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T23:07:38.462Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -62,15 +62,17 @@ Lookup type of the isolation/leakage entry:
 **系统能力：** rbswitch
 **类型：** 目录
 
+端口隔离：限制某个端口的入站流量可以转发到的交换机端口。隔离仅在同一个交换机芯片的端口之间生效。详情请参阅[交换芯片功能](../../../../bridging-and-switching/switch-chip-features.md)中的端口隔离部分。
+
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="I" typ="invalid"></ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">Invalid: the setting is not used by the switch chip.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="forwarding-override" typ="multi { array-id, port: alt { port: enum
 , interface-list: enum
  }
- }">Switch ports that ingress traffic is forwarded to. Switch port names and interface lists can be combined, the ports from all specified interface lists are added to the explicitly listed ports.</ArgTableRow>
+ }">Switch ports that ingress traffic is forwarded to. Switch port names and interface lists can be combined: the ports from all specified interface lists are added to the explicitly listed ports. Interface lists only add ports, a port cannot be excluded from the resolved set. The setting affects ingress traffic only: ports without `forwarding-override` can send packets to all switch ports. On Marvell Prestera switch chips, an empty value (`forwarding-override=""`) forwards to no port, use `unset` to remove the isolation. Hardware-offloaded bonding interfaces are not listed in this menu, set the property on each bond member port.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

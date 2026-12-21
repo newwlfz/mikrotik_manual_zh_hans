@@ -8,11 +8,7 @@ tags:
   - 'thingsboard'
   - 'ssl'
 source: https://manual.mikrotik.com/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "MQTT 和 ThingsBoard 配置"
 ---
 
@@ -103,7 +99,7 @@ X.509 场景使用客户端证书进行认证。
 
 ## RouterOS 配置 {#routeros-configuration}
 
-***注意**：要配置 MQTT，请确保事先已安装 **iot** [软件包](/docs/getting-started/installation-and-upgrade/packages)。*
+***注意**：要配置 MQTT，请确保事先已安装 **iot** [软件包](../../getting-started/installation-and-upgrade/packages.md)。*
 
 ### MQTT Broker
 

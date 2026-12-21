@@ -2,10 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi"
 title: "wifi"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -55,7 +52,7 @@ How the `running` flag is set.
 </ArgTableRow>
 <ArgTableRow arg="radio-mac" typ="macAddr" unset="1">MAC address of the radio. A master interface is bound to the radio with this MAC address.</ArgTableRow>
 <ArgTableRow arg="master-interface" typ="iface_enum" unset="1">Master interface of the radio this virtual interface runs on. A radio runs several interfaces, and its master interface decides the radio state (enabled, frequency and so on). Virtual interfaces are bound to the master interface. Default: none.</ArgTableRow>
-<ArgTableRow arg="mld-name" typ="string" unset="1">Unique name of the MLD (multi-link device) for this interface; an interface with `mld-name` is an MLD interface, which interfaces of the radios join with `mld-interface`. See [Multi-Link Operation](/docs/wireless/wifi/multi-link-operation).</ArgTableRow>
+<ArgTableRow arg="mld-name" typ="string" unset="1">Unique name of the MLD (multi-link device) for this interface; an interface with `mld-name` is an MLD interface, which interfaces of the radios join with `mld-interface`. See [多链路操作（MLO）](../../wireless/wifi/multi-link-operation.md).</ArgTableRow>
 <ArgTableRow arg="mld-interface" typ="iface_enum" unset="1">MLD interface this radio interface is a link of. Its SSID and security have to match the MLD interface.</ArgTableRow>
 <ArgTableRow arg="test.dfs.ignore-radar" typ="bool" unset="1" syscap="dfstest"></ArgTableRow>
 <ArgTableRow arg="test.dfs.ignore-cac" typ="bool" unset="1" syscap="dfstest"></ArgTableRow>

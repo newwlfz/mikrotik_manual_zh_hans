@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ipv6/dhcp-server/option"
 title: "option"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/option
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T12:49:20.527Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## ipv6/dhcp-server/option 
 **类型：** 目录
 
-DHCPv6 服务器可发送的其他选项，可通过 `dhcp-option` 分配给服务器或绑定，或归入选项集。详情请参阅 [DHCPv6 Server](/docs/network-management/dhcp/dhcpv6-server)。
+DHCPv6 服务器可发送的其他选项，可通过 `dhcp-option` 分配给服务器或绑定，或归入选项集。详情请参阅 [DHCPv6 Server](../../../network-management/dhcp/dhcpv6-server.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" mandatory="1">Name of the option, used where options are assigned.</ArgTableRow>

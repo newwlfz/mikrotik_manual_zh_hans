@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/bgp/template"
 sidebar_position: 6
 title: "template"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/template
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T16:16:28.598Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-BGP 模板：连接通过其 `templates` 参数继承的参数集。连接菜单包含相同的参数，因此简单配置无需模板。模板发生更改后，使用该模板的会话将重启。请参阅[对等会话](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions)。
+BGP 模板：连接通过其 `templates` 参数继承的参数集。连接菜单包含相同的参数，因此简单配置无需模板。模板发生更改后，使用该模板的会话将重启。请参阅[对等会话](../../../user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">default</ArgTableRow>
@@ -31,8 +27,8 @@ BGP 模板：连接通过其 `templates` 参数继承的参数集。连接菜单
 <ArgTableRow arg="templates" typ="multi { template: enum
  }" unset="1">List of template names to inherit parameter values from, for groups of connections with the same settings. A change of the template restarts the sessions that use it.</ArgTableRow>
 <ArgTableRow arg="as" typ="as" unset="1">A 32-bit BGP autonomous system number. The value accepts AS-Plain or AS-Dot formats. Override the instance ASN and configure BGP confederation using the following format: _`confederation_as/as`_. For example, if your AS is 34 and your confederation AS is 43, set `as=43/34`.</ArgTableRow>
-<ArgTableRow arg="nexthop-choice" typ="enum (default | force-self | propagate)" unset="1">Affect outgoing **NEXT\_HOP** attribute selection. A next hop set in an output filter (`set gw`) is sent on sessions with `propagate`. On an eBGP session with `default`, the router sends its local address whatever the filter set. See [Nexthop selection](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection).   default - select the next-hop as described in [`RFC 4271`](https://tools.ietf.org/html/rfc4271)   force-self - use the local address of the session as the next-hop   propagate - propagate received next-hop; if the route has a BGP **NEXT\_HOP** attribute, use it as the next-hop; otherwise, fall back to the default case</ArgTableRow>
-<ArgTableRow arg="multihop" typ="bool" unset="1">Enable when the remote peer is more than one hop away.This option affects outgoing next-hop selection as described in [`RFC 4271`](https://tools.ietf.org/html/rfc4271) (for eBGP only, excluding iBGP peers local to the confederation). It also affects:Whether to connect to and accept connections from peers that are not on a connected network. Without it, an eBGP connection to such a peer does not start.How the next hops of received routes are resolved: routes from single-hop eBGP peers have target scope 10 (next hop on a connected network), routes from multihop and iBGP peers target scope 30 (next hop also through IGP and static routes). See [Nexthop selection](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection).iBGP sessions are multihop without this setting.</ArgTableRow>
+<ArgTableRow arg="nexthop-choice" typ="enum (default | force-self | propagate)" unset="1">Affect outgoing **NEXT\_HOP** attribute selection. A next hop set in an output filter (`set gw`) is sent on sessions with `propagate`. On an eBGP session with `default`, the router sends its local address whatever the filter set. See [下一跳选择](../../../user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection.md).   default - select the next-hop as described in [`RFC 4271`](https://tools.ietf.org/html/rfc4271)   force-self - use the local address of the session as the next-hop   propagate - propagate received next-hop; if the route has a BGP **NEXT\_HOP** attribute, use it as the next-hop; otherwise, fall back to the default case</ArgTableRow>
+<ArgTableRow arg="multihop" typ="bool" unset="1">Enable when the remote peer is more than one hop away.This option affects outgoing next-hop selection as described in [`RFC 4271`](https://tools.ietf.org/html/rfc4271) (for eBGP only, excluding iBGP peers local to the confederation). It also affects:Whether to connect to and accept connections from peers that are not on a connected network. Without it, an eBGP connection to such a peer does not start.How the next hops of received routes are resolved: routes from single-hop eBGP peers have target scope 10 (next hop on a connected network), routes from multihop and iBGP peers target scope 30 (next hop also through IGP and static routes). See [下一跳选择](../../../user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection.md).iBGP sessions are multihop without this setting.</ArgTableRow>
 <ArgTableRow arg="hold-time" typ="alt { special: enum (infinity) { infinity:0 }
 , number: time [3 .. 65535]
  }" unset="1">Specifies the BGP Hold Time value to be used when negotiating with peers.According to the BGP specification, if the router does not receive successive **KEEPALIVE** and/or **UPDATE** and/or **NOTIFICATION** messages within the period specified in the Hold Time field of the **OPEN** message, then the BGP connection to the peer will be closed.The minimal `hold-time` value of both peers will be used (note that the special value 0 or 'infinity' is lower than any other value)*   infinity \- never expire the connection and never send keepalive messages.</ArgTableRow>
@@ -45,7 +41,7 @@ BGP 模板：连接通过其 `templates` 参数继承的参数集。连接菜单
 <ArgTableRow arg="save-to" typ="string" unset="1">Filename to save BGP protocol-specific packet content (Exported PDU) into pcap format. This method allows much simpler peer-specific packet capturing for debugging purposes.</ArgTableRow>
 <ArgTableRow arg="output.add-path" typ="ubit (ip, ipv6)" unset="1">Enable sending of additional paths for specified address families (BGP Addpath).</ArgTableRow>
 <ArgTableRow arg="output.affinity" typ="enum (main | alone | remote-as | instance | afi | vrf | input)" unset="1">
-Which routing process runs the output (sending) of the session. Read more in [Routing Protocol Multi-core Support](/docs/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support).
+Which routing process runs the output (sending) of the session. Read more in [路由协议多核支持](../../../user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support.md).
 - `input` - Run the output in the same process as the input. This is also the behaviour when the parameter is not set. Only `output.affinity` has this value.
 - `alone` - The output of each session runs in a process of its own, separate from its input.
 - `afi`, `instance`, `vrf`, `remote-as` - Try to run the output of a new session in a process with sessions that have the same address family, instance, VRF or remote AS.
@@ -66,7 +62,7 @@ A change restarts the session.
 <ArgTableRow arg="input.add-path" typ="ubit (ip, ipv6)" unset="1">Accept received additional paths (BGP Addpath) for specified address families.</ArgTableRow>
 <ArgTableRow arg="input.attr-error-handling" typ="enum (default | revised)"></ArgTableRow>
 <ArgTableRow arg="input.affinity" typ="enum (main | alone | remote-as | instance | afi | vrf)" unset="1">
-Which routing process runs the input (receiving) of the session. Read more in [Routing Protocol Multi-core Support](/docs/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support).
+Which routing process runs the input (receiving) of the session. Read more in [路由协议多核支持](../../../user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support.md).
 
 - `alone` - The input of each session runs in a process of its own. Most likely the best option when there are a lot of cores and a lot of peers.
 - `afi`, `instance`, `vrf`, `remote-as` - Try to run the input of a new session in a process with sessions that have the same address family, instance, VRF or remote AS.
@@ -85,6 +81,6 @@ When not set, each session gets a process of its own. The output follows the inp
 <ArgTableRow arg="input.accept-ext-communities" typ="enum" unset="1">A quick way to filter incoming updates with specific extended communities. It allows filtering incoming messages directly before they are even parsed and stored in memory, that way significantly reducing memory usage. Regular input filter chain can only reject prefixes which means that it will still eat memory and will be visible in /routing route table as "not active, filtered". Changes to be applied required session refresh.</ArgTableRow>
 <ArgTableRow arg="input.accept-large-communities" typ="enum" unset="1">A quick way to filter incoming updates with specific large communities. It allows filtering incoming messages directly before they are even parsed and stored in memory, that way significantly reducing memory usage. Regular input filter chain can only reject prefixes which means that it will still eat memory and will be visible in /routing route table as "not active, filtered". Changes to be applied required session refresh.</ArgTableRow>
 <ArgTableRow arg="input.filter-unknown" typ="enum" unset="1">A quick way to filter incoming updates with specific "unknown" attributes. It allows filtering incoming messages directly before they are even parsed and stored in memory, that way significantly reducing memory usage. Regular input filter chain can only reject prefixes which means that it will still eat memory and will be visible in /routing route table as "not active, filtered". Changes to be applied required session refresh.</ArgTableRow>
-<ArgTableRow arg="input.limit-process-routes-ipv4" typ="enum (10 | 100 | 1000 | 10000 | 100000 | 1000000 | 10000000) { 10:10, 100:100, 1000:1000, 10000:10000, 100000:100000, 1000000:1000000, 10000000:10000000 }" unset="1">Try to limit the amount of received IPv4 routes to the specified number. This number does not represent the exact number of routes going to be installed in the routing table by the peer. When the peer sends more, the router closes the session with a Cease NOTIFICATION (subcode 1, maximum number of prefixes reached) and the session gets the `limit-exceeded` flag. The session stays down, also after the limit is raised, until the [BGP session "clear"](/docs/cli-reference/routing/bgp/session/clear) command resets the flag.</ArgTableRow>
+<ArgTableRow arg="input.limit-process-routes-ipv4" typ="enum (10 | 100 | 1000 | 10000 | 100000 | 1000000 | 10000000) { 10:10, 100:100, 1000:1000, 10000:10000, 100000:100000, 1000000:1000000, 10000000:10000000 }" unset="1">Try to limit the amount of received IPv4 routes to the specified number. This number does not represent the exact number of routes going to be installed in the routing table by the peer. When the peer sends more, the router closes the session with a Cease NOTIFICATION (subcode 1, maximum number of prefixes reached) and the session gets the `limit-exceeded` flag. The session stays down, also after the limit is raised, until the [BGP session "clear"](./session/clear.md) command resets the flag.</ArgTableRow>
 <ArgTableRow arg="input.limit-process-routes-ipv6" typ="enum (10 | 100 | 1000 | 10000 | 100000 | 1000000 | 10000000) { 10:10, 100:100, 1000:1000, 10000:10000, 100000:100000, 1000000:1000000, 10000000:10000000 }" unset="1">Try to limit the amount of received IPv6 routes to the specified number. This number does not represent the exact number of routes going to be installed in the routing table by the peer. BGP session "clear" command must be used to reset the flag if the limit is reached.</ArgTableRow>
 </ArgTable>

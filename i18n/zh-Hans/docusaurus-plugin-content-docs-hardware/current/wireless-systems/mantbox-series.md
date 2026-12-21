@@ -2,11 +2,7 @@
 title: "mANTBox-series"
 slug: /mantbox-series
 source: https://manual.mikrotik.com/hardware/mantbox-series
-captured_at: '2026-12-21T07:33:13.116Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:38.427Z'
 ---
 
 :::info[本文涵盖]
@@ -108,7 +104,7 @@ mANTbox 19s 随附金属立杆支架，可夹持在金属立杆上。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮具有以下功能：
+reset 按钮具有以下功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。

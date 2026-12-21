@@ -9,11 +9,7 @@ tags:
   - 'igmp'
   - 'security-settings'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CHR：故障排查"
 ---
 
@@ -40,7 +36,7 @@ echo -n 0 > /sys/class/net/vmbr0/bridge/multicast_snooping
 
 CHR 不控制虚拟机外部的 VLAN 标记。它只处理从虚拟网络适配器接收到的 VLAN 标签。在某些虚拟机管理程序上，请先在虚拟机管理程序一侧配置 VLAN，然后再在 CHR 中使用：
 
-- VMware ESXi：启用混杂模式（请参阅 [CHR: VMware ESXi Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation/esxi)）。
+- VMware ESXi：启用混杂模式（请参阅 [CHR：VMware ESXi 安装](./esxi.md)）。
 - Hyper-V：Microsoft 文档，
   [Configure virtual local area networks for Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/configure-virtual-local-area-networks-for-hyper-v)，
   以及将 VLAN 中继到虚拟机，

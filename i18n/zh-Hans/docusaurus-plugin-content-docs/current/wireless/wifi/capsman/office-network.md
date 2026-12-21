@@ -8,11 +8,7 @@ tags:
   - 'capsman'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/wireless/wifi/capsman/office-network
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "使用 CAPsMAN 的办公室 Wi-Fi"
 ---
 
@@ -31,7 +27,7 @@ sidebar_label: "使用 CAPsMAN 的办公室 Wi-Fi"
 - 办公路由器采用默认配置：LAN 网桥 `bridge`、`LAN` 接口列表和默认防火墙。路由器不需要 Wi-Fi 射频。本指南中，办公 LAN 为 `192.168.99.0/24`，路由器为 `192.168.99.1`；若使用默认的 `192.168.88.0/24`，请在 `caps-man-addresses` 中使用 `192.168.88.1`。
 - 接入点使用 `wifi-qcom` 软件包（802.11ax 接入点，例如 cAP ax）。使用 `wifi-qcom-ac` 软件包的接入点需要执行本指南后文专门针对它们的小节中的额外步骤；仍运行 `wireless` 软件包的 802.11ac 接入点需先安装 `wifi-qcom-ac` 软件包，请参阅[替换 wireless 软件包](/docs/wireless/wifi/capsman/docs/wireless/wifi#replacing-wireless-package)。
 - 每个接入点均处于 CAP 模式，拥有各自的标识，并具有 `192.168.99.0/24` 中的地址（由路由器的 DHCP Server 分配或手动设置）。要将接入点置于 CAP 模式，请使用 `/system/reset-configuration caps-mode=yes` 将其重置。在 CAP 模式下，接入点将其所有端口桥接在 `bridgeLocal` 中，在该接口上运行 DHCP Client，并将其射频交由 CAPsMAN 管理。可在路由器的 DHCP 租约或邻居列表（`/ip/neighbor`）中查找其地址。
-- 路由器和接入点之间的交换机在与路由器及接入点相连的端口上以 tagged 方式传递 VLAN 10 和 VLAN 20；接入点的管理流量和办公 PC 保持 untagged。请参阅 [VLAN 示例：trunk 和 access 端口](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports)。如果交换机无法承载 VLAN，或你不确定，请改为在 CAPsMAN 上处理客户端流量，具体如本指南后文所述。
+- 路由器和接入点之间的交换机在与路由器及接入点相连的端口上以 tagged 方式传递 VLAN 10 和 VLAN 20；接入点的管理流量和办公 PC 保持 untagged。请参阅 [VLAN 示例：trunk 和 access 端口](../../../bridging-and-switching.md#vlan-example-trunk-and-access-ports)。如果交换机无法承载 VLAN，或你不确定，请改为在 CAPsMAN 上处理客户端流量，具体如本指南后文所述。
 
 ## 在路由器上创建 VLAN {#create-the-vlans-on-the-router}
 
@@ -57,7 +53,7 @@ add address=192.168.20.0/24 gateway=192.168.20.1 dns-server=192.168.20.1
 set allow-remote-requests=yes
 ```
 
-在 LAN 网桥中关闭 VLAN 过滤（默认）时，路由器会从每个 LAN 端口接收 VLAN 10 和 VLAN 20 帧：任意 LAN 端口上使用 VLAN 10 标记流量的设备会获得 staff 地址。开启 VLAN 过滤，并仅允许这两个 VLAN 通过网桥本身以及通向接入点或带接入点的交换机的每个端口，此处为 `ether2`。未标记的 LAN 流量不受影响。先开启 [Safe Mode](/docs/getting-started/configuration-management#work-safely-with-safe-mode)，这样导致连接中断的误操作会被撤销：
+在 LAN 网桥中关闭 VLAN 过滤（默认）时，路由器会从每个 LAN 端口接收 VLAN 10 和 VLAN 20 帧：任意 LAN 端口上使用 VLAN 10 标记流量的设备会获得 staff 地址。开启 VLAN 过滤，并仅允许这两个 VLAN 通过网桥本身以及通向接入点或带接入点的交换机的每个端口，此处为 `ether2`。未标记的 LAN 流量不受影响。先开启 [Safe Mode](../../../getting-started/configuration-management.md#work-safely-with-safe-mode)，这样导致连接中断的误操作会被撤销：
 
 ```ros
 /interface/bridge/vlan
@@ -503,5 +499,5 @@ set certificate=request
 ## 相关页面 {#related-pages}
 
 - [WiFi CAPsMAN](/docs/wireless/wifi/capsman/docs/wireless/wifi/capsman)：详述 CAPsMAN 的工作原理、配置下发和流量处理。
-- [在接入点之间引导客户端切换](/docs/wireless/wifi/configuring-steering)、[在同一个 SSID 上使用按设备口令和 VLAN](/docs/wireless/wifi/configuring-ppsk)、[使用 User Manager 实现企业级 Wi-Fi 和 MAC 认证](/docs/wireless/wifi/configuring-enterprise-and-mac-authentication)：同一网络的其他设置。
-- CLI 参考：[`/interface/wifi/capsman`](/docs/wireless/wifi/capsman/docs/cli-reference/interface/wifi/capsman)、[`/interface/wifi/capsman/remote-cap`](/docs/cli-reference/interface/wifi/capsman/remote-cap)、[`/interface/wifi/provisioning`](/docs/cli-reference/interface/wifi/provisioning)、[`/interface/wifi/cap`](/docs/cli-reference/interface/wifi/cap)、[`/interface/wifi/datapath`](/docs/cli-reference/interface/wifi/datapath)。
+- [在接入点之间引导客户端切换](../configuring-steering.md)、[在同一个 SSID 上使用按设备口令和 VLAN](../configuring-ppsk.md)、[使用 User Manager 实现企业级 Wi-Fi 和 MAC 认证](../configuring-enterprise-and-mac-authentication.md)：同一网络的其他设置。
+- CLI 参考：[`/interface/wifi/capsman`](/docs/wireless/wifi/capsman/docs/cli-reference/interface/wifi/capsman)、[`/interface/wifi/capsman/remote-cap`](../../../cli-reference/interface/wifi/capsman/remote-cap.md)、[`/interface/wifi/provisioning`](../../../cli-reference/interface/wifi/provisioning.md)、[`/interface/wifi/cap`](../../../cli-reference/interface/wifi/cap.md)、[`/interface/wifi/datapath`](../../../cli-reference/interface/wifi/datapath.md)。

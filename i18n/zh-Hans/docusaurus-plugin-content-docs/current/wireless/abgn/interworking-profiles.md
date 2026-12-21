@@ -8,17 +8,13 @@ tags:
   - 'hotspot-20'
   - 'anqp'
 source: https://manual.mikrotik.com/docs/wireless/abgn/interworking-profiles
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:52:09.035Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "互通配置文件"
 ---
 
 **软件包：** `wireless`
 
-**Sub-menu:** `/interface/wireless/interworking-profiles`
+**子菜单：** `/interface/wireless/interworking-profiles`
 
 ## Interworking
 
@@ -31,12 +27,12 @@ Hotspot 2.0 是 Wi-Fi Alliance 的规范。它使连接 Wi-Fi 网络更像连接
 互通配置文件遵循 IEEE 802.11u 和 Hotspot 2.0 Release 1 规范。
 
 :::info
-本页介绍 `wireless` 软件包（`/interface/wireless`）的互通。有关 `wifi` 软件包（`/interface/wifi`），请参阅 [WiFi6 互通](/docs/wireless/wifi/interworking-for-wifi6)。
+本页介绍 `wireless` 软件包（`/interface/wireless`）的互通。有关 `wifi` 软件包（`/interface/wifi`），请参阅 [WiFi6 互通](../wifi/interworking-for-wifi6.md)。
 :::
 
 ## 配置文件设置 {#profile-settings}
 
-通过 `interworking-profile` 设置将互通配置文件分配给无线接口。配置文件设置及其默认值位于 [`interworking-profiles` CLI 参考](/docs/wireless/abgn/interworking-profiles) 中。它们分为三组：
+通过 `interworking-profile` 设置将互通配置文件分配给无线接口。配置文件设置及其默认值位于 [`interworking-profiles` CLI 参考](./interworking-profiles.md) 中。它们分为三组：
 
 - 信标和探测响应中的互通元素：`network-type`、`internet`、`asra`、`esr`、`uesa`、`venue` 和 `hessid`。
 - ANQP 元素。信标和探测响应不会携带客户端需要的全部信息。接入网络查询协议（ANQP）允许客户端在关联前仅向接入点查询其需要的信息，从而使信标和探测响应保持较小。这些元素包括 `3gpp-raw`、`3gpp-info`、`authentication-types`、`connection-capabilities`、`domain-names`、`ipv4-availability`、`ipv6-availability`、`realms`、`realms-raw`、`roaming-ois` 和 `venue-names`。
@@ -203,7 +199,7 @@ RADIUS 菜单显示 RADIUS 消息计数器：
 
 ![RADIUS server 216.239.32.91 Status tab with request, accept, reject and timeout counters](/img/69cd6d8993c7246c.webp)
 
-在控制台中运行 `/radius/monitor 0`，其中 `0` 是 `/radius/print` 中 RADIUS 客户端的编号。要获取更多详情，请使用 `/system/logging/add topics=radius,debug,packet` 添加日志规则，并查看[日志](/docs/diagnostics-monitoring-and-troubleshooting/log)。
+在控制台中运行 `/radius/monitor 0`，其中 `0` 是 `/radius/print` 中 RADIUS 客户端的编号。要获取更多详情，请使用 `/system/logging/add topics=radius,debug,packet` 添加日志规则，并查看[日志](../../diagnostics-monitoring-and-troubleshooting/log.md)。
 
 注册表显示已连接的客户端，命令为 `/interface/wireless/registration-table/print`：
 

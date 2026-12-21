@@ -8,17 +8,13 @@ tags:
   - 'tls-certificates'
   - 'eap'
 source: https://manual.mikrotik.com/docs/wireless/user-guides/enterprise-wireless-security-user
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "使用 User Manager 实现企业无线安全"
 ---
 
 User Manager 使用可扩展认证协议（EAP）对用户进行认证。本指南将 User Manager 配置为独立 MikroTik 接入点的认证服务器，并为用户提供 PEAP 和 EAP-TLS 方法。一个接入点运行 `wireless` 软件包，另一个运行 `wifi-qcom` 软件包。
 
-对于由 CAPsMAN 管理的接入点以及 MAC 地址认证，请参阅 [User Manager 的企业级 Wi-Fi 和 MAC 认证](/docs/wireless/wifi/configuring-enterprise-and-mac-authentication)。该指南还介绍如何在客户端和 User Manager 中检查认证。
+对于由 CAPsMAN 管理的接入点以及 MAC 地址认证，请参阅 [User Manager 的企业级 Wi-Fi 和 MAC 认证](../wifi/configuring-enterprise-and-mac-authentication.md)。该指南还介绍如何在客户端和 User Manager 中检查认证。
 
 本指南使用一台在 `192.168.99.10` 上运行 User Manager 的路由器，以及两个接入点：ap1（`192.168.99.11`）和 ap2（`192.168.99.12`）。
 
@@ -91,7 +87,7 @@ Columns: NAME, TRUST-STORE, COMMON-NAME, SUBJECT-ALT-NAME
 4 K  I  mario-client-cert  all  mario@example.net   email:mario@example.net
 ```
 
-导出会创建文件 `radius-ca.crt` 和 `cert_export_mario-client-cert.p12`。将其复制到客户端设备，例如通过 [Files](/docs/system-information-and-utilities/files)。
+导出会创建文件 `radius-ca.crt` 和 `cert_export_mario-client-cert.p12`。将其复制到客户端设备，例如通过 [文件](../../system-information-and-utilities/files.md)。
 
 ## 配置 User Manager {#configure-user-manager}
 
@@ -147,7 +143,7 @@ add name=radius mode=dynamic-keys authentication-types=wpa2-eap
 set [find] security-profile=radius
 ```
 
-安全配置文件的默认 `eap-methods` 为 `passthrough`：接入点将 EAP 认证转发到 User Manager。有关其他设置，请参阅[安全配置文件](/docs/wireless/abgn/wireless-interface#security-profiles)。`set [find]` 会将配置文件应用到接入点的每个无线接口；如果其中某些接口必须保留其他配置文件，请改为指定接口名称。`/radius/incoming accept=yes` 允许 User Manager 向接入点发送断开连接和授权更改请求。检查接入点接口是否使用该配置文件：
+安全配置文件的默认 `eap-methods` 为 `passthrough`：接入点将 EAP 认证转发到 User Manager。有关其他设置，请参阅[安全配置文件](../abgn/wireless-interface.md#security-profiles)。`set [find]` 会将配置文件应用到接入点的每个无线接口；如果其中某些接口必须保留其他配置文件，请改为指定接口名称。`/radius/incoming accept=yes` 允许 User Manager 向接入点发送断开连接和授权更改请求。检查接入点接口是否使用该配置文件：
 
 ```ros
 /interface/wireless/print proplist=name,ssid,security-profile

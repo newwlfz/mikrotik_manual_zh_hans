@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/hotspot/user"
 title: "user"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/user
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## ip/hotspot/user
 **类型：** 目录
 
-`/ip/hotspot/user` 菜单列出由路由器自身的 HotSpot 进行认证的用户，并显示其限制和计数器。请参阅 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 指南。
+`/ip/hotspot/user` 菜单列出由路由器自身的 HotSpot 进行认证的用户，并显示其限制和计数器。请参阅 [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">The default entry, `default-trial`. It holds the counters and limits of trial users.</ArgTableRow>

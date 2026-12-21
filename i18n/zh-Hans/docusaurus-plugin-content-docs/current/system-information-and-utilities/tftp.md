@@ -8,18 +8,14 @@ tags:
   - 'ip-addresses'
   - 'settings'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/tftp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 RouterOS 包含一个 TFTP 服务器。简单文件传输协议（TFTP）是一种基于 UDP 的简单文件传输协议，无需认证，网络设备在启动时使用它：IP 电话和接入点通过它获取配置或固件，网络启动的计算机加载引导程序，交换机上传配置备份。该服务器从路由器的存储中提供文件，并在规则允许时接受上传。
 
-只要 `/ip/tftp` 中至少有一条已启用的访问规则，服务器就会运行。每个请求都会按顺序对照规则进行检查：第一条同时匹配客户端地址和所请求文件名的规则决定结果，没有任何规则匹配的请求则被拒绝。要从另一台 TFTP 服务器下载文件，请使用 [`/tool/fetch`](/docs/system-information-and-utilities/fetch) 并指定 `mode=tftp`。
+只要 `/ip/tftp` 中至少有一条已启用的访问规则，服务器就会运行。每个请求都会按顺序对照规则进行检查：第一条同时匹配客户端地址和所请求文件名的规则决定结果，没有任何规则匹配的请求则被拒绝。要从另一台 TFTP 服务器下载文件，请使用 [`/tool/fetch`](./fetch.md) 并指定 `mode=tftp`。
 
-设备通常通过 DHCP 获知 TFTP 服务器和文件名。在 RouterOS DHCP 服务器上，请在 [`/ip/dhcp-server/network`](/docs/cli-reference/ip/dhcp-server/network) 中设置 `next-server`（TFTP 服务器地址）和 `boot-file-name`；需要 DHCP 选项 66 或 150 的设备可从 [DHCP 选项](/docs/network-management/dhcp/server) 获取。
+设备通常通过 DHCP 获知 TFTP 服务器和文件名。在 RouterOS DHCP 服务器上，请在 [`/ip/dhcp-server/network`](../cli-reference/ip/dhcp-server/network.md) 中设置 `next-server`（TFTP 服务器地址）和 `boot-file-name`；需要 DHCP 选项 66 或 150 的设备可从 [DHCP 选项](../network-management/dhcp/server.md) 获取。
 
 :::warning
 TFTP 没有密码：规则 `ip-addresses` 中的每个客户端都能读取该规则 `req-filename` 所匹配的每个文件名，当 `read-only=no` 时还能写入。请将 `ip-addresses` 限制为确实需要该规则的设备，并让 `req-filename` 只匹配你提供的文件名：在提供文件夹或所请求名称的规则中，诸如 `.*` 的模式或空的 `req-filename` 也会匹配指向所提供文件夹之外的文件名。本页示例使用 `[^/.][^/]*`，即不含斜杠且不以点开头的名称。
@@ -27,7 +23,7 @@ TFTP 没有密码：规则 `ip-addresses` 中的每个客户端都能读取该�
 
 ## 向设备提供文件 {#serve-files-to-devices}
 
-创建一个文件夹（此处为 `tftp`），将文件复制到其中（请参阅 [Files](/docs/system-information-and-utilities/files)），然后将其提供给 LAN。将文件夹用作 `real-filename` 时会置于请求名称之前，因此请求 `phone.cfg` 将返回 `tftp/phone.cfg`；该模式接受带可选前导斜杠的名称（某些客户端会这样发送），且不接受子文件夹：
+创建一个文件夹（此处为 `tftp`），将文件复制到其中（请参阅 [文件](./files.md)），然后将其提供给 LAN。将文件夹用作 `real-filename` 时会置于请求名称之前，因此请求 `phone.cfg` 将返回 `tftp/phone.cfg`；该模式接受带可选前导斜杠的名称（某些客户端会这样发送），且不接受子文件夹：
 
 ```ros
 /file/add name=tftp type=directory
@@ -117,7 +113,7 @@ TFTP 没有密码：规则 `ip-addresses` 中的每个客户端都能读取该�
 | No answer | The router has no enabled TFTP rule, or the firewall drops UDP port 69: the default firewall accepts it only from interfaces in the `LAN` interface list. |
 
 :::tip
-如果路由器收到了请求，但客户端在传输过程中超时，请检查块大小：某些嵌入式客户端会请求较大的块大小，之后却无法处理分片的数据包。将客户端的块大小设置为路径上最小 MTU 减去 32 字节（20 字节用于 IP 头部、8 字节用于 UDP、4 字节用于 TFTP），如果网络使用 IP 选项则需更小：对于 1500 字节的 MTU，该值为 1468 字节。在路由器上，将 `max-block-size` 设置为其提供的下一个较低值，例如 `/ip/tftp/settings/set max-block-size=1454`，或 `512`（也适用于 IPv6 和隧道）。较小的块大小会降低单次传输可承载的最大文件；详情请参阅[大文件](/docs/system-information-and-utilities/tftp#large-files)。
+如果路由器收到了请求，但客户端在传输过程中超时，请检查块大小：某些嵌入式客户端会请求较大的块大小，之后却无法处理分片的数据包。将客户端的块大小设置为路径上最小 MTU 减去 32 字节（20 字节用于 IP 头部、8 字节用于 UDP、4 字节用于 TFTP），如果网络使用 IP 选项则需更小：对于 1500 字节的 MTU，该值为 1468 字节。在路由器上，将 `max-block-size` 设置为其提供的下一个较低值，例如 `/ip/tftp/settings/set max-block-size=1454`，或 `512`（也适用于 IPv6 和隧道）。较小的块大小会降低单次传输可承载的最大文件；详情请参阅[大文件](./tftp.md#large-files)。
 :::
 
 ## 规则如何匹配 {#how-rules-match}
@@ -160,4 +156,4 @@ TFTP 使用 16 位对传输的数据块进行编号，因此一次传输会在 6
 /ip/tftp/set [find real-filename=tftp] allow-rollover=yes
 ```
 
-有关所有属性，请参阅 CLI 参考中的 [`/ip/tftp`](/docs/system-information-and-utilities/tftp) 和 [`/ip/tftp/settings`](/docs/cli-reference/ip/tftp/settings)。
+有关所有属性，请参阅 CLI 参考中的 [`/ip/tftp`](./tftp.md) 和 [`/ip/tftp/settings`](../cli-reference/ip/tftp/settings.md)。

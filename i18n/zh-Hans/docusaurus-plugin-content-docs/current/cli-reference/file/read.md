@@ -3,10 +3,7 @@ sidebar_key: "cli-reference/file/read"
 sidebar_position: 3
 title: "read"
 source: https://manual.mikrotik.com/docs/cli-reference/file/read
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +11,7 @@ translation_model: "subq-savant-1.4-free"
 ## file/read
 **类型：** 命令
 
-读取文件内容的一部分，并将其以字符串形式通过 `data` 返回。该功能适用于任意大小的文件，`contents` 属性则限制为略低于 60 KiB。参阅 [文件](/docs/system-information-and-utilities/files#read-file-contents) 指南。
+读取文件内容的一部分，并将其以字符串形式通过 `data` 返回。该功能适用于任意大小的文件，`contents` 属性则限制为略低于 60 KiB。参阅 [文件](../../system-information-and-utilities/files.md#read-file-contents) 指南。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="file" typ="file">Name of the file to read.</ArgTableRow>

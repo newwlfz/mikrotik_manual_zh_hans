@@ -7,11 +7,7 @@ tags:
   - 'queue-types'
   - 'qos'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "队列类型"
 ---
 
@@ -19,23 +15,23 @@ sidebar_label: "队列类型"
 
 队列类型位于 `/queue/type`。只有在队列使用某个队列类型后，该队列类型才会处理流量。有三个位置使用队列类型：
 
-- [简单队列](/docs/firewall-and-quality-of-service/queues/simple-queue)：`queue` 属性接受两个类型，分别用于上传和下载。
-- [队列树](/docs/firewall-and-quality-of-service/queues/queue-tree)：`queue` 属性接受一个类型。
-- [接口队列](/docs/firewall-and-quality-of-service/queues#interface-queue)：`/queue/interface` 的 `queue` 属性为接口发送的数据包接受一个类型。
+- [简单队列](./simple-queue.md)：`queue` 属性接受两个类型，分别用于上传和下载。
+- [队列树](./queue-tree.md)：`queue` 属性接受一个类型。
+- [接口队列](../queues.md#interface-queue)：`/queue/interface` 的 `queue` 属性为接口发送的数据包接受一个类型。
 
 ## Kinds
 
 | 类型 | 数据包排队方式 | 页面 |
 | :-- | :-- | :-- |
-| `pfifo`、`bfifo` | 单个队列，先进先出。大小以数据包或字节为单位。 | [FIFO 队列类型](/docs/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo) |
-| `mq-pfifo` | 为接口的每个发送队列分配一个 `pfifo` 队列。 | [FIFO 队列类型](/docs/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo) |
-| `none` | 无软件队列。 | [FIFO 队列类型](/docs/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo) |
-| `red` | 单个队列，在队列满之前随机丢弃数据包。 | [RED](/docs/firewall-and-quality-of-service/queues/queue-types/red) |
-| `sfq` | 每个流一个独立队列。各流轮流发送。 | [SFQ](/docs/firewall-and-quality-of-service/queues/queue-types/sfq) |
-| `pcq` | 为每个地址或端口分配独立队列和独立限速。 | [PCQ](/docs/firewall-and-quality-of-service/queues/queue-types/pcq) |
-| `codel` | 单个队列，在数据包等待过久时将其丢弃。 | [CoDel 和 FQ-CoDel](/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel) |
-| `fq-codel` | 每个流一个独立的 CoDel 队列。 | [CoDel 和 FQ-CoDel](/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel) |
-| `cake` | 每个流和每个主机一个独立队列，并带有各自的整形器。 | [CAKE](/docs/firewall-and-quality-of-service/queues/queue-types/cake) |
+| `pfifo`、`bfifo` | 单个队列，先进先出。大小以数据包或字节为单位。 | [FIFO 队列类型](./queue-types/pfifo-bfifo.md) |
+| `mq-pfifo` | 为接口的每个发送队列分配一个 `pfifo` 队列。 | [FIFO 队列类型](./queue-types/pfifo-bfifo.md) |
+| `none` | 无软件队列。 | [FIFO 队列类型](./queue-types/pfifo-bfifo.md) |
+| `red` | 单个队列，在队列满之前随机丢弃数据包。 | [RED](./queue-types/red.md) |
+| `sfq` | 每个流一个独立队列。各流轮流发送。 | [SFQ](./queue-types/sfq.md) |
+| `pcq` | 为每个地址或端口分配独立队列和独立限速。 | [PCQ](./queue-types/pcq.md) |
+| `codel` | 单个队列，在数据包等待过久时将其丢弃。 | [CoDel 和 FQ-CoDel](./queue-types/codel-fq-codel.md) |
+| `fq-codel` | 每个流一个独立的 CoDel 队列。 | [CoDel 和 FQ-CoDel](./queue-types/codel-fq-codel.md) |
+| `cake` | 每个流和每个主机一个独立队列，并带有各自的整形器。 | [CAKE](./queue-types/cake.md) |
 
 ## 默认队列类型 {#default-queue-types}
 
@@ -80,7 +76,7 @@ Flags: * - DEFAULT
 
 本示例使用默认设置创建一个 FQ-CoDel 队列类型，并将其用于简单队列的两个方向。
 
-简单队列不会限制经 FastTrack 处理的连接，而默认配置中包含一条针对已建立连接的 FastTrack 规则。示例的前两行禁用该规则。关于使流量脱离 FastTrack 的其他方法，请参阅 [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue)。
+简单队列不会限制经 FastTrack 处理的连接，而默认配置中包含一条针对已建立连接的 FastTrack 规则。示例的前两行禁用该规则。关于使流量脱离 FastTrack 的其他方法，请参阅 [简单队列](./simple-queue.md)。
 
 ```ros
 /ip/firewall/filter
@@ -113,7 +109,7 @@ FIFO 队列的延迟由其大小决定：在 20 Mbps 下，50 个 1500 字节的
 
 当路由器通过 NAT 转换设备地址时，PCQ 仍按设备的地址进行分类。设置 `cake-nat=yes` 后，CAKE 也是如此。
 
-各队列类型的属性请参阅 [`/queue/type` CLI 参考](/docs/cli-reference/queue/type)。
+各队列类型的属性请参阅 [`/queue/type` CLI 参考](../../cli-reference/queue/type.md)。
 
 ## 相关主题 {#related-topics}
 

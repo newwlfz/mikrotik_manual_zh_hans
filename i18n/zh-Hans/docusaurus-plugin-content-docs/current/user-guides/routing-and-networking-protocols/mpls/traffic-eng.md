@@ -8,11 +8,7 @@ tags:
   - 'reoptimization'
   - 'explicit-route'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "流量工程"
 ---
 
@@ -26,28 +22,28 @@ sidebar_label: "流量工程"
 隧道不是接口，路由不能将其用作网关：发往隧道 `to-address` 的 IP 流量仍保留 IGP 路径的
 LDP 标签。
 
-配置位于 [`/mpls/traffic-eng`](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng)：
+配置位于 [`/mpls/traffic-eng`](./traffic-eng.md)：
 
-- [`interface`](/docs/cli-reference/mpls/traffic-eng/interface)：运行 RSVP-TE 的链路，以及其可预留带宽和
+- [`interface`](../../../cli-reference/mpls/traffic-eng/interface.md)：运行 RSVP-TE 的链路，以及其可预留带宽和
   TE 度量值。
-- [`path`](/docs/cli-reference/mpls/traffic-eng/path)：动态（CSPF）路径或显式跳列表。
-- [`tunnel`](/docs/cli-reference/mpls/traffic-eng/tunnel)：头端路由器上的隧道，包含其目的地址、
+- [`path`](../../../cli-reference/mpls/traffic-eng/path.md)：动态（CSPF）路径或显式跳列表。
+- [`tunnel`](../../../cli-reference/mpls/traffic-eng/tunnel.md)：头端路由器上的隧道，包含其目的地址、
   带宽、主路径和备用路径。
-- [`flow`](/docs/cli-reference/mpls/traffic-eng/flow)：经过、起始或终止于
+- [`flow`](../../../cli-reference/mpls/traffic-eng/flow.md)：经过、起始或终止于
   该路由器的 RSVP 会话。
 
 带宽设置（例如 TE 接口或隧道的 `bandwidth`）以比特每秒为单位。
 
 ## 前提条件 {#prerequisites}
 
-- 具有环回地址和 IGP 的 MPLS 网络，参见 [LDP 示例](/docs/user-guides/routing-and-networking-protocols/mpls/ldp)。
+- 具有环回地址和 IGP 的 MPLS 网络，参见 [LDP 示例](./ldp.md)。
 - 对于 CSPF，OSPF 在一个区域内泛洪 TE 信息：在每台路由器的 OSPF 实例上设置 `mpls-te-area`（区域 ID）和 `mpls-te-address`
   （环回地址）。
 - 在每台路由器上，为隧道可使用的每条链路配置 TE 接口。
 
 ## 示例设置 {#example-setup}
 
-该示例在 [LDP 示例](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) 的基础上添加了 R1 与 R4 之间的链路，使四台路由器形成一个环。R2 是通往 R4 的隧道的头端。从 R2 到 R4 有两条路径：经由 R3 和经由 R1。R1 与 R4 之间链路的 TE 度量为 20，因此 CSPF 优先选择经由 R3 的路径。
+该示例在 [LDP 示例](./ldp.md) 的基础上添加了 R1 与 R4 之间的链路，使四台路由器形成一个环。R2 是通往 R4 的隧道的头端。从 R2 到 R4 有两条路径：经由 R3 和经由 R1。R1 与 R4 之间链路的 TE 度量为 20，因此 CSPF 优先选择经由 R3 的路径。
 
 ```mermaid
 graph LR
@@ -182,7 +178,7 @@ Columns: VRF, SESSION, SENDER, BW
 
 ### 隧道上的 VPLS {#vpls-over-the-tunnel}
 
-[VPLS 示例](/docs/user-guides/routing-and-networking-protocols/mpls/vpls) 有一条从 R2 到 R4、由 LDP 信令建立的伪线 `b-r4`。隧道启用后，该伪线会使用该隧道：`te-tunnel` 显示该隧道，传输标签就是该隧道的标签。
+[VPLS 示例](./vpls.md) 有一条从 R2 到 R4、由 LDP 信令建立的伪线 `b-r4`。隧道启用后，该伪线会使用该隧道：`te-tunnel` 显示该隧道，传输标签就是该隧道的标签。
 
 ```text
 [admin@MikroTik] > /interface/vpls/monitor b-r4 once
@@ -243,4 +239,4 @@ Flags: F - FORWARDING
 /mpls/traffic-eng/tunnel/reoptimize
 ```
 
-所有 TE 参数均已在 [流量工程 CLI 参考](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng) 中说明。
+所有 TE 参数均已在 [流量工程 CLI 参考](./traffic-eng.md) 中说明。

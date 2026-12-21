@@ -2,7 +2,10 @@
 title: "NetMetal ac²"
 slug: /netmetal-ac
 source: https://manual.mikrotik.com/hardware/netmetal-ac
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 ![NetMetal ac²](/img/0d9b97cbb07a1832.webp)

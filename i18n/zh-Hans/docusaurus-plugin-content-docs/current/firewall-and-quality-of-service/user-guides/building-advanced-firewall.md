@@ -6,23 +6,19 @@ description: "本页指导如何在 MikroTik RouterOS 上构建高级防火墙�
 tags:
   - 'firewall'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "构建高级防火墙"
 ---
 
 本示例为将本地网络连接到 Internet 的路由器构建完整的防火墙。它尽可能多地使用防火墙功能，以展示这些功能如何协同工作：接口列表、地址列表、连接状态、FastTrack、NAT、用户自定义链和 RAW 规则，同时适用于 IPv4 和 IPv6。
 
-大部分过滤在 [RAW](/docs/firewall-and-quality-of-service/firewall/raw) 表中完成，位于连接跟踪之前。[filter](/docs/firewall-and-quality-of-service/firewall/filter) 表只有一组基本规则：接受 established、related 和 untracked 连接，并丢弃所有不是来自 LAN 的其他流量。
+大部分过滤在 [RAW](../firewall/raw.md) 表中完成，位于连接跟踪之前。[filter](../firewall/filter.md) 表只有一组基本规则：接受 established、related 和 untracked 连接，并丢弃所有不是来自 LAN 的其他流量。
 
 ## 开始之前 {#before-you-start}
 
 - 该示例是一套完整的规则集，适用于没有任何防火墙规则的路由器。默认配置已有自己的防火墙规则，承担其中一部分相同作用。在这类路由器上，本示例中的规则会替代默认过滤规则、NAT 规则和 IPv6 防火墙规则；在默认规则之后添加的规则属于重复规则。
 - 示例中的 LAN 网络是接口 `bridge` 上的 192.168.88.0/24，WAN 接口是 `ether1`。有两条 RAW 规则包含该 LAN 网络。添加这些规则前，将其替换为你的网络：规则“drop local if not from default IP range”会丢弃 LAN 设备使用其他地址发送的所有内容，包括你自己的会话。
-- 从 LAN 网络中的设备添加这些规则，并使用 [Safe Mode](/docs/management-tools/console#safe-mode)。这些规则不接受来自 WAN 侧的管理访问。
+- 从 LAN 网络中的设备添加这些规则，并使用 [Safe Mode](../../management-tools/console.md#safe-mode)。这些规则不接受来自 WAN 侧的管理访问。
 - 每个接口都必须位于 `WAN` 或 `LAN` 列表中。最后一条 RAW 规则会丢弃到达既不在 `WAN` 也不在 `LAN` 列表中的接口的所有数据包，例如之后添加的 PPPoE 客户端、VPN 或 VLAN 接口。
 - 按页面顺序添加各块，先添加某节的地址列表，再添加该节的规则。使用空地址列表的规则在添加时不会报错。
 - 仅当路由器使用 IPv6 时，才需要这些 IPv6 块。
@@ -176,11 +172,11 @@ add chain=forward action=drop in-interface-list=!LAN \
 
 注意 IPv4 转发链中的 IPsec 策略匹配规则。IPsec 流量不得进行 FastTrack。因此，在 FastTrack 规则之前放置一条已禁用的规则，用于接受与 IPsec 策略匹配的流量。当路由器使用 IPsec 隧道时，启用该规则。此示例的 IPv6 规则不使用 FastTrack，因此不需要此规则。
 
-使 IPsec 流量避开 FastTrack 的另一种方法是使用 RAW 规则，详情请参阅 [IPsec](/docs/virtual-private-networks/ipsec)。
+使 IPsec 流量避开 FastTrack 的另一种方法是使用 RAW 规则，详情请参阅 [IPsec](../../virtual-private-networks/ipsec.md)。
 
 ## 伪装本地网络 {#masquerade-the-local-network}
 
-本地网络中的设备需要通过源 NAT 才能访问 Internet。该示例使用 `masquerade`，它适用于 WAN 地址会发生变化的情况。关于 `masquerade` 和 `src-nat` 的区别，请参阅 [NAT](/docs/firewall-and-quality-of-service/firewall/nat)。
+本地网络中的设备需要通过源 NAT 才能访问 Internet。该示例使用 `masquerade`，它适用于 WAN 地址会发生变化的情况。关于 `masquerade` 和 `src-nat` 的区别，请参阅 [NAT](../firewall/nat.md)。
 
 ```ros
 /ip/firewall/nat

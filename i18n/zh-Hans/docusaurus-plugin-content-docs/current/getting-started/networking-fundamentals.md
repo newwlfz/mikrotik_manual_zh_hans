@@ -9,19 +9,18 @@ tags:
   - 'ip'
   - 'ipv4'
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
 pagination_prev: null
-translated_at: "2026-12-21T10:01:56.280Z"
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "网络基础"
 ---
 
 计算机网络由许多协同工作的组件和协议构成。本页说明手册其余部分所依赖的基础知识：网络各层如何组合、以太网和 IPv4 如何为设备编址、ARP 如何连接两者，以及 TCP 如何可靠地传输数据。IPv6 基础知识位于单独的页面：
 
-- [IPv6 地址](/docs/getting-started/networking-fundamentals/ipv6-addresses)：地址类型、表示法、链路本地地址和 EUI-64 地址。
-- [IPv6 邻居发现](/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery)：路由器通告和无状态地址自动配置。
+- [IPv6 地址](./networking-fundamentals/ipv6-addresses.md)：地址类型、表示法、链路本地地址和 EUI-64 地址。
+- [IPv6 邻居发现](./networking-fundamentals/ipv6-neighbor-discovery.md)：路由器通告和无状态地址自动配置。
 
 ## 网络模型 {#network-models}
 
@@ -148,7 +147,7 @@ IPv4 地址有四个字节，分为四个 8 位字段，称为八位组。每个
 
 #### 地址配置 {#address-configuration}
 
-在 [`/ip/address`](/docs/cli-reference/ip/address) 中添加 IPv4 地址，子网掩码写在斜杠之后。以下命令为本地网络的网桥分配网络 `192.168.88.0/24` 中的地址 `192.168.88.1`：
+在 [`/ip/address`](../cli-reference/ip/address.md) 中添加 IPv4 地址，子网掩码写在斜杠之后。以下命令为本地网络的网桥分配网络 `192.168.88.0/24` 中的地址 `192.168.88.1`：
 
 ```ros
 /ip/address/add address=192.168.88.1/24 interface=bridge1
@@ -191,7 +190,7 @@ DAc 172.16.1.1/32  ether2   main                  0
 
 IP 数据包使用 IP 地址进行寻址，但在以太网中，承载数据包的帧是按 MAC 地址投递的。发送方必须查明目标 IP 地址对应哪个 MAC 地址。
 
-这正是**地址解析协议（ARP）**的职责所在：它将主机的 **IPv4** 地址映射为其硬件（MAC）地址。ARP 的定义见 [RFC 826](https://tools.ietf.org/html/rfc826)。IPv6 不使用 ARP，它改用组播[邻居发现](/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery)消息来解析地址。
+这正是**地址解析协议（ARP）**的职责所在：它将主机的 **IPv4** 地址映射为其硬件（MAC）地址。ARP 的定义见 [RFC 826](https://tools.ietf.org/html/rfc826)。IPv6 不使用 ARP，它改用组播[邻居发现](./networking-fundamentals/ipv6-neighbor-discovery.md)消息来解析地址。
 
 每台网络设备都维护一张记录其使用的 ARP 表项的表。默认情况下，该表是动态构建的。为提高网络安全性，可以改为使用静态表项来构建其中的部分或全部内容。
 
@@ -229,7 +228,7 @@ sequenceDiagram
 /ip/address/add address=192.168.99.3/24 interface=ether2
 ```
 
-在 **Host A** 上，启动 [数据包嗅探器](/docs/cli-reference/tool/sniffer)（它将数据包保存到文件），对 **Host C** 执行一次 ping，然后停止嗅探器：
+在 **Host A** 上，启动 [数据包嗅探器](../cli-reference/tool/sniffer.md)（它将数据包保存到文件），对 **Host C** 执行一次 ping，然后停止嗅探器：
 
 ```ros
 /tool/sniffer/set file-name=arp.pcap filter-interface=ether2
@@ -251,7 +250,7 @@ sequenceDiagram
 - **Host C** 回复 `192.168.99.3` 位于其 MAC 地址。
 - 两台主机将彼此添加到各自的 **ARP** 表中，随后即可发送 ICMP（ping）数据包。
 
-两台主机的 ARP 表（[`/ip/arp/print`](/docs/cli-reference/ip/arp)）现在都保存有另一台主机的条目：
+两台主机的 ARP 表（[`/ip/arp/print`](../cli-reference/ip/arp.md)）现在都保存有另一台主机的条目：
 
 ```ros
 [admin@HostA] > /ip/arp/print where interface=ether2
@@ -381,14 +380,14 @@ Columns: ADDRESS, MAC-ADDRESS, INTERFACE, VRF, STATUS
 
 ### 免费 ARP {#gratuitous-arp}
 
-RouterOS 可以使用 [`/tool/traffic-generator/inject`](/docs/cli-reference/tool/traffic-generator/inject) 工具生成免费 ARP 请求。以下示例发送一个免费 ARP 请求，用于更新远程设备上的 ARP 表：
+RouterOS 可以使用 [`/tool/traffic-generator/inject`](../cli-reference/tool/traffic-generator/inject.md) 工具生成免费 ARP 请求。以下示例发送一个免费 ARP 请求，用于更新远程设备上的 ARP 表：
 
 ```ros
 /tool/traffic-generator/inject interface=ether2 \
 data="ffffffffffff4c5e0c14ef78080600010800060400014c5e0c14ef780a057a01ffffffffffff0a057a01000000000000000000000000000000000000"
 ```
 
-将 MAC 地址（`4c5e0c14ef78`）和 IP 地址（`0a057a01`）替换为需要更新 ARP 表的设备的地址，将 `ether2` 替换为发送请求的接口。接收方设备必须支持免费 ARP 请求。流量生成器需要使用 [Device-mode](/docs/system-information-and-utilities/device-mode) 的 `traffic-gen` 功能。
+将 MAC 地址（`4c5e0c14ef78`）和 IP 地址（`0a057a01`）替换为需要更新 ARP 表的设备的地址，将 `ether2` 替换为发送请求的接口。接收方设备必须支持免费 ARP 请求。流量生成器需要使用 [Device-mode](../system-information-and-utilities/device-mode.md) 的 `traffic-gen` 功能。
 
 ## 传输层 {#transport-layer}
 
@@ -475,4 +474,4 @@ Note right of HostB: Closed
 
 - [RFC 6890](https://tools.ietf.org/html/rfc6890)：所有特殊用途的 IPv4 和 IPv6 地址范围。
 - [RFC 3069](https://tools.ietf.org/html/rfc3069)：VLAN 聚合。
-- CLI 参考：[`/ip/address`](/docs/cli-reference/ip/address)、[`/ip/arp`](/docs/cli-reference/ip/arp)、[`/interface/ethernet`](/docs/cli-reference/interface/ethernet)、[`/tool/sniffer`](/docs/cli-reference/tool/sniffer)。
+- CLI 参考：[`/ip/address`](../cli-reference/ip/address.md)、[`/ip/arp`](../cli-reference/ip/arp.md)、[`/interface/ethernet`](../cli-reference/interface/ethernet.md)、[`/tool/sniffer`](../cli-reference/tool/sniffer.md)。

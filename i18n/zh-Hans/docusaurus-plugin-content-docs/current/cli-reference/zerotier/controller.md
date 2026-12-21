@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/zerotier/controller"
 title: "controller"
 source: https://manual.mikrotik.com/docs/cli-reference/zerotier/controller
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:18:38.219Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 **包：** zerotier
 **类型：** 目录
 
-由路由器自身的 ZeroTier 控制器托管的网络。配置示例请参阅 [在 hAP ax³ 上自托管 ZeroTier 控制器](/docs/virtual-private-networks/zerotier-controller)。
+由路由器自身的 ZeroTier 控制器托管的网络。配置示例请参阅 [在 hAP ax³ 上自托管 ZeroTier 控制器](../../virtual-private-networks/zerotier-controller.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

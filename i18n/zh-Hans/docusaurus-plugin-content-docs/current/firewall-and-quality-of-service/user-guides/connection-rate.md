@@ -7,11 +7,7 @@ tags:
   - 'firewall'
   - 'traffic-management'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/connection-rate
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "连接速率"
 ---
 
@@ -19,7 +15,7 @@ sidebar_label: "连接速率"
 
 ## 工作原理 {#how-it-works}
 
-[连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking)表中的每条记录表示双向通信。每当数据包与某条记录关联时，该数据包的大小（包括 IP 头部）会被累加到该记录的字节计数器中。`connection-bytes` 匹配器比较的就是这个计数器，因此它包含上传和下载两个方向。
+[连接跟踪](../connection-tracking.md)表中的每条记录表示双向通信。每当数据包与某条记录关联时，该数据包的大小（包括 IP 头部）会被累加到该记录的字节计数器中。`connection-bytes` 匹配器比较的就是这个计数器，因此它包含上传和下载两个方向。
 
 `connection-rate` 匹配器比较连接当前的速率，单位为比特每秒。它是两个方向合计的速率。连接表在 `/ip/firewall/connection/print detail` 中分别以 `orig-rate` 和 `repl-rate` 显示每个方向的速率。
 
@@ -55,7 +51,7 @@ add chain=forward action=passthrough protocol=udp \
 本示例假设到 ISP 的上传和下载连接均为 6 Mbit/s。对于其他连接，请将 `upload` 和 `download` 队列的 `max-limit` 设置为该速率，并确保每个方向的两个 `limit-at` 值之和不超过 `max-limit`。这些规则标记 IPv4 流量。与默认配置一样，`ether1` 是 WAN 接口，`bridge` 是 LAN 接口。
 
 :::warning
-本示例的队列通过数据包标记（packet marks）选择流量。Mangle 规则不处理经 FastTrack 处理的数据包，而默认配置会对已建立的连接启用 FastTrack。本示例会标记每个转发的连接，因此请先禁用 FastTrack 规则，参见[开始之前：FastTrack](/docs/firewall-and-quality-of-service/queues/simple-queue#before-you-start-fasttrack)。
+本示例的队列通过数据包标记（packet marks）选择流量。Mangle 规则不处理经 FastTrack 处理的数据包，而默认配置会对已建立的连接启用 FastTrack。本示例会标记每个转发的连接，因此请先禁用 FastTrack 规则，参见[开始之前：FastTrack](../queues/simple-queue.md#before-you-start-fasttrack)。
 :::
 
 ### 标记连接和数据包 {#mark-the-connections-and-packets}
@@ -86,7 +82,7 @@ add chain=forward action=mark-packet new-packet-mark=other_traffic \
 
 ### 对流量进行队列调度 {#queue-the-traffic}
 
-队列树附加到接口上。`other` 队列具有更高的优先级，保证速率为 4 Mbit/s；`heavy` 队列的保证速率为 2 Mbit/s。有关 `limit-at`、`max-limit` 和 `priority` 的说明，请参阅 [HTB](/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket)。
+队列树附加到接口上。`other` 队列具有更高的优先级，保证速率为 4 Mbit/s；`heavy` 队列的保证速率为 2 Mbit/s。有关 `limit-at`、`max-limit` 和 `priority` 的说明，请参阅 [HTB](../queues/htb-hierarchical-token-bucket.md)。
 
 ```ros
 /queue/tree
@@ -102,7 +98,7 @@ add name=heavy_download parent=download packet-mark=heavy_traffic \
     limit-at=2M max-limit=6M priority=8
 ```
 
-如果路由器有多个 WAN 接口或多个 LAN 接口，请为上传和下载流量设置不同的数据包标记，并将队列附加到 `parent=global`，详情请参阅 [Queue tree](/docs/firewall-and-quality-of-service/queues/queue-tree)。
+如果路由器有多个 WAN 接口或多个 LAN 接口，请为上传和下载流量设置不同的数据包标记，并将队列附加到 `parent=global`，详情请参阅 [队列树](../queues/queue-tree.md)。
 
 ### 检查是否正常工作 {#check-that-it-works}
 

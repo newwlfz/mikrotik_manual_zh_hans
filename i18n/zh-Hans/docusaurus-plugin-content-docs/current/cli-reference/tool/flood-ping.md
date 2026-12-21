@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/flood-ping"
 sidebar_position: 8
 title: "flood-ping"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/flood-ping
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T00:52:40.029Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "tm"
 **条件：** !smips
 **类型：** 命令
 
-向一个主机发送一系列 ICMP echo 请求，仅显示总数。在 SMIPS 设备上不可用。需要 `traffic-gen` device-mode 功能；缺少该功能时，命令将报错 `failure: not allowed by device-mode`。示例请参阅 [Flood Ping](/docs/cli-reference/tool/flood-ping)。
+向一个主机发送一系列 ICMP echo 请求，仅显示总数。在 SMIPS 设备上不可用。需要 `traffic-gen` device-mode 功能；缺少该功能时，命令将报错 `failure: not allowed by device-mode`。示例请参阅 [Flood Ping](./flood-ping.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="alt { ipv6: ip6Addr

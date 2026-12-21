@@ -6,24 +6,20 @@ description: "为没有默认配置的 MikroTik 路由器设置本地网络：�
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/getting-started/manual-network-setup
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "手动网络设置（无默认配置）"
 ---
 
-大多数 MikroTik 路由器出厂时都带有[默认配置](/docs/getting-started/configuration-management/default-configurations)，其中已包含网桥、LAN IP 地址、DHCP Server 和基本防火墙。如果保留默认配置，请跳过本页。
+大多数 MikroTik 路由器出厂时都带有[默认配置](./configuration-management/default-configurations.md)，其中已包含网桥、LAN IP 地址、DHCP Server 和基本防火墙。如果保留默认配置，请跳过本页。
 
-仅在设备**没有默认配置**，或已将其重置为干净状态时，才需执行以下步骤。完成后，计算机将从路由器获取 IP 地址，随后可继续参阅[首次配置](/docs/getting-started/first-time-configuration)中的互联网连接部分。
+仅在设备**没有默认配置**，或已将其重置为干净状态时，才需执行以下步骤。完成后，计算机将从路由器获取 IP 地址，随后可继续参阅[首次配置](./first-time-configuration.md)中的互联网连接部分。
 
 ## 从空白配置开始 {#start-from-a-clean-configuration}
 
 1. 保持网线未插：路由器此时还没有防火墙。稍后再将网线接入 **ether1** 端口。
 2. 将计算机连接到其他任意 **Ethernet** 端口。
-3. 打开 WinBox，通过邻居发现找到路由器。详情请参阅 [WinBox](/docs/management-tools/winbox) 页面。
-4. 选择路由器的 MAC 地址，然后选择 **Connect**。以 `admin` 登录，密码为设备标签上的密码，详见 [Default Configuration Passwords](/docs/getting-started/configuration-management/default-configuration-passwords)。
+3. 打开 WinBox，通过邻居发现找到路由器。详情请参阅 [WinBox](../management-tools/winbox.md) 页面。
+4. 选择路由器的 MAC 地址，然后选择 **Connect**。以 `admin` 登录，密码为设备标签上的密码，详见 [默认配置密码](./configuration-management/default-configuration-passwords.md)。
 
 如果路由器已有配置，请使用以下命令从完全干净的配置开始：
 
@@ -112,12 +108,12 @@ Select lease time
 lease time: 1800s
 ```
 
-在 `dns servers` 处，setup 会建议路由器当时使用的 DNS 服务器。将该字段留空：DHCP 服务器随后会把路由器本身从 [DNS](/docs/network-management/dns) 设置中使用的 DNS 服务器提供给客户端。设置好互联网连接后，这些通常就是 ISP 的 DNS 服务器。
+在 `dns servers` 处，setup 会建议路由器当时使用的 DNS 服务器。将该字段留空：DHCP 服务器随后会把路由器本身从 [DNS](../network-management/dns.md) 设置中使用的 DNS 服务器提供给客户端。设置好互联网连接后，这些通常就是 ISP 的 DNS 服务器。
 
 </TabItem>
 <TabItem value="winbox" label="WinBox / WebFig">
 
-DHCP 服务器设置也可在 [WinBox](/docs/management-tools/winbox) 和 [WebFig](/docs/management-tools/webfig) 中进行：
+DHCP 服务器设置也可在 [WinBox](../management-tools/winbox.md) 和 [WebFig](../management-tools/webfig.md) 中进行：
 
 - 打开 **IP > DHCP Server**，在 **DHCP** 选项卡中。
 - 选择 <kbd>**DHCP Setup**</kbd> 打开设置对话框。
@@ -144,4 +140,4 @@ Columns: ADDRESS, MAC-ADDRESS
 
 关闭 WinBox，然后再次通过路由器的 IP 地址 **`192.168.88.1`** 连接到路由器。
 
-当 IP 连接正常后，继续执行 [配置互联网连接](/docs/getting-started/first-time-configuration#configuring-the-internet-connection-wan) 以及首次配置的其余部分。路由器目前尚未设置防火墙：在将网线连接到 `ether1` 之前，请按照 [保护路由器安全](/docs/getting-started/securing-your-router) 中的说明进行设置。
+当 IP 连接正常后，继续执行 [配置互联网连接](./first-time-configuration.md#configuring-the-internet-connection-wan) 以及首次配置的其余部分。路由器目前尚未设置防火墙：在将网线连接到 `ether1` 之前，请按照 [保护路由器安全](./securing-your-router.md) 中的说明进行设置。

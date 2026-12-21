@@ -7,11 +7,7 @@ tags:
   - 'chr'
   - 'vultr'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/vultr
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CHR：Vultr 安装"
 ---
 
@@ -79,4 +75,4 @@ Vultr 拥有超过[二十多个数据中心位置](https://www.vultr.com/feature
 
 8. 输入在步骤 5 中设置的密码。
 
-基本安装已完成。请[保护路由器](/docs/getting-started/securing-your-router)，并参阅[首次配置](/docs/getting-started/first-time-configuration)以完成生产环境配置。Vultr 还提供 [VPC 网络](https://docs.vultr.com/products/network/vpc-networks)和[防火墙组](https://docs.vultr.com/products/network/firewall-groups)。
+基本安装已完成。请[保护路由器](../../../securing-your-router.md)，并参阅[首次配置](../../../first-time-configuration.md)以完成生产环境配置。Vultr 还提供 [VPC 网络](https://docs.vultr.com/products/network/vpc-networks)和[防火墙组](https://docs.vultr.com/products/network/firewall-groups)。

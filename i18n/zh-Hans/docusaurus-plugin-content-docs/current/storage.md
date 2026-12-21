@@ -7,11 +7,7 @@ tags:
   - 'filesystems'
   - 'smb'
 source: https://manual.mikrotik.com/docs/storage
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "存储"
 ---
 
@@ -26,4 +22,4 @@ sidebar_label: "存储"
 
 **Storage package**（在 `/system/package/print` 下显示为 `rose-storage`）为 RouterOS 增加数据中心功能：基于 S.M.A.R.T. 的磁盘监控、Btrfs 和 XFS 文件系统、RAID、加密磁盘、文件同步（`/file/sync`）、iSCSI、NVMe over TCP 和 NFS。该软件包适用于 **arm、arm64、x86** 和 **tile** 平台。
 
-SMB 服务器和客户端、SSHFS 以及 DLNA 媒体服务器属于基础系统的一部分，无需 Storage package——请参阅 [SMB](/docs/storage/smb)、[SSHFS](/docs/storage/sshfs) 和 [DLNA Media Server](/docs/storage/dlna) 页面。
+SMB 服务器和客户端、SSHFS 以及 DLNA 媒体服务器属于基础系统的一部分，无需 Storage package——请参阅 [SMB](./storage/smb.md)、[SSHFS](./storage/sshfs.md) 和 [DLNA 媒体服务器](./storage/dlna.md) 页面。

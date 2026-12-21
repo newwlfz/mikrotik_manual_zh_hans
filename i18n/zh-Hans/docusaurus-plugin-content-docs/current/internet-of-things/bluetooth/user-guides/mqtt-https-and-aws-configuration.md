@@ -4,11 +4,7 @@ sidebar_position: 6
 title: "MQTT/HTTPS 和 AWS 配置"
 description: "使用基于 HTTPS 的 MQTT 将 MikroTik 蓝牙标签数据转发到 Amazon AWS，涵盖 AWS 账户设置、证书和消息代理配置。"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "MQTT/HTTPS 和 AWS 配置"
 ---
 
@@ -16,7 +12,7 @@ sidebar_label: "MQTT/HTTPS 和 AWS 配置"
 
 可用于监控 Bluetooth 标签广播信息的选项之一是云系统，例如 AWS（Amazon WEB Services）。本文将展示如何配置 AWS 和 RouterOS，以使用 MQTT 和 HTTPS 协议发布数据。在此场景中，RouterOS 将充当网关，并将 BLEtag 广播的数据发布到云（AWS）。在此场景中，AWS 将充当 MQTT 代理和 MQTT 订阅者（服务器，数据将在其中发布/显示）。
 
-在进行设置之前，需要先在 AWS 系统中创建账户。具体方法请参阅 [创建并激活 AWS 账户](https://repost.aws/knowledge-center/create-and-activate-aws-account)。
+在继续设置之前，需要在 AWS 系统中创建账户。具体操作方法请参阅[创建并激活 AWS 账户](https://repost.aws/knowledge-center/create-and-activate-aws-account)。
 
 创建账户后，请确保支付卡已在 **Your_Username>My account** 下通过验证，否则账户将无法激活。
 
@@ -302,7 +298,7 @@ sidebar_label: "MQTT/HTTPS 和 AWS 配置"
 
 ### 使用脚本发送 HTTPS POST {#https-post-with-a-script}
 
-另一种可用于将数据从网关发送到云的协议是 HTTPS。可通过 [Fetch 工具](/docs/system-information-and-utilities/fetch) 实现。在 RouterOS 7.1beta6 版本之前，Fetch 没有选择用于认证的客户端证书的选项（即不支持使用客户端证书进行 HTTPS POST），而 7.1beta6 新增了一项可启用该设置/支持的功能。使用 CURL 和 Python 的 HTTPS POST 示例（以及其他有用信息）见 [AWS HTTPS 手册](https://docs.aws.amazon.com/iot/latest/developerguide/http.html)。
+另一种可用于将数据从网关发送到云的协议是 HTTPS。可通过 [Fetch 工具](../../../system-information-and-utilities/fetch.md) 实现。在 RouterOS 7.1beta6 版本之前，Fetch 没有选择用于认证的客户端证书的选项（即不支持使用客户端证书进行 HTTPS POST），而 7.1beta6 新增了一项可启用该设置/支持的功能。使用 CURL 和 Python 的 HTTPS POST 示例（以及其他有用信息）见 [AWS HTTPS 手册](https://docs.aws.amazon.com/iot/latest/developerguide/http.html)。
 
 为了将 Bluetooth 标签（本示例中为 TG-BT5-IN）中的数据发送到 AWS，将使用脚本。脚本示例如下。
 

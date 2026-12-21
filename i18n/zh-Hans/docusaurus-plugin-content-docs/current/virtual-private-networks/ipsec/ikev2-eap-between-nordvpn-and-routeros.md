@@ -8,11 +8,7 @@ tags:
   - 'ipsec'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "NordVPN 与 RouterOS 之间的 IKEv2 EAP"
 ---
 

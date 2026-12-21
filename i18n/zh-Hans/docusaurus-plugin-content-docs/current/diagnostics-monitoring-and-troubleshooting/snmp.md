@@ -8,11 +8,7 @@ tags:
   - 'monitoring'
   - 'security'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 简单网络管理协议（SNMP）是一种互联网标准协议，用于监控和管理 IP 网络上的设备。RouterOS 运行一个 SNMP 代理，用于回答有关路由器及其接口的查询。诸如 [The Dude](https://mikrotik.com/product/the-dude)、LibreNMS、Zabbix、Cacti 或 MRTG 等工具会使用这些回答来收集、可视化系统数据并将其绘制成图表。
@@ -22,7 +18,7 @@ translation_source: "llm"
 ![RRDtool graph of the download traffic of a router interface, polled over SNMP](/img/fe8232db58ae1400.webp)
 
 :::tip
-启用 SNMP 即可开始监控：路由器会在 UDP 端口 161 上回答，且默认团体 `public` 对所有内容具有读取权限，因此同一网络上的收集器可以立即读取路由器。这也意味着该配置对该网络上的任何人开放，因此在路由器上线之前，请限制或删除 `public`（[限制团体](/docs/diagnostics-monitoring-and-troubleshooting/snmp#restrict-a-community)）。
+启用 SNMP 即可开始监控：路由器会在 UDP 端口 161 上回答，且默认团体 `public` 对所有内容具有读取权限，因此同一网络上的收集器可以立即读取路由器。这也意味着该配置对该网络上的任何人开放，因此在路由器上线之前，请限制或删除 `public`（[限制团体](./snmp.md#restrict-a-community)）。
 :::
 
 ## Enable SNMP for a collector
@@ -85,11 +81,11 @@ SNMPv2-SMI::enterprises.14988.1.1.4.1.0 = STRING: "QMBK-S7GS"
 
 ## 限制团体 {#restrict-a-community}
 
-所有属性均涵盖在 [`/snmp` CLI 参考](/docs/diagnostics-monitoring-and-troubleshooting/snmp) 和 [`/snmp/community` CLI 参考](/docs/cli-reference/snmp/community) 中。
+所有属性均涵盖在 [`/snmp` CLI 参考](./snmp.md) 和 [`/snmp/community` CLI 参考](../cli-reference/snmp/community.md) 中。
 
 每个团体都是一组访问规则：允许哪些源地址（`addresses`）、使用哪种安全级别（`security`），以及只能读取、只能写入还是两者兼有。只有当请求来自 `addresses` 范围内的地址，并且使用的团体具有匹配的规则时，才会得到应答；其他所有请求都**完全不会收到回复**，在采集器看来就像是主机已宕机。当多个采集器共享同一网络时，请使用前缀而不是单个主机，并为 IPv6 采集器配置 IPv6 前缀。
 
-读取访问（`read-access=yes`）允许采集器遍历代理所实现的每个 MIB。写入访问（`write-access=yes`）还额外允许更改系统标识、运行[脚本](/docs/developer-guides/scripting)以及重启路由器；写入团体是一种高权限凭据，应使用难以猜测的名称和范围较窄的 `addresses`。请参阅 [SNMP 写入](/docs/diagnostics-monitoring-and-troubleshooting/snmp#snmp-write) 一节。
+读取访问（`read-access=yes`）允许采集器遍历代理所实现的每个 MIB。写入访问（`write-access=yes`）还额外允许更改系统标识、运行[脚本](../developer-guides/scripting.md)以及重启路由器；写入团体是一种高权限凭据，应使用难以猜测的名称和范围较窄的 `addresses`。请参阅 [SNMP 写入](./snmp.md#snmp-write) 一节。
 
 `denied-oids` 将特定 OID 或子树列入黑名单，使某个 community 无法读取它们：直接 GET 被列入黑名单的 OID 会返回 "No Such Object"，而 walk 会跳过被阻止的子树，因此轮询不会失败。该设置按 community 生效，因此要在每个可能查询该 OID 的 community 上进行设置。当监控工具在路由器上遍历开销很大或不相关的内容时使用它，例如空表或另一个工具已覆盖的子树。以逗号分隔的列表传入多个 OID：
 
@@ -155,7 +151,7 @@ Flags: S - SLAVE
     errors-out=.1.3.6.1.2.1.2.2.1.20.4
 ```
 
-在任何其他菜单中执行相同的命令，都会列出该菜单的 OID。[MIKROTIK-MIB 文件](https://mikrotik.com/download/tools)随每个 RouterOS 版本一同发布，其中定义了 `1.3.6.1.4.1.14988` 之下 RouterOS 专用的 OID。大多数监控工具所期望的标准 MIB（MIB-2、IF-MIB、HOST-RESOURCES-MIB、IP-MIB、IP-FORWARD-MIB、IPv6-MIB、BRIDGE-MIB）由其 IETF 文档定义，代理会与 MIKROTIK-MIB 一同响应；确切列表见[技术细节](/docs/diagnostics-monitoring-and-troubleshooting/snmp#technical-details)。
+在任何其他菜单中执行相同的命令，都会列出该菜单的 OID。[MIKROTIK-MIB 文件](https://mikrotik.com/download/tools)随每个 RouterOS 版本一同发布，其中定义了 `1.3.6.1.4.1.14988` 之下 RouterOS 专用的 OID。大多数监控工具所期望的标准 MIB（MIB-2、IF-MIB、HOST-RESOURCES-MIB、IP-MIB、IP-FORWARD-MIB、IPv6-MIB、BRIDGE-MIB）由其 IETF 文档定义，代理会与 MIKROTIK-MIB 一同响应；确切列表见[技术细节](./snmp.md#technical-details)。
 
 ## 接收 trap {#receive-traps}
 
@@ -171,7 +167,7 @@ SNMP trap 使路由器能够将事件推送到收集器，而无需等待轮询�
 - `trap-target` - 接收 trap 的采集器的 IP 地址。
 - `trap-community` - 用于 trap 的 community。它必须存在于 `/snmp/community` 下；其安全级别决定 trap 的保护方式（`none` 时为明文，`authorized` 或 `private` 时为认证或加密）。community 的 `addresses` 限制谁可以查询 SNMP 代理，不影响 trap 的发送目的地，因此采集器不必出现在该列表中。
 - `trap-version` - trap 的协议版本：`1`、`2` 或 `3`。
-- `trap-generators` - 生成 trap 的事件。`interfaces` 在接口状态变化时发送 `linkDown`/`linkUp`，`start-trap` 在 SNMP 服务启动时发送 trap，`temp-exception` 在 CPU 温度达到 [`/system/health`](/docs/diagnostics-monitoring-and-troubleshooting/health) 中的值时发送 trap。默认情况下 `trap-generators` 为 `temp-exception`，因此只要设置了 `trap-target`，温度 trap 就会启用。
+- `trap-generators` - 生成 trap 的事件。`interfaces` 在接口状态变化时发送 `linkDown`/`linkUp`，`start-trap` 在 SNMP 服务启动时发送 trap，`temp-exception` 在 CPU 温度达到 [`/system/health`](./health.md) 中的值时发送 trap。默认情况下 `trap-generators` 为 `temp-exception`，因此只要设置了 `trap-target`，温度 trap 就会启用。
 
 使用 `trap-interfaces` 将 `interfaces` 缩小到需要关注其状态变化的接口：仅对列出的接口生成 trap，其他接口保持静默。`interfaces` 通知是标准的 `linkDown`/`linkUp` trap，并携带受影响接口的索引，因此采集器可以得知哪个端口断开。
 
@@ -216,11 +212,11 @@ SNMPv2-MIB::sysName.0 = STRING: Branch-GW
 
 在示例中，`-v 1` 选择协议版本，`-c monit-admin` 指定团体名，`s` 表示该值为字符串（`snmpset` 的参数类型不是 OID 类型；这些 OID 接受字符串值）。
 
-没有写访问权限的 `public` 团体以 `readOnly` 拒绝同一请求。具有写访问权限的团体还可以更改其他设置并重启路由器，因此需要前述的限制条件。从控制台和 WinBox 执行相同操作的方法请参阅 [Identity](/docs/system-information-and-utilities/identity)。
+没有写访问权限的 `public` 团体以 `readOnly` 拒绝同一请求。具有写访问权限的团体还可以更改其他设置并重启路由器，因此需要前述的限制条件。从控制台和 WinBox 执行相同操作的方法请参阅 [身份](../system-information-and-utilities/identity.md)。
 
 ### 运行脚本 {#run-a-script}
 
-采集器可以在路由器上运行脚本，这种方式让监控系统无需登录即可执行维护或报告步骤。脚本必须已存在于 [system scripts](/docs/developer-guides/scripting) 中：
+采集器可以在路由器上运行脚本，这种方式让监控系统无需登录即可执行维护或报告步骤。脚本必须已存在于 [system scripts](../developer-guides/scripting.md) 中：
 
 ```ros
 /system/script/add name=status-report owner=admin \
@@ -269,13 +265,13 @@ snmpset -v 1 -c monit-admin 192.0.2.1 1.3.6.1.4.1.14988.1.1.7.1.0 s 1
 :::note
 默认的 `public` 团体没有写入权限，因此保留默认配置的路由器无法通过 SNMP 更改或重启。
 
-要查看哪些路由器菜单会通过管理通道暴露类似密码的值，请参阅[包含敏感参数的菜单列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)。
+要查看哪些路由器菜单会通过管理通道暴露类似密码的值，请参阅[包含敏感参数的菜单列表](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)。
 :::
 
 ## 检查与故障排除 {#check-and-troubleshoot}
 
 - 查看代理记录的日志：添加 `snmp` 主题（`/system/logging/add topics=snmp`）。`snmp,debug` 级别还会记录请求和响应；在繁忙的路由器上，日志会变得非常冗长。
-- 采集器超时：除后续的代理检查外，请确保没有 [防火墙](/docs/firewall-and-quality-of-service/firewall) 规则或其他过滤器丢弃来自采集器的 UDP 161（以及用于 trap 的 UDP 162）。
+- 采集器超时：除后续的代理检查外，请确保没有 [防火墙](../firewall-and-quality-of-service/firewall.md) 规则或其他过滤器丢弃来自采集器的 UDP 161（以及用于 trap 的 UDP 162）。
 - 所有设置均正确但采集器仍超时：检查代理是否已启用、请求是否来自团体名 `addresses` 范围内的地址，以及团体名拼写是否完全正确。未满足上述任一条件的请求不会得到任何响应，看起来就像主机已宕机。
 - v1/v2c 采集器无法读取 `security=authorized` 或 `private` 的团体名：这些级别要求使用 SNMPv3。请为 v1/v2c 采集器创建 `security=none` 的团体名，并将其限制为采集器的地址。
 - 设置 `src-address` 后轮询中断：此后路由器仅响应发往该地址的请求（且对于 IPv4 值，不响应 IPv6 请求），因此查询其他地址的采集器会超时。请清除 `src-address`，或将其设置为采集器所轮询的地址。
@@ -297,9 +293,9 @@ snmpset -v 1 -c monit-admin 192.0.2.1 1.3.6.1.4.1.14988.1.1.7.1.0 s 1
 
 ### 代理实现的 MIB {#mibs-the-agent-implements}
 
-代理响应标准 MIB-2 组（system、interfaces、IP、IP forwarding、IPv6、ICMP、TCP、UDP）以及 [HOST-RESOURCES-MIB](https://datatracker.ietf.org/doc/html/rfc2790)、[IF-MIB](https://datatracker.ietf.org/doc/html/rfc2863)、[IP-MIB](https://datatracker.ietf.org/doc/html/rfc4293)、[IP-FORWARD-MIB](https://datatracker.ietf.org/doc/html/rfc4292)、[IPV6-MIB](https://datatracker.ietf.org/doc/html/rfc4293)、[BRIDGE-MIB](https://datatracker.ietf.org/doc/html/rfc4188)，还包括 [UPS-MIB](https://datatracker.ietf.org/doc/html/rfc1628) 和 [Web Proxy](/docs/network-management/proxy/web-proxy) 使用的 SQUID-MIB。专有的 [MIKROTIK-MIB](https://mikrotik.com/download/tools) 包含不属于任何标准 MIB 的 RouterOS 值，例如软件 ID、健康状态值和脚本表。
+代理响应标准 MIB-2 组（system、interfaces、IP、IP forwarding、IPv6、ICMP、TCP、UDP）以及 [HOST-RESOURCES-MIB](https://datatracker.ietf.org/doc/html/rfc2790)、[IF-MIB](https://datatracker.ietf.org/doc/html/rfc2863)、[IP-MIB](https://datatracker.ietf.org/doc/html/rfc4293)、[IP-FORWARD-MIB](https://datatracker.ietf.org/doc/html/rfc4292)、[IPV6-MIB](https://datatracker.ietf.org/doc/html/rfc4293)、[BRIDGE-MIB](https://datatracker.ietf.org/doc/html/rfc4188)，还包括 [UPS-MIB](https://datatracker.ietf.org/doc/html/rfc1628) 和 [Web Proxy](../network-management/proxy/web-proxy.md) 使用的 SQUID-MIB。专有的 [MIKROTIK-MIB](https://mikrotik.com/download/tools) 包含不属于任何标准 MIB 的 RouterOS 值，例如软件 ID、健康状态值和脚本表。
 
-LLDP-MIB 远程表（`lldpRemTable`）包含与 [`/ip/neighbor/lldp`](/docs/cli-reference/ip/neighbor/lldp) 相同的由 LLDP 发现的邻居。仅通过 CDP 或 MNDP 发现的邻居不包含在内。
+LLDP-MIB 远程表（`lldpRemTable`）包含与 [`/ip/neighbor/lldp`](../cli-reference/ip/neighbor/lldp.md) 相同的由 LLDP 发现的邻居。仅通过 CDP 或 MNDP 发现的邻居不包含在内。
 
 #### BRIDGE-MIB
 
@@ -323,4 +319,4 @@ LLDP-MIB 远程表（`lldpRemTable`）包含与 [`/ip/neighbor/lldp`](/docs/cli-
 
 计时器以百分之一秒为单位报告，因此默认的 `max-message-age=20s` 显示为 `2000`。正在使用的计时器与可设置的 `dot1dStpBridgeMaxAge`、`dot1dStpBridgeHelloTime` 和 `dot1dStpBridgeForwardDelay` 对象不同，后者反映本地配置。
 
-`/snmp` 和 `/snmp/community` 的所有参数以及 `/snmp/send-trap` 命令的说明，请参阅 [SNMP CLI reference](/docs/diagnostics-monitoring-and-troubleshooting/snmp)。
+`/snmp` 和 `/snmp/community` 的所有参数以及 `/snmp/send-trap` 命令的说明，请参阅 [SNMP CLI reference](./snmp.md)。

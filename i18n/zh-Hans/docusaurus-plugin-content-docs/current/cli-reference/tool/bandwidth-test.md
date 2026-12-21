@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/bandwidth-test"
 sidebar_position: 3
 title: "bandwidth-test"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/bandwidth-test
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T00:22:12.669Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## tool/bandwidth-test 
 **类型：** 命令
 
-对另一台 RouterOS 设备的带宽测试服务器运行带宽测试（[`/tool/bandwidth-server`](/docs/cli-reference/tool/bandwidth-server)），每秒打印一次结果，直到 `duration` 结束或手动停止。该测试在单向或双向发送 TCP 或 UDP 流量；服务器必须已启用，且可通过 TCP 端口 2000 和从其 `allocate-udp-ports-from` 开始的 UDP 端口访问，并必须开启 `bandwidth-test` Device mode（参见 [Device mode](/docs/cli-reference/system/device-mode)）。服务器在 [`/tool/bandwidth-server/session`](/docs/cli-reference/tool/bandwidth-server/session) 中列出正在运行的测试。如需在一次运行中测量延迟和 TCP 与 UDP 的两个方向，请使用 [`/tool/speed-test`](/docs/cli-reference/tool/speed-test)。参见 [带宽测试](/docs/cli-reference/tool/bandwidth-test)。
+对另一台 RouterOS 设备的带宽测试服务器运行带宽测试（[`/tool/bandwidth-server`](./bandwidth-server.md)），每秒打印一次结果，直到 `duration` 结束或手动停止。该测试在单向或双向发送 TCP 或 UDP 流量；服务器必须已启用，且可通过 TCP 端口 2000 和从其 `allocate-udp-ports-from` 开始的 UDP 端口访问，并必须开启 `bandwidth-test` Device mode（参见 [Device mode](../system/device-mode.md)）。服务器在 [`/tool/bandwidth-server/session`](./bandwidth-server/session.md) 中列出正在运行的测试。如需在一次运行中测量延迟和 TCP 与 UDP 的两个方向，请使用 [`/tool/speed-test`](./speed-test.md)。参见 [带宽测试](./bandwidth-test.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="address (flags=46viD)">IPv4 or IPv6 address of the server. A link-local IPv6 address needs the interface, for example `fe80::1%ether1`.</ArgTableRow>

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/sniffer/connection"
 sidebar_position: 1
 title: "connection"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/connection
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:22:55.830Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## tool/sniffer/connection 
 **类型：** 目录
 
-在上一次捕获中看到的 TCP 连接。参阅 [Packet sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer)。
+在上一次捕获中看到的 TCP 连接。参阅 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="active">Active connection.</ArgTableRow>

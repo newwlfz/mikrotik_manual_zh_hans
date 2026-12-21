@@ -7,11 +7,7 @@ tags:
   - 'container'
   - 'homeassistant'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-homeassistant
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 ## 简介 {#introduction}
@@ -24,9 +20,9 @@ translation_source: "llm"
 
 ## 摘要 {#summary}
 
-先阅读 [Container](/docs/containers) 指南，尤其是[免责声明](/docs/containers#disclaimer)和[要求](/docs/containers#requirements)：必须安装 `container` 软件包，并在 Device-mode 中启用 Container。
+请先阅读 [Container](../../containers.md) 指南，尤其是[免责声明](../../containers.md#disclaimer)和[要求](../../containers.md#requirements)：必须安装 `container` 软件包，并在 device-mode 中启用容器。
 
-Home Assistant 所需的资源比大多数 Container 更多。该镜像下载约需 650 MiB，解压后约占用 2.3 GiB；请为安装预留约 3 GB 的磁盘空间。本示例将其解压到外部磁盘 `disk1`。在未启用集成的情况下运行时，它大约占用 500 MB 内存（参见[资源](/docs/containers/user-guides/container-homeassistant#resources)）。
+Home Assistant 所需的资源比大多数 Container 更多。该镜像下载约需 650 MiB，解压后约占用 2.3 GiB；请为安装预留约 3 GB 的磁盘空间。本示例将其解压到外部磁盘 `disk1`。在未启用集成的情况下运行时，它大约占用 500 MB 内存（参见[资源](./container-homeassistant.md#resources)）。
 
 ## Container 配置 {#container-configuration}
 
@@ -38,7 +34,7 @@ Home Assistant 所需的资源比大多数 Container 更多。该镜像下载约
 /interface/veth/add name=veth4 address=172.21.0.2/24 gateway=172.21.0.1
 ```
 
-为 Container 创建网桥，为其分配地址，并将 veth 接口添加到该网桥：
+为 Container 创建网桥，为其分配地址，并将 veth 接口添加到其中：
 
 ```routeros
 /interface/bridge/add name=ha
@@ -70,7 +66,7 @@ Home Assistant 将其配置保存在 `/config` 文件夹中。在该处挂载磁
 
 ### Image
 
-本示例从 Docker Hub 下载镜像（参见 [Registry](/docs/containers#registry)）；也可以从 [.tar](/docs/containers#option-b-import-image-from-pc) 文件导入镜像。设置解压已下载镜像的目录：
+本示例从 Docker Hub 下载镜像（见 [Registry](../../containers.md#registry)）；也可以从 [.tar](../../containers.md#option-b-import-image-from-pc) 文件导入。设置下载镜像的解压目录：
 
 ```routeros
 /container/config/set tmpdir=disk1/pull
@@ -128,6 +124,6 @@ Columns: NAME, MEMORY-CURRENT, CONTAINER-SIZE
 0 R homeassistant  478.2MiB        2318.3MiB     
 ```
 
-若要限制 Container 的内存，请设置 `memory-high` 或 `memory-max`（见[内存](/docs/containers#memory)）。
+若要限制 Container 的内存，请设置 `memory-high` 或 `memory-max`（见[内存](../../containers.md#memory)）。
 
-本指南中使用的命令请参阅 [`/container`](/docs/cli-reference/container)、[`/container/config`](/docs/cli-reference/container/config)、[`/container/mounts`](/docs/cli-reference/container/mounts) 和 [`/container/envs`](/docs/cli-reference/container/envs)。
+本指南中使用的命令，请参阅 [`/container`](../../cli-reference/container.md)、[`/container/config`](../../cli-reference/container/config.md)、[`/container/mounts`](../../cli-reference/container/mounts.md) 和 [`/container/envs`](../../cli-reference/container/envs.md)。

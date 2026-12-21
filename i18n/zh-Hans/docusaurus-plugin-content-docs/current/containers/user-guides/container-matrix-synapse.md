@@ -8,11 +8,7 @@ tags:
   - 'synapse'
   - 'matrix'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-matrix-synapse
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 ## 简介 {#introduction}
@@ -26,9 +22,9 @@ translation_source: "llm"
 
 ## 摘要 {#summary}
 
-请先阅读 [container](/docs/containers) 指南，特别是[免责声明](/docs/containers#disclaimer)和[要求](/docs/containers#requirements)：必须安装 `container` 包，并在 Device-mode 中启用 Container。
+请先阅读 [Container](../../containers.md) 指南，尤其是[免责声明](../../containers.md#disclaimer)和[要求](../../containers.md#requirements)：必须安装 `container` 软件包，并在 device-mode 中启用容器。
 
-本指南中的所有 Container 均使用 veth 接口 `veth1`（`172.17.0.2/24`），并采用 Container 指南中[带 NAT 的网桥](/docs/containers#bridge-with-nat)示例的 NAT；请先创建该接口。同一 veth 接口上的 Container 共享其地址，因此每个服务监听各自的端口：
+本指南中的所有 Container 均使用 veth 接口 `veth1`（`172.17.0.2/24`），并采用 Container 指南中[带 NAT 的网桥](../../containers.md#bridge-with-nat)示例的 NAT；请先创建该接口。同一 veth 接口上的 Container 共享其地址，因此每个服务监听各自的端口：
 
 | Container | Port |
 | --- | --- |
@@ -37,7 +33,7 @@ translation_source: "llm"
 | `postgresql_discord` | 5434 |
 | `synapse_discord` | 29334 |
 
-镜像从各自的镜像仓库下载（请参阅[镜像仓库](/docs/containers#registry)），并解压到外部磁盘 `disk1`；请设置下载目录：
+镜像从各自的镜像仓库下载（请参阅[镜像仓库](../../containers.md#registry)），并解压到外部磁盘 `disk1`；请设置下载目录：
 
 ```routeros
 /container/config/set tmpdir=disk1/pull
@@ -133,7 +129,7 @@ container,info,debug synapse: A config file has been generated in '/data/homeser
 
 ### 配置数据库 {#configure-the-database}
 
-使用 SFTP 客户端（如 `sftp` 或 WinSCP）下载 `disk1/synapse-data/homeserver.yaml`（必须启用 SSH [服务](/docs/system-information-and-utilities/services)）。将其使用 SQLite 的 `database` 部分替换为：
+使用 SFTP 客户端（如 `sftp` 或 WinSCP）下载 `disk1/synapse-data/homeserver.yaml`（必须启用 SSH [服务](../../system-information-and-utilities/services.md)）。将其使用 SQLite 的 `database` 部分替换为：
 
 ```yaml
 database:
@@ -195,7 +191,7 @@ Success!
 
 ### 访问服务器 {#access-the-server}
 
-Synapse 监听 HTTP 端口 8008。路由器 LAN 中的设备可通过 `http://172.17.0.2:8008` 访问它。互联网上的 Matrix 客户端以及与其他 Matrix 服务器的联邦通信需要通过服务器域名提供 HTTPS；有关使用 HTTPS 的反向代理（后端为 `172.17.0.2:8008`），请参阅 [HAProxy](/docs/containers/user-guides/container-haproxy) 指南；有关联邦设置，请参阅 Synapse 文档。
+Synapse 监听 HTTP 端口 8008。路由器 LAN 中的设备可通过 `http://172.17.0.2:8008` 访问它。互联网上的 Matrix 客户端以及与其他 Matrix 服务器的联邦通信需要通过服务器域名提供 HTTPS；有关使用 HTTPS 的反向代理（后端为 `172.17.0.2:8008`），请参阅 [HAProxy](./container-haproxy.md) 指南；有关联邦设置，请参阅 Synapse 文档。
 
 ## Discord 桥接 {#discord-bridge}
 
@@ -299,4 +295,4 @@ Container 仅在设置了 `start-on-boot=yes` 时才会随路由器一起启动�
 /container/start [find where name=synapse_discord]
 ```
 
-本指南中使用的命令，请参阅 [`/container`](/docs/cli-reference/container)、[`/container/config`](/docs/cli-reference/container/config)、[`/container/mounts`](/docs/cli-reference/container/mounts) 和 [`/container/envs`](/docs/cli-reference/container/envs)。
+本指南中使用的命令，请参阅 [`/container`](../../cli-reference/container.md)、[`/container/config`](../../cli-reference/container/config.md)、[`/container/mounts`](../../cli-reference/container/mounts.md) 和 [`/container/envs`](../../cli-reference/container/envs.md)。

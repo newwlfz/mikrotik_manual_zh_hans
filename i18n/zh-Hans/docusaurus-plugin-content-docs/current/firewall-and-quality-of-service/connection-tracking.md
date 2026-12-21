@@ -8,8 +8,8 @@ tags:
   - 'firewall'
   - 'fasttrack'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/connection-tracking
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -48,7 +48,7 @@ Columns: PROTOCOL, SRC-ADDRESS, SRC-PORT, DST-ADDRESS, DST-PORT, TCP-STATE,
 - `A`（assured）标志在 TCP 连接完成握手后设置，并在 UDP 连接形成流后设置。
 - `C`（confirmed）标志表示连接的第一个数据包已离开路由器。
 - `s` 和 `d` 标志表示路由器对该连接应用源 NAT 或目标 NAT。
-- `E`（expected）标志标记连接助手为相关连接创建的连接，`h`（uses-helper）标志标记由助手处理的连接。`D`（dying）标志标记正在被删除的条目。`F`（fasttrack）标志在 [FastTrack](/docs/firewall-and-quality-of-service/connection-tracking#fasttrack) 中介绍。
+- `E`（expected）标志标记连接助手为相关连接创建的连接，`h`（uses-helper）标志标记由助手处理的连接。`D`（dying）标志标记正在被删除的条目。`F`（fasttrack）标志在 [FastTrack](./connection-tracking.md#fasttrack) 中介绍。
 - `TCP-STATE` 是 TCP 连接的状态，例如 `established`，已关闭的连接则为 `time-wait`。
 - `TIMEOUT` 是超时时间；如果路由器未再看到该连接的数据包，将在此时间后删除该条目。
 
@@ -79,7 +79,7 @@ IPv6 连接位于 `/ipv6/firewall/connection` 菜单中，具有相同的属性�
 /ipv6/firewall/connection/print
 ```
 
-所有标志和属性的说明请参阅 [`/ip/firewall/connection`](/docs/cli-reference/ip/firewall/connection) 和 [`/ipv6/firewall/connection`](/docs/cli-reference/ipv6/firewall/connection) 的 CLI 参考。
+所有标志和属性的说明请参阅 [`/ip/firewall/connection`](../cli-reference/ip/firewall/connection.md) 和 [`/ipv6/firewall/connection`](../cli-reference/ipv6/firewall/connection.md) 的 CLI 参考。
 
 ## 删除连接 {#remove-connections}
 
@@ -101,7 +101,7 @@ IPv6 连接位于 `/ipv6/firewall/connection` 菜单中，具有相同的属性�
 - **established** - 数据包属于连接列表中的某个连接，且该连接已在两个方向上观察到数据包。
 - **related** - 数据包不属于列表中的连接，但与某个连接相关。例如 ICMP 错误数据包（如“port unreachable”）以及 FTP 会话的数据连接。
 - **invalid** - 数据包不属于任何连接，也无法发起连接，例如路由器未见过某个连接，却收到针对该连接的 TCP 回复。丢弃此类数据包，除非路由器启用了非对称路由。
-- **untracked** - 数据包已通过带有 `action=notrack` 的 [RAW](/docs/firewall-and-quality-of-service/firewall/raw) 规则从连接跟踪中排除。
+- **untracked** - 数据包已通过带有 `action=notrack` 的 [RAW](./firewall/raw.md) 规则从连接跟踪中排除。
 
 利用这些状态，防火墙可以接受已允许连接的数据包，丢弃无效数据包，并仅对发起连接的数据包应用详细规则。这还能降低 CPU 负载：
 
@@ -222,7 +222,7 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 
 `max-entries` 是列表可容纳的连接数量。它取决于 RAM 的大小。路由器在启动时不会为所有条目预留内存：只要有可用的空闲 RAM，列表就会按需增长，最多可达 1048576 个条目。`total-entries` 是列表中当前的连接数量。
 
-所有设置均在 [`/ip/firewall/connection/tracking`](/docs/cli-reference/ip/firewall/connection/tracking) 的 CLI 参考中说明。
+所有设置均在 [`/ip/firewall/connection/tracking`](../cli-reference/ip/firewall/connection/tracking.md) 的 CLI 参考中说明。
 
 ## 需要连接跟踪的功能 {#features-that-need-connection-tracking}
 
@@ -260,7 +260,7 @@ add chain=forward action=accept \
 - VRF 分配。
 
 :::warning
-路由器不会对 FastTrack 流量应用队列（附加到接口的队列树除外），也不会应用防火墙过滤规则和 mangle 规则。确保 FastTrack 不会干扰配置的其他部分：将需要这些功能的流量从 `fasttrack-connection` 规则中排除。FastTrack 仅适用于主路由表，因此还要排除使用其他路由表的连接。[Packet flow](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) 页面提供了一个排除单个主机的示例。当 `fasttrack-connection` 规则选中某条连接时，该连接即处于 FastTrack 状态。移除或禁用该规则后，已经建立的连接的数据包会重新走正常路径。
+路由器不会对 FastTrack 流量应用队列（附加到接口的队列树除外），也不会应用防火墙过滤规则和 mangle 规则。确保 FastTrack 不会干扰配置的其他部分：将需要这些功能的流量从 `fasttrack-connection` 规则中排除。FastTrack 仅适用于主路由表，因此还要排除使用其他路由表的连接。[RouterOS 中的数据包流程](./packet-flow-in-routeros.md) 页面提供了一个排除单个主机的示例。当 `fasttrack-connection` 规则选中某条连接时，该连接即处于 FastTrack 状态。移除或禁用该规则后，已经建立的连接的数据包会重新走正常路径。
 :::
 
 检查防火墙是否有 FastTrack 规则：
@@ -287,6 +287,8 @@ Columns: PROTOCOL, SRC-ADDRESS, SRC-PORT, DST-ADDRESS, DST-PORT, TCP-STATE,
 
 `/ip/settings` 的 `ipv4-fasttrack-active`、`ipv4-fasttrack-packets` 和 `ipv4-fasttrack-bytes` 值显示整个路由器的相同信息。
 
+要检查单个连接的 FastTrack 计数器，使用 `print detail` 打印该连接，并将 `orig-fasttrack-packets` 和 `repl-fasttrack-packets` 与 `orig-packets` 和 `repl-packets` 进行比较。只有走快速路径的数据包才会增加 FastTrack 计数器。由反向数据包创建的连接条目会颠倒其原始侧和应答侧，并且其计数器从零开始。
+
 ### 前提条件 {#prerequisites}
 
 当以下所有条件均满足时，IPv4 FastTrack 处于启用状态：
@@ -297,4 +299,4 @@ Columns: PROTOCOL, SRC-ADDRESS, SRC-PORT, DST-ADDRESS, DST-PORT, TCP-STATE,
 
 FastPath 和 FastTrack 可以同时启用，但同一时间只有其中一个处于活动状态。
 
-[数据包流程](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)页面展示了 FastTrack 在数据包流程中的位置。
+[数据包流程](./packet-flow-in-routeros.md)页面展示了 FastTrack 在数据包流程中的位置。

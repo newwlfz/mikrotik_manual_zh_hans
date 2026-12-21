@@ -6,8 +6,8 @@ tags:
   - 'scripting'
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T18:06:36.569Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -18,7 +18,7 @@ RouterOS 包含强大的脚本语言，可用于自动化维护任务。创建�
 
 脚本可存放在脚本存储库中，也可直接在 CLI 中编写。常见触发器包括 System Scheduler、Traffic Monitoring Tool 和 Netwatch Tool 事件。
 
-如果已熟悉 RouterOS 中的脚本编写，可参阅[提示与技巧](/docs/developer-guides/scripting/scripting-tips-and-tricks)。
+如果已熟悉 RouterOS 中的脚本编写，可参阅[提示与技巧](./scripting/scripting-tips-and-tricks.md)。
 
 ## 行结构 {#line-structure}
 
@@ -30,9 +30,9 @@ RouterOS CLI 使用以下命令语法：
 
 `[prefix] [path] command [uparam] [param=[value]] .. [param=[value]]`
 
-- [prefix] - `:` 或 `/` 字符表示后面的词是[全局命令](/docs/developer-guides/scripting#global-commands)还是路径。从根菜单或相对于被调用路径/命令的菜单调用时，不需要前缀。
+- [prefix] - `:` 或 `/` 字符表示后面的词是[全局命令](./scripting.md#global-commands)还是路径。从根菜单或相对于被调用路径/命令的菜单调用时，不需要前缀。
 - [path] - 目标菜单级别的相对路径。可能不需要。
-- command - 指定菜单级别下可用的[命令](/docs/developer-guides/scripting#commands)之一。
+- command - 指定菜单级别下可用的[命令](./scripting.md#commands)之一。
 - [uparam] - 未命名参数，如果命令需要，则必须指定。
 - [params] - 一系列命名参数后跟值（如果参数需要值）。
 
@@ -43,7 +43,7 @@ RouterOS CLI 使用以下命令语法：
 :if ( true ) do={ :put "lala" }
 ```
 
-嵌套在另一条命令行中的每条命令行均以方括号 `[]` 开头和结尾 [（命令连接运算符）](/docs/developer-guides/scripting#other-operators)。
+嵌套在另一条命令行中的每条命令行均以方括号 `[]` 开头和结尾 [（命令连接运算符）](./scripting.md#other-operators)。
 
 ```ros
 :put [/ip route get [find gateway=1.1.1.1]];
@@ -57,7 +57,7 @@ RouterOS CLI 使用以下命令语法：
 
 请注意，菜单专用的 `find` 命令不需要完整路径，因为该路径派生自父命令的路径。
 
-命令行可以按照[行连接规则](/docs/developer-guides/scripting#line-joining)由多个物理行构造而成。
+命令行可以按照[行连接规则](./scripting.md#line-joining)由多个物理行构造而成。
 
 ### 物理行 {#physical-line}
 
@@ -305,14 +305,14 @@ test
 
 RouterOS 脚本语言支持常见的算术运算符：
 
-| Operator   | Description           | Example                        |
+| 运算符   | 说明           | 示例                        |
 |:--|:--|:--|
-| **`+`**    | binary addition       | `:put (3+4);`                  |
-| **`-`**    | binary subtraction    | `:put (1-6);`                  |
-| **`*`**    | binary multiplication | `:put (4*5);`                  |
-| **`/`**    | binary division       | `:put (10 / 2); :put ((10)/2)` |
-| **`%`**    | modulo operation      | `:put (5 % 3);`                |
-| **`-`**    | unary negation        | `{ :local a 1; :put (-a); }`   |
+| **`+`**    | 二元加法       | `:put (3+4);`                  |
+| **`-`**    | 二元减法    | `:put (1-6);`                  |
+| **`*`**    | 二元乘法 | `:put (4*5);`                  |
+| **`/`**    | 二元除法       | `:put (10 / 2); :put ((10)/2)` |
+| **`%`**    | 取模运算      | `:put (5 % 3);`                |
+| **`-`**    | 一元取负        | `{ :local a 1; :put (-a); }`   |
 
 请注意，为了让除法正常工作，必须在被除数两侧加上花括号或空格，以免它被误认为 IP 地址。
 
@@ -341,16 +341,16 @@ RouterOS 脚本语言支持常见的算术运算符：
 
 ### 逻辑运算符 {#logical-operators}
 
-| Operator         | Description   | Example                           |
+| 运算符           | 说明          | 示例                              |
 |:--|:--|:--|
-| **`!`**          | logical NOT   | `:put (!true);`                   |
-| **`&&`, `and`**  | logical AND   | `:put (true&&true)`               |
-| **`\|\|`, `or`** | logical OR    | `:put (true\|\|false);`           |
+| **`!`**          | 逻辑非        | `:put (!true);`                   |
+| **`&&`, `and`**  | 逻辑与        | `:put (true&&true)`               |
+| **`\|\|`, `or`** | 逻辑或        | `:put (true\|\|false);`           |
 | **`in`**         |               | `:put (1.1.1.1/32 in 1.0.0.0/8);` |
 
 ### 按位运算符 {#bitwise-operators}
 
-按位运算符用于整数以及 IP 和 IPv6 地址[数据类型](/docs/developer-guides/scripting#data-types)。唯一的例外是按位取反运算符（`~`），它仅适用于 IP 和 IPv6 地址数据类型——对整数取反会产生错误。
+按位运算符用于整数以及 IP 和 IPv6 地址[数据类型](./scripting.md#data-types)。唯一的例外是按位取反运算符（`~`），它仅适用于 IP 和 IPv6 地址数据类型——对整数取反会产生错误。
 
 | 运算符   | 描述      | 示例                                      |
 |:--|:--|:--|
@@ -431,8 +431,8 @@ RouterOS 脚本语言支持常见的算术运算符：
 
 脚本语言有两种类型的变量：
 
-- **global** - 当前用户创建的所有脚本均可访问，由 [`global`](/docs/developer-guides/scripting#global-scope) 关键字定义。
-- **local** - 仅在当前[作用域](/docs/developer-guides/scripting#local-scope)内可访问，由 `local` 关键字定义。
+- **global** - 当前用户创建的所有脚本均可访问，由 [`global`](./scripting.md#global-scope) 关键字定义。
+- **local** - 仅在当前[作用域](./scripting.md#local-scope)内可访问，由 `local` 关键字定义。
 
 变量可能未定义。此时，解析器会查找应用程序提供的内置变量。例如，DHCP `lease-script` 提供多个内置变量：
 
@@ -448,20 +448,26 @@ add name=myLeaseScript policy=\
 /ip dhcp-server set myServer lease-script=myLeaseScript
 ```
 
-除内置 RouterOS 变量外，在为任何变量赋值前，都必须使用 `local` 或 `global` 关键字声明该变量。向未声明的变量赋值属于语法错误。例如：
+除内置 RouterOS 变量外，在给变量赋值之前，必须使用 `local` 或 `global` 关键字声明每个变量。给未声明的变量赋值属于语法错误。例如，以下脚本在未声明的情况下使用了 `myVar`：
 
 ```ros
-# 以下代码存在语法错误，因为 myVar 未经声明即被使用
+# 语法错误：myVar 未经声明即被使用
 :set myVar "my value";
 :put $myVar
 ```
 
-正确代码：
+正确的脚本代码：
 
 ```ros
 :local myVar;
 :set myVar "my value";
 :put $myVar;
+```
+
+在交互式 CLI 中，每一行都是一个独立的[本地作用域](./scripting.md#local-scope)，因此请在一行中输入这些命令，或将它们包含在一个块中：
+
+```ros
+{ :local myVar; :set myVar "my value"; :put $myVar; }
 ```
 
 变量名的有效字符是字母和数字。如果变量名包含字母或数字以外的任何字符（包括运算符），请用双引号（`""`）将其括起来。示例：
@@ -476,7 +482,7 @@ add name=myLeaseScript policy=\
 :put $"my-var";
 ```
 
-如果变量在定义时没有赋值，其类型为 `nothing`；否则，脚本引擎会自动确定数据类型。有时需要在不同数据类型之间进行转换，可使用[数据转换命令](/docs/developer-guides/scripting#global-commands)实现。例如：
+如果变量在定义时没有赋值，其类型为 `nothing`；否则，脚本引擎会自动确定数据类型。有时需要在不同数据类型之间进行转换，可使用[数据转换命令](./scripting.md#global-commands)实现。例如：
 
 ```ros
 #将字符串转换为数组
@@ -546,10 +552,10 @@ add name=myLeaseScript policy=\
 | **error**       | `:error <output>` | 产生控制台错误并停止执行脚本。 |  |
 | **execute** | `:execute <expression>` | 在后台执行脚本。可通过设置 <code>file</code> 参数将结果写入文件，或通过设置 <code>as-string</code> 将结果打印到 CLI。 <br/> 使用 <code>as-string</code> 参数时，所执行的脚本会被阻塞（不在后台执行）。 <br/> 所执行的脚本不能大于&nbsp;64 kB。 | `{ :local j [:execute {/interface print follow where [:log info ~Sname~]}]; :delay 10s; :onerror e {/system script job remove $j}}` |
 | **find**        | `:find <arg> <arg> <start>` | 返回子字符串或数组元素的位置。 | `:put [:find "abc" "a" -1];` |
-| **grep**        | `:grep script=[str] pattern=[expression] after=[num] before=[num] filename=[str]` | 在终端中执行提供的 `script`，并打印与给定 `pattern` 匹配的行。参数 `after` 和 `before` 设置匹配行之前和之后额外打印的行数。结果可通过 `filename` 参数直接保存到文件中。 | `:grep script="/interface print" pattern="ether" after=1 before=1 filename=results.txt` |
+| **grep**        | `:grep script=[str] pattern=[expression] after=[num] before=[num] filename=[str]` | 在终端中执行提供的 `script`，并打印与给定 `pattern` 匹配的行。参数 `after` 和 `before` 设置匹配行之前和之后额外打印的行数。结果可通过 `filename` 参数直接保存到文件中。 | `:grep script="/interface print" pattern="ether" after=1 before=1 filename=results.txt` |
 | **jobname**     | :jobname   | 返回当前脚本的名称。 | **将脚本执行限制为单个实例**  ` :if ([/system script job print count-only as-value where script=[:jobname] ] > 1) do={  :error "script instance already running"  }`|
 | **len**         | `:len <expression>` | 返回字符串长度或数组元素数量。 | `:put [:len "length=8"];` |
-| **log**         | `:log <topic> <message>` | 向[系统日志](/docs/diagnostics-monitoring-and-troubleshooting/log)写入消息。可用的主题为 `debug`、`error`、`info` 和 `warning`。 | `:log info "Hello from script";` |
+| **log**         | `:log <topic> <message>` | 向[系统日志](../diagnostics-monitoring-and-troubleshooting/log.md)写入消息。可用的主题为 `debug`、`error`、`info` 和 `warning`。 | `:log info "Hello from script";` |
 | **onerror** | `:onerror <var_name> in={<command>} do={<expression>}` | 捕获错误并获取错误详情。当 <strong><code>in=&#123;...&#125;</code></strong> 块出现错误时，将执行 <strong><code>do=&#123;...&#125;</code></strong> 块，并将错误详情写入 <code>&lt;var_name&gt;</code> 变量。 <br/> 参数顺序很重要。必须在 <code>do</code> 块之前设置 <code>error</code> 参数，否则 <code>do</code> 块将无法看到该局部变量。 <br/><code>:onerror</code> 将返回 <code>false</code>（如果没有错误）和 <code>true</code>（如果有错误），除非另有指定（使用 <code>:return</code> 或 <code>:error</code> 等命令），因此可用于 <strong><code>:if</code></strong> 条件语句中。 | `:onerror errorName in={ :error "failure" } do={ :put "Critical $errorName" }` |
 | **parse**       | `:parse <expression>` | 解析字符串并返回解析后的控制台命令。可用作函数。 | `:global myFunc [:parse ":put hello!"]; $myFunc;` |
 | **pick** | `:pick <var> <start> [<end>]` | 返回一段范围内的元素或子字符串。使用三个参数时，不包含 <code>end</code> 处的元素；不指定 <code>end</code> 时，结果为 <code>start</code> 处的单个元素或字符。 <br/><ul><li><code>var</code> - 要从中选取元素的值。</li><li><code>start</code> - 开始选取的起始元素（第一个元素的索引为 0）。</li><li><code>end</code> - 终止索引（不包含该索引处的元素）。</li></ul> | <code>[admin@MikroTik] &gt; :put [:pick "abcde" 1 3]</code><br/><code>bc</code><br/><code>:put [:pick "abcde" 2]</code><br/><code>c</code> |
@@ -559,7 +565,7 @@ add name=myLeaseScript policy=\
 | **retry**       | `:onerror e {:retry command=<expr> delay=[num] max=[num]} do={<expr>}` | 以给定的间隔秒数 `delay` 尝试执行给定命令 `max` 次。失败时，执行 `do={}` 块中的命令。 | `:onerror e {:retry command={abc} delay=1 max=2} do={:put "got error"}` |
 | **typeof**      | `:typeof <var>` | 返回给定变量的数据类型。 | `:put [:typeof 4];` |
 | **rndnum**      | `:rndnum from=[num] to=[num]` | 随机数生成器。 | `:put [:rndnum from=1 to=99];` |
-| **rndstr** | `:rndstr from=[str] length=[num]` | 随机字符串生成器。 <br/><strong><code>from</code></strong> 指定用于构造字符串的字符，默认为所有 ASCII 字母和数字。 <br/><strong><code>length</code></strong> 指定要创建的字符串长度，默认为 16。 | `:put [:rndstr from="abcdef%^&``" length=33];` |
+| **rndstr** | `:rndstr from=[str] length=[num]` | 随机字符串生成器。 <br/><strong><code>from</code></strong> 指定用于构造字符串的字符，默认为所有 ASCII 字母和数字。 <br/><strong><code>length</code></strong> 指定要创建的字符串长度，默认为 16。 | `:put [:rndstr from="abcdef%^&``" length=33];` |
 | **set**         | `:set <var> [<value>]` | 为已声明的变量赋值。 | `:global a; :set a true;` |
 | **serialize** | `:serialize [<value>] to=[arg]` | 将指定的值或数组序列化为 JSON 或 dsv（分隔符分隔值）格式。 <br/><strong><code>value</code></strong> 指定要处理的值。 <br/><strong><code>to</code></strong> 指定格式 -&nbsp;<em>json, dsv</em><br/><strong><code>delimiter</code></strong> 设置“分隔符”。 <br/><strong><code>order</code></strong> 指定变量的顺序。 <br/><strong><code>options</code></strong> 指定附加选项： <br/><ul><li><em>json.pretty</em>&nbsp; - 使 JSON 输出更易阅读<em>；</em></li><li><em>json.no-string-conversion</em> - 阻止从控制台字符串类型到 json 数字类型的隐式转换；</li><li><em>dsv.wrap-strings</em> - 将字符串值用引号括起；</li><li><em>dsv.ignore-size -&nbsp;</em>如果数组值的大小不同，例如&nbsp;<code>a=(1,2);b=(3,4);c=(5,6,7)</code>，该选项将规避 <code>array size mismatch</code> 错误，并在这些位置填入“空”值。</li><li><em>dsv.remap</em> - 将字典数组合并为一个字典（在处理“<code>print as-value</code>”时很有用）</li></ul><strong>file-name</strong> 启用将命令输出生成到文件的选项（可在“/files”部分下载）。 | <code>:put [:serialize value=a,b,c to=json]</code><br/><code>["a","b","c"]</code><br/><br/><code>:local test &#123;a=(1,2,3);b=(4,5,6);c=(7,"text",9)&#125;; :put [ :serialize to=dsv delimiter=";" value=$test order=("c","a","b") ]</code><br/><code>c;a;b</code><br/><code>7;1;4</code><br/><code>text;2;5</code><br/><code>9;3;6</code><br/><br/><code>:global var (&#123; "string"="1234"; "number"=1234 &#125;);:put [ :serialize to=json value=$var ]</code><br/><code>&#123;"number":1234,"string":1234.000000&#125;</code><br/><code>:put [ :serialize to=json value=$var options=json.no-string-conversion ]</code><br/><code>&#123;"number":1234,"string":"1234"&#125;</code><br/><br/><code>:put [:serialize to=dsv options=dsv.remap delimiter="#" [/ip/address/print as-value]]</code><br/><code>.id#address#comment#interface#network</code><br/><code>*1#192.168.88.1/24#defconf#bridge#192.168.88.0</code><br/><code>*2#192.168.69.190/24##ether1#192.168.69.0</code> |
 | **deserialize** | `:deserialize [<value>] from=[arg]` | 从 JSON 或 dsv（分隔符分隔值）格式反序列化指定的值或数组。 <br/><strong><code>from</code></strong> 指定格式 -&nbsp;<em>json, dsv</em><br/><strong><code>delimiter</code></strong> 设置“分隔符”。 <br/><strong><code>options</code></strong> 指定附加选项： <br/><ul><li><em>dsv.plain</em> - 将每一行反序列化为一个数组（输入没有表头或列名）；</li><li><em>dsv.array</em> - 预期包含表头（列名），并返回字典数组，其中值映射到表头中提供的列名。</li><li><em>json.no-string-conversion</em> - 阻止从 json 字符串类型到控制台值（数字、ip 等）的隐式转换。</li></ul> | <code>:put [:deserialize from=json value="[\"a\",\"b\",\"c\"]"]</code><br/><code>a;b;c</code><br/><br/><code>:put ([ :deserialize from=dsv delimiter=";" value="a;b;c\n1;findme;3" options=dsv.plain ]-&gt;1-&gt;1)</code><br/><code>findme</code><br/><br/><code>:put ([ :deserialize from=dsv delimiter=";" value="a;b;c\n1;findme;3" options=dsv.plain ]-&gt;0-&gt;1) </code><br/><code>b</code><br/><br/><code>:put ([:deserialize from=dsv "a;b;c\n1;2;3\n4;5;6" delimiter=";" options=dsv.array]-&gt;1-&gt;"b") </code><br/><code>5</code><br/><br/><code>:put ([:deserialize from=dsv "a;b;c\n1;2;3\n4;5;6" delimiter=";" options=dsv.array]-&gt;0-&gt;"c") </code><br/><code>3</code><br/><br/><code>:put [typeof ([:deserialize "&#123; \"str\": \"123\" &#125;" from=json options=json.no-string-conversion]-&gt;"str")]</code><br/><code>str</code><br/><br/><code>:deserialize [/file/get file.json contents] from=json</code> |
@@ -594,8 +600,8 @@ add name=myLeaseScript policy=\
 | **disable** | `disable <id>`                              | 禁用所选项目。  |
 | **set**     | `set <id> <param>=<value>..<param>=<value>` | 修改所选项目的参数，可同时指定多个参数。在参数前加上 '!' 可取消该参数的设置。示例：`/ip firewall filter add chain=blah action=accept protocol=tcp port=123 nth=4,2 print set 0 !port chain=blah2 !nth protocol=udp` |
 | **get**     | `get <id> <param>=<value>`                  | 获取所选项目的参数值。默认情况下不会在终端中显示。与 :put 命令结合使用时，会在终端中显示获取到的值，例如：`:put [/system/resource/get version]` 将显示设备上安装的 RouterOS 版本。 |
-| **print**   | `print <param><param>=[<value>]`            | 打印菜单项目。输出结果取决于所指定的 [print 参数](/docs/developer-guides/scripting#print-parameters)。显示当前命令级别可访问的所有信息。因此，`/system/clock/print` 显示系统日期和时间，`/ip/route/print` 显示所有路由，依此类推。如果当前级别存在项目列表且这些项目不是只读的，print 命令还会分配供所有操作该列表项目的命令使用的编号。 |
-| **export**  | `export [file=<value>]`                     | 从当前菜单及其子菜单（如果存在）导出配置。如果指定了 `file` 参数，输出将写入扩展名为 '.rsc' 的文件；否则输出将打印到终端。导出的命令可通过 [import 命令](/docs/developer-guides/scripting#import) 导入。 |
+| **print**   | `print <param><param>=[<value>]`            | 打印菜单项目。输出结果取决于所指定的 [print 参数](./scripting.md#print-parameters)。显示当前命令级别可访问的所有信息。因此，`/system/clock/print` 显示系统日期和时间，`/ip/route/print` 显示所有路由，依此类推。如果当前级别存在项目列表且这些项目不是只读的，print 命令还会分配供所有操作该列表项目的命令使用的编号。 |
+| **export**  | `export [file=<value>]`                     | 从当前菜单及其子菜单（如果存在）导出配置。如果指定了 `file` 参数，输出将写入扩展名为 '.rsc' 的文件；否则输出将打印到终端。导出的命令可通过 [import 命令](./scripting.md#import) 导入。 |
 | **edit**    | `edit <id> <param>`                         | 在内置文本编辑器中编辑所选项目的属性。可用于编辑包含大量文本的属性值，例如脚本，但它适用于所有可编辑属性。根据终端的能力，会启动全屏编辑器或单行编辑器。控制台脚本的编辑字段限制为 3 万个字符。 |
 | **find**    | `find <expression>`                         | 返回与给定表达式匹配的项目的内部编号列表。它具有与 **set** 相同的参数，另外还有诸如 *disabled* 或 *active* 之类的标志参数，这些参数根据相应标志的值取 *yes* 或 *no*。要查看所有标志及其名称，请查看 **print** 命令输出的顶部。 |
 | **move**    | `move <id> [<id>]`                          | 更改列表中项目的顺序。第一个参数指定要移动的项目。第二个参数指定将所移动的全部项目放置在该项目之前（若省略第二个参数，则放置在列表末尾）。 |
@@ -604,7 +610,7 @@ add name=myLeaseScript policy=\
 
 #### import
 
-`import` 命令可从根菜单中使用，用于从由 [export](/docs/developer-guides/scripting#common-commands) 命令创建或手工编写的文件中导入配置。
+`import` 命令可从根菜单中使用，用于从由 [export](./scripting.md#common-commands) 命令创建或手工编写的文件中导入配置。
 
 ```ros
 [admin@admin] > do { import test.rsc } on-error={ :put "Failure" }
@@ -669,7 +675,7 @@ Script Error: found 5 error(s) in import file
 
 | 命令   | 语法 | 说明 |
 |:--|:--|:--|
-| **`if`**    | `:if (<condition>) do={<commands>} else={<commands>}` | If a given condition is `true` then execute commands in the `do` block, otherwise execute commands in the `else` block (if specified). |
+| **`if`**    | `:if (<condition>) do={<commands>} else={<commands>}` | 如果给定条件为 `true`，则执行 `do` 块中的命令，否则执行 `else` 块中的命令（如果已指定）。 |
 
 Example:
 
@@ -768,7 +774,7 @@ Output:
 9
 ```
 
-被调用的函数必须在调用函数运行之前定义：在同一脚本中更早的位置，或在该用户已运行的另一个脚本中。请参阅 [Scripting Tips and Tricks](/docs/developer-guides/scripting/scripting-tips-and-tricks)。
+被调用的函数必须在调用函数运行之前定义：在同一脚本中更早的位置，或在该用户已运行的另一个脚本中。请参阅 [脚本编写技巧与提示](./scripting/scripting-tips-and-tricks.md)。
 
 ## 捕获运行时错误 {#catch-run-time-errors}
 
@@ -894,5 +900,5 @@ add interval=10s name=run-script-by-name on-event=add-dhcp-no-perms policy=ftp,r
 
 ## 另请参阅 {#see-also}
 
-- [Scripting Examples](/docs/developer-guides/scripting/scripting-examples)
-- [Scripting Tips and Tricks](/docs/developer-guides/scripting/scripting-tips-and-tricks)
+- [脚本示例](./scripting/scripting-examples.md)
+- [脚本编写技巧与提示](./scripting/scripting-tips-and-tricks.md)

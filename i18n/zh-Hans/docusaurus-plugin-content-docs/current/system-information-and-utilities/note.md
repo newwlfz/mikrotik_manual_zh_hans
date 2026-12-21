@@ -7,11 +7,7 @@ tags:
   - 'system-note'
   - 'cli'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/note
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "注意"
 ---
 
@@ -60,10 +56,10 @@ No reboots 08:00-18:00
 Login:
 ```
 
-此功能独立于 `show-at-login`。任何连接到 Telnet 端口的人无需登录即可看到此文本，因此请勿在备注中放入仅限管理员查看的信息。Telnet 默认启用；请参阅[服务](/docs/system-information-and-utilities/services)。SSH 在登录前不显示备注，而 MAC Telnet 会在连接前要求输入用户名和密码，因此只在登录后显示备注。
+此功能独立于 `show-at-login`。任何连接到 Telnet 端口的人无需登录即可看到此文本，因此请勿在备注中放入仅限管理员查看的信息。Telnet 默认启用；请参阅[服务](./services.md)。SSH 在登录前不显示备注，而 MAC Telnet 会在连接前要求输入用户名和密码，因此只在登录后显示备注。
 
 ## 从文件设置备注 {#set-the-note-from-a-file}
 
 位于路由器文件存储根目录、名为 `sys-note.txt` 的纯文本文件会在下次启动时替换 note 内容，随后路由器会删除该文件。要在新路由器上以这种方式设置 note，请上传该文件（例如通过 SFTP 或 FTP），然后重启路由器。
 
-有关参数说明，请参阅 [`/system/note` CLI 参考](/docs/system-information-and-utilities/note)。
+有关参数说明，请参阅 [`/system/note` CLI 参考](./note.md)。

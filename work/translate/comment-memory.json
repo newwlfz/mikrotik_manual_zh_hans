@@ -240,6 +240,7 @@
   "ros\u0000replace the old BGP VPN with this:": "将旧的 BGP VPN 替换为以下内容：",
   "ros\u0000set configuration.manager= on the WiFi interface that should act as CAP": "在应作为 CAP 的 WiFi 接口上设置 configuration.manager=",
   "ros\u0000set the same scheduling priority (weight) between queue1 and queue2": "在 queue1 和 queue2 之间设置相同的调度优先级（权重）",
+  "ros\u0000syntax error: myVar is used without declaration": "语法错误：myVar 未经声明即被使用",
   "ros\u0000the delay below waits for 5 seconds for the ppp connection to get established - this time can differ based on the signal strength": "下面的延迟等待 5 秒，以便 ppp 连接建立，该时间可能因信号强度而异",
   "ros\u0000this is a comment": "这是一条注释",
   "ros\u0000this step is optional, as the default is \"enabled=auto\"": "此步骤可选，因为默认值为 \"enabled=auto\"",

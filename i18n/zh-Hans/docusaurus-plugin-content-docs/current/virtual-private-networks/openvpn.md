@@ -7,18 +7,14 @@ tags:
   - 'openvpn'
   - 'tls'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/openvpn
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 OpenVPN 是一种使用 TLS 的 VPN 协议。Linux、Windows、macOS 及其他系统均有客户端，因此它是计算机和手机远程访问的常用选择。RouterOS 有自己的 OpenVPN 服务器和客户端实现。
 
 - 隧道承载路由 IP 流量（`mode=ip`，称为 `tun`）或以太网帧（`mode=ethernet`，称为 `tap`）。
 - 它通过 TCP 或 UDP 运行，默认端口为 1194，支持 IPv4 和 IPv6。
-- 用户及其设置位于 PPP 用户数据库或 RADIUS 服务器中：参见 [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)。
+- 用户及其设置位于 PPP 用户数据库或 RADIUS 服务器中：参见 [PPP AAA](../authentication-authorization-accounting/ppp-aaa.md)。
 
 在示例中，办公室路由器的公网地址为 203.0.113.1，隧道内地址为 10.0.0.1，办公室网络为 192.168.88.0/24。客户端从地址池 10.0.0.10-10.0.0.100 获取地址：
 
@@ -41,7 +37,7 @@ RouterOS 并不支持 OpenVPN 的所有功能，并且此处未列出所有不�
 
 ## 设置服务器 {#set-up-a-server}
 
-服务器需要证书。[证书](/docs/authentication-authorization-accounting/certificates) 说明了如何创建和签名证书。在此示例中，证书的名称为 `ovpn-server`，并包含路由器地址 203.0.113.1。
+服务器需要证书。[证书](../authentication-authorization-accounting/certificates.md) 说明了如何创建和签名证书。在此示例中，证书的名称为 `ovpn-server`，并包含路由器地址 203.0.113.1。
 
 添加地址池、配置文件和用户，然后添加服务器：
 
@@ -58,7 +54,7 @@ RouterOS 并不支持 OpenVPN 的所有功能，并且此处未列出所有不�
 
 - 新服务器只允许使用 `blowfish128` 和 `aes128-cbc` 这两种加密算法，而 RouterOS 客户端默认使用 `blowfish128` 和 `sha1`。这些是旧算法：请按示例设置 `cipher` 和 `auth`。
 - 新服务器使用 TCP。UDP 开销更小，是常用的选择。
-- 证书有有效期限。请正确设置服务器和客户端的 [clock](/docs/system-information-and-utilities/clock)（例如使用 NTP），否则证书校验会失败。
+- 证书有有效期限。请正确设置服务器和客户端的 [clock](../system-information-and-utilities/clock.md)（例如使用 NTP），否则证书校验会失败。
 
 ## 连接 RouterOS 客户端 {#connect-a-routeros-client}
 
@@ -137,7 +133,7 @@ DAv 192.168.88.0/24  10.0.0.1     main                  1
     client-cert-key=client1.key
 ```
 
-该命令写入的文件名形如 `client1795166484.ovpn`。文件中包含服务器的地址、端口、协议和加密算法，以及三份证书。用户还需要输入自己的用户名和密码：文件会提示输入（`auth-user-pass`）。从路由器的 [files](/docs/system-information-and-utilities/files) 中复制该文件。
+该命令写入的文件名形如 `client1795166484.ovpn`。文件中包含服务器的地址、端口、协议和加密算法，以及三份证书。用户还需要输入自己的用户名和密码：文件会提示输入（`auth-user-pass`）。从路由器的 [files](../system-information-and-utilities/files.md) 中复制该文件。
 
 该文件包含客户端的私钥。请以安全的方式将其发送给用户，并通过另一途径告知密钥的口令。
 
@@ -209,6 +205,6 @@ key-direction 1
 
 ## 阅读更多 {#read-more}
 
-- [`/interface/ovpn-server/server`](/docs/cli-reference/interface/ovpn-server/server), [`/interface/ovpn-server`](/docs/cli-reference/interface/ovpn-server), [`/interface/ovpn-client`](/docs/cli-reference/interface/ovpn-client)
-- [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)
-- [Certificates](/docs/authentication-authorization-accounting/certificates)
+- [`/interface/ovpn-server/server`](../cli-reference/interface/ovpn-server/server.md), [`/interface/ovpn-server`](../cli-reference/interface/ovpn-server.md), [`/interface/ovpn-client`](../cli-reference/interface/ovpn-client.md)
+- [PPP AAA](../authentication-authorization-accounting/ppp-aaa.md)
+- [证书](../authentication-authorization-accounting/certificates.md)

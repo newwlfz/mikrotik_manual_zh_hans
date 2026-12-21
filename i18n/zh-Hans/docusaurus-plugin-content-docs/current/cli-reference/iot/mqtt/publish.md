@@ -3,10 +3,11 @@ sidebar_key: "cli-reference/iot/mqtt/publish"
 sidebar_position: 4
 title: "publish"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/publish
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -15,12 +16,19 @@ translation_model: "subq-savant-1.4-free"
 **软件包：** iot
 **类型：** 命令
 
+向代理上的主题发布消息。示例请参阅 [MQTT](../../../internet-of-things.md)。
+
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="broker" typ="enum ()"></ArgTableRow>
-<ArgTableRow arg="topic" typ="string"></ArgTableRow>
-<ArgTableRow arg="message" typ="string"></ArgTableRow>
-<ArgTableRow arg="qos" typ="num"></ArgTableRow>
-<ArgTableRow arg="retain" typ="bool"></ArgTableRow>
-<ArgTableRow arg="disconnect-after" typ="bool"></ArgTableRow>
-<ArgTableRow arg="force" typ="bool"></ArgTableRow>
+<ArgTableRow arg="broker" typ="enum ()">Name of the broker entry to publish to.</ArgTableRow>
+<ArgTableRow arg="topic" typ="string">Topic of the message, up to 16384 characters. The wildcards `+` and `#` are not allowed: the command fails with `Invalid topic`.</ArgTableRow>
+<ArgTableRow arg="message" typ="string">The message (payload), up to 32768 characters.</ArgTableRow>
+<ArgTableRow arg="qos" typ="num">
+MQTT quality of service of the message. A value above 2 fails with `Max QoS is 2`.
+- `0` (default) - Received at most once: sent one time, with no confirmation.
+- `1` - Received at least once: sent until the broker confirms it with `PUBACK`.
+- `2` - Received exactly once: four-packet exchange (`PUBLISH`, `PUBREC`, `PUBREL`, `PUBCOMP`).
+</ArgTableRow>
+<ArgTableRow arg="retain" typ="bool">Ask the broker to keep the message as the retained message of the topic. The broker sends a retained message to every client that subscribes to the topic later. Default: no.</ArgTableRow>
+<ArgTableRow arg="disconnect-after" typ="bool">Disconnect from the broker after the message is sent. Default: no.</ArgTableRow>
+<ArgTableRow arg="force" typ="bool">When the router is not connected to the broker, connect first and then publish. The connection stays open afterwards. With `force=no`, the command fails with `Broker not connected`. Default: yes.</ArgTableRow>
 </ArgTable>

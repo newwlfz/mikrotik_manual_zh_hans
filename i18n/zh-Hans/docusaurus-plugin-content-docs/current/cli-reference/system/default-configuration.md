@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/system/default-configuration"
 title: "default-configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/system/default-configuration
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T20:21:19.170Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## system/default-configuration 
 **类型：** 设置目录
 
-显示设备的默认配置脚本。请参阅[默认配置](/docs/getting-started/configuration-management/default-configurations)。
+显示设备的默认配置脚本。请参阅[默认配置](../../getting-started/configuration-management/default-configurations.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="script" typ="string">Default configuration script of the device. RouterOS runs it after an installation and after a configuration reset without `no-defaults=yes` or `run-after-reset`. Lines that start with `#|` summarise what it sets up. The commands under `:if ($action = "apply")` create the configuration, the commands under `:if ($action = "revert")` remove it.</ArgTableRow>

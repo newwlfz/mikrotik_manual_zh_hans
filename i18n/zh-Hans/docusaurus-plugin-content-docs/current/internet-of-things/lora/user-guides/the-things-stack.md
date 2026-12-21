@@ -7,11 +7,7 @@ tags:
   - 'lora'
   - 'iot'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/the-things-stack
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 [The Things Stack](https://console.cloud.thethings.network/) 是 The Things network 的新版本。
@@ -39,7 +35,7 @@ translation_source: "tm"
 ### UDP 场景 {#udp-scenario}
 
 :::warning
-[LNS/CUPS](/docs/internet-of-things/lora/user-guides/the-things-stack#lns-and-cups-scenario) 更加安全，建议改用该方式！
+[LNS/CUPS](./the-things-stack.md#lns-and-cups-scenario) 更加安全，建议改用该方式！
 :::
 UDP 是服务器与网关之间通信的传统方式。
 
@@ -89,9 +85,9 @@ UDP 是服务器与网关之间通信的传统方式。
 
 ![The Things Stack gateway page above WinBox LoRa Servers and the TTN V3 server dialog with LNS, key and SSL highlighted](/img/06acb23a58d3d095.webp)
 
-如果使用默认设置，网关内部的 [**builtin-trust-store**](/docs/authentication-authorization-accounting/certificates#settings) 应针对 **lora** 服务启用，并且应已预装所需的 Root CA。**可以跳到下一步**。
+如果使用默认设置，网关内部的 [**builtin-trust-store**](../../../authentication-authorization-accounting/certificates.md#settings) 应针对 **lora** 服务启用，并且应已预装所需的 Root CA。**可以跳到下一步**。
 
-**可选**：如果已禁用 [**builtin-trust-store**](/docs/authentication-authorization-accounting/certificates#settings) 并希望手动上传证书，请下载并导入 [根证书](https://www.thethingsindustries.com/docs/reference/root-certificates/)。
+**可选**：如果已禁用 [**builtin-trust-store**](../../../authentication-authorization-accounting/certificates.md#settings) 并希望手动上传证书，请下载并导入 [根证书](https://www.thethingsindustries.com/docs/reference/root-certificates/)。
 
 下载证书文件后，将其拖放到 RouterOS 文件菜单中，并导入证书列表：
 
@@ -107,9 +103,9 @@ UDP 是服务器与网关之间通信的传统方式。
 
 ![The Things Stack gateway page above WinBox LoRa server TTN V3 (eu1) with CUPS, port 443 and SSL set](/img/c3d21b3f77dbf8e1.webp)
 
-如果使用默认设置，网关内部的 [**builtin-trust-store**](/docs/authentication-authorization-accounting/certificates#settings) 应针对 **lora** 服务启用，并且应已预装所需的 Root CA。**可以跳到下一步**。
+如果使用默认设置，网关内部的 [**builtin-trust-store**](../../../authentication-authorization-accounting/certificates.md#settings) 应针对 **lora** 服务启用，并且应已预装所需的 Root CA。**可以跳到下一步**。
 
-**可选**：如果已禁用 [**builtin-trust-store**](/docs/authentication-authorization-accounting/certificates#settings) 并希望手动上传证书，请下载并导入 [根证书](https://www.thethingsindustries.com/docs/reference/root-certificates/)。
+**可选**：如果已禁用 [**builtin-trust-store**](../../../authentication-authorization-accounting/certificates.md#settings) 并希望手动上传证书，请下载并导入 [根证书](https://www.thethingsindustries.com/docs/reference/root-certificates/)。
 
 下载证书文件后，将其拖放到 RouterOS 文件菜单中，并导入证书列表：
 

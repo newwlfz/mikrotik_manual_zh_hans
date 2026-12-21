@@ -2,11 +2,11 @@
 sidebar_key: "cli-reference/zerotier/peer"
 title: "peer"
 source: https://manual.mikrotik.com/docs/cli-reference/zerotier/peer
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:18:38.219Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 ---
 
 -----------
@@ -15,18 +15,20 @@ translation_source: "tm"
 **软件包：** zerotier
 **类型：** 目录
 
-ZeroTier 的 peer 是一个信息性部分，包含你的节点已知的节点列表。除非节点加入同一网络并在该网络中获得授权，否则节点之间无法相互通信。
+ZeroTier 的对等节点（peer）是一个信息性区域，列出你的节点已知的节点。ZeroTier 的根服务器具有 `PLANET` 角色。节点只有在加入并获授权于同一网络后，才能相互通信。示例请参阅 [ZeroTier](../../virtual-private-networks.md)。
 
 ```ros
-[admin@Home] > `/zerotier/peer/print` 
-Columns: INSTANCE, ZT-ADDRESS, LATENCY, ROLE, PATH
-# INSTANCE  ZT-ADDRESS  LATENCY  ROLE    PATH
-0 zt1       61d294b9cb  186ms    PLANET  active,preferred,50.7.73.34/9993,recvd:4s526ms                  
-1 zt1       62f865ae71  270ms    PLANET  active,preferred,50.7.252.138/9993,recvd:4s440ms,sent:9s766ms   
-2 zt1       778cde7190  132ms    PLANET  active,preferred,103.195.103.66/9993,recvd:4s579ms,sent:9s766ms 
-3 zt1       992fcf1db7  34ms     PLANET  active,preferred,195.181.173.159/9993,recvd:4s675ms,sent:4s712ms
-4 zt1       159924d630  130ms    LEAF    active,preferred,34.121.192.xx/21002,recvd:3s990ms,sent:3s990ms
+[admin@MikroTik] > /zerotier/peer/print
+Columns: INSTANCE, ZT-ADDRESS, LATENCY, ROLE
+# INSTANCE  ZT-ADDRESS  LATENCY  ROLE
+0 zt1       778cde7190  138ms    PLANET
+1 zt1       cafe04eba9  29ms     PLANET
+2 zt1       cafe80ed74  161ms    PLANET
+3 zt1       cafefd6717  250ms    PLANET
+4 zt1       e47058aa3e  15ms     LEAF
 ```
+
+在较宽的终端窗口中，该列表还包含 `PATH` 列：每个 peer 的路径及其标志（例如 `active,preferred`）、peer 的 IP 地址和 UDP 端口（例如 `50.7.73.34/9993`），以及自收到来自该 peer 的数据包和向该 peer 发送数据包以来经过的时间（例如 `recvd:4s526ms,sent:9s766ms`）。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="B" typ="bonded">Whether the peer is bonded.</ArgTableRow>

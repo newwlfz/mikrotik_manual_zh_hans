@@ -8,11 +8,7 @@ tags:
   - 'arp'
   - 'mac-address'
 source: https://manual.mikrotik.com/docs/wired-connections/pwr-line
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 PWR-Line 系列设备支持在受支持的设备之间通过普通电力线实现类似以太网的连接。当接入同一电路时，PWR-Line 设备将使用 HomePlug AV 标准建立连接。
@@ -23,9 +19,9 @@ PWR-Line 系列设备支持在受支持的设备之间通过普通电力线实�
 | :-- | :-- |
 | **arp** (*disabled \| enabled \| proxy-arp \| reply-only*; 默认：**enabled**) | ARP 模式：<ul><li>disabled - 接口不使用 ARP</li><li>enabled - 接口使用 ARP</li><li>proxy-arp - 接口使用 ARP 代理功能</li><li>reply-only - 接口仅应答来自匹配 IP 地址/MAC 地址组合的请求，这些组合已作为静态条目录入 <code>/ip/arp</code> 表中。动态条目不会自动存储到 ARP 表中。因此，为使通信成功，必须已存在有效的静态条目。</li></ul> |
 | **arp-accept** (*yes \| no*; 默认：**no**) | 定义接受来自尚未存在于 ARP 表中的设备的免费 ARP（GARP）帧时的行为：<ul><li>no - 不会在 ARP 表中创建新条目</li><li>yes - 会在 ARP 表中创建新条目</li></ul> 该设置自 RouterOS 7.25.1 版本起可用。 |
-| **bandwidth** (*integer/integer*; 默认：**unlimited/unlimited**) | 设置接口将处理的最大 rx/tx 带宽，单位为 kbps。所有 Atheros [switch-chip](/docs/bridging-and-switching/switch-chip-features) 端口均支持 TX 限制。仅 Atheros8327/QCA8337 switch-chip 端口支持 RX 限制。 |
+| **bandwidth** (*integer/integer*; 默认：**unlimited/unlimited**) | 设置接口将处理的最大 rx/tx 带宽，单位为 kbps。所有 Atheros [switch-chip](../bridging-and-switching/switch-chip-features.md) 端口均支持 TX 限制。仅 Atheros8327/QCA8337 switch-chip 端口支持 RX 限制。 |
 | **comment** (*string*; 默认：) | 条目的描述性名称 |
-| **l2mtu** (*integer [0..65536]*; 默认：) | 二层最大传输单元。[RouterOS 中的 MTU](/docs/hardware/mtu-in-routeros) |
+| **l2mtu** (*integer [0..65536]*; 默认：) | 二层最大传输单元。[RouterOS 中的 MTU](../hardware/mtu-in-routeros.md) |
 | **mac-address** (*MAC*; 默认：) | 接口的 MAC 地址。 |
 | **mtu** (*integer [0..65536]*; 默认：**1500**) | 三层最大传输单元 |
 | **name** (*string*; 默认：) | 接口名称 |

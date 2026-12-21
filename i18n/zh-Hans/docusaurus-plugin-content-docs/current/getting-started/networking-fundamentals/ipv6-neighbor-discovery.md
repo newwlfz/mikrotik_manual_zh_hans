@@ -8,11 +8,7 @@ tags:
   - 'neighbor-discovery'
   - 'radvd'
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "IPv6 邻居发现"
 ---
 
@@ -52,7 +48,7 @@ RouterOS 使用 RADVD 定期向链路上的所有节点发送有关该链路的�
 - 默认路由器的链路本地地址。
 - 可选参数，例如链路 MTU、默认跳数限制和路由器生存时间。
 
-主机使用该通告配置其全局 IPv6 地址和默认路由器。全局地址由通告的[子网前缀](/docs/getting-started/networking-fundamentals/ipv6-addresses)和[接口标识符](/docs/getting-started/networking-fundamentals/ipv6-addresses#interface-identifier)构成，例如 EUI-64 标识符。
+主机使用该通告配置其全局 IPv6 地址和默认路由器。全局地址由通告的[子网前缀](./ipv6-addresses.md)和[接口标识符](./ipv6-addresses.md#interface-identifier)构成，例如 EUI-64 标识符。
 
 主机可以通过发送 ICMPv6 路由器请求数据包立即请求通告。在 Linux 上，**rtsol** 实用程序发送路由器请求。移动节点应定期发送路由器请求。
 
@@ -93,16 +89,16 @@ flowchart LR
 - 解析正在转发 IPv6 数据包的目标邻居节点的链路层地址，并在该地址发生变化时发出通知。
 - 确定是否可以向邻居发送 IPv6 数据包以及是否可以从邻居接收 IPv6 数据包。
 
-RFC 4861 定义了五种 ND 消息类型：Router Solicitation（RS）、Router Advertisement（RA）、Neighbor Solicitation（NS）、Neighbor Advertisement（NA）和 Redirect。路由器按如下方式处理这些消息，[`/ipv6/nd`](/docs/cli-reference/ipv6/nd) 菜单控制其 RS 响应和 RA：
+RFC 4861 定义了五种 ND 消息类型：Router Solicitation（RS）、Router Advertisement（RA）、Neighbor Solicitation（NS）、Neighbor Advertisement（NA）和 Redirect。路由器按如下方式处理这些消息，[`/ipv6/nd`](../../cli-reference/ipv6/nd.md) 菜单控制其 RS 响应和 RA：
 
 - Router Solicitation（RS）：路由器监听来自主机的 RS 消息，并以 Router Advertisement 作为响应。
-- Router Advertisement（RA）：路由器按固定间隔（`ra-interval`）发送未经请求的 RA，同时也会响应收到的 RS 消息。RA 的内容（前缀、标志、生命周期、MTU、计时器值）来自接口的 [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) 设置以及 [`/ipv6/nd/prefix`](/docs/cli-reference/ipv6/nd/prefix) 条目。`/ipv6/nd` 列表中有一个针对接口 `all` 的条目。针对特定接口的条目在该接口上优先于 `all` 条目。
+- Router Advertisement（RA）：路由器按固定间隔（`ra-interval`）发送未经请求的 RA，同时也会响应收到的 RS 消息。RA 的内容（前缀、标志、生命周期、MTU、计时器值）来自接口的 [`/ipv6/nd`](../../cli-reference/ipv6/nd.md) 设置以及 [`/ipv6/nd/prefix`](../../cli-reference/ipv6/nd/prefix.md) 条目。`/ipv6/nd` 列表中有一个针对接口 `all` 的条目。针对特定接口的条目在该接口上优先于 `all` 条目。
 - Neighbor Solicitation（NS），不受 `/ipv6/nd` 控制：路由器发送 NS 消息以解析其邻居的链路层地址，并在收到针对接口上自身某个地址（链路本地地址、SLAAC 地址或静态地址）的 NS 时，以 Neighbor Advertisement 作为响应。这包括针对路由器地址的重复地址检测（DAD）。
 - Neighbor Advertisement（NA）：如上一条所述，作为对 NS 的响应发送。
 
 主机之间的 NS 和 NA 消息由主机自行处理。
 
-路由器通告携带的内容不止前缀：还有跳数限制、managed address configuration 和 other configuration 标志、路由器生存时间与优先级、可达时间与重传定时器、源链路层地址、MTU、DNS 服务器和 NAT64 前缀。它们都在 [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) 中按接口设置，而通告的前缀在 [`/ipv6/nd/prefix`](/docs/cli-reference/ipv6/nd/prefix) 中设置。
+路由器通告携带的内容不止前缀：还有跳数限制、managed address configuration 和 other configuration 标志、路由器生存时间与优先级、可达时间与重传定时器、源链路层地址、MTU、DNS 服务器和 NAT64 前缀。它们都在 [`/ipv6/nd`](../../cli-reference/ipv6/nd.md) 中按接口设置，而通告的前缀在 [`/ipv6/nd/prefix`](../../cli-reference/ipv6/nd/prefix.md) 中设置。
 
 ## 示例 {#examples}
 
@@ -118,7 +114,7 @@ Columns: ADDRESS, INTERFACE, VRF, ADVERTISE, VALID, PREFERRED
 1 G 2001:db8::2/64  ether2     main  yes        forever  forever
 ```
 
-由于 [`advertise`](/docs/cli-reference/ipv6/address#advertise_) 设置，路由器添加了一条动态 [`/ipv6/nd/prefix`](/docs/cli-reference/ipv6/nd/prefix) 条目，并在 `ether2` 上通告该条目：
+由于 [`advertise`](../../cli-reference/ipv6/address.md#advertise_) 设置，路由器添加了一条动态 [`/ipv6/nd/prefix`](../../cli-reference/ipv6/nd/prefix.md) 条目，并在 `ether2` 上通告该条目：
 
 ```ros
 [admin@MikroTik] > /ipv6/nd/prefix/print
@@ -176,7 +172,7 @@ Flags: D - DYNAMIC
 
 ### 通告 DNS 服务器 {#advertising-dns-servers}
 
-RADVD 还可以向主机发送 [DNS](/docs/network-management/dns) 服务器：
+RADVD 还可以向主机发送 [DNS](../../network-management/dns.md) 服务器：
 
 ```ros
 /ipv6/nd/set [find where interface=all] \
@@ -189,7 +185,7 @@ RADVD 还可以向主机发送 [DNS](/docs/network-management/dns) 服务器：
 /ipv6/nd/set [find where interface=all] dns="" advertise-dns=self
 ```
 
-DNS 服务器列表和 `advertise-dns=self` 不能同时设置，因此该命令会清空列表。要让路由器应答主机的 DNS 查询，请在 [`/ip/dns`](/docs/cli-reference/ip/dns) 中启用 `allow-remote-requests`。
+DNS 服务器列表和 `advertise-dns=self` 不能同时设置，因此该命令会清空列表。要让路由器应答主机的 DNS 查询，请在 [`/ip/dns`](../../cli-reference/ip/dns.md) 中启用 `allow-remote-requests`。
 
 通告特定服务器时，每个 RA 还会携带路由器的链路本地地址作为 DNS 服务器，其生存时间为 0，表示该地址不再有效。如果路由器之前通告了自身（`advertise-dns=self`），这会告知主机停止使用该地址。正确处理 RA DNS 选项的客户端会忽略此服务器，或在它正在使用时将其移除。
 

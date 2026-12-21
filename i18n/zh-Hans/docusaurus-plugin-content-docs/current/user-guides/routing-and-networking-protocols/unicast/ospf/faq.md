@@ -7,11 +7,7 @@ tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "故障排除"
 ---
 
@@ -31,7 +27,7 @@ sidebar_label: "故障排除"
 | `TwoWay` | 对于在广播或 NBMA 网络上均为 `dr-other` 的两台路由器，该状态正常。它们通过 DR 和 BDR 交换路由，因此请检查两者与 DR 和 BDR 是否均为 `Full`。 |
 | `Init` | 本路由器能收到邻居的 Hello 数据包，但邻居收不到本路由器的 Hello 数据包。请检查防火墙和反方向的链路。 |
 | `ExStart` | 两台路由器能看到彼此，但数据库交换未开始：MTU 不匹配或 Router ID 重复。 |
-| `Full`，但缺少路由 | 该前缀不在 OSPF 中（没有接口模板匹配该接口或网络），区域类型对其进行了过滤（stub、NSSA），区域范围或路由过滤器将其抑制，链路两端的网络类型不同（例如 `broadcast` 和 `ptp`），或者该区域未连接到骨干区域（需要一个[虚拟链路](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links)）。 |
+| `Full`，但缺少路由 | 该前缀不在 OSPF 中（没有接口模板匹配该接口或网络），区域类型对其进行了过滤（stub、NSSA），区域范围或路由过滤器将其抑制，链路两端的网络类型不同（例如 `broadcast` 和 `ptp`），或者该区域未连接到骨干区域（需要一个[虚拟链路](./areas-and-virtual-links.md)）。 |
 
 ## 查看 OSPF 日志 {#read-the-ospf-log}
 
@@ -43,15 +39,15 @@ OSPF 将状态变化写入 `route,ospf,info` 主题，将丢弃的数据包写�
 
 | 日志消息 | 原因 |
 | :-- | :-- |
-| `dropping Hello from <address> - hello interval mismatch` | [`hello-interval`](/docs/cli-reference/routing/ospf/interface-template#hello-interval) 不一致。 |
-| `dropping Hello from <address> - dead interval mismatch` | [`dead-interval`](/docs/cli-reference/routing/ospf/interface-template#dead-interval) 不一致。 |
+| `dropping Hello from <address> - hello interval mismatch` | [`hello-interval`](../../../../cli-reference/routing/ospf/interface-template.md#hello-interval) 不一致。 |
+| `dropping Hello from <address> - dead interval mismatch` | [`dead-interval`](../../../../cli-reference/routing/ospf/interface-template.md#dead-interval) 不一致。 |
 | `dropping Hello from <address> - network mask mismatch` | 广播或 NBMA 链路上的地址具有不同的前缀长度。 |
-| `dropping Hello from <address> - external capability mismatch` | 区域类型不同，例如一台路由器上为 stub 区域，另一台上为标准区域。在该区域的所有路由器上将区域 [`type`](/docs/cli-reference/routing/ospf/area#type) 设置为相同的值。 |
+| `dropping Hello from <address> - external capability mismatch` | 区域类型不同，例如一台路由器上为 stub 区域，另一台上为标准区域。在该区域的所有路由器上将区域 [`type`](../../../../cli-reference/routing/ospf/area.md#type) 设置为相同的值。 |
 | `dropping DD from <address> - mtu size too large` | 接口 MTU 不同。邻居会保持在 `ExStart` 状态。 |
 | `authentication failed from <address> message has no authentication` | 仅在一台路由器上配置了认证。 |
-| `authentication failed from <address> wrong SA ID` | [`auth-id`](/docs/cli-reference/routing/ospf/interface-template#auth-id) 不一致。 |
+| `authentication failed from <address> wrong SA ID` | [`auth-id`](../../../../cli-reference/routing/ospf/interface-template.md#auth-id) 不一致。 |
 
-区域 ID 不匹配不会产生警告。邻居会从列表中消失，日志中仅显示邻居超时。请比较两台路由器上的 [`area-id`](/docs/cli-reference/routing/ospf/area#area-id)。
+区域 ID 不匹配不会产生警告。邻居会从列表中消失，日志中仅显示邻居超时。请比较两台路由器上的 [`area-id`](../../../../cli-reference/routing/ospf/area.md#area-id)。
 
 ## 在防火墙中允许 OSPF {#allow-ospf-in-the-firewall}
 
@@ -76,11 +72,11 @@ add chain=input protocol=ospf in-interface=ether2 action=accept \
     place-before=[find comment="defconf: drop everything else not coming from LAN"]
 ```
 
-关于 BFD 和其他路由协议，请参阅 [允许路由协议](/docs/firewall-and-quality-of-service/firewall/filter#allow-routing-protocols)。
+关于 BFD 和其他路由协议，请参阅 [允许路由协议](../../../../firewall-and-quality-of-service/firewall/filter.md#allow-routing-protocols)。
 
 ## 使用唯一的 Router ID {#use-a-unique-router-id}
 
-OSPF 域中的每台路由器都需要有各自的 Router ID。Router ID 相同的两个邻居会一直停留在 `ExStart` 状态。请显式设置 [`router-id`](/docs/cli-reference/routing/ospf/instance#router-id)，例如将其设为环回地址，而不要依赖 RouterOS 自动选择的地址。
+OSPF 域中的每台路由器都需要有各自的 Router ID。Router ID 相同的两个邻居会一直停留在 `ExStart` 状态。请显式设置 [`router-id`](../../../../cli-reference/routing/ospf/instance.md#router-id)，例如将其设为环回地址，而不要依赖 RouterOS 自动选择的地址。
 
 ## 会丢失组播的链路 {#links-that-lose-multicast}
 
@@ -93,4 +89,4 @@ set [find interfaces=ether4 and area=area1] type=nbma
 add area=area1 address=10.0.12.2%ether4
 ```
 
-两台路由器都需要 `nbma` 类型和一个指向另一台路由器的静态邻居。详情请参阅 [NBMA 子网上的发现](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship#discovery-on-nbma-subnets)。
+两台路由器都需要 `nbma` 类型和一个指向另一台路由器的静态邻居。详情请参阅 [NBMA 子网上的发现](./neighbour-relationship.md#discovery-on-nbma-subnets)。

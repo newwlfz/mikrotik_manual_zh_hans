@@ -8,8 +8,8 @@ tags:
   - 'qkd'
   - 'ppk'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T10:14:42.937Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -52,8 +52,8 @@ RouterOS 支持三种 PPK 来源：
 | PPK 来源 | 描述 |
 | :-- | :-- |
 | Static | 持久化、手动配置的密钥。 |
-| PSK | 动态生成的一次性预共享密钥。可选择仅用于初始 IKE SA（`psk-ike-initial`）。 |
-| QKD | 从 QKD 服务器动态拉取的密钥，使用后即被消耗。 |
+| PSK | 一次性动态生成的预共享密钥。可选择仅用于初始 IKE SA（`psk-ike-initial`）。 |
+| QKD | 从 QKD 服务器动态拉取密钥，使用后即被消耗。 |
 
 ## 3. 安全建议 {#3-security-recommendations}
 
@@ -223,7 +223,7 @@ set address=10.2.3.4:8020 cache-size=1 certificate=sae-client key-size=32 \
 
 ## 9. 参考资料 {#9-references}
 
-- IETF Draft: IKEv2 Post-Quantum PPK: [https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-qr-alt/](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-qr-alt/)
+- IETF 草案：IKEv2 Post-Quantum PPK：[https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-qr-alt/](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-qr-alt/)
 - [https://datatracker.ietf.org/doc/html/rfc9867](https://datatracker.ietf.org/doc/html/rfc9867)
 
 ## 备注 {#notes}

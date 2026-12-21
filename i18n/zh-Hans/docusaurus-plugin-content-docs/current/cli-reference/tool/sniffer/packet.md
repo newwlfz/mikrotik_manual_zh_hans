@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/sniffer/packet"
 sidebar_position: 3
 title: "packet"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/packet
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:22:55.830Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## tool/sniffer/packet 
 **类型：** 目录
 
-上次运行 [`start`](/docs/cli-reference/tool/sniffer/start) 捕获的数据包，保存在内存中，在嗅探器停止后保留 10 分钟，或保留至下次启动。`time` 以秒为单位计数，从捕获开始计时，显示精确到微秒。参阅 [数据包嗅探器](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer)。
+上次运行 [`start`](./start.md) 捕获的数据包，保存在内存中，在嗅探器停止后保留 10 分钟，或保留至下次启动。`time` 以秒为单位计数，从捕获开始计时，显示精确到微秒。参阅 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="time" typ="num">Time offset of the packet relative to the start of the capture, in seconds with microsecond precision.</ArgTableRow>

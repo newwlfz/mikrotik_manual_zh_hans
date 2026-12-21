@@ -8,15 +8,11 @@ tags:
   - 'ikev2'
   - 'eap'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/road-warrior-ikev2-eap
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "使用 EAP 和 User Manager 的移动办公（Road warrior）"
 ---
 
-使用 EAP 时，IKEv2 服务器的用户通过用户名和密码登录。路由器将身份验证交给 RADIUS 服务器处理。本页使用同一台路由器上的 [User Manager](/docs/authentication-authorization-accounting/user-manager)，即 RouterOS 的 RADIUS 服务器。用户无需在计算机和手机上安装客户端证书，其内置的 IKEv2 客户端即可工作。
+使用 EAP 时，IKEv2 服务器的用户通过用户名和密码登录。路由器将身份验证交给 RADIUS 服务器处理。本页使用同一台路由器上的 [用户管理器](../../authentication-authorization-accounting/user-manager.md)，即 RouterOS 的 RADIUS 服务器。用户无需在计算机和手机上安装客户端证书，其内置的 IKEv2 客户端即可工作。
 
 ```mermaid
 graph LR
@@ -26,13 +22,13 @@ graph LR
 
 ## 准备工作 {#what-you-need}
 
-1. 路由器公网地址的 DNS 名称。[IP Cloud](/docs/network-management/cloud) 可提供该名称。
+1. 路由器公网地址的 DNS 名称。[云](../../network-management/cloud.md) 可提供该名称。
 2. 路由器的 TCP 端口 80 可从互联网访问，用于证书。如果路由器位于 NAT 之后，请转发该端口。
 3. 路由器上的 `user-manager` 包。
 
 ## 获取证书 {#get-a-certificate}
 
-EAP-MSCHAPv2 需要 TLS 握手，因此服务器需要客户端能够检查的证书。大多数系统无需在客户端进行任何设置即可检查 Let's Encrypt 证书。使用 [`/certificate/add-acme`](/docs/cli-reference/certificate/add-acme) 为路由器的 DNS 名称获取证书：[证书](/docs/authentication-authorization-accounting/certificates) 介绍了该命令。证书颁发机构通过路由器的 TCP 端口 80 检查该名称，因此在证书签发和续订期间，该端口必须对互联网开放，并且该端口是 `www` 服务的端口：不要在该端口上向互联网开放管理访问。
+EAP-MSCHAPv2 需要 TLS 握手，因此服务器需要客户端能够检查的证书。大多数系统无需在客户端进行任何设置即可检查 Let's Encrypt 证书。使用 [`/certificate/add-acme`](../../cli-reference/certificate/add-acme.md) 为路由器的 DNS 名称获取证书：[证书](../../authentication-authorization-accounting/certificates.md) 介绍了该命令。证书颁发机构通过路由器的 TCP 端口 80 检查该名称，因此在证书签发和续订期间，该端口必须对互联网开放，并且该端口是 `www` 服务的端口：不要在该端口上向互联网开放管理访问。
 
 随后，证书会存在于证书存储中：
 
@@ -84,7 +80,7 @@ EAP-MSCHAPv2 需要 TLS 握手，因此服务器需要客户端能够检查的�
     policy-template-group=ike2-policies
 ```
 
-在防火墙中，允许来自互联网的 IKE 和 ESP 流量：规则请参阅 [IPsec 的防火墙和路由](/docs/virtual-private-networks/ipsec/firewall-and-routing)。
+在防火墙中，允许来自互联网的 IKE 和 ESP 流量：规则请参阅 [IPsec 的防火墙和路由](./firewall-and-routing.md)。
 
 用户连接后，服务器会显示用户名和客户端地址。在以下输出中，用户为 `tst`：
 
@@ -96,11 +92,11 @@ Columns: ID, STATE, UPTIME, PH2-TOTAL, REMOTE-ADDRESS, DYNAMIC-ADDRESS
 0 R tst  established  5s              1  203.0.113.2     192.168.77.253 
 ```
 
-有关拆分隧道和 DNS 服务器，请参阅[使用证书的 Road warrior](/docs/virtual-private-networks/ipsec/road-warrior-ikev2-certificates)：mode config 设置相同。
+有关拆分隧道和 DNS 服务器，请参阅[使用证书的 Road warrior](./road-warrior-ikev2-certificates.md)：mode config 设置相同。
 
 ## 连接 RouterOS 客户端 {#connect-a-routeros-client}
 
-RouterOS 路由器也可以作为客户端。它需要将签署服务器证书的 CA 作为受信任[证书](/docs/authentication-authorization-accounting/certificates)；在本示例中，客户端上的 CA 证书名称为 `ca`。配置文件、提议、策略组、模板、mode config 和对等端与使用证书的客户端相同；身份中包含用户名和密码：
+RouterOS 路由器也可以作为客户端。它需要将签署服务器证书的 CA 作为受信任[证书](../../authentication-authorization-accounting/certificates.md)；在本示例中，客户端上的 CA 证书名称为 `ca`。配置文件、提议、策略组、模板、mode config 和对等端与使用证书的客户端相同；身份中包含用户名和密码：
 
 ```ros
 /ip/ipsec/identity/add peer=office auth-method=eap \
@@ -135,8 +131,8 @@ RADIUS 属性 Framed-IP-Address 可为用户分配固定地址：
 
 ## 阅读更多 {#read-more}
 
-- [IPsec](/docs/virtual-private-networks/ipsec)：IKE 的工作原理、菜单和算法
-- [使用证书的 Road warrior](/docs/virtual-private-networks/ipsec/road-warrior-ikev2-certificates)：拆分隧道、DNS、其他系统的客户端
-- [User Manager](/docs/authentication-authorization-accounting/user-manager)
-- [RADIUS](/docs/authentication-authorization-accounting/radius)
-- [故障排除](/docs/virtual-private-networks/ipsec/troubleshooting)
+- [IPsec](../ipsec.md)：IKE 的工作原理、菜单和算法
+- [使用证书的 Road warrior](./road-warrior-ikev2-certificates.md)：拆分隧道、DNS、其他系统的客户端
+- [用户管理器](../../authentication-authorization-accounting/user-manager.md)
+- [RADIUS](../../authentication-authorization-accounting/radius.md)
+- [故障排除](./troubleshooting.md)

@@ -8,11 +8,7 @@ tags:
   - 'bridging'
   - 'wireless'
 source: https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-cli-example
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "故障转移 PtP CLI 示例"
 ---
 
@@ -67,7 +63,7 @@ Flags: X - disabled, R - running
 
 之前说明的所有步骤与 Bridge 和 Station 设备相同。配置无线接口时，需要使用不同的模式。  
 
-### 适用于网桥设备 {#for-bridge-device}
+### 用于网桥设备 {#for-bridge-device}
 
 - 选择 SSID、密码、频率，并选择将作为该配置 **网桥** 的网桥模式选项。请参阅示例。
 - 设置所需参数后，启用 W60G 接口。
@@ -80,7 +76,7 @@ Flags: X - disabled, R - running
 [admin@MikroTik] > /interface/w60g/enable wlan60-1
 ```
 
-### 适用于 station 设备 {#for-station-device}
+### 用于 station 设备 {#for-station-device}
 
 - 选择与网桥设备相同的 SSID、密码和频率，并选择 station-bridge 模式选项，该选项将在配置中充当 **station**，请参阅示例。
 - 设置所需参数后，启用 W60G 接口。

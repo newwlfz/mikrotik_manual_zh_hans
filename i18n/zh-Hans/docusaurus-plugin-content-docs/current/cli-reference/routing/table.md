@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/table"
 sidebar_position: 19
 title: "table"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/table
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T19:20:21.960Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -24,5 +20,5 @@ translation_source: "tm"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Name of the routing table.</ArgTableRow>
-<ArgTableRow arg="fib" typ="switch" unset="1">Flag indicating whether routes in this table will be installed in the [FIB](/docs/user-guides/routing-and-networking-protocols/routing-decision#forwarding-information-base).</ArgTableRow>
+<ArgTableRow arg="fib" typ="switch" unset="1">Flag indicating whether routes in this table will be installed in the [FIB](../../user-guides/routing-and-networking-protocols/routing-decision.md#forwarding-information-base).</ArgTableRow>
 </ArgTable>

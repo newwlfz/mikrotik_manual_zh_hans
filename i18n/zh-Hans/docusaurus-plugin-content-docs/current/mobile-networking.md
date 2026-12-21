@@ -7,11 +7,7 @@ tags:
   - 'lte'
   - '5g'
 source: https://manual.mikrotik.com/docs/mobile-networking
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "移动网络"
 ---
 

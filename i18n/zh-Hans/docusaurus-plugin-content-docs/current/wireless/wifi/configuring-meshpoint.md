@@ -9,11 +9,7 @@ tags:
   - 'mesh'
   - '802.11s'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-meshpoint
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "配置 MeshPoint"
 ---
 
@@ -76,7 +72,7 @@ Mesh 节点会与覆盖范围内的每个邻居建立对等连接。HWMP 通过�
 ## 配置 {#configuration}
 
 :::warning
-Wi-Fi 和网桥更改可能会中断管理连接。请通过以太网端口连接，或使用 [Winbox](/docs/management-tools/winbox) 的 Neighbors 标签页按 MAC 地址连接。
+Wi-Fi 和网桥更改可能会中断管理连接。请通过以太网端口连接，或使用 [Winbox](../../management-tools/winbox.md) 的 Neighbors 标签页按 MAC 地址连接。
 :::
 
 Mesh gate 可以是带 DHCP Server 的路由器，也可以是将 mesh 网桥接入 LAN 的二层接入点。Mesh node 是一个接入点，通过其 MeshPoint Wi-Fi 接口将客户端流量接入 mesh。

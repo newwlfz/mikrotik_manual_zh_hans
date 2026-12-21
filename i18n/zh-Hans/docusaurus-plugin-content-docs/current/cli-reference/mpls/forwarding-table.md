@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/mpls/forwarding-table"
 sidebar_position: 1
 title: "forwarding-table"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/forwarding-table
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T14:18:08.401Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-路由器用于收到的带标签数据包的标签交换条目。请参阅 [LDP](/docs/cli-reference/mpls/ldp)。
+路由器用于收到的带标签数据包的标签交换条目。请参阅 [LDP](./ldp.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="L" typ="ldp">The entry comes from LDP.</ArgTableRow>

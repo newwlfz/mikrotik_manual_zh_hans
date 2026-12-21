@@ -5,11 +5,7 @@ description: "从 MikroTik RouterOS 无线功能开始：查找适用于您的�
 tags:
   - 'wireless'
 source: https://manual.mikrotik.com/docs/wireless
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "无线"
 ---
 
@@ -21,12 +17,12 @@ MikroTik 无线设备分为多个系列，每个系列都在各自的 RouterOS �
 
 | Device family | RouterOS menu | Driver package |
 | :-- | :-- | :-- |
-| [Wi-Fi 6 / 7 (802.11ax/be)](/docs/wireless/wifi) | `/interface/wifi` | `wifi-qcom`, `wifi-qcom-be`, `wifi-mediatek` |
-| [Wi-Fi 5 (802.11ac)](/docs/wireless/wifi-ac) | `/interface/wifi` *or* `/interface/wireless` | `wifi-qcom-ac` *or* `wireless` |
-| [802.11 a/b/g/n](/docs/wireless/abgn) | `/interface/wireless` | `wireless` |
-| [60 GHz (W60G)](/docs/wireless/w60g) | `/interface/w60g` *or* `/interface/wifi` | `wireless` |
+| [Wi-Fi 6 / 7 (802.11ax/be)](./wireless/wifi.md) | `/interface/wifi` | `wifi-qcom`, `wifi-qcom-be`, `wifi-mediatek` |
+| [Wi-Fi 5 (802.11ac)](./wireless/wifi-ac.md) | `/interface/wifi` *or* `/interface/wireless` | `wifi-qcom-ac` *or* `wireless` |
+| [802.11 a/b/g/n](./wireless/abgn.md) | `/interface/wireless` | `wireless` |
+| [60 GHz (W60G)](./wireless/w60g.md) | `/interface/w60g` *or* `/interface/wifi` | `wireless` |
 
-在 Wi-Fi 设备中，只有 802.11ac ARM 设备可以选择驱动包；[Wi-Fi 5 (802.11ac)](/docs/wireless/wifi-ac) 部分介绍了如何选择。
+在 Wi-Fi 设备中，只有 802.11ac ARM 设备可以选择驱动包；[Wi-Fi 5 (802.11ac)](./wireless/wifi-ac.md) 部分介绍了如何选择。
 
 :::tip[不确定您的设备属于哪个系列？]
 型号名称通常能体现标准。例如，**wAP ax** 和 **hAP ax³** 属于 802.11ax（Wi-Fi 6），**hAP be lite** 属于 802.11be（Wi-Fi 7），**hAP ac²** 和 **wAP ac** 属于 802.11ac（Wi-Fi 5），而 Cube **60Pro** 是 60 GHz（W60G）设备。
@@ -36,18 +32,18 @@ MikroTik 无线设备分为多个系列，每个系列都在各自的 RouterOS �
 
 | 我想要…… | `/interface/wifi` 设备 | `/interface/wireless` 设备 |
 | :-- | :-- | :-- |
-| 了解菜单、配置文件和工具 | [Wi-Fi](/docs/wireless/wifi) | [无线接口](/docs/wireless/abgn/wireless-interface) |
-| 在路由器后方添加接入点 | [独立接入点](/docs/wireless/wifi/configuring-standalone-access-point) | |
-| 不使用线缆扩展 Wi-Fi | [中继器](/docs/wireless/wifi/configuring-repeater)、[EasyMesh](/docs/wireless/wifi/configuring-easymesh)、[MeshPoint](/docs/wireless/wifi/configuring-meshpoint) | [HWMP+ 网状网络](/docs/wireless/abgn/hwmpplus-mesh) |
-| 管理多个接入点 | [WiFi CAPsMAN](/docs/wireless/wifi/capsman) | [CAPsMAN](/docs/wireless/abgn/capsman) |
-| 帮助客户端在接入点之间漫游 | [Steering](/docs/wireless/wifi/configuring-steering) | |
-| 为设备提供各自的密码短语或 VLAN | [PPSK](/docs/wireless/wifi/configuring-ppsk) | [无线网络上的 VLAN](/docs/wireless/abgn/vlans-on-wireless) |
-| 使用 802.1X/EAP 或 MAC 认证 | [企业级认证和 MAC 认证](/docs/wireless/wifi/configuring-enterprise-and-mac-authentication) | [企业级无线安全](/docs/wireless/user-guides/enterprise-wireless-security-user) |
-| 构建长距离室外链路 | [室外 CPE 到 AP 链路](/docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links) | [Nv2](/docs/wireless/abgn/nv2)、[站点模式](/docs/wireless/user-guides/wireless-station-modes) |
-| 通告 Hotspot 2.0 | [Interworking](/docs/wireless/wifi/interworking-for-wifi6) | [Interworking 配置文件](/docs/wireless/abgn/interworking-profiles) |
-| 设置新的 hAP be³ Media | [初始步骤](/docs/wireless/wifi/first-steps-hap-be3-media)、[多链路操作](/docs/wireless/wifi/multi-link-operation) | |
-| 解决无线问题 | [扫描无线环境](/docs/wireless/wifi#scan-the-air) | [无线故障排除](/docs/wireless/abgn/wireless-troubleshooting)、[频谱扫描](/docs/wireless/abgn/spectral-scan) |
-| 构建 60 GHz 链路 | [W60G](/docs/wireless/w60g) | [W60G](/docs/wireless/w60g) |
+| 了解菜单、配置文件和工具 | [Wi-Fi](./wireless/wifi.md) | [无线接口](./wireless/abgn/wireless-interface.md) |
+| 在路由器后方添加接入点 | [独立接入点](./wireless/wifi/configuring-standalone-access-point.md) | |
+| 不使用线缆扩展 Wi-Fi | [中继器](./wireless/wifi/configuring-repeater.md)、[配置 EasyMesh](./wireless/wifi/configuring-easymesh.md)、[配置 MeshPoint](./wireless/wifi/configuring-meshpoint.md) | [HWMP+ 网状网络](./wireless/abgn/hwmpplus-mesh.md) |
+| 管理多个接入点 | [WiFi CAPsMAN](./wireless/wifi/capsman.md) | [CAPsMAN](./wireless/abgn/capsman.md) |
+| 帮助客户端在接入点之间漫游 | [Steering](./wireless/wifi/configuring-steering.md) | |
+| 为设备提供各自的密码短语或 VLAN | [PPSK](./wireless/wifi/configuring-ppsk.md) | [无线网络上的 VLAN](./wireless/abgn/vlans-on-wireless.md) |
+| 使用 802.1X/EAP 或 MAC 认证 | [企业级认证和 MAC 认证](./wireless/wifi/configuring-enterprise-and-mac-authentication.md) | [企业级无线安全](./wireless/user-guides/enterprise-wireless-security-user.md) |
+| 构建长距离室外链路 | [室外 CPE 到 AP 链路](./wireless/wifi/configuring-outdoor-cpe-to-ap-links.md) | [Nv2](./wireless/abgn/nv2.md)、[站点模式](./wireless/user-guides/wireless-station-modes.md) |
+| 通告 Hotspot 2.0 | [Interworking](./wireless/wifi/interworking-for-wifi6.md) | [Interworking 配置文件](./wireless/abgn/interworking-profiles.md) |
+| 设置新的 hAP be³ Media | [初始步骤](./wireless/wifi/first-steps-hap-be3-media.md)、[多链路操作](./wireless/wifi/multi-link-operation.md) | |
+| 解决无线问题 | [扫描无线环境](./wireless/wifi.md#scan-the-air) | [无线故障排除](./wireless/abgn/wireless-troubleshooting.md)、[频谱扫描](./wireless/abgn/spectral-scan.md) |
+| 构建 60 GHz 链路 | [W60G](./wireless/w60g.md) | [W60G](./wireless/w60g.md) |
 
 ## 选择驱动包 {#choose-the-driver-package}
 
@@ -114,4 +110,4 @@ MikroTik 设备在 2.4 GHz、5 GHz、6 GHz 和 60 GHz 频段提供射频；例�
 - **PtP 或 PtMP：** PtMP 接入点通常配有扇区天线，可覆盖更宽的角度，但增益和距离较小。PtMP 链路的接入点需要 RouterOS 许可证级别 4；客户端以及 PtP 链路的两端可以使用级别 3 和更窄的波束。
 - **速率：** 短链路要获得最高速率，使用 60 GHz；较长链路使用 5 GHz。
 
-对于大量接入点，使用 CAPsMAN：[WiFi CAPsMAN](/docs/wireless/wifi/capsman) 适用于 `/interface/wifi` 设备，[CAPsMAN](/docs/wireless/abgn/capsman) 适用于 `/interface/wireless` 设备。一台 CCR 设备可控制数百个接入点；要控制数千个，使用 CHR 或 x86 机器。
+对于大量接入点，使用 CAPsMAN：[WiFi CAPsMAN](./wireless/wifi/capsman.md) 适用于 `/interface/wifi` 设备，[CAPsMAN](./wireless/abgn/capsman.md) 适用于 `/interface/wireless` 设备。一台 CCR 设备可控制数百个接入点；要控制数千个，使用 CHR 或 x86 机器。

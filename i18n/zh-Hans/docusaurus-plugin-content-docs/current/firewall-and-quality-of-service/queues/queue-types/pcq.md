@@ -8,11 +8,7 @@ tags:
   - 'queues'
   - 'queue-types'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Per Connection Queue (PCQ) 将流量划分为多个子流，并为每个子流分配独立的 FIFO 队列。一个 PCQ 类型的队列即可替代为每台设备单独配置的队列。
@@ -34,7 +30,7 @@ PCQ 的工作方式由两个属性决定：
 
 PCQ 按数据包而不是按字节分配：每台活动设备发送相同数量的数据包。发送相同大小数据包的设备获得相同的速率。发送较大数据包的设备会获得更大份额的速率。
 
-简单队列不会限制经过 FastTrack 的连接，而默认配置中包含一条针对已建立连接的 FastTrack 规则。示例的前两行用于禁用该规则。如要通过其他方式让流量脱离 FastTrack，请参阅[简单队列](/docs/firewall-and-quality-of-service/queues/simple-queue)。
+简单队列不会限制经 FastTrack 处理的连接，而默认配置中包含一条针对已建立连接的 FastTrack 规则。示例的前两行禁用该规则。关于使流量脱离 FastTrack 的其他方法，请参阅 [简单队列](../simple-queue.md)。
 
 ```ros
 /ip/firewall/filter
@@ -56,7 +52,7 @@ add name=lan target=192.168.88.0/24 max-limit=20M/100M \
 
 ## 将每个设备限制为固定速率 {#limit-each-device-to-a-fixed-rate}
 
-设置 `pcq-rate`，为每个设备分配单独的速率限制。包含简单队列和队列树的完整配置请参阅 [PCQ 示例](/docs/firewall-and-quality-of-service/queues/pcq-example)。
+设置 `pcq-rate`，为每个设备分配单独的速率限制。包含简单队列和队列树的完整配置请参阅 [PCQ 示例](../pcq-example.md)。
 
 ## 按网络而非地址限制 {#limit-networks-instead-of-addresses}
 
@@ -94,7 +90,7 @@ add name=customers target=192.168.88.0/24 \
 
 ## 阅读更多 {#read-more}
 
-- [PCQ 示例](/docs/firewall-and-quality-of-service/queues/pcq-example) - 为每个设备设置固定速率限制。
-- [队列突发](/docs/firewall-and-quality-of-service/queues/queue-burst) - 突发的工作方式。PCQ 为每个子流使用相同的突发设置：`pcq-burst-rate`、`pcq-burst-threshold` 和 `pcq-burst-time`。
-- [队列类型](/docs/firewall-and-quality-of-service/queues/queue-types) - 所有类型及默认队列类型。
-- [`/queue/type` CLI 参考](/docs/cli-reference/queue/type) - 所有属性。
+- [PCQ 示例](../pcq-example.md) - 为每个设备设置固定速率限制。
+- [队列突发](../queue-burst.md) - 突发的工作方式。PCQ 为每个子流使用相同的突发设置：`pcq-burst-rate`、`pcq-burst-threshold` 和 `pcq-burst-time`。
+- [队列类型](../queue-types.md) - 所有类型及默认队列类型。
+- [`/queue/type` CLI 参考](../../../cli-reference/queue/type.md) - 所有属性。

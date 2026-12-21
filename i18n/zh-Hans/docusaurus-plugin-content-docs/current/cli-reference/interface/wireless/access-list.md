@@ -3,10 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/access-list"
 sidebar_position: 1
 title: "access-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/access-list
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +12,7 @@ translation_model: "subq-savant-1.4-free"
 **包：** wireless-rep
 **类型：** 目录
 
-接入点在客户端连接时检查的规则：接受或拒绝该客户端，并设置其连接参数。请参阅 [Access list](/docs/wireless/abgn/wireless-interface)。
+接入点在客户端连接时检查的规则：接受或拒绝该客户端，并设置其连接参数。请参阅 [Access list](../../../wireless/abgn/wireless-interface.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

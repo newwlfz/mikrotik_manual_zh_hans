@@ -7,22 +7,18 @@ tags:
   - 'storage'
   - 'filesystem'
 source: https://manual.mikrotik.com/docs/hardware/disks
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "磁盘"
 ---
 
-[*Disks CLI Reference*](/docs/cli-reference/disk)
+[*Disks CLI Reference*](../cli-reference/disk.md)
 
 RouterOS 会检测连接到路由器的存储驱动器（USB、SATA、NVMe 和 microSD 驱动器），并在启动时或插入时自动挂载它们。可使用任意数量的驱动器，上限取决于路由器的支持能力，例如用于 User Manager 数据库、Web Proxy 缓存、Container 存储或日志文件。
 
-本页介绍驱动器本身：如何检测、格式化和管理。网络存储协议（iSCSI、NFS、SMB、NVMe over TCP）、RAID 和高级文件系统属于 [Storage](/docs/storage) 软件包，相关内容在 [Storage](/docs/storage) 章节中介绍。
+本页介绍驱动器本身：如何检测、格式化和管理。网络存储协议（iSCSI、NFS、SMB、NVMe over TCP）、RAID 和高级文件系统属于 [存储](../storage.md) 软件包，相关内容在 [存储](../storage.md) 章节中介绍。
 
 :::info
-**Storage 软件包**增加了磁盘监控、RAID、rsync、iSCSI、NVMe over TCP、NFS、SMB 客户端以及 Btrfs 和 XFS 文件系统。详情请参阅 [Storage](/docs/storage) 章节。
+**Storage 软件包**增加了磁盘监控、RAID、rsync、iSCSI、NVMe over TCP、NFS、SMB 客户端以及 Btrfs 和 XFS 文件系统。详情请参阅 [存储](../storage.md) 章节。
 :::
 
 :::danger
@@ -41,13 +37,13 @@ Columns: SLOT, MODEL, INTERFACE, SIZE, FS
 0 B nvme9  TS1TUTE210T  PCIe 2x8 GT/s  1 024 209 543 168  -
 ```
 
-`print` 输出中的关键标志：
+print 输出中的关键标志：
 
 - `B - BLOCK-DEVICE` 表示该设备用于存储数据，因此可以格式化并使用。没有此标志的设备（例如 PCIe 桥接器）仅描述磁盘布局。
 - `E - EMPTY` 表示空插槽。
 - `M - MOUNTED` 表示文件系统已挂载的磁盘或分区。
 
-完整的标志列表请参阅 [磁盘 CLI 参考](/docs/cli-reference/disk)。
+完整的标志列表请参阅 [磁盘 CLI 参考](../cli-reference/disk.md)。
 
 文件系统和分区表受支持的磁盘会自动挂载，并显示在 `/file` 中。要确认磁盘是否可用，请在连接后检查它是否出现在 `/file` 中。
 
@@ -69,7 +65,7 @@ nvme9: format done
 
 - `ext4`  -  大多数用例的默认选择。支持多个分区和日志功能，且速度快。
 - `fat32` 和 `exfat`  -  几乎任何设备都可读取，例如相机或 Android 手机。`fat32` 有 4 GB 文件大小限制。
-- `btrfs` 和 `xfs`  -  高级文件系统，需要 [Storage](/docs/storage) 软件包。请参阅 [Btrfs](/docs/storage/btrfs)。
+- `btrfs` 和 `xfs`  -  高级文件系统，需要 [存储](../storage.md) 软件包。请参阅 [Btrfs](../storage/btrfs.md)。
 - `discard` 和 `discard-secure`  -  丢弃驱动器上的所有块，而不写入文件系统。
 - `wipe` 和 `wipe-quick`  -  删除文件系统和所有数据。`wipe` 会覆盖数据，因此无法恢复；`wipe-quick` 仅删除文件系统。
 
@@ -143,10 +139,10 @@ Columns: SLOT, MODEL, INTERFACE, SIZE, FS
 ## 交换空间 {#swap-space}
 
 :::info
-交换空间需要 [container](/docs/containers) 软件包。
+交换空间需要 [container](../containers.md) 软件包。
 :::
 
-交换空间为 [containers](/docs/containers) 预留，使其能够使用比路由器可用内存更多的内存运行。它可以是整个分区或一个文件。交换空间大小上限为路由器可用 RAM 的 10 倍。
+交换空间为 [containers](../containers.md) 预留，使其能够使用比路由器可用内存更多的内存运行。它可以是整个分区或一个文件。交换空间大小上限为路由器可用 RAM 的 10 倍。
 
 交换分区将整个磁盘或分区专用于交换，性能优于交换文件：
 
@@ -154,7 +150,7 @@ Columns: SLOT, MODEL, INTERFACE, SIZE, FS
 /disk/set nvme9-part1 swap=yes
 ```
 
-交换文件驻留在现有文件系统上，例如 [Btrfs](/docs/storage/btrfs) 磁盘，并且仅占用与其大小相等的空间：
+交换文件驻留在现有文件系统上，例如 [Btrfs](../storage/btrfs.md) 磁盘，并且仅占用与其大小相等的空间：
 
 ```ros
 /disk/add type=file file-path=nvme9-part1/swapfile file-size=512M swap=yes
@@ -181,7 +177,7 @@ Columns: SLOT, MOUNT-POINT, SIZE, FS, SWAP
 /disk/add type=tmpfs tmpfs-max-size=100M
 ```
 
-该文件夹在 `/file` 中显示为磁盘条目，例如 `tmp1`。`tmpfs-max-size` 限制该文件夹可使用的内存大小。在存储空间有限的设备上，或对于重启后必须清除的数据，请使用基于内存的文件夹。有关大小限制、共享以及重启后的行为，请参阅 [Tmpfs](/docs/storage/tmpfs)。
+该文件夹在 `/file` 中显示为磁盘条目，例如 `tmp1`。`tmpfs-max-size` 限制该文件夹可使用的内存大小。在存储空间有限的设备上，或对于重启后必须清除的数据，请使用基于内存的文件夹。有关大小限制、共享以及重启后的行为，请参阅 [Tmpfs](../storage/tmpfs.md)。
 
 ## 挂载镜像 {#mount-images}
 
@@ -233,7 +229,7 @@ Web Proxy 将缓存存放在磁盘上，通常是 USB 驱动器。在 `IP -> Pro
  5 usb1/cache-n-db/proxy                            web-proxy store                       2015-07-03 11:42:09
 ```
 
-缓存配置请参阅 [Web Proxy](/docs/network-management/proxy/web-proxy)。
+缓存配置请参阅 [Web Proxy](../network-management/proxy/web-proxy.md)。
 
 ## 检查和修复 {#check-and-repair}
 
@@ -332,11 +328,11 @@ R TOT  11.8Gbps  360 676  26.1GiB    nvme9-part2  0  device  sequential  read  4
 
 ## S.M.A.R.T. 驱动器健康状态 {#smart-drive-health}
 
-驱动器健康监控通过 S.M.A.R.T. 读取支持该功能的驱动器的诊断信息，例如温度、使用情况和错误计数器。请参阅 [S.M.A.R.T. 信息](/docs/hardware/disks/smart)。
+驱动器健康监控通过 S.M.A.R.T. 读取支持该功能的驱动器的诊断信息，例如温度、使用情况和错误计数器。请参阅 [S.M.A.R.T. 信息](./disks/smart.md)。
 
 ## Related
 
-- [存储](/docs/storage)  -  RAID、网络存储协议和高级文件系统。
-- [Containers](/docs/containers)  -  占用磁盘空间用于存放镜像和交换空间。
-- [S.M.A.R.T. 信息](/docs/hardware/disks/smart)  -  驱动器健康监控。
-- [磁盘 CLI 参考](/docs/cli-reference/disk)  -  `/disk` 的所有命令和参数。
+- [存储](../storage.md)  -  RAID、网络存储协议和高级文件系统。
+- [Containers](../containers.md)  -  占用磁盘空间用于存放镜像和交换空间。
+- [S.M.A.R.T. 信息](./disks/smart.md)  -  驱动器健康监控。
+- [磁盘 CLI 参考](../cli-reference/disk.md)  -  `/disk` 的所有命令和参数。

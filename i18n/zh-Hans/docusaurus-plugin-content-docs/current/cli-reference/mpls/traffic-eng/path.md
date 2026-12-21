@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/mpls/traffic-eng/path"
 sidebar_position: 3
 title: "path"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/path
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T14:18:08.401Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-TE 隧道路径：由头端使用 CSPF 计算的动态路径，或显式跳列表。请参阅[流量工程](/docs/user-guides/routing-and-networking-protocols)。
+TE 隧道路径：由头端使用 CSPF 计算的动态路径，或显式跳列表。请参阅[流量工程](../../../user-guides/routing-and-networking-protocols.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

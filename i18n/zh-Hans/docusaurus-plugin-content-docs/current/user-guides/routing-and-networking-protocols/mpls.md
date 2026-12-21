@@ -5,25 +5,21 @@ description: "RouterOS 中 MPLS 的工作原理：由 LDP 或 RSVP-TE 构建的�
 tags:
   - 'mpls'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 MPLS（多协议标签交换）通过附加在数据包上的标签转发数据包，而不是通过 IP 首部中的目的地址。转发决策（出接口和下一跳路由器）是对标签的查找，比路由查找（最长匹配前缀）更简单。
 
-对数据包进行标签交换的路由器不会处理其网络层首部。作用于 IP 数据包的防火墙规则和队列看不到标签交换的数据包：中转路由器 `forward` 链中的过滤规则不会匹配该路由器使用标签接收和发送的数据包，简单队列也不会对其计数。在 MPLS 网络的边缘（数据包进入或离开的位置）应用基于 IP 的操作，例如过滤和 NAT。入口是更合适的位置：在那里丢弃的流量不会经过 MPLS 骨干网。MPLS 数据包可以通过 EXP 位进行标记，并使用队列树排队，请参阅 [EXP 位和 MPLS 排队](/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing)。
+对数据包进行标签交换的路由器不会处理其网络层首部。作用于 IP 数据包的防火墙规则和队列看不到标签交换的数据包：中转路由器 `forward` 链中的过滤规则不会匹配该路由器使用标签接收和发送的数据包，简单队列也不会对其计数。在 MPLS 网络的边缘（数据包进入或离开的位置）应用基于 IP 的操作，例如过滤和 NAT。入口是更合适的位置：在那里丢弃的流量不会经过 MPLS 骨干网。MPLS 数据包可以通过 EXP 位进行标记，并使用队列树排队，请参阅 [EXP 位和 MPLS 排队](./mpls/exp-bit-and-mpls-queuing.md)。
 
 ## 标签交换路径 {#label-switched-paths}
 
 标签交换路径（LSP）将数据包从 MPLS 网络的一端传输到另一端。RouterOS 通过两种方式建立 LSP：
 
-- [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) 为活动路由分发标签。带标签的数据包沿路由表所走的路径与不带标签的数据包相同。当路由器沿某条路由转发不带标签的数据包，且已从下一跳获得该路由的标签时，它会添加该标签并将数据包发送至下一跳。当路由器收到带有其为某条路由分配的标签的数据包时，它会将该标签替换为该路由下一跳的标签，并继续转发数据包。默认情况下，出口路由器通告隐式空标签，出口前的最后一台路由器会移除该标签（倒数第二跳弹出）。在出口路由器上以及 TE 隧道上使用 `use-explicit-null=yes` 时，数据包会一直保留标签（显式空标签，标签 0）直至出口路由器。
-- [流量工程隧道](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng)（RSVP-TE）沿显式路径或沿头端路由器根据链路约束（如可用带宽）计算出的路径（CSPF）建立 LSP。
+- [LDP](./mpls/ldp.md) 为活动路由分发标签。带标签的数据包沿路由表所走的路径与不带标签的数据包相同。当路由器沿某条路由转发不带标签的数据包，且已从下一跳获得该路由的标签时，它会添加该标签并将数据包发送至下一跳。当路由器收到带有其为某条路由分配的标签的数据包时，它会将该标签替换为该路由下一跳的标签，并继续转发数据包。默认情况下，出口路由器通告隐式空标签，出口前的最后一台路由器会移除该标签（倒数第二跳弹出）。在出口路由器上以及 TE 隧道上使用 `use-explicit-null=yes` 时，数据包会一直保留标签（显式空标签，标签 0）直至出口路由器。
+- [流量工程隧道](./mpls/traffic-eng.md)（RSVP-TE）沿显式路径或沿头端路由器根据链路约束（如可用带宽）计算出的路径（CSPF）建立 LSP。
 
-服务运行在 LSP 之上：[VPLS](/docs/user-guides/routing-and-networking-protocols/mpls/vpls) 在站点之间承载以太网段，MPLS IP VPN 承载客户 VRF 的路由，详情请参阅 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf)。
+服务运行在 LSP 之上：[VPLS](./mpls/vpls.md) 在站点之间承载以太网段，MPLS IP VPN 承载客户 VRF 的路由，详情请参阅 [VRF](./vrf.md)。
 
 MPLS 为路由网络和桥接网络增加了协议与概念。在生产网络中使用 MPLS 之前，请先了解 MPLS 概念，例如可参考以下资料：
 
@@ -39,14 +35,14 @@ SMIPS 设备（hAP lite、hAP lite TC 和 hAP mini）不支持 MPLS。
 
 | 菜单 | 用途 |
 | :-- | :-- |
-| [`/mpls/settings`](/docs/cli-reference/mpls/settings) | 动态标签范围和 TTL 传播。 |
+| [`/mpls/settings`](../../cli-reference/mpls/settings.md) | 动态标签范围和 TTL 传播。 |
 | [`/mpls/interface`](/docs/user-guides/routing-and-networking-protocols/docs/cli-reference/mpls/interface) | 接口的 MPLS MTU。 |
-| [`/mpls/forwarding-table`](/docs/cli-reference/mpls/forwarding-table) | LDP、VPLS、VPN 和 TE 的标签交换条目。 |
-| [`/mpls/ldp`](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) | LDP 实例、接口、邻居、标签映射和过滤器，详见 [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp)。 |
-| [`/mpls/traffic-eng`](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng) | RSVP-TE 接口、路径、隧道和流，详见 [流量工程](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng)。 |
-| [`/mpls/mangle`](/docs/cli-reference/mpls/mangle) | 数据包标记和 EXP 重写，详见 [EXP 位与 MPLS 队列](/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing)。 |
-| [`/interface/vpls`](/docs/user-guides/routing-and-networking-protocols/mpls/vpls) | LDP 信令和动态 VPLS 接口，详见 [VPLS](/docs/user-guides/routing-and-networking-protocols/mpls/vpls)。 |
-| [`/routing/bgp/vpls`](/docs/user-guides/routing-and-networking-protocols/mpls/vpls) | BGP 信令 VPLS，详见 [VPLS](/docs/user-guides/routing-and-networking-protocols/mpls/vpls)。 |
+| [`/mpls/forwarding-table`](../../cli-reference/mpls/forwarding-table.md) | LDP、VPLS、VPN 和 TE 的标签交换条目。 |
+| [`/mpls/ldp`](./mpls/ldp.md) | LDP 实例、接口、邻居、标签映射和过滤器，详见 [LDP](./mpls/ldp.md)。 |
+| [`/mpls/traffic-eng`](./mpls/traffic-eng.md) | RSVP-TE 接口、路径、隧道和流，详见 [流量工程](./mpls/traffic-eng.md)。 |
+| [`/mpls/mangle`](../../cli-reference/mpls/mangle.md) | 数据包标记和 EXP 重写，详见 [EXP 位与 MPLS 队列](./mpls/exp-bit-and-mpls-queuing.md)。 |
+| [`/interface/vpls`](./mpls/vpls.md) | LDP 信令和动态 VPLS 接口，详见 [VPLS](./mpls/vpls.md)。 |
+| [`/routing/bgp/vpls`](./mpls/vpls.md) | BGP 信令 VPLS，详见 [VPLS](./mpls/vpls.md)。 |
 
 ## 标签与 TTL 设置 {#label-and-ttl-settings}
 

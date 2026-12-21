@@ -7,11 +7,7 @@ tags:
   - 'licensing'
   - 'chr'
 source: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr/chr-licensing
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CHR：许可"
 ---
 
@@ -27,7 +23,7 @@ sidebar_label: "CHR：许可"
 | P-Unlimited (Perpetual-Unlimited) | 无限制 | $250 |
 | P1、P10 或 P-Unlimited 的 60 天试用 | 与试用级别相同 | 免费 |
 
-- **Free**：CHR 以此级别运行，无时间限制。每个接口最多发送 1 Mbit/s；接收流量不受限制。[云服务](/docs/network-management/cloud) 需要付费永久许可证，在免费级别和试用期间均不可用。要开始使用，请下载磁盘镜像，并将其部署为虚拟机或云实例。
+- **Free**：CHR 以此级别运行，无时间限制。每个接口最多发送 1 Mbit/s；接收流量不受限制。[云服务](../../../network-management/cloud.md) 需要付费永久许可证，在免费级别和试用期间均不可用。要开始使用，请下载磁盘镜像，并将其部署为虚拟机或云实例。
 - **P1、P10 和 P-Unlimited** 是永久许可证：购买一次即可无时间限制使用。速度限制适用于每个接口发送的流量（上传）。P1 可升级到 P10 或 P-Unlimited，P10 可升级到 P-Unlimited。P-Unlimited 是最高级别，没有强制限制。
 - **60 天试用**：每个付费级别均可免费试用 60 天。试用需要已注册的 MikroTik.com 账户，并将 CHR System ID 关联到该账户；这也会为该实例启用许可证管理和购买功能。
 
@@ -50,11 +46,11 @@ sidebar_label: "CHR：许可"
 ```
 
 license 菜单的属性在
-[`/system/license`](/docs/cli-reference/system/license) CLI 参考中有说明。
+[`/system/license`](../../../cli-reference/system/license.md) CLI 参考中有说明。
 
 ## 开始试用 {#start-a-trial}
 
-新的 CHR 实例以免费级别运行。要获得付费级别的试用，请使用您的 MikroTik.com 账户注册该实例：在 CHR 上运行 [`/system/license/renew`](/docs/cli-reference/system/license/renew)（或在 WinBox 中选择 **Renew License**）。这会将 CHR System ID 关联到该账户，并开始所选级别的 60 天试用；该试用不会自动开始。该命令会要求输入 MikroTik.com 账户名和密码（一个[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)参数）。
+新的 CHR 实例以免费级别运行。要获得付费级别的试用，请使用您的 MikroTik.com 账户注册该实例：在 CHR 上运行 [`/system/license/renew`](../../../cli-reference/system/license/renew.md)（或在 WinBox 中选择 **Renew License**）。这会将 CHR System ID 关联到该账户，并开始所选级别的 60 天试用；该试用不会自动开始。该命令会要求输入 MikroTik.com 账户名和密码（一个[敏感](../../configuration-management/list-of-menus-with-sensitive-parameters.md)参数）。
 
 ### 在 WinBox 中开始试用 {#start-a-trial-in-winbox}
 
@@ -82,7 +78,7 @@ license 菜单的属性在
          level: free
    ```
 
-2. 运行 [`renew`](/docs/cli-reference/system/license/renew)，输入账户名、
+2. 运行 [`renew`](../../../cli-reference/system/license/renew.md)，输入账户名、
    密码和级别：
 
    ```text
@@ -123,7 +119,7 @@ license 菜单的属性在
 
 ## 许可证续订 {#license-renewal}
 
-拥有试用或付费许可证的 CHR 会联系 MikroTik 许可证服务器 `licence.mikrotik.com` 来续订其许可证。[`/system/license`](/docs/cli-reference/system/license) 菜单会显示两个时间：
+拥有试用或付费许可证的 CHR 会联系 MikroTik 许可证服务器 `licence.mikrotik.com` 来续订其许可证。[`/system/license`](../../../cli-reference/system/license.md) 菜单会显示两个时间：
 
 - **next-renewal-at**：路由器下次联系许可证服务器的时间。
 - **deadline-at**：必须成功连接许可证服务器的最晚时间。
@@ -161,7 +157,7 @@ license 菜单的属性在
    ![Pay using Prepaid key option](/img/632dab99c602c771.png)
    ![Checkout with the credit card and PayPal options](/img/96c08bb88da550cb.png)
 
-8. 在 CHR 上，使用你的账户运行 [`renew`](/docs/cli-reference/system/license/renew)（WinBox 中的 **Renew License**）。路由器仅在续订时应用已购买的许可证：重启不会应用。
+8. 在 CHR 上，使用你的账户运行 [`renew`](../../../cli-reference/system/license/renew.md)（WinBox 中的 **Renew License**）。路由器仅在续订时应用已购买的许可证：重启不会应用。
 
    ```text
    [admin@MikroTik] > /system/license/renew
@@ -236,7 +232,7 @@ CHR 许可证将升级到所选级别。在 CHR 上运行 `/system/license/renew
 
 要转移许可证：
 
-1. 使用 [`renew`](/docs/cli-reference/system/license/renew) 将新的 CHR 实例注册到旧实例的账户下：
+1. 使用 [`renew`](../../../cli-reference/system/license/renew.md) 将新的 CHR 实例注册到旧实例的账户下：
 
    ```text
    /system/license/renew
@@ -293,7 +289,7 @@ CHR 许可证将升级到所选级别。在 CHR 上运行 `/system/license/renew
 在引导或注册镜像**之前**创建副本。
 
 某些云服务提供商（例如 Linode）可能会为从同一磁盘镜像部署的多台机器授予相同的 System ID。为避免此问题，请在首次引导后、申请试用许可证之前运行
-[`/system/license/generate-new-id`](/docs/cli-reference/system/license/generate-new-id)。
+[`/system/license/generate-new-id`](../../../cli-reference/system/license/generate-new-id.md)。
 
 :::warning
 仅在免费级别的 CHR 上使用 `generate-new-id`。不要在已应用试用或付费许可证之后使用：这可能会阻止后续的许可证更新。

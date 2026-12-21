@@ -7,11 +7,10 @@ tags:
   - 'aws'
   - 'iot'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T10:01:56.280Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "用户指南"
 ---
 
@@ -19,8 +18,8 @@ sidebar_label: "用户指南"
 
 <DocCardList />
 
-## [分步安装](/docs/internet-of-things/lora/user-guides/step-by-step-installation) {#step-by-step-installation}
+## [逐步安装](./user-guides/step-by-step-installation.md) {#step-by-step-installation}
 
-## [AWS LoRaWAN 配置](/docs/internet-of-things/lora/user-guides/aws-lorawan-configuration) {#aws-lorawan-configuration}
+## [AWS LoRaWAN 配置](./user-guides/aws-lorawan-configuration.md) {#aws-lorawan-configuration}
 
-## [The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack)
+## [The Things Stack](./user-guides/the-things-stack.md)

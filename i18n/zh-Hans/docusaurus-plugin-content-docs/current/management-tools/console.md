@@ -10,17 +10,13 @@ tags:
   - 'menu-hierarchy'
   - 'terminal'
 source: https://manual.mikrotik.com/docs/management-tools/console
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "控制台"
 ---
 
 ## 概述 {#overview}
 
-控制台用于通过文本终端访问 MikroTik 路由器的配置与管理功能，既可远程使用串口、telnet、SSH 或 [WinBox](/docs/management-tools/winbox) 中的控制台终端，也可直接使用显示器和键盘访问。控制台同样用于编写脚本。本手册介绍控制台的一般操作原理。有关部分高级控制台命令以及如何编写脚本，请参阅[脚本手册](/docs/developer-guides/scripting)。
+控制台用于通过文本终端访问 MikroTik 路由器的配置与管理功能，既可远程使用串口、telnet、SSH 或 [WinBox](./winbox.md) 中的控制台终端，也可直接使用显示器和键盘访问。控制台同样用于编写脚本。本手册介绍控制台的一般操作原理。有关部分高级控制台命令以及如何编写脚本，请参阅[脚本手册](../developer-guides/scripting.md)。
 
 ## 登录选项 {#login-options}
 
@@ -67,7 +63,7 @@ Press F1 for help
 ```
 
 显示横幅后，路由器可以打印其他信息：当
-[`/system/note`](/docs/cli-reference/system/note) 设置为在登录时显示时，打印其内容；打印最近的
+[`/system/note`](../cli-reference/system/note.md) 设置为在登录时显示时，打印其内容；打印最近的
 严重日志消息，例如 `system,error,critical login failure for user admin from
 <address> via ssh`；以及在采用默认配置的路由器上打印其描述。在
 安装或配置重置后的首次登录时，路由器会询问是否显示
@@ -200,12 +196,12 @@ Columns: NAME, MTU, ARP, VLAN-ID, INTERFACE, MAC-ADDRESS
 ```
 
 :::warning
-不要在脚本中使用项目编号。在 **scheduler**、**scripts** 等中编辑项目时，这种方式并不可靠。请改用 **find** 命令。详情请参阅[脚本编写文档](/docs/developer-guides/scripting)。另请参阅[脚本示例](/docs/developer-guides/scripting/scripting-examples)。
+不要在脚本中使用项目编号。在 **scheduler**、**scripts** 等中编辑项目时，这种方式并不可靠。请改用 **find** 命令。详情请参阅[脚本编写文档](../developer-guides/scripting.md)。另请参阅[脚本示例](../developer-guides/scripting/scripting-examples.md)。
 :::
 
 ## 通用命令 {#general-commands}
 
-有些命令几乎在所有菜单层级中都通用，即：**add**、**edit**、**find**、**move**、**print**、**remove**、**set**、**reset**、**export**、**get**、**enable**、**disable** 和 **comment**。这些命令在不同菜单层级中的行为类似。有关详细说明和参数，请参阅[脚本命令](/docs/developer-guides/scripting#commands)参考。
+有些命令几乎在所有菜单层级中都通用，即：**add**、**edit**、**find**、**move**、**print**、**remove**、**set**、**reset**、**export**、**get**、**enable**、**disable** 和 **comment**。这些命令在不同菜单层级中的行为类似。有关详细说明和参数，请参阅[脚本命令](../developer-guides/scripting.md#commands)参考。
 
 :::info
 可以组合命令。以下是通过查找注释来添加新防火墙过滤条目的同一命令的两种写法：
@@ -243,7 +239,7 @@ Columns: NAME, MTU, ARP, VLAN-ID, INTERFACE, MAC-ADDRESS
 [admin@MikroTik] <SAFE>
 ```
 
-再次按 <kbd>Control</kbd>+<kbd>X</kbd> 可释放安全模式并保留更改。按 <kbd>Control</kbd>+<kbd>D</kbd>，或执行 `/quit` 并回答 `y`，会结束会话并撤销这些更改；回答 `n` 则会让会话继续处于安全模式。安全模式最多记住 100 项更改：更改超过 100 项时，会话会退出安全模式，并且不会撤销任何更改，因此请分小步更改配置。关于连接丢失时以及另一个会话请求安全模式时会发生什么，请参阅 [安全地使用安全模式](/docs/getting-started/configuration-management#work-safely-with-safe-mode)。
+再次按 <kbd>Control</kbd>+<kbd>X</kbd> 可释放安全模式并保留更改。按 <kbd>Control</kbd>+<kbd>D</kbd>，或执行 `/quit` 并回答 `y`，会结束会话并撤销这些更改；回答 `n` 则会让会话继续处于安全模式。安全模式最多记住 100 项更改：更改超过 100 项时，会话会退出安全模式，并且不会撤销任何更改，因此请分小步更改配置。关于连接丢失时以及另一个会话请求安全模式时会发生什么，请参阅 [安全地使用安全模式](../getting-started/configuration-management.md#work-safely-with-safe-mode)。
 
 :::warning
 由于“Safe Mode”在用户会话中运行并保存配置更改，因此对于需要重启的命令（例如重置配置或从备份恢复），它会被忽略。
@@ -333,7 +329,7 @@ RouterOS 控制台内置内部聊天系统，可用于远程位置的管理员�
 
 ## 设置 {#settings}
 
-在 [`/console/settings`](/docs/cli-reference/console/settings) 菜单中：
+在 [`/console/settings`](../cli-reference/console/settings.md) 菜单中：
 
 - `sanitize-names` 将文件与脚本名称中的保留字符（`\ / : * ? |`）替换为下划线。默认：`no`。
 - `log-script-errors` 将后台运行的脚本错误写入日志。默认：`yes`。
@@ -343,36 +339,36 @@ RouterOS 控制台内置内部聊天系统，可用于远程位置的管理员�
 
 控制台提供内置帮助。一般规则是：帮助会显示在按下 <kbd>F1</kbd> 的位置可输入的内容（类似于按两次 <kbd>Tab</kbd> 键，但采用详细形式并附带说明）。例如，在 `/ip/address/` 后按 <kbd>F1</kbd> 会列出该菜单的命令及简短说明，并以 `Press F1 for general console usage help` 结束。
 
-脚本和外部工具可通过 [Console inspect](/docs/developer-guides/scripting/console-inspect) 获取相同的数据。
+脚本和外部工具可通过 [Console 检查](../developer-guides/scripting/console-inspect.md) 获取相同的数据。
 
 ## 按键列表 {#list-of-keys}
 
 | 按键 | 说明 |
 | :-- | :-- |
-| <kbd>F1</kbd> | 显示上下文相关帮助 |
-| <kbd>F3</kbd> or <kbd>Control</kbd>+<kbd>R</kbd> | 搜索命令历史记录 |
-| <kbd>F4</kbd> or <kbd>Control</kbd>+<kbd>X</kbd> | 切换安全模式 |
-| <kbd>F5</kbd> or <kbd>Control</kbd>+<kbd>L</kbd> | 重置终端并重绘屏幕 |
-| <kbd>F7</kbd> | 切换热锁模式 |
-| <kbd>F8</kbd> | 打印完整的多行输入 |
-| <kbd>Tab</kbd> | 执行行补全。再次按下时，显示可能的补全项。 |
-| <kbd>Control</kbd>+<kbd>C</kbd> | 中断当前操作 |
-| <kbd>Control</kbd>+<kbd>D</kbd> | 终止会话（在空提示符下） |
-| <kbd>Control</kbd>+<kbd>K</kbd> | 删除到行尾 |
-| <kbd>Control</kbd>+<kbd>U</kbd> | 删除到行首 |
-| <kbd>Control</kbd>+<kbd>T</kbd> | 切换到后台任务 |
-| <kbd>Control</kbd>+<kbd>\\</kbd> | 在光标处拆分行。在光标位置插入换行符。 |
-| <kbd>Control</kbd>+<kbd>B</kbd> or <kbd>←</kbd> | 光标向后移动一个字符 |
-| <kbd>Control</kbd>+<kbd>F</kbd> or <kbd>→</kbd> | 光标向前移动一个字符 |
-| <kbd>Control</kbd>+<kbd>P</kbd> or <kbd>↑</kbd> | 转到上一行。如果这是输入的第一行，则从历史记录中调出上一条输入。 |
-| <kbd>Control</kbd>+<kbd>N</kbd> or <kbd>↓</kbd> | 转到下一行。如果这是输入的最后一行，则从历史记录中调出下一条输入。 |
-| <kbd>Control</kbd>+<kbd>A</kbd> or <kbd>Home</kbd> | 将光标移到行首。如果光标已在行首，则转到当前输入第一行的开头。 |
-| <kbd>Control</kbd>+<kbd>E</kbd> or <kbd>End</kbd> | 将光标移到行尾。如果光标已在行尾，则将其移到当前输入最后一行的末尾。 |
-| <kbd>Delete</kbd> | 删除光标处的字符 |
-| <kbd>Control</kbd>+<kbd>H</kbd> or <kbd>Backspace</kbd> | 删除光标前的字符并将光标后退一个位置 |
-| <kbd>#</kbd> | 向内部聊天系统发送消息 |
+| <kbd>F1\</kbd\> | 显示上下文相关帮助 |
+| <kbd>F3\</kbd\> or <kbd>Control\</kbd\>+<kbd>R\</kbd\> | 搜索命令历史记录 |
+| <kbd>F4\</kbd\> or <kbd>Control\</kbd\>+<kbd>X\</kbd\> | 切换安全模式 |
+| <kbd>F5\</kbd\> or <kbd>Control\</kbd\>+<kbd>L\</kbd\> | 重置终端并重绘屏幕 |
+| <kbd>F7\</kbd\> | 切换热锁模式 |
+| <kbd>F8\</kbd\> | 打印完整的多行输入 |
+| <kbd>Tab\</kbd\> | 执行行补全。再次按下时，显示可能的补全项。 |
+| <kbd>Control\</kbd\>+<kbd>C\</kbd\> | 中断当前操作 |
+| <kbd>Control\</kbd\>+<kbd>D\</kbd\> | 终止会话（在空提示符下） |
+| <kbd>Control\</kbd\>+<kbd>K\</kbd\> | 删除到行尾 |
+| <kbd>Control\</kbd\>+<kbd>U\</kbd\> | 删除到行首 |
+| <kbd>Control\</kbd\>+<kbd>T\</kbd\> | 切换到后台任务 |
+| <kbd>Control\</kbd\>+<kbd>\\</kbd> | 在光标处拆分行。在光标位置插入换行符。 |
+| <kbd>Control\</kbd\>+<kbd>B\</kbd\> or <kbd>←\</kbd\> | 光标向后移动一个字符 |
+| <kbd>Control\</kbd\>+<kbd>F\</kbd\> or <kbd>→\</kbd\> | 光标向前移动一个字符 |
+| <kbd>Control\</kbd\>+<kbd>P\</kbd\> or <kbd>↑\</kbd\> | 转到上一行。如果这是输入的第一行，则从历史记录中调出上一条输入。 |
+| <kbd>Control\</kbd\>+<kbd>N\</kbd\> or <kbd>↓\</kbd\> | 转到下一行。如果这是输入的最后一行，则从历史记录中调出下一条输入。 |
+| <kbd>Control\</kbd\>+<kbd>A\</kbd\> or <kbd>Home\</kbd\> | 将光标移到行首。如果光标已在行首，则转到当前输入第一行的开头。 |
+| <kbd>Control\</kbd\>+<kbd>E\</kbd\> or <kbd>End\</kbd\> | 将光标移到行尾。如果光标已在行尾，则将其移到当前输入最后一行的末尾。 |
+| <kbd>Delete\</kbd\> | 删除光标处的字符 |
+| <kbd>Control\</kbd\>+<kbd>H\</kbd\> or <kbd>Backspace\</kbd\> | 删除光标前的字符并将光标后退一个位置 |
+| <kbd>#\</kbd\> | 向内部聊天系统发送消息 |
 | **/** | 上移到基础层级 |
 | **..** | 上移一级 |
-| **/command** | 在基础层级使用命令 |
+| **/command** | 在基础层级使用命令 |</kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd>
 
 <kbd>Up</kbd>, <kbd>Down</kbd> and split keys leave the cursor at the end of the line.

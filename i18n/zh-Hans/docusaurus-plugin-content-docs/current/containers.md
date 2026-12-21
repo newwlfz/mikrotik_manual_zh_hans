@@ -6,11 +6,7 @@ tags:
   - 'container'
   - 'security'
 source: https://manual.mikrotik.com/docs/containers
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 本节介绍 RouterOS 的 Container 支持，涵盖 Container 配置、虚拟以太网接口、存储和应用示例。可通过本节在 RouterOS 设备上运行受支持的容器化服务。
@@ -47,14 +43,14 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
 
 在添加第一个 Container 之前：
 
-1. 安装 `container` 软件包，请参阅[安装软件包](/docs/getting-started/installation-and-upgrade/packages#install-a-package-from-the-router)。
+1. 安装 `container` 软件包，请参阅[安装软件包](./getting-started/installation-and-upgrade/packages.md#install-a-package-from-the-router)。
 2. 在 Device-mode 中启用 Container，该选项默认处于关闭状态：
 
    ```routeros
    /system/device-mode/update container=yes
    ```
 
-3. 在 5 分钟内，通过按下 reset 或 mode 按钮确认更改，或者关闭电源再重新打开；在 CHR 上，停止并启动虚拟机。常规重启会取消该更改。确认后，路由器将重启并启用 Container。详情请参阅 [Device-mode](/docs/system-information-and-utilities/device-mode)。
+3. 在 5 分钟内，通过按下 reset 或 mode 按钮确认更改，或者关闭电源再重新打开；在 CHR 上，停止并启动虚拟机。常规重启会取消该更改。确认后，路由器将重启并启用 Container。详情请参阅 [Device-mode](./system-information-and-utilities/device-mode.md)。
 
 :::danger
 
@@ -68,20 +64,20 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
 
 #### 前提条件 {#prerequisites}
 
-   1. 已安装 **container 软件包**的 RouterOS 设备 - [如何安装软件包](/docs/getting-started/installation-and-upgrade/packages)
+   1. 已安装 **container 软件包**的 RouterOS 设备 - [如何安装软件包](./getting-started/installation-and-upgrade/packages.md)
     2. 需要物理接触设备以启用 container 模式（步骤 1）
-    3. 已连接的 HDD、SSD 或 USB 驱动器用于存储 - 使用 RouterOS 支持的文件系统格式化 - [如何格式化/管理磁盘](/docs/hardware/disks)
+    3. 已连接的 HDD、SSD 或 USB 驱动器用于存储 - 使用 RouterOS 支持的文件系统格式化 - [如何格式化/管理磁盘](./hardware/disks.md)
 
 #### 运行 Pi-hole 的步骤 {#steps-to-run-pi-hole}
 
-1. 启用 Container 模式，并按照该命令给出的说明操作（详情请参阅 [Device-mode](/docs/system-information-and-utilities/device-mode)。你需要按下[复位按钮](/docs/getting-started/configuration-management/routeros-configuration-reset)，或执行冷重启（如果在 x86 上使用 Container），以确认 device-mode）：  
+1. 启用 Container 模式，并按照该命令给出的说明操作（详情请参阅 [Device-mode](./system-information-and-utilities/device-mode.md)。你需要按下[复位按钮](./getting-started/configuration-management/routeros-configuration-reset.md)，或执行冷重启（如果在 x86 上使用 Container），以确认 device-mode）：  
 
    ```routeros
    /system/device-mode/update container=yes 
    ```
 
    :::danger
-   [Device-mode](/docs/system-information-and-utilities/device-mode) 默认会限制 Container 的使用；在授予 Container 模式访问权限之前，请确保设备已具备充分的安全防护。
+   [Device-mode](./system-information-and-utilities/device-mode.md) 默认会限制 Container 的使用；在授予 Container 模式访问权限之前，请确保设备已具备充分的安全防护。
    :::
 2. 创建一个新的 veth 接口，并分配一个 IP 地址，确保该地址所在的地址段在你的网络中唯一：  
 
@@ -94,7 +90,7 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
 
    **重要：** 一个 veth 接口可供多个 Container 使用。可以创建多个 veth 接口，为不同的 Container 创建隔离网络（参见 Isolated Containers）。
    :::
-3. 创建将用于 Container 的新[网桥](/docs/bridging-and-switching)，并分配与 veth 接口网关相同的 IP 地址：  
+3. 创建将用于 Container 的新[网桥](./bridging-and-switching.md)，并分配与 veth 接口网关相同的 IP 地址：  
 
    ```routeros
    /interface/bridge/add name=containers
@@ -495,7 +491,7 @@ Linux 系统上的镜像和对象可以被 `pruned`。
 
 ## Container 设置 {#container-settings}
 
-Container 的所有属性、其状态标志以及只读值均可参阅 [`/container` CLI 参考](/docs/cli-reference/container)。所有 Container 的设置（registry、解压目录、全局内存限制）位于 [`/container/config`](/docs/cli-reference/container/config)，环境变量列表位于 [`/container/envs`](/docs/cli-reference/container/envs)，挂载列表位于 [`/container/mounts`](/docs/cli-reference/container/mounts)。
+Container 的所有属性、其状态标志以及只读值均可参阅 [`/container` CLI 参考](./cli-reference/container.md)。所有 Container 的设置（registry、解压目录、全局内存限制）位于 [`/container/config`](./cli-reference/container/config.md)，环境变量列表位于 [`/container/envs`](./cli-reference/container/envs.md)，挂载列表位于 [`/container/mounts`](./cli-reference/container/mounts.md)。
 
 默认情况下，Container 使用路由器的 DNS 服务器（`/ip/dns`）。如果路由器没有 DNS 服务器，且 Container 未设置 `dns`，则该 Container 不会启动。
 
@@ -529,7 +525,7 @@ Container 的所有属性、其状态标志以及只读值均可参阅 [`/contai
 /container/save <container> file=<archive> [name=<name>] [commit]
 ```
 
-有关所有参数，请参阅 [`/container/save`](/docs/cli-reference/container/save)。
+有关所有参数，请参阅 [`/container/save`](./cli-reference/container/save.md)。
 
 ### 保存和重新导入 {#save-and-re-import}
 
@@ -617,15 +613,15 @@ Healthcheck 是一种机制，用于帮助验证 Container 内的应用程序是
 
 在大多数情况下，对于运行 Web 界面的 Container，只需向 localhost 发送一个简单的 HTTP GET 请求，即可确认应用是否正常响应。
 
-如果不设置 `healthcheck-cmd`，Container 将使用镜像中定义的健康检查（如有，可在 `/container/print detail` 中查看 `default-healthcheck-cmd`）。在首次检查通过之前，Container 带有 `C` 标记（表示正在进行健康检查且处于启动阶段）；之后为 `H`（健康）或 `U`（不健康）。设置 `stop-on-unhealthy=yes` 后，不健康的 Container 会被停止。时间相关设置（`healthcheck-interval`、`-timeout`、`-retries`、`-start-period`、`-start-interval`）的说明请参阅 [CLI 参考](/docs/cli-reference/container)。
+如果不设置 `healthcheck-cmd`，Container 将使用镜像中定义的健康检查（如有，可在 `/container/print detail` 中查看 `default-healthcheck-cmd`）。在首次检查通过之前，Container 带有 `C` 标记（表示正在进行健康检查且处于启动阶段）；之后为 `H`（健康）或 `U`（不健康）。设置 `stop-on-unhealthy=yes` 后，不健康的 Container 会被停止。时间相关设置（`healthcheck-interval`、`-timeout`、`-retries`、`-start-period`、`-start-interval`）的说明请参阅 [CLI 参考](./cli-reference/container.md)。
 
 ### 健康检查示例 {#healthcheck-example}
 
 本示例将搭建一个 HomeAssistant Container，并为其配置一个简单的健康检查。
 
-有关搭建 HomeAssistant Container 的指南，请参阅 [HomeAssistant 设置指南](/docs/containers/user-guides/container-homeassistant)
+有关搭建 HomeAssistant Container 的指南，请参阅 [HomeAssistant 设置指南](./containers/user-guides/container-homeassistant.md)
 
-要设置 E-mail 工具，请参阅我们的 [E-mail 文档页面](/docs/system-information-and-utilities/e-mail)
+要设置 E-mail 工具，请参阅我们的 [E-mail 文档页面](./system-information-and-utilities/e-mail.md)
 
 1. 检查 Container 名称
 
@@ -709,7 +705,7 @@ Healthcheck 是一种机制，用于帮助验证 Container 内的应用程序是
 
 ### swap-max
 
-定义 Container 可用的交换空间上限（单位：字节）。该参数与 `memory-max` 配合使用——Container 达到其 `memory-max` 限制后，超出部分的内存将被换出，上限为 `swap-max`。例如，如果某个 Container 的 `memory-max` 为 600MB，而某个进程尝试使用 800MB，则剩余的 200MB 将被换入交换空间。必须在设备上启用交换空间（参见 [交换空间](/docs/hardware/disks)）。
+定义 Container 可用的交换空间上限（单位：字节）。该参数与 `memory-max` 配合使用——Container 达到其 `memory-max` 限制后，超出部分的内存将被换出，上限为 `swap-max`。例如，如果某个 Container 的 `memory-max` 为 600MB，而某个进程尝试使用 800MB，则剩余的 200MB 将被换入交换空间。必须在设备上启用交换空间（参见 [交换空间](./hardware/disks.md)）。
 
 ## 提示与技巧 {#tips-and-tricks}
 

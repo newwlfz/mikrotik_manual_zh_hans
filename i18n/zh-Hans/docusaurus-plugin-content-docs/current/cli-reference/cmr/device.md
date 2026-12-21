@@ -2,10 +2,7 @@
 sidebar_key: "cli-reference/cmr/device"
 title: "device"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/device
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +11,7 @@ translation_model: "subq-savant-1.4-free"
 **包：** cmr
 **类型：** 目录
 
-由该 CMR 服务器管理的设备。设备一旦连接到服务器，就会出现在列表中，并在配对获批前带有 **P** 标志。服务器本身显示为带有 **L** 标志的设备。使用此菜单中的命令对设备群执行操作，例如 `run-script`、`upgrade`、`reboot` 或 `pair`。关于设备如何连接和配对，请参阅 [CMR](/docs/management-tools)。
+由该 CMR 服务器管理的设备。设备一旦连接到服务器，就会出现在列表中，并在配对获批前带有 **P** 标志。服务器本身显示为带有 **L** 标志的设备。使用此菜单中的命令对设备群执行操作，例如 `run-script`、`upgrade`、`reboot` 或 `pair`。关于设备如何连接和配对，请参阅 [CMR](../../management-tools.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="P" typ="pending">Pairing pending.</ArgTableRow>

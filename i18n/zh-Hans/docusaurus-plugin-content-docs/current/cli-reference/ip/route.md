@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/route"
 title: "route"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/route
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T11:48:06.082Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

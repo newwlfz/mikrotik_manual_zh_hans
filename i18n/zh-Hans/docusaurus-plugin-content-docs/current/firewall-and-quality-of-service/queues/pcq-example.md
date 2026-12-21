@@ -8,11 +8,7 @@ tags:
   - 'queue-tree'
   - 'simple-queues'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/pcq-example
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:45:58.131Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "PCQ 示例"
 ---
 
@@ -23,7 +19,7 @@ Per Connection Queue（PCQ）只需一个队列即可为网络中的每台设备
 本示例将 LAN 192.168.88.0/24 中每台设备的下载速率限制为 10 Mbit/s，上传速率限制为 5 Mbit/s。
 
 :::warning
-本示例中的队列不适用于经过 FastTrack 的流量，而默认配置会对已建立的连接进行 FastTrack。请先禁用 FastTrack 规则，参见 [开始之前：FastTrack](/docs/firewall-and-quality-of-service/queues/simple-queue#before-you-start-fasttrack)。
+本示例中的队列不适用于经过 FastTrack 的流量，而默认配置会对已建立的连接进行 FastTrack。请先禁用 FastTrack 规则，参见 [开始之前：FastTrack](./simple-queue.md#before-you-start-fasttrack)。
 :::
 
 ### 步骤 1：在 Queue Types 中添加 PCQ {#step-1-add-pcq-in-queue-types}

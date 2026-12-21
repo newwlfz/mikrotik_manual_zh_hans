@@ -7,11 +7,7 @@ tags:
   - 'firewall'
   - 'packet-flow'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "RouterOS 中的数据包流程"
 ---
 
@@ -83,7 +79,7 @@ sidebar_label: "RouterOS 中的数据包流程"
 ![Diagram of the facilities in the prerouting, routing decision, input, forward, output and postrouting stages, in processing order](/img/e9cd7ff4d3689c88.svg#gh-light-mode-only)![Diagram of the facilities in the prerouting, routing decision, input, forward, output and postrouting stages, in processing order](/img/89a2301156fd0802.svg#gh-dark-mode-only)
 
 - **Hotspot-in**：允许 Hotspot 捕获原本会被连接跟踪丢弃的流量。这样，Hotspot 可以为网络设置错误的客户端提供服务。
-- **RAW prerouting**、**RAW output**：[RAW](/docs/firewall-and-quality-of-service/firewall/raw) 表的链。
+- **RAW prerouting**、**RAW output**：[RAW](./firewall/raw.md) 表的链。
 - **Connection tracking**：连接跟踪处理数据包。
 - **Mangle prerouting**、**Mangle input**、**Mangle forward**、**Mangle output**、**Mangle postrouting**：Mangle 链。
 - **Dst-NAT**：NAT 表的 `dstnat` 链。
@@ -91,7 +87,7 @@ sidebar_label: "RouterOS 中的数据包流程"
 - **Filter input**、**Filter forward**、**Filter output**：filter 链。
 - **Src-NAT**：NAT 表的 `srcnat` 链。
 - **Src-NAT (NAT input)**：NAT 表的 `input` 链。
-- **Traffic Flow**：数据包会计入 [Traffic Flow](/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow)。在此点之前被防火墙在 RAW 或 filter 规则中丢弃的数据包不会计入。
+- **Traffic Flow**：数据包会计入 [流量流](../diagnostics-monitoring-and-troubleshooting/traffic-flow.md)。在此点之前被防火墙在 RAW 或 filter 规则中丢弃的数据包不会计入。
 - **HTB global**：`parent=global` 的队列树。
 - **Simple queues**：简单队列。
 - **TTL**：路由数据包的生存时间（TTL）在此处减 1。TTL 变为 0 时，路由器丢弃该数据包。桥接数据包的 TTL 不会减少。
@@ -160,7 +156,7 @@ sidebar_label: "RouterOS 中的数据包流程"
 
 ## 网桥数据包的流向 {#flow-of-a-bridged-packet}
 
-本节介绍通用的网桥处理过程。某些配置（例如 VLAN 过滤、horizon、STP、DHCP snooping 或 IGMP snooping）会以不同方式处理部分数据包。详情请参阅[网桥手册](/docs/bridging-and-switching)。
+本节介绍通用的网桥处理过程。某些配置（例如 VLAN 过滤、horizon、STP、DHCP snooping 或 IGMP snooping）会以不同方式处理部分数据包。详情请参阅[网桥手册](../bridging-and-switching.md)。
 
 以下步骤对应详细图中的网桥部分。
 
@@ -220,7 +216,7 @@ sidebar_label: "RouterOS 中的数据包流程"
 
 ## 硬件卸载数据包的流程 {#flow-of-hardware-offloaded-packet}
 
-在上一主题中，仅讨论了软件网桥，这种网桥需要主 CPU 处理才能将数据包转发到正确的网桥端口。大多数 MikroTik 设备都配备了专用交换硬件，即所谓的交换芯片或交换 ASIC。这样可以将部分网桥功能（例如网桥端口之间的数据包转发或数据包过滤）卸载到该专用硬件芯片，而无需消耗任何 CPU 资源。在 RouterOS 中，此功能称为网桥硬件（HW）卸载。不同 MikroTik 设备的交换芯片可能不同，每款芯片支持的功能集也各异，因此请务必查阅本文以获取更多详情：[网桥硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)。
+在上一主题中，仅讨论了软件网桥，这种网桥需要主 CPU 处理才能将数据包转发到正确的网桥端口。大多数 MikroTik 设备都配备了专用交换硬件，即所谓的交换芯片或交换 ASIC。这样可以将部分网桥功能（例如网桥端口之间的数据包转发或数据包过滤）卸载到该专用硬件芯片，而无需消耗任何 CPU 资源。在 RouterOS 中，此功能称为网桥硬件（HW）卸载。不同 MikroTik 设备的交换芯片可能不同，每款芯片支持的功能集也各异，因此请务必查阅本文以获取更多详情：[网桥硬件卸载](../bridging-and-switching.md#bridge-hardware-offloading)。
 
 交换机芯片从一个硬件卸载端口转发到另一个端口的数据包不会到达 CPU。本页所述的防火墙、队列以及其他数据包流程都看不到该数据包：
 

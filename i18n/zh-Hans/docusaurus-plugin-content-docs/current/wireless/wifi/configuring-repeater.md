@@ -8,15 +8,11 @@ tags:
   - 'repeater'
   - 'station-mode'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-repeater
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T14:08:08.082Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "配置无线中继器"
 ---
 
-**Package:** `wifi-qcom`
+**软件包：** `wifi-qcom`
 
 一个接入点并不总能覆盖整个家庭，添加另一个接入点的最佳方式是从主路由器拉一根以太网线缆。无法布线时，中继器（也称为扩展器）会有所帮助：它作为客户端（站点）连接到主路由器的 Wi-Fi，将该连接用作其上行链路，同时广播自己的 Wi-Fi 网络。
 
@@ -28,7 +24,7 @@ sidebar_label: "配置无线中继器"
 
 如果中继器广播与主路由器相同的网络名称、安全设置和密码，客户端会看到一个网络，并可在两者之间移动。移动时机完全由客户端决定：有些客户端移动良好，另一些则会停留在信号较差的远端接入点上。帮助客户端移动的标准（802.11r、k 和 v）需要统一管理的接入点，而此方案不具备这一点。
 
-本指南将一台装有 `wifi-qcom` 并采用[默认配置](/docs/getting-started/first-time-configuration)的 MikroTik 路由器配置为中继器，用于连接一台 MikroTik `wifi-qcom` 主路由器。
+本指南将一台装有 `wifi-qcom` 并采用[默认配置](../../getting-started/first-time-configuration.md)的 MikroTik 路由器配置为中继器，用于连接一台 MikroTik `wifi-qcom` 主路由器。
 
 ![Main router with SSIDs router.ssid.2 and router.ssid.5, and a repeater that connects to router.ssid.2 on wifi2 and re-broadcasts router.ssid.5 on wifi1 and router.ssid.2 on a virtual interface](/img/bc62e140b589d78a.webp)
 
@@ -36,7 +32,7 @@ sidebar_label: "配置无线中继器"
 
 - 主路由器在 2.4 GHz 上广播 `router.ssid.2`，在 5 GHz 上广播 `router.ssid.5`，并通过其 DHCP Server 分配地址。
 - 中继器采用默认配置：除 `ether1` 和 Wi-Fi 接口外的端口均位于网桥 `bridge` 中，该网桥具有地址 `192.168.88.1/24` 和 DHCP Server。
-- 将计算机连接到中继器的 LAN 端口，并在 [WinBox](/docs/management-tools/winbox) 的 **Neighbors** 选项卡中通过其 MAC 地址登录。最后一步会从中继器中移除地址 `192.168.88.1`，而 MAC 连接在地址更改后仍可正常工作。
+- 将计算机连接到中继器的 LAN 端口，并在 [WinBox](../../management-tools/winbox.md) 的 **Neighbors** 选项卡中通过其 MAC 地址登录。最后一步会从中继器中移除地址 `192.168.88.1`，而 MAC 连接在地址更改后仍可正常工作。
 
 ### 上行链路选择哪个频段 {#which-band-for-the-uplink}
 
@@ -49,7 +45,7 @@ sidebar_label: "配置无线中继器"
 - 在使用 `wifi-qcom` 的 MikroTik 设备之间，使用 `station-bridge`。此时，主路由器和中继器会以中继器后方所有设备各自的 MAC 地址转发这些设备的帧。
 - 对于其他厂商的主路由器，或使用旧版 `wireless` 软件包的 MikroTik 设备，使用 `station-pseudobridge`。它会将中继器后方设备的 MAC 地址转换为 station 自身的 MAC 地址，类似于 IP 地址的 NAT，因此主路由器会将它们全部视为一个 MAC 地址。这可能导致网络出现问题；仅在无法使用 `station-bridge` 时使用。使用 `station-pseudobridge` 连接旧版 MikroTik 设备时，请在旧版设备的网桥上关闭 RSTP（`/interface/bridge/set [find] protocol-mode=none`）。否则，RSTP 可能阻断 DHCP Client 以及经过网桥端口的流量。
 
-有关旧版 `wireless` 软件包的 station 模式，请参阅 [无线 station 模式](/docs/wireless/user-guides/wireless-station-modes)。
+有关旧版 `wireless` 软件包的 station 模式，请参阅 [无线 station 模式](../user-guides/wireless-station-modes.md)。
 
 ## 设置 Wi-Fi {#set-up-the-wi-fi}
 
@@ -131,4 +127,4 @@ Columns: NAME, INTERFACE, USE-PEER-DNS, ADD-DEFAULT-ROUTE, STATUS, ADDRESS
 
 中继器的客户端会出现在其 `wifi1` 和 `wifi3` 的注册表中，并从主路由器的 DHCP Server 获取地址。
 
-全部参数请参阅 [/interface/wifi CLI reference](/docs/wireless/wifi/docs/cli-reference/interface/wifi)。
+所有参数请参阅 [/interface/wifi CLI 参考](/docs/wireless/wifi/docs/cli-reference/interface/wifi)。

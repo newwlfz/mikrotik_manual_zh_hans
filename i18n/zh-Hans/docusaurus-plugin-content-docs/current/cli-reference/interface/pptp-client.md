@@ -2,10 +2,7 @@
 sidebar_key: "cli-reference/interface/pptp-client"
 title: "pptp-client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pptp-client
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -13,7 +10,7 @@ translation_model: "subq-savant-1.4-free"
 ## interface/pptp-client 
 **类型：** 目录
 
-[PPTP](/docs/virtual-private-networks/pptp) 客户端接口用于连接到远程 PPTP 服务器。客户端条目默认处于禁用状态；启用后才会拨号。
+[PPTP](../../virtual-private-networks/pptp.md) 客户端接口用于连接到远程 PPTP 服务器。客户端条目默认处于禁用状态；启用后才会拨号。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled. New client entries are disabled; set `disabled=no` to start the connection.</ArgTableRow>

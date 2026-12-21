@@ -7,15 +7,11 @@ tags:
   - 'reset-configuration'
   - 'led'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "RouterOS 配置重置"
 ---
 
-配置重置会删除当前配置，包括用户及其密码（除非通过 `keep-users=yes` 保留），并让设备以其[默认配置](/docs/getting-started/configuration-management/default-configurations)启动（若已安装自定义默认配置，则使用该配置）。`admin` 用户会恢复其默认密码：设备上印制的密码；若设备未印制密码，则为空（参见[默认配置密码](/docs/getting-started/configuration-management/default-configuration-passwords)）。
+配置重置会删除当前配置，包括用户及其密码（除非通过 `keep-users=yes` 保留），并让设备以其[默认配置](./default-configurations.md)启动（若已安装自定义默认配置，则使用该配置）。`admin` 用户会恢复其默认密码：设备上印制的密码；若设备未印制密码，则为空（参见[默认配置密码](./default-configuration-passwords.md)）。
 
 - 若仍能登录，请从 RouterOS 执行重置。
 - 若无法登录（例如密码丢失），请使用 reset 按钮。
@@ -25,7 +21,7 @@ sidebar_label: "RouterOS 配置重置"
 如果仍可访问设备，可以直接从 RouterOS 恢复默认配置：
 
 - 在终端中运行 `/system/reset-configuration`。
-- 或者在 [WinBox](/docs/management-tools/winbox) 或 [WebFig](/docs/management-tools/webfig) 中打开 **System → Reset Configuration**。
+- 或者在 [WinBox](../../management-tools/winbox.md) 或 [WebFig](../../management-tools/webfig.md) 中打开 **System → Reset Configuration**。
 
 该命令会重置用户和 `admin` 密码，先保存备份，并提供保留用户、跳过默认配置或运行自定义脚本的选项。详情请参阅 [重置配置](./docs/getting-started/configuration-management/#reset-the-configuration)。
 
@@ -45,7 +41,7 @@ sidebar_label: "RouterOS 配置重置"
 
 ## reset 按钮的其他功能 {#other-reset-button-functions}
 
-`reset` 按钮的作用不止是重置配置。具体行为取决于设备启动时按住按钮的时长。
+reset 按钮的作用不止是重置配置。具体行为取决于设备启动时按住按钮的时长。
 
 :::tip
 观看官方 MikroTips 系列视频：[复位序列](https://youtu.be/6Unz92rABs8)。
@@ -63,7 +59,7 @@ sidebar_label: "RouterOS 配置重置"
 
 ### Enable CAPs mode
 
-LED 开始闪烁后，再继续按住按钮约 **5 秒**。当 LED 变为常亮时，松开按钮以启用 CAPs 模式（请参阅 [WiFi CAPsMAN](/docs/wireless/wifi/capsman)；对于 `wireless` 软件包，请参阅 [CAPsMAN](/docs/wireless/abgn/capsman)）。
+LED 开始闪烁后，再继续按住按钮约 **5 秒**。当 LED 变为常亮时，松开按钮以启用 CAPs 模式（请参阅 [WiFi CAPsMAN](../../wireless/wifi/capsman.md)；对于 `wireless` 软件包，请参阅 [CAPsMAN](../../wireless/abgn/capsman.md)）。
 
 **CAPs mode** 也可以通过命令行启用：`/system/reset-configuration caps-mode=yes`
 
@@ -77,7 +73,7 @@ LED 开始闪烁后，再继续按住按钮约 **5 秒**。当 LED 变为常亮�
 观看官方 MikroTips 系列视频：[Netinstall](https://youtu.be/gzlLbIf3Dbk)。
 :::
 
-有关 Netinstall 步骤，请参阅 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)。
+有关 Netinstall 步骤，请参阅 [Netinstall](../installation-and-upgrade/netinstall.md)。
 
 ## 较旧型号上的复位跳线 {#reset-jumper-on-older-models}
 

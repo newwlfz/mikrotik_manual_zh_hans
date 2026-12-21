@@ -7,15 +7,11 @@ tags:
   - 'system-backup'
   - 'safe-mode'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:02:56.696Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "配置管理"
 ---
 
-RouterOS 会记录每次配置更改，因此可以撤销这些更改；它还提供安全模式，当与路由器的连接丢失时会撤销你的更改。配置可以导出为脚本，导入到同一台或另一台路由器，也可以重置为默认值。如需整个配置的二进制副本，请参阅 [Backup](/docs/getting-started/configuration-management/backup)。
+RouterOS 会记录每次配置更改，因此可以撤销这些更改；它还提供安全模式，当与路由器的连接丢失时会撤销你的更改。配置可以导出为脚本，导入到同一台或另一台路由器，也可以重置为默认值。如需整个配置的二进制副本，请参阅 [备份](./configuration-management/backup.md)。
 
 ## 撤销和重做更改 {#undo-and-redo-changes}
 
@@ -112,7 +108,7 @@ Unroll, release or abort [u/r]?
 - `file`：将导出内容写入文件（`.rsc`），而不是输出到终端。
 - `verbose`：同时导出默认值。
 - `terse`：将每条命令连同其完整菜单路径写在一行中。
-- `show-sensitive`：包含密码、密钥和其他敏感信息，这些内容默认不会导出（参见[包含敏感参数的菜单列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)）。
+- `show-sensitive`：包含密码、密钥和其他敏感信息，这些内容默认不会导出（参见[包含敏感参数的菜单列表](./configuration-management/list-of-menus-with-sensitive-parameters.md)）。
 - `hide-sensitive`：不导出敏感信息。这是默认行为，因此输出与直接执行 `export` 相同。
 - `path`：仅导出所列出的菜单。在菜单前加 `!` 表示排除该菜单。
 - `where`：仅导出满足条件的条目。
@@ -174,8 +170,8 @@ add address=198.51.100.1 disabled=no dynamic=no list=mylist
 导出文件不包含：
 
 - 用户账户及其密码。用户组和 SSH 公钥（`/user/ssh-keys`）会被导出，因此请在导入前先在新路由器上创建用户。
-- 证书。请单独导出和导入，详情请参阅[证书](/docs/authentication-authorization-accounting/certificates#export-certificates)。
-- [The Dude](/docs/management-tools/dude) 和 [User Manager](/docs/authentication-authorization-accounting/user-manager) 的数据库。
+- 证书。请单独导出和导入，详情请参阅[证书](../authentication-authorization-accounting/certificates.md#export-certificates)。
+- [The Dude](../management-tools/dude.md) 和 [用户管理器](../authentication-authorization-accounting/user-manager.md) 的数据库。
 
 尽可能在与导出来源相同的 RouterOS 版本上导入文件：如果某条命令或参数在另一版本中不存在，导入会中止。
 :::
@@ -206,7 +202,7 @@ set *0 use-encryption=yes
 | `/routing/bgp/template` | default |
 | `/queue/type` | default、ethernet-default、wireless-default、synchronous-default、hotspot-default、pcq-upload-default、pcq-download-default、only-hardware-queue、multi-queue-ethernet-default、default-small |
 | `/snmp/community` | public |
-| `/system/logging` | 适用于 info、error、warning 和 critical 的规则 |
+| `/system/logging` | info、error、warning 和 critical 对应的规则 |
 | `/system/logging/action` | memory、disk、echo、remote |
 
 ## 导入配置 {#import-a-configuration}
@@ -316,10 +312,10 @@ if ($i = $t) do={
 
 ## 重置配置 {#reset-the-configuration}
 
-`/system/reset-configuration` 会删除配置、重启路由器并应用默认配置（请参阅 [默认配置](/docs/getting-started/configuration-management/default-configurations)）。在交互式会话中，它会先询问 `Dangerous! Reset anyway? [y/N]:`。若要使用路由器上的按钮重置，请参阅 [RouterOS 配置重置](/docs/getting-started/configuration-management/routeros-configuration-reset)。
+`/system/reset-configuration` 会删除配置、重启路由器并应用默认配置（请参阅 [默认配置](./configuration-management/default-configurations.md)）。在交互式会话中，它会先询问 `Dangerous! Reset anyway? [y/N]:`。若要使用路由器上的按钮重置，请参阅 [RouterOS 配置重置](./configuration-management/routeros-configuration-reset.md)。
 
 - 用户会被移除，`admin` 会恢复其默认密码：无密码，或设备贴纸上打印的密码。如果没有密码，路由器会在首次登录时要求你设置一个密码。
-- 重置前，路由器会将旧配置保存到 `auto-before-reset.backup`，因此误重置可通过[恢复该备份](/docs/getting-started/configuration-management/backup#restore-a-backup)撤销。路由器上的文件会保留。
+- 重置前，路由器会将旧配置保存到 `auto-before-reset.backup`，因此误重置可通过[恢复该备份](./configuration-management/backup.md#restore-a-backup)撤销。路由器上的文件会保留。
 - 重置后的首次交互式登录时，路由器会提示是否显示软件许可证。
 - 如果安装了自定义默认配置脚本（例如通过 Netinstall 或 TR-069），重置会运行该脚本，而不是 MikroTik 的默认配置。
 
@@ -344,7 +340,7 @@ if ($i = $t) do={
 
 ![WinBox Reset Configuration dialog with No Default Configuration and Do Not Backup selected](/img/a821560ff66c21e2.webp)
 
-所有参数请参阅 [`/system/reset-configuration`](/docs/cli-reference/system/reset-configuration)。
+所有参数请参阅 [`/system/reset-configuration`](../cli-reference/system/reset-configuration.md)。
 
 ## 相关主题 {#related-topics}
 

@@ -2,7 +2,10 @@
 title: "GPEN21"
 slug: /gpen21
 source: https://manual.mikrotik.com/hardware/gpen21
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/gpen21-f11734562c252e75353ee732b1f4b616.pdf" target="_blank" rel="noopener">PDF 文件</a>。

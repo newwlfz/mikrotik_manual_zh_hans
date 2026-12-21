@@ -7,11 +7,7 @@ tags:
   - 'gpio'
   - 'lora'
 source: https://manual.mikrotik.com/docs/internet-of-things
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "物联网"
 ---
 

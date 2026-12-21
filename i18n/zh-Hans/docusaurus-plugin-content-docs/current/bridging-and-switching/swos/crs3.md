@@ -6,10 +6,7 @@ tags:
   - 'swos'
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos/crs3
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CRS3xx 和 CSS3xx 系列手册"
 ---
 

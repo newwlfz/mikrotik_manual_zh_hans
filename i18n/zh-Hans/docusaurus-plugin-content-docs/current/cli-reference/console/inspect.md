@@ -3,17 +3,14 @@ sidebar_key: "cli-reference/console/inspect"
 sidebar_position: 1
 title: "inspect"
 source: https://manual.mikrotik.com/docs/cli-reference/console/inspect
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
 
 ## console/inspect
 **类型：** 命令
-返回控制台所使用的命令树、内置帮助、Tab 补全候选和语法高亮数据。脚本和工具可用它来发现菜单、命令、参数和值类型，或在运行前检查命令行。有关请求详情和示例，请参阅 [Console inspect](/docs/developer-guides/scripting/console-inspect)。
+返回控制台所使用的命令树、内置帮助、Tab 补全候选和语法高亮数据。脚本和工具可用它来发现菜单、命令、参数和值类型，或在运行前检查命令行。有关请求详情和示例，请参阅 [Console 检查](../../developer-guides/scripting/console-inspect.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="request" typ="ubit (self, child, completion, highlight, syntax)">Request to perform. Combine values with commas, for example `child,completion`. Each returned row has a `type` field that names the request that produced it.</ArgTableRow>

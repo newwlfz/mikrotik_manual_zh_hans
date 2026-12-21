@@ -2,7 +2,10 @@
 sidebar_key: "cli-reference/ip/firewall/nat"
 title: "nat"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/nat
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
@@ -31,7 +34,7 @@ Action to take if a packet is matched by the rule:
 - `same` - gives a particular client the same source/destination IP address from a supplied range for each connection. This is most frequently used for services that expect the same client address for multiple connections from the same client.
 - `netmap` - creates a static 1:1 mapping of one set of IP addresses to another one. Often used to distribute public IP addresses to hosts on private networks.
 - `endpoint-independent-nat` - uses endpoint-independent mapping and filtering. Works only with UDP protocol.
-- `socksify` - routes traffic specified by firewall rules through SOCKS proxy server. Requires `socks5-server` and `socks5-port` parameters or `socksify-service` parameter. [relevant socksify information](/docs/cli-reference/ip/socksify)
+- `socksify` - routes traffic specified by firewall rules through SOCKS proxy server. Requires `socks5-server` and `socks5-port` parameters or `socksify-service` parameter. [relevant socksify information](../socksify.md)
 </ArgTableRow>
 <ArgTableRow arg="jump-target" typ="enum ()">Name of the target chain to jump to. Applicable only if `action=jump`.</ArgTableRow>
 <ArgTableRow arg="to-addresses" typ="super { min: ipRange

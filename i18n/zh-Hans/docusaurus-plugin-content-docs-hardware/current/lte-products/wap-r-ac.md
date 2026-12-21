@@ -2,7 +2,10 @@
 title: "wAP R ac"
 slug: /wap-r-ac
 source: https://manual.mikrotik.com/hardware/wap-r-ac
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 ![wAP R ac](/img/ba0590deb856bc57.webp)

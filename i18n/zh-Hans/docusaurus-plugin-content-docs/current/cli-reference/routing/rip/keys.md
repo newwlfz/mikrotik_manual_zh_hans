@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/rip/keys"
 sidebar_position: 4
 title: "keys"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rip/keys
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T18:50:55.895Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## routing/rip/keys
 **类型：** 目录
 
-MD5 认证密钥链。将密钥链设置为接口模板的 `key-chain`。请参阅 [RIP](/docs/user-guides/routing-and-networking-protocols/unicast)。
+MD5 认证密钥链。将密钥链设置为接口模板的 `key-chain`。请参阅 [RIP](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

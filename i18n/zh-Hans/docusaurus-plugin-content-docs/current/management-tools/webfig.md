@@ -8,11 +8,7 @@ tags:
   - 'https'
   - 'terminal'
 source: https://manual.mikrotik.com/docs/management-tools/webfig
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 ## 简介 {#introduction}
@@ -29,7 +25,7 @@ WebFig 支持三项主要功能：
 
 ## 连接到路由器 {#connecting-to-a-router}
 
-如[首次配置](/docs/getting-started/first-time-configuration)一节所述，设备默认可通过用户名 **admin** 访问，密码为空或使用设备标签上提供的默认密码（视型号而定）。打开 Web 浏览器，在地址栏中输入设备 IP 地址；默认情况下为 `192.168.88.1`。请确保管理设备配置为同一子网内的 IP 地址（例如 `192.168.88.2`），否则三层连通性将无法正常工作。
+如[首次配置](../getting-started/first-time-configuration.md)一节所述，设备默认可通过用户名 **admin** 访问，密码为空或使用设备标签上提供的默认密码（视型号而定）。打开 Web 浏览器，在地址栏中输入设备 IP 地址；默认情况下为 `192.168.88.1`。请确保管理设备配置为同一子网内的 IP 地址（例如 `192.168.88.2`），否则三层连通性将无法正常工作。
 
 ![WebFig login page with Login and Password fields and links to Apps, Graphs, License and Help](/img/0f36f8d8724f2e8b.png)
 
@@ -99,13 +95,13 @@ Columns: NAME, TRUST-STORE, COMMON-NAME, SUBJECT-ALT-NAME
 
 ### 使用公开受信任的证书（Let's Encrypt） {#use-a-publicly-trusted-certificate-lets-encrypt}
 
-如果通过真实的公共域名（而不是 LAN IP）访问路由器，则可以使用来自 [Let's Encrypt](https://letsencrypt.org/) 的浏览器信任的证书，并跳过分发根 CA。RouterOS 为此内置了 [ACME 客户端](/docs/authentication-authorization-accounting/certificates#acme-client)。
+如果通过真实的公共域名（而不是 LAN IP）访问路由器，则可以使用来自 [Let's Encrypt](https://letsencrypt.org/) 的浏览器信任的证书，并跳过分发根 CA。RouterOS 为此内置了 [ACME 客户端](../authentication-authorization-accounting/certificates.md#acme-client)。
 
 在选择此选项之前，请注意它与仅限 LAN 的部署如何相互影响：
 
 - 公共 CA 不会为私有 IP 地址签发证书，因此当您在 `https://192.168.88.1` 打开 WebFig 时，这**不会**消除警告。
 - 证书仅对其域名有效，因此您必须通过该域名访问 WebFig。要让该名称在 LAN 内解析到路由器，通常需要一条本地（split-horizon）DNS 记录，将其指向 LAN 地址。
-- DNS-01 质询——用于 [IP Cloud](/docs/network-management/cloud#ddns) `<id>.sn.mynetname.net` 名称——无需入站 WAN 端口，因此即使防火墙阻止从 WAN 访问 WebFig，它仍然可用。
+- DNS-01 质询——用于 [云](../network-management/cloud.md#ddns) `<id>.sn.mynetname.net` 名称——无需入站 WAN 端口，因此即使防火墙阻止从 WAN 访问 WebFig，它仍然可用。
 
 为路由器的 IP Cloud DDNS 名称申请证书：
 

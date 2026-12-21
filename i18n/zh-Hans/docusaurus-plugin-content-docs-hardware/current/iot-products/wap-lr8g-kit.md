@@ -2,7 +2,10 @@
 title: "wAP LR8G kit"
 slug: /wap-lr8g-kit
 source: https://manual.mikrotik.com/hardware/wap-lr8g-kit
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/wap-lr8g-kit-082b4c6bbfcc22f5e953fc4f95bdcc16.pdf" target="_blank" rel="noopener">PDF 文件</a>。

@@ -8,17 +8,13 @@ tags:
   - 'mld'
   - 'multicast'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "组管理协议"
 ---
 
 组管理协议（GMP）菜单 `/routing/gmp` 可使 RouterOS 接口成为组播接收端。对于每个已配置的组，路由器会像主机一样通过该接口发送成员报告：IPv4 组发送 IGMP 报告，IPv6 组发送组播侦听者发现（MLD）报告。它会响应网络上组播路由器的查询，并在禁用或删除条目时离开该组。
 
-无需专用 IGMP 或 MLD 客户端，即可用它测试组播路由（[PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) 或 [IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy)）和 [IGMP/MLD 侦听](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)。GMP 支持 IGMP 版本 1、2 和 3，以及 MLD 版本 1 和 2。
+无需专用 IGMP 或 MLD 客户端，即可用它测试组播路由（[PIM-SM](./pim-sm.md) 或 [IGMP Proxy](./igmp-proxy.md)）和 [IGMP/MLD 侦听](../../../bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md)。GMP 支持 IGMP 版本 1、2 和 3，以及 MLD 版本 1 和 2。
 
 ## 加入组播组 {#join-a-multicast-group}
 
@@ -42,7 +38,7 @@ Columns: INSTANCE, GROUP
 0 pimsm-instance-1  239.1.1.1
 ```
 
-以相同方式在路径上的其他组播路由器和交换机中检查该组。要查看组播数据是否到达接口，请使用接口统计信息、[Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) 或 [Packet Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer)。
+以相同方式在路径上的其他组播路由器和交换机中检查该组。要查看组播数据是否到达接口，请使用接口统计信息、[Torch](../../../diagnostics-monitoring-and-troubleshooting/torch.md) 或 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
 ## 从特定源加入组 {#join-a-group-from-specific-sources}
 
@@ -98,9 +94,9 @@ Columns: INSTANCE, GROUP
 
 ## GMP 的工作方式 {#how-gmp-behaves}
 
-- 版本：接口为 IPv4 组发送 IGMPv3 报告，为 IPv6 组发送 MLDv2 报告。当收到 IGMPv1、IGMPv2 或 MLDv1 查询时，接口会回退到该版本并以该版本应答。例如，在发送 IGMPv2 查询的 RouterOS [IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy) 后端，接口以 IGMPv2 报告应答。
+- 版本：接口为 IPv4 组发送 IGMPv3 报告，为 IPv6 组发送 MLDv2 报告。当收到 IGMPv1、IGMPv2 或 MLDv1 查询时，接口会回退到该版本并以该版本应答。例如，在发送 IGMPv2 查询的 RouterOS [IGMP Proxy](./igmp-proxy.md) 后端，接口以 IGMPv2 报告应答。
 - 加入：创建或启用条目时，接口为其各组发送两个主动成员关系报告。
 - 查询：接口用每个组的报告来应答组播路由器的通用查询。
 - 离开：禁用或删除条目时，接口离开其各组。对于没有 `sources` 的条目，IGMPv3 离开是将会组更改为无源的包含模式的报告。
 
-有关所有属性，请参阅 CLI 参考中的 [`/routing/gmp`](/docs/cli-reference/routing/gmp)。
+有关所有属性，请参阅 CLI 参考中的 [`/routing/gmp`](../../../cli-reference/routing/gmp.md)。

@@ -7,11 +7,7 @@ tags:
   - 'layer7'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/layer7
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:45:58.131Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Layer7-protocol 将正则表达式与 IPv4 ICMP、TCP 或 UDP 流的数据包载荷进行匹配。当端口无法可靠地识别协议时（例如应用程序运行在非标准端口上，且载荷中包含可识别的特征），使用该功能。以下示例使用 RDP 和 Telnet，因为两者的载荷都包含独特的字符串。
@@ -99,4 +95,4 @@ add chain=output action=accept protocol=tcp src-port=23 \
 
 常见协议的模式收集在 [l7-filter project](https://l7-filter.sourceforge.net/Pattern-HOWTO) 中，但应针对实际流量逐一验证：该项目的语法与 RouterOS regexp 引擎可能存在差异。
 
-`/ip/firewall/layer7-protocol` 菜单的所有属性在 [`/ip/firewall/layer7-protocol`](/docs/cli-reference/ip/firewall/layer7-protocol) CLI 参考中有详细说明。
+`/ip/firewall/layer7-protocol` 菜单的所有属性在 [`/ip/firewall/layer7-protocol`](../../cli-reference/ip/firewall/layer7-protocol.md) CLI 参考中有详细说明。

@@ -2,7 +2,10 @@
 title: "hAP lite TC"
 slug: /hap-lite-tc
 source: https://manual.mikrotik.com/hardware/hap-lite-tc
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/hap-lite-tc-b85748c1a4df75217b1913049f329293.pdf" target="_blank" rel="noopener">PDF 文件</a>。

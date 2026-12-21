@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/graphing/interface"
 sidebar_position: 1
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/graphing/interface
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T00:52:40.029Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## tool/graphing/interface 
 **类型：** 目录
 
-在路由器的 `/graphs/` 网页（`/graphs/iface/<interface>/`）中，规则用于选择要绘制图形的接口，以及可以查看自身流量图的客户端。未添加规则前不会绘制任何图形。可以为单个接口添加多条规则，每条规则各自带有 `allow-address`；只要任意一条规则允许客户端的地址，该客户端即可查看该图形。接口规则不会启用资源图形或队列图形。图形显示 `In` 表示接口接收的流量，`Out` 表示发送的流量，单位为比特每秒。参阅 [Graphing](/docs/diagnostics-monitoring-and-troubleshooting)。
+在路由器的 `/graphs/` 网页（`/graphs/iface/<interface>/`）中，规则用于选择要绘制图形的接口，以及可以查看自身流量图的客户端。未添加规则前不会绘制任何图形。可以为单个接口添加多条规则，每条规则各自带有 `allow-address`；只要任意一条规则允许客户端的地址，该客户端即可查看该图形。接口规则不会启用资源图形或队列图形。图形显示 `In` 表示接口接收的流量，`Out` 表示发送的流量，单位为比特每秒。参阅 [Graphing](../../../diagnostics-monitoring-and-troubleshooting.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled rule: its graphs are not shown.</ArgTableRow>

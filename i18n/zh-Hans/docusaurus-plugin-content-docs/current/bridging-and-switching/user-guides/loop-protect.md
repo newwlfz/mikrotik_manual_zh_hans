@@ -8,36 +8,46 @@ tags:
   - 'ethernet'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
-Loop Protect 功能通过发送 Loop Protect 协议数据包，并在接口收到源自自身的 Loop Protect 数据包时关闭该接口，从而防止二层环路。该功能的工作原理是：将收到的 Loop Protect 数据包的源 MAC 地址与已启用 Loop Protect 的接口的 MAC 地址进行比对。如果匹配成功，Loop Protect 会禁用收到该 Loop Protect 数据包的接口。日志消息会对此事件发出警告，系统会为该接口添加 Loop Protect 注释标记。RouterOS 的 Loop Protect 功能既可用于网桥接口，也可用于在 RouterBOARD 交换芯片上设置为交换模式的以太网接口。
+Loop protect 用于防止二层环路。启用了 loop protect 的接口会发送 loop protect 数据包；当启用了 loop protect 的接口收到由路由器自身发送的 loop protect 数据包时，loop protect 会禁用该接收接口。为检测这种情况，它会将接收数据包的源 MAC 地址与该路由器上已启用 loop protect 的接口的 MAC 地址进行比较。接口被禁用时，路由器会向日志写入一条警告，并为该接口添加注释。loop protect 可用于网桥接口，也可用于在 RouterBOARD 的 switch chip 中设置为交换模式的以太网接口。
 
-Loop Protect 适用于以太网、VLAN、EoIP、VXLAN 接口，其数据包使用 EtherType 0x9003 封装。  
-Loop Protect 数据包间隔和接口禁用时间均可调整。配置变更或禁用时间到期会重置接口上的 Loop Protect。
-
-在支持 ACL 规则的交换芯片上，以太网接口上的 Loop Protect 会添加一条动态 ACL 规则，将 Loop Protect 数据包重定向到 CPU。
+Loop protect 适用于以太网、VLAN、EoIP、VXLAN 和 MACVLAN 接口，`loop-protect` 参数在 EoIPv6 和 PWR-LINE 接口上也可用。其数据包是 EtherType 为 `0x9003` 的广播帧。在支持 ACL 规则的 switch chip 上，以太网接口上的 loop protect 会添加一条动态 ACL 规则，将 loop protect 数据包重定向到 CPU。
 
 在不可信的接入端口上启用 Loop Protect，因为连接的终端设备可能造成环路。例如非管理型交换机，以及将以太网和 Wi-Fi 接口进行桥接的主机。这些设备通常不运行 STP，因此网桥无法检测到环路。
 
 :::warning
-尽管 Loop Protect 可用于已添加到网桥的接口，但仍建议使用 (R/M)STP 而非 Loop Protect，因为 (R/M)STP 与大多数交换机兼容，且 STP 各变体提供了更多配置选项，可用于精细调整网络。
+Loop protect 对已加入网桥的接口同样有效，但在网桥上应使用 [(R/M)STP](./spanning-tree-protocol.md) 而非 loop protect。(R/M)STP 适用于大多数交换机，并且 STP 的各种变体提供了更多用于精细调整网络的选项。
 :::
 
-**子菜单：** `/interface/ethernet, /interface/vlan, /interface/eoip, /interface/eoipv6, /interface/vxlan`
+## Enable loop protect on access ports
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **loop-protect**（*on \| off \| default*；默认值：**default**） | 在所选接口上启用或禁用 Loop Protect。**default** 等效于关闭。 |
-| **loop-protect-send-interval**（*time interval*；默认值：**5s**） | 设置所选接口上发送 Loop Protect 数据包的频率。 |
-| **loop-protect-disable-time**（*time interval \| 0*；默认值：**5m**） | 设置检测到环路时禁用所选接口的时长。**0** 表示永久。 |
+在此示例中，`ether6` 到 `ether9` 是办公室内的接入端口，用户可在这些端口上连接非网管交换机。请在这些端口上启用 loop protect：
 
-## 只读属性 {#read-only-properties}
+```ros
+/interface/ethernet
+set ether6,ether7,ether8,ether9 loop-protect=on
+```
 
-| 属性 | 描述 |
-| :-- | :-- |
-| **loop-protect-status** (*on \| off \| disabled*) | <ul><li><strong>on</strong> - loop-protect 功能已开启，接口正在发送并监听 loop protect 数据包</li><li><strong>off</strong> - loop-protect 功能已关闭</li><li><strong>disabled</strong> - loop-protect 功能已开启，接口已收到 loop protect 数据包并禁用自身以防止环路。</li></ul> |
+每个端口每 5 秒发送一个 loop protect 数据包（`loop-protect-send-interval`）。当环路将某个端口的数据包返回到另一个已启用 loop protect 的端口时，接收端口会被禁用 5 分钟（`loop-protect-disable-time`）。日志显示哪个端口收到了数据包以及哪个端口发送了该数据包：
+
+```text
+ 2026-12-18 09:27:52 interface,warning ether7 received loop protect packet originated from EE:35:3D:79:8E:75 (ether6)
+```
+
+被禁用的端口不再运行，其 `loop-protect-status` 为 `disabled`，并带有一条注释，其中包含事件发生的时间以及与日志行相同的文本。只有启用了 loop protect 的接口才会监听 loop protect 数据包，因此请在环路可能返回的所有端口上启用它。
+
+## 行为方式 {#how-it-behaves}
+
+- `loop-protect=default` 的作用与 `off` 相同。
+- 当接口发送并监听 loop protect 数据包时，`loop-protect-status` 为 `on`；当 loop protect 关闭时为 `off`；当接口收到 loop protect 数据包并被禁用时为 `disabled`。
+- 当 `loop-protect-disable-time` 到期后，接口会重新启用。如果环路仍然存在，下一个 loop protect 数据包会再次将其禁用。若 `loop-protect-disable-time=0`，接口会一直保持禁用。
+- 更改接口的 loop protect 设置会重置该接口上的环路保护，这也会启用已禁用的接口。
+- 当 loop protect 禁用某个 VLAN 接口时，该 VLAN 所运行的接口仍保持启用。
+
+Loop Protect 设置在各接口菜单的 CLI 参考中说明，例如 [`/interface/ethernet`](../../cli-reference/interface/ethernet.md)。

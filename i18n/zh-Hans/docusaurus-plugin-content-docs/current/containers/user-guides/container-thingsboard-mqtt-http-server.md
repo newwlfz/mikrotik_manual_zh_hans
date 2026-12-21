@@ -8,11 +8,7 @@ tags:
   - 'thingsboard'
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-thingsboard-mqtt-http-server
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "Container - ThingsBoard MQTT/HTTP 服务器"
 ---
 
@@ -22,9 +18,9 @@ sidebar_label: "Container - ThingsBoard MQTT/HTTP 服务器"
 
 许多用户需要一个能够收集数据、存储数据并以易于理解的方式展示数据的服务器。[ThingsBoard](https://thingsboard.io/) 就是这样一个平台。它定位为 IoT 平台，请参阅其[使用案例](https://thingsboard.io/iot-use-cases/)。
 
-对于 RouterOS，ThingsBoard 用作 MQTT broker 和 HTTP 服务器：RouterOS 可以通过 [MQTT 发布](/docs/internet-of-things/mqtt)或 [HTTP POST](/docs/system-information-and-utilities/fetch)向它发送数据。请参阅 ThingsBoard 的 [MQTT API](https://thingsboard.io/docs/reference/mqtt-api/)和 [HTTP API](https://thingsboard.io/docs/reference/http-api/)。
+对于 RouterOS，ThingsBoard 用作 MQTT broker 和 HTTP 服务器：RouterOS 可以通过 [MQTT 发布](../../internet-of-things/mqtt.md)或 [HTTP POST](../../system-information-and-utilities/fetch.md)向它发送数据。请参阅 ThingsBoard 的 [MQTT API](https://thingsboard.io/docs/reference/mqtt-api/)和 [HTTP API](https://thingsboard.io/docs/reference/http-api/)。
 
-借助[脚本](/docs/developer-guides/scripting)，可以收集 RouterOS 统计信息（运行时间、GPS 坐标、数据包计数器以及几乎任何可在终端中打印的内容），据此构建 JSON 消息，并从[调度器](/docs/system-information-and-utilities/scheduler)将其发送到 ThingsBoard。示例脚本请参阅 [MQTT 和 ThingsBoard 配置](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)。ThingsBoard 存储数据，并通过[小部件](https://thingsboard.io/docs/user-guide/ui/widget-library/)在仪表板中展示：图表、表格、地图等。
+借助[脚本](../../developer-guides/scripting.md)，可以收集 RouterOS 统计信息（运行时间、GPS 坐标、数据包计数器以及几乎任何可在终端中打印的内容），据此构建 JSON 消息，并从[调度器](../../system-information-and-utilities/scheduler.md)将其发送到 ThingsBoard。示例脚本请参阅 [MQTT 和 ThingsBoard 配置](../../internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md)。ThingsBoard 存储数据，并通过[小部件](https://thingsboard.io/docs/user-guide/ui/widget-library/)在仪表板中展示：图表、表格、地图等。
 
 ThingsBoard 提供搭配不同数据库的单实例镜像，例如：
 
@@ -35,14 +31,14 @@ ThingsBoard 提供搭配不同数据库的单实例镜像，例如：
 
 ## 摘要 {#summary}
 
-首先阅读 [Container](/docs/containers) 指南，尤其是[免责声明](/docs/containers#disclaimer)和[要求](/docs/containers#requirements)：必须安装 `container` 软件包，并在 device-mode 中启用 Container。MQTT 测试需要 `iot` 软件包。
+首先阅读 [Container](../../containers.md) 指南，尤其是[免责声明](../../containers.md#disclaimer)和[要求](../../containers.md#requirements)：必须安装 `container` 软件包，并在 device-mode 中启用 Container。MQTT 测试需要 `iot` 软件包。
 
 tb-postgres 镜像仅适用于 ARM64 和 AMD64（CHR 和 x86）；请查看其 [tags](https://hub.docker.com/r/thingsboard/tb-postgres/tags) 获取当前列表。
 
 ThingsBoard 是一个需要比大多数 Container 更多资源的服务器：
 
 - **磁盘** - 该镜像下载约需 1 GB，解压后约 1.1 GB，并且数据库会随存储的数据增长。本示例使用外部磁盘 `disk1`；请规划预留空间，尤其是在运行更多 Container 时。
-- **内存** - ThingsBoard 文档建议，单个实例配合 PostgreSQL 且负载较轻（每秒几条消息）时至少需要 1 GB 内存，负载更高时需要 2-4 GB。仅 ThingsBoard 本身在无负载时即占用约 750 MB；在具有 1 GB 内存的路由器上，留给 RouterOS 和其他服务的内存很少，因此请使用内存更大的设备。有关如何限制 Container 使用的内存，请参阅[内存](/docs/containers#memory)。
+- **内存** - ThingsBoard 文档建议，单个实例配合 PostgreSQL 且负载较轻（每秒几条消息）时至少需要 1 GB 内存，负载更高时需要 2-4 GB。仅 ThingsBoard 本身在无负载时即占用约 750 MB；在具有 1 GB 内存的路由器上，留给 RouterOS 和其他服务的内存很少，因此请使用内存更大的设备。有关如何限制 Container 使用的内存，请参阅[内存](../../containers.md#memory)。
 
 ## 配置 {#configuration}
 
@@ -84,7 +80,7 @@ ThingsBoard 是一个需要比大多数 Container 更多资源的服务器：
 先使用本地地址完成全部设置并确认其正常工作。在允许从互联网访问之前：
 
 - 更改 ThingsBoard 默认用户的密码，或删除这些用户（请参阅 ThingsBoard 文档），并删除演示设备。
-- 启用 HTTPS 和基于 TLS 的 MQTT（请参阅 [HTTPS 和基于 TLS 的 MQTT](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#https-and-mqtt-over-tls)）。
+- 启用 HTTPS 和基于 TLS 的 MQTT（请参阅 [HTTPS 和基于 TLS 的 MQTT](./container-thingsboard-mqtt-http-server.md#https-and-mqtt-over-tls)）。
 - 在 dst-nat 规则中，在 `dst-address` 中使用公网地址，使用 TLS 端口，并使用 `src-address` 或 `src-address-list` 仅允许受信任的地址，例如分支机构。
 
 你负责服务器的安全。不执行这些步骤而向互联网开放端口，会让任何人都能尝试使用它。
@@ -109,7 +105,7 @@ ThingsBoard 是一个需要比大多数 Container 更多资源的服务器：
 
 ### Image
 
-本示例从 Docker Hub 下载镜像（见 [Registry](/docs/containers#registry)）；也可以从 [.tar](/docs/containers#option-b-import-image-from-pc) 文件导入。设置下载镜像的解压目录：
+本示例从 Docker Hub 下载镜像（见 [Registry](../../containers.md#registry)）；也可以从 [.tar](../../containers.md#option-b-import-image-from-pc) 文件导入。设置下载镜像的解压目录：
 
 ```routeros
 /container/config/set tmpdir=disk1/pull
@@ -168,7 +164,7 @@ RouterOS 下载并解压镜像。使用 `/container/print` 检查进度；解压
 
 ![ThingsBoard device credentials dialog with the access token](/img/467d0a4699b4dba5.webp)
 
-在路由器上，将 ThingsBoard 添加为 [MQTT broker](/docs/internet-of-things/mqtt)，并将访问令牌作为用户名：
+在路由器上，将 ThingsBoard 添加为 [MQTT broker](../../internet-of-things/mqtt.md)，并将访问令牌作为用户名：
 
 ```routeros
 /iot/mqtt/brokers/add name=tb address=172.22.0.2 port=1883 username=YOUR_TOKEN
@@ -186,9 +182,9 @@ RouterOS 下载并解压镜像。使用 `/container/print` 检查进度；解压
 
 ## 基于 TLS 的 HTTPS 和 MQTT {#https-and-mqtt-over-tls}
 
-默认情况下，ThingsBoard 使用不带 TLS 的 HTTP 和 MQTT。如 [Networking](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#networking) 中所述，这仅在受保护的网络中才是安全的，因此请启用基于 TLS 的 HTTPS 和 MQTT。有关所有选项，请参阅 ThingsBoard 指南 [HTTP over SSL](https://thingsboard.io/docs/user-guide/ssl/http-over-ssl/) 和 [MQTT over SSL](https://thingsboard.io/docs/user-guide/mqtt-over-ssl/)。
+默认情况下，ThingsBoard 使用不带 TLS 的 HTTP 和 MQTT。如 [Networking](./container-thingsboard-mqtt-http-server.md#networking) 中所述，这仅在受保护的网络中才是安全的，因此请启用基于 TLS 的 HTTPS 和 MQTT。有关所有选项，请参阅 ThingsBoard 指南 [HTTP over SSL](https://thingsboard.io/docs/user-guide/ssl/http-over-ssl/) 和 [MQTT over SSL](https://thingsboard.io/docs/user-guide/mqtt-over-ssl/)。
 
-TLS 需要证书。本示例在路由器上创建自签名[证书](/docs/authentication-authorization-accounting/certificates)；也可以使用由证书颁发机构签发的证书，或使用 OpenSSL 或其他工具创建的证书。ThingsBoard 从 PEM 文件读取证书及其密钥，本示例通过挂载和环境变量将这些文件传递给 Container。这些设置保存在 Container 配置中，因此更新镜像后仍会保留。
+TLS 需要证书。本示例在路由器上创建自签名[证书](../../authentication-authorization-accounting/certificates.md)；也可以使用由证书颁发机构签发的证书，或使用 OpenSSL 或其他工具创建的证书。ThingsBoard 从 PEM 文件读取证书及其密钥，本示例通过挂载和环境变量将这些文件传递给 Container。这些设置保存在 Container 配置中，因此更新镜像后仍会保留。
 
 ### 创建证书 {#create-the-certificate}
 
@@ -210,7 +206,7 @@ TLS 需要证书。本示例在路由器上创建自签名[证书](/docs/authent
 
 这会创建 `disk1/tb/ssl/thingsboard.crt` 和 `disk1/tb/ssl/thingsboard.key`。请使用自己的口令。
 
-ThingsBoard 无法读取 RouterOS 导出的加密密钥，即使设置了 `SSL_PEM_KEY_PASSWORD` 也不行；Java 也无法将 RouterOS 导出的 PKCS#12 文件作为密钥库读取。请改为在 PC 上使用 OpenSSL 移除口令。使用 SFTP 下载 `thingsboard.key`（必须启用 SSH [服务](/docs/system-information-and-utilities/services)），然后运行以下命令并输入口令：
+ThingsBoard 无法读取 RouterOS 导出的加密密钥，即使设置了 `SSL_PEM_KEY_PASSWORD` 也不行；Java 也无法将 RouterOS 导出的 PKCS#12 文件作为密钥库读取。请改为在 PC 上使用 OpenSSL 移除口令。使用 SFTP 下载 `thingsboard.key`（必须启用 SSH [服务](../../system-information-and-utilities/services.md)），然后运行以下命令并输入口令：
 
 ```shell
 openssl pkey -in thingsboard.key -out thingsboard-key.pem
@@ -260,7 +256,7 @@ sftp> exit
 
 ### 确认 HTTPS 访问 {#confirm-https-access}
 
-在浏览器中打开 `https://192.168.88.1:9090`（即 dst-nat 规则中的地址）。将打开与[管理访问](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#management-access)中相同的登录页面，但此时通过 HTTPS 访问。
+在浏览器中打开 `https://192.168.88.1:9090`（即 dst-nat 规则中的地址）。将打开与[管理访问](./container-thingsboard-mqtt-http-server.md#management-access)中相同的登录页面，但此时通过 HTTPS 访问。
 
 :::info
 
@@ -269,9 +265,9 @@ sftp> exit
 
 ### 确认 MQTT over TLS {#confirm-mqtt-over-tls}
 
-MQTT over TLS 使用端口 8883。要在路由器的 LAN 地址上使用它，请将[网络配置](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#networking)中 MQTT 转发规则的 `dst-port` 和 `to-ports` 从 1883 改为 8883。
+MQTT over TLS 使用端口 8883。要在路由器的 LAN 地址上使用它，请将[网络配置](./container-thingsboard-mqtt-http-server.md#networking)中 MQTT 转发规则的 `dst-port` 和 `to-ports` 从 1883 改为 8883。
 
-本示例测试[使用访问令牌的单向 SSL 通信](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#one-way-ssl-communication-scenario)。
+本示例测试[使用访问令牌的单向 SSL 通信](../../internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md#one-way-ssl-communication-scenario)。
 
 #### 在运行 Container 的路由器上 {#from-the-router-that-runs-the-container}
 
@@ -287,7 +283,7 @@ MQTT over TLS 使用端口 8883。要在路由器的 LAN 地址上使用它，�
 /iot/mqtt/publish broker="tbssl" topic="v1/devices/me/telemetry" message="{\"test\":\"123\"}"
 ```
 
-设备的 **Latest telemetry** 选项卡会显示带有新更新时间的值，与 [MQTT test](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#mqtt-test) 中的一致。
+设备的 **Latest telemetry** 选项卡会显示带有新更新时间的值，与 [MQTT test](./container-thingsboard-mqtt-http-server.md#mqtt-test) 中的一致。
 
 #### 从另一台设备 {#from-another-device}
 
@@ -316,4 +312,4 @@ MQTT over TLS 使用端口 8883。要在路由器的 LAN 地址上使用它，�
 
 该值会显示在 ThingsBoard 中设备的 **Latest telemetry** 选项卡中。
 
-本指南中使用的命令，请参阅 [`/container`](/docs/cli-reference/container)、[`/container/config`](/docs/cli-reference/container/config)、[`/container/mounts`](/docs/cli-reference/container/mounts)、[`/container/envs`](/docs/cli-reference/container/envs)、[`/certificate`](/docs/cli-reference/certificate)、[`/iot/mqtt/brokers`](/docs/cli-reference/iot/mqtt/brokers) 和 [`/iot/mqtt/publish`](/docs/cli-reference/iot/mqtt/publish)。
+本指南中使用的命令，请参阅 [`/container`](../../cli-reference/container.md)、[`/container/config`](../../cli-reference/container/config.md)、[`/container/mounts`](../../cli-reference/container/mounts.md)、[`/container/envs`](../../cli-reference/container/envs.md)、[`/certificate`](../../cli-reference/certificate.md)、[`/iot/mqtt/brokers`](../../cli-reference/iot/mqtt/brokers.md) 和 [`/iot/mqtt/publish`](../../cli-reference/iot/mqtt/publish.md)。

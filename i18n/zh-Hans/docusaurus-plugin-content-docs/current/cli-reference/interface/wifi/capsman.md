@@ -2,10 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/capsman"
 title: "capsman"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -13,7 +10,7 @@ translation_model: "subq-savant-1.4-free"
 ## interface/wifi/capsman
 **类型：** 设置目录
 
-管理接入点（CAP）的路由器的 CAPsMAN 设置。请参阅 [WiFi CAPsMAN](./capsman.md) 和 [Wi-Fi for an office with CAPsMAN](/docs/wireless/wifi/capsman/office-network)。
+管理接入点（CAP）的路由器的 CAPsMAN 设置。请参阅 [WiFi CAPsMAN](./capsman.md) 和 [使用 CAPsMAN 的办公室 Wi-Fi](../../../wireless/wifi/capsman/office-network.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">Whether CAPsMAN runs on this router. Default: no.</ArgTableRow>

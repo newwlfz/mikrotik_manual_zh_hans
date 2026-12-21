@@ -3,15 +3,11 @@ title: "文档更新 - 2026 年 11 月 20 日"
 date: 2026-11-20T00:00:00.000Z
 slug: /changelog-2026-11-20
 source: https://manual.mikrotik.com/changelog/changelog-2026-11-20
-captured_at: '2026-12-21T07:33:54.770Z'
+captured_at: '2026-12-21T10:05:12.864Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 11 月 20 日"
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 2026 年 11 月 20 日文档变更摘要。
@@ -30,7 +26,7 @@ translation_source: "llm"
 -   **[NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)**: 新增页面，介绍基于 CRS504、CRS804 和 CRS812 交换机构建的 DGX Spark 单元集群。内容包括如何规划集群和选择交换机、布线以及每个 QSFP 端口上的两个接口、100 Gbit/s 的 CRS504 网络架构，以及 200 Gbit/s 的 CRS804 网络架构，包括流量类别 3 上的 PFC、主机 DSCP 信任，以及在两个接口上运行 NCCL。拥塞检查指明了应查看的交换机计数器和主机计数器，并给出了模型服务的示例结果。[QoS](/docs/bridging-and-switching/quality-of-service) 页面在 RoCE 示例中链接到该页面。
 -   **[QoS](/docs/bridging-and-switching/quality-of-service)**: RoCE 示例设置了显式 PFC 阈值：128 KiB 时暂停，64 KiB 时恢复。使用 `auto` 阈值时，无损池填满后交换机会暂停每个端口；而显式阈值仅暂停发送方。PFC 接收端口的出站速率由交换机根据链路速度确定，因此示例不再设置 `egress-rate-queue3`。
 
-## 认证与 AAA {#authentication--aaa}
+## 身份验证与 AAA {#authentication--aaa}
 
 -   **[Dot1X](/docs/authentication-authorization-accounting/dot1x)**: 页面现在以任务开头：对端口上的设备进行认证，从 RADIUS 分配 VLAN，配置 guest、reject 和 server-fail VLAN，进行 MAC 认证、重新认证和计费，配置动态交换机规则，将 RouterOS 端口用作请求者，以及提供故障排除表。属性表已移至 CLI 参考，新的[章节索引](/docs/authentication-authorization-accounting)说明了各页面的用途。
 -   **[RADIUS](/docs/authentication-authorization-accounting/radius), [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa), [User Manager](/docs/authentication-authorization-accounting/user-manager)**: 新增了默认防火墙对各项服务的处理方式。在 input 规则接受 UDP 1701 之前，L2TP 客户端无法连接。已连接的 PPP 用户可以访问整个 LAN，但在路由器上只能执行 Ping；仅接受一个地址并丢弃其余地址的 `vpn-in` 链会将该用户限制为只能访问该设备。只有先在默认 drop 规则之前接受 UDP 3799，来自 WAN 侧的 Disconnect-Request 才会得到响应。PPP AAA 还指明了启用 L2TP 服务器的命令，并从 `Mikrotik-Group` 中获取 RADIUS 用户的配置文件。User Manager 警告称，`use-profiles` 适用于所有用户，并显示两个许可证表。

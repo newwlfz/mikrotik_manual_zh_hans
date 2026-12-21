@@ -7,8 +7,8 @@ tags:
   - 'firewall'
   - 'filtering'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -32,7 +32,7 @@ graph LR
     post --> out(["Out-interface"])
 ```
 
-[RouterOS 中的数据包流](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#chains)展示了各个链中所有步骤的顺序。
+[RouterOS 中的数据包流](../packet-flow-in-routeros.md#chains)展示了各个链中所有步骤的顺序。
 
 - **input** - 处理进入路由器且目的地址为路由器自身地址之一的数据包。穿过路由器的数据包不会经过 input 链规则的匹配。
 - **forward** - 处理穿过路由器的数据包。
@@ -132,7 +132,7 @@ add chain=input action=accept protocol=tcp dst-port=179 \
 
 该规则仅在 `WAN` 接口上接受邻居的地址，因此源地址为该地址、但出现在其他接口上的数据包不会匹配。
 
-这些规则会接受该链路上所有设备的协议流量。当其他设备可以访问该链路时，请使用[身份验证](/docs/user-guides/routing-and-networking-protocols/unicast/ospf)保护 OSPF。
+这些规则会接受该链路上所有设备的协议流量。当其他设备可以访问该链路时，请使用[身份验证](../../user-guides/routing-and-networking-protocols/unicast/ospf.md)保护 OSPF。
 
 要检查规则，请查看规则的计数器以及每种协议的邻居：
 
@@ -143,7 +143,7 @@ add chain=input action=accept protocol=tcp dst-port=179 \
 /routing/bgp/session/print
 ```
 
-其余设置请参阅以下协议页面：[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf)、[BFD](/docs/user-guides/routing-and-networking-protocols/unicast/bfd)、[RIP](/docs/user-guides/routing-and-networking-protocols/unicast/rip) 和 [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions)。
+其余设置请参阅以下协议页面：[OSPF](../../user-guides/routing-and-networking-protocols/unicast/ospf.md)、[BFD](../../user-guides/routing-and-networking-protocols/unicast/bfd.md)、[RIP](../../user-guides/routing-and-networking-protocols/unicast/rip.md) 和 [BGP](../../user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md)。
 
 ### 阻止设备访问互联网 {#block-a-device-from-the-internet}
 
@@ -276,32 +276,29 @@ set [find comment="defconf: drop all not coming from LAN"] log=no
 
 在允许已建立连接的规则之后添加的 drop 规则仅阻止新连接：已建立的连接在结束之前会继续工作。
 
-若要同时阻止已建立的连接，请将 drop 规则放在允许或 FastTrack 已建立连接的规则之前，然后从连接列表中移除这些连接。本例为路由器后面的所有主机阻止地址 203.0.113.10：
+若要同时停止已建立的连接，请将 drop 规则放在接受已建立连接或对其进行 FastTrack 的规则之前，然后从连接列表中移除这些连接。过滤规则会分别匹配每个数据包，因此仅针对一个方向的规则只会阻止该方向上的数据包。要彻底阻止该地址，请为发往该地址的数据包添加一条 drop 规则，并为从该地址接收的数据包添加一条 drop 规则。此示例为路由器后面的所有主机阻止地址 203.0.113.10：
 
 ```ros
 /ip/firewall/filter
 add chain=forward action=drop dst-address=203.0.113.10 \
     comment="Block 203.0.113.10" \
     place-before=[find comment="defconf: fasttrack"]
+add chain=forward action=drop src-address=203.0.113.10 \
+    comment="Block 203.0.113.10" \
+    place-before=[find comment="defconf: fasttrack"]
 /ip/firewall/connection
 remove [find dst-address=203.0.113.10]
+remove [find src-address=203.0.113.10]
 ```
 
-FastTracked 连接的数据包走快速路径时会绕过过滤规则。将该连接从列表中移除后，其后续数据包会再次经过规则，并到达丢弃规则。
+已进行 FastTrack 的连接中，走快速路径的数据包会绕过过滤规则。从列表中移除该连接后，其后续数据包会再次经过这些规则。仅针对一个方向的 drop 规则不会匹配另一个方向的数据包。在默认的 `loose-tcp-tracking=yes` 设置下，路由器会根据该数据包创建新的连接条目。如果 FastTrack 规则选中了这个新连接，则走快速路径的数据包会绕过过滤规则，包括另一个方向的 drop 规则。同时针对两个方向的 drop 规则可防止这种情况。任一方向上的下一个数据包在到达 FastTrack 规则之前，会先匹配 drop 规则。
 
-在未设置 drop 规则的情况下移除连接并不能阻止该连接：在默认的 `loose-tcp-tracking=yes` 设置下，下一个数据包到达时，路由器会再次将该连接添加到列表中。详情请参阅 [连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking)。
+在没有 drop 规则的情况下移除连接并不能停止该连接：在默认的 `loose-tcp-tracking=yes` 设置下，当其下一个数据包到达时，路由器会再次将该连接添加到列表中。请参阅 [连接跟踪](../connection-tracking.md)。
 
-检查时，查看该规则的计数器，并确认连接列表中没有该地址的条目：`/ip/firewall/connection/print where dst-address=203.0.113.10`。
+要进行检查，请查看规则的计数器，并确保连接列表中不存在该地址在任一方向上的条目：`/ip/firewall/connection/print where dst-address=203.0.113.10 or src-address=203.0.113.10`。
 
 ```ros
 /ip/firewall/filter/print stats where comment~"Block"
-```
-
-```text
-Columns: CHAIN, ACTION, BYTES, PACKETS
-# CHAIN    ACTION   BYTES  PACKETS
-;;; Block 203.0.113.10
-0 forward  drop    38 532       17
 ```
 
 ## 构建 IPv4 防火墙 {#build-an-ipv4-firewall}
@@ -317,7 +314,7 @@ add list=WAN interface=ether1
 add list=LAN interface=bridge
 ```
 
-过滤器不转换地址。要让使用私有地址的网络访问互联网，路由器还需要源 NAT 规则，请参阅 [NAT](/docs/firewall-and-quality-of-service/firewall/nat)。
+过滤器不转换地址。要让使用私有地址的网络访问互联网，路由器还需要源 NAT 规则，请参阅 [NAT](./nat.md)。
 
 遵循以下经验法则：
 
@@ -330,7 +327,7 @@ add list=LAN interface=bridge
 input 链用于保护路由器本身。在本示例中，任何地址都可以向路由器发送 ICMP 数据包，例如 Ping。只有本地网络中的地址 192.168.88.2-192.168.88.254 可以访问其他所有内容。请将该范围替换为你的网络地址。
 
 :::warning
-该块中的最后一条规则会丢弃此前规则未接受的所有到路由器的连接。添加规则之前，请确保用于管理路由器的地址位于 `allowed_to_router` 列表中，且其接口位于 `LAN` 列表中，或者使用 [Safe Mode](/docs/management-tools/console#safe-mode)，以免将自己锁在外面。
+该块中的最后一条规则会丢弃此前规则未接受的所有到路由器的连接。添加规则之前，请确保用于管理路由器的地址位于 `allowed_to_router` 列表中，且其接口位于 `LAN` 列表中，或者使用 [Safe Mode](../../management-tools/console.md#safe-mode)，以免将自己锁在外面。
 :::
 
 ```ros
@@ -448,7 +445,7 @@ IPv6 防火墙遵循与 IPv4 防火墙相同的思路，但 IPv6 需要更多协
 先创建地址列表，包含本地网络的地址：链路本地地址、提供商已分配的公共前缀，以及所使用的 ULA 前缀（如有）。将 `2001:db8:1::/48` 和 `fd12:672e:6f65:8899::/64` 替换为你的前缀。下一节中本地网络设备也使用同一列表：地址不在列表中的设备只能向互联网发送 ICMPv6。
 
 :::warning
-该块的最后一条规则会丢弃此前规则未接受的、发往路由器的所有连接。添加规则前，请确保用于管理路由器的地址位于 `allowed` 列表中，且其接口位于 `LAN` 列表中，或使用[安全模式](/docs/management-tools/console#safe-mode)。
+该块的最后一条规则会丢弃此前规则未接受的、发往路由器的所有连接。添加规则前，请确保用于管理路由器的地址位于 `allowed` 列表中，且其接口位于 `LAN` 列表中，或使用[安全模式](../../management-tools/console.md#safe-mode)。
 :::
 
 然后添加 input 规则：
@@ -523,14 +520,14 @@ add chain=forward action=drop comment="Drop everything else"
 
 防火墙RAW表在连接跟踪之前丢弃或旁路数据包，从而降低CPU负载。它非常适合缓解DoS和DDoS攻击。
 
-RAW表有自己的链`prerouting`和`output`，并且没有依赖连接跟踪的匹配器。链、属性和示例在[RAW](/docs/firewall-and-quality-of-service/firewall/raw)页面中描述。
+RAW表有自己的链`prerouting`和`output`，并且没有依赖连接跟踪的匹配器。链、属性和示例在[RAW](./raw.md)页面中描述。
 
 ## 阅读更多 {#read-more}
 
-- [常见防火墙匹配器和动作](/docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions) - 规则计数器与匹配器的顺序。
-- [连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking) - 连接状态和 FastTrack。
-- [构建高级防火墙](/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall)
-- [连接速率](/docs/firewall-and-quality-of-service/user-guides/connection-rate)
-- [SSH 暴力破解防护](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention)
-- [Syn/DoS 防护](/docs/firewall-and-quality-of-service/user-guides/ddos-protection)
-- CLI 参考：[`/ip/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter)、[`/ipv6/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter)
+- [常见防火墙匹配器和动作](./common-firewall-matchers-and-actions.md) - 规则计数器与匹配器的顺序。
+- [连接跟踪](../connection-tracking.md) - 连接状态和 FastTrack。
+- [构建高级防火墙](../user-guides/building-advanced-firewall.md)
+- [连接速率](../user-guides/connection-rate.md)
+- [SSH 暴力破解防护](../user-guides/bruteforce-prevention.md)
+- [Syn/DoS 防护](../user-guides/ddos-protection.md)
+- CLI 参考：[`/ip/firewall/filter`](./filter.md)、[`/ipv6/firewall/filter`](./filter.md)

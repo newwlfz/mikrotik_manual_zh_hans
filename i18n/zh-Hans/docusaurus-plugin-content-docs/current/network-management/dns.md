@@ -9,11 +9,7 @@ tags:
   - 'adlist'
   - 'mdns'
 source: https://manual.mikrotik.com/docs/network-management/dns
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 RouterOS 带有缓存 DNS 解析器。路由器使用它进行自身的查询，它也可以作为网络中设备的 DNS 服务器：它向上游 DNS 服务器（例如 ISP 的 DNS 服务器）发起查询，并将应答保存在缓存中。
@@ -30,7 +26,7 @@ RouterOS 带有缓存 DNS 解析器。路由器使用它进行自身的查询，
    /ip/dns/set allow-remote-requests=yes
    ```
 
-2. 将路由器地址作为 DNS 服务器提供给 DHCP 客户端：在 `/ip/dhcp-server/network` 中设置 `dns-server`，例如设为 192.168.88.1（请参阅 [DHCP server](/docs/network-management/dhcp/server)）。
+2. 将路由器地址作为 DNS 服务器提供给 DHCP 客户端：在 `/ip/dhcp-server/network` 中设置 `dns-server`，例如设为 192.168.88.1（请参阅 [DHCP server](./dhcp/server.md)）。
 
 路由器从其他服务获取上游服务器，例如通过 WAN 端口上的 DHCP 客户端从 ISP 获取。这些服务器在 `/ip/dns/print` 中显示为 `dynamic-servers`。要使用其他上游服务器，请在 `servers` 中设置它们。路由器会先尝试这些服务器，再尝试动态服务器：
 
@@ -96,7 +92,7 @@ Columns: NAME, TYPE, ADDRESS, TTL
 - 路由器还会为这些地址应答反向查询（PTR）。
 - 设置 `match-subdomain=yes` 后，条目会同时应答该名称及其下所有名称，例如 `www.example.lan`。
 
-当 `add-dns-entries` 设置开启时，DHCP Server 和 IP 邻居发现会自动添加静态条目，并标记为 `D`（动态）。请参阅 [DHCP Server](/docs/network-management/dhcp/server) 和 [`/ip/neighbor/discovery-settings`](/docs/cli-reference/ip/neighbor/discovery-settings)。
+当 `add-dns-entries` 设置开启时，DHCP Server 和 IP 邻居发现会自动添加静态条目，并标记为 `D`（动态）。请参阅 [DHCP Server](./dhcp/server.md) 和 [`/ip/neighbor/discovery-settings`](../cli-reference/ip/neighbor/discovery-settings.md)。
 
 ## 将域名发送到另一台 DNS 服务器 {#send-a-domain-to-another-dns-server}
 
@@ -138,7 +134,7 @@ Columns: LIST, ADDRESS, CREATION-TIME
 1 D example-com  198.51.100.11  2026-09-24 12:32:52
 ```
 
-在防火墙规则或 Mangle 规则中使用该列表，以便以不同方式路由某个域的流量（参见[策略路由](/docs/user-guides/routing-and-networking-protocols/policy-routing)）。当应答的 TTL 加上 `/ip/dns` 中的 `address-list-extra-time` 已到期时，路由器会删除该条目。只有设备的查询会添加条目。路由器自身的查询（例如使用 `:resolve`）不会添加条目。
+在防火墙规则或 Mangle 规则中使用该列表，以便以不同方式路由某个域的流量（参见[策略路由](../user-guides/routing-and-networking-protocols/policy-routing.md)）。当应答的 TTL 加上 `/ip/dns` 中的 `address-list-extra-time` 已到期时，路由器会删除该条目。只有设备的查询会添加条目。路由器自身的查询（例如使用 `:resolve`）不会添加条目。
 
 ## 使用 adlist 拦截广告 {#block-ads-with-adlists}
 
@@ -187,7 +183,7 @@ adlist 也可以是路由器上的文件，每行一个名称，采用 hosts 文
 /ip/dns/set use-doh-server=https://cloudflare-dns.com/dns-query verify-doh-cert=yes
 ```
 
-保留 `servers` 或 `dynamic-servers`，或为 DoH 服务器的主机名添加静态条目：路由器会通过其常规 DNS 服务器查找该名称。当 `verify-doh-cert=yes` 时，路由器会使用内置信任库和 `/certificate` 中的证书来校验服务器证书（请参阅[证书](/docs/authentication-authorization-accounting/certificates#built-in-trust-store-authorities)）。
+保留 `servers` 或 `dynamic-servers`，或为 DoH 服务器的主机名添加静态条目：路由器会通过其常规 DNS 服务器查找该名称。当 `verify-doh-cert=yes` 时，路由器会使用内置信任库和 `/certificate` 中的证书来校验服务器证书（请参阅[证书](../authentication-authorization-accounting/certificates.md#built-in-trust-store-authorities)）。
 
 某些 DoH 服务需要 HTTP/2，而只有 ARM64 和 x86 设备（包括 CHR）支持该协议：
 
@@ -296,4 +292,4 @@ adlist 也可以是路由器上的文件，每行一个名称，采用 hosts 文
 - 路由器会中继 IPv4 mDNS（UDP 端口 5353 发往 224.0.0.251），并在其他接口上以自身地址发送这些数据包。IPv6 mDNS（ff02::fb）不会中继。
 - WireGuard 等三层隧道不承载组播，因此无法通过它们中继 mDNS。
 
-有关所有属性，请参阅 CLI 参考中的 [`/ip/dns`](/docs/network-management/dns)、[`/ip/dns/static`](/docs/cli-reference/ip/dns/static)、[`/ip/dns/adlist`](/docs/cli-reference/ip/dns/adlist) 和 [`/ip/dns/forwarders`](/docs/cli-reference/ip/dns/forwarders)。
+有关所有属性，请参阅 CLI 参考中的 [`/ip/dns`](./dns.md)、[`/ip/dns/static`](../cli-reference/ip/dns/static.md)、[`/ip/dns/adlist`](../cli-reference/ip/dns/adlist.md) 和 [`/ip/dns/forwarders`](../cli-reference/ip/dns/forwarders.md)。

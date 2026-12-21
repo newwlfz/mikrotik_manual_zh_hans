@@ -6,11 +6,7 @@ description: "MPLS 标签的 EXP 位以及 RouterOS 如何处理这些位：标�
 tags:
   - 'mpls'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "EXP 位与 MPLS 队列"
 ---
 
@@ -27,7 +23,7 @@ MPLS 标签会为数据包增加 32 位（4 字节）。这 32 位包括：
 
 RouterOS 会为它处理的每个数据包保留两个标记：“priority”和“ingress priority”。它们不是数据包报头中的字段。RouterOS 收到 MPLS 数据包时，会将 ingress priority 设置为顶层标签的 EXP 值。RouterOS 添加标签时，会将 EXP 位设置为数据包的 priority（而不是 ingress priority）。RouterOS 交换 MPLS 数据包时，会将 ingress priority 复制到 priority。这样，标签交换会沿整个标签交换路径传递 priority。
 
-有关 priority 和 ingress priority 的更多信息，请参阅 [WMM 和 VLAN 优先级](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority) 页面。
+有关 priority 和 ingress priority 的更多信息，请参阅 [WMM 和 VLAN 优先级](../../../bridging-and-switching/user-guides/wmm-and-vlan-priority.md) 页面。
 
 EXP 字段取决于路由器对数据包执行的操作：
 
@@ -43,20 +39,20 @@ EXP 字段取决于路由器对数据包执行的操作：
 - RouterOS 将数据包发送到标签交换路径（添加第一个标签）时，会将 EXP 位设置为 priority。可通过防火墙规则设置 priority，例如根据 IP 报头的 DSCP 字段设置。
 - RouterOS 收到需要本地处理的数据包时，会将 ingress priority 设置为所收到数据包的 EXP 字段。随后，防火墙规则可以使用 ingress priority 设置 DSCP 字段，或根据 ingress priority 设置 priority。
 
-倒数第二跳弹出会在最后一跳丢失标签交换路径的 QoS 信息。为将该信息保留到出口路由器，最后一跳应使用显式空标签而不是隐式空标签（在出口路由器上设置 `use-explicit-null=yes`，参见 [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp)）。MPLS TE 隧道默认在最后一跳使用显式空标签。
+倒数第二跳弹出会在最后一跳丢失标签交换路径的 QoS 信息。为将该信息保留到出口路由器，最后一跳应使用显式空标签而不是隐式空标签（在出口路由器上设置 `use-explicit-null=yes`，参见 [LDP](./ldp.md)）。MPLS TE 隧道默认在最后一跳使用显式空标签。
 
 ## MPLS mangle 和队列 {#mpls-mangle-and-queuing}
 
 IP 防火墙仅作用于 IP 流量：它无法为队列标记 MPLS 数据包。可在入口边缘路由器添加标签前，或在出口边缘路由器移除标签后，对 IP 流量进行队列处理。
 
-[`/mpls/mangle`](/docs/cli-reference/mpls/mangle) 作用于 MPLS 数据包。它匹配数据包的 EXP 位，可添加数据包标记、更改 EXP 位，或同时执行这两项操作：
+[`/mpls/mangle`](../../../cli-reference/mpls/mangle.md) 作用于 MPLS 数据包。它匹配数据包的 EXP 位，可添加数据包标记、更改 EXP 位，或同时执行这两项操作：
 
 - 在 `forward` 链中，在标签交换（P）路由器上，针对路由器交换的数据包。
 - 在 `output` 链中，在边缘（PE）路由器上，针对路由器添加标签后发送的数据包。
 
 ### 在 P 路由器上标记并重写 EXP {#mark-and-rewrite-exp-on-a-p-router}
 
-在此示例中，R2 是 [LDP 示例](/docs/user-guides/routing-and-networking-protocols/mpls/ldp)网络中的 P 路由器。它标记 EXP 为 0 的已交换数据包，通过其连接 R3 的链路（`ether3`）上的队列树限制这些数据包，并将其 EXP 改为 3：
+在此示例中，R2 是 [LDP 示例](./ldp.md)网络中的 P 路由器。它标记 EXP 为 0 的已交换数据包，通过其连接 R3 的链路（`ether3`）上的队列树限制这些数据包，并将其 EXP 改为 3：
 
 ```ros
 /mpls/mangle
@@ -67,7 +63,7 @@ add name=mpls-exp0 parent=ether3 packet-mark=exp0 max-limit=800k
 
 MPLS 数据包无法通过使用全局队列的队列（简单队列，或 `parent=global` 的队列树）进行排队：`packet-marks=exp0` 的简单队列不会计入这些数据包。请使用以接口为父级的队列树。
 
-从 R1 到 R4 的 Traceroute 显示了这一变化：第 1 跳是 R3，它收到 EXP 为 3 的数据包。第 0 跳是 R2，它应用该规则。R1 以 EXP 0 发送数据包，因此第 0 跳显示的 EXP 值并不是 R2 收到的值。标签值可能与 [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) 页面上的输出不同，因为每台路由器各自分配标签。
+从 R1 到 R4 的 Traceroute 显示了这一变化：第 1 跳是 R3，它收到 EXP 为 3 的数据包。第 0 跳是 R2，它应用该规则。R1 以 EXP 0 发送数据包，因此第 0 跳显示的 EXP 值并不是 R2 收到的值。标签值可能与 [LDP](./ldp.md) 页面上的输出不同，因为每台路由器各自分配标签。
 
 ```text
 [admin@MikroTik] > /tool/traceroute 10.255.255.4 src-address=10.255.255.1 count=3

@@ -3,10 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/security-profiles"
 sidebar_position: 17
 title: "security-profiles"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +13,7 @@ translation_model: "subq-savant-1.4-free"
 **类型：** 目录
 **描述：**
 
-无线接口和 connect list 规则按名称引用的安全设置。请参阅[安全配置文件](/docs/wireless/abgn/wireless-interface)。
+无线接口和 connect list 规则按名称引用的安全设置。请参阅[安全配置文件](../../../wireless/abgn/wireless-interface.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>

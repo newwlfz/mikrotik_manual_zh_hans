@@ -8,11 +8,7 @@ tags:
   - 'elasticsearch'
   - 'kibana'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/syslog-with-elasticsearch
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "使用 Elasticsearch 的 Syslog"
 ---
 
@@ -20,7 +16,7 @@ sidebar_label: "使用 Elasticsearch 的 Syslog"
 
 Elasticsearch 是一种流行的 NoSQL 数据库，可用于存储各类数据，包括 Syslog 数据。配合 Kibana，可以构建强大的工具来分析来自 RouterOS 设备的 Syslog 数据。这些步骤依赖 Elasticsearch 集成，并且需要具备可正常工作的 Elasticsearch 环境。下面的步骤不涉及 Elasticsearch 和 Kibana 的安装说明，但会涵盖设置 Syslog 数据收集与分析的相关步骤。
 
-Elasticsearch 支持多种配置方式。下面的步骤采用以下配置：
+Elasticsearch 支持多种配置方式。以下步骤采用其中一种：
 
 - RouterOS (10.0.0.1) 设备将 Syslog 数据发送到运行 [Custom UDP logs](https://www.elastic.co/docs/current/integrations/udp) 的服务器 (10.0.0.2)。
 - 运行 Custom UDP logs 集成的服务器 (10.0.0.2) 接收 Syslog 数据，处理该数据并将其发送到 [Fleet Server](https://www.elastic.co/guide/en/fleet/current/fleet-server.html) (10.0.0.3)。
@@ -50,7 +46,7 @@ Elasticsearch 支持多种配置方式。下面的步骤采用以下配置：
   可以在已安装 Elasticsearch 和/或 Kibana 的同一设备上部署 Fleet Server。建议将 Fleet Server 安装在其他设备上。有关硬件和拓扑要求的建议，请参阅 Elasticsearch 手册。
   :::
 
-## 配置 {#set-up}
+## 设置 {#set-up}
 
 设置说明分为两部分：Elastic（与 Elasticsearch、Kibana 和 Fleet Server 相关的配置）和 RouterOS（与您的 RouterOS 设备相关的配置）。
 

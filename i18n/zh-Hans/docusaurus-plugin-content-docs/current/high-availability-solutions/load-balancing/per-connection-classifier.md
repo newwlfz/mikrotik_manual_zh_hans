@@ -8,11 +8,7 @@ tags:
   - 'packet-matching'
   - 'hashing'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:46:40.859Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "每连接分类器"
 ---
 
@@ -129,7 +125,7 @@ add gateway=10.10.4.1 distance=1 check-gateway=ping
 add gateway=10.10.5.1 distance=2 check-gateway=ping
 ```
 
-main 路由表中的路由提供故障转移。当某个提供商的网关无响应时，`check-gateway` 会使其对应路由表中的路由变为非活动状态。带有该路由标记的流量随后使用[主路由表](/docs/user-guides/routing-and-networking-protocols/routing-decision)，其中经由另一提供商的处于活动状态的路由会被采用。
+main 路由表中的路由提供故障转移。当某个提供商的网关无响应时，`check-gateway` 会使其对应路由表中的路由变为非活动状态。带有该路由标记的流量随后使用[主路由表](../../user-guides/routing-and-networking-protocols/routing-decision.md)，其中经由另一提供商的处于活动状态的路由会被采用。
 
 主表中的路由也需要 `check-gateway=ping`。否则，经由故障网关的路由会在主表中保持活动，该组的连接将会丢失。网关发生故障或恢复时已建立的连接可能会中断，必须重新建立。
 
@@ -218,7 +214,7 @@ add gateway=10.10.5.1 routing-table=ISP3_table distance=2 check-gateway=ping
 
 每个表首先经由自己的提供商承载流量。当某个表的网关停止响应时，两条 `distance=2` 路由会合并为一条 ECMP 路由（在 `/ip/route/print` 中标记为 `+`），故障链路的份额则平均经由剩余两条链路发出。在三链路配置中，每条链路承载三分之一的连接，每条剩余链路最终承担全部流量的一半。
 
-剩余链路之间的分配遵循 ECMP 哈希策略。默认情况下，Layer3 策略根据地址对每条连接进行哈希，并将其保持在一条链路上。启用 [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading) 后，交换机使用自己的哈希掩码，配置的哈希策略会被忽略；详情请参阅 [Multipath (ECMP) routes](/docs/user-guides/routing-and-networking-protocols/routing-decision#multipath-ecmp-routes)。链路故障或恢复时已建立的连接遵循两条链路的规则：连接会中断，必须重新建立。
+剩余链路之间的分配遵循 ECMP 哈希策略。默认情况下，Layer3 策略根据地址对每条连接进行哈希，并将其保持在一条链路上。启用 [L3 硬件卸载](../../bridging-and-switching/l3-hardware-offloading.md) 后，交换机使用自己的哈希掩码，配置的哈希策略会被忽略；详情请参阅 [Multipath (ECMP) routes](../../user-guides/routing-and-networking-protocols/routing-decision.md#multipath-ecmp-routes)。链路故障或恢复时已建立的连接遵循两条链路的规则：连接会中断，必须重新建立。
 
 若故障份额应按已知顺序迁移而不是平均分摊，请为表中每条回退路由设置不同的 `distance`。这样每个表都会将流量发往 distance 最小的活动路由，且每个表保留各自的优先级顺序。
 

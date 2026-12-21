@@ -8,10 +8,7 @@ tags:
   - 'bridge-hardware-offloading'
   - 'management-access'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CRS1xx/2xx 系列交换机示例"
 ---
 
@@ -1093,5 +1090,5 @@ add port=ether5 rate=5k meter-unit=packet packet-types=broadcast,arp-or-nd,unreg
 - [Spanning Tree Protocol](./spanning-tree-protocol.md)
 - [IGMP Snooping](./bridge-igmp-mld-snooping.md)
 - [DHCP Snooping and Option 82](../../bridging-and-switching.md#dhcp-snooping-and-dhcp-option-82)
-- [MTU on RouterBOARD](/docs/hardware/mtu-in-routeros)
+- [MTU on RouterBOARD](../../hardware/mtu-in-routeros.md)
 - [第 2 层配置错误](./layer2-misconfiguration.md)

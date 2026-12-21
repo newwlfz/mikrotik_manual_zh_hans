@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/tool/romon"
 title: "romon"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/romon
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:22:55.830Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## tool/romon 
 **类型：** 设置目录
 
-RoMON（Router Management Overlay Network）服务的设置。请参阅 [RoMON](/docs/cli-reference/tool/romon) 指南。
+RoMON（Router Management Overlay Network）服务的设置。请参阅 [RoMON](./romon.md) 指南。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Disable or enable the RoMON feature.</ArgTableRow>

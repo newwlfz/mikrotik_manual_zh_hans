@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/clock/manual"
 sidebar_position: 1
 title: "manual"
 source: https://manual.mikrotik.com/docs/cli-reference/system/clock/manual
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T19:50:39.624Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## system/clock/manual
 **类型：** 设置目录
 
-手动 GMT 偏移与夏令时设置，在 [`/system/clock`](/docs/cli-reference/system/clock/docs/cli-reference/system/clock) 中 `time-zone-name` 为 `manual` 时生效。参阅 [时钟](/docs/system-information-and-utilities) 指南。
+手动 GMT 偏移与夏令时设置，在 [`/system/clock`](/docs/cli-reference/system/clock/docs/cli-reference/system/clock) 中 `time-zone-name` 为 `manual` 时生效。参阅 [时钟](../../../system-information-and-utilities.md) 指南。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="time-zone" typ="timezone">GMT offset while daylight saving time is not active. Has an effect only when `time-zone-name` is `manual`. Default: +00:00.</ArgTableRow>

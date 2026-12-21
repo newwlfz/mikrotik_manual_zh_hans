@@ -3,15 +3,11 @@ title: "文档更新 - 2026 年 6 月 16 日"
 date: 2026-06-16T00:00:00.000Z
 slug: /changelog-2026-06-16
 source: https://manual.mikrotik.com/changelog/changelog-2026-06-16
-captured_at: '2026-12-21T07:33:54.770Z'
+captured_at: '2026-12-21T10:05:12.864Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 6 月 16 日"
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 2026 年 6 月 16 日文档变更摘要。
@@ -28,7 +24,7 @@ translation_source: "llm"
 
 -   **[ChirpStack](/docs/internet-of-things/lora/user-guides/chirpstack)**：新增指南，介绍如何将 MikroTik LoRaWAN 网关注册到开源 ChirpStack 服务器。
 
-## 防火墙和 QoS {#firewall--qos}
+## 防火墙与 QoS {#firewall--qos}
 
 -   **[Connection tracking](/docs/firewall-and-quality-of-service/connection-tracking)**：对该章节进行了复核修正——扩展了 `untracked` 连接状态和 RAW 规则的说明，记录了 `loose-tcp-tracking` 和 `udp-timeout`，并对 NAT、过滤规则、队列（CAKE、HTB、FIFO）以及 DDoS 防护和端口敲门案例研究进行了澄清。
 

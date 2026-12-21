@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/queue/simple"
 title: "simple"
 source: https://manual.mikrotik.com/docs/cli-reference/queue/simple
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T15:16:45.498Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## queue/simple 
 **类型：** 目录
 
-简单队列：对目标地址、网络或接口的上传和下载进行速率限制。请参阅[简单队列](/docs/firewall-and-quality-of-service/queues/simple-queue)指南。
+简单队列：对目标地址、网络或接口的上传和下载进行速率限制。请参阅[简单队列](../../firewall-and-quality-of-service/queues/simple-queue.md)指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The queue is disabled.</ArgTableRow>
@@ -45,13 +41,13 @@ translation_source: "llm"
  }">Queue type for upload and download. Default: `default-small/default-small`.</ArgTableRow>
 <ArgTableRow arg="limit-at" typ="composite { upload-limit-at: num
 , download-limit-at: num
- }">Rate that the queue gets when the queues of the same parent together ask for more than the parent allows. See [HTB](/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket). Default: `0`. The value is in bits per second; the suffixes `k` and `M` are accepted.</ArgTableRow>
+ }">Rate that the queue gets when the queues of the same parent together ask for more than the parent allows. See [HTB](../../firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md). Default: `0`. The value is in bits per second; the suffixes `k` and `M` are accepted.</ArgTableRow>
 <ArgTableRow arg="max-limit" typ="composite { upload-max-limit: num
 , download-max-limit: num
  }">Highest rate that the queue allows. `0` means no limit. Default: `0`. The value is in bits per second; the suffixes `k` and `M` are accepted.</ArgTableRow>
 <ArgTableRow arg="burst-limit" typ="composite { upload-burst-limit: num
 , download-burst-limit: num
- }">Highest rate that the queue allows while burst is active. See [Queue Burst](/docs/firewall-and-quality-of-service/queues/queue-burst). Default: `0`. The value is in bits per second; the suffixes `k` and `M` are accepted.</ArgTableRow>
+ }">Highest rate that the queue allows while burst is active. See [队列突发](../../firewall-and-quality-of-service/queues/queue-burst.md). Default: `0`. The value is in bits per second; the suffixes `k` and `M` are accepted.</ArgTableRow>
 <ArgTableRow arg="burst-threshold" typ="composite { upload-threshold: num
 , download-threshold: num
  }">Average rate up to which burst is allowed. Default: `0`. The value is in bits per second; the suffixes `k` and `M` are accepted.</ArgTableRow>
@@ -60,7 +56,7 @@ translation_source: "llm"
  }">Time over which the average rate for burst is calculated. Default: `0s`.</ArgTableRow>
 <ArgTableRow arg="bucket-size" typ="composite { upload-bucket-size: num [ .. 10000]
 , download-bucket-size: num [ .. 10000]
- }">Size of the HTB token bucket as a multiple of `max-limit`. See [HTB](/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket). Default: `0.1`.</ArgTableRow>
+ }">Size of the HTB token bucket as a multiple of `max-limit`. See [HTB](../../firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md). Default: `0.1`.</ArgTableRow>
 <ArgTableRow arg="total-priority" typ="num">Priority for the limit of upload and download together. Default: not set.</ArgTableRow>
 <ArgTableRow arg="total-queue" typ="enum">Queue type for the limit of upload and download together. Default: not set.</ArgTableRow>
 <ArgTableRow arg="total-limit-at" typ="num">`limit-at` for upload and download together. Default: not set.</ArgTableRow>

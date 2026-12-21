@@ -7,11 +7,7 @@ tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "邻居关系"
 ---
 
@@ -41,7 +37,7 @@ add area=area1 interfaces=ether4
 add area=area1 networks=10.0.12.0/30
 ```
 
-[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) 包含 OSPFv2 和 OSPFv3 在三台路由器上的完整配置。
+[OSPF](../ospf.md) 包含 OSPFv2 和 OSPFv3 在三台路由器上的完整配置。
 
 ## OSPF 路由器之间的通信 {#communication-between-ospf-routers}
 
@@ -77,9 +73,9 @@ flowchart LR
 
 ## 邻居发现 {#neighbor-discovery}
 
-OSPF 通过从已配置的接口定期发送 Hello 数据包来发现潜在的邻居。默认情况下，*Hello 数据包*每隔 10 秒发送一次。可以在 OSPF 接口设置中配置 [`hello-interval`](/docs/cli-reference/routing/ospf/interface-template#hello-interval) 来更改该间隔。当路由器收到邻居返回的、参数匹配的 Hello 数据包时，便得知存在一个邻居路由器。
+OSPF 通过从已配置的接口定期发送 Hello 数据包来发现潜在的邻居。默认情况下，*Hello 数据包*每隔 10 秒发送一次。可以在 OSPF 接口设置中配置 [`hello-interval`](../../../../cli-reference/routing/ospf/interface-template.md#hello-interval) 来更改该间隔。当路由器收到邻居返回的、参数匹配的 Hello 数据包时，便得知存在一个邻居路由器。
 
-Hello 数据包的发送和接收还使路由器能够检测邻居的故障。如果在 [`dead-interval`](/docs/cli-reference/routing/ospf/interface-template#dead-interval)（默认为 40 秒）内未收到 Hello 数据包，路由器会开始绕过该故障进行路由。“Hello”协议确保相邻路由器在 Hello interval 和 Dead interval 参数上保持一致，从而避免因未及时收到 Hello 数据包而误将链路断开的情况。
+Hello 数据包的发送和接收还使路由器能够检测邻居的故障。如果在 [`dead-interval`](../../../../cli-reference/routing/ospf/interface-template.md#dead-interval)（默认为 40 秒）内未收到 Hello 数据包，路由器会开始绕过该故障进行路由。“Hello”协议确保相邻路由器在 Hello interval 和 Dead interval 参数上保持一致，从而避免因未及时收到 Hello 数据包而误将链路断开的情况。
 
 ```mermaid
 flowchart LR
@@ -139,19 +135,19 @@ flowchart LR
 
 ### NBMA 子网上的发现 {#discovery-on-nbma-subnets}
 
-非广播多路访问（NBMA）网段与广播网段类似。它们支持两个以上的路由器。唯一的区别在于 NBMA 不支持数据链路层的广播能力。由于这一限制，OSPF 邻居必须最初通过配置来发现。在 RouterOS 中，静态邻居配置在 [`/routing/ospf/static-neighbor`](/docs/cli-reference/routing/ospf/static-neighbor) 菜单中设置。对连接到 NBMA 子网且不应成为 DR 或 BDR 的路由器，将 Router Priority 设置为 0，仅在应成为 DR 或 BDR 的路由器上保留非 0 的优先级。NBMA 接口的默认优先级同样为 128。优先级为 0 时，路由器永远不会成为 DR 或 BDR。
+非广播多路访问（NBMA）网段与广播网段类似。它们支持两个以上的路由器。唯一的区别在于 NBMA 不支持数据链路层的广播能力。由于这一限制，OSPF 邻居必须最初通过配置来发现。在 RouterOS 中，静态邻居配置在 [`/routing/ospf/static-neighbor`](../../../../cli-reference/routing/ospf/static-neighbor.md) 菜单中设置。对连接到 NBMA 子网且不应成为 DR 或 BDR 的路由器，将 Router Priority 设置为 0，仅在应成为 DR 或 BDR 的路由器上保留非 0 的优先级。NBMA 接口的默认优先级同样为 128。优先级为 0 时，路由器永远不会成为 DR 或 BDR。
 
 ### PTMP 子网上的发现 {#discovery-on-ptmp-subnets}
 
 Point-to-MultiPoint 将网络视为点对点链路的集合。
 
-按设计，PTMP 网络不具备广播能力，因此 OSPF 邻居必须首先通过配置来发现，这一点与 NBMA 网络相同。所有通信都通过在邻居之间直接发送单播数据包来完成。在 RouterOS 中，静态邻居配置在 [`/routing/ospf/static-neighbor`](/docs/cli-reference/routing/ospf/static-neighbor) 菜单中进行设置。点对多点子网上不选举指定路由器（DR）和备份指定路由器（BDR）。
+按设计，PTMP 网络不具备广播能力，因此 OSPF 邻居必须首先通过配置来发现，这一点与 NBMA 网络相同。所有通信都通过在邻居之间直接发送单播数据包来完成。在 RouterOS 中，静态邻居配置在 [`/routing/ospf/static-neighbor`](../../../../cli-reference/routing/ospf/static-neighbor.md) 菜单中进行设置。点对多点子网上不选举指定路由器（DR）和备份指定路由器（BDR）。
 
 对于支持广播的 PTMP 网络，可以使用名为“ptmp-broadcast”的混合类型。该网络类型使用组播 Hello 自动发现邻居，并检测邻居之间的双向通信。邻居发现完成后，“ptmp-broadcast”直接向已发现的邻居发送单播数据包。
 
 ## 主从关系 {#master-slave-relation}
 
-在数据库同步开始之前，两个邻居决定由哪一方控制**数据库描述**（**DD**）数据包的交换（即**主**（**Master**））。双方一开始都声称自己是主角色。Router ID 较高的路由器成为主，另一台路由器则以主的 DD 序列号继续作为从（slave）。接口 [`priority`](/docs/cli-reference/routing/ospf/interface-template#priority) 与此无关，主从关系不影响 DR/BDR 选举（**DR** 不必是 **Master**）。
+在数据库同步开始之前，两个邻居决定由哪一方控制**数据库描述**（**DD**）数据包的交换（即**主**（**Master**））。双方一开始都声称自己是主角色。Router ID 较高的路由器成为主，另一台路由器则以主的 DD 序列号继续作为从（slave）。接口 [`priority`](../../../../cli-reference/routing/ospf/interface-template.md#priority) 与此无关，主从关系不影响 DR/BDR 选举（**DR** 不必是 **Master**）。
 
 ## 数据库同步 {#database-synchronization}
 
@@ -183,7 +179,7 @@ OSPF 邻居之间的数据库并不总是同步的。OSPF 根据网段决定数�
 
 #### DR 选举 {#dr-election}
 
-DR 和 BDR 路由器根据 Hello 数据包中接收到的数据进行选举。当 OSPF 在广播或 NBMA 接口上启动时，该接口会在 dead interval 时间内保持 `waiting` 状态，并在参与选举前侦听现有的 DR。同时启动的路由器会选举具有最高 [`priority`](/docs/cli-reference/routing/ospf/interface-template#priority) 的路由器作为 DR，选举下一个作为 BDR。优先级相同时，Router ID 较高的路由器胜出。在子网上单独启动的路由器成为 DR，下一个路由器成为 BDR。选举不是抢占式的：优先级较高的路由器不会从正在工作的 DR 或 BDR 手中接管角色。当 DR 发生故障或退出选举时，BDR 成为 DR，其余路由器中优先级最高者成为新的 BDR。默认优先级为 128。
+DR 和 BDR 路由器根据 Hello 数据包中接收到的数据进行选举。当 OSPF 在广播或 NBMA 接口上启动时，该接口会在 dead interval 时间内保持 `waiting` 状态，并在参与选举前侦听现有的 DR。同时启动的路由器会选举具有最高 [`priority`](../../../../cli-reference/routing/ospf/interface-template.md#priority) 的路由器作为 DR，选举下一个作为 BDR。优先级相同时，Router ID 较高的路由器胜出。在子网上单独启动的路由器成为 DR，下一个路由器成为 BDR。选举不是抢占式的：优先级较高的路由器不会从正在工作的 DR 或 BDR 手中接管角色。当 DR 发生故障或退出选举时，BDR 成为 DR，其余路由器中优先级最高者成为新的 BDR。默认优先级为 128。
 
 担任指定路由器或备份指定路由器会消耗额外资源。优先级为 0 的路由器不参与选举，也永远不会成为 DR 或 BDR。对于不应承担该角色的路由器（例如，邻居较多的网段上速度较慢的路由器），请将其优先级设置为 0。
 

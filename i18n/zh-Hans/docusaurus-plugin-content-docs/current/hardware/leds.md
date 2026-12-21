@@ -7,65 +7,109 @@ tags:
   - 'leds'
   - 'system-configuration'
 source: https://manual.mikrotik.com/docs/hardware/leds
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:46:58.961Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 ---
 
-## 摘要 {#summary}
-
-**Sub-menu:** `/system/leds`
-
-RouterOS 允许用户按自己的需要配置每个 LED 的活动方式。可以将 LED 配置为显示无线信号强度、在接口流量活动时闪烁，以及许多其他选项。
-
-例如，Groove 上的默认 LED 配置
-
-```ros
-[admin@MikroTik] /system/leds> print 
-Flags: X - disabled 
-# TYPE INTERFACE LEDS 
-0 wireless-signal-strength led1 
-led2 
-led3 
-led4 
-led5 
-1 interface-activity ether1 user-led 
-
-```
+`/system/leds` 菜单用于设置设备各 LED 的显示内容：接口流量或链路速率、无线信号强度、调制解调器信号、PoE 输出状态、CAPsMAN 连接，或可由脚本切换的固定开启或关闭状态。
 
 :::warning
 并非所有板卡都具备支持此功能所需的硬件能力。
 :::
 
+## 查看 LED 配置 {#view-the-led-configuration}
+
+每台设备都有各自的默认 LED 条目，以 `*`（默认）标志标记。例如，hAP ac³ 会显示每个以太网端口的流量以及 ether5 的 PoE 输出状态：
+
+```ros
+[admin@MikroTik] > /system/leds/print
+Flags: * - DEFAULT
+Columns: TYPE, INTERFACE, LEDS
+#   TYPE                INTERFACE  LEDS   
+0 * poe-out                        poe-led
+1 * interface-activity  ether1     led1   
+2 * interface-activity  ether2     led2   
+3 * interface-activity  ether3     led3   
+4 * interface-activity  ether4     led4   
+5 * interface-activity  ether5     led5   
+```
+
 :::warning
-RB Groove 使用五个 LED 指示无线信号强度，并使用一个 LED 监控 Ethernet 活动。
+在 RB Groove 上，默认条目使用五个 LED 显示无线信号强度，使用一个 LED 显示以太网活动。
 :::
 
-## 属性说明 {#property-description}
+不同设备的 LED 名称有所不同。要列出设备的 LED，请输入 `/system/leds/add leds=`，然后按 <kbd>Tab</kbd>。
 
-| 属性 | 描述 |
-| :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | 项目是否禁用 |
-| **interface** (*string*; Default: ) | 用于 LED 状态的接口名称。仅当 **type** 为接口相关类型时适用。 |
-| **modem-signal-treshold** (*integer [-113..-51]*; Default: ) | 当类型为 **modem-signal** 时适用 |
-| **leds** (*list of leds*; Default: ) | 用于状态报告的 LED 名称列表。例如，无线信号强度需要多个 LED。 |
-| **type** (*align-down \| align-left \| align-right \| align-up \| ap-cap \| fan-fault \| flash-access \| interface-activity \| interface-receive \| interface-speed \| interface-speed-1G \| interface-speed-25G \| interface-speed-100G \| interface-status \| interface-transmit \| modem-signal \| modem-technology \| off \| on \| poe-fault \| poe-out \| wireless-signal-strength \| wireless-status*; Default: ) | 状态类型：<ul><li>align-down - 当 w60g 设备需要向下对准以获得最佳信号质量时点亮 LED</li><li>align-left - 当 w60g 设备需要向左对准时点亮 LED</li><li>align-right - 当 w60g 设备需要向右对准时点亮 LED</li><li>align-up - 当 w60g 设备需要向上对准时点亮 LED</li><li>ap-cap - CAP 通过 CAPsMAN 初始化时闪烁，连接后常亮</li><li>fan-fault - 设备任一受控风扇停止工作时点亮 LED</li><li>flash-access - 访问闪存时 LED 闪烁</li><li>interface-activity - 接口（流量）活动时 LED 闪烁</li><li>interface-receive - 接口接收流量时 LED 闪烁</li><li>interface-speed - 接口以 10Gbit 速率工作时点亮 LED</li><li>interface-speed-1G - 接口以 1Gbit 速率工作时点亮 LED</li><li>interface-speed-25G - 接口以 25Gbit 速率工作时点亮 LED</li><li>interface-speed-100G - 接口以 100Gbit 速率工作时点亮 LED</li><li>interface-status - 接口状态变化时点亮 LED</li><li>interface-transmit - 接口发送流量时 LED 闪烁</li><li>modem-signal - 3G 调制解调器（USB 或 miniPCIe）有信号时 LED 闪烁</li><li>modem-technology - 按调制解调器技术代次依次点亮 LED：GSM；3G；LTE；仅当 LTE 激活时才点亮单个 LED。</li><li>off - 关闭 LED</li><li>on - 打开 LED</li><li>poe-fault - 当 PoE 输出功率预算接近支持的最大限制时点亮 LED</li><li>poe-out - 当接口 PoE 输出开启时点亮 LED</li><li>wireless-signal-strength - 点亮显示无线信号的 LED（需要多个 LED）</li><li>wireless-status - 无线状态变化时点亮 LED。</li></ul> |
+## 更改 LED 显示的内容 {#change-what-an-led-shows}
 
-## LED 设置 {#led-settings}
+一个 LED 只能属于一个条目。如果为已使用的 LED 再添加第二个条目，操作会失败并提示 `One led can't have multiple assigments!`，因此应改为修改现有条目。例如，让 ether1 的 LED 仅显示接收的流量：
 
-全局设置存储在 LED 设置菜单中。
+```ros
+/system/leds/set [find leds=led1] type=interface-receive \
+    interface=ether1
+```
 
-**Sub-menu:** `/system/leds/setting`
+要将条目恢复为默认值，请重置该条目：
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **all-leds-off**（*after-1h \| after-1min \| immediate \| never*；默认值：**never**） | 是否以及何时可以关闭路由器的所有 LED |
+```ros
+/system/leds/reset [find leds=led1]
+```
 
-列出的设备支持关闭 LED（LED 深色模式）；但是，由于设备设计因素，某些 LED 仍然无法关闭。
+### 从脚本控制 LED {#control-an-led-from-a-script}
 
-### **室内设备** {#indoor-devices}
+`on` 和 `off` 类型会使 LED 永久点亮或保持熄灭，因此脚本可以将 LED 用作信号：
+
+```ros
+/system/leds/set [find leds=led1] type=on
+/system/leds/set [find leds=led1] type=off
+```
+
+在 RB951 上启用 User ACT LED 以显示当前 CAP 状态：
+
+```ros
+/system/leds/add leds=user-led type=ap-cap
+```
+
+### 显示调制解调器信号强度 {#show-the-modem-signal-strength}
+
+调制解调器示例会新增条目。它们仅对未被其他条目使用的 LED 有效；当设备的默认条目已使用这些 LED 时，请改用 `set` 修改这些条目。
+
+调制解调器信号强度的完整范围为 -113..-51。`modem-signal-threshold` 提高 LED 显示的最弱信号，本示例中提高到 -91，因此 LED 显示的范围为 -91..-51。该范围按条目中的 LED 数量等分。信号高于 -91 时第一个 LED 点亮，信号达到 -51 时最后一个 LED 点亮。
+
+```ros
+/system/leds/add interface=lte1 leds=led1,led2,led3,led4,led5 \
+    modem-signal-threshold=-91 type=modem-signal
+```
+
+### 显示调制解调器接入技术 {#show-the-modem-access-technology}
+
+`modem-technology` 类型按调制解调器技术代际依次点亮 LED：GSM、3G、LTE。条目中的 LED 数量决定每个 LED 显示的内容：
+
+- 1 个 LED：LTE 活动时，`led1` 点亮。
+- 2 个 LED：`led1` - 3G，`led2` - LTE。
+- 3 个 LED：`led1` - GSM，`led2` - 3G，`led3` - LTE。
+
+```ros
+/system/leds/add interface=lte1 leds=led1,led2,led3 \
+    type=modem-technology
+```
+
+## 关闭所有 LED（LED 深色模式） {#turn-off-all-leds-led-dark-mode}
+
+`/system/leds/settings` 中的 `all-leds-off` 用于设置设备的所有 LED 是否关闭以及何时关闭：`immediate`、`after-1min`、`after-1h` 或 `never`（默认）：
+
+```ros
+/system/leds/settings/set all-leds-off=immediate
+```
+
+在不支持 LED 深色模式的设备上，该命令会失败并提示 `This feature is not supported on this board!`。要使用按钮切换深色模式，请参阅[使用 Mode 按钮切换 LED 深色模式](./routerboard.md#toggle-led-dark-mode-with-the-mode-button)。
+
+以下设备支持 LED 暗模式；但受设备设计限制，部分 LED 仍无法关闭。
+
+### 室内设备 {#indoor-devices}
 
 | RouterBoard | LED 说明 |
 | :-- | :-- |
@@ -91,7 +135,7 @@ RB Groove 使用五个 LED 指示无线信号强度，并使用一个 LED 监控
 | **C53UiG+5HPaxD2HPaxD (hAP ax^3)** | 关闭除以太网 LED 之外的所有 LED |
 | **S53UG+5HaxD2HaxD-TC (Chateau ax series)** | 关闭除以太网 LED 之外的所有 LED |
 
-### **无线系统** {#wireless-systems}
+### 无线系统 {#wireless-systems}
 
 | RouterBoard | LED 说明 |
 | :-- | :-- |
@@ -116,59 +160,4 @@ RB Groove 使用五个 LED 指示无线信号强度，并使用一个 LED 监控
 | **RBwAPG-60ad (Wireless Wire)** | 关闭所有 LED |
 | **RBwAPGR-5HacD2HnD (wAP ac)** | 除以太网 LED 外，关闭所有 LED |
 
-## 示例 {#examples}
-
-### 基本示例 {#basic-example}
-
-为便于编写脚本，通过 CLI 命令控制 LED：
-
-```ros
-#在 leds 菜单中添加具有特定类型 "on" 或 "off" 的 led 条目
-/system/leds/add leds=led1 type=off
-#用于控制 led
-/system/leds/set [find where leds="led1"] type=on
-or
-/system/leds/set [find where leds="led1"] type=off
-
-```
-
-启用 User ACT LED，以在 RB951 上显示当前 CAP 状态
-
-```ros
-/system/leds
-add leds=user-led type=ap-cap
-```
-
-### 调制解调器信号强度示例 {#modem-signal-strength-example}
-
-整个 modem-signal 信号强度范围为 [-113..-51]，而 modem-signal-threshold 会将最弱信号的限值提高到 -91，因此用于 LED 指示的信号范围为 [-91..-51]。该范围会根据为 modem-signal LED 触发器配置的 LED 数量等分。当信号高于 -91 时，第一个 LED 点亮；当信号达到 -51 时，最后一个 LED 点亮。
-
-```ros
-/system/leds
-add interface=lte1 leds=led1,led2,led3,led4,led5 modem-signal-treshold=-91 type=modem-signal
-
-```
-
-### 调制解调器接入技术示例 {#modem-access-technology-example}
-
-以下 LED 触发器示例按调制解调器技术代际顺序点亮 LED：GSM；3G；LTE。
-
-- 1 个 LED：LTE 激活时，led1 点亮。
-
-```ros
-/system/leds/add interface=lte1 leds=led1 type=modem-technology
-```
-
-- 2 LEDs: led1 - 3G; led2 - LTE;
-
-```ros
-/system/leds
-add interface=lte1 leds=led1,led2 type=modem-technology
-
-```
-
-- 3 LEDs: led1 - GSM; led2 - 3G; led3 - LTE
-
-```ros
-/system/leds/add interface=lte1 leds=led1,led2,led3 type=modem-technology
-```
+所有 LED 属性和取值均在 CLI 参考中说明：[`/system/leds`](./leds.md) 和 [`/system/leds/settings`](../cli-reference/system/leds/settings.md)。

@@ -11,12 +11,11 @@ tags:
   - 'acme'
   - 'scep'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/certificates
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T10:01:56.280Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "证书"
-translation_source: "llm"
 ---
 
 RouterOS 将证书及其私钥保存在 `/certificate` 菜单中。诸如通过 HTTPS 访问的 WebFig、API、VPN 服务器和客户端、CAPsMAN、RADIUS 和 Fetch 等服务，均通过证书名称引用证书，并使用该菜单信任的颁发机构来验证其他设备的证书。
@@ -99,7 +98,7 @@ Columns: NAME, PORT, PROTO, CERTIFICATE, VRF, MAX-SESSIONS
 0 www-ssl   443  tcp    router       main            20
 ```
 
-其他服务也以相同方式引用证书。若要通过浏览器访问路由器，请参阅 [WebFig](/docs/management-tools/webfig#enable-https)。
+其他服务也以相同方式引用证书。若要通过浏览器访问路由器，请参阅 [WebFig](../management-tools/webfig.md#enable-https)。
 
 ## 导出证书 {#export-certificates}
 
@@ -127,7 +126,7 @@ Columns: NAME, TYPE, SIZE, LAST-MODIFIED
 - 使用 `type=pkcs12` 时，该命令会写入一个 `.p12` 文件，其中包含证书、其私钥以及证书颁发机构的证书，并使用密码短语加密（AES-256）。
 - 未指定 `file-name` 时，文件命名为 `cert_export_<certificate name>`。
 
-`export-certificate` 命令需要 `sensitive` 用户策略。使用 [Files](/docs/system-information-and-utilities/files) 中的一种方法下载这些文件，然后从路由器中删除它们。
+`export-certificate` 命令需要 `sensitive` 用户策略。使用 [文件](../system-information-and-utilities/files.md) 中的一种方法下载这些文件，然后从路由器中删除它们。
 
 ## 信任证书颁发机构 {#trust-a-certificate-authority}
 
@@ -414,7 +413,7 @@ set www-ssl certificate=router2
 
 ## 备份证书颁发机构 {#back-up-the-certificate-authority}
 
-证书颁发机构的私钥、其签发的证书及其吊销信息仅保存在路由器上。[配置导出](/docs/getting-started/configuration-management#export-the-configuration)不包含证书。若要在同一路由器上恢复，请将证书颁发机构保存到二进制[备份](/docs/getting-started/configuration-management/backup)中，并使用密码加密该备份，因为其中包含私钥：
+证书颁发机构的私钥、其签发的证书及其吊销信息仅保存在路由器上。[配置导出](../getting-started/configuration-management.md#export-the-configuration)不包含证书。若要在同一路由器上恢复，请将证书颁发机构保存到二进制[备份](../getting-started/configuration-management/backup.md)中，并使用密码加密该备份，因为其中包含私钥：
 
 ```ros
 /system/backup
@@ -430,7 +429,7 @@ Columns: NAME, TYPE, SIZE, LAST-MODIFIED
 0 ca-backup.backup  backup  36.6KiB  2026-12-02 16:50:31
 ```
 
-下载文件并将其保存在路由器之外，请参阅 [Files](/docs/system-information-and-utilities/files)。在签发或吊销证书后，保存新的备份。备份仅会在创建它的路由器上恢复私钥；对于其他硬件，还要保留“将证书颁发机构迁移到另一台路由器”一节中所述的已导出密钥。
+下载文件并将其保存在路由器之外，请参阅 [文件](../system-information-and-utilities/files.md)。在签发或吊销证书后，保存新的备份。备份仅会在创建它的路由器上恢复私钥；对于其他硬件，还要保留“将证书颁发机构迁移到另一台路由器”一节中所述的已导出密钥。
 
 要在同一台路由器上恢复证书颁发机构，例如在证书颁发机构证书被删除后，请将文件上传到路由器并加载。路由器会使用备份的完整配置重启，因此备份后所做的更改将丢失：
 
@@ -489,7 +488,7 @@ export-certificate router2 file-name=router2 \
     export-passphrase=Use-a-long-passphrase
 ```
 
-该命令会创建文件 `ca.crt`、`ca.key`、`router2.crt` 和 `router2.key`。请下载这些文件，与备份一同保存，并将其从路由器上删除，参见 [Files](/docs/system-information-and-utilities/files)。
+该命令会创建文件 `ca.crt`、`ca.key`、`router2.crt` 和 `router2.key`。请下载这些文件，与备份一同保存，并将其从路由器上删除，参见 [文件](../system-information-and-utilities/files.md)。
 
 将这些文件上传到新路由器。如果新路由器从旧路由器的备份中获取了配置，请先删除已恢复的证书颁发机构，因为其私钥已不可用。删除该证书颁发机构也会删除其签名的证书：
 
@@ -589,7 +588,7 @@ ACME 客户端从公共证书颁发机构获取证书，并自动续期。浏览
 
 `add-acme` 命令用于请求证书。未指定 `directory-url` 时，客户端使用 Let's Encrypt。
 
-对于路由器的 [IP Cloud](/docs/network-management/cloud#ddns) 名称，客户端通过 DNS 证明对该名称的所有权，因此无需从互联网开放任何端口。请先启用 IP Cloud DDNS 服务，然后请求证书：
+对于路由器的 [云](../network-management/cloud.md#ddns) 名称，客户端通过 DNS 证明对该名称的所有权，因此无需从互联网开放任何端口。请先启用 IP Cloud DDNS 服务，然后请求证书：
 
 ```ros
 /certificate
@@ -630,7 +629,7 @@ add-acme name=public-name domain-names=router.example.com
 
 ## 内置信任存储证书颁发机构 {#built-in-trust-store-authorities}
 
-RouterOS 内置一份公共根证书颁发机构列表。各项服务使用该列表验证公共服务器，无需导入证书，例如使用 `check-certificate=yes` 的 [Fetch](/docs/system-information-and-utilities/fetch) 或 [DNS over HTTPS](/docs/network-management/dns)。
+RouterOS 内置一份公共根证书颁发机构列表。各项服务使用该列表验证公共服务器，无需导入证书，例如使用 `check-certificate=yes` 的 [Fetch](../system-information-and-utilities/fetch.md) 或 [DNS over HTTPS](../network-management/dns.md)。
 
 这些证书颁发机构列于 `/certificate/builtin` 中。
 
@@ -694,6 +693,6 @@ SMIPS 设备具有精简的内置 CA 信任存储：
 - 导入的证书默认受信任，除非 `import` 命令设置了 `trusted=no`。
 - `import` 命令会报告导入了多少个证书和私钥。
 - 具有弱 RSA 公钥指数（7 或更小）的证书仍可继续工作。在 `/certificate/print` 中，此类证书会带有注释 `key uses insecure RSA public exponent!` 标记。请用密钥更强的证书替换此类证书。
-- 证书检查会将有效期与设备的时钟进行比较。在依赖这些检查之前，请先设置时钟，例如使用 [NTP 客户端](/docs/system-information-and-utilities/ntp)。
+- 证书检查会将有效期与设备的时钟进行比较。在依赖这些检查之前，请先设置时钟，例如使用 [NTP 客户端](../system-information-and-utilities/ntp.md)。
 
 有关所有属性和命令，请参阅 CLI 参考中的 [`/certificate`](../cli-reference/certificate.md)、[`/certificate/settings`](../cli-reference/certificate/settings.md)、[`/certificate/crl`](../cli-reference/certificate/crl.md)、[`/certificate/builtin`](../cli-reference/certificate/builtin.md) 和 [`/certificate/scep-server`](../cli-reference/certificate/scep-server.md)。

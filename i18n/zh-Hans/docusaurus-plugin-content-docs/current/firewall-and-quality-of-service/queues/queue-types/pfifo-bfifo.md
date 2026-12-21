@@ -8,11 +8,7 @@ tags:
   - 'bfifo'
   - 'queues'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "FIFO 队列类型"
 ---
 
@@ -30,7 +26,7 @@ RouterOS 有三种 FIFO 类型：
 
 简单队列和队列树使用 `default-small`，可容纳 10 个数据包。本示例为一台服务器的速率限制配置一个包含 100 个数据包的队列。
 
-简单队列不会限制 FastTracked 连接，而默认配置中包含一条针对已建立连接的 FastTrack 规则。示例的前两行会禁用此规则。有关使流量绕过 FastTrack 的其他方法，请参阅 [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue)。
+简单队列不会限制经 FastTrack 处理的连接，而默认配置中包含一条针对已建立连接的 FastTrack 规则。示例的前两行禁用该规则。关于使流量脱离 FastTrack 的其他方法，请参阅 [简单队列](../simple-queue.md)。
 
 ```ros
 /ip/firewall/filter
@@ -80,7 +76,7 @@ set server queue=fifo-150k/fifo-150k
 
 默认类型 `default-small` 容纳 10 个数据包，在 20 Mbps 速率下为 6 ms。类型 `default` 容纳 50 个数据包，在 20 Mbps 速率下为 30 ms。
 
-当流量突发到达时，短队列会丢弃更多数据包。长队列丢弃的数据包更少，但延迟更长。队列大小如何改变流量形态，请参阅[队列大小](/docs/firewall-and-quality-of-service/queues/queue-size)。
+当流量突发到达时，短队列会丢弃更多数据包。长队列丢弃的数据包更少，但延迟更长。队列大小如何改变流量形态，请参阅[队列大小](../queue-size.md)。
 
 ## 接口上的 FIFO 类型 {#fifo-types-on-interfaces}
 
@@ -113,6 +109,6 @@ Columns: INTERFACE, QUEUE, ACTIVE-QUEUE
 
 ## 阅读更多 {#read-more}
 
-- [队列类型](/docs/firewall-and-quality-of-service/queues/queue-types) - 各类队列及默认队列类型。
-- [队列大小](/docs/firewall-and-quality-of-service/queues/queue-size) - 队列大小对速率限制的影响。
-- [`/queue/type` CLI 参考](/docs/cli-reference/queue/type) - 所有属性。
+- [队列类型](../queue-types.md) - 各类队列及默认队列类型。
+- [队列大小](../queue-size.md) - 队列大小对速率限制的影响。
+- [`/queue/type` CLI 参考](../../../cli-reference/queue/type.md) - 所有属性。

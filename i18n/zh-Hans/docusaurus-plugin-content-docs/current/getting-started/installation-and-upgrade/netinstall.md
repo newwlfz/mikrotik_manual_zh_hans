@@ -5,11 +5,7 @@ description: "Netinstall 通过网络在 MikroTik 设备和 x86 计算机上安�
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Netinstall 通过网络安装 RouterOS。可用于恢复无法启动或无法访问的设备、进行全新安装，或在系统损坏或配置错误时重新安装 RouterOS。它适用于 MikroTik 设备和 x86 计算机。
@@ -18,9 +14,9 @@ Netinstall 在与设备处于同一二层网络的计算机或另一台路由器
 
 ## 选择 Netinstall 版本 {#choose-a-netinstall-version}
 
-- [Windows 版 Netinstall](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows)：带图形界面的程序。
-- [Linux 版 Netinstall](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux)：`netinstall-cli`，命令行程序。
-- [Netinstall 软件包](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package)：一个 RouterOS 软件包，可使路由器成为其他设备的 Netinstall 服务器。除 SMIPS 外，所有架构均提供该软件包。
+- [Windows 版 Netinstall](./netinstall/netinstall-windows.md)：带图形界面的程序。
+- [Linux 版 Netinstall](./netinstall/netinstall-linux.md)：`netinstall-cli`，命令行程序。
+- [Netinstall 软件包](./netinstall/netinstall-package.md)：一个 RouterOS 软件包，可使路由器成为其他设备的 Netinstall 服务器。除 SMIPS 外，所有架构均提供该软件包。
 
 从 [MikroTik 下载页面](https://mikrotik.com/download) 下载 Netinstall 和 RouterOS 软件包。
 软件包必须与要安装的设备的架构匹配，例如 `arm64` 或 x86（
@@ -47,14 +43,14 @@ Netinstall 会格式化设备的系统存储。这将擦除设备上的所有文
 
 ### 将设备引导至 Etherboot 模式 {#boot-the-device-into-etherboot-mode}
 
-Etherboot 模式是 MikroTik 设备的一种启动状态，设备从网络启动并等待 Netinstall。x86 计算机则使用 UEFI 模式下的网络启动（PXE）；详情请参阅[x86 安装](/docs/getting-started/installation-and-upgrade/install/x86-installation)。
+Etherboot 模式是 MikroTik 设备的一种启动状态，设备从网络启动并等待 Netinstall。x86 计算机则使用 UEFI 模式下的网络启动（PXE）；详情请参阅[x86 安装](./install/x86-installation.md)。
 
 启动 Etherboot 有两种方式：使用常规 RouterBOOT 加载器，或使用备份加载器。如果其中一种不起作用，请尝试另一种。
 
-- **常规引导器：** 在串口控制台上，设备启动时按住 <kbd>Control</kbd>+<kbd>E</kbd>。或者，在设备上电后 1–2 秒按下 **Reset** 按钮并保持按住，直到设备进入 Etherboot 模式（按钮功能请参阅 [RouterBOOT](/docs/getting-started/installation-and-upgrade/routerboot)）。
+- **常规引导器：** 在串口控制台上，设备启动时按住 <kbd>Control</kbd>+<kbd>E</kbd>。或者，在设备上电后 1–2 秒按下 **Reset** 按钮并保持按住，直到设备进入 Etherboot 模式（按钮功能请参阅 [RouterBOOT](./routerboot.md)）。
 - **备份引导器：** 关闭设备电源。按住 **Reset** 按钮，然后给设备上电。等待 LED 序列（闪烁、常亮、然后熄灭），随后松开按钮。设备将以 BOOTP 模式启动，准备进行 Netinstall。根据型号不同，**USR**、**USER**、**System** 或 **ACT** LED，或 SFP 端口 LED 会指示该状态。
 
-设备也可以在每次启动时自动进入 Etherboot 数秒，详情请参阅[预启动 Etherboot](/docs/hardware/routerboard#preboot-etherboot)。
+设备也可以在每次启动时自动进入 Etherboot 数秒，详情请参阅[预启动 Etherboot](../../hardware/routerboard.md#preboot-etherboot)。
 
 ### 安装设备 {#install-the-device}
 
@@ -62,7 +58,7 @@ Etherboot 模式是 MikroTik 设备的一种启动状态，设备从网络启动
 
 ## 其他参考资料 {#additional-references}
 
-- [RouterOS configuration management](/docs/getting-started/configuration-management)
-- [RouterOS packages](/docs/getting-started/installation-and-upgrade/packages)
-- [RouterBOOT](/docs/getting-started/installation-and-upgrade/routerboot)
+- [配置管理](../configuration-management.md)
+- [软件包](./packages.md)
+- [RouterBOOT](./routerboot.md)
 - [MikroTik download page](https://mikrotik.com/download)

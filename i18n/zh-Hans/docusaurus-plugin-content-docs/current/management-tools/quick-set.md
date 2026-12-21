@@ -8,11 +8,7 @@ tags:
   - 'quickset'
   - 'wireless'
 source: https://manual.mikrotik.com/docs/management-tools/quick-set
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "快速设置"
 ---
 
@@ -45,7 +41,7 @@ Quick Set 适用于所有出厂时带有某种默认配置的设备。没有配�
 
 根据路由器型号的不同，Quick Set 下拉菜单中可用的 Quick Set 模式也有所不同：
 
-- **CAP**：受控接入点，是由集中式 [CAPsMAN](/docs/wireless/abgn/capsman) 服务器管理的 AP 设备。仅在已经设置好 CAPsMAN 服务器时使用。
+- **CAP**：受控接入点，是由集中式 [CAPsMAN](../wireless/abgn/capsman.md) 服务器管理的 AP 设备。仅在已经设置好 CAPsMAN 服务器时使用。
 - **CPE**：客户端设备，用于连接到接入点（AP）设备。提供扫描附近 AP 设备的选项。
 - **HomeAP**：大多数家庭用户的默认接入点配置页面。提供较少的选项和简化的术语。
 - **HomeAP dual**：双频设备（2GHz/5GHz）。大多数家庭用户的默认接入点配置页面。提供较少的选项和简化的术语。
@@ -111,7 +107,7 @@ Quick Set 适用于所有出厂时带有某种默认配置的设备。没有配�
 
 ### VPN
 
-如果需要从互联网访问本地网络（以及路由器），请使用安全的 VPN 隧道。该选项会提供一个可连接的域名，并启用 [PPTP](/docs/virtual-private-networks/pptp) 和 [L2TP/IPsec](/docs/virtual-private-networks/l2tp)（推荐后者）。用户名为 'vpn'，密码可自行指定。只需在此处启用，然后在笔记本电脑或手机上填写地址、用户名和密码；连接 VPN 后，即可与家庭网络建立安全加密的连接。外出旅行时同样有用：可以通过安全线路浏览互联网，如同从家中连接一样。这也有助于绕过某些国家或地区设置的地理限制。
+如果需要从互联网访问本地网络（以及路由器），请使用安全的 VPN 隧道。该选项会提供一个可连接的域名，并启用 [PPTP](../virtual-private-networks/pptp.md) 和 [L2TP/IPsec](../virtual-private-networks/l2tp.md)（推荐后者）。用户名为 'vpn'，密码可自行指定。只需在此处启用，然后在笔记本电脑或手机上填写地址、用户名和密码；连接 VPN 后，即可与家庭网络建立安全加密的连接。外出旅行时同样有用：可以通过安全线路浏览互联网，如同从家中连接一样。这也有助于绕过某些国家或地区设置的地理限制。
 
 ### 系统 {#system}
 

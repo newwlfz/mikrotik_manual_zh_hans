@@ -7,11 +7,7 @@ tags:
   - 'wireguard'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 WireGuard 是一种简单、快速且现代的 VPN，采用先进的密码学技术。与 IPsec 相比，它力求更快、更简单、更精简，并且性能显著高于 OpenVPN。WireGuard 是一种通用 VPN，既面向嵌入式接口，也面向超级计算机，适用于多种不同场景。它最初面向 Linux 内核发布，现已跨平台（Windows、macOS、BSD、iOS、Android），并可广泛部署。
@@ -22,7 +18,7 @@ WireGuard 是一种简单、快速且现代的 VPN，采用先进的密码学技
 
 ### 导入 WireGuard 配置 {#importing-a-wireguard-configuration}
 
-[`/interface/wireguard/wg-import`](/docs/cli-reference/interface/wireguard/wg-import) 接受标准 WireGuard 格式的配置（`[Interface]` / `[Peer]` 段）。最小可用文件：
+[`/interface/wireguard/wg-import`](../cli-reference/interface/wireguard/wg-import.md) 接受标准 WireGuard 格式的配置（`[Interface]` / `[Peer]` 段）。最小可用文件：
 
 ```ini
 [Interface]  
@@ -55,9 +51,9 @@ PersistentKeepalive = 25"
 
 ### 导出客户端配置 {#exporting-client-configurations}
 
-客户端配置（用于手机、笔记本电脑和其他对等设备）按对等体生成，使用 [`/interface/wireguard/peers/show-client-config`](/docs/cli-reference/interface/wireguard/peers/show-client-config) —— 可以输出为文本（`conf` 输出，或通过 `file` 参数保存到文件），也可以输出为二维码（`qr` 输出），供 WireGuard 客户端应用扫描。
+客户端配置（用于手机、笔记本电脑和其他对等设备）按对等体生成，使用 [`/interface/wireguard/peers/show-client-config`](../cli-reference/interface/wireguard/peers/show-client-config.md) —— 可以输出为文本（`conf` 输出，或通过 `file` 参数保存到文件），也可以输出为二维码（`qr` 输出），供 WireGuard 客户端应用扫描。
 
-生成的配置由对等体的 `client-*` 属性构建（请参阅 [`/interface/wireguard/peers`](/docs/cli-reference/interface/wireguard/peers)）。如果对等体的 `client-address` 留空，则生成的配置中使用默认地址 `192.168.177.2/24`。
+生成的配置由对等体的 `client-*` 属性构建（请参阅 [`/interface/wireguard/peers`](../cli-reference/interface/wireguard/peers.md)）。如果对等体的 `client-address` 留空，则生成的配置中使用默认地址 `192.168.177.2/24`。
 
 :::note
 生成的客户端配置中的“**AllowedIPs**”值为 `0.0.0.0/0, ::/0`。自 RouterOS 7.21 起，可通过对等体的 `client-allowed-address` 属性调整该值；在更早的版本中该值固定不变，只能在远端对等体软件中修改。
@@ -65,7 +61,7 @@ PersistentKeepalive = 25"
 
 ### 导出 WireGuard 接口 {#exporting-a-wireguard-interface}
 
-[`/interface/wireguard/wg-export`](/docs/cli-reference/interface/wireguard/wg-export) 将所选接口及其对等体以标准 WireGuard 配置格式写入：
+[`/interface/wireguard/wg-export`](../cli-reference/interface/wireguard/wg-export.md) 将所选接口及其对等体以标准 WireGuard 配置格式写入：
 
 ```ros
 /interface/wireguard/wg-export [find name=wireguard1] \
@@ -264,7 +260,7 @@ add chain=input action=accept \
 add interface=wireguard1 list=LAN
 ```
 
-### iOS configuration
+### iOS 配置 {#ios-configuration}
 
 从 App Store 下载 WireGuard 应用。打开该应用，并从零开始创建新配置。
 
@@ -349,7 +345,7 @@ WireGuard 的运行分为两个不同的层次：
 
 ### 配置示例 {#configuration-example}
 
-本示例不包含 WireGuard 接口配置，因为它同时适用于 [RoadWarrior](/docs/virtual-private-networks/wireguard#roadwarrior-wireguard-tunnel) 和 [Site to Site](/docs/virtual-private-networks/wireguard#site-to-site-wireguard-tunnel) 两种设置，例如带有两条 WAN 连接的 [PCC](/docs/high-availability-solutions/load-balancing/per-connection-classifier) 设置。
+本示例不包含 WireGuard 接口配置，因为它同时适用于 [RoadWarrior](./wireguard.md#roadwarrior-wireguard-tunnel) 和 [Site to Site](./wireguard.md#site-to-site-wireguard-tunnel) 两种设置，例如带有两条 WAN 连接的 [PCC](../high-availability-solutions/load-balancing/per-connection-classifier.md) 设置。
 `wan2` 和 `wan3` 路由表必须已存在，且各自包含一条通过对应 WAN 到达对端的路由。请根据你的配置替换接口和表名称。输出规则匹配本地 WireGuard 源端口，因为远端对等端可能使用不同的端口。
 
 为使这些规则按预期工作，你需要在 WireGuard 对等端设置中启用“responder”选项，因为路由未被标记时，“server”可能会通过错误的接口发送握手包。
@@ -400,7 +396,7 @@ add chain=srcnat action=masquerade \
 
 ## 2FA 设置 {#2fa-setup}
 
-在 RouterOS v7 中，[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 服务可以绑定到 WireGuard 接口。这样，管理员便可将 WireGuard 的高性能加密与 HotSpot 的强制门户功能结合使用，并通过本地数据库、User Manager 或 RADIUS 支持额外的用户级认证。OTP 功能进一步增强了安全性。
+在 RouterOS v7 中，[HotSpot](../authentication-authorization-accounting/hotspot-captive-portal.md) 服务可以绑定到 WireGuard 接口。这样，管理员便可将 WireGuard 的高性能加密与 HotSpot 的强制门户功能结合使用，并通过本地数据库、User Manager 或 RADIUS 支持额外的用户级认证。OTP 功能进一步增强了安全性。
 
 ### 配置示例 {#configuration-example-1}
 

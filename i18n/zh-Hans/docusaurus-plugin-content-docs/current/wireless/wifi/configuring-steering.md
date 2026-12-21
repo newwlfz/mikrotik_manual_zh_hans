@@ -9,11 +9,7 @@ tags:
   - 'steering'
   - 'roaming'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-steering
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T14:08:08.082Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "在接入点之间引导客户端"
 ---
 
@@ -23,13 +19,13 @@ sidebar_label: "在接入点之间引导客户端"
 
 由客户端做出决定。它可以遵循建议、稍后自行漫游，或忽略建议。对于忽略建议的客户端，接入点可以在达到时限后将其断开连接。
 
-本指南介绍在 [CAPsMAN](/docs/wireless/wifi/capsman) 网络上配置引导功能：路由器运行 CAPsMAN，接入点是其管理的 CAPs。
+本指南介绍在 [CAPsMAN](./capsman.md) 网络上配置引导功能：路由器运行 CAPsMAN，接入点是其管理的 CAPs。
 
 ## 开始之前 {#before-you-begin}
 
 - 运行 CAPsMAN 的路由器在其 LAN 网桥 `bridge` 上使用地址 `192.168.99.1`。
 - 每个接入点在同一网络中有一个地址（通过 DHCP 分配或手动设置），其 LAN 端口位于某个网桥中。示例使用网桥名称 `bridge`；请改用接入点上的网桥名称。
-- 所有接入点使用相同的 SSID 和相同的安全设置。具有相同 SSID 和安全设置的接口组成一个邻居组。本指南使用预共享密钥。对于使用 802.1X/EAP 认证的网络，请参阅 [steering CLI 参考](/docs/cli-reference/interface/wifi/steering) 中 `neighbor-group` 的说明。
+- 所有接入点使用相同的 SSID 和相同的安全设置。具有相同 SSID 和安全设置的接口组成一个邻居组。本指南使用预共享密钥。对于使用 802.1X/EAP 认证的网络，请参阅 [steering CLI 参考](../../cli-reference/interface/wifi/steering.md) 中 `neighbor-group` 的说明。
 
 示例使用安装 `wifi-qcom` 软件包的 cAP ax 接入点。安装 `wifi-qcom-ac` 软件包的接入点（例如 hAP ac<sup>3</sup>）可使用相同的 CAP 配置加入同一网络。
 
@@ -72,9 +68,9 @@ set enabled=yes interfaces=bridge
 - 请求时间保持默认值：当客户端的信号低于阈值持续 10 秒时，接入点发送第一个请求，之后间隔 30 秒再发送两个请求。
 - `ft=yes` 开启 802.11r 快速漫游，使客户端在网络中的接入点之间切换时无需完整登录。引导不需要此功能。
 - `name-format=%I-5g` 以接入点的标识（identity）命名每个接口，因此注册表和日志会显示客户端所在的是哪个接入点。
-- 在 `supported-bands` 中包含多个值的配置规则只匹配支持所有这些频段的无线电。示例为每个频段和 Wi-Fi 代际各有一条规则，因此 Wi-Fi 6 和 Wi-Fi 5 无线电会得到相同的配置。对于 Wi-Fi 7 无线电，请参阅 [CAPsMAN](/docs/wireless/wifi/capsman)。
+- 在 `supported-bands` 中包含多个值的配置规则只匹配支持所有这些频段的无线电。示例为每个频段和 Wi-Fi 代际各有一条规则，因此 Wi-Fi 6 和 Wi-Fi 5 无线电会得到相同的配置。对于 Wi-Fi 7 无线电，请参阅 [CAPsMAN](./capsman.md)。
 
-引导属性在 [CLI 参考](/docs/cli-reference/interface/wifi/steering) 中说明。
+引导属性在 [CLI 参考](../../cli-reference/interface/wifi/steering.md) 中说明。
 
 ## 配置接入点 {#configure-the-access-points}
 

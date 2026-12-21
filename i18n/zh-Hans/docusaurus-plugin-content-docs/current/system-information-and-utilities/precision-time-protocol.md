@@ -8,8 +8,8 @@ tags:
   - 'precision-time-protocol'
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T10:01:56.280Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -18,14 +18,14 @@ translation_source: "llm"
 Precision Time Protocol（PTP，IEEE 1588-2008，也称为 PTPv2）用于在本地网络中同步时钟，这在电信、广播、音频制作和工业自动化中十分重要。MikroTik 的实现具有以下特性：
 
 - 两步 Ordinary Clock 和 Boundary Clock；作为 slave 时，RouterOS 无需任何配置即可与一步和两步 master 同步。
-- 端到端（E2E）Transparent Clock（RouterOS 7.27 或更高版本），仅限受支持的设备（请参阅[受支持的设备](/docs/system-information-and-utilities/precision-time-protocol#supported-devices)）。
+- 端到端（E2E）Transparent Clock（RouterOS 7.27 或更高版本），仅限受支持的设备（请参阅[受支持的设备](./precision-time-protocol.md#supported-devices)）。
 - 硬件时间戳，可将时钟同步精度提升至纳秒级。
 - IPv4 和 Layer 2 组播传输模式。
 - 端到端（E2E）和对等（P2P）延迟机制。
 - 配置文件：802.1AS（AVB/TSN，依据 IEEE 802.1AS-2020）、AES67（基于 IP 的音频）、G.8275.1（电信频率和相位同步）以及 SMPTE 2059（专业广播）。
 
 :::info
-PTP 支持取决于硬件；请参阅[受支持的设备](/docs/system-information-and-utilities/precision-time-protocol#supported-devices)。未列出的设备完全没有 `/system/ptp` 菜单。任何设备的 MGMT（管理）端口均不支持 PTP；“all ports”指所有数据接口，不包括 MGMT 端口。
+PTP 支持取决于硬件；请参阅[受支持的设备](./precision-time-protocol.md#supported-devices)。未列出的设备完全没有 `/system/ptp` 菜单。任何设备的 MGMT（管理）端口均不支持 PTP；“all ports”指所有数据接口，不包括 MGMT 端口。
 :::
 
 ## 时钟角色 {#clock-roles}
@@ -35,9 +35,9 @@ PTP 网络由以下时钟构成：
 - **主时钟（Grandmaster clock，GM）**：PTP 域的时间源。它并不是一类独立的设备：由最佳主时钟算法（BMCA，见下文）选出一个时钟作为主时钟，其他所有时钟都与其同步。
 - **普通时钟（Ordinary clock，OC）**：只有一个 PTP 端口的时钟。它要么是主时钟，要么是从时钟。
 - **边界时钟（Boundary clock，BC）**：具有多个 PTP 端口的时钟。其中一个端口是朝向主时钟的从端口；其余端口是朝向下游时钟的主端口。边界时钟终止来自其主时钟的同步路径，并朝其从时钟开启一条新的同步路径。
-- **透明时钟（Transparent clock，TC）**：不同步自身的时钟。它转发 PTP 报文，并将每个报文在设备内停留的时间（驻留时间，residence time）添加到报文中，以便下游时钟将其扣除（参见[透明时钟](/docs/system-information-and-utilities/precision-time-protocol#transparent-clock)）。
+- **透明时钟（Transparent clock，TC）**：不同步自身的时钟。它转发 PTP 报文，并将每个报文在设备内停留的时间（驻留时间，residence time）添加到报文中，以便下游时钟将其扣除（参见[透明时钟](./precision-time-protocol.md#transparent-clock)）。
 
-RouterOS 以两步普通时钟或边界时钟方式运行，并在[支持的设备](/docs/system-information-and-utilities/precision-time-protocol#supported-devices)中标记的设备上作为 E2E 透明时钟运行。
+RouterOS 以两步普通时钟或边界时钟方式运行，并在[支持的设备](./precision-time-protocol.md#supported-devices)中标记的设备上作为 E2E 透明时钟运行。
 
 ![PTP clock roles: a grandmaster feeds a boundary clock, which feeds an ordinary clock directly and a second ordinary clock through a transparent clock](/img/bba65b8eaaa90a6a.svg#gh-light-mode-only)![PTP clock roles: a grandmaster feeds a boundary clock, which feeds an ordinary clock directly and a second ordinary clock through a transparent clock](/img/5b004e9ac318e086.svg#gh-dark-mode-only)
 
@@ -65,7 +65,7 @@ G.8275.1 配置文件使用其自身的选举规则（ITU-T G.8275.1 的 Alterna
 
 RouterOS 不提供 `localPriority` 设置。
 
-与 `domain` 一样，`priority1` 和 `priority2` 在 [`/system/ptp`](/docs/cli-reference/system/ptp) 中设置。域用于隔离共享同一网络的独立 PTP 实例。如果不希望由 BMCA 决定，可以在 [`/system/ptp/port`](/docs/cli-reference/system/ptp/port#role) 中使用 `role` 属性强制指定端口的角色：`role=master` 或 `role=slave` 会固定该角色，并禁用该端口上的 BMCA 决策。静态角色层级适用于时钟层级不允许变化的网络（例如工业网络），以及未实现 BMCA 的 PTP 设备。
+`priority1` 和 `priority2` 与 `domain` 一样，在 [`/system/ptp`](../cli-reference/system/ptp.md) 中设置。域用于分隔共享同一网络的独立 PTP 实例。可以固定端口的角色，而不让 BMCA 决定，详情请参阅[静态端口角色](./precision-time-protocol.md#static-port-roles)。
 
 ## PTP 如何实现同步 {#how-ptp-synchronizes}
 
@@ -88,7 +88,7 @@ mean path delay = ((t2 - t1) + (t4 - t3)) / 2
 offset          = (t2 - t1) - mean path delay
 ```
 
-从时钟根据偏移量校正其时钟。`/system/ptp/monitor` 将结果显示为 `offset`，将测得的延迟显示为 `slave-port-delay`（请参阅[监控同步](/docs/system-information-and-utilities/precision-time-protocol#monitor-synchronization)）。
+从时钟根据偏移量校正其时钟。`/system/ptp/monitor` 将结果显示为 `offset`，将测得的延迟显示为 `slave-port-delay`（请参阅[监控同步](./precision-time-protocol.md#monitor-synchronization)）。
 
 :::note
 该计算假设两个方向的延迟相同。如果两个方向的延迟相差 d，则从时钟的时间会偏差 d/2，PTP 无法发现此误差。
@@ -111,7 +111,7 @@ offset          = (t2 - t1) - mean path delay
 
 ## 配置 PTP {#configure-ptp}
 
-配置分为两步：在 [`/system/ptp`](/docs/cli-reference/system/ptp) 中创建 PTP 配置文件，然后在 [`/system/ptp/port`](/docs/cli-reference/system/ptp/port) 中分配参与该配置文件的端口。
+配置分为两步：在 [`/system/ptp`](../cli-reference/system/ptp.md) 中创建 PTP 配置文件，然后在 [`/system/ptp/port`](../cli-reference/system/ptp/port.md) 中分配参与该配置文件的端口。
 
 创建配置文件实例（此示例使用 802.1AS 配置文件）：
 
@@ -129,11 +129,11 @@ offset          = (t2 - t1) - mean path delay
 | G.8275.1 | `g8275.1` | 电信相位/时间和频率同步，要求路径上的每个节点都是 PTP 时钟（边界时钟或透明时钟），且没有不支持 PTP 的交换机。 |
 | SMPTE 2059 | `smpte-2059` | 专业广播中音频和视频设备的同步。 |
 
-选择主时钟和 PTP 网络中其他设备使用的配置文件。各配置文件预设的值列于[技术细节](/docs/system-information-and-utilities/precision-time-protocol#technical-details)。
+选择主时钟和 PTP 网络中其他设备使用的配置文件。各配置文件预设的值列于[技术细节](./precision-time-protocol.md#technical-details)。
 
 保留为 `auto` 的配置文件参数会采用其配置文件定义的值（例如，802.1AS 会设置 `priority1=246`、`priority2=248`，传输模式为第 2 层，并采用 P2P 延迟测量——各配置文件的预设值列在 CLI 参考表中）。
 
-`delay-mode` 用于选择路径延迟的测量方式：`e2e`（从时钟与主时钟之间的端到端请求-响应）或 `p2p`（在相邻端口之间测量的对等延迟）。802.1AS 使用 P2P 延迟测量，其他配置文件使用 E2E。详情请参阅[延迟机制](/docs/system-information-and-utilities/precision-time-protocol#delay-mechanisms-e2e-and-p2p)。
+`delay-mode` 用于选择路径延迟的测量方式：`e2e`（从时钟与主时钟之间的端到端请求-响应）或 `p2p`（在相邻端口之间测量的对等延迟）。802.1AS 使用 P2P 延迟测量，其他配置文件使用 E2E。详情请参阅[延迟机制](./precision-time-protocol.md#delay-mechanisms-e2e-and-p2p)。
 
 某些配置文件会限制可设置的值，RouterOS 会拒绝违反该限制的更改：
 
@@ -159,11 +159,11 @@ offset          = (t2 - t1) - mean path delay
 /system/ptp/port/add interface=sfp28-12 ptp=ptp1
 ```
 
-[`/system/ptp`](/docs/cli-reference/system/ptp) 中的 `ptp-mode` 用于在 ordinary-clock 和 transparent-clock 行为之间选择。可使用 `/system/ptp/port/disable` 和 `/system/ptp/port/enable` 原地禁用和启用端口。已禁用的端口在 `/system/ptp/port/print` 中显示 `X` 标志。
+[`/system/ptp`](../cli-reference/system/ptp.md) 中的 `ptp-mode` 用于在 ordinary-clock 和 transparent-clock 行为之间选择。可使用 `/system/ptp/port/disable` 和 `/system/ptp/port/enable` 原地禁用和启用端口。已禁用的端口在 `/system/ptp/port/print` 中显示 `X` 标志。
 
 ### 端口间隔 {#port-intervals}
 
-端口上 PTP 消息的时序由 [`/system/ptp/port`](/docs/cli-reference/system/ptp/port) 中的四个间隔属性设置：[`announce-interval`](/docs/cli-reference/system/ptp/port#announce-interval)、[`sync-interval`](/docs/cli-reference/system/ptp/port#sync-interval)、[`delay-interval`](/docs/cli-reference/system/ptp/port#delay-interval) 和 [`pdelay-interval`](/docs/cli-reference/system/ptp/port#pdelay-interval)。每个属性取间隔秒数的 log2 值，范围为 -6（1/64 s，每秒 64 条消息）到 1（2 s），或取 `default`（使用配置文件定义的值）。较短的间隔会发送更多消息，可改善 offset 并降低 jitter，但代价是网络流量增加。
+端口上 PTP 消息的时序由 [`/system/ptp/port`](../cli-reference/system/ptp/port.md) 中的四个间隔属性设置：[`announce-interval`](../cli-reference/system/ptp/port.md#announce-interval)、[`sync-interval`](../cli-reference/system/ptp/port.md#sync-interval)、[`delay-interval`](../cli-reference/system/ptp/port.md#delay-interval) 和 [`pdelay-interval`](../cli-reference/system/ptp/port.md#pdelay-interval)。每个属性取间隔秒数的 log2 值，范围为 -6（1/64 s，每秒 64 条消息）到 1（2 s），或取 `default`（使用配置文件定义的值）。较短的间隔会发送更多消息，可改善 offset 并降低 jitter，但代价是网络流量增加。
 
 每个配置文件的默认报文速率：
 
@@ -178,6 +178,36 @@ offset          = (t2 - t1) - mean path delay
 :::warning
 RouterOS 在每个配置文件上都接受 -6 到 1 的完整范围，表中显示各配置文件的默认取值。若某取值不在该配置文件标准允许的范围内，可能导致其他时钟无法同步。
 :::
+
+### 静态端口角色 {#static-port-roles}
+
+静态角色使主/从层级保持固定。在时钟层级不得变化的场景中使用，例如工业和汽车网络，以及未实现 BMCA 的 PTP 设备。
+
+| [`role`](../cli-reference/system/ptp/port.md#role) | 行为 |
+| :-- | :-- |
+| `bmca`（默认） | BMCA 决定该端口是主端口还是从端口。 |
+| `master` | 该端口始终为主端口。它发送 Announce、Sync 和 Follow_Up 报文并响应 Delay_Req，即使收到来自更优时钟的 Announce 报文也仍保持为主端口。该端口不使用 BMCA。 |
+| `slave` | 该端口始终为从端口。它与链路上的主端口同步，发送 Delay_Req 且不发送 Announce 报文，即使其自身时钟优于主端口时钟。 |
+
+在 ether1 上，将 RouterOS 作为 slave 同步到不运行 BMCA 的 grandmaster：
+
+```ros
+/system/ptp/add name=ptp1
+/system/ptp/port/add ptp=ptp1 interface=ether1 role=slave
+```
+
+在 ether2 上，使 RouterOS 作为 master 面向仅接受固定 master 的设备：
+
+```ros
+/system/ptp/add name=ptp1
+/system/ptp/port/add ptp=ptp1 interface=ether2 role=master
+```
+
+:::note
+使用静态角色时，BMCA 不会纠正错误的配置。将每条链路的一端配置为 master，另一端配置为 slave。两个相互对接的 `role=master` 端口都会保持 master 状态，两者均无法同步。
+:::
+
+静态端口角色即 IEEE 1588-2019 第 17.6 条所述的端口状态外部配置。
 
 ### 透明时钟 {#transparent-clock}
 
@@ -205,7 +235,7 @@ RouterOS 在每个配置文件上都接受 -6 到 1 的完整范围，表中显�
 
 ### 多个 PTP 域 {#multiple-ptp-domains}
 
-一台设备可以同时运行多个 [`/system/ptp`](/docs/cli-reference/system/ptp) 实例，每个实例都有自己的配置文件和域，例如用于服务两个独立的 PTP 网络。
+一台设备可以同时运行多个 [`/system/ptp`](../cli-reference/system/ptp.md) 实例，每个实例都有自己的配置文件和域，例如用于服务两个独立的 PTP 网络。
 
 ```ros
 /system/ptp/add name=telecom profile=g8275.1 domain=24
@@ -222,7 +252,7 @@ RouterOS 在每个配置文件上都接受 -6 到 1 的完整范围，表中显�
 
 ### 基于 bonding 的 PTP {#ptp-over-bonding}
 
-bonding 接口不能作为 PTP 端口。请改为将 bond 的每个成员端口添加到 [`/system/ptp/port`](/docs/cli-reference/system/ptp/port)。
+bonding 接口不能作为 PTP 端口。请改为将 bond 的每个成员端口添加到 [`/system/ptp/port`](../cli-reference/system/ptp/port.md)。
 
 ```ros
 /interface/bonding/add name=bond1 mode=802.3ad slaves=sfp28-1,sfp28-2
@@ -239,7 +269,7 @@ bonding 接口不能作为 PTP 端口。请改为将 bond 的每个成员端口�
 
 ### VLAN 端口上的 PTP {#ptp-on-vlan-ports}
 
-当 PTP 端口同时属于边界时钟设备上的 VLAN 时，对于每个包含 PTP 端口的条目，必须在[网桥 VLAN 表](/docs/bridging-and-switching/user-guides/bridge-vlan-table)中将网桥接口添加为未标记端口。继续以 sfp28-1 位于 VLAN 10、sfp28-2 位于 VLAN 20 的示例说明：
+当 PTP 端口同时属于边界时钟设备上的 VLAN 时，对于每个包含 PTP 端口的条目，必须在[网桥 VLAN 表](../bridging-and-switching/user-guides/bridge-vlan-table.md)中将网桥接口添加为未标记端口。继续以 sfp28-1 位于 VLAN 10、sfp28-2 位于 VLAN 20 的示例说明：
 
 ```ros
 /interface/bridge/add name=bridge1
@@ -253,12 +283,12 @@ bonding 接口不能作为 PTP 端口。请改为将 bond 的每个成员端口�
 
 这一点是必要的，因为网桥接口充当面向 CPU 的网桥端口。因此，必须将其与 PTP 端口一同加入 VLAN 表，以便能够从物理端口正确接收数据包，并通过网桥转发到 CPU。
 
-如果 PTP 改为通过 trunk 端口以带标签方式到达，请在 [`/system/ptp/port`](/docs/cli-reference/system/ptp/port) 中使用 `vlan-id` 直接在 PTP 端口上设置标签。
+如果 PTP 改为通过 trunk 端口以带标签方式到达，请在 [`/system/ptp/port`](../cli-reference/system/ptp/port.md) 中使用 `vlan-id` 直接在 PTP 端口上设置标签。
 
 :::note
 这适用于 IPv4 和可二层转发（01-1B-19-00-00-00）传输模式。唯一的例外是不可二层转发（01-80-C2-00-00-0E）模式，此时网桥不必加入网桥 VLAN 表。
 
-要查看每个配置文件默认（auto）传输模式的值，请参阅 CLI 参考中 [`transport`](/docs/cli-reference/system/ptp) 的说明。
+要查看每个配置文件默认（auto）传输模式的值，请参阅 CLI 参考中 [`transport`](../cli-reference/system/ptp.md) 的说明。
 :::
 
 ### PTP 与 IGMP snooping {#ptp-with-igmp-snooping}
@@ -293,7 +323,7 @@ bonding 接口不能作为 PTP 端口。请改为将 bond 的每个成员端口�
 
 禁用的端口或非活动实例的端口不会出现在 `/system/ptp/status/print` 中。
 
-然后使用 [`/system/ptp/monitor`](/docs/cli-reference/system/ptp/monitor) 监控配置文件实例（通过编号或名称）：
+然后使用 [`/system/ptp/monitor`](../cli-reference/system/ptp/monitor.md) 监控配置文件实例（通过编号或名称）：
 
 ```ros
 /system/ptp/monitor ptp1
@@ -353,7 +383,7 @@ slave-port-delay: 306 ns
 - 在端口上，`X` 标志表示端口已禁用，`I` 标志表示端口未激活；`about` 属性给出原因。
 - 一直处于 `listening` 状态的端口收不到来自主时钟的 announce 消息：请检查线缆、域、传输方式和配置文件。
 - 确认链中的每个时钟使用相同的配置文件、域、传输方式和延迟模式。不匹配会导致时钟无法同步。
-- 如果 PTP 通过启用了 IGMP snooping 或 VLAN 的网桥运行，请参阅 [VLAN 端口上的 PTP](/docs/system-information-and-utilities/precision-time-protocol#ptp-on-vlan-ports) 和 [启用 IGMP snooping 的 PTP](/docs/system-information-and-utilities/precision-time-protocol#ptp-with-igmp-snooping)。
+- 如果 PTP 通过启用了 IGMP snooping 或 VLAN 的网桥运行，请参阅 [VLAN 端口上的 PTP](./precision-time-protocol.md#ptp-on-vlan-ports) 和 [启用 IGMP snooping 的 PTP](./precision-time-protocol.md#ptp-with-igmp-snooping)。
 
 ## 支持的设备 {#supported-devices}
 
@@ -398,4 +428,4 @@ slave-port-delay: 306 ns
 - L2-forwardable 使用组播 MAC 01-1B-19-00-00-00，不支持 PTP 的网桥会转发该地址；L2-non-forwardable 使用 01-80-C2-00-00-0E，符合标准的网桥无法转发该地址，因此 PTP 通信保持在本地链路上。
 - 域用于分隔同一网络上相互独立的 PTP 实例；不同配置文件允许的范围不同（大多数配置文件为 0-127，G.8275.1 为 24-43）。
 
-有关所有参数，请参阅 [`/system/ptp`](/docs/cli-reference/system/ptp)、[`/system/ptp/port`](/docs/cli-reference/system/ptp/port)、[`/system/ptp/status`](/docs/cli-reference/system/ptp/status) 和 [`/system/ptp/monitor`](/docs/cli-reference/system/ptp/monitor) CLI 参考页面。
+有关所有参数，请参阅 [`/system/ptp`](../cli-reference/system/ptp.md)、[`/system/ptp/port`](../cli-reference/system/ptp/port.md)、[`/system/ptp/status`](../cli-reference/system/ptp/status.md) 和 [`/system/ptp/monitor`](../cli-reference/system/ptp/monitor.md) CLI 参考页面。

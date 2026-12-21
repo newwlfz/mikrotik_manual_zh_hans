@@ -2,7 +2,10 @@
 sidebar_key: "cli-reference/ip/dhcp-relay"
 title: "dhcp-relay"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-relay
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 ## ip/dhcp-relay 
 **类型：** 目录
 
-DHCP Relay 将其接口上客户端的 DHCP 请求转发到其他网络中的 DHCP Server，并将响应返回给客户端。新建的 DHCP Relay 默认禁用；添加后启用。概述和示例请参阅 [DHCP Relay](/docs/network-management/dhcp/relay)。
+DHCP Relay 将其接口上客户端的 DHCP 请求转发到其他网络中的 DHCP Server，并将响应返回给客户端。新建的 DHCP Relay 默认禁用；添加后启用。概述和示例请参阅 [DHCP Relay](../../network-management/dhcp/relay.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The relay is disabled. New relays are created disabled.</ArgTableRow>

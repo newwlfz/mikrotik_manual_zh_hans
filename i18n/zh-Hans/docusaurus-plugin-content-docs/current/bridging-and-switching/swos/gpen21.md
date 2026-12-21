@@ -7,12 +7,12 @@ tags:
   - 'swos'
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos/gpen21
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 sidebar_label: "GPEN21 系列手册"
-translation_source: "llm"
 ---
 
 ## 摘要 {#summary}
@@ -46,7 +46,7 @@ SwOS Lite 是专为管理 MikroTik GPEN21 产品而设计的操作系统。GPEN2
 
 SwOS 默认 IP 地址：**192.168.88.1**，用户名：**admin**，无密码。
 
-[MikroTik Neighbor Discovery](/docs/system-information-and-utilities/neighbor-discovery) 可用于发现 MikroTik 交换机的 IP 地址。不支持 LLDP。
+[邻居发现](../../system-information-and-utilities/neighbor-discovery.md) 可用于发现 MikroTik 交换机的 IP 地址。不支持 LLDP。
 
 ---
 
@@ -253,14 +253,14 @@ VLAN 配置示例取自 [CSS610 交换机用户手册](https://help.mikrotik.com
 
 **静态主机属性**
 
-| 属性 | 说明 |
+| 属性 | 描述 |
 | --- | --- |
 | **Ports** | 数据包应转发到的端口 |
 | **MAC** | MAC 地址 |
 
 **动态主机属性（只读）**
 
-| 属性 | 说明 |
+| 属性 | 描述 |
 | --- | --- |
 | **Port** | 数据包应转发到的端口 |
 | **MAC** | 学习到的 MAC 地址 |

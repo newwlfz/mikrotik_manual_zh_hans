@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/smb"
 title: "smb"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/smb
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T11:48:06.082Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -19,7 +15,7 @@ translation_source: "tm"
 <ArgTableRow arg="enabled" typ="enum (no | auto | yes)">
 Whether the built-in SMB server runs:
 - `no` - the server is disabled.
-- `auto` (default) - the server starts automatically when the first non-disabled share is configured in [`shares`](/docs/cli-reference/ip/smb/shares).
+- `auto` (default) - the server starts automatically when the first non-disabled share is configured in [`shares`](./smb/shares.md).
 - `yes` - the server is enabled.
 </ArgTableRow>
 <ArgTableRow arg="domain" typ="string">Name of the Windows workgroup the SMB server belongs to. Default: MSHOME.</ArgTableRow>

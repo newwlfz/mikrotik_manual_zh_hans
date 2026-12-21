@@ -8,21 +8,17 @@ tags:
   - 'source-nat'
   - 'destination-nat'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 网络地址转换（NAT）允许本地网络中的主机在内部使用一组 IP 地址，而在外部使用另一组地址。NAT 路由器会重写进出本地网络的数据包的地址。
 
 IPv4 的 NAT 规则位于 `/ip/firewall/nat` 菜单中，IPv6 的 NAT 规则位于 `/ipv6/firewall/nat` 菜单中。RouterOS 不支持 NAT64。
 
-NAT 规则仅匹配连接的第一个数据包。[连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking)会记录该转换，并将其应用于该连接的所有其他数据包。
+NAT 规则仅匹配连接的第一个数据包。[连接跟踪](../connection-tracking.md)会记录该转换，并将其应用于该连接的所有其他数据包。
 
 :::note
-添加、更改或删除 NAT 规则不会影响已经建立的连接：它们会保持原有的转换，直到连接结束。如需立即将新规则应用于这些连接，请从连接列表中移除这些连接，详情请参阅[连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking)。
+添加、更改或删除 NAT 规则不会影响已经建立的连接：它们会保持原有的转换，直到连接结束。如需立即将新规则应用于这些连接，请从连接列表中移除这些连接，详情请参阅[连接跟踪](../connection-tracking.md)。
 :::
 
 本页示例使用图示中的网络：本地网络 10.0.0.0/24 位于网关 10.0.0.1 之后，通往互联网的接口上的公网地址为 172.16.16.1。接口列表 `WAN` 和 `LAN` 分别包含通往互联网的接口和本地网桥，与默认配置中相同。在你自己的规则中，请将本地网络 10.0.0.0/24、服务器 10.0.0.3 和公网地址 172.16.16.1 替换为你的值。
@@ -114,7 +110,7 @@ add chain=dstnat action=dst-nat protocol=tcp \
     comment="SSH to the server"
 ```
 
-默认防火墙接受经 destination NAT 转换的转发连接，因此不需要过滤规则。在自行构建的防火墙中，请在 forward 链中接受这些连接，详情请参阅 [Filter](/docs/firewall-and-quality-of-service/firewall/filter)。
+默认防火墙接受经 destination NAT 转换的转发连接，因此不需要过滤规则。在自行构建的防火墙中，请在 forward 链中接受这些连接，详情请参阅 [过滤器](./filter.md)。
 
 转发端口不再到达路由器本身：使用该规则后，对公网地址的 SSH 连接会打开服务器，而不是路由器。
 
@@ -275,7 +271,7 @@ add chain=srcnat action=netmap src-address=10.0.0.8/29 \
 第一条规则转换来自互联网、发往公网地址的连接。第二条规则转换本地主机发起的连接，使其以各自的公网地址发出。该规则必须位于 masquerade 规则之前，否则 masquerade 规则会先匹配。
 
 :::warning
-第一条规则使所映射主机的所有端口都可从互联网访问，因为默认防火墙接受经过目标 NAT 的连接。请在 forward 链中添加过滤规则，仅接受您希望提供的服务，详情请参阅 [Filter](/docs/firewall-and-quality-of-service/firewall/filter)。
+第一条规则使所映射主机的所有端口都可从互联网访问，因为默认防火墙接受经过目标 NAT 的连接。请在 forward 链中添加过滤规则，仅接受您希望提供的服务，详情请参阅 [过滤器](./filter.md)。
 :::
 
 ```ros
@@ -476,4 +472,4 @@ Columns: NAME, PORTS
 
 当连接跟踪未启用时，所有服务端口都显示为无效，并带有 `I` 标志。
 
-这些设置已在 [`/ip/firewall/service-port`](/docs/cli-reference/ip/firewall/service-port) 的 CLI 参考中说明。所有 NAT 属性均位于 [`/ip/firewall/nat`](/docs/firewall-and-quality-of-service/firewall/nat) 和 [`/ipv6/firewall/nat`](/docs/firewall-and-quality-of-service/firewall/nat) 的 CLI 参考中。
+这些设置已在 [`/ip/firewall/service-port`](../../cli-reference/ip/firewall/service-port.md) 的 CLI 参考中说明。所有 NAT 属性均位于 [`/ip/firewall/nat`](./nat.md) 和 [`/ipv6/firewall/nat`](./nat.md) 的 CLI 参考中。

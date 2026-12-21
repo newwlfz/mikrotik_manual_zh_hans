@@ -7,11 +7,7 @@ tags:
   - 'esim'
   - 'connectivity'
 source: https://manual.mikrotik.com/docs/mobile-networking/mikrotik-connectivity
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "MikroTik 连接"
 ---
 
@@ -86,7 +82,7 @@ Columns: INTERFACE, NAME, SPN, ICCID
 <details>
 <summary>Is the IP address assigned to my device a public IP address?</summary>
 
-不，该 IP 地址是私有地址。你可以配置 BTH 以远程访问设备：[Back To Home（远程回家）](/docs/network-management/cloud/back-to-home)
+不，该 IP 地址是私有地址。你可以配置 BTH 以远程访问设备：[Back To Home（远程回家）](../network-management/cloud/back-to-home.md)
 
 </details>
 

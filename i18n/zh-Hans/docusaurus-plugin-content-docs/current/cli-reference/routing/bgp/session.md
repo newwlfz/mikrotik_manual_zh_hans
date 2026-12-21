@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/routing/bgp/session"
 title: "session"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/session
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T16:16:28.598Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-BGP 会话：每个会话的只读状态，即已建立、尚未连接或已断开。当对端应答时，RouterOS 会创建条目，并按连接将其命名为 `<connection>-<n>`。会话中断后，该条目仍会保留，但不带 `E` 标志，通过该会话接收的路由也会被移除。禁用连接会移除该条目。大多数值复制该会话当前生效的连接参数。请参阅[对等会话](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions)。
+BGP 会话：每个会话的只读状态，即已建立、尚未连接或已断开。当对端应答时，RouterOS 会创建条目，并按连接将其命名为 `<connection>-<n>`。会话中断后，该条目仍会保留，但不带 `E` 标志，通过该会话接收的路由也会被移除。禁用连接会移除该条目。大多数值复制该会话当前生效的连接参数。请参阅[对等会话](../../../user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="E" typ="established">The session is established.</ArgTableRow>
@@ -43,8 +39,8 @@ BGP 会话：每个会话的只读状态，即已建立、尚未连接或已断�
 <ArgTableRow arg="remote.gr-afi" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6)"></ArgTableRow>
 <ArgTableRow arg="remote.gr-afi-fwp" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6)"></ArgTableRow>
 <ArgTableRow arg="remote.eor" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6, evpn)">List of address families that received end-of-rib from remote peer.</ArgTableRow>
-<ArgTableRow arg="remote.role" typ="enum (provider | route-server | route-server-client | customer | peer)">Role received from the remote peer in the BGP Role capability: `provider` (RFC 9234 code 0), `route-server` (1), `route-server-client` (2), `customer` (3) or `peer` (4). Empty when the peer sent no role. See [Route Leak Prevention](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention).</ArgTableRow>
-<ArgTableRow arg="local.role" typ="enum (ibgp | ibgp-rr | ebgp | ebgp-provider | ebgp-rs | ebgp-rs-client | ebgp-customer | ebgp-peer)">Locally configured role. See [Route Leak Prevention](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention).</ArgTableRow>
+<ArgTableRow arg="remote.role" typ="enum (provider | route-server | route-server-client | customer | peer)">Role received from the remote peer in the BGP Role capability: `provider` (RFC 9234 code 0), `route-server` (1), `route-server-client` (2), `customer` (3) or `peer` (4). Empty when the peer sent no role. See [路由泄漏防护](../../../user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md).</ArgTableRow>
+<ArgTableRow arg="local.role" typ="enum (ibgp | ibgp-rr | ebgp | ebgp-provider | ebgp-rs | ebgp-rs-client | ebgp-customer | ebgp-peer)">Locally configured role. See [路由泄漏防护](../../../user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md).</ArgTableRow>
 <ArgTableRow arg="local.address" typ="address (flags=46iv:)">Local address of the session.</ArgTableRow>
 <ArgTableRow arg="local.port" typ="num"></ArgTableRow>
 <ArgTableRow arg="local.as" typ="super { as: as

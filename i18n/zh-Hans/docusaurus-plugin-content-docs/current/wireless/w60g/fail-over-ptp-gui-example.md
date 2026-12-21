@@ -8,11 +8,7 @@ tags:
   - 'wireless'
   - 'winbox'
 source: https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-gui-example
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "故障切换 PtP GUI 示例"
 ---
 

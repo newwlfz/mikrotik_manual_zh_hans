@@ -8,18 +8,14 @@ tags:
   - 'storage'
   - 'raid'
 source: https://manual.mikrotik.com/docs/storage/btrfs/raid
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 :::info
-该功能需要 `rose-storage` 软件包；详情请参阅 [Storage](/docs/storage)。
+该功能需要 `rose-storage` 软件包；详情请参阅 [存储](../../storage.md)。
 :::
 
-Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`、`system`）使用不同的*存储配置*。将单磁盘文件系统转换为 RAID1 或 RAID10 需要两步：使用 [`add-device`](/docs/cli-reference/disk/btrfs/filesystem/add-device) 添加磁盘，然后使用 [`balance-start`](/docs/cli-reference/disk/btrfs/filesystem/balance-start) 转换配置，全程无需卸载，也不会丢失数据。
+Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`、`system`）使用不同的*存储配置*。将单磁盘文件系统转换为 RAID1 或 RAID10 需要两步：使用 [`add-device`](../../cli-reference/disk/btrfs/filesystem/add-device.md) 添加磁盘，然后使用 [`balance-start`](../../cli-reference/disk/btrfs/filesystem/balance-start.md) 转换配置，全程无需卸载，也不会丢失数据。
 
 ## 双磁盘 Btrfs-RAID（RAID1） {#two-disk-btrfs-raid-raid1}
 
@@ -67,7 +63,7 @@ Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`�
    /disk/btrfs/filesystem/balance-start [find where label=BtrfsRAID] data-profile=raid1 metadata-profile=raid1 system-profile=raid1
    ```
 
-   进度显示在 `/disk/btrfs/filesystem/print detail` 的 `balance-status` 下；完成状态为 `done`。使用 [`balance-cancel`](/docs/cli-reference/disk/btrfs/filesystem/balance-cancel) 取消正在运行的平衡操作。
+   进度显示在 `/disk/btrfs/filesystem/print detail` 的 `balance-status` 下；完成状态为 `done`。使用 [`balance-cancel`](../../cli-reference/disk/btrfs/filesystem/balance-cancel.md) 取消正在运行的平衡操作。
 7. **重要：** 仔细检查磁盘的所有 Btrfs 配置是否一致。在这种情况下，需要确保 `spaces` 列中的 `data`、`meta` 和 `system` 配置均为 `raid1`。  
 
    ```routeros
@@ -96,7 +92,7 @@ Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`�
    :::
 
    :::tip
-   [Braid 检查脚本](/docs/storage/btrfs/raid#monitor-the-array-with-the-braid-scripts)会在 Btrfs 配置文件不一致时发出警告。
+   [Braid 检查脚本](./raid.md#monitor-the-array-with-the-braid-scripts)会在 Btrfs 配置文件不一致时发出警告。
    :::
 8. 为第二块磁盘设置 `mount-filesystem=no`，以防止文件重复显示。  
 
@@ -117,13 +113,13 @@ Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`�
 
 借助 Btrfs-RAID 等可靠的存储解决方案，可参考以下推荐指南为 RouterOS 设备添加实用功能：
 
-- 运行自己的 [Containers](/docs/containers)
-- [DLNA 媒体服务器](/docs/storage/dlna)
-- [SMB 服务器](/docs/storage/smb)
-- [NFS 服务器](/docs/storage/nfs)
+- 运行自己的 [Containers](../../containers.md)
+- [DLNA 媒体服务器](../dlna.md)
+- [SMB 服务器](../smb.md)
+- [NFS 服务器](../nfs.md)
 
 :::warning
-当常规 [RAID](/docs/storage/btrfs/raid) 与 Btrfs 文件系统配合使用时，RAID 阵列将无法自行修复 Bitrot 造成的损坏，常规 RAID 只能检测 Bitrot。建议尽可能使用 Btrfs-RAID（本节所述的配置）。
+当常规 [RAID](./raid.md) 与 Btrfs 文件系统配合使用时，RAID 阵列将无法自行修复 Bitrot 造成的损坏，常规 RAID 只能检测 Bitrot。建议尽可能使用 Btrfs-RAID（本节所述的配置）。
 :::
 
 ## 四磁盘 Btrfs-RAID（RAID10） {#four-disk-btrfs-raid-raid10}
@@ -180,7 +176,7 @@ Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`�
    :::
 
    :::danger
-   不支持 Btrfs RAID5 和 RAID6。如需此类 RAID 配置，请使用[常规 RAID](/docs/storage/btrfs/raid)。请注意，将[常规 RAID](/docs/storage/btrfs/raid) 与 Btrfs 一起使用时，将无法防止位衰减。
+   不支持 Btrfs RAID5 和 RAID6。如需此类 RAID 配置，请使用[常规 RAID](./raid.md)。请注意，将[常规 RAID](./raid.md) 与 Btrfs 一起使用时，将无法防止位衰减。
    :::
 
    :::warning
@@ -260,7 +256,7 @@ Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`�
    :::
 
    :::info
-   [`replace-device`](/docs/cli-reference/disk/btrfs/filesystem/replace-device) 适用于缺失（已弹出）或未挂载的设备。如果源磁盘状态正常且仍处于挂载状态，请先卸载它（`/disk/set <disk> mount-filesystem=no`），否则该命令会失败并提示 `could not unmount <disk>`。可在 `replace-status` 中跟踪进度；使用 [`replace-cancel`](/docs/cli-reference/disk/btrfs/filesystem/replace-cancel) 停止操作。
+   [`replace-device`](../../cli-reference/disk/btrfs/filesystem/replace-device.md) 适用于缺失（已弹出）或未挂载的设备。如果源磁盘状态正常且仍处于挂载状态，请先卸载它（`/disk/set <disk> mount-filesystem=no`），否则该命令会失败并提示 `could not unmount <disk>`。可在 `replace-status` 中跟踪进度；使用 [`replace-cancel`](../../cli-reference/disk/btrfs/filesystem/replace-cancel.md) 停止操作。
    :::
 9. 检查替换状态，并确保 `REPLACE-STATUS` 已标记为 `done`。  
 
@@ -297,9 +293,9 @@ Btrfs 是一种在线文件系统，可通过向 RAID 添加更多成员轻松�
 
 ### 向 RAID 添加额外成员 {#adding-additional-members-to-the-raid}
 
-添加磁盘可同时提升容量和冗余能力。例如，可以将 [第一节](/docs/storage/btrfs/raid#two-disk-btrfs-raid-raid1) 中的双盘 RAID1 阵列扩展为四盘 RAID10 阵列。整个过程中数据始终保持在线：
+添加磁盘可同时提升容量和冗余能力。例如，可以将 [第一节](./raid.md#two-disk-btrfs-raid-raid1) 中的双盘 RAID1 阵列扩展为四盘 RAID10 阵列。整个过程中数据始终保持在线：
 
-1. 将新磁盘添加到文件系统。[`add-device`](/docs/cli-reference/disk/btrfs/filesystem/add-device) 会按磁盘的完整容量将其注册，但此时尚不会向其中迁移任何数据：  
+1. 将新磁盘添加到文件系统。[`add-device`](../../cli-reference/disk/btrfs/filesystem/add-device.md) 会按磁盘的完整容量将其注册，但此时尚不会向其中迁移任何数据：  
 
    ```routeros
    /disk/btrfs/filesystem/add-device [find where label=BtrfsRAID] device=<disk-name-3>

@@ -8,21 +8,17 @@ tags:
   - 'wireless-management'
   - 'dtls'
 source: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:52:09.035Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CAPsMAN 的工作原理（wireless 软件包）"
 ---
 
 **软件包：** `wireless`
 
 :::info
-本页介绍 `wireless` 软件包的 CAPsMAN（`/caps-man`），适用于使用 `/interface/wireless` 的接入点。对于使用 `wifi-qcom` 或 `wifi-qcom-ac` 软件包（`/interface/wifi`）的接入点，请参阅 [WiFi CAPsMAN](/docs/wireless/wifi)。
+本页介绍 `wireless` 软件包的 CAPsMAN（`/caps-man`），适用于使用 `/interface/wireless` 的接入点。对于使用 `wifi-qcom` 或 `wifi-qcom-ac` 软件包（`/interface/wifi`）的接入点，请参阅 [WiFi CAPsMAN](../../wifi.md)。
 :::
 
-CAPsMAN（Controlled Access Point system Manager）可通过一台路由器管理多个接入点的 Wi-Fi。这些接入点是 CAP：它们连接到 CAPsMAN，只需配置该连接所需的设置。CAPsMAN 保存 Wi-Fi 设置、对客户端进行身份验证，还可以转发客户端流量。完整设置请参阅 [使用 CAPsMAN 的办公室 Wi-Fi（wireless 软件包）](/docs/wireless/abgn/capsman/capsman-with-vlans)。
+CAPsMAN（Controlled Access Point system Manager）可通过一台路由器管理多个接入点的 Wi-Fi。这些接入点是 CAP：它们连接到 CAPsMAN，只需配置该连接所需的设置。CAPsMAN 保存 Wi-Fi 设置、对客户端进行身份验证，还可以转发客户端流量。完整设置请参阅 [使用 CAPsMAN 的办公室 Wi-Fi（wireless 软件包）](./capsman-with-vlans.md)。
 
 ## 要求和限制 {#requirements-and-limits}
 
@@ -150,7 +146,7 @@ CAPsMAN 通过其证书的通用名称识别 CAP，或在没有证书时通过�
 
 要让仅列出的设备连接到 CAP，请在 CAPsMAN 路由器上添加规则：为每个设备添加一条接受规则，并在列表末尾添加一条拒绝规则。
 
-在添加拒绝规则之前，先在设备处于连接状态时从注册表中获取每个设备的 MAC 地址。请通过有线连接进行更改，或先将你用于操作的设备列入列表。
+在添加 reject 规则之前，请在设备连接期间从注册表中获取每台设备的 MAC 地址。请通过有线连接进行更改，或先将用于操作的设备加入列表。
 
 ```ros
 /caps-man/access-list
@@ -160,7 +156,7 @@ add action=reject comment="reject other clients"
 
 列表更改后，已连接的客户端会根据新规则进行检查，被规则拒绝的客户端将断开连接。
 
-`add` 会将新规则添加到列表末尾，位于 reject 规则之后。若要允许另一台设备稍后连接，请将其规则放在 reject 规则之前：
+`add` 会将新规则放在列表末尾，即 reject 规则之后。要让另一台设备稍后连接，请将其规则放在 reject 规则之前：
 
 ```ros
 /caps-man/access-list
@@ -224,7 +220,7 @@ CAPsMAN 可以将 CAPs 升级到其自身的 RouterOS 版本；它仅比较版�
 
 ## 相关页面 {#related-pages}
 
-- [使用 CAPsMAN（wireless 软件包）的办公室 Wi-Fi](/docs/wireless/abgn/capsman/capsman-with-vlans)
+- [使用 CAPsMAN（wireless 软件包）的办公室 Wi-Fi](./capsman-with-vlans.md)
 - [用于 wireless 软件包的 CAPsMAN](/docs/wireless/abgn/capsman/docs/wireless/abgn/capsman)
-- [WiFi CAPsMAN](/docs/wireless/wifi)，适用于 `wifi-qcom` 和 `wifi-qcom-ac` 接入点。
-- CLI 参考：[`/caps-man/manager`](/docs/cli-reference/caps-man/manager) 及其他 `/caps-man` 菜单。
+- [WiFi CAPsMAN](../../wifi.md)，适用于 `wifi-qcom` 和 `wifi-qcom-ac` 接入点。
+- CLI 参考：[`/caps-man/manager`](../../../cli-reference/caps-man/manager.md) 及其他 `/caps-man` 菜单。

@@ -2,7 +2,10 @@
 title: "Wireless Wire Cube Pro、Cube 60Pro ac"
 slug: /wireless-wire-cube-pro-cube-60pro-ac
 source: https://manual.mikrotik.com/hardware/wireless-wire-cube-pro-cube-60pro-ac
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "Wireless Wire Cube Pro、Cube 60Pro ac"
 ---
 

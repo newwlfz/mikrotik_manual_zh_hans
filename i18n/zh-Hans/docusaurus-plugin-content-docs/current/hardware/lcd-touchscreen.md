@@ -8,11 +8,7 @@ tags:
   - 'touchscreen'
   - 'configuration'
 source: https://manual.mikrotik.com/docs/hardware/lcd-touchscreen
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T16:14:30.248Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "LCD 触摸屏"
 ---
 
@@ -22,7 +18,7 @@ RouterBOARD 2011U 和 CCR 系列设备配备电阻式触摸屏，可快速查看
 
 ## 配置 {#configuration}
 
-**Sub-menu:** `/lcd`
+**子菜单：** `/lcd`
 
 该子菜单提供 LCD 触摸屏的配置选项。
 
@@ -65,7 +61,7 @@ Screenshot taken
 
 ## LCD 接口 {#lcd-interface}
 
-**Sub-menu:** `/lcd/interface`
+**子菜单：** `/lcd/interface`
 
 Interfaces 子菜单用于配置各个接口的统计信息在 Stat Slideshow 中的显示方式。最多可向 LCD 添加 10 个额外的（非物理）接口，用于监控。
 
@@ -79,7 +75,7 @@ Interfaces 子菜单用于配置各个接口的统计信息在 Stat Slideshow �
 
 ### 所有接口图表屏幕 {#all-interface-graph-screen}
 
-**Sub-menu:** `/lcd/interface/pages`
+**子菜单：** `/lcd/interface/pages`
 
 页面是一种最多可包含 12 个接口条形图的屏幕。通过该子菜单可配置页面中显示哪些接口。“所有接口图表屏幕”最多可添加 5 个页面，每页最多 12 个接口。要将接口添加到页面，必须先在 `/lcd/interface` 子菜单下添加该接口。
 
@@ -89,7 +85,7 @@ Interfaces 子菜单用于配置各个接口的统计信息在 Stat Slideshow �
 
 ## LCD 信息屏 {#lcd-informative-screens}
 
-**Sub-menu:** `/lcd/screen`
+**子菜单：** `/lcd/screen`
 
 Screens 菜单用于配置信息幻灯片中每张幻灯片的显示时长。
 
@@ -100,7 +96,7 @@ Screens 菜单用于配置信息幻灯片中每张幻灯片的显示时长。
 
 ## LCD PIN 码 {#lcd-pin-code}
 
-**Sub-menu:** `/lcd/pin`
+**子菜单：** `/lcd/pin`
 
 ![LCD touchscreen PIN code entry keypad with digits 1 to 9, 0 and enter and backspace keys](/img/35909f17b70e255b.webp)
 
@@ -108,10 +104,10 @@ PIN 码用于保护 LCD 屏幕上的敏感菜单。当禁用只读模式并尝�
 
 | 属性 | 描述 |
 | :-- | :-- |
-| <strong>pin-number</strong> (<em>number</em>; Default: <strong>1234</strong>) | PIN protection code |
-| <strong>hide-pin-number</strong> (*yes | no*; Default: <strong>no</strong>) |
+| <strong>pin-number</strong>（<em>number</em>；默认值：<strong>1234</strong>） | PIN 保护码 |
+| <strong>hide-pin-number</strong>（*yes | no*；默认值：<strong>no</strong>） |
 
-## LCD screens/modes
+## LCD 屏幕/模式 {#lcd-screensmodes}
 
 自 v6.0 起，LCD 采用菜单结构。菜单屏幕由用于导航菜单的按钮组成。如果菜单屏幕无法完全显示在实际屏幕上，屏幕右侧会显示滚动条。可上下拖动屏幕，以访问更多可用选项。每个菜单屏幕顶部都有一个“Back”按钮，用于跳转到上一屏幕。
 

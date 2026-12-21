@@ -7,17 +7,13 @@ tags:
   - 'neighbor-discovery'
   - 'lldp'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/neighbor-discovery
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "邻居发现"
 ---
 
 邻居发现协议可用于在二层广播域中查找兼容 MNDP（MikroTik Neighbor Discovery Protocol）、CDP（Cisco Discovery Protocol）或 LLDP（Link Layer Discovery Protocol）的设备。这些协议可用于梳理网络拓扑。
 
-`/ip/neighbor` 会列出所有已发现的邻居，无论其由哪种协议通告（`discovered-by` 的值显示具体协议），并带有通用汇总字段。只读的 [`/ip/neighbor/lldp`](/docs/cli-reference/ip/neighbor/lldp) 菜单仅显示由 LLDP 发现的条目及 LLDP 专有字段，字段名称与 LLDP 标准一致。`/ip/neighbor` 的只读参数在其 [`/ip/neighbor`](/docs/cli-reference/ip/neighbor) CLI 参考中有说明：
+`/ip/neighbor` 会列出所有已发现的邻居，无论其由哪种协议通告（`discovered-by` 的值显示具体协议），并带有通用汇总字段。只读的 [`/ip/neighbor/lldp`](../cli-reference/ip/neighbor/lldp.md) 菜单仅显示由 LLDP 发现的条目及 LLDP 专有字段，字段名称与 LLDP 标准一致。`/ip/neighbor` 的只读参数在其 [`/ip/neighbor`](../cli-reference/ip/neighbor.md) CLI 参考中有说明：
 
 ```ros
 [admin@MikroTik] > /ip/neighbor/print where identity="Router-A"
@@ -42,13 +38,13 @@ Columns: INTERFACE, ADDRESS4, ADDRESS6, MAC-ADDRESS
 
 ## 选择参与发现的接口 {#choose-which-interfaces-participate}
 
-发现设置在 [`/ip/neighbor/discovery-settings`](/docs/cli-reference/ip/neighbor/discovery-settings) 菜单中配置：
+发现设置在 [`/ip/neighbor/discovery-settings`](../cli-reference/ip/neighbor/discovery-settings.md) 菜单中配置：
 
 ```ros
 /ip/neighbor/discovery-settings/print
 ```
 
-发现功能运行在 `discover-interface-list` [接口列表](/docs/cli-reference/interface/list) 中的接口上（默认为 `static`）。列表中的接口既通告本路由器（发送发现数据包），也接受在该接口上收到的邻居。从列表中移除接口会同时禁用该接口上两个方向的发现：路由器不再在该接口上通告自身，并停止接受在该接口上收到的邻居。将列表设置为 `none` 会完全关闭发现：通告停止（在其他设备上，本路由器的条目会老化——其 `age` 值持续增长，直到条目消失），本路由器自己的邻居列表也会清空。若只想停止通告但继续查看邻居（例如在 WAN 上），请设置 `mode=rx-only`。
+发现功能运行在 `discover-interface-list` [接口列表](../cli-reference/interface/list.md) 中的接口上（默认为 `static`）。列表中的接口既通告本路由器（发送发现数据包），也接受在该接口上收到的邻居。从列表中移除接口会同时禁用该接口上两个方向的发现：路由器不再在该接口上通告自身，并停止接受在该接口上收到的邻居。将列表设置为 `none` 会完全关闭发现：通告停止（在其他设备上，本路由器的条目会老化——其 `age` 值持续增长，直到条目消失），本路由器自己的邻居列表也会清空。若只想停止通告但继续查看邻居（例如在 WAN 上），请设置 `mode=rx-only`。
 
 邻居发现在各个从接口上生效。当主接口（bonding 或 bridge）被包含在发现接口列表中时，其所有从接口会自动参与。邻居列表会同时显示主接口和收到通告的从接口（参见上方示例中的 `ether2` + `bridge` 条目）。若只允许在部分从接口上进行邻居发现，请仅在列表中包含这些从接口，并确保主接口未被包含：
 
@@ -106,7 +102,7 @@ set lldp-med=yes lldp-med-net-policy-vlan=100 protocol=lldp,mndp
 LLDP-MED Network Policy TLV 仅在发现支持 LLDP-MED 的设备的接口上发送。不会在不存在支持 MED 的邻居的接口上广播。
 :::
 
-有关网桥 VLAN 配置的更多详情，请参阅 [Bridge VLAN Filtering](/docs/bridging-and-switching#bridge-vlan-filtering)。
+有关网桥 VLAN 配置的更多详情，请参阅 [Bridge VLAN Filtering](../bridging-and-switching.md#bridge-vlan-filtering)。
 
 ## LLDP
 
@@ -136,9 +132,9 @@ LLDP-MED Network Policy TLV 仅在发现支持 LLDP-MED 的设备的接口上发
 - 设备每隔 `discover-interval`（默认 30s）发送一次通告；在接收端，如果超时未收到通告，则删除相应条目。CDP 和 LLDP 通告携带的 TTL 为 `(discover-interval * 4) + 1`。
 - 只要启用了 IPv6，MNDP 就会在发送 IPv4 通告的同时发送 IPv6 通告。接口不需要自身拥有 IPv6 地址即可发送，因此当只有主接口拥有地址时，网桥或 bonding 从端口仍可通过 IPv6 发送通告。
 - 通告从最顶层主接口（最外层的网桥或 bonding）的地址发送，优先使用链路本地地址，其次是全局地址，最后是未指定地址 `::`。IPv6-Address TLV 仅携带该主接口的有效单播地址；如果该主接口没有此类地址，则不携带任何地址。IP-in-IP（IPIP）隧道不通过 IPv6 发送 MNDP。
-- 通告内容和可选 TLV 由 [`/ip/neighbor/discovery-settings`](/docs/cli-reference/ip/neighbor/discovery-settings) 参数控制，包括 PoE TLV（`lldp-poe-power`、`lldp-poe-in-power`）和 DCBX（`lldp-dcbx`）。
+- 通告内容和可选 TLV 由 [`/ip/neighbor/discovery-settings`](../cli-reference/ip/neighbor/discovery-settings.md) 参数控制，包括 PoE TLV（`lldp-poe-power`、`lldp-poe-in-power`）和 DCBX（`lldp-dcbx`）。
 - `dying-gasp` 在正常重启、关机或升级前发送 TTL=0 的发现数据包，以便邻居立即删除对应条目。
-- `add-dns-entries` 根据身份为发现的邻居创建动态 DNS 条目。详情请参阅 [DNS](/docs/network-management/dns)。每个身份和记录类型仅创建一条条目。当多个邻居通告相同身份时，保留第一条条目，后续添加操作将被跳过并记录到 `discover,debug` 主题中：
+- `add-dns-entries` 根据身份为发现的邻居创建动态 DNS 条目。详情请参阅 [DNS](../network-management/dns.md)。每个身份和记录类型仅创建一条条目。当多个邻居通告相同身份时，保留第一条条目，后续添加操作将被跳过并记录到 `discover,debug` 主题中：
 
   ```text
   discover,debug neighbour:<identity>@<mac> DNS add <name>@<address> failed: entry already exists
@@ -146,4 +142,4 @@ LLDP-MED Network Policy TLV 仅在发现支持 LLDP-MED 的设备的接口上发
 
   为每台设备设置唯一身份，使其拥有各自的 DNS 条目。
 
-有关所有参数和只读值，请参阅 [`/ip/neighbor`](/docs/cli-reference/ip/neighbor)、[`/ip/neighbor/discovery-settings`](/docs/cli-reference/ip/neighbor/discovery-settings) 和 [`/ip/neighbor/lldp`](/docs/cli-reference/ip/neighbor/lldp) CLI 参考页面。
+有关所有参数和只读值，请参阅 [`/ip/neighbor`](../cli-reference/ip/neighbor.md)、[`/ip/neighbor/discovery-settings`](../cli-reference/ip/neighbor/discovery-settings.md) 和 [`/ip/neighbor/lldp`](../cli-reference/ip/neighbor/lldp.md) CLI 参考页面。

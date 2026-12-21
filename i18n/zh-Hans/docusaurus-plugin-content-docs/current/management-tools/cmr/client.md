@@ -7,11 +7,7 @@ tags:
   - 'cmr'
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/cmr/client
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 :::info
@@ -24,7 +20,7 @@ CMR-client 是连接到 CMR 服务器并由其集中管理的 RouterOS 设备。
 采用 **smips** 和 **powerpc** 架构的设备不支持 CMR-client。
 :::
 
-[`CMR-Client CLI Reference`](/docs/management-tools/cmr/client) 详细说明了 `/cmr/client` 菜单中的每个参数和命令。
+[`CMR-Client CLI Reference`](./client.md) 详细说明了 `/cmr/client` 菜单中的每个参数和命令。
 
 ## Enable the CMR client
 
@@ -84,7 +80,7 @@ ADDRESS         STATUS
 `/cmr/client print` 中的 `status` 和 `pairing-status` 值显示连接或配对停在哪一步。`pairing-status` 列出服务器地址、服务器的配对状态（`cmr:`）以及客户端自身的配对状态（`device:`）。
 
 - `status: searching` - 客户端未找到 CMR 服务器。将 `controller-addresses` 设置为服务器的 IP 地址，或检查客户端能否通过 TCP 端口 `54321` 访问服务器，以及防火墙是否允许该连接。
-- `status: waiting-for-pairing,connected` 且 `pairing-status: 192.168.88.1: cmr:waiting confirmation, device:ok` - 客户端已接受配对并处于连接状态，服务器等待本地批准，因为其 `pairing-requirement` 为 `confirm`。在服务器上，该设备列在 `/cmr/device` 中并带有 **P**（pending）标志。在服务器上为该设备运行 [`/cmr/device/pair`](/docs/cli-reference/cmr/device/pair)。
+- `status: waiting-for-pairing,connected` 且 `pairing-status: 192.168.88.1: cmr:waiting confirmation, device:ok` - 客户端已接受配对并处于连接状态，服务器等待本地批准，因为其 `pairing-requirement` 为 `confirm`。在服务器上，该设备列在 `/cmr/device` 中并带有 **P**（pending）标志。在服务器上为该设备运行 [`/cmr/device/pair`](../../cli-reference/cmr/device/pair.md)。
 - `status: paired,disconnected`，且设备未列在服务器上 - 客户端保留了与无法再访问的服务器的配对，例如之前的某个 CMR 服务器。作为变通方法，请清除该配对并重新启用客户端，使其与 `controller-addresses` 中的服务器配对：
 
   ```ros

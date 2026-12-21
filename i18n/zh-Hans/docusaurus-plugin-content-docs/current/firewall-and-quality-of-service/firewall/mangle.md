@@ -8,11 +8,7 @@ tags:
   - 'ip-header-modification'
   - 'packet-marking'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Mangle 表为数据包打标记，以便后续处理。RouterOS 的其他功能（如队列、NAT 和路由）会根据标记查找数据包并相应地处理。标记有三种：数据包标记、连接标记和路由标记。标记只存在于路由器内部，不会被发送到网络中。
@@ -31,7 +27,7 @@ Mangle 规则位于 IPv4 的 `/ip/firewall/mangle` 菜单和 IPv6 的 `/ipv6/fir
 
 本页示例使用默认配置中的 `WAN` 和 `LAN` 接口列表。请将示例中的地址替换为你主机的地址。
 
-默认防火墙会对已建立的连接启用 [FastTrack](/docs/firewall-and-quality-of-service/connection-tracking#fasttrack)，而经过 FastTrack 的数据包会绕过 Mangle 规则。需要查看连接的所有数据包的 Mangle 规则，只有在连接不被 FastTrack 处理时才会生效。关于标记连接的章节说明了具体做法。
+默认防火墙会对已建立的连接启用 [FastTrack](../connection-tracking.md#fasttrack)，而经过 FastTrack 的数据包会绕过 Mangle 规则。需要查看连接的所有数据包的 Mangle 规则，只有在连接不被 FastTrack 处理时才会生效。关于标记连接的章节说明了具体做法。
 
 ## 更改 MSS {#change-mss}
 
@@ -80,7 +76,7 @@ add chain=forward action=mark-packet new-packet-mark=client_p \
 
 第一条规则匹配新连接。添加规则时已经建立的连接仍不带标记。
 
-在队列中使用数据包标记，例如在 [queue tree](/docs/firewall-and-quality-of-service/queues/queue-tree) 中。使用 `parent=global` 的队列会同时限制两个方向的流量：
+在队列中使用数据包标记，例如在 [队列树](../queues/queue-tree.md) 中。使用 `parent=global` 的队列会同时限制两个方向的流量：
 
 ```ros
 /queue/tree
@@ -182,4 +178,4 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 1 postrouting  change-dscp    255        5
 ```
 
-所有操作和属性均在 [`/ip/firewall/mangle`](/docs/firewall-and-quality-of-service/firewall/mangle) 和 [`/ipv6/firewall/mangle`](/docs/firewall-and-quality-of-service/firewall/mangle) 的 CLI 参考中说明。
+所有操作和属性均在 [`/ip/firewall/mangle`](./mangle.md) 和 [`/ipv6/firewall/mangle`](./mangle.md) 的 CLI 参考中说明。

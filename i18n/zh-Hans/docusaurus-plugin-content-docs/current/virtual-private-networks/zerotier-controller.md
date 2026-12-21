@@ -7,11 +7,7 @@ tags:
   - 'zerotier'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/zerotier-controller
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "在 hAP ax³ 上自托管 ZeroTier 控制器"
 ---
 
@@ -43,7 +39,7 @@ Device-mode 可能会关闭 ZeroTier。请在两台路由器上检查：
 /system/device-mode/print
 ```
 
-如果输出显示 `zerotier: no`，请运行 `/system/device-mode/update zerotier=yes`，并按照 [Device mode](/docs/system-information-and-utilities/device-mode) 中所述，在路由器上确认更改。
+如果输出显示 `zerotier: no`，请运行 `/system/device-mode/update zerotier=yes`，并按照 [设备模式](../system-information-and-utilities/device-mode.md) 中所述，在路由器上确认更改。
 
 ## 安装 zerotier 软件包 {#install-the-zerotier-package}
 
@@ -55,7 +51,7 @@ Device-mode 可能会关闭 ZeroTier。请在两台路由器上检查：
 /system/package/apply-changes
 ```
 
-如果改为从文件安装软件包，请参阅 [软件包](/docs/getting-started/installation-and-upgrade/packages)。
+如果改为从文件安装软件包，请参阅 [软件包](../getting-started/installation-and-upgrade/packages.md)。
 
 ## 在 hAP ax³ 上创建网络 {#create-the-network-on-the-hap-ax}
 
@@ -256,7 +252,7 @@ Columns: ADDRESS, NETWORK, INTERFACE, VRF
     duration: 1s      
 ```
 
-`status: finished` 表明防火墙规则工作正常。若没有该规则，Ping 可用，但 Fetch 会以 `failure: timeout connecting` 结束。`/tool/fetch` 需要在 [Device mode](/docs/system-information-and-utilities/device-mode) 中允许 `fetch`。
+`status: finished` 表明防火墙规则工作正常。若没有该规则，Ping 可用，但 Fetch 会以 `failure: timeout connecting` 结束。`/tool/fetch` 需要在 [设备模式](../system-information-and-utilities/device-mode.md) 中允许 `fetch`。
 
 在 hAP ax³ 上，两个成员均已授权，且新规则的计数器持续增长：
 
@@ -319,5 +315,5 @@ Columns: NAME, MAC-ADDRESS, NETWORK, NETWORK-NAME, STATUS
 
 ## 相关页面 {#related-pages}
 
-- [ZeroTier](/docs/virtual-private-networks/zerotier)：加入由 ZeroTier Central 或其他控制器管理的网络，以及 ZeroTier 的网络要求。
-- CLI 参考：[`/zerotier`](/docs/virtual-private-networks/zerotier)、[`/zerotier/controller`](/docs/cli-reference/zerotier/controller)、[`/zerotier/controller/member`](/docs/cli-reference/zerotier/controller/member)、[`/zerotier/interface`](/docs/cli-reference/zerotier/interface)。
+- [ZeroTier](./zerotier.md)：加入由 ZeroTier Central 或其他控制器管理的网络，以及 ZeroTier 的网络要求。
+- CLI 参考：[`/zerotier`](./zerotier.md)、[`/zerotier/controller`](../cli-reference/zerotier/controller.md)、[`/zerotier/controller/member`](../cli-reference/zerotier/controller/member.md)、[`/zerotier/interface`](../cli-reference/zerotier/interface.md)。

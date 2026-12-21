@@ -7,15 +7,11 @@ tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "区域和虚拟链路"
 ---
 
-OSPF 的一个显著特点是能够将一个 AS 划分为多个路由区域，每个区域都有自己的一组邻居。设想一个包含 300 多台路由器且彼此之间存在多条链路的大型网络。每当链路发生抖动或网络中发生其他拓扑变化时，该变化都会被泛洪到网络中的所有 OSPF 设备。这会给网络带来沉重负载，甚至导致服务中断，因为对于如此规模的网络，[网络收敛](/docs/user-guides/routing-and-networking-protocols/routing-decision) 可能需要一些时间。
+OSPF 的一个显著特点是能够将一个 AS 划分为多个路由区域，每个区域都有自己的一组邻居。设想一个包含 300 多台路由器且彼此之间存在多条链路的大型网络。每当链路发生抖动或网络中发生其他拓扑变化时，该变化都会被泛洪到网络中的所有 OSPF 设备。这会给网络带来沉重负载，甚至导致服务中断，因为对于如此规模的网络，[网络收敛](../../routing-decision.md) 可能需要一些时间。
 
 大型单区域网络可能会引发严重问题：
 
@@ -24,7 +20,7 @@ OSPF 的一个显著特点是能够将一个 AS 划分为多个路由区域，�
 - 路由表的完整副本以及路由表条目数量可能远大于网络数量，从而占用更多内存资源。
 - 更新大型数据库需要更多带宽。
 
-引入区域可以实现更好的资源管理，因为某个区域内部的拓扑变化不会被泛洪到网络中的其他区域。区域的概念简化了网络管理，并支持区域间的路由汇总，从而显著减少每个 OSPF 邻居需要存储的数据库大小。这意味着每个区域都有自己的链路状态数据库和相应的最短路径树。有关 OSPF 邻居如何相互发现并同步数据库的详细信息，请参阅[邻居关系](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship)。
+引入区域可以实现更好的资源管理，因为某个区域内部的拓扑变化不会被泛洪到网络中的其他区域。区域的概念简化了网络管理，并支持区域间的路由汇总，从而显著减少每个 OSPF 邻居需要存储的数据库大小。这意味着每个区域都有自己的链路状态数据库和相应的最短路径树。有关 OSPF 邻居如何相互发现并同步数据库的详细信息，请参阅[邻居关系](./neighbour-relationship.md)。
 
 区域的结构对其他区域不可见。这种信息隔离使得在使用多个区域时协议更具可扩展性。路由表计算占用的 CPU 资源更少，路由流量也得以减少。
 
@@ -35,11 +31,11 @@ OSPF 的一个显著特点是能够将一个 AS 划分为多个路由区域，�
 
 每个 OSPF 区域都有一个唯一的 32 位标识（Area ID）。Area ID 为 0.0.0.0 的区域（称为骨干区域）是主区域，其他任何区域都应连接到该区域。连接到多个区域的路由器称为 **ABR**（区域边界路由器），其主要职责是在所连接的区域之间进行汇总和更新抑制。连接到另一个路由域的路由器称为 **ASBR**（自治系统边界路由器）。
 
-每个区域都有自己的链路状态数据库，由 router-LSA 和 network-LSA 组成，描述该区域内所有路由器之间的互连方式。该区域的详细拓扑信息对其他所有区域隐藏。router-LSA 和 network-LSA 不会泛洪到区域边界之外。区域边界路由器（**ABR**）通过 OSPF summary-LSA 将一个区域的寻址信息泄漏到另一个区域。这样，路由器在向另一个区域的目的地址转发数据时可以选择最佳的区域边界路由器，这称为**区域间路由**。有关路由表计算方式的更多信息，请参阅[路由表计算](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation)。
+每个区域都有自己的链路状态数据库，由 router-LSA 和 network-LSA 组成，描述该区域内所有路由器之间的互连方式。该区域的详细拓扑信息对其他所有区域隐藏。router-LSA 和 network-LSA 不会泛洪到区域边界之外。区域边界路由器（**ABR**）通过 OSPF summary-LSA 将一个区域的寻址信息泄漏到另一个区域。这样，路由器在向另一个区域的目的地址转发数据时可以选择最佳的区域边界路由器，这称为**区域间路由**。有关路由表计算方式的更多信息，请参阅[路由表计算](./routing-calculation.md)。
 
-区域间的路由信息交换本质上是一种距离矢量算法。为防止出现算法收敛问题（例如计数到无穷），所有区域都必须直接连接到**骨干区域**，从而形成简单的中心辐射式拓扑。骨干区域的 area-ID 始终为 0.0.0.0，且不能更改。有关路由决策过程的更多信息，请参阅[路由决策](/docs/user-guides/routing-and-networking-protocols/routing-decision)。
+区域间的路由信息交换本质上是一种距离矢量算法。为防止出现算法收敛问题（例如计数到无穷），所有区域都必须直接连接到**骨干区域**，从而形成简单的中心辐射式拓扑。骨干区域的 area-ID 始终为 0.0.0.0，且不能更改。有关路由决策过程的更多信息，请参阅[路由决策](../../routing-decision.md)。
 
-在 [`/routing/ospf/area`](/docs/cli-reference/routing/ospf/area) 菜单中配置 RouterOS 区域。例如，以下是一个 ABR 路由器的配置，该路由器连接了多个区域、一个 Stub 区域和一个默认区域：
+在 [`/routing/ospf/area`](../../../../cli-reference/routing/ospf/area.md) 菜单中配置 RouterOS 区域。例如，以下是一个 ABR 路由器的配置，该路由器连接了多个区域、一个 Stub 区域和一个默认区域：
 
 ```ros
 /routing/ospf/area
@@ -48,7 +44,7 @@ add name=stub_area area-id=1.1.1.1 instance=v2inst type=stub
 add name=another_area area-id=2.2.2.2 instance=v2inst type=default
 ```
 
-OSPF 可以具有 5 种区域类型，通过 [`type`](/docs/cli-reference/routing/ospf/area#type) 参数配置。每种区域类型定义了该区域支持哪些类型的 LSA：
+OSPF 可以具有 5 种区域类型，通过 [`type`](../../../../cli-reference/routing/ospf/area.md#type) 参数配置。每种区域类型定义了该区域支持哪些类型的 LSA：
 
 - 标准/默认 - 可在此区域中传输 OSPF 数据包。支持类型 1、2、3、4 和 5 的 LSAs。
 - 骨干 - 如前所述，这是其他所有区域连接的主区域。其与标准区域基本相同，但以 ID 0.0.0.0 标识。
@@ -139,7 +135,7 @@ add networks=10.0.4.0/24 area=area1
 
 该区域支持 1、2 和 3 类 LSA。
 
-考虑前面的示例，其中 area1 被配置为 stub 区域。R2 和 R3 不接收外部路由。它们仍会接收 R1 从骨干区域通告的域间路由（type 3 LSA），以及来自 R1 的默认路由，因为 R1 设置了 [`default-cost`](/docs/cli-reference/routing/ospf/area#default-cost)。
+考虑前面的示例，其中 area1 被配置为 stub 区域。R2 和 R3 不接收外部路由。它们仍会接收 R1 从骨干区域通告的域间路由（type 3 LSA），以及来自 R1 的默认路由，因为 R1 设置了 [`default-cost`](../../../../cli-reference/routing/ospf/area.md#default-cost)。
 
 R1:
 
@@ -177,11 +173,11 @@ add name=area1 area-id=1.1.1.1 type=stub instance=v2inst
 add networks=10.0.3.0/24 area=area1
 ```
 
-如果未设置 [`default-cost`](/docs/cli-reference/routing/ospf/area#default-cost)，ABR 不会向 stub 区域发起默认路由，该区域内的路由器也就没有通往外部目的地的路由。请在 ABR 上设置该参数。
+如果未设置 [`default-cost`](../../../../cli-reference/routing/ospf/area.md#default-cost)，ABR 不会向 stub 区域发起默认路由，该区域内的路由器也就没有通往外部目的地的路由。请在 ABR 上设置该参数。
 
 ## 完全末梢区域 {#totally-stubby-area}
 
-Totally stubby area 是 stub 区域的扩展。Totally stubby area 会阻止外部路由和汇总（域间）路由进入该区域。该区域会获得其区域内路由，并且在 ABR 设置了 `default-cost` 时获得一条默认路由。配置 totally stubby area 时，需要在 stub 区域的基础上额外添加 [`no-summaries`](/docs/cli-reference/routing/ospf/area#no-summaries) 标志。该区域支持 Type 1、Type 2 LSA，以及携带默认路由的 Type 3 LSA。
+Totally stubby area 是 stub 区域的扩展。Totally stubby area 会阻止外部路由和汇总（域间）路由进入该区域。该区域会获得其区域内路由，并且在 ABR 设置了 `default-cost` 时获得一条默认路由。配置 totally stubby area 时，需要在 stub 区域的基础上额外添加 [`no-summaries`](../../../../cli-reference/routing/ospf/area.md#no-summaries) 标志。该区域支持 Type 1、Type 2 LSA，以及携带默认路由的 Type 3 LSA。
 
 ```ros
 /routing/ospf/area
@@ -191,14 +187,14 @@ add name=totally_stubby_area area-id=1.1.1.1 instance=v2inst type=stub \
 
 ## NSSA
 
-非完全末梢区域（NSSA）适用于需要注入外部路由，但不需要注入 type 5 LSA 路由的情况。有关 NSSA 的 RFC 参考，另请参阅 [了解 OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf#supported-standards)。
+非完全末梢区域（NSSA）适用于需要注入外部路由，但不需要注入 type 5 LSA 路由的情况。有关 NSSA 的 RFC 参考，另请参阅 [了解 OSPF](./understanding-ospf.md#supported-standards)。
 
 ![R3 connected over RIP to R2 in area 1, R2 connected to the ABR R1, which also connects to the backbone](/img/2679895c4a889aa5.jpg#gh-light-mode-only)
 ![R3 connected over RIP to R2 in area 1, R2 connected to the ABR R1, which also connects to the backbone](/img/6550f8718446a2a6.png#gh-dark-mode-only)
 
 图中展示了两个区域（骨干区域和 area1）以及一条 RIP 连接，该连接指向位于 area1 的路由器。area1 必须配置为末梢区域，但外部 RIP 路由也必须注入到骨干区域。此时应将 area1 配置为 NSSA。
 
-本配置示例不涵盖 [RIP](/docs/user-guides/routing-and-networking-protocols/unicast/rip) 配置。
+本配置示例不涵盖 [RIP](../rip.md) 配置。
 
 **R1**
 
@@ -225,7 +221,7 @@ add networks=10.0.1.0/24 area=area1
 ```
 
 :::info
-虚链路不能跨越 NSSA 区域使用。当 NSSA 有多个 ABR 时，Router ID 最高的 ABR 会将 type-7 LSA 转换为 type-5 LSA。使用 [`nssa-translator`](/docs/cli-reference/routing/ospf/area#nssa-translator) 参数选择转换器。
+虚链路不能跨越 NSSA 区域使用。当 NSSA 有多个 ABR 时，Router ID 最高的 ABR 会将 type-7 LSA 转换为 type-5 LSA。使用 [`nssa-translator`](../../../../cli-reference/routing/ospf/area.md#nssa-translator) 参数选择转换器。
 :::
 
 ## 外部路由信息和默认路由 {#external-routing-information-and-default-route}
@@ -241,8 +237,8 @@ Type 1 外部路径始终优先于 Type 2 外部路径。当所有路径均为 T
 
 ASBR 按以下方式选择其作为外部路由通告的路由：
 
-- [`redistribute`](/docs/cli-reference/routing/ospf/instance#redistribute) 选择所列类型的活动路由，例如静态路由或直连路由。未设置过滤器时，这些路由以外部类型 1 路由、度量值 1 进行通告。
-- [`out-filter-chain`](/docs/cli-reference/routing/ospf/instance#out-filter-chain) 使所选路由通过[路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)，该过滤器可以拒绝这些路由，或设置外部类型（`ospf-ext-type`）、度量值（`ospf-ext-metric`）及其他属性。
+- [`redistribute`](../../../../cli-reference/routing/ospf/instance.md#redistribute) 选择所列类型的活动路由，例如静态路由或直连路由。未设置过滤器时，这些路由以外部类型 1 路由、度量值 1 进行通告。
+- [`out-filter-chain`](../../../../cli-reference/routing/ospf/instance.md#out-filter-chain) 使所选路由通过[路由过滤器](../../route-selection-and-filtering.md)，该过滤器可以拒绝这些路由，或设置外部类型（`ospf-ext-type`）、度量值（`ospf-ext-metric`）及其他属性。
 - 设置 `out-filter-chain` 而未设置 `redistribute` 时，过滤器会获取路由器的所有活动路由，包括管理网络等直连路由。应将 `redistribute` 与过滤器一起设置，或确保过滤器仅接受要通告的路由。
 
 以下配置示例选择并重分发所有静态路由和 RIP 路由：
@@ -252,7 +248,7 @@ ASBR 按以下方式选择其作为外部路由通告的路由：
 add name=v2inst version=2 router-id=1.2.3.4 redistribute=static,rip
 ```
 
-默认路由需要 [`originate-default`](/docs/cli-reference/routing/ospf/instance#originate-default) 参数：
+默认路由需要 [`originate-default`](../../../../cli-reference/routing/ospf/instance.md#originate-default) 参数：
 
 ```ros
 /routing/ospf/instance
@@ -266,7 +262,7 @@ set v2inst originate-default=if-installed
 - 设置 `originate-default=always` 时，即使路由器没有默认路由，OSPF 也会通告 `0.0.0.0/0`。使用 `if-installed` 时，仅在路由器存在活动默认路由期间才通告 `0.0.0.0/0`。
 - 由 `always` 或 `if-installed` 创建的默认路由同样会经过 `out-filter-chain`。过滤器可以设置其属性，例如 metric 和外部类型，而 `reject` 会将其移除。如果过滤器拒绝所有未明确接受的内容，也会移除该默认路由，因此当 OSPF 应通告默认路由时，请在过滤器中接受 `0.0.0.0/0`。
 
-有关重分发值的完整列表，请参阅 [`/routing/ospf/instance`](/docs/cli-reference/routing/ospf/instance)。
+有关重分发值的完整列表，请参阅 [`/routing/ospf/instance`](../../../../cli-reference/routing/ospf/instance.md)。
 
 ## 路由汇总 {#route-summarization}
 
@@ -278,9 +274,9 @@ set v2inst originate-default=if-installed
 
 范围允许为多条路由仅创建一个汇总 LSA，并向相邻区域只发送一条通告，或完全抑制通告。
 
-如果为某个范围配置了 [`advertise`](/docs/cli-reference/routing/ospf/area/range) 参数，那么只要特定区域在该范围下存在任何路由，就会为该范围通告一条汇总 LSA。否则（当 `advertise` 参数被禁用时），不会创建汇总 LSA，也不会在区域边界之外通告。
+如果为某个范围配置了 [`advertise`](../../../../cli-reference/routing/ospf/area/range.md) 参数，那么只要特定区域在该范围下存在任何路由，就会为该范围通告一条汇总 LSA。否则（当 `advertise` 参数被禁用时），不会创建汇总 LSA，也不会在区域边界之外通告。
 
-区域间路由汇总可在 [`/routing/ospf/area/range`](/docs/cli-reference/routing/ospf/area/range) 菜单中配置。
+区域间路由汇总可在 [`/routing/ospf/area/range`](../../../../cli-reference/routing/ospf/area/range.md) 菜单中配置。
 
 以两个区域为例：骨干区域和 area1。area1 中有若干条来自 10.0.0.0/16 范围的 /24 路由，既然可以汇总，就不必把每条 /24 子网都泛洪到骨干区域。在连接 area1 与骨干区域的路由器上，可以设置区域范围：
 
@@ -289,13 +285,13 @@ set v2inst originate-default=if-installed
 add prefix=10.0.0.0/16 area=area1 advertise=yes cost=10
 ```
 
-[`advertise`](/docs/cli-reference/routing/ospf/area/range) 和 [`cost`](/docs/cli-reference/routing/ospf/area/range) 参数说明请参阅 [`/routing/ospf/area/range`](/docs/cli-reference/routing/ospf/area/range#cost)。
+[`advertise`](../../../../cli-reference/routing/ospf/area/range.md) 和 [`cost`](../../../../cli-reference/routing/ospf/area/range.md) 参数说明请参阅 [`/routing/ospf/area/range`](../../../../cli-reference/routing/ospf/area/range.md#cost)。
 
 :::info
 对于活动范围（即至少有一条来自指定区域的 OSPF 路由落在其内），会创建一条类型为 'blackhole' 的路由并将其安装到路由表中。
 :::
 
-外部路由汇总可通过使用[路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)实现。沿用上一个示例，但 area1 已重分发来自其他协议的 /24 路由。要发送单个汇总 LSA，请添加[黑洞路由](/docs/cli-reference/ip/route)并配置适当的 [`/routing/filter/rule`](/docs/cli-reference/routing/filter/rule)，以仅接受汇总后的路由：
+外部路由汇总可通过使用[路由过滤器](../../route-selection-and-filtering.md)实现。沿用上一个示例，但 area1 已重分发来自其他协议的 /24 路由。要发送单个汇总 LSA，请添加[黑洞路由](../../../../cli-reference/ip/route.md)并配置适当的 [`/routing/filter/rule`](../../../../cli-reference/routing/filter/rule.md)，以仅接受汇总后的路由：
 
 ```ros
 /ip/route/add dst-address=10.0.0.0/16 blackhole
@@ -336,7 +332,7 @@ OSPF 允许通过虚拟链路连接骨干区域中不连续的部分。当两个
 
 R1 和 R2 都是 ABR，并且 R1 连接到骨干区域。Area2 将用作**传输区域**，R1 是进入骨干区域的**入口点**。必须在两台路由器上配置虚链路。
 
-在 [`/routing/ospf/interface`](/docs/cli-reference/routing/ospf/interface) 菜单中添加虚拟链路配置。[`vlink-transit-area`](/docs/cli-reference/routing/ospf/interface#vlink-transit-area) 和 [`vlink-neighbor-id`](/docs/cli-reference/routing/ospf/interface#vlink-neighbor-id) 参数必须在两台路由器上都进行配置。根据图示的配置如下（R1 的 Router ID 为 1.1.1.1，R2 的为 2.2.2.2，且两者都配置了 `area2`）：
+在 [`/routing/ospf/interface`](../../../../cli-reference/routing/ospf/interface.md) 菜单中添加虚拟链路配置。[`vlink-transit-area`](../../../../cli-reference/routing/ospf/interface.md#vlink-transit-area) 和 [`vlink-neighbor-id`](../../../../cli-reference/routing/ospf/interface.md#vlink-neighbor-id) 参数必须在两台路由器上都进行配置。根据图示的配置如下（R1 的 Router ID 为 1.1.1.1，R2 的为 2.2.2.2，且两者都配置了 `area2`）：
 
 R1:
 

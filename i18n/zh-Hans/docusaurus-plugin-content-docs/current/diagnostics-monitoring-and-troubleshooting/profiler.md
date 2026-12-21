@@ -7,11 +7,7 @@ tags:
   - 'cpu-usage'
   - 'profiler'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/profiler
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Profiler 工具显示 RouterOS 中每个运行进程的 CPU 使用率。它有助于识别哪个进程占用了大部分 CPU 资源。请参阅[此功能的视频](https://youtu.be/BkRaW14p8_s)。
@@ -25,7 +21,7 @@ Profiler 工具显示 RouterOS 中每个运行进程的 CPU 使用率。它有�
 在多核系统上，`cpu` 参数选择视图：`cpu=total`（默认）对所有核心的使用率取平均值，因此四核中有一个核心满载时显示为 25%；`cpu=all` 分别显示每个核心，并带有每核心的 `cpuN` 汇总行；`cpu=<number>` 仅显示该核心。下面的示例演示了这两种视图。
 不指定 `duration` 时，分析会持续刷新，直到手动停止；`freeze-frame-interval`（以秒为单位）设置打印新帧的频率，每一帧显示自上一帧以来测得的用量。指定 `duration` 时，工具在给定的秒数后停止。在采样数据到达之前，最初的一两帧仅显示 `total` 行。
 
-如需不含进程划分的简单每核心负载汇总（例如用于脚本），请使用 [`/system/resource/cpu/print`](/docs/cli-reference/system/resource/cpu)。
+如需不含进程划分的简单每核心负载汇总（例如用于脚本），请使用 [`/system/resource/cpu/print`](../cli-reference/system/resource/cpu.md)。
 
 ## 查找繁忙的进程 {#find-a-busy-process}
 
@@ -145,4 +141,4 @@ RouterOS 进程按类型分类，各类别的 CPU 使用率会分别显示，以
 | www | Webfig HTTP 服务 |
 | zerotier | ZeroTier |
 
-所有参数请参阅 [`/tool/profile`](/docs/cli-reference/tool/profile) CLI 参考。
+所有参数请参阅 [`/tool/profile`](../cli-reference/tool/profile.md) CLI 参考。

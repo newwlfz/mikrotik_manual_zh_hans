@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/ppp/active"
 sidebar_position: 2
 title: "active"
 source: https://manual.mikrotik.com/docs/cli-reference/ppp/active
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T14:47:24.858Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## ppp/active
 **类型：** 目录
 
-已连接的 PPP 用户。删除条目即可断开该用户的连接。完整指南请参阅 [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)。
+已连接的 PPP 用户。删除条目即可断开该用户的连接。完整指南请参阅 [PPP AAA](../../authentication-authorization-accounting/ppp-aaa.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="R" typ="radius">A RADIUS server authenticated the user.</ArgTableRow>

@@ -3,11 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-
 sidebar_position: 4
 title: "MikroTik Tag 通告格式"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "MikroTik Tag 通告格式"
 ---
 
@@ -26,7 +22,7 @@ TG-BT5-XX 标签可在 4 种不同模式下运行：
 
 目前，可通过 MikroTik Beacon Manager 应用程序配置的受支持类型如下：
 
-DeviceName, MikroTik, [Eddystone-TLM](https://play.google.com/store/apps/details?id=com.mikrotik.android.bt5&hl=en_US&gl=US&pli=1), [Eddystone-UID](https://github.com/google/eddystone/tree/master/eddystone-uid) and [iBeacon](https://developer.apple.com/ibeacon/).
+DeviceName、MikroTik、[Eddystone-TLM](https://play.google.com/store/apps/details?id=com.mikrotik.android.bt5&hl=en_US&gl=US&pli=1)、[Eddystone-UID](https://github.com/google/eddystone/tree/master/eddystone-uid) 和 [iBeacon](https://developer.apple.com/ibeacon/)。
 
 Bluetooth 技术在数据交换过程中使用 2 种信道（每种信道使用不同的频率）：
 

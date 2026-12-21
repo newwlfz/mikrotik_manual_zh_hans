@@ -2,11 +2,11 @@
 title: "cAP"
 slug: /cap
 source: https://manual.mikrotik.com/hardware/cap
-captured_at: '2026-12-21T07:33:13.116Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本指南可下载为 <a href="/assets/files/cap-327b1ccd87567d9c12fb6e7dc6e6e159.pdf" target="_blank" rel="noopener">PDF 文件</a>。

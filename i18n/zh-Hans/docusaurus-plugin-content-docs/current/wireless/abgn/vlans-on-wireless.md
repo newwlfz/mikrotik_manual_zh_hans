@@ -8,11 +8,7 @@ tags:
   - 'bridge-vlan-filtering'
   - 'wireless'
 source: https://manual.mikrotik.com/docs/wireless/abgn/vlans-on-wireless
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "无线网络中的 VLAN"
 ---
 
@@ -26,7 +22,7 @@ VLAN 在同一物理介质上将设备隔离到独立的二层网段。在接入
 
 ![R1 ether1 carries VLAN 111 and VLAN 222 to R2 ether2, and R2 sends VLAN 111 untagged on wlan1 to R3 and VLAN 222 untagged on wlan2 to R4](/img/24db0ec92d966c8b.webp)
 
-R2 使用[网桥 VLAN 过滤](/docs/bridging-and-switching#bridge-vlan-filtering)，该功能按 VLAN 转发帧，并在网桥中添加和移除 VLAN 标签。
+R2 使用[网桥 VLAN 过滤](../../bridging-and-switching.md#bridge-vlan-filtering)，该功能按 VLAN 转发帧，并在网桥中添加和移除 VLAN 标签。
 
 ### R1
 
@@ -73,7 +69,7 @@ add bridge=bridge1 tagged=ether2,wlan2 vlan-ids=222
 ```
 
 :::warning
-某些设备的交换芯片会以线速在以太网端口之间交换数据包。在部分设备上，网桥 VLAN 过滤会禁用[硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)，因此交换芯片不再交换这些数据包。无线接口不受影响，因为其流量从不会卸载到交换芯片。
+某些设备的交换芯片会以线速在以太网端口之间交换数据包。在部分设备上，网桥 VLAN 过滤会禁用[硬件卸载](../../bridging-and-switching.md#bridge-hardware-offloading)，因此交换芯片不再交换这些数据包。无线接口不受影响，因为其流量从不会卸载到交换芯片。
 :::
 
 :::tip
@@ -129,4 +125,4 @@ add address=192.168.2.4/24 interface=wlan1
 
 在 R4 上，以相同方式 Ping `192.168.2.1`。如果站点未连接，请在 R2 上检查 `/interface/wireless/registration-table/print` 以及该站点的安全配置文件。
 
-`vlan-mode` 和 `vlan-id` 设置参见 [`/interface/wireless` CLI 参考](/docs/wireless/abgn/docs/cli-reference/interface/wireless)。访问列表规则可将单个客户端放入另一个 VLAN；请参阅 [VLAN 标签覆盖](/docs/wireless/abgn/wireless-interface#vlan-tag-override)。
+`vlan-mode` 和 `vlan-id` 设置参见 [`/interface/wireless` CLI 参考](/docs/wireless/abgn/docs/cli-reference/interface/wireless)。访问列表规则可将单个客户端放入另一个 VLAN；请参阅 [VLAN 标签覆盖](./wireless-interface.md#vlan-tag-override)。

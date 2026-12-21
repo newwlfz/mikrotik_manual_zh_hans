@@ -2,11 +2,7 @@
 title: "CRS310-8G+2S+IN"
 slug: /crs310-8g-plus-2s-plus-in
 source: https://manual.mikrotik.com/hardware/crs310-8g-plus-2s-plus-in
-captured_at: '2026-12-21T07:33:13.116Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:38.427Z'
 ---
 
 ![CRS310-8G+2S+IN](/img/610602c12baf973a.jpg)
@@ -86,7 +82,7 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 要重置配置，请断开设备电源，按住 Reset 按钮，重新接通电源，并在 PWR LED 开始闪烁时松开按钮。
 - 要加载备份引导程序，请在接通电源前按住 Reset 按钮，3 秒后松开。

@@ -6,17 +6,13 @@ tags:
   - 'firewall'
   - 'packet-flow'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:45:58.131Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "防火墙"
 ---
 
 ![A local network behind a router with a firewall: authorized access to and from the internet passes, unauthorized access from the internet is stopped](/img/f4625aee0e2b1d17.webp)
 
-防火墙管理发往路由器、从路由器发出以及穿过路由器的数据流。它可以根据连接状态或无视连接状态来过滤数据包：[连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking)为防火墙提供每个连接的状态。结合网络地址转换（NAT），防火墙可防止对路由器后方网络以及路由器本身的未授权访问，并且能够过滤出站流量。
+防火墙管理发往路由器、从路由器发出以及穿过路由器的数据流。它可以根据连接状态或无视连接状态来过滤数据包：[连接跟踪](./connection-tracking.md)为防火墙提供每个连接的状态。结合网络地址转换（NAT），防火墙可防止对路由器后方网络以及路由器本身的未授权访问，并且能够过滤出站流量。
 
 每当网络互连时，外部人员就可能试图入侵你的网络，窃取、更改或破坏数据。防火墙可防止或降低连接其他网络所带来的安全风险。
 
@@ -39,23 +35,23 @@ RouterOS 防火墙可按以下方式对流量进行分类：
 
 防火墙包含四个表。在 IPv4 中，每个表都是 `/ip/firewall` 下的一个菜单；在 IPv6 中，则是 `/ipv6/firewall` 下的一个菜单：
 
-- [Filter](/docs/firewall-and-quality-of-service/firewall/filter) 根据策略接受或丢弃数据包。
-- [RAW](/docs/firewall-and-quality-of-service/firewall/raw) 在连接跟踪处理数据包之前将其丢弃或排除在连接跟踪之外，从而节省资源。
-- [Mangle](/docs/firewall-and-quality-of-service/firewall/mangle) 标记数据包、连接和路由决策，设置优先级并修改 IP 首部字段。
-- [NAT](/docs/firewall-and-quality-of-service/firewall/nat) 转换地址、重定向连接并转发端口。
+- [过滤器](./firewall/filter.md) 根据策略接受或丢弃数据包。
+- [RAW](./firewall/raw.md) 在连接跟踪处理数据包之前将其丢弃或排除在连接跟踪之外，从而节省资源。
+- [Mangle](./firewall/mangle.md) 标记数据包、连接和路由决策，设置优先级并修改 IP 首部字段。
+- [NAT](./firewall/nat.md) 转换地址、重定向连接并转发端口。
 
-[地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists) 保存地址组，所有表的规则都可以匹配这些地址组。[通用防火墙匹配条件和操作](/docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions) 介绍了各表的共同点：规则计数器以及匹配条件的顺序。
+[地址列表](./firewall/address-lists.md) 保存地址组，所有表的规则都可以匹配这些地址组。[通用防火墙匹配条件和操作](./firewall/common-firewall-matchers-and-actions.md) 介绍了各表的共同点：规则计数器以及匹配条件的顺序。
 
 ## Chains
 
-每个表规则按链分组。每个表都有预定义的链，这些链在 [数据包流程](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) 的固定点处理数据包：
+每个表规则按链分组。每个表都有预定义的链，这些链在 [数据包流程](./packet-flow-in-routeros.md) 的固定点处理数据包：
 
 - **raw**: `prerouting`, `output`.
 - **filter**: `input`, `forward`, `output`.
 - **mangle**: `prerouting`, `input`, `forward`, `output`, `postrouting`.
 - **nat**: `srcnat`, `dstnat`, `input`, `output`.
 
-路由器按照规则在链中的排列顺序从上到下依次匹配。当数据包匹配某条规则时，路由器执行该规则的动作，并且不再处理该链中的后续规则。例外情况是 `passthrough` 动作以及其他不会终止处理的动作，例如 filter 表中的 `fasttrack-connection` 和部分 [mangle](/docs/firewall-and-quality-of-service/firewall/mangle) 动作：执行这些动作后，路由器继续处理下一条规则。未匹配链中任何规则的数据包将被接受。
+路由器按照规则在链中的排列顺序从上到下依次匹配。当数据包匹配某条规则时，路由器执行该规则的动作，并且不再处理该链中的后续规则。例外情况是 `passthrough` 动作以及其他不会终止处理的动作，例如 filter 表中的 `fasttrack-connection` 和部分 [mangle](./firewall/mangle.md) 动作：执行这些动作后，路由器继续处理下一条规则。未匹配链中任何规则的数据包将被接受。
 
 ### 自定义链 {#chains-of-your-own}
 

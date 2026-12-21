@@ -8,14 +8,10 @@ tags:
   - 'queues'
   - 'bandwidth-control'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
-HTB (Hierarchical Token Bucket) 是一种用于速率限制和突发处理的有类队列规则。RouterOS 在[简单队列](/docs/firewall-and-quality-of-service/queues/simple-queue)和[队列树](/docs/firewall-and-quality-of-service/queues/queue-tree)中使用修改版的 HTB。本页介绍 RouterOS 所实现的 HTB：队列的令牌桶、两个速率限制、优先级，以及队列结构如何共享速率。
+HTB (Hierarchical Token Bucket) 是一种用于速率限制和突发处理的有类队列规则。RouterOS 在[简单队列](./simple-queue.md)和[队列树](./queue-tree.md)中使用修改版的 HTB。本页介绍 RouterOS 所实现的 HTB：队列的令牌桶、两个速率限制、优先级，以及队列结构如何共享速率。
 
 ## 队列如何传递数据包 {#how-a-queue-passes-packets}
 
@@ -41,8 +37,8 @@ HTB (Hierarchical Token Bucket) 是一种用于速率限制和突发处理的有
 
 数据包队列的大小、数据包加入队列的顺序以及数据包何时被丢弃，由以下因素决定：
 
-- 队列所使用的队列类型（`queue`）——参见 [队列类型](/docs/firewall-and-quality-of-service/queues/queue-types)
-- 该队列类型的队列大小——参见 [队列大小](/docs/firewall-and-quality-of-service/queues/queue-size)
+- 队列所使用的队列类型（`queue`）——参见 [队列类型](./queue-types.md)
+- 该队列类型的队列大小——参见 [队列大小](./queue-size.md)
 
 ### 令牌速率选择（图中黑色部分） {#token-rate-selection-black-part-of-the-diagram}
 
@@ -52,7 +48,7 @@ HTB (Hierarchical Token Bucket) 是一种用于速率限制和突发处理的有
 - `max-limit`：队列的最大数据速率。
 - `burst-limit`：突发激活时队列的最大数据速率。
 
-`burst-limit` 仅在突发处于允许状态时生效，详情请参阅 [Queue Burst](/docs/firewall-and-quality-of-service/queues/queue-burst)。
+`burst-limit` 仅在突发处于允许状态时生效，详情请参阅 [队列突发](./queue-burst.md)。
 
 当 `limit-at` 为最高值时，会发放额外令牌，以补偿所有未从父队列借用的令牌。
 
@@ -73,7 +69,7 @@ add chain=forward action=mark-packet new-packet-mark=pc1_traffic \
 ```
 
 :::note
-Mangle 规则不处理 [经 FastTrack 处理](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fasttrack) 的数据包，且默认配置会对已建立的连接进行 FastTrack。不要让队列需要限制的连接进入 FastTrack，详情请参阅 [数据包标记和 FastTrack](/docs/firewall-and-quality-of-service/queues/queue-tree#packet-marks-and-fasttrack)。这适用于本页所有示例。
+Mangle 规则不处理 [经 FastTrack 处理](../packet-flow-in-routeros.md#fasttrack) 的数据包，且默认配置会对已建立的连接进行 FastTrack。不要让队列需要限制的连接进入 FastTrack，详情请参阅 [数据包标记和 FastTrack](./queue-tree.md#packet-marks-and-fasttrack)。这适用于本页所有示例。
 :::
 
 ### 默认队列桶 {#default-queue-bucket}
@@ -108,7 +104,7 @@ set download,upload bucket-size=10
 
 当桶为空时，队列的速率会恢复到 10 Mbit/s。
 
-桶允许通过该队列的流量具有一定的突发性。其行为类似于 [burst](/docs/firewall-and-quality-of-service/queues/queue-burst) 功能，但突发速率没有上限。队列结构会施加此上限。
+桶允许通过该队列的流量具有一定的突发性。其行为类似于 [burst](./queue-burst.md) 功能，但突发速率没有上限。队列结构会施加此上限。
 
 ### 子队列桶较大、父队列桶较小 {#large-child-queue-bucket-small-parent-queue-bucket}
 
@@ -169,7 +165,7 @@ HTB 中的每个队列都有两个速率限制：
 
 - 任一子队列的最大速率小于或等于父队列的最大速率。
 
-  MIR(parent) ≥ MIR(child1) & MIR(parent) ≥ MIR(child2) & ... & MIR(parent) ≥ MIR(childN)
+  MIR（父级）≥ MIR（child1）且 MIR（父级）≥ MIR（child2）且 … 且 MIR（父级）≥ MIR（childN）
 
 ### Priority
 

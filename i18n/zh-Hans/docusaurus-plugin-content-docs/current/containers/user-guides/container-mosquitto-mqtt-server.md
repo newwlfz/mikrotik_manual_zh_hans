@@ -7,11 +7,7 @@ tags:
   - 'mqtt'
   - 'container'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-mosquitto-mqtt-server
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "Container - mosquitto MQTT 服务器"
 ---
 
@@ -21,13 +17,13 @@ sidebar_label: "Container - mosquitto MQTT 服务器"
 
 本指南说明如何在 Container 中运行 [eclipse-mosquitto](https://mosquitto.org/) MQTT 代理。MQTT 是一种轻量级的发布-订阅协议，属于 OASIS 和 ISO 标准，广泛用于 IoT 网络。典型设置包括发布者（发送消息的设备）、代理（接收消息并将其转发的服务器）和订阅者（接收其所订阅主题消息的设备）。
 
-RouterOS 本身即可通过 MQTT 进行[发布和订阅](/docs/internet-of-things/mqtt)；借助 Container，路由器还能运行代理。本指南利用这一点从路由器测试代理。
+RouterOS 本身即可通过 MQTT 进行[发布和订阅](../../internet-of-things/mqtt.md)；借助 Container，路由器还能运行代理。本指南利用这一点从路由器测试代理。
 
 镜像为 [Docker Hub 上的 eclipse-mosquitto](https://hub.docker.com/_/eclipse-mosquitto)。查看其[标签](https://hub.docker.com/_/eclipse-mosquitto/tags)，了解其支持的架构。
 
 ## 摘要 {#summary}
 
-请先阅读 [Container](/docs/containers) 指南，尤其是[免责声明](/docs/containers#disclaimer)和[要求](/docs/containers#requirements)：必须安装 `container` 软件包，并在 device-mode 中启用容器。
+请先阅读 [Container](../../containers.md) 指南，尤其是[免责声明](../../containers.md#disclaimer)和[要求](../../containers.md#requirements)：必须安装 `container` 软件包，并在 device-mode 中启用容器。
 
 本示例使用路由器自身的存储空间。mosquitto 镜像很小，因此具有 128 MB 存储空间的设备（例如 [RB1100AHx4](https://mikrotik.com/product/rb1100ahx4)）足以容纳它。
 
@@ -35,7 +31,7 @@ RouterOS 本身即可通过 MQTT 进行[发布和订阅](/docs/internet-of-thing
 
 本指南展示的是**非常基础**的配置。其他选项和设置请参阅 [mosquitto 文档](https://mosquitto.org/documentation/)。在生产环境中使用代理之前，请**加固其安全性**：
 
-- 使用[防火墙](/docs/cli-reference/ip/firewall/filter)，仅允许受信任地址访问容器。
+- 使用[防火墙](../../cli-reference/ip/firewall/filter.md)，仅允许受信任地址访问容器。
 - 为代理配置强密码，并禁用匿名访问。
 - 如 SSL MQTT 章节所示，使用基于 TLS 的 MQTT。
 :::
@@ -77,7 +73,7 @@ broker 从 `/mosquitto/config/mosquitto.conf` 读取其配置。请挂载整个�
 
 ### Image
 
-本示例从 Docker Hub 下载镜像（请参阅 [Registry](/docs/containers#registry)）；也可以从 [.tar](/docs/containers#option-b-import-image-from-pc) 文件导入。请设置解压所下载镜像的目录：
+本示例从 Docker Hub 下载镜像（见 [Registry](../../containers.md#registry)）；也可以从 [.tar](../../containers.md#option-b-import-image-from-pc) 文件导入。设置下载镜像的解压目录：
 
 ```routeros
 /container/config/set tmpdir=pull
@@ -99,7 +95,7 @@ RouterOS 下载并解压镜像。使用 `/container/print` 检查进度；解压
 /container/start [find where name=mosquitto]
 ```
 
-首次启动时，RouterOS 会创建 `mosquitto_mounted` 文件夹，并将镜像默认的 `mosquitto.conf` 复制到其中。启用 Container 日志后，[日志](/docs/diagnostics-monitoring-and-troubleshooting/log) 会显示 broker 的启动信息（`/log/print where topics~"container"`，部分行已省略）：
+首次启动时，RouterOS 会创建 `mosquitto_mounted` 文件夹，并将镜像默认的 `mosquitto.conf` 复制到其中。启用 Container 日志后，[日志](../../diagnostics-monitoring-and-troubleshooting/log.md) 会显示 broker 的启动信息（`/log/print where topics~"container"`，部分行已省略）：
 
 ```text
  2026-11-23 14:49:51 container,info,debug mosquitto: 1795445391: mosquitto version 2.1.4 starting
@@ -115,7 +111,7 @@ RouterOS 下载并解压镜像。使用 `/container/print` 检查进度；解压
 
 ### Mosquitto 配置文件 {#mosquitto-configuration-file}
 
-配置文件位于挂载文件夹 `mosquitto_mounted/mosquitto.conf` 中。使用 SFTP 或 FTP 将其下载（必须启用 SSH 或 FTP [服务](/docs/system-information-and-utilities/services)），编辑后再上传回去。
+配置文件位于挂载文件夹 `mosquitto_mounted/mosquitto.conf` 中。使用 SFTP 或 FTP 将其下载（必须启用 SSH 或 FTP [服务](../../system-information-and-utilities/services.md)），编辑后再上传回去。
 
 :::warning
 
@@ -154,7 +150,7 @@ sftp> exit
 
 ## MQTT 发布和订阅 {#mqtt-publish-and-subscribe}
 
-要测试路由器上的代理，请使用 RouterOS 的 [MQTT](/docs/internet-of-things/mqtt) 客户端。它需要 `iot` 软件包。
+要测试路由器上的代理，请使用 RouterOS 的 [MQTT](../../internet-of-things/mqtt.md) 客户端。它需要 `iot` 软件包。
 
 添加代理：
 
@@ -195,7 +191,7 @@ Container 日志显示路由器的连接：
 
 ## SSL MQTT
 
-在生产环境中使用不带 TLS 的 MQTT **不安全**：任何能够[捕获](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer)代理与其客户端之间流量的人都能读取凭据和消息。
+在生产环境中使用不带 TLS 的 MQTT **不安全**：任何能够[捕获](../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)代理与其客户端之间流量的人都能读取凭据和消息。
 
 第一步是创建证书。本示例使用简单的根 CA 设置，不使用客户端证书。请按照官方 [mosquitto-tls 指南](https://mosquitto.org/man/mosquitto-tls-7.html) 创建：
 
@@ -304,4 +300,4 @@ Container 日志显示 TLS 会话：
  2026-11-23 14:52:20 mqtt,error ssl failure [ssl: no trusted CA certificate found]
 ```
 
-本指南使用的命令请参阅 [`/container`](/docs/cli-reference/container)、[`/container/mounts`](/docs/cli-reference/container/mounts) 和 [`/container/config`](/docs/cli-reference/container/config)。
+本指南使用的命令请参阅 [`/container`](../../cli-reference/container.md)、[`/container/mounts`](../../cli-reference/container/mounts.md) 和 [`/container/config`](../../cli-reference/container/config.md)。

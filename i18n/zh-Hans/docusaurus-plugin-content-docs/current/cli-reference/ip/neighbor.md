@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/neighbor"
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/neighbor
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T10:49:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## ip/neighbor
 **类型：** 目录
 
-邻居列表显示二层广播域中所有已发现的邻居、每个邻居所连接的接口、其 IP 和 MAC 地址以及其他相关参数。通过 MNDP、CDP 和 LLDP 发现的邻居会一并显示在此处。如需查看通过 LLDP 发现的邻居的完整 LLDP 详情，请使用 [`/ip/neighbor/lldp`](/docs/cli-reference/ip/neighbor/lldp) 菜单。
+邻居列表显示二层广播域中所有已发现的邻居、每个邻居所连接的接口、其 IP 和 MAC 地址以及其他相关参数。通过 MNDP、CDP 和 LLDP 发现的邻居会一并显示在此处。如需查看通过 LLDP 发现的邻居的完整 LLDP 详情，请使用 [`/ip/neighbor/lldp`](./neighbor/lldp.md) 菜单。
 
 每个接口的邻居条目数量限制为（总 RAM 大小，以兆字节为单位）× 16，以避免内存耗尽。
 
@@ -41,7 +37,7 @@ translation_source: "llm"
 <ArgTableRow arg="identity" typ="string">Configured system identity of the discovered device.</ArgTableRow>
 <ArgTableRow arg="platform" typ="string">Name of the platform, e.g. "MikroTik", "cisco".</ArgTableRow>
 <ArgTableRow arg="version" typ="string">Version number of installed software on the remote device.</ArgTableRow>
-<ArgTableRow arg="unpack" typ="enum (none | simple | uncompress-headers | uncompress-all) { none:0x00, simple:0x01, uncompress-headers:0x03, uncompress-all:0x07 }">The [IP packing](/docs/system-information-and-utilities/ip-packing) unpacking setting that the neighbor announces. A router packs toward the neighbor only when it announces unpacking. `simple`, `uncompress-headers` and `uncompress-all` correspond to the `unpacking` values `simple`, `compress-headers` and `compress-all`.</ArgTableRow>
+<ArgTableRow arg="unpack" typ="enum (none | simple | uncompress-headers | uncompress-all) { none:0x00, simple:0x01, uncompress-headers:0x03, uncompress-all:0x07 }">The [IP 打包](../../system-information-and-utilities/ip-packing.md) unpacking setting that the neighbor announces. A router packs toward the neighbor only when it announces unpacking. `simple`, `uncompress-headers` and `uncompress-all` correspond to the `unpacking` values `simple`, `compress-headers` and `compress-all`.</ArgTableRow>
 <ArgTableRow arg="age" typ="time">Time interval since the last discovery packet was received.</ArgTableRow>
 <ArgTableRow arg="uptime" typ="time">Uptime of the remote device. Shown only for devices with RouterOS installed.</ArgTableRow>
 <ArgTableRow arg="software-id" typ="string">RouterOS software ID on the remote device. Applies only to devices with RouterOS installed.</ArgTableRow>

@@ -7,11 +7,7 @@ tags:
   - 'routing'
   - 'policy-routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/policy-routing
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "策略路由"
 ---
 
@@ -27,7 +23,7 @@ RouterOS 为策略路由提供以下组件：
 
 路由器可以有多个路由表，每个路由表都有各自的路由，可指向同一目标但使用不同的网关。
 
-在 [`/routing/table`](/docs/cli-reference/routing/table) 菜单中查看和配置表。
+在 [`/routing/table`](../../cli-reference/routing/table.md) 菜单中查看和配置表。
 
 默认情况下，RouterOS 只有 **main** 路由表：
 
@@ -61,10 +57,10 @@ As 8.8.8.8/32   172.16.2.1  ip   myTable        1     30  10  172.16.2.1%ether2
 
 仅凭上述配置不会将任何流量发送到新表。RouterOS 提供两个选项：
 
-- Firewall Mangle 可对用于引导流量的条件进行更多控制，例如按连接或按数据包进行均衡。示例请参阅 [Firewall Marking](/docs/firewall-and-quality-of-service/firewall/mangle)。
+- Firewall Mangle 可对用于引导流量的条件进行更多控制，例如按连接或按数据包进行均衡。示例请参阅 [Firewall Marking](../../firewall-and-quality-of-service/firewall/mangle.md)。
 - 路由规则提供一组基本参数，可快速引导流量。本示例使用路由规则。
 
-不要同时使用这两种方法，除非确有需要。如果同时使用 mangle 和路由规则，在默认 [`policy-rules`](/docs/cli-reference/routing/settings) 顺序下 mangle 的优先级更高：被 mangle 规则标记为某个能够解析它的表的流量不会到达路由规则。该顺序可以[更改](/docs/user-guides/routing-and-networking-protocols/routing-decision#routing-table-lookup)。
+不要同时使用这两种方法，除非确有需要。如果同时使用 mangle 和路由规则，在默认 [`policy-rules`](../../cli-reference/routing/settings.md) 顺序下 mangle 的优先级更高：被 mangle 规则标记为某个能够解析它的表的流量不会到达路由规则。该顺序可以[更改](./routing-decision.md#routing-table-lookup)。
 
 :::warning
 路由表数量限制为 4096 个唯一表。
@@ -99,7 +95,7 @@ As 8.8.8.8/32   172.16.2.1  ip   myTable        1     30  10  172.16.2.1%ether2
 
 ## 示例：通过第二个 WAN 发送单个设备 {#example-send-one-device-through-a-second-wan}
 
-路由器有两条互联网连接：ether1 上的 WAN1，其默认路由来自 DHCP Client；ether2 上的 WAN2，网关为 10.20.0.1。LAN 192.168.88.0/24 中的所有设备都使用 WAN1，只有 192.168.88.50 例外，它必须使用 WAN2。为该设备分配固定地址，使规则能持续匹配它（请参阅[为设备分配固定地址](/docs/network-management/dhcp/server#give-a-device-a-fixed-address)）。
+路由器有两条互联网连接：ether1 上的 WAN1，其默认路由来自 DHCP Client；ether2 上的 WAN2，网关为 10.20.0.1。LAN 192.168.88.0/24 中的所有设备都使用 WAN1，只有 192.168.88.50 例外，它必须使用 WAN2。为该设备分配固定地址，使规则能持续匹配它（请参阅[为设备分配固定地址](../../network-management/dhcp/server.md#give-a-device-a-fixed-address)）。
 
 1. 创建包含经由 WAN2 的默认路由的路由表。使用 `check-gateway=ping` 时，网关停止应答后该路由会变为非活动状态：
 

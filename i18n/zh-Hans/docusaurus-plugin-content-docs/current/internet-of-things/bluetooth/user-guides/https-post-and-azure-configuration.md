@@ -3,11 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/https-post-and-azure-conf
 sidebar_position: 3
 title: "HTTPS post 与 Azure 配置"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "HTTPS post 与 Azure 配置"
 ---
 
@@ -15,9 +11,9 @@ sidebar_label: "HTTPS post 与 Azure 配置"
 
 本文将演示如何配置 [Azure](https://azure.microsoft.com/en-us) 和 RouterOS，以使用 HTTPS 协议发布数据。在此场景中，RouterOS 将充当网关，并将 BLEtag 广播的数据发布到云端（Azure）。
 
-在进行设置之前，需要先在 Azure 系统中创建账户。具体方法请参阅 [Azure 账户选项](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account?icid=azurefreeaccount)。
+在继续设置之前，需要在 Azure 系统中创建账户。具体方法请参阅 [Azure 账户选项](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account?icid=azurefreeaccount)。
 
-Azure 提供了许多不同的选项和服务，其中许多选项/服务都有价目表。详情请参阅 [Azure 定价](https://www.azure.cn/en-us/pricing/)。
+Azure 提供许多不同的选项和服务，其中许多选项和服务都有价目表。详情请参阅 [Azure 定价](https://www.azure.cn/en-us/pricing/)。
 
 ## Azure 配置 {#azure-configuration}
 
@@ -75,9 +71,9 @@ Azure 提供了许多不同的选项和服务，其中许多选项/服务都有�
 
 本指南使用 [KNOT](https://mikrotik.com/product/knot) 作为网关，并借助一个专为 KNOT 创建的脚本发布数据。在具体应用场景中，你可以使用任意 RouterOS 设备发送所需的数据。
 
-### 使用脚本进行 HTTPS POST {#https-post-with-a-script}
+### 使用脚本发送 HTTPS POST {#https-post-with-a-script}
 
-使用 [fetch 工具](/docs/system-information-and-utilities/fetch) 即可实现 HTTPS POST。为了将来自蓝牙标签（本例中为 TG-BT5-XX）的数据 POST 到 Azure，将使用脚本。脚本示例如下。
+使用 [fetch 工具](../../../system-information-and-utilities/fetch.md) 即可实现 HTTPS POST。为了将来自蓝牙标签（本例中为 TG-BT5-XX）的数据 POST 到 Azure，将使用脚本。脚本示例如下。
 
 以符号 `#` 开头的每一行都是说明性内容，用于描述将在该行下方配置的参数。请修改引号 `""` 内适用于你具体情况的参数。
 

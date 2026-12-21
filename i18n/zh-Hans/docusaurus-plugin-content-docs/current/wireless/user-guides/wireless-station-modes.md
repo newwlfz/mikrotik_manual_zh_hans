@@ -8,11 +8,7 @@ tags:
   - 'l2-bridging'
   - 'wireless-protocols'
 source: https://manual.mikrotik.com/docs/wireless/user-guides/wireless-station-modes
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "无线站点模式"
 ---
 

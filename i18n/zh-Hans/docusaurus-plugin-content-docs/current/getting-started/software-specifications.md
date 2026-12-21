@@ -6,15 +6,11 @@ tags:
   - 'firewall'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/getting-started/software-specifications
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:46:58.961Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "软件规格"
 ---
 
-本页列出 RouterOS 支持的内容：运行硬件、安装与配置方法，以及按领域划分的主要功能。部分功能取决于路由器的 CPU 架构，或需要额外软件包；详情请参阅[基于架构的功能支持](/docs/getting-started/software-specifications/feature-support-based-on-architecture)。
+本页列出 RouterOS 支持的内容：运行硬件、安装与配置方法，以及按领域划分的主要功能。部分功能取决于路由器的 CPU 架构，或需要额外软件包；详情请参阅[基于架构的功能支持](./software-specifications/feature-support-based-on-architecture.md)。
 
 ## 硬件支持 {#hardware-support}
 
@@ -27,7 +23,7 @@ sidebar_label: "软件规格"
 - 至少 64 MB 空间的 IDE、SATA、USB 或闪存存储。
 - Linux 内核支持的网络卡。
 
-有关 x86 安装的要求，请参阅 [x86 licensing](/docs/getting-started/routeros-licensing/x86)。
+有关 x86 安装的要求，请参阅 [x86 许可](./routeros-licensing/x86.md)。
 
 :::info
 NVMe 存储仅在 CHR、x86、TILE 和 MMIPS 架构上受支持。详情请查看各产品的宣传册或框图。
@@ -39,23 +35,23 @@ NVMe 存储仅在 CHR、x86、TILE 和 MMIPS 架构上受支持。详情请查�
 
 ## 安装 {#installation}
 
-- [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)：使用支持 PXE 或 EtherBoot 的网卡执行基于网络的完整安装。
-- [CHR](/docs/getting-started/installation-and-upgrade/install/chr-installation)：适用于虚拟机和云实例的 RouterOS。
-- [x86 安装](/docs/getting-started/installation-and-upgrade/install/x86-installation)：使用写入 CD 或 USB 驱动器的镜像进行安装。
+- [Netinstall](./installation-and-upgrade/netinstall.md)：使用支持 PXE 或 EtherBoot 的网卡执行基于网络的完整安装。
+- [CHR：安装](./installation-and-upgrade/install/chr-installation.md)：适用于虚拟机和云实例的 RouterOS。
+- [x86 安装](./installation-and-upgrade/install/x86-installation.md)：使用写入 CD 或 USB 驱动器的镜像进行安装。
 
 ## 配置 {#configuration}
 
 - 基于 MAC 的初始配置访问。
-- [WinBox](/docs/management-tools/winbox)：适用于 Windows、macOS 和 Linux 的图形界面配置工具。
-- [WebFig](/docs/management-tools/webfig)：基于 Web 的配置接口。
-- [MikroTik mobile app](/docs/management-tools/mikrotik-mobile-app)：适用于 Android 和 iOS 的配置工具。
+- [WinBox](../management-tools/winbox.md)：适用于 Windows、macOS 和 Linux 的图形界面配置工具。
+- [WebFig](../management-tools/webfig.md)：基于 Web 的配置接口。
+- [MikroTik 移动应用](../management-tools/mikrotik-mobile-app.md)：适用于 Android 和 iOS 的配置工具。
 - 集成脚本功能的命令行接口，可通过本地终端、串行控制台、Telnet 和 SSH 使用。
 - API：构建自己的配置和监控应用。
 
 ## Backup/Restore
 
-- 二进制配置[备份](/docs/getting-started/configuration-management/backup)：保存和加载。
-- 以人类可读的文本格式[导出和导入配置](/docs/getting-started/configuration-management#export-the-configuration)。
+- 二进制配置[备份](./configuration-management/backup.md)：保存和加载。
+- 以人类可读的文本格式[导出和导入配置](./configuration-management.md#export-the-configuration)。
 
 ## Firewall
 
@@ -91,17 +87,17 @@ NVMe 存储仅在 CHR、x86、TILE 和 MMIPS 架构上受支持。详情请查�
 
 ## VPN
 
-- [IPsec](/docs/virtual-private-networks/ipsec)：隧道和传输模式，证书或 PSK，AH 和 ESP 安全协议。
+- [IPsec](../virtual-private-networks/ipsec.md)：隧道和传输模式，证书或 PSK，AH 和 ESP 安全协议。
 - 支持 IKEv2。
 - 用于 IPsec 的 AES-NI 硬件加速。
-- 点对点隧道：[OpenVPN](/docs/virtual-private-networks/openvpn)、[PPTP](/docs/virtual-private-networks/pptp)、[PPPoE](/docs/virtual-private-networks/pppoe)、[L2TP](/docs/virtual-private-networks/l2tp)、[SSTP](/docs/virtual-private-networks/sstp)。
+- 点对点隧道：[OpenVPN](../virtual-private-networks/openvpn.md)、[PPTP](../virtual-private-networks/pptp.md)、[PPPoE](../virtual-private-networks/pppoe.md)、[L2TP](../virtual-private-networks/l2tp.md)、[SSTP](../virtual-private-networks/sstp.md)。
 - 高级 PPP 功能（MLPPP、BCP）。SSTP、PPP、PPTP、L2TP 和 PPPoE 支持 BCP。
-- 简单隧道（[IPIP](/docs/virtual-private-networks/ipip)、[EoIP](/docs/virtual-private-networks/eoip)），支持 IPv4 和 IPv6。
-- [6to4](/docs/virtual-private-networks/6to4) 隧道（通过 IPv4 网络传输 IPv6）。
+- 简单隧道（[IPIP](../virtual-private-networks/ipip.md)、[EoIP](../virtual-private-networks/eoip.md)），支持 IPv4 和 IPv6。
+- [6to4](../virtual-private-networks/6to4.md) 隧道（通过 IPv4 网络传输 IPv6）。
 - VLAN：支持 IEEE 802.1Q 虚拟 LAN 和 Q-in-Q。
 - 基于 MPLS 的 VPN。
-- [WireGuard](/docs/virtual-private-networks/wireguard)。
-- [ZeroTier](/docs/virtual-private-networks/zerotier)（ARM 和 ARM64 设备）。
+- [WireGuard](../virtual-private-networks/wireguard.md)。
+- [ZeroTier](../virtual-private-networks/zerotier.md)（ARM 和 ARM64 设备）。
 
 ## 无线 {#wireless}
 

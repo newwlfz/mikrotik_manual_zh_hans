@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/tool/bandwidth-server"
 title: "bandwidth-server"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/bandwidth-server
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T00:22:12.669Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## tool/bandwidth-server
 **类型：** 设置目录
 
-带宽测试服务器的设置，该服务器响应其他 RouterOS 设备使用 [`/tool/bandwidth-test`](/docs/cli-reference/tool/bandwidth-test) 和 [`/tool/speed-test`](/docs/cli-reference/tool/speed-test) 发起的测试。该服务器在 TCP 端口 2000 上监听（`/ip/service` 中的 `btest` 条目），并在从 `allocate-udp-ports-from` 起的 UDP 端口上发送和接收测试数据。正在运行的测试列在 [`session`](/docs/cli-reference/tool/bandwidth-server/session) 中。仅当 `bandwidth-test` 设备模式启用时，该服务器才工作（请参阅 [Device mode](/docs/cli-reference/system/device-mode)）。请参阅 [带宽测试](/docs/cli-reference/tool/bandwidth-test)。
+带宽测试服务器的设置，该服务器响应其他 RouterOS 设备使用 [`/tool/bandwidth-test`](./bandwidth-test.md) 和 [`/tool/speed-test`](./speed-test.md) 发起的测试。该服务器在 TCP 端口 2000 上监听（`/ip/service` 中的 `btest` 条目），并在从 `allocate-udp-ports-from` 起的 UDP 端口上发送和接收测试数据。正在运行的测试列在 [`session`](./bandwidth-server/session.md) 中。仅当 `bandwidth-test` 设备模式启用时，该服务器才工作（请参阅 [Device mode](../system/device-mode.md)）。请参阅 [带宽测试](./bandwidth-test.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Whether the server answers tests. Default: yes.</ArgTableRow>

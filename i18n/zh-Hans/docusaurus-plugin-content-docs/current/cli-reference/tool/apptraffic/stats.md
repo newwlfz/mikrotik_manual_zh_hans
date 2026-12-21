@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/tool/apptraffic/stats"
 title: "stats"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/apptraffic/stats
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T00:22:12.669Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

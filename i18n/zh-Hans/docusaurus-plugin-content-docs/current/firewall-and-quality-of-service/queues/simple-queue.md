@@ -8,11 +8,7 @@ tags:
   - 'simple-queue'
   - 'qos'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/simple-queue
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "简单队列"
 ---
 
@@ -47,8 +43,8 @@ disable [find action=fasttrack-connection]
 
 FastTrack 可加快转发速度，因此在未启用它的情况下，路由器处理相同流量需要更多处理器时间。还有另外两种方式：
 
-- 保留规则启用状态，仅将受队列限制的连接排除在 FastTrack 之外。示例请参阅 [FastTrack](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fasttrack)。
-- 使用以接口为父级的[队列树](/docs/firewall-and-quality-of-service/queues/queue-tree)，它同样会限制经 FastTrack 处理的流量。
+- 保留规则启用状态，仅将受队列限制的连接排除在 FastTrack 之外。示例请参阅 [FastTrack](../packet-flow-in-routeros.md#fasttrack)。
+- 使用以接口为父级的[队列树](./queue-tree.md)，它同样会限制经 FastTrack 处理的流量。
 
 ## 限制单个设备 {#limit-one-device}
 
@@ -88,7 +84,7 @@ Columns: NAME, TARGET, BYTES, TOTAL-BYTES
 
 目标也可以是接口，例如 `target=bridge`。此时该队列会限制此接口后面所有设备的流量。
 
-若要使用一个队列为网络中的每台设备分别设置限制，或在各设备之间平均分配速率，请使用 [PCQ](/docs/firewall-and-quality-of-service/queues/queue-types/pcq) 队列类型。
+若要使用一个队列为网络中的每台设备分别设置限制，或在各设备之间平均分配速率，请使用 [PCQ](./queue-types/pcq.md) 队列类型。
 
 ## 为单台设备设置不同的限制 {#give-one-device-a-different-limit}
 
@@ -139,7 +135,7 @@ Columns: NAME, TARGET, BYTES, TOTAL-BYTES
 2 others  192.168.88.0/24   211000/211000            0
 ```
 
-有关父队列和子队列之间 `limit-at`、`max-limit` 和 `priority` 的工作方式，请参阅 [HTB](/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket)。
+有关父队列和子队列之间 `limit-at`、`max-limit` 和 `priority` 的工作方式，请参阅 [HTB](./htb-hierarchical-token-bucket.md)。
 
 ## 在特定时间段限制 {#limit-at-certain-hours}
 
@@ -201,17 +197,17 @@ add name=lan target=192.168.88.0/24 total-max-limit=50M
 
 ## 更多属性 {#more-properties}
 
-- `queue` 选择上传和下载使用的[队列类型](/docs/firewall-and-quality-of-service/queues/queue-types)。新建的简单队列使用 `default-small`。
-- `burst-limit`、`burst-threshold` 和 `burst-time` 允许在短时间内使用更高的速率。详情请参阅[队列突发](/docs/firewall-and-quality-of-service/queues/queue-burst)。
-- `packet-marks` 将队列限制为带有指定数据包标记之一的数据包。请在 [mangle](/docs/firewall-and-quality-of-service/firewall/mangle) 的 `prerouting` 或 `forward` 链中标记数据包。
-- `priority` 和 `bucket-size` 控制子队列如何共享其父队列的速率。详情请参阅 [HTB](/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket)。
+- `queue` 选择上传和下载使用的[队列类型](./queue-types.md)。新建的简单队列使用 `default-small`。
+- `burst-limit`、`burst-threshold` 和 `burst-time` 允许在短时间内使用更高的速率。详情请参阅[队列突发](./queue-burst.md)。
+- `packet-marks` 将队列限制为带有指定数据包标记之一的数据包。请在 [mangle](../firewall/mangle.md) 的 `prerouting` 或 `forward` 链中标记数据包。
+- `priority` 和 `bucket-size` 控制子队列如何共享其父队列的速率。详情请参阅 [HTB](./htb-hierarchical-token-bucket.md)。
 
 :::note
-CAKE 队列类型在简单队列中缓冲的流量可能比在等效的队列树中更多。请在 CAKE 队列类型上设置 [`cake-memlimit`](/docs/firewall-and-quality-of-service/queues/queue-types/cake#memory-limit) 以限制其内存使用。
+CAKE 队列类型在简单队列中缓冲的流量可能比在等效的队列树中更多。请在 CAKE 队列类型上设置 [`cake-memlimit`](./queue-types/cake.md#memory-limit) 以限制其内存使用。
 :::
 
 ## 阅读更多 {#read-more}
 
-- [队列树](/docs/firewall-and-quality-of-service/queues/queue-tree) - 按数据包标记和按接口限制。
-- [队列类型](/docs/firewall-and-quality-of-service/queues/queue-types) - 队列算法及其示例。
-- [`/queue/simple` CLI 参考](/docs/cli-reference/queue/simple) - 所有属性。
+- [队列树](./queue-tree.md) - 按数据包标记和按接口限制。
+- [队列类型](./queue-types.md) - 队列算法及其示例。
+- [`/queue/simple` CLI 参考](../../cli-reference/queue/simple.md) - 所有属性。

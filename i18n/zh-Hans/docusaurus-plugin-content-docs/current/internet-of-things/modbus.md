@@ -3,11 +3,7 @@ sidebar_key: "internet-of-things/modbus"
 sidebar_position: 4
 title: "Modbus"
 source: https://manual.mikrotik.com/docs/internet-of-things/modbus
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 ## 简介 {#introduction}
@@ -50,7 +46,7 @@ KNOT 支持：
 
 ## 配置 {#configuration}
 
-**Sub-menu:** `/iot modbus`
+**子菜单：** `/iot modbus`
 
 将板卡连接到 Modbus 设备后，请检查“modbus”端口配置（如果所连接的 Modbus 设备期望其他值，可以更改 baud-rate）：
 

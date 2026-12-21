@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/sniffer/quick"
 sidebar_position: 5
 title: "quick"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer/quick
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:22:55.830Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## tool/sniffer/quick
 **类型：** 命令
 
-实时显示匹配的数据包，直到使用 <kbd>Q</kbd> 停止或达到 `duration` 指定的时长。过滤参数为 [`/tool/sniffer`](/docs/cli-reference/tool/sniffer/docs/cli-reference/tool/sniffer) 的 `filter-*` 设置（不带 `filter-` 前缀），`vlan-id` 对应 `filter-vlan`。未指定过滤参数时，应用已保存的过滤条件；指定过滤参数时，仅应用指定的过滤条件，已保存的设置不变。嗅探器正在运行时，`quick` 无法运行（`already running`）。`proplist` 用于选择列，例如 `proplist=interface,time,dir,src-address,dst-address,protocol,size`。详情请参阅 [数据包嗅探器](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer)。
+实时显示匹配的数据包，直到使用 <kbd>Q</kbd> 停止或达到 `duration` 指定的时长。过滤参数为 [`/tool/sniffer`](/docs/cli-reference/tool/sniffer/docs/cli-reference/tool/sniffer) 的 `filter-*` 设置（不带 `filter-` 前缀），`vlan-id` 对应 `filter-vlan`。未指定过滤参数时，应用已保存的过滤条件；指定过滤参数时，仅应用指定的过滤条件，已保存的设置不变。嗅探器正在运行时，`quick` 无法运行（`already running`）。`proplist` 用于选择列，例如 `proplist=interface,time,dir,src-address,dst-address,protocol,size`。详情请参阅 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="rows" typ="num">Maximum number of packets displayed in the output. Default: the `quick-rows` setting (20).</ArgTableRow>

@@ -7,11 +7,7 @@ tags:
   - 'configuration-profiles'
   - 'access-lists'
 source: https://manual.mikrotik.com/docs/wireless/wifi
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 `/interface/wifi` 菜单用于配置 **Wi-Fi 6 及更高版本**（802.11ax/be）设备的 Wi-Fi 接口、**Wi-Fi HaLow**（802.11ah）接口，以及运行 `wifi-qcom-ac` 驱动包的 Wi-Fi 5（802.11ac）设备的 Wi-Fi 接口。
@@ -26,27 +22,27 @@ translation_source: "llm"
 | `wifi-qcom` | Wi-Fi 6 / 6E (Qualcomm) | wAP ax, cAP ax, hAP ax³ |
 | `wifi-qcom-be` | Wi-Fi 7 (Qualcomm) | hAP be3 media |
 | `wifi-mediatek` | Wi-Fi 6 / 7 (MediaTek) | hAP ax S, hAP be lite |
-| `wifi-qcom-ac` | Wi-Fi 5 / 802.11ac (Qualcomm) | 请参阅 [Wi-Fi 5 (802.11ac)](/docs/wireless/wifi-ac) |
+| `wifi-qcom-ac` | Wi-Fi 5 / 802.11ac (Qualcomm) | 请参阅 [Wi-Fi 5 (802.11ac)](./wifi-ac.md) |
 
-标准通常编码在型号名称中：**ax** 表示 Wi-Fi 6，**be** 表示 Wi-Fi 7。对于 `wifi-qcom-ac` 设备，请参阅 [Wi-Fi 5 (802.11ac)](/docs/wireless/wifi-ac)，确认您的设备应使用此菜单还是旧版 `/interface/wireless` 菜单。
+标准通常编码在型号名称中：**ax** 表示 Wi-Fi 6，**be** 表示 Wi-Fi 7。对于 `wifi-qcom-ac` 设备，请参阅 [Wi-Fi 5 (802.11ac)](./wifi-ac.md)，确认您的设备应使用此菜单还是旧版 `/interface/wireless` 菜单。
 
-如果您的设备使用的是旧版 `/interface/wireless` 菜单，请参阅 [802.11 a/b/g/n](/docs/wireless/abgn)。
+如果您的设备使用的是旧版 `/interface/wireless` 菜单，请参阅 [802.11 a/b/g/n](./abgn.md)。
 :::
 
 ## 本节内容 {#in-this-section}
 
 任务指南：
 
-- [hAP be³ Media 入门](/docs/wireless/wifi/first-steps-hap-be3-media)：Wi-Fi 7 家庭路由器的默认配置以及如何自定义网络名称。
-- [配置独立接入点](/docs/wireless/wifi/configuring-standalone-access-point)：将家庭路由器配置为主路由器后方的接入点。
-- [配置中继器](/docs/wireless/wifi/configuring-repeater)：无需线缆即可扩展主路由器的 Wi-Fi。
-- [配置室外 CPE 到 AP 链路](/docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links)：接入点与客户端设备之间的长距离链路。
-- [使用 WiFi CAPsMAN 进行集中管理](/docs/wireless/wifi/capsman)：通过一台路由器配置多个接入点。
-- [在接入点之间引导客户端](/docs/wireless/wifi/configuring-steering)、[按设备设置的密码短语（PPSK）](/docs/wireless/wifi/configuring-ppsk) 和 [企业级 Wi-Fi 和 MAC 认证](/docs/wireless/wifi/configuring-enterprise-and-mac-authentication)。
-- [多链路操作（MLO）](/docs/wireless/wifi/multi-link-operation)、[配置 EasyMesh](/docs/wireless/wifi/configuring-easymesh) 和 [配置 MeshPoint](/docs/wireless/wifi/configuring-meshpoint)。
-- [互通（802.11u / Hotspot 2.0）](/docs/wireless/wifi/interworking-for-wifi6)。
+- [hAP be³ Media 入门](./wifi/first-steps-hap-be3-media.md)：Wi-Fi 7 家庭路由器的默认配置以及如何自定义网络名称。
+- [配置独立接入点](./wifi/configuring-standalone-access-point.md)：将家庭路由器配置为主路由器后方的接入点。
+- [配置中继器](./wifi/configuring-repeater.md)：无需线缆即可扩展主路由器的 Wi-Fi。
+- [配置室外 CPE 到 AP 链路](./wifi/configuring-outdoor-cpe-to-ap-links.md)：接入点与客户端设备之间的长距离链路。
+- [使用 WiFi CAPsMAN 进行集中管理](./wifi/capsman.md)：通过一台路由器配置多个接入点。
+- [在接入点之间引导客户端](./wifi/configuring-steering.md)、[按设备设置的密码短语（PPSK）](./wifi/configuring-ppsk.md) 和 [企业级 Wi-Fi 和 MAC 认证](./wifi/configuring-enterprise-and-mac-authentication.md)。
+- [多链路操作（MLO）](./wifi/multi-link-operation.md)、[配置 EasyMesh](./wifi/configuring-easymesh.md) 和 [配置 MeshPoint](./wifi/configuring-meshpoint.md)。
+- [互通（802.11u / Hotspot 2.0）](./wifi/interworking-for-wifi6.md)。
 
-每个参数均在 [/interface/wifi](/docs/wireless/wifi) 及其子菜单的 CLI 参考中说明。
+每个参数均在 [/interface/wifi](./wifi.md) 及其子菜单的 CLI 参考中说明。
 
 ## 设置接入点 {#set-up-an-access-point}
 
@@ -102,13 +98,13 @@ Columns: INTERFACE, SSID, MAC-ADDRESS, UPTIME, LAST-ACTIVITY, SIGNAL,
 
 | 配置文件 | 菜单 | 设置 |
 | :-- | :-- | :-- |
-| 配置 | [/interface/wifi/configuration](/docs/cli-reference/interface/wifi/configuration) | 模式、SSID、国家/地区、发射功率、天线链，以及其他配置文件 |
-| 安全 | [/interface/wifi/security](/docs/cli-reference/interface/wifi/security) | 认证类型、密码短语、EAP、管理帧保护、快速漫游（802.11r） |
-| 信道 | [/interface/wifi/channel](/docs/cli-reference/interface/wifi/channel) | 频段、频率、信道宽度、DFS |
-| 数据路径 | [/interface/wifi/datapath](/docs/cli-reference/interface/wifi/datapath) | 网桥、VLAN ID、客户端隔离 |
-| AAA | [/interface/wifi/aaa](/docs/cli-reference/interface/wifi/aaa) | 用于 MAC 认证和计费的 RADIUS 属性 |
-| 引导 | [/interface/wifi/steering](/docs/cli-reference/interface/wifi/steering) | 802.11k 邻居报告和 802.11v BSS 转换请求 |
-| 互通 | [/interface/wifi/interworking](/docs/cli-reference/interface/wifi/interworking) | 802.11u 和 Hotspot 2.0 信息 |
+| 配置 | [/interface/wifi/configuration](../cli-reference/interface/wifi/configuration.md) | 模式、SSID、国家/地区、发射功率、天线链，以及其他配置文件 |
+| 安全 | [/interface/wifi/security](../cli-reference/interface/wifi/security.md) | 认证类型、密码短语、EAP、管理帧保护、快速漫游（802.11r） |
+| 信道 | [/interface/wifi/channel](../cli-reference/interface/wifi/channel.md) | 频段、频率、信道宽度、DFS |
+| 数据路径 | [/interface/wifi/datapath](../cli-reference/interface/wifi/datapath.md) | 网桥、VLAN ID、客户端隔离 |
+| AAA | [/interface/wifi/aaa](../cli-reference/interface/wifi/aaa.md) | 用于 MAC 认证和计费的 RADIUS 属性 |
+| 引导 | [/interface/wifi/steering](../cli-reference/interface/wifi/steering.md) | 802.11k 邻居报告和 802.11v BSS 转换请求 |
+| 互通 | [/interface/wifi/interworking](../cli-reference/interface/wifi/interworking.md) | 802.11u 和 Hotspot 2.0 信息 |
 
 配置类配置文件可以使用其他配置文件，也可以直接包含它们的参数，例如 `security.passphrase`。因此，同一个参数可以在多个位置取值。RouterOS 按以下顺序使用找到的第一个值：
 
@@ -196,7 +192,7 @@ add ssid=MikroTik security.authentication-types=wpa2-psk,wpa3-psk \
 add configuration.country=Latvia
 ```
 
-在 hAP be³ Media 上，这会为每个射频生成一个接口，并生成一个 MLD 接口，将它们组合在一起以用于 [多链路操作](/docs/wireless/wifi/multi-link-operation)。这些接口是动态的（标志 `D`）：
+在 hAP be³ Media 上，这会为每个射频生成一个接口，并生成一个 MLD 接口，将它们组合在一起以用于 [多链路操作](./wifi/multi-link-operation.md)。这些接口是动态的（标志 `D`）：
 
 ```ros
 /interface/wifi/print
@@ -320,7 +316,7 @@ RouterOS 会持续根据已接受连接所匹配规则中的时间、星期和�
 
 ### MAC 地址认证 {#mac-address-authentication}
 
-`query-radius` 操作在客户端连接时发送 RADIUS Access-Request，并将客户端的 MAC 地址用作用户名。如果服务器返回 Access-Accept，客户端将继续使用接口所采用的认证方式（passphrase 或 EAP）。有关使用 User Manager 进行测试的配置，请参阅[Enterprise Wi-Fi 和 MAC 认证](/docs/wireless/wifi/configuring-enterprise-and-mac-authentication)。
+`query-radius` 操作在客户端连接时发送 RADIUS Access-Request，并将客户端的 MAC 地址用作用户名。如果服务器返回 Access-Accept，客户端将继续使用接口所采用的认证方式（passphrase 或 EAP）。有关使用 User Manager 进行测试的配置，请参阅[Enterprise Wi-Fi 和 MAC 认证](./wifi/configuring-enterprise-and-mac-authentication.md)。
 
 ### 允许访客在附近且处于办公时间时接入 {#accept-guests-nearby-and-in-office-hours}
 
@@ -356,7 +352,7 @@ add mac-address=02:00:00:00:30:01 interface=wifi1 \
     passphrase="passphrase for one device" action=accept
 ```
 
-对于使用各自独立密码短语的众多设备，请使用 [PPSK](/docs/wireless/wifi/configuring-ppsk)。
+对于使用各自独立密码短语的众多设备，请使用 [PPSK](./wifi/configuring-ppsk.md)。
 
 ### 仅允许列表中的设备 {#allow-only-listed-devices}
 
@@ -473,7 +469,7 @@ remove [find mac-address=02:01:02:03:04:05]
 
 ![Spectral scan output for wifi1 from 5180 to 5805 MHz with magnitude, peak and a text graph per frequency](/img/cb53652d1a12ce6b.png)
 
-每一行是频谱图的一个桶：频率、以 dBm 为单位的幅度、峰值和一个条形。条形使用 `:` 字符显示功率，使用 `.` 字符显示平均峰值保持。诸如 `range`、`data`（`avg`、`min` 或 `max`）和 `peak-mode` 等参数位于 [频谱扫描 CLI 参考](/docs/wireless/abgn/spectral-scan) 中。`min` 有助于查找存在恒定信号的频率，`max` 显示该区间内最强的信号。
+每一行是频谱图的一个桶：频率、以 dBm 为单位的幅度、峰值和一个条形。条形使用 `:` 字符显示功率，使用 `.` 字符显示平均峰值保持。诸如 `range`、`data`（`avg`、`min` 或 `max`）和 `peak-mode` 等参数位于 [频谱扫描 CLI 参考](./abgn/spectral-scan.md) 中。`min` 有助于查找存在恒定信号的频率，`max` 显示该区间内最强的信号。
 
 使用 `show-interference=yes` 时，扫描会对干扰进行分类：
 
@@ -571,15 +567,15 @@ Flags: L - LOCAL
 
 ## WiFi CAPsMAN
 
-CAPsMAN（受控接入点系统管理器）可通过一台路由器配置多个接入点。请参阅 [WiFi CAPsMAN](/docs/wireless/wifi/capsman)。
+CAPsMAN（受控接入点系统管理器）可通过一台路由器配置多个接入点。请参阅 [WiFi CAPsMAN](./wifi/capsman.md)。
 
 ## WiFi EasyMesh
 
-EasyMesh 是 Wi-Fi Alliance 制定的标准，用于由多个接入点组成的网络，其中控制器管理代理，包括其他厂商的认证设备。请参阅[配置 EasyMesh](/docs/wireless/wifi/configuring-easymesh)。
+EasyMesh 是 Wi-Fi Alliance 制定的标准，用于由多个接入点组成的网络，其中控制器管理代理，包括其他厂商的认证设备。请参阅[配置 EasyMesh](./wifi/configuring-easymesh.md)。
 
 ## WiFi MeshPoint
 
-MeshPoint 是 IEEE 802.11s 二层网状网络。它可在 `wifi-qcom-be` 和 `wifi-mediatek` 上运行，无法在 `wifi-qcom` 或 `wifi-qcom-ac` 上运行。请参阅[配置 MeshPoint](/docs/wireless/wifi/configuring-meshpoint)。
+MeshPoint 是 IEEE 802.11s 二层网状网络。它可在 `wifi-qcom-be` 和 `wifi-mediatek` 上运行，无法在 `wifi-qcom` 或 `wifi-qcom-ac` 上运行。请参阅[配置 MeshPoint](./wifi/configuring-meshpoint.md)。
 
 ## 替换 'wireless' 软件包 {#replacing-wireless-package}
 

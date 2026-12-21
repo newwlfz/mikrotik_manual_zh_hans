@@ -7,15 +7,11 @@ tags:
   - 'nfs'
   - 'storage'
 source: https://manual.mikrotik.com/docs/storage/nfs
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:15:06.164Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 :::info
-该功能需要 `rose-storage` 软件包；详情请参阅 [Storage](/docs/storage)。
+该功能需要 `rose-storage` 软件包；详情请参阅 [存储](../storage.md)。
 :::
 
 NFS 通过网络共享路由器的磁盘，并将其他设备的 NFS 共享挂载为磁盘。RouterOS NFS 服务器仅支持 NFS 版本 4；使用版本 3 的客户端无法挂载。

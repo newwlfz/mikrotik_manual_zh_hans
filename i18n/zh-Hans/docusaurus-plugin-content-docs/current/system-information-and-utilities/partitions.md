@@ -7,93 +7,84 @@ tags:
   - 'partitions'
   - 'storage'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/partitions
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "分区"
 ---
 
-支持分区的设备为使用 NAND flash 的 ARM、ARM64、MIPS、TILE 和 PowerPC RouterBOARD 设备。
+NAND 闪存分区支持 ARM、ARM64、MIPS、TILE 和 PowerPC 架构的 RouterBOARD 设备。
 
-RouterOS 允许对 NAND flash 重新分区，从而实现：
+RouterOS 可以将 NAND 闪存划分为多个分区。这为您提供：
 
-- 在每个分区上安装独立的 RouterOS。
-- 指定主分区和备用分区。
+- 每个分区上独立的 RouterOS 安装。
+- 每个分区都有一个用于启动的活动分区和一个备用分区。
 
-如果某个分区启动失败（例如升级失败、配置问题或软件错误），则会自动从下一个分区启动，从而提供故障回退。该功能相当于一种交互式备份，可以保留一份经验证可正常工作的安装，仅在辅助分区上执行升级。
-
-确认新配置稳定后，可使用 “Save Config To” 功能将其复制到其他分区。
+如果某个分区启动失败（原因可能是升级失败、配置问题或软件错误），路由器将改为启动下一个分区。可将其用作可启动的备份：在一个分区上保留经过验证且可正常工作的安装，仅升级另一个分区。当新配置稳定后，使用 `save-config-to` 将其复制到其他分区。
 
 :::warning
-对 NAND 重新分区需要最新版本的 bootloader
+
+重新分区 NAND 需要最新的 bootloader 版本。
 :::
 
-## 要求和限制 {#requirements-and-limits}
-
-- 从 RouterOS 7.20beta2 开始，重新分区的最小存储大小为 128 MiB。
-- 重新分区时 RouterOS 分区的最小大小：60 MiB。
-- 允许的最大分区数为 8。
-
-对于本应隐藏 Partitions 菜单、但此前已重新分区的设备：
-
-- 可以将其重新分区为单一分区。
-
-- 重启后，Partitions 菜单将被隐藏。
-
-## 示例 {#example}
-
-对于具有 128 MiB NAND 且此前使用 4\*32 MiB 分区的设备，如果 RouterOS 可容纳在 32 MiB 以内，则从 RouterOS 7.20beta2 开始，升级后的行为如下：
-
-- 将继续使用全部 4 个分区，并保留完整的分区选项，与重新分区前相同。
-- 如果重新分区，唯一可用的选项将是 1\*128 MiB 或 2\*64 MiB 分区，完整的分区功能仍然可用。
+## 检查分区 {#check-the-partitions}
 
 ```ros
-[admin@MikroTik] > /partitions/print
+[admin@MikroTik] > /partitions/print proplist=name,fallback-to,size
 Flags: A - ACTIVE; R - RUNNING
-Columns: NAME, FALLBACK-TO, VERSION, SIZE
-# NAME FALL VERSION SIZE 
-0 AR part0  next         RouterOS v7.18.2 2025-03-11 11:59:04  128MiB
+Columns: NAME, FALLBACK-TO, SIZE
+#    NAME   FALLBACK-TO  SIZE  
+0 AR part0  next         128MiB
 ```
 
-:::warning
-从 RouterOS 7.17 版本开始，要使用分区，需更新 [device-mode](/docs/system-information-and-utilities/device-mode)。
-:::
+`A` 标志标记活动分区，即路由器启动时所用的分区。`R` 标志标记路由器当前运行所在的分区。该路由器只有一个分区 `part0`，占用全部 128 MiB 存储空间。直接执行 `print` 也会显示每个分区上安装的 RouterOS 版本。
 
-## 在 WinBox 中检查分区 {#inspect-partitions-in-winbox}
+在不支持分区的设备（例如 CHR）上，不存在 `/partitions` 菜单。查看列表不会更改任何内容，即使 [设备模式](./device-mode.md) 中的 `partitions` 设置处于关闭状态也是如此。
+
+### 在 WinBox 中检查分区 {#check-the-partitions-in-winbox}
 
 在左侧菜单中打开 **Partition**：
 
-1. 在列表中检查分区名称、**Fallback To** 和已安装的 RouterOS 版本。`A` 标志表示活动启动分区，`R` 标志表示正在运行的分区。截图显示了一个分区 `part0`，它同时带有这两个标志。
-2. 右侧面板包含 **Repartition**、**Copy To**、**Save Config To** 和 **Restore Config From**。这些操作会更改存储或配置；请根据命令说明选择要执行的操作。
+1. 在列表中检查分区名称、**Fallback To** 以及已安装的 RouterOS 版本。`A` 标志标识活动启动分区，`R` 标识当前运行的分区。截图中显示了一个分区 `part0`，同时带有这两个标志。
+2. 右侧面板包含 **Repartition**、**Copy To**、**Save Config To** 和 **Restore Config From**。这些操作会更改存储或配置：在选择其中一项之前，请阅读下一节中对它们的说明。
 
 ![WinBox Partition overview with partition details and available actions](/img/1ae61fb9deda8d20.webp)
 
-查看列表不会对路由器重新分区。**Repartition** 会重新格式化存储并重启设备，而 **Copy To** 会替换其目标位置的内容。在计划更改分区之前，请检查硬件支持和设备模式。
+查看列表不会对路由器重新分区。**Repartition** 会重新格式化存储并重启设备，而 **Copy To** 会替换目标位置的内容。在规划分区更改之前，请检查硬件支持和设备模式。
 
-## 命令 {#commands}
+## 更改分区 {#change-the-partitions}
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **activate** (*partition*) | 将另一个分区指定为活动分区。仅当设备模式中启用了“partitions”设置时，该选项才可用（自 RouterOS 7.17 起）。 |
-| **repartition** (*integer*) | 将重启路由器并重新格式化 NAND，只保留活动分区。 |
-| **copy-to** (*partition*) | 将**运行中**的操作系统及其配置克隆到指定分区。该分区上先前存储的数据将被擦除。 |
-| **save-config-to** (*partition*) | 将 **running-config** 克隆到指定分区。其他内容保持不变。 |
-| **restore-config-from** (*partition*) | 将配置从指定分区复制到**运行中**分区。 |
+:::warning
 
-## 属性 {#properties}
+要使用分区，请将[设备模式](./device-mode.md)更新为启用 `partitions`。更改设备模式需要物理接触路由器。禁用 `partitions` 时，路由器不允许更改分区数量，但如果无法启动，它仍可从其他分区启动。
+:::
 
-| 属性 | 描述 |
-| :-- | :-- |
-| **name**（*string*；默认值：） | 分区的名称 |
-| **fallback-to**（*etherboot \| next \| partition-name*；默认值：**next**） | 活动分区启动失败时的处理方式：<ul><li><strong>etherboot</strong> - 切换到 etherboot</li><li><strong>next</strong> - 尝试下一个分区</li><li>回退到指定的分区</li></ul> |
+`/partitions` 命令：
 
-### Read-only
+- `repartition` - 重启路由器，并将 NAND 重新格式化为指定数量的分区（1 到 8 个），仅保留活动分区。
+- `activate` - 将另一个分区设为活动分区，路由器将从该分区启动。仅当设备模式中启用 `partitions` 时，此命令可用。
+- `copy-to` - 将正在运行的 RouterOS 及其配置复制到指定分区。该分区之前存储的数据将被删除。
+- `save-config-to` - 将正在运行的配置复制到指定分区。该分区上的其他所有内容保持不变。
+- `restore-config-from` - 将指定分区中的配置复制到正在运行的分区。
 
-| 属性 | 描述 |
-| :-- | :-- |
-| **active**（*yes \| no*） | 分区处于活动状态 |
-| **running**（*yes \| no*） | 当前正在运行的分区 |
-| **size**（*integer[MiB]*） | 分区大小 |
-| **version**（*string*） | 该分区上安装的当前 RouterOS 版本 |
+使用 `fallback-to` 设置分区启动失败时的行为。设置为 `next`（默认）时，路由器尝试下一个分区。设置为 `etherboot` 时，切换到 Etherboot。设置为分区名称时，从该分区启动。全部设置请参阅 [`/partitions` CLI 参考](./partitions.md)。
+
+## 前提条件与限制 {#prerequisites-and-limits}
+
+- 重新分区前，设备需要至少 128 MiB 的存储空间。
+- 重新分区时，每个 RouterOS 分区必须至少有 60 MiB。
+- 一台设备最多可有 8 个分区。
+
+对于本应隐藏 Partitions 菜单、但此前已重新分区的设备：
+
+- 仍可将这些设备重新分区为单个分区。
+- 下次重启后，Partitions 菜单将被隐藏。
+
+### 示例：具有四个分区的 128 MiB 设备 {#example-a-128-mib-device-with-four-partitions}
+
+此前已拆分为四个 32 MiB 分区、且 RouterOS 可容纳于 32 MiB 的 128 MiB NAND 设备：
+
+- 与之前一样，继续使用全部四个分区，所有分区功能均可用。
+- 重新分区时，只能选择单个 128 MiB 分区或两个 64 MiB 分区。所有分区功能仍然可用。

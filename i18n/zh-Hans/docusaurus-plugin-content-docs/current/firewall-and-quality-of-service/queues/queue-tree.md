@@ -8,11 +8,7 @@ tags:
   - 'queue-tree'
   - 'qos'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-tree
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "队列树"
 ---
 
@@ -23,7 +19,7 @@ sidebar_label: "队列树"
 - `parent` 指定队列的挂载位置。以接口为父级时，队列限制经该接口离开路由器的流量。使用 `parent=global` 时，队列限制所有方向上已标记的流量。以另一个队列为父级时，该队列是那个队列的子队列。
 - `packet-mark` 用于选择数据包。`no-mark` 选择没有数据包标记的数据包。含有子队列的队列无需数据包标记：它获取其子队列的流量。既没有子队列也没有数据包标记的队列不会获得流量。
 
-数据包标记来自 [mangle](/docs/firewall-and-quality-of-service/firewall/mangle) 规则。队列树没有顺序：每个数据包都会进入与其数据包标记对应的队列。
+数据包标记来自 [mangle](../firewall/mangle.md) 规则。队列树没有顺序：每个数据包都会进入与其数据包标记对应的队列。
 
 ## 限制 Internet 连接 {#limit-an-internet-connection}
 
@@ -35,7 +31,7 @@ add name=upload parent=ether1 packet-mark=no-mark max-limit=20M
 add name=download parent=bridge packet-mark=no-mark max-limit=100M
 ```
 
-`download` 队列限制所有通过 `bridge` 离开的数据包，也包括路由器自身发送到 LAN 的数据包。它不会限制网桥在其自身端口之间转发的流量。
+`download` 队列限制所有经 `bridge` 发出的数据包，也包括路由器自身发往 LAN 的数据包。它不限制网桥在其自身端口之间转发的流量。
 
 确认两个队列都在统计流量：
 
@@ -47,7 +43,7 @@ add name=download parent=bridge packet-mark=no-mark max-limit=100M
    queued-bytes=0 queued-packets=0 bytes=200814 packets=199 dropped=0
 ```
 
-要在连接满载时保持低延迟，请为两个队列都添加队列类型，例如 [FQ-CoDel](/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel) 或 [CAKE](/docs/firewall-and-quality-of-service/queues/queue-types/cake)。
+要在连接满载时保持低延迟，请为两个队列都添加队列类型，例如 [CoDel 和 FQ-CoDel](./queue-types/codel-fq-codel.md) 或 [CAKE](./queue-types/cake.md)。
 
 ## 数据包标记和 FastTrack {#packet-marks-and-fasttrack}
 
@@ -98,7 +94,7 @@ add name=upload-other parent=upload packet-mark=no-mark priority=8 \
    dropped=0
 ```
 
-关于 `limit-at`、`max-limit` 和 `priority` 在父队列与子队列之间的工作方式，请参阅 [HTB](/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket)。
+有关父队列和子队列之间 `limit-at`、`max-limit` 和 `priority` 的工作方式，请参阅 [HTB](./htb-hierarchical-token-bucket.md)。
 
 ## 双向限制已标记流量 {#limit-marked-traffic-in-both-directions}
 
@@ -138,15 +134,15 @@ add name=limited-down parent=global packet-mark=limited-down \
 
 ## 更多属性 {#more-properties}
 
-- `queue` 用于选择[队列类型](/docs/firewall-and-quality-of-service/queues/queue-types)。新队列使用 `default-small`。
-- `burst-limit`、`burst-threshold` 和 `burst-time` 允许在短时间内使用更高的速率。请参阅[队列突发](/docs/firewall-and-quality-of-service/queues/queue-burst)。
-- `bucket-size` 控制队列在空闲一段时间后，单次突发可发送的流量。请参阅 [HTB](/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket)。
+- `queue` 用于选择[队列类型](./queue-types.md)。新队列使用 `default-small`。
+- `burst-limit`、`burst-threshold` 和 `burst-time` 允许在短时间内使用更高的速率。请参阅[队列突发](./queue-burst.md)。
+- `bucket-size` 控制队列在空闲一段时间后，单次突发可发送的流量。请参阅 [HTB](./htb-hierarchical-token-bucket.md)。
 
 当队列树的父级为接口时，`/queue/interface` 会将该接口的活动队列显示为 `queue-tree`。
 
 ## 阅读更多 {#read-more}
 
-- [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue)：按地址、网络或接口进行限制，无需数据包标记。
-- [Queue types](/docs/firewall-and-quality-of-service/queues/queue-types)：队列算法及其示例。
-- [Packet flow](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)：队列在数据包路径中的位置。
-- [`/queue/tree` CLI reference](/docs/cli-reference/queue/tree)：所有属性。
+- [简单队列](./simple-queue.md)：按地址、网络或接口进行限制，无需数据包标记。
+- [队列类型](./queue-types.md)：队列算法及其示例。
+- [RouterOS 中的数据包流程](../packet-flow-in-routeros.md)：队列在数据包路径中的位置。
+- [`/queue/tree` CLI reference](../../cli-reference/queue/tree.md)：所有属性。

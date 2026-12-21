@@ -8,11 +8,7 @@ tags:
   - 'debug-logs'
   - 'station-mode'
 source: https://manual.mikrotik.com/docs/wireless/abgn/wireless-troubleshooting
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "无线故障排查"
 ---
 
@@ -300,7 +296,7 @@ nstreme 协议支持 ARQ 方法。常规 802.11 标准不包含 ARQ：损坏帧�
 
 **能否仅使用一个无线接口来实现无线中继？**
 
-是。`setup-repeater` 命令将接口作为 station 连接到接入点，并在同一 radio 上添加具有相同 SSID 的虚拟 AP；详情请参阅 [Repeater](/docs/wireless/abgn/wireless-interface#repeater)。在处于 `ap-bridge` 模式的接口上使用 WDS 是另一种方式。
+是。`setup-repeater` 命令将接口作为 station 连接到接入点，并在同一 radio 上添加具有相同 SSID 的虚拟 AP；详情请参阅 [Repeater](./wireless-interface.md#repeater)。在处于 `ap-bridge` 模式的接口上使用 WDS 是另一种方式。
 
 **Nv2 无线链路经常断开。**
 

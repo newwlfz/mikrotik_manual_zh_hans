@@ -7,25 +7,21 @@ tags:
   - 'pptp'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pptp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
-PPTP（Point-to-Point Tunneling Protocol）是一种传统 VPN 协议，用于在客户端与服务器之间承载 PPP 会话。RouterOS 可充当任一端：[`/interface/pptp-client`](/docs/cli-reference/interface/pptp-client) 连接到远程服务器，[`/interface/pptp-server`](/docs/cli-reference/interface/pptp-server) 接受客户端连接。PPTP 内置于 Windows 和许多较旧的设备中，因此在以兼容性为主要需求的场景中仍在使用。
+PPTP（Point-to-Point Tunneling Protocol）是一种传统 VPN 协议，用于在客户端与服务器之间承载 PPP 会话。RouterOS 可充当任一端：[`/interface/pptp-client`](../cli-reference/interface/pptp-client.md) 连接到远程服务器，[`/interface/pptp-server`](../cli-reference/interface/pptp-server.md) 接受客户端连接。PPTP 内置于 Windows 和许多较旧的设备中，因此在以兼容性为主要需求的场景中仍在使用。
 
 :::warning
-PPTP 不安全。其身份验证和加密机制按当前标准较为薄弱，各实现也存在历史漏洞。暴露在外的 PPTP 服务器会带来安全风险；请保持 RouterOS 为最新版本，并仅将 PPTP 用于传统客户端。新部署请使用 [L2TP/IPsec](/docs/virtual-private-networks/l2tp)、[SSTP](/docs/virtual-private-networks/sstp)、[OpenVPN](/docs/virtual-private-networks/openvpn) 或 [WireGuard](/docs/virtual-private-networks/wireguard)。
+PPTP 不安全。其身份验证和加密机制按当前标准较为薄弱，各实现也存在历史漏洞。暴露在外的 PPTP 服务器会带来安全风险；请保持 RouterOS 为最新版本，并仅将 PPTP 用于传统客户端。新部署请使用 [L2TP/IPsec](./l2tp.md)、[SSTP](./sstp.md)、[OpenVPN](./openvpn.md) 或 [WireGuard](./wireguard.md)。
 :::
 
 PPTP 运行在 IPv4 之上。控制连接使用 TCP 端口 1723，隧道中传输的 PPP 帧通过 GRE（IP 协议 47）传送。两者都必须在端点之间允许通过。PPP 会话可根据 PPP 配置文件承载 IPv4 和 IPv6 流量。
 
 身份验证、加密和计费均由 PPP 提供。用户在 `/ppp/secret` 中或 RADIUS 服务器上配置，会话选项来自
-[PPP 配置文件](/docs/authentication-authorization-accounting/ppp-aaa)。
+[PPP 配置文件](../authentication-authorization-accounting/ppp-aaa.md)。
 默认的 `default-encryption` 配置文件启用 MPPE 加密，这要求使用 MSCHAP 身份验证；`default` 配置文件不加密。有关 RADIUS 的内容，请参阅
-[PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)。
+[PPP AAA](../authentication-authorization-accounting/ppp-aaa.md)。
 
 ## PPTP 的工作原理 {#how-pptp-works}
 
@@ -162,4 +158,4 @@ MPPE 加密由 MSCHAP 身份验证交换派生。使用 `default` 配置文件�
 
 由于 PPTP 运行在 IPv4 GRE 之上，外层数据包无法使用 IPv6。当 PPP 配置文件启用 IPv6 时，PPP 会话仍可承载 IPv6 流量。
 
-菜单及其参数在 [`/interface/pptp-client`](/docs/cli-reference/interface/pptp-client)、[`/interface/pptp-server`](/docs/cli-reference/interface/pptp-server) 和 [`/interface/pptp-server/server`](/docs/cli-reference/interface/pptp-server/server) CLI 参考中说明。
+菜单及其参数在 [`/interface/pptp-client`](../cli-reference/interface/pptp-client.md)、[`/interface/pptp-server`](../cli-reference/interface/pptp-server.md) 和 [`/interface/pptp-server/server`](../cli-reference/interface/pptp-server/server.md) CLI 参考中说明。

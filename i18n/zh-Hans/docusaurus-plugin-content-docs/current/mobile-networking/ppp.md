@@ -6,11 +6,7 @@ description: "RouterOS 中的 PPP 支持点对点协议通信，用于传输多�
 tags:
   - 'ppp'
 source: https://manual.mikrotik.com/docs/mobile-networking/ppp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 ## 概述 {#overview}
@@ -27,11 +23,11 @@ PPP 由三个主要部分组成：
 2. 用于建立、配置和测试数据链路连接的链路控制协议（LCP）。
 3. 用于建立和配置不同网络层协议的一组网络控制协议（NCPs）。
 
-有关 RouterOS 中 PPP 数据包处理的详细信息，请参阅[数据包流程图](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)。
+有关 RouterOS 中 PPP 数据包处理的详细信息，请参阅[数据包流程图](../firewall-and-quality-of-service/packet-flow-in-routeros.md)。
 
 ### PPP 客户端 {#ppp-client}
 
-**Sub-menu:** `/interface/ppp-client`
+**子菜单：** `/interface/ppp-client`
 
 ### PPP 客户端示例 {#ppp-client-example}
 
@@ -45,7 +41,7 @@ PPP 由三个主要部分组成：
 
 ### PPP 服务器 {#ppp-server}
 
-**Sub-menu:** `/interface/ppp-server`
+**子菜单：** `/interface/ppp-server`
 
 ## KNOT RB924i-2nD-BT5&BG77
 

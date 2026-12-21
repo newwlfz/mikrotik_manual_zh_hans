@@ -6,11 +6,7 @@ tags:
   - 'dhcp'
   - 'dhcpv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 动态主机配置协议（DHCP）会自动向主机分配 IP 地址和其他网络设置，因此无需手动配置主机。DHCP 服务器管理一组地址，并在限定时间内将这些地址连同子网掩码、默认网关和 DNS 服务器等设置一起租用给客户端。
@@ -21,11 +17,11 @@ RouterOS 按照 RFC 2131 实现 IPv4 的 DHCP，按照 RFC 8415 实现 DHCPv6，
 
 | 组件 | 菜单 | 用途 |
 | :-- | :-- | :-- |
-| [DHCP client](/docs/network-management/dhcp/client) | `/ip/dhcp-client` | 为接口获取 IPv4 地址和网络设置，例如从 ISP 获取。 |
-| [DHCP server](/docs/network-management/dhcp/server) | `/ip/dhcp-server` | 为本地网络中的主机分配 IPv4 地址和网络设置。 |
-| [DHCP relay](/docs/network-management/dhcp/relay) | `/ip/dhcp-relay`, `/ipv6/dhcp-relay` | 将客户端请求转发到另一网络中的 DHCP 或 DHCPv6 服务器。 |
-| [DHCPv6 client](/docs/network-management/dhcp/dhcpv6-client) | `/ipv6/dhcp-client` | 获取 IPv6 地址或委派的 IPv6 前缀，例如从 ISP 获取。 |
-| [DHCPv6 server](/docs/network-management/dhcp/dhcpv6-server) | `/ipv6/dhcp-server` | 向客户端委派 IPv6 前缀或分配 IPv6 地址。 |
+| [DHCP client](./dhcp/client.md) | `/ip/dhcp-client` | 为接口获取 IPv4 地址和网络设置，例如从 ISP 获取。 |
+| [DHCP server](./dhcp/server.md) | `/ip/dhcp-server` | 为本地网络中的主机分配 IPv4 地址和网络设置。 |
+| [DHCP relay](./dhcp/relay.md) | `/ip/dhcp-relay`, `/ipv6/dhcp-relay` | 将客户端请求转发到另一网络中的 DHCP 或 DHCPv6 服务器。 |
+| [DHCPv6 客户端](./dhcp/dhcpv6-client.md) | `/ipv6/dhcp-client` | 获取 IPv6 地址或委派的 IPv6 前缀，例如从 ISP 获取。 |
+| [DHCPv6 server](./dhcp/dhcpv6-server.md) | `/ipv6/dhcp-server` | 向客户端委派 IPv6 前缀或分配 IPv6 地址。 |
 
 ## 客户端如何获取地址 {#how-a-client-gets-an-address}
 
@@ -96,7 +92,7 @@ RouterOS DHCP server 默认同时使用这两种标识来识别客户端（`dyna
 
 客户端在参数请求列表（选项 55）中列出其需要的选项，服务器则返回这些选项的值。当服务器发送无类静态路由（选项 121）时，客户端会忽略路由器选项（选项 3），因此默认路由也必须包含在选项 121 中（RFC 3442）。RouterOS DHCP Client 默认遵循此规则；使用 `add-default-route=special-classless` 时，它会同时安装无类路由和来自选项 3 的默认路由。
 
-RouterOS DHCP Server 会发送匹配的网络（`/ip/dhcp-server/network`）的设置，还可定义其他自定义选项，请参阅 [DHCP 选项](/docs/network-management/dhcp/server#dhcp-options)。
+RouterOS DHCP Server 会发送匹配的网络（`/ip/dhcp-server/network`）的设置，还可定义其他自定义选项，请参阅 [DHCP 选项](./dhcp/server.md#dhcp-options)。
 
 ## DHCP relay
 
@@ -104,7 +100,7 @@ DHCP 广播不会跨越路由器，因此 DHCP Server 只能收到与其直接�
 
 中继会将其在客户端网络上的自身地址写入每个转发消息的网关地址字段（`giaddr`），服务器则会将回复发送回该地址。中继还可以添加中继代理信息选项（option 82，RFC 3046），以告知服务器该请求来自哪个端口或电路。
 
-在 RouterOS 中，中继会将其 `local-address` 写入 `giaddr`；如果未设置 `local-address`，则写入其接口的地址。当 DHCP Server 的 `relay` 属性与该地址匹配，或设置为 `255.255.255.255` 以接受任意中继时，该 DHCP Server 会应答中继请求，并从自己的地址池中分配地址。完整示例请参阅 [DHCP relay](/docs/network-management/dhcp/relay)。
+在 RouterOS 中，中继会将其 `local-address` 写入 `giaddr`；如果未设置 `local-address`，则写入其接口的地址。当 DHCP Server 的 `relay` 属性与该地址匹配，或设置为 `255.255.255.255` 以接受任意中继时，该 DHCP Server 会应答中继请求，并从自己的地址池中分配地址。完整示例请参阅 [DHCP relay](./dhcp/relay.md)。
 
 ## DHCPv6
 
@@ -114,6 +110,6 @@ DHCPv6（RFC 8415）在 IPv6 中承担相同的作用，但工作方式在多个
 - 客户端通过 Solicit、Advertise、Request 和 Reply 消息获取配置。使用 Rapid Commit 时，Solicit 和 Reply 即可。
 - 每台设备都有一个 DHCP 唯一标识符（DUID），客户端的每个身份关联都有一个身份关联标识符（IAID）。服务器通过 DUID 和 IAID 标识客户端绑定，而不是通过 MAC 地址。
 - 客户端可以请求地址（IA_NA）和委派前缀（IA_PD）。使用前缀委派时，路由器会收到一个完整前缀（例如来自 ISP 的 /56 或 /60），并用它为自己的网络编址。
-- DHCPv6 不提供默认网关。主机通过路由器通告（RFC 4861）获知自己的默认路由器。路由器通告中的 managed（M）和 other configuration（O）标志用于告知主机：是通过 DHCPv6 获取地址，还是仅将其用于其他设置。在 RouterOS 中，这些标志是 [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) 的 `managed-address-configuration` 和 `other-configuration` 属性。RouterOS DHCPv6 客户端可通过 `add-default-route` 选择性地添加指向服务器的默认路由。
+- DHCPv6 不提供默认网关。主机通过路由器通告（RFC 4861）获知自己的默认路由器。路由器通告中的 managed（M）和 other configuration（O）标志用于告知主机：是通过 DHCPv6 获取地址，还是仅将其用于其他设置。在 RouterOS 中，这些标志是 [`/ipv6/nd`](../cli-reference/ipv6/nd.md) 的 `managed-address-configuration` 和 `other-configuration` 属性。RouterOS DHCPv6 客户端可通过 `add-default-route` 选择性地添加指向服务器的默认路由。
 
-有关不使用 DHCPv6 的地址自动配置，请参阅 [IPv6 Neighbor Discovery](/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery)。有关通过 PPPoE 进行前缀委派，请参阅 [IPv6 PD over PPP](/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp)。
+有关不使用 DHCPv6 的地址自动配置，请参阅 [IPv6 邻居发现](../getting-started/networking-fundamentals/ipv6-neighbor-discovery.md)。有关通过 PPPoE 进行前缀委派，请参阅 [PPP 上的 IPv6 PD](../virtual-private-networks/pppoe/ipv6-pd-over-ppp.md)。

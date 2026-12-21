@@ -7,11 +7,7 @@ tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "了解 OSPF"
 ---
 
@@ -41,15 +37,15 @@ OSPF 是一种内部网关协议（IGP），旨在同一自治系统（AS）内�
 - **LSA**：链路状态通告（Link State Advertisement），在 OSPF 邻居之间共享的、包含链路状态和路由信息的数据包。
 - **DR**：指定路由器（Designated Router），为尽量减少形成的邻接关系数量而选出的路由器。OSPF 在广播网络中使用该选项。
 - **BDR**：备份指定路由器（Backup Designated Router），DR 的热备份。BDR 接收来自相邻路由器的所有路由更新，但不泛洪 LSA 更新。
-- **[区域](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links)**：用于建立分层网络的逻辑分组。
+- **[区域](./areas-and-virtual-links.md)**：用于建立分层网络的逻辑分组。
 - **ABR**：区域边界路由器（Area Border Router），连接到多个区域的路由器。ABR 负责所连接区域之间的汇总和更新抑制。
 - **ASBR**：自治系统边界路由器（Autonomous System Boundary Router），连接到外部网络（位于不同 AS）的路由器。当在该路由器上将其他协议的路由导入 OSPF 时，该路由器便成为 ASBR。
 - **NBMA**：非广播多路访问网络（Non-broadcast multi-access）。此类网络允许多路访问，但不具备广播能力。在这些网络上必须手动配置 OSPF 邻居。
 - **广播**：具备广播能力的网络，例如以太网。
 - **点对点**：不需要 DR 和 BDR 的网络类型。
-- **Router-ID**：以 IPv4 地址形式书写的 32 位数字，用于标识 OSPF 路由器。OSPF 域中的每台路由器都需要唯一的 Router ID。默认情况下，OSPF 的 [`router-id`](/docs/cli-reference/routing/ospf/instance#router-id) 为 `main`，它采用 `/routing/id` 中 `main` 条目的 ID，即路由器自身的一个 IP 地址。请设置固定地址，例如环回接口的地址，以免地址变化时 ID 随之改变。
+- **Router-ID**：以 IPv4 地址形式书写的 32 位数字，用于标识 OSPF 路由器。OSPF 域中的每台路由器都需要唯一的 Router ID。默认情况下，OSPF 的 [`router-id`](../../../../cli-reference/routing/ospf/instance.md#router-id) 为 `main`，它采用 `/routing/id` 中 `main` 条目的 ID，即路由器自身的一个 IP 地址。请设置固定地址，例如环回接口的地址，以免地址变化时 ID 随之改变。
 - **链路状态**：两台路由器之间链路的状态。它定义了路由器接口与其相邻路由器之间的关系。
-- **开销**：链路状态协议分配给每条链路的数值。每个路由器接口在输出侧都关联一个 [`cost`](/docs/cli-reference/routing/ospf/interface-template#cost)，称为接口输出开销。在 RouterOS 中，除非另行设置，否则每个接口上的值为 1。
+- **开销**：链路状态协议分配给每条链路的数值。每个路由器接口在输出侧都关联一个 [`cost`](../../../../cli-reference/routing/ospf/interface-template.md#cost)，称为接口输出开销。在 RouterOS 中，除非另行设置，否则每个接口上的值为 1。
 - **自治系统**：使用共同路由协议交换路由信息的一组路由器。
 
 ## 支持的标准 {#supported-standards}

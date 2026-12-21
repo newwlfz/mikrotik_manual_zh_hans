@@ -7,11 +7,7 @@ tags:
   - 'routing'
   - 'rip'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rip
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 RIP（Routing Information Protocol）是一种距离矢量路由协议。每台路由器大约每 30 秒向其邻居发送路由，邻居将更新到达接口的开销（默认为 1）加到度量值中。度量值为 16 的路由不可达，因此 RIP 适用于任何路径都不超过 15 跳的网络。
@@ -20,14 +16,14 @@ RouterOS 对 IPv4 运行 RIP 版本 2（[RFC 2453](https://datatracker.ietf.org/
 
 RIP 配置包含以下部分：
 
-- [`/routing/rip/instance`](/docs/cli-reference/routing/rip/instance) 中的实例设置地址族、VRF、RIP 通告的路由（`redistribute`、`originate-default`）以及路由过滤器。
-- [`/routing/rip/interface-template`](/docs/cli-reference/routing/rip/interface-template) 中的接口模板选择 RIP 运行的接口，并设置其模式、开销和认证。
-- [`/routing/rip/static-neighbor`](/docs/cli-reference/routing/rip/static-neighbor) 中的可选静态邻居，以及 [`/routing/rip/keys`](/docs/cli-reference/routing/rip/keys) 中的认证密钥。
+- [`/routing/rip/instance`](../../../cli-reference/routing/rip/instance.md) 中的实例设置地址族、VRF、RIP 通告的路由（`redistribute`、`originate-default`）以及路由过滤器。
+- [`/routing/rip/interface-template`](../../../cli-reference/routing/rip/interface-template.md) 中的接口模板选择 RIP 运行的接口，并设置其模式、开销和认证。
+- [`/routing/rip/static-neighbor`](../../../cli-reference/routing/rip/static-neighbor.md) 中的可选静态邻居，以及 [`/routing/rip/keys`](../../../cli-reference/routing/rip/keys.md) 中的认证密钥。
 
-[`/routing/rip/interface`](/docs/cli-reference/routing/rip/interface) 和
-[`/routing/rip/neighbor`](/docs/cli-reference/routing/rip/neighbor) 显示状态。
+[`/routing/rip/interface`](../../../cli-reference/routing/rip/interface.md) 和
+[`/routing/rip/neighbor`](../../../cli-reference/routing/rip/neighbor.md) 显示状态。
 
-在使用默认防火墙的路由器上，在 RIP 接口上接受 RIP（UDP 端口 520），详情请参阅[允许路由协议](/docs/firewall-and-quality-of-service/firewall/filter#allow-routing-protocols)。
+在使用默认防火墙的路由器上，在 RIP 接口上接受 RIP（UDP 端口 520），详情请参阅[允许路由协议](../../../firewall-and-quality-of-service/firewall/filter.md#allow-routing-protocols)。
 对于 RIPng，在 `/ipv6/firewall/filter` 中接受 UDP 端口 521。
 
 ## 在三台路由器上配置 RIP {#configure-rip-on-three-routers}
@@ -130,7 +126,7 @@ R2 随后会获得一条经由 R1 的 RIP 默认路由。使用 `/ip/route/print
 
 ## 添加静态邻居 {#add-static-neighbors}
 
-在组播无法到达邻居的链路上，在 [`/routing/rip/static-neighbor`](/docs/cli-reference/routing/rip/static-neighbor) 中添加该邻居。路由器以单播方式向静态邻居发送更新。未指定 `mode` 时，它也会发送组播更新。使用 `mode=strict` 时，路由器仅与静态邻居通信。在 R2 上：
+在组播无法到达邻居的链路上，在 [`/routing/rip/static-neighbor`](../../../cli-reference/routing/rip/static-neighbor.md) 中添加该邻居。路由器以单播方式向静态邻居发送更新。未指定 `mode` 时，它也会发送组播更新。使用 `mode=strict` 时，路由器仅与静态邻居通信。在 R2 上：
 
 ```ros
 /routing/rip/interface-template
@@ -188,11 +184,11 @@ set [find interfaces=ether2] key-chain=rip-keys
  2026-12-01 11:32:45 route,rip,warning instance { 0 IP } message without authentication from 10.0.12.2%*1c
 ```
 
-[`password`](/docs/cli-reference/routing/rip/interface-template#password) 则用于设置明文认证：每次更新时密码都以未加密方式发送，因此优先使用密钥链。当两者都设置时，路由器使用密钥链。
+[`password`](../../../cli-reference/routing/rip/interface-template.md#password) 则用于设置明文认证：每次更新时密码都以未加密方式发送，因此优先使用密钥链。当两者都设置时，路由器使用密钥链。
 
 ## 过滤 RIP 路由 {#filter-rip-routes}
 
-RIP 使用[路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)：实例的 `in-filter-chain` 过滤从邻居接收的路由，`out-filter-chain` 过滤 RIP 通告的路由。到达链末尾而未匹配 `accept` 的路由会被拒绝。RouterOS 没有前缀列表：请直接在过滤规则中写入前缀。要仅接受来自 R1 邻居的 192.168.0.0/16 网络：
+RIP 使用[路由过滤器](../route-selection-and-filtering.md)：实例的 `in-filter-chain` 过滤从邻居接收的路由，`out-filter-chain` 过滤 RIP 通告的路由。到达链末尾而未匹配 `accept` 的路由会被拒绝。RouterOS 没有前缀列表：请直接在过滤规则中写入前缀。要仅接受来自 R1 邻居的 192.168.0.0/16 网络：
 
 ```ros
 /routing/filter/rule
@@ -267,4 +263,4 @@ DAr 2001:db8:1::/64  fe80::90e8:17ff:fe7b:46cc%ether2  main                120
 - `route-gc-timeout`：路由器在停止通告以度量值 16 通告的超时路由之前，继续通告该路由的时长。5 到 1800 秒。
 
 所有属性均在 CLI 参考中说明，从
-[`/routing/rip/instance`](/docs/cli-reference/routing/rip/instance) 开始。
+[`/routing/rip/instance`](../../../cli-reference/routing/rip/instance.md) 开始。

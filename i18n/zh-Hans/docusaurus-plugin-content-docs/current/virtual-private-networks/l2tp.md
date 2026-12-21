@@ -7,16 +7,12 @@ tags:
   - 'ppp'
   - 'ipsec'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 第二层隧道协议（L2TP，[RFC 2661](https://tools.ietf.org/html/rfc2661)）通过 IP 网络承载 PPP 链路。RouterOS 以两种方式使用它：
 
-- L2TP 服务器为远程用户和远程路由器提供接入网络的 PPP 连接。用户及其设置位于 PPP 用户数据库或 RADIUS 服务器上：请参阅 [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)。
+- L2TP 服务器为远程用户和远程路由器提供接入网络的 PPP 连接。用户及其设置位于 PPP 用户数据库或 RADIUS 服务器上：请参阅 [PPP AAA](../authentication-authorization-accounting/ppp-aaa.md)。
 - L2TP Ether 在第 2 层连接两个站点：它使用 L2TPv3（[RFC 3931](https://tools.ietf.org/html/rfc3931)）承载以太网帧。
 
 L2TP 运行于 IPv4 和 IPv6 之上。控制数据包和数据包均使用 UDP 端口 1701，因此可通过大多数防火墙和 NAT。
@@ -132,7 +128,7 @@ add chain=input action=accept protocol=udp dst-port=1701 \
 
 对于不使用 IPsec 的 L2TP，一条规则接受 UDP 端口 1701，无需 `ipsec-policy`。
 
-已连接的用户可以访问 LAN 中的设备，但无法访问路由器的服务。[PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa) 说明了如何限制用户可访问的内容。
+已连接的用户可以访问 LAN 中的设备，但无法访问路由器的服务。[PPP AAA](../authentication-authorization-accounting/ppp-aaa.md) 说明了如何限制用户可访问的内容。
 
 ## 连接分支机构 {#connect-a-branch-office}
 
@@ -156,7 +152,7 @@ add chain=input action=accept protocol=udp dst-port=1701 \
 ```
 
 - 两个 LAN 必须使用不同的网络。
-- 对于两个使用静态地址的路由器之间的隧道，[IPsec](/docs/virtual-private-networks/ipsec/site-to-site) 或 [WireGuard](/docs/virtual-private-networks/wireguard) 不需要 PPP 用户。
+- 对于两个使用静态地址的路由器之间的隧道，[IPsec](./ipsec/site-to-site.md) 或 [WireGuard](./wireguard.md) 不需要 PPP 用户。
 
 ## 发送大尺寸数据包并桥接以太网 {#send-large-packets-and-bridge-ethernet}
 
@@ -238,7 +234,7 @@ L2TP Ether 隧道在两台路由器之间传输以太网帧。一台路由器连
 - 接口的 MTU 为 1450 字节。确认网桥及其后接设备可在该 MTU 下正常工作。
 - 主动侧使用 `l2tp-proto-version=l2tpv3-ip` 直接通过 IP 承载隧道，而不是通过 UDP。
 - `use-ipsec` 和 `ipsec-secret` 以与 L2TP 客户端相同的方式保护隧道，并且适用于带 IPsec 的 L2TP 的防火墙规则也会生效。在被动侧，这些设置以及 cookie 和 digest 设置位于 `/interface/l2tp-server/server` 中，而不在接口中。
-- 也可以使用不带控制连接的静态隧道：使用 `unmanaged-mode`，并手动设置隧道 ID、会话 ID 和 cookie。请参阅 [CLI 参考](/docs/cli-reference/interface/l2tp-ether)。
+- 也可以使用不带控制连接的静态隧道：使用 `unmanaged-mode`，并手动设置隧道 ID、会话 ID 和 cookie。请参阅 [CLI 参考](../cli-reference/interface/l2tp-ether.md)。
 
 ### 被动侧的动态接口 {#dynamic-interfaces-on-the-passive-side}
 
@@ -278,7 +274,7 @@ Flags: D - DYNAMIC; R - RUNNING
 
 ## 阅读更多 {#read-more}
 
-- [`/interface/l2tp-server/server`](/docs/cli-reference/interface/l2tp-server/server), [`/interface/l2tp-server`](/docs/cli-reference/interface/l2tp-server), [`/interface/l2tp-client`](/docs/cli-reference/interface/l2tp-client), [`/interface/l2tp-ether`](/docs/cli-reference/interface/l2tp-ether)
-- [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)
-- [IPsec](/docs/virtual-private-networks/ipsec)
-- [LAC and LNS setup with Cisco as LAC](/docs/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac)
+- [`/interface/l2tp-server/server`](../cli-reference/interface/l2tp-server/server.md), [`/interface/l2tp-server`](../cli-reference/interface/l2tp-server.md), [`/interface/l2tp-client`](../cli-reference/interface/l2tp-client.md), [`/interface/l2tp-ether`](../cli-reference/interface/l2tp-ether.md)
+- [PPP AAA](../authentication-authorization-accounting/ppp-aaa.md)
+- [IPsec](./ipsec.md)
+- [以 Cisco 作为 LAC 的 LAC 和 LNS 配置](./l2tp/lac-and-lns-setup-with-cisco-as-lac.md)

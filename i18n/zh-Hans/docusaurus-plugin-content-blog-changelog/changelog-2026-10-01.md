@@ -3,15 +3,11 @@ title: "文档更新 - 2026 年 10 月 1 日"
 date: 2026-10-01T00:00:00.000Z
 slug: /changelog-2026-10-01
 source: https://manual.mikrotik.com/changelog/changelog-2026-10-01
-captured_at: '2026-12-21T07:33:54.770Z'
+captured_at: '2026-12-21T10:05:12.864Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 10 月 1 日"
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 2026 年 10 月 1 日文档变更摘要。
@@ -36,7 +32,7 @@ translation_source: "llm"
     -   列出哪些文件：仅列出扩展名为小写的媒体文件，视频旁边的 `.srt` 文件会成为其字幕。未设置 `path` 的服务器会共享路由器的整个文件列表。
     -   故障排查和技术细节：SSDP 发现、TCP 端口 2828 上的 HTTP、缩略图，以及服务器为何仅在其自身接口上响应。
 
-## 防火墙和 QoS {#firewall--qos}
+## 防火墙与 QoS {#firewall--qos}
 
 -   **[地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)**：已从单个 v6 时代的示例重写为多项任务，每项均按原文导入并在 RouterOS 7.26 上测试：
     -   使用 raw 规则阻止来自地址列表的流量，适用于 IPv4 和 IPv6。

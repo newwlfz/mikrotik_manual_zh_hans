@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/zerotier"
 title: "zerotier"
 source: https://manual.mikrotik.com/docs/cli-reference/zerotier
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:18:38.219Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 **软件包：** zerotier
 **类型：** 目录
 
-[ZeroTier](/docs/cli-reference/zerotier) 网络虚拟机是一种独立的网络虚拟化引擎，在对等网络之上实现以太网虚拟化层。要托管自己的网络，请参阅[在 hAP ax³ 上自托管 ZeroTier 控制器](/docs/virtual-private-networks/zerotier-controller)。
+[ZeroTier](./zerotier.md) 网络虚拟机是一种独立的网络虚拟化引擎，在对等网络之上实现以太网虚拟化层。要托管自己的网络，请参阅[在 hAP ax³ 上自托管 ZeroTier 控制器](../virtual-private-networks/zerotier-controller.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

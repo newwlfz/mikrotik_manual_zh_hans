@@ -7,8 +7,8 @@ tags:
   - 'packages'
   - 'system-packages'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T10:14:42.937Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -28,7 +28,7 @@ RouterOS 的功能以软件包的形式提供，即扩展名为 `.npk` 的文件
 
 ## 从路由器安装软件包 {#install-a-package-from-the-router}
 
-路由器可以从 MikroTik 下载服务器下载并安装额外的软件包。路由器本身需要能够访问该服务器（默认使用 HTTPS，请参阅 [Upgrade](/docs/getting-started/installation-and-upgrade/upgrade) 中的 `mode` 设置）。
+路由器可以从 MikroTik 下载服务器下载并安装额外的软件包。路由器本身需要能够访问该服务器（默认使用 HTTPS，请参阅 [升级](./upgrade.md) 中的 `mode` 设置）。
 
 1. 检查更新。适用于路由器架构和版本的软件包会出现在列表中，并带有 `X`（已禁用）和 `A`（可用）标志。
 2. 启用该软件包。
@@ -99,7 +99,7 @@ Columns: NAME, VERSION, BUILD-TIME, SIZE
 
 | 软件包列表 | 使用“Check for updates”加载列表后 | 启用软件包 | 选择“Apply Changes” |
 | :--- | :--- | :--- | :--- |
-| [![WinBox Packages 窗口，仅安装了 routeros 软件包](/img/b95da4ed5d88ccd8.webp)](/img/b95da4ed5d88ccd8.webp) | [![WinBox Packages 窗口，列出可用软件包，并带有 X 和 A 标志](/img/4db09ef87bfae2e4.webp)](/img/4db09ef87bfae2e4.webp) | [![WinBox Packages 窗口，iot 软件包已计划安装](/img/bb2e978c2e27f7aa.webp)](/img/bb2e978c2e27f7aa.webp) | [![WinBox 询问“Apply scheduled changes and reboot device?”](/img/ef164cb468901d5e.webp)](/img/ef164cb468901d5e.webp) |
+| [![仅安装了 routeros 软件包的 WinBox Packages 窗口](/img/b95da4ed5d88ccd8.webp)](/img/b95da4ed5d88ccd8.webp) | [![列出可用软件包并带有 X 和 A 标记的 WinBox Packages 窗口](/img/4db09ef87bfae2e4.webp)](/img/4db09ef87bfae2e4.webp) | [![已将 iot 软件包计划安装的 WinBox Packages 窗口](/img/bb2e978c2e27f7aa.webp)](/img/bb2e978c2e27f7aa.webp) | [![WinBox 询问是否应用计划更改并重启设备？](/img/ef164cb468901d5e.webp)](/img/ef164cb468901d5e.webp) |
 
 ## 从文件安装软件包 {#install-a-package-from-a-file}
 
@@ -161,7 +161,7 @@ Columns: NAME, VERSION, SCHEDULED, BUILD-TIME
 /system/package/apply-changes
 ```
 
-要安装较旧的 RouterOS 版本，请上传较旧的 `routeros` 软件包以及与所有已安装的额外软件包（例如 `wifi-qcom`）版本相匹配的软件包，然后运行 `/system/package/downgrade`。如果缺少某个已安装的额外软件包，路由器会重启、记录日志 `missing package`，并保留当前已安装的版本。在 device-mode 限制可安装版本的路由器上，无法安装允许列表之外的版本，详情请参阅 [Device-mode](/docs/system-information-and-utilities/device-mode)。路由器会询问 `Router will be rebooted. Continue? [y/N]:`，并在重启过程中安装较旧的软件包。普通重启不会安装较旧的软件包：日志会显示 `omitting package ... newer package ... is already installed`。如果无法通过文件从路由器执行降级，请参阅 [Upgrade](/docs/getting-started/installation-and-upgrade/upgrade)。
+要安装较旧的 RouterOS 版本，请上传较旧的 `routeros` 软件包以及与所有已安装的额外软件包（例如 `wifi-qcom`）版本相匹配的软件包，然后运行 `/system/package/downgrade`。如果缺少某个已安装的额外软件包，路由器会重启、记录日志 `missing package`，并保留当前已安装的版本。在 device-mode 限制可安装版本的路由器上，无法安装允许列表之外的版本，详情请参阅 [Device-mode](../../system-information-and-utilities/device-mode.md)。路由器会询问 `Router will be rebooted. Continue? [y/N]:`，并在重启过程中安装较旧的软件包。普通重启不会安装较旧的软件包：日志会显示 `omitting package ... newer package ... is already installed`。如果无法通过文件从路由器执行降级，请参阅 [升级](./upgrade.md)。
 
 ## 系统软件包 {#system-packages}
 
@@ -185,27 +185,27 @@ x86 软件包也用于 CHR。
 | 软件包（架构） | 说明 |
 | :--- | :--- |
 | **calea**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | 因美国《通信协助执法法案》而用于特定用途的数据收集工具。 |
-| **cmr**（*arm, arm64, x86*） | [CMR](/docs/management-tools/cmr) 是用于 RouterOS 设备群的集中式监控平台。 |
-| **container**（*arm, arm64, x86*） | [Container](/docs/containers) 是 Linux 容器的实现，允许用户在 RouterOS 中运行容器化环境。Container 还需在 device-mode 中启用。 |
-| **dude**（*arm, arm64, mmips, tile, x86*） | [Dude](/docs/management-tools/dude) 工具，可用于监控网络环境。 |
+| **cmr**（*arm, arm64, x86*） | [CMR](../../management-tools/cmr.md) 是用于 RouterOS 设备群的集中式监控平台。 |
+| **container**（*arm, arm64, x86*） | [Container](../../containers.md) 是 Linux 容器的实现，允许用户在 RouterOS 中运行容器化环境。Container 还需在 device-mode 中启用。 |
+| **dude**（*arm, arm64, mmips, tile, x86*） | [Dude](../../management-tools/dude.md) 工具，可用于监控网络环境。 |
 | **extra-nic**（*arm64*） | ARM64 CPU 架构的网络接口卡（NIC）支持，建议用于非 MikroTik 板卡上的 UEFI 安装。 |
-| **gps**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | [全球定位系统](/docs/mobile-networking/gps)设备支持。 |
-| **hotspot**（*smips*） | 适用于 smips 设备的 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal)。 |
-| **iot**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | 启用 [MQTT](/docs/internet-of-things/mqtt)、[LoRa](/docs/internet-of-things/lora/general-properties)（适用于配备 LR8/9/2 miniPCIe 卡的设备）、[Bluetooth](/docs/internet-of-things/bluetooth)（适用于配备蓝牙芯片的设备）、[GPIO](/docs/internet-of-things/gpio)（适用于配备 GPIO 引脚的设备）和 [Modbus](/docs/internet-of-things/modbus)（适用于配备 RS485 端口的设备）。 |
+| **gps**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | [全球定位系统](../../mobile-networking/gps.md)设备支持。 |
+| **hotspot**（*smips*） | 适用于 smips 设备的 [HotSpot](../../authentication-authorization-accounting/hotspot-captive-portal.md)。 |
+| **iot**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | 启用 [MQTT](../../internet-of-things/mqtt.md)、[LoRa](../../internet-of-things/lora/general-properties.md)（适用于配备 LR8/9/2 miniPCIe 卡的设备）、[蓝牙](../../internet-of-things/bluetooth.md)（适用于配备蓝牙芯片的设备）、[GPIO](../../internet-of-things/gpio.md)（适用于配备 GPIO 引脚的设备）和 [Modbus](../../internet-of-things/modbus.md)（适用于配备 RS485 端口的设备）。 |
 | **iot-bt-extra**（*arm, arm64*） | 支持 USB 蓝牙适配器（LE 4.0 或更高版本）。并非所有适配器都经过测试。 |
-| **netinstall**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | [Netinstall 软件包](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package)：通过本路由器在其他 MikroTik 设备上重新安装 RouterOS。 |
-| **openflow**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | [OpenFlow](/docs/network-management/openflow) 支持。 |
-| **rose-storage**（*arm, arm64, tile, x86*） | RouterOS 中的附加[企业数据中心功能](/docs/storage)，支持磁盘监控、改进的格式化、RAID、rsync、iSCSI、NVMe over TCP、NFS 和改进的 SMB。 |
+| **netinstall**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | [Netinstall 软件包](./netinstall/netinstall-package.md)：通过本路由器在其他 MikroTik 设备上重新安装 RouterOS。 |
+| **openflow**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | [OpenFlow](../../network-management/openflow.md) 支持。 |
+| **rose-storage**（*arm, arm64, tile, x86*） | RouterOS 中的附加[企业数据中心功能](../../storage.md)，支持磁盘监控、改进的格式化、RAID、rsync、iSCSI、NVMe over TCP、NFS 和改进的 SMB。 |
 | **switch-marvell**（*arm64*） | CRS8xx 系列交换机所需的驱动软件包。 |
-| **tr069-client**（*arm, arm64, mipsbe, mmips, smips, tile, ppc, x86*） | [TR-069](/docs/management-tools/tr-069) 客户端。 |
-| **ups**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | [APC UPS 管理](/docs/system-information-and-utilities/ups)接口。 |
-| **user-manager**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | 用于控制 HotSpot 和其他服务用户的 [MikroTik User Manager](/docs/authentication-authorization-accounting/user-manager) 服务器。 |
+| **tr069-client**（*arm, arm64, mipsbe, mmips, smips, tile, ppc, x86*） | [TR-069](../../management-tools/tr-069.md) 客户端。 |
+| **ups**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | [APC UPS 管理](../../system-information-and-utilities/ups.md)接口。 |
+| **user-manager**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | 用于控制 HotSpot 和其他服务用户的 [用户管理器](../../authentication-authorization-accounting/user-manager.md) 服务器。 |
 | **wifi-halow-mm**（*arm*） | 适用于受支持硬件的 Wi-Fi HaLow（802.11ah）驱动程序。 |
 | **wifi-mediatek**（*arm*） | 适用于受支持的 MediaTek 无线硬件的必需 MediaTek Wi-Fi 驱动程序。 |
-| **wifi-qcom**（*arm, arm64*） | 802.11ax 接口所需的驱动软件包。[WiFi CAPsMAN](/docs/wireless/wifi#wifi-capsman) 支持随系统软件包提供。 |
-| **wifi-qcom-ac**（*arm*） | 适用于兼容 802.11ac 接口的可选 [WiFi](/docs/wireless/wifi) 驱动软件包。 |
+| **wifi-qcom**（*arm, arm64*） | 802.11ax 接口所需的驱动软件包。[WiFi CAPsMAN](../../wireless/wifi.md#wifi-capsman) 支持随系统软件包提供。 |
+| **wifi-qcom-ac**（*arm*） | 适用于兼容 802.11ac 接口的可选 [WiFi](../../wireless/wifi.md) 驱动软件包。 |
 | **wifi-qcom-be**（*arm64*） | Wi-Fi 7 802.11be 硬件所需的驱动软件包。 |
 | **wireless**（*arm, arm64, mipsbe, mmips, smips, tile, ppc, x86*） | 用于管理 Wi-Fi（最高支持 802.11ac）和 60 GHz 无线接口的实用工具与驱动程序。**wireless** 软件包与 **wifi-qcom** 和 **wifi-qcom-ac** 软件包冲突：它们不能同时启用。 |
-| **zerotier**（*arm, arm64*） | 启用 [ZeroTier](/docs/virtual-private-networks/zerotier) 功能。 |
+| **zerotier**（*arm, arm64*） | 启用 [ZeroTier](../../virtual-private-networks/zerotier.md) 功能。 |
 
-有关所有 `/system/package` 命令，请参阅 [CLI 参考](/docs/cli-reference/system/package)。
+有关所有 `/system/package` 命令，请参阅 [CLI 参考](../../cli-reference/system/package.md)。

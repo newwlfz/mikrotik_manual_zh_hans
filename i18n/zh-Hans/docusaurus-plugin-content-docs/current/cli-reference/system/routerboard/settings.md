@@ -3,11 +3,11 @@ sidebar_key: "cli-reference/system/routerboard/settings"
 sidebar_position: 3
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/system/routerboard/settings
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T21:51:58.417Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -38,7 +38,7 @@ translation_source: "tm"
 ```
 
 :::info
-device-mode 设置用于限制双启动设备的 SwOS/RouterOS 切换。要启用该设置，请运行：
+Device-mode 会保护以下设置：除非在 device-mode 中启用了 `routerboard` 功能，否则更改会失败并提示 `not allowed by device-mode`；只有 `auto-upgrade` 可以在未启用该功能的情况下更改。device-mode 设置还会限制双启动设备的 SwOS/RouterOS 切换。启用该功能，请运行：
 `/system/device-mode/update routerboard=yes`
 :::
 
@@ -47,7 +47,7 @@ device-mode 设置用于限制双启动设备的 SwOS/RouterOS 切换。要启�
 :::
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="auto-upgrade" typ="bool">Whether to upgrade firmware automatically after a RouterOS upgrade. The latest firmware will be applied after an additional reboot.</ArgTableRow>
+<ArgTableRow arg="auto-upgrade" typ="bool">Whether to upgrade firmware automatically after a RouterOS upgrade. The latest firmware will be applied after an additional reboot. Device mode does not block this setting. Default: `no`.</ArgTableRow>
 <ArgTableRow arg="baud-rate" typ="enum (115200 | 57600 | 38400 | 19200 | 9600 | 4800 | 2400 | 1200) { 115200:0, 57600:1, 38400:2, 19200:3, 9600:4, 4800:5, 2400:6, 1200:7 }">Choose the onboard RS232 speed in bits per second, if installed. The **off** option disables the serial interface.</ArgTableRow>
 <ArgTableRow arg="boot-delay" typ="time">How much time to wait for a keystroke while booting.</ArgTableRow>
 <ArgTableRow arg="init-delay" typ="time">Used only for mPCIe modems on RB9xx series devices. If your modem is not recognized after a soft reboot, set a delay before the USB port is initialized.</ArgTableRow>
@@ -71,10 +71,10 @@ You can put the device into Etherboot mode in several ways, depending on the dev
 
 <ArgTableRow arg="preboot-etherboot" typ="alt { symbolic-names: enum (disabled) { disabled:0 }
 , timeout: time [1 .. 30]
- }">Enables preboot-etherboot, which runs before the regular boot device. It works the same as `boot-device=etherboot`, but has an additional timeout value. If an IP address is not received from the Netinstall server before the timeout expires, the regular boot process starts.The preboot-etherboot configuration is stored in the BIOS, so downgrading RouterOS to an earlier version does not disable it. You can disable it from the RouterOS menu or by resetting the BIOS.Because etherboot accepts IP addresses from any BOOTP/DHCP server, use preboot-etherboot-server to start etherboot only when the address is received from the specified Netinstall server.</ArgTableRow>
+ }">Enables preboot-etherboot, which runs before the regular boot device. It works the same as `boot-device=etherboot`, but has an additional timeout value. If an IP address is not received from the Netinstall server before the timeout expires, the regular boot process starts. The timeout range is `1s..30s`. Default: `disabled`.The preboot-etherboot configuration is stored in the BIOS, so downgrading RouterOS to an earlier version does not disable it. You can disable it from the RouterOS menu or by resetting the BIOS.Because etherboot accepts IP addresses from any BOOTP/DHCP server, use preboot-etherboot-server to start etherboot only when the address is received from the specified Netinstall server.</ArgTableRow>
 <ArgTableRow arg="preboot-etherboot-server" typ="alt { symbolic-names: enum (any) { any:0 }
 , ip: ipAddr
- }">Sets preboot-etherboot to accept an IP address only from the specified Netinstall server. This setting prevents unintentional etherboot from other BOOTP/DHCP servers.</ArgTableRow>
+ }">Sets preboot-etherboot to accept an IP address only from the specified Netinstall server. This setting prevents unintentional etherboot from other BOOTP/DHCP servers. Default: `any`.</ArgTableRow>
 <ArgTableRow arg="etherboot-port" typ="enum (ether1 | ether2) { ether1:0, ether2:1 }">Selects the Etherboot/Netinstall interface. Applies only to CRS520, CRS804, and CRS812. The default port depends on the model.</ArgTableRow>
 <ArgTableRow arg="boot-os" typ="enum (router-os | swos) { router-os:0, swos:1 }">Changes the boot operating system for CRS3xx series switches.</ArgTableRow>
 <ArgTableRow arg="regulatory-domain-ce" typ="bool">Enables extra-low TX power for high antenna gain devices (requires a reboot).</ArgTableRow>

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/pimsm/bsr/rp-set"
 sidebar_position: 3
 title: "rp-set"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr/rp-set
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T17:15:38.839Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-RP 集合：引导路由器（BSR）按组范围分发的候选 RP。只读。请参阅 [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) 页面。
+RP 集合：引导路由器（BSR）按组范围分发的候选 RP。只读。请参阅 [PIM-SM](../../../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="instance" typ="enum">The PIM instance.</ArgTableRow>

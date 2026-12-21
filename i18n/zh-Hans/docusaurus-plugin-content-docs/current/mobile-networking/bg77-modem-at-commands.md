@@ -2,11 +2,7 @@
 sidebar_key: "mobile-networking/bg77-modem-at-commands"
 title: "BG77 调制解调器 AT 命令"
 source: https://manual.mikrotik.com/docs/mobile-networking/bg77-modem-at-commands
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "BG77 调制解调器 AT 命令"
 ---
 
@@ -197,7 +193,7 @@ OK
 
 第二个值是 BER（%）：
 
-| Value | BER |
+| 值 | BER |
 | --- | --- |
 | 0 | &lt; 0,2 % |
 | 1 | 0,2 % &lt; 0,4 % |
@@ -207,7 +203,7 @@ OK
 | 5 | 3,2 % &lt; 6,4 % |
 | 6 | 6,4 % &lt; 12,8 % |
 | 7 | 12,8 % &lt; |
-| 99 | not known/not detectable |
+| 99 | 未知/不可检测 |
 
 根据示例/输出“***+csq: 25,99***”，结果对应 RSSI~63 dBm，BER 参数无法检测。
 

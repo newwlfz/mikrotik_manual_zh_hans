@@ -7,15 +7,11 @@ tags:
   - 'iscsi'
   - 'storage'
 source: https://manual.mikrotik.com/docs/storage/iscsi
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:15:06.164Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 :::info
-该功能需要 `rose-storage` 软件包；详情请参阅 [Storage](/docs/storage)。
+该功能需要 `rose-storage` 软件包；详情请参阅 [存储](../storage.md)。
 :::
 
 iSCSI 通过 IP 网络提供块存储访问：发起端（客户端）将远程设备视为本地磁盘。RouterOS 可同时充当这两种角色。作为目标端时，它导出一个磁盘或文件磁盘（`iscsi-export=yes`）；作为发起端时，它将远程目标添加为新磁盘。

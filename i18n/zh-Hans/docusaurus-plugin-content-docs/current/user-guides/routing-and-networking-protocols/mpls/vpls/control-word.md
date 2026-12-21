@@ -9,16 +9,12 @@ tags:
   - 'control-word'
   - 'fragmentation'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 VPLS 通过分组交换网络（PSN）上的伪线（PW）将远程站点连接成一个以太网广播域。VPLS 封装会增加开销，因此标签交换路径上的每个接口都必须能够承载比客户发送的数据包更大的数据包。
 
-每种以太网芯片组都有其可发送最大数据包的硬件限制。部分以太网接口仅支持一个 VLAN 标签：其不含以太网帧头和校验和的最大数据包大小（L2MTU）为 1504 字节。这不足以承载经过 VPLS 封装的全尺寸以太网帧：1500 字节有效载荷、14 字节以太网帧头、4 字节 Control Word 以及两个标签的 8 字节，合计 1526 字节。RouterBOARD 设备的 L2MTU 请参阅 [RouterOS 中的 MTU](/docs/hardware/mtu-in-routeros)。
+每种以太网芯片组都有其可发送最大数据包的硬件限制。部分以太网接口仅支持一个 VLAN 标签：其不含以太网帧头和校验和的最大数据包大小（L2MTU）为 1504 字节。这不足以承载经过 VPLS 封装的全尺寸以太网帧：1500 字节有效载荷、14 字节以太网帧头、4 字节 Control Word 以及两个标签的 8 字节，合计 1526 字节。RouterBOARD 设备的 L2MTU 请参阅 [RouterOS 中的 MTU](../../../../hardware/mtu-in-routeros.md)。
 
 并非所有 RouterBOARD 设备都支持足够大的 L2MTU，以便在不进行分片的情况下承载封装后的数据包。针对这些情况，RouterOS 支持使用 4 字节 Control Word（CW）的伪线分片和重组（[RFC 4623](https://www.rfc-editor.org/rfc/rfc4623)）。
 
@@ -30,7 +26,7 @@ RouterOS 使用 Control Word 对 VPLS 隧道内的数据包进行分片和重组
 RouterOS 不会对乱序到达的分片重新排序。乱序到达的分片会被丢弃。
 :::
 
-[`/interface/vpls`](/docs/user-guides/routing-and-networking-protocols/mpls/vpls/docs/cli-reference/interface/vpls) 和 [`/routing/bgp/vpls`](/docs/user-guides/routing-and-networking-protocols/unicast/bgp) 的 `pw-control-word` 参数用于控制 Control Word：
+[`/interface/vpls`](/docs/user-guides/routing-and-networking-protocols/mpls/vpls/docs/cli-reference/interface/vpls) 和 [`/routing/bgp/vpls`](../../unicast/bgp.md) 的 `pw-control-word` 参数用于控制 Control Word：
 
 - `default`：LDP 信令和 BGP 信令的 VPLS 使用 Control Word。Cisco 风格的 VPLS（`cisco-static-id`）不使用。
 - `enabled`：始终使用。
@@ -53,7 +49,7 @@ RFC 将序列号的生成和处理设为可选。RouterOS 会为伪线的数据�
 
 ## 示例：MPLS MTU 为 1500 字节的路径上的 VPLS {#example-vpls-over-a-path-with-a-1500-byte-mpls-mtu}
 
-该示例延续 [VPLS 示例](/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word) 中 LDP 信令部分，不包含其 BGP 信令部分：该示例使用客户 A 在 R2 和 R4 之间的伪线（R2 上为 `a-r4`，R4 上为 `a-r2`），测试地址为 R2 上的 192.168.10.2 和 R4 上的 192.168.10.4。从 R2 到 R4 的路径经过 R3。
+该示例延续 [VPLS 示例](./control-word.md) 中 LDP 信令部分，不包含其 BGP 信令部分：该示例使用客户 A 在 R2 和 R4 之间的伪线（R2 上为 `a-r4`，R4 上为 `a-r2`），测试地址为 R2 上的 192.168.10.2 和 R4 上的 192.168.10.4。从 R2 到 R4 的路径经过 R3。
 
 将 R2 和 R4 上行链路的 MPLS MTU 设置为 1500 字节，与 L2MTU 不允许更大值的链路相同。在 R2 上：
 

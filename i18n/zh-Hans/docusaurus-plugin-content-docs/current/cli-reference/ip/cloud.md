@@ -2,7 +2,10 @@
 sidebar_key: "cli-reference/ip/cloud"
 title: "cloud"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/cloud
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 ## ip/cloud
 **类型：** 设置目录
 
-MikroTik 云服务的设置：DDNS 名称、启动时的时间更新和 Back To Home（远程回家）。路由器向 `cloud2.mikrotik.com` 的 UDP 端口 15252 发送请求。概述和示例请参阅 [Cloud](./cloud.md) 和 [Back To Home](/docs/network-management/cloud/back-to-home)。
+MikroTik 云服务的设置：DDNS 名称、启动时的时间更新和 Back To Home（远程回家）。路由器向 `cloud2.mikrotik.com` 的 UDP 端口 15252 发送请求。概述和示例请参阅 [Cloud](./cloud.md) 和 [Back To Home](../../network-management/cloud/back-to-home.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="ddns-enabled" typ="enum (auto | yes)">

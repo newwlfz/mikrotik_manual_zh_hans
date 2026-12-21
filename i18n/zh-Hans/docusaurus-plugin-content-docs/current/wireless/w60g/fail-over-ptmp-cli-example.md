@@ -7,11 +7,7 @@ tags:
   - 'bridging'
   - 'bonding'
 source: https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptmp-cli-example
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "PtMP CLI 故障切换示例"
 ---
 
@@ -79,7 +75,7 @@ Flags: X - disabled, R - running
 [admin@MikroTik] > /interface/w60g/enable wlan60-1 
 ```
 
-### 用于 station 设备 {#for-station-devices}
+### 适用于 station 设备 {#for-station-devices}
 
 - 选择与网桥设备相同的 SSID、Password 和 frequency，并选择 station-bridge 模式选项，该选项将在设置中充当 **station**，请参阅示例。
 - 最多可将 8 个 station 设备连接到单个 AP，以用作 fail-over。

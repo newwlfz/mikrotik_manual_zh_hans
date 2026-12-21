@@ -8,11 +8,10 @@ tags:
   - 'kubernetes'
   - 'rke2'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-rke2-kubernetes
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T10:01:56.280Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "Container - Kubernetes（RKE2）单节点集群"
 ---
 
@@ -26,8 +25,8 @@ sidebar_label: "Container - Kubernetes（RKE2）单节点集群"
 
 - 一台 [ROSE Data Server](https://mikrotik.com/product/rds2216)。RKE2 对处理器和内存有其自身的[硬件要求](https://docs.rke2.io/install/requirements#hardware)。
 - 两块容量至少为 100 GB 的 U.2 NVMe 磁盘，插入前两个插槽。本指南会删除其中的所有数据。
-- `container` 和 `rose-storage` [软件包](/docs/getting-started/installation-and-upgrade/packages)。
-- 已在 [device-mode](/docs/system-information-and-utilities/device-mode) 中启用 Container 模式。
+- `container` 和 `rose-storage` [软件包](../../getting-started/installation-and-upgrade/packages.md)。
+- 已在 [device-mode](../../system-information-and-utilities/device-mode.md) 中启用 Container 模式。
 - 路由器可访问 Docker Hub 或私有容器注册表。
 
 示例使用以下值。请将其替换为你的网络中的值：
@@ -345,7 +344,7 @@ spec:
 
 ### RKE2 container
 
-该命令会启动 NTP 守护进程、设备管理器，然后启动 RKE2 服务器。`cmd` 是一个列表，各项之间用逗号分隔：`/bin/bash`、`-c` 和脚本。`bash` 将脚本作为单个参数接收，包括其中的空格（请参阅 [`/container`](/docs/cli-reference/container) 中的 `cmd`）：
+该命令会启动 NTP 守护进程、设备管理器，然后启动 RKE2 服务器。`cmd` 是一个列表，各项之间用逗号分隔：`/bin/bash`、`-c` 和脚本。`bash` 将脚本作为单个参数接收，包括其中的空格（请参阅 [`/container`](../../cli-reference/container.md) 中的 `cmd`）：
 
 ```ros
 /container/add \
@@ -498,7 +497,7 @@ kubectl get secret --namespace cattle-system bootstrap-secret \
 
 ## 阅读更多 {#read-more}
 
-- [Container](/docs/containers) - Container 软件包及其设置和限制。
-- [VETH](/docs/containers/veth) - 用于 Container 的虚拟以太网接口。
+- [Container](../../containers.md) - Container 软件包及其设置和限制。
+- [VETH](../veth.md) - 用于 Container 的虚拟以太网接口。
 - [RAID](/docs/containers/user-guides/docs/storage/raid) - 磁盘阵列。
 - [RKE2 文档](https://docs.rke2.io/)。

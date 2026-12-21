@@ -8,14 +8,14 @@ tags:
   - 'configuration-management'
   - 'firmware-upgrade'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/routerboot
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T17:53:41.449Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
-RouterBOOT 是 MikroTik 硬件（路由器、交换机、接入点及其他设备）的引导加载程序。它用于启动 RouterOS，也可以从网络启动设备以进行 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)。本页中的 RouterBOARD 一词指所有运行 RouterOS 的 MikroTik 硬件。x86 计算机和 Cloud Hosted Router 不使用 RouterBOOT。
+RouterBOOT 是 MikroTik 硬件（路由器、交换机、接入点及其他设备）的引导加载程序。它用于启动 RouterOS，也可以从网络启动设备以进行 [Netinstall](./netinstall.md)。本页中的 RouterBOARD 一词指所有运行 RouterOS 的 MikroTik 硬件。x86 计算机和 Cloud Hosted Router 不使用 RouterBOOT。
 
 RouterBOOT 版本与 RouterOS 版本相互独立。`/system/routerboard/print` 会显示当前运行的 RouterBOOT 版本以及已安装的 RouterOS 中包含的版本；请参阅“检查 RouterBOOT 版本”。
 
@@ -27,7 +27,7 @@ RouterBOARD 设备有两个引导加载程序：默认使用的主（常规）�
 /system/routerboard/settings/set force-backup-booter=yes
 ```
 
-备用加载器也会在按住 reset 按钮开机时启动。只有主 RouterBOOT 可以升级，因此如果升级失败，请使用备用加载器启动设备，然后降级主加载器。升级步骤请参阅 [Upgrading RouterBOOT](/docs/hardware/routerboard#upgrading-routerboot)。
+备用加载器也会在按住 reset 按钮开机时启动。只有主 RouterBOOT 可以升级，因此如果升级失败，请使用备用加载器启动设备，然后降级主加载器。升级步骤请参阅 [Upgrading RouterBOOT](../../hardware/routerboard.md#upgrading-routerboot)。
 
 ## Reset 按钮 {#reset-button}
 
@@ -41,7 +41,7 @@ RouterBOARD 设备有两个引导加载程序：默认使用的主（常规）�
 如果在通电前按住按钮，则除上述操作外还会使用备份 RouterBOOT。要在不加载备份引导程序的情况下执行这些操作，请在设备通电后立即按下按钮。
 :::
 
-详情请参阅 [RouterOS configuration reset](/docs/getting-started/configuration-management/routeros-configuration-reset) 了解复位按钮的详细信息、[Reset the password](https://help.mikrotik.com/docs/spaces/RKB/pages/328274/Reset+the+password) 以及视频 [reset sequence](https://www.youtube.com/watch?v=6Unz92rABs8)。
+详情请参阅 [RouterOS 配置重置](../configuration-management/routeros-configuration-reset.md) 了解复位按钮的详细信息、[Reset the password](https://help.mikrotik.com/docs/spaces/RKB/pages/328274/Reset+the+password) 以及视频 [reset sequence](https://www.youtube.com/watch?v=6Unz92rABs8)。
 
 ### Wireless Wire 套件的配置复位 {#configuration-reset-on-wireless-wire-kits}
 
@@ -52,7 +52,7 @@ RouterBOARD 设备有两个引导加载程序：默认使用的主（常规）�
 
 ## RouterBOOT 设置菜单 {#routerboot-setup-menu}
 
-在带有串行控制台端口的 RouterBOARD 设备上，可以打开 RouterBOOT 设置菜单。线缆说明请参阅[串行控制台](/docs/management-tools/serial-console)。串行端口配置为 **115200 bit/s**、**8 个数据位**、**1 个停止位**和**无奇偶校验**。建议禁用硬件流控制。
+在带有串行控制台端口的 RouterBOARD 设备上，可以打开 RouterBOOT 设置菜单。线缆说明请参阅[串行控制台](../../management-tools/serial-console.md)。串行端口配置为 **115200 bit/s**、**8 个数据位**、**1 个停止位**和**无奇偶校验**。建议禁用硬件流控制。
 
 设备启动时，RouterBOOT 会打印其版本和板卡信息，然后等待 2 秒（默认启动延迟），以接收打开设置菜单的按键。<kbd>Control</kbd>+<kbd>E</kbd> 则会启动 Etherboot 模式。
 
@@ -106,7 +106,7 @@ your choice:
 | z | 额外的内核参数 |  |
 | r | 重置 booter 配置 | 重置此菜单中的设置。没有确认提示。 |
 | e | format storage | 销毁存储上的所有数据，包括 RouterOS 配置和许可证。会要求确认（输入 `yes`）。 |
-| w | repartition nand | 设置分区数量，请参阅[分区](/docs/system-information-and-utilities/partitions) |
+| w | repartition nand | 设置分区数量，请参阅[分区](../../system-information-and-utilities/partitions.md) |
 | y | active partition | 加载 RouterOS 所在的分区（适用于带分区的设备） |
 | g | upgrade firmware | 通过 Ethernet 或串行端口（XModem）升级 RouterBOOT |
 | i | board info | 显示板卡类型、序列号、固件版本、CPU、内存、存储和 MAC 地址 |
@@ -285,4 +285,4 @@ Exit bios configuration menu and continues with system startup.
 Do you really want to upgrade firmware? [y/n]
 ```
 
-每个 RouterOS 版本都包含一个 RouterBOOT 版本。升级 RouterOS 后，也要升级 RouterBOOT。要自动执行该操作，请在 [`/system/routerboard/settings`](/docs/cli-reference/system/routerboard/settings) 中设置 `auto-upgrade=yes`。
+每个 RouterOS 版本都包含一个 RouterBOOT 版本。升级 RouterOS 后，也要升级 RouterBOOT。要自动执行该操作，请在 [`/system/routerboard/settings`](../../cli-reference/system/routerboard/settings.md) 中设置 `auto-upgrade=yes`。

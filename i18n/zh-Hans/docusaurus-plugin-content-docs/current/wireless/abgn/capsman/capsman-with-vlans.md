@@ -8,11 +8,7 @@ tags:
   - 'vlan'
   - 'bridging'
 source: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "使用 CAPsMAN 的办公室 Wi-Fi（wireless 软件包）"
 ---
 
@@ -24,13 +20,13 @@ sidebar_label: "使用 CAPsMAN 的办公室 Wi-Fi（wireless 软件包）"
 - `Office-Guest` 是访客 SSID，位于 VLAN 20，网段为 `192.168.20.0/24`。访客无法访问办公局域网或员工 VLAN。
 - 每个接入点在 5 GHz 和 2.4 GHz 上同时发送两个 SSID，并且只连接到办公路由器。
 
-有关 CAPsMAN 的工作原理，请参阅 [How CAPsMAN works](/docs/wireless/abgn/capsman/ap-controller-capsman)。如果接入点使用 `wifi-qcom` 或 `wifi-qcom-ac` 软件包，请改为参阅 [Wi-Fi for an office with CAPsMAN](/docs/wireless/wifi/capsman/office-network)。
+有关 CAPsMAN 的工作原理，请参阅 [CAPsMAN 的工作原理（wireless 软件包）](./ap-controller-capsman.md)。如果接入点使用 `wifi-qcom` 或 `wifi-qcom-ac` 软件包，请改为参阅 [使用 CAPsMAN 的办公室 Wi-Fi](../../wifi/capsman/office-network.md)。
 
 ## 开始之前 {#before-you-begin}
 
-- 办公路由器采用默认配置：LAN 网桥 `bridge`、`LAN` 接口列表和默认防火墙。本指南中，办公 LAN 为 `192.168.99.0/24`，路由器为 `192.168.99.1`。即使没有 Wi-Fi 射频，路由器也需要 `wireless` 软件包才能使用 `/caps-man`；安装方法请参阅[软件包](/docs/getting-started/installation-and-upgrade/packages)。
-- 接入点运行 `wireless` 软件包（`/system/package/print` 可显示该软件包；使用 `wifi-qcom` 或 `wifi-qcom-ac` 软件包的接入点使用 [WiFi CAPsMAN](/docs/wireless/wifi/capsman/office-network)）。它们处于 CAP 模式（`/system/reset-configuration caps-mode=yes`）：接入点将所有端口桥接在 `bridgeLocal` 中，并在其上运行 DHCP Client，使用 CAPsMAN 管理其所有无线接口，并使用 `bridgeLocal` 进行本地转发。可在路由器的 DHCP 租约或 `/ip/neighbor` 中找到其地址。
-- 路由器和接入点之间的交换机在通往路由器和接入点的端口上带标签传递 VLAN 10 和 VLAN 20；接入点的管理流量和办公 PC 的流量保持无标签。请参阅 [VLAN 示例：Trunk 端口和 Access 端口](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports)。如果交换机无法承载 VLAN，或你不确定，请使用管理器转发，如本指南后文所述。
+- 办公路由器采用默认配置：LAN 网桥 `bridge`、`LAN` 接口列表和默认防火墙。本指南中，办公 LAN 为 `192.168.99.0/24`，路由器为 `192.168.99.1`。即使没有 Wi-Fi 射频，路由器也需要 `wireless` 软件包才能使用 `/caps-man`；安装方法请参阅[软件包](../../../getting-started/installation-and-upgrade/packages.md)。
+- 接入点运行 `wireless` 软件包（`/system/package/print` 可显示该软件包；使用 `wifi-qcom` 或 `wifi-qcom-ac` 软件包的接入点使用 [WiFi CAPsMAN](../../wifi/capsman/office-network.md)）。它们处于 CAP 模式（`/system/reset-configuration caps-mode=yes`）：接入点将所有端口桥接在 `bridgeLocal` 中，并在其上运行 DHCP Client，使用 CAPsMAN 管理其所有无线接口，并使用 `bridgeLocal` 进行本地转发。可在路由器的 DHCP 租约或 `/ip/neighbor` 中找到其地址。
+- 路由器和接入点之间的交换机在通往路由器和接入点的端口上带标签传递 VLAN 10 和 VLAN 20；接入点的管理流量和办公 PC 的流量保持无标签。请参阅 [VLAN 示例：Trunk 端口和 Access 端口](../../../bridging-and-switching.md#vlan-example-trunk-and-access-ports)。如果交换机无法承载 VLAN，或你不确定，请使用管理器转发，如本指南后文所述。
 
 ## 在路由器上创建 VLAN {#create-the-vlans-on-the-router}
 
@@ -56,7 +52,7 @@ add address=192.168.20.0/24 gateway=192.168.20.1 dns-server=192.168.20.1
 set allow-remote-requests=yes
 ```
 
-开启 VLAN 过滤，并仅在网桥本身以及每个通向接入点或带接入点的交换机的端口（此处为 `ether2`）上允许这两个 VLAN 通过。如果不启用 VLAN 过滤，任何 LAN 端口上使用 VLAN 10 标记流量的设备都会获得员工地址。无标签的 LAN 流量（包括接入点的管理流量）不受影响。请先开启[安全模式](/docs/getting-started/configuration-management#work-safely-with-safe-mode)：
+开启 VLAN 过滤，并仅在网桥本身以及每个通向接入点或带接入点的交换机的端口（此处为 `ether2`）上允许这两个 VLAN 通过。如果不启用 VLAN 过滤，任何 LAN 端口上使用 VLAN 10 标记流量的设备都会获得员工地址。无标签的 LAN 流量（包括接入点的管理流量）不受影响。请先开启[安全模式](../../../getting-started/configuration-management.md#work-safely-with-safe-mode)：
 
 ```ros
 /interface/bridge/vlan
@@ -284,7 +280,7 @@ provision [find identity=ap-reception]
 
 ## 相关页面 {#related-pages}
 
-- [CAPsMAN 如何工作](/docs/wireless/abgn/capsman/ap-controller-capsman)
-- [WiFi CAPsMAN](/docs/wireless/wifi) 及其 [办公网络指南](/docs/wireless/wifi/capsman/office-network)，适用于 `wifi-qcom` 和 `wifi-qcom-ac` 接入点。
-- [VLAN 示例：trunk 和 access 端口](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports)
-- CLI 参考：[`/caps-man/manager`](/docs/cli-reference/caps-man/manager) 以及其他 `/caps-man` 菜单。
+- [CAPsMAN 如何工作](./ap-controller-capsman.md)
+- [WiFi CAPsMAN](../../wifi.md) 及其 [办公网络指南](../../wifi/capsman/office-network.md)，适用于 `wifi-qcom` 和 `wifi-qcom-ac` 接入点。
+- [VLAN 示例：trunk 和 access 端口](../../../bridging-and-switching.md#vlan-example-trunk-and-access-ports)
+- CLI 参考：[`/caps-man/manager`](../../../cli-reference/caps-man/manager.md) 以及其他 `/caps-man` 菜单。

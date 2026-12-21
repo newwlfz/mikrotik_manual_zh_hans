@@ -5,11 +5,7 @@ title: "CLI 参考版本对比"
 sidebar_label: "CLI 参考版本对比"
 description: "比较两个 RouterOS CLI 参考版本之间的参数。"
 source: https://manual.mikrotik.com/docs/cli-reference/compare-versions
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T07:53:21.975Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 RouterOS 的每次发布都会带来一份新的 CLI 参考：随着功能演进，命令和参数会被添加、重命名和移除。请在下方选择两个版本，以查看它们之间新增和移除了哪些参数。

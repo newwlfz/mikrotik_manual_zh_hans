@@ -8,11 +8,7 @@ tags:
   - 'wireless'
   - '802-11ac'
 source: https://manual.mikrotik.com/docs/wireless/wifi-ac
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T14:08:08.082Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 本节介绍 MikroTik **802.11ac (Wi-Fi 5)** 的 ARM 架构设备。这些产品较为特殊：**同一硬件可通过两个 RouterOS 菜单中的任意一个进行配置**，具体取决于所安装的驱动软件包。请选择与所需功能匹配的菜单。
@@ -25,13 +21,13 @@ translation_source: "llm"
 
 | 如果需要… | 安装软件包 | 配置菜单位置 | 文档 |
 | :-- | :-- | :-- | :-- |
-| WPA3、快速漫游（802.11r）、新 CAPsMAN | `routeros` + `wifi-qcom-ac` | `/interface/wifi` | [Wi-Fi 6 / 7 (802.11ax/be)](/docs/wireless/wifi) - 共用 `/interface/wifi` 菜单 |
-| Nstreme、Nv2、WDS、HWMP+ mesh、旧版 CAPsMAN | `routeros` + `wireless` | `/interface/wireless` | [802.11 a/b/g/n](/docs/wireless/abgn) - 共用 `/interface/wireless` 菜单 |
+| WPA3、快速漫游（802.11r）、新 CAPsMAN | `routeros` + `wifi-qcom-ac` | `/interface/wifi` | [Wi-Fi 6 / 7 (802.11ax/be)](./wifi.md) - 共用 `/interface/wifi` 菜单 |
+| Nstreme、Nv2、WDS、HWMP+ mesh、旧版 CAPsMAN | `routeros` + `wireless` | `/interface/wireless` | [802.11 a/b/g/n](./abgn.md) - 共用 `/interface/wireless` 菜单 |
 
-内置射频不能同时使用这两个软件包。如需切换，请参阅[替换“wireless”软件包](/docs/wireless/wifi#replacing-wireless-package)。
+内置射频不能同时使用这两个软件包。如需切换，请参阅[替换“wireless”软件包](./wifi.md#replacing-wireless-package)。
 
 :::info
-新的 `/interface/wifi` 菜单管理 **Wi-Fi 5 wave2 及更新版本** 的接口，因此运行 `wifi-qcom-ac` 的 802.11ac 设备与 802.11ax/be 设备使用同一菜单，但存在一些例外，例如缺少 **distance** 设置。该菜单的文档位于 [Wi-Fi 6 / 7 (802.11ax/be)](/docs/wireless/wifi)。本节链接到该参考文档，而不重复其内容。
+新的 `/interface/wifi` 菜单管理 **Wi-Fi 5 wave2 及更新版本** 的接口，因此运行 `wifi-qcom-ac` 的 802.11ac 设备与 802.11ax/be 设备使用同一菜单，但存在一些例外，例如缺少 **distance** 设置。该菜单的文档位于 [Wi-Fi 6 / 7 (802.11ax/be)](./wifi.md)。本节链接到该参考文档，而不重复其内容。
 :::
 
 ## 可选择驱动程序的设备 {#devices-with-a-choice-of-driver}

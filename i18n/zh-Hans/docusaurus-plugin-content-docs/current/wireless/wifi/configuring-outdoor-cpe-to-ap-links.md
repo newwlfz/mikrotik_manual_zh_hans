@@ -7,15 +7,11 @@ tags:
   - 'wifi'
   - 'ap-configuration'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T14:08:08.082Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "配置室外 CPE 到 AP 链路"
 ---
 
-**Package:** `wifi-qcom`
+**软件包：** `wifi-qcom`
 
 室内接入点配备低增益全向天线：它们以“甜甜圈”形状向接入点四周发送信号。在无干扰的开阔空间中，其覆盖距离可达约 100 米，在建筑物内则要小得多。
 
@@ -91,16 +87,16 @@ set [ find default-name=wifi1 ] configuration.distance=3
 
 ![Internet connected to a gateway router with a DHCP server, the AP as a DHCP client behind it and a station linked to the AP](/img/fbef14d774a94c76.webp)
 
-1. 将 AP 的 Ethernet 和 Wi-Fi 接口添加到 [网桥](/docs/bridging-and-switching) 中。
-2. 在网桥上添加 [DHCP Client](/docs/network-management/dhcp/client)，或添加静态 [IP 地址](/docs/cli-reference/ip/address) 和默认 [路由](/docs/cli-reference/ip/route)。
-3. 如有需要，更改 [接口列表成员](/docs/cli-reference/interface/list/member)。
+1. 将 AP 的 Ethernet 和 Wi-Fi 接口添加到 [网桥](../../bridging-and-switching.md) 中。
+2. 在网桥上添加 [DHCP Client](../../network-management/dhcp/client.md)，或添加静态 [IP 地址](../../cli-reference/ip/address.md) 和默认 [路由](../../cli-reference/ip/route.md)。
+3. 如有需要，更改 [接口列表成员](../../cli-reference/interface/list/member.md)。
 
 当 AP 本身是路由器并充当站点的 DHCP Server 时：
 
 ![Internet connected directly to the AP, which is the gateway router and DHCP server for the station](/img/9114f213f2546935.webp)
 
-1. 使用以太网端口作为上行链路：添加 [DHCP Client](/docs/network-management/dhcp/client)，或添加静态 IP 地址和默认路由，并将该端口添加到 `WAN` [接口列表](/docs/cli-reference/interface/list)中。
-2. 在 Wi-Fi 接口或该 Wi-Fi 接口所属的网桥上添加 IP 地址和 [DHCP Server](/docs/network-management/dhcp/server)。
+1. 使用以太网端口作为上行链路：添加 [DHCP Client](../../network-management/dhcp/client.md)，或添加静态 IP 地址和默认路由，并将该端口添加到 `WAN` [接口列表](../../cli-reference/interface/list.md)中。
+2. 在 Wi-Fi 接口或该 Wi-Fi 接口所属的网桥上添加 IP 地址和 [DHCP Server](../../network-management/dhcp/server.md)。
 
 ## 设置站点 {#set-up-the-station}
 
@@ -118,7 +114,7 @@ station 使用 AP 的 SSID、安全设置和密码短语，`channel.frequency` �
 
 ### 为 CPE 的客户端配置路由 {#route-the-cpes-clients}
 
-CPE 的 Wi-Fi 接口是互联网端口，CPE 后面的设备被 [NAT](/docs/firewall-and-quality-of-service/firewall/nat) 隐藏。这是大多数 CPE 的默认配置。
+CPE 的 Wi-Fi 接口是互联网端口，CPE 后面的设备被 [NAT](../../firewall-and-quality-of-service/firewall/nat.md) 隐藏。这是大多数 CPE 的默认配置。
 
 ![AP with a DHCP server on 192.168.88.X/24, a station with a wifi DHCP client and an Ethernet DHCP server on 192.168.77.X/24, and a PC on 192.168.77.Y/24](/img/f962c200f2e841f3.webp)
 
@@ -154,7 +150,7 @@ CPE 需要：
    set [ find default-name=wifi1 ] configuration.mode=station-bridge
    ```
 
-`station-bridge` 适用于使用 `/interface/wifi` 菜单的 MikroTik 设备之间。对于旧版 `wireless` 软件包的站点模式，请参阅[无线站点模式](/docs/wireless/user-guides/wireless-station-modes)。
+`station-bridge` 适用于使用 `/interface/wifi` 菜单的 MikroTik 设备之间。对于旧版 `wireless` 软件包的站点模式，请参阅[无线站点模式](../user-guides/wireless-station-modes.md)。
 
 ## 检查链路 {#check-the-link}
 

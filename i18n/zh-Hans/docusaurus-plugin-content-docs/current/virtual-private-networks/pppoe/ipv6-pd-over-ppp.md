@@ -8,15 +8,11 @@ tags:
   - 'dhcpv6'
   - 'ppp'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "PPP 上的 IPv6 PD"
 ---
 
-PPP 服务器可以为每个用户的用户路由器后面的网络分配一个 IPv6 前缀。这就是通过 PPP 链路的 DHCPv6 前缀委派（PD）：当用户连接时，服务器在该用户的接口上添加一个动态 [DHCPv6 服务器](/docs/network-management/dhcp/dhcpv6-server)，而用户的用户路由器通过 DHCPv6 客户端向它请求前缀。
+PPP 服务器可以为每个用户的用户路由器后面的网络分配一个 IPv6 前缀。这就是通过 PPP 链路的 DHCPv6 前缀委派（PD）：当用户连接时，服务器在该用户的接口上添加一个动态 [DHCPv6 服务器](../../network-management/dhcp/dhcpv6-server.md)，而用户的用户路由器通过 DHCPv6 客户端向它请求前缀。
 
 本示例使用 PPPoE。
 
@@ -35,7 +31,7 @@ PPP 服务器可以为每个用户的用户路由器后面的网络分配一个 
 /ppp/profile/set subscribers dhcpv6-pd-pool=pd-pool
 ```
 
-该设置仅对更改后连接的用户生效。[PPPoE](/docs/virtual-private-networks/pppoe) 页面介绍如何添加服务器、配置文件和用户。
+该设置仅对更改后连接的用户生效。[PPPoE](../pppoe.md) 页面介绍如何添加服务器、配置文件和用户。
 
 ## 客户端 {#client}
 
@@ -91,7 +87,7 @@ Columns: NAME, PREFIX, PREFIX-LENGTH, ACTUAL-PREFIX, VALID-LIFETIME
 
 ## 阅读更多 {#read-more}
 
-- [`/ppp/profile`](/docs/cli-reference/ppp/profile), [`/ipv6/dhcp-client`](/docs/cli-reference/ipv6/dhcp-client), [`/ipv6/pool`](/docs/cli-reference/ipv6/pool)
-- [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)
-- [PPPoE](/docs/virtual-private-networks/pppoe)
-- [DHCPv6 server](/docs/network-management/dhcp/dhcpv6-server)
+- [`/ppp/profile`](../../cli-reference/ppp/profile.md), [`/ipv6/dhcp-client`](../../cli-reference/ipv6/dhcp-client.md), [`/ipv6/pool`](../../cli-reference/ipv6/pool.md)
+- [PPP AAA](../../authentication-authorization-accounting/ppp-aaa.md)
+- [PPPoE](../pppoe.md)
+- [DHCPv6 server](../../network-management/dhcp/dhcpv6-server.md)

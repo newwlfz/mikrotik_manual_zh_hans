@@ -8,11 +8,7 @@ tags:
   - 'ppp'
   - 'lcp'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "单链路和多链路上的 MLPPP"
 ---
 
@@ -69,9 +65,9 @@ graph LR
 
 `/interface/pppoe-client/monitor` 输出中的 `active-links` 显示该连接使用的链路数。如果有两个接口而该值为 1，则说明服务器不支持跨多条链路的 MLPPP。
 
-其余配置与单链路客户端相同：PPPoE 客户端接口即路由器的 WAN 接口。请参阅 [PPPoE](/docs/virtual-private-networks/pppoe)，防火墙相关内容请参阅 [Filter](/docs/firewall-and-quality-of-service/firewall/filter)。
+其余配置与单链路客户端相同：PPPoE 客户端接口即路由器的 WAN 接口。请参阅 [PPPoE](../pppoe.md)，防火墙相关内容请参阅 [过滤器](../../firewall-and-quality-of-service/firewall/filter.md)。
 
 ## 阅读更多 {#read-more}
 
-- [`/interface/pppoe-client`](/docs/cli-reference/interface/pppoe-client), [`/interface/pppoe-server/server`](/docs/cli-reference/interface/pppoe-server/server)
-- [PPPoE](/docs/virtual-private-networks/pppoe)
+- [`/interface/pppoe-client`](../../cli-reference/interface/pppoe-client.md), [`/interface/pppoe-server/server`](../../cli-reference/interface/pppoe-server/server.md)
+- [PPPoE](../pppoe.md)

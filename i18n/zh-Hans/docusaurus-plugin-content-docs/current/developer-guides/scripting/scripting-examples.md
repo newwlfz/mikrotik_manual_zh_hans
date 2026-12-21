@@ -6,11 +6,7 @@ description: "本页提供 MikroTik RouterOS 的脚本示例，演示如何使�
 tags:
   - 'scripting'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/scripting-examples
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "脚本示例"
 ---
 
@@ -156,7 +152,7 @@ add address=3.4.5.6 comment=myRad
 
 此脚本会生成备份文件，并将其发送到指定的电子邮件地址。邮件主题包含路由器名称、当前日期和时间。
 
-注意，使用此脚本前必须先配置 SMTP 服务器。配置选项请参阅 [/tool e-mail](/docs/system-information-and-utilities/e-mail)。
+注意，使用此脚本前必须先配置 SMTP 服务器。配置选项请参阅 [/tool e-mail](../../system-information-and-utilities/e-mail.md)。
 
 ```ros
 /system backup save name=email_backup
@@ -272,7 +268,7 @@ add chain=forward content=youtube.com action=drop
 
 该脚本要求文件中的条目采用以下格式：
 
-username,password,local\_address,remote\_address,profile,service
+用户名、密码、local_address、remote_address、profile、service
 
 :::note
 文件必须使用 CR/LF 换行符（Windows 格式），因为脚本会搜索行间的 `\r\n` 序列。使用单独 `\n` 换行符的文件（例如以 Unix 格式上传的文件，或使用 `\n` 编写的脚本生成的文件）无法匹配。

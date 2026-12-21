@@ -8,11 +8,7 @@ tags:
   - 'null-modem-cables'
   - 'rs232'
 source: https://manual.mikrotik.com/docs/management-tools/serial-console
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "串行控制台"
 ---
 
@@ -36,7 +32,7 @@ Serial Console 功能用于配置直接访问型配置设施（显示器/键盘�
 
 该线缆完全不使用握手引脚：
 
-| Side1 (DB9f) | Side2 (DB9f) | Function |
+| Side1 (DB9f) | Side2 (DB9f) | 功能 |
 | --: | --: | :-- |
 | 2 | 3 | Rx ← Tx |
 | 3 | 2 | Tx → Rx |
@@ -50,7 +46,7 @@ Serial Console 功能用于配置直接访问型配置设施（显示器/键盘�
 
 带有环回握手的 Null modem 线缆可解决该问题；其主要用途是让按规范实现的软件误以为存在可用的握手信号：
 
-| Side1 (DB9f) | Side2 (DB9f) | Function |
+| Side1 (DB9f) | Side2 (DB9f) | 功能 |
 | :-- | :-- | :-- |
 | 2 | 3 | Rx ← Tx |
 | 3 | 2 | Tx → Rx |
@@ -68,7 +64,7 @@ Serial Console 功能用于配置直接访问型配置设施（显示器/键盘�
 
 不建议将此类电缆与 RouterOS 一起使用。
 
-| Side1 (DB9f) | Side2 (DB9f) | Function |
+| Side1 (DB9f) | Side2 (DB9f) | 功能 |
 | :-- | :-- | :-- |
 | 1 | 7+8 | RTS2 → CTS2 + CD1 |
 | 2 | 3 | Rx ← Tx |
@@ -82,7 +78,7 @@ Serial Console 功能用于配置直接访问型配置设施（显示器/键盘�
 
 与专用软件配合使用，不应与 RouterOS 一起使用。
 
-| Side1 (DB9f) | Side2 (DB9f) | Function |
+| Side1 (DB9f) | Side2 (DB9f) | 功能 |
 | --: | --: | :-- |
 | 2 | 3 | Rx ← Tx |
 | 3 | 2 | Tx → Rx |
@@ -98,8 +94,8 @@ Serial Console 功能用于配置直接访问型配置设施（显示器/键盘�
 
 |  | 无握手 | 回环握手 | 部分握手 | 完全握手 |
 | :-- | :-- | :-- | :-- | :-- |
-| RouterBoards with limited port functionality | Y | Y | N\* | N |
-| RouterBoards  with full functionality | Y | Y | Y | N |
+| 端口功能受限的 RouterBoards | Y | Y | N\* | N |
+| 功能完整的 RouterBoards | Y | Y | Y | N |
 
 \* - 仅在禁用硬件流控制时可能有效
 
@@ -147,7 +143,7 @@ Cloud Core Router 系列设备在 PCB 板上有一个串行排针，称为 J402 
 
 ## 串口终端用法 {#serial-terminal-usage}
 
-RouterOS 允许通过串口与连接到路由器的设备和其他系统通信，可使用 [`/system/serial-terminal`](/docs/cli-reference/system/serial-terminal) 命令。所有键盘输入都会转发到串口，来自该端口的所有数据都会输出到所连接的设备。
+RouterOS 允许通过串口与连接到路由器的设备和其他系统通信，可使用 [`/system/serial-terminal`](../cli-reference/system/serial-terminal.md) 命令。所有键盘输入都会转发到串口，来自该端口的所有数据都会输出到所连接的设备。
 
 首先，必须有一个空闲的串口。如果设备只有一个串口（例如所有 RouterBoards、WRAP/ALIX 板等），则必须禁用此串口上的系统控制台，才能将其用作 **Serial Terminal** 连接其他设备（例如交换机、调制解调器）：
 
@@ -167,7 +163,7 @@ RouterOS 允许通过串口与连接到路由器的设备和其他系统通信�
 
   您可以将 RouterBOOT 重新配置为仅在收到 <kbd>Delete</kbd> 字符时才进入 RouterBOOT 菜单，从而降低重启时路由器卡住的概率！
 
-  或者，对于较新版本，可以使用 ["Silent boot"](/docs/getting-started/installation-and-upgrade/routerboot) 功能来抑制串行接口上的任何输出，包括移除启动声音。
+  或者，对于较新版本，可以使用 ["Silent boot"](../getting-started/installation-and-upgrade/routerboot.md) 功能来抑制串行接口上的任何输出，包括移除启动声音。
 :::
 
 接下来，必须根据所连接设备的串口设置来配置串口。使用以下命令可将串口设置为 19200 Baud 8N1。需要使用哪些设置取决于所连接的设备：
@@ -210,7 +206,7 @@ RouterOS 允许通过串口与连接到路由器的设备和其他系统通信�
 默认情况下，控制台绑定到串行端口。
 :::
 
-首先，通过禁用 [`/system/console`](/docs/management-tools/console) 菜单中的条目，解除控制台与串口的绑定：
+首先，通过禁用 [`/system/console`](./console.md) 菜单中的条目，解除控制台与串口的绑定：
 
 ```routeros
 /system/console/disable 0

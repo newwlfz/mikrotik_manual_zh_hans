@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/setup"
 sidebar_position: 8
 title: "setup"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/setup
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## ip/hotspot/setup
 **类型：** 命令
 
-`/ip/hotspot/setup` 命令会询问下列问题，并创建 HotSpot 服务器、其服务器配置、第一个用户；若缺少 IP 地址、IP 池、DHCP Server 或伪装规则，也会一并创建。请参阅 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 指南。
+`/ip/hotspot/setup` 命令会询问下列问题，并创建 HotSpot 服务器、其服务器配置、第一个用户；若缺少 IP 地址、IP 池、DHCP Server 或伪装规则，也会一并创建。请参阅 [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="alt { interface1: iface_enum

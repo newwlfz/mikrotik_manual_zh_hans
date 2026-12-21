@@ -8,11 +8,7 @@ tags:
   - 'routeros-features'
   - 'storage'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/files
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "文件"
 ---
 
@@ -33,7 +29,7 @@ sidebar_label: "文件"
    contents=hello
 ```
 
-通过 [File Share](/docs/network-management/cloud/file-share)（Back To Home（远程回家））共享的文件和目录会带有 `S`（共享）标志，并显示包含共享链接的 `url` 属性。路由器之间的文件同步在 `/file/sync` 菜单中配置，请参阅 [Rsync](/docs/storage/rsync)。
+通过 [文件共享](../network-management/cloud/file-share.md)（Back To Home（远程回家））共享的文件和目录会带有 `S`（共享）标志，并显示包含共享链接的 `url` 属性。路由器之间的文件同步在 `/file/sync` 菜单中配置，请参阅 [Rsync](../storage/rsync.md)。
 
 ## 在 WinBox 中管理文件 {#manage-files-in-winbox}
 
@@ -53,13 +49,13 @@ sidebar_label: "文件"
 
 在配备 NAND 闪存的多核设备上（例如 CCR 系列路由器和 RB4011），RouterOS 使用回写缓存：文件更改先缓冲在 RAM 中，之后再写入闪存介质，因此最多可能延迟 40 秒。这可降低 CPU 占用和闪存磨损。但是，在此时间窗口内突然断电**可能留下空文件或零长度文件**，因为更改尚未写入闪存。
 
-在某些设备上，RouterOS 会压缩存储的文件以占用更少的磁盘空间。`/file` 显示原始文件大小，但 `/system/resource` 中的 [`free-hdd-space`](/docs/cli-reference/system/resource#free-hdd-space) 按压缩后的大小计算，因此显示的可用空间可能比预期更多。
+在某些设备上，RouterOS 会压缩存储的文件以占用更少的磁盘空间。`/file` 显示原始文件大小，但 `/system/resource` 中的 [`free-hdd-space`](../cli-reference/system/resource.md#free-hdd-space) 按压缩后的大小计算，因此显示的可用空间可能比预期更多。
 
 ## 文件操作 {#file-operations}
 
 ### 创建文件或目录 {#create-a-file-or-directory}
 
-使用 [`/file/add`](/docs/cli-reference/file) 命令，并指定 `type=file` 或 `type=directory`：
+使用 [`/file/add`](../cli-reference/file.md) 命令，并指定 `type=file` 或 `type=directory`：
 
 ```ros
 [admin@MikroTik] > /file/add name=my-file.txt type=file
@@ -68,7 +64,7 @@ sidebar_label: "文件"
 
 ### 读取文件内容 {#read-file-contents}
 
-`get` 仅对不超过 60 KiB 的文件返回 `contents` 属性；对于更大的文件，它不返回任何内容。要读取更大的文件，请使用 [`/file/read`](/docs/cli-reference/file/read) 命令，该命令以字符串形式返回文件的一个分块：
+`get` 仅对不超过 60 KiB 的文件返回 `contents` 属性；对于更大的文件，它不返回任何内容。要读取更大的文件，请使用 [`/file/read`](../cli-reference/file/read.md) 命令，该命令以字符串形式返回文件的一个分块：
 
 ```ros
 [admin@MikroTik] > :put [/file/get text.txt contents]
@@ -80,7 +76,7 @@ sidebar_label: "文件"
 
 ### 查看文件头部或尾部 {#head-or-tail-a-file}
 
-使用 [`/file/head`](/docs/cli-reference/file/head) 和 [`/file/tail`](/docs/cli-reference/file/tail) 打印文件的前 `n` 行或后 `n` 行（默认为 10 行）：
+使用 [`/file/head`](../cli-reference/file/head.md) 和 [`/file/tail`](../cli-reference/file/tail.md) 打印文件的前 `n` 行或后 `n` 行（默认为 10 行）：
 
 ```ros
 [admin@MikroTik] > /file/head test.txt n=3 numbered
@@ -91,7 +87,7 @@ sidebar_label: "文件"
 
 ### 复制文件或目录 {#copy-a-file-or-directory}
 
-使用 [`/file/copy`](/docs/cli-reference/file/copy) 命令。目录会被递归复制，包括其中所有内容：
+使用 [`/file/copy`](../cli-reference/file/copy.md) 命令。目录会被递归复制，包括其中所有内容：
 
 ```ros
 [admin@MikroTik] > /file/add name=test1.txt type=file
@@ -109,4 +105,4 @@ Columns: NAME, TYPE, SIZE, LAST-MODIFIED
 5 dir2/test1copy.txt  .txt file     0  2026-09-25 12:12:20
 ```
 
-所有参数都记录在 [`/file`](/docs/cli-reference/file) CLI 参考中。
+所有参数都记录在 [`/file`](../cli-reference/file.md) CLI 参考中。

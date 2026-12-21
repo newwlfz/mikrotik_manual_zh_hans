@@ -7,15 +7,11 @@ tags:
   - 'chr'
   - 'hyper-v'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/hyperv
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CHR：Hyper-V 安装"
 ---
 
-按照 [CHR: Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation) 中的说明，使用下载页面提供的 VHDX 镜像创建虚拟机。仅支持 Generation 1 虚拟机。
+按照 [CHR：安装](../chr-installation.md) 中的说明，使用下载页面提供的 VHDX 镜像创建虚拟机。仅支持 Generation 1 虚拟机。
 
 ## 支持的网络适配器和磁盘控制器 {#supported-network-adapters-and-disk-controllers}
 
@@ -34,4 +30,4 @@ sidebar_label: "CHR：Hyper-V 安装"
 ## 虚拟网络 {#virtual-networks}
 
 - Microsoft：[Create and configure a virtual switch with Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines)，对于较旧的主机，请参阅 [Configuring Virtual Networks](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc816585(v=ws.10))（Windows Server 2008 R2）。
-- 关于 CHR 上的 VLAN，请参阅 [CHR：故障排除](/docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting)。
+- 关于 CHR 上的 VLAN，请参阅 [CHR：故障排除](./troubleshooting.md)。

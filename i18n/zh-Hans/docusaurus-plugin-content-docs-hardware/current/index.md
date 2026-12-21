@@ -2,12 +2,8 @@
 title: "硬件指南"
 sidebar_position: 1
 source: https://manual.mikrotik.com/hardware/
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
 sidebar_label: "硬件指南"
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 MikroTik 产品的硬件手册——涵盖端口、插槽、按钮、安装选项、供电和规格。关于软件配置和操作，请参阅 [RouterOS 文档](/docs/introduction)。

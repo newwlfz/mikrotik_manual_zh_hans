@@ -3,11 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beac
 sidebar_position: 2
 title: "适用于 iOS 设备的 MikroTik Beacon Manager"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "适用于 iOS 设备的 MikroTik Beacon Manager"
 ---
 
@@ -103,7 +99,7 @@ TG-BT5-IN 型号没有温度传感器！
 
 ![Beacon Manager for iOS Configuration tab with Eddystone, MikroTik, iBeacon, Reset device and Factory sleep](/img/ef18782a567b4bf3.webp)
 
-### "Accelerometer" settings
+### “Accelerometer”设置 {#accelerometer-settings}
 
 本节允许你修改 "Power mode"、"Measurements"、"Wakeup Threshold and Duration"、"Free Fall Threshold and Duration"、"Angle Threshold" 和 "Low noise filter" 设置。
 
@@ -157,7 +153,7 @@ TG-BT5-IN 型号没有温度传感器！
 
 用于启用或禁用低噪声滤波器的选项。低噪声滤波器用于降低测量中的噪声密度。启用此功能会略微增加功耗。
 
-### "Transmission" settings
+### “Transmission”设置 {#transmission-settings}
 
 本节可用于配置标签的“Tx power level”。
 
@@ -167,13 +163,13 @@ TG-BT5-IN 型号没有温度传感器！
 
 发射功率电平，单位为 dBm（分贝毫瓦）。可在 -28dBm...6dBm 之间变化。Tx Power 仅用于增大或减小标签的发射功率。
 
-### "Advertismenet" settings
+### “Advertismenet” 设置 {#advertismenet-settings}
 
 在广播模式下，标签通过蓝牙广播数据包广播自身的信息。具体信息取决于广播数据包的类型（该类型可在设置中更改）。
 
 目前支持的类型如下：
 
-MikroTik, [Eddystone-TLM](https://play.google.com/store/apps/details?id=com.mikrotik.android.bt5&hl=en_US&gl=US&pli=1), [Eddystone-UID](https://github.com/google/eddystone/tree/master/eddystone-uid) and [iBeacon](https://developer.apple.com/ibeacon/).
+MikroTik、[Eddystone-TLM](https://play.google.com/store/apps/details?id=com.mikrotik.android.bt5&hl=en_US&gl=US&pli=1)、[Eddystone-UID](https://github.com/google/eddystone/tree/master/eddystone-uid) 和 [iBeacon](https://developer.apple.com/ibeacon/)。
 
 Eddystone-TLM、Eddystone-UID 和 iBeacon 格式可配置 4 个参数。MikroTik 格式还可配置一个名为“encrypt packets”的附加参数：
 
@@ -195,7 +191,7 @@ Eddystone-TLM、Eddystone-UID 和 iBeacon 格式可配置 4 个参数。MikroTik
 - 启用 impact 触发器且设备被推动或移动时，advertisement 数据包立即发送。
 - 启用 encrypt 参数后，hex 负载数据（如加速度、温度、运行时间、触发器动作和电池电量百分比）将使用私钥加密。该密钥仅标签所有者知晓（在购买时获得）。
 
-### "System" settings
+### “System”设置 {#system-settings}
 
 system 部分可用于重置标签的设置，并将标签置于出厂休眠模式。
 

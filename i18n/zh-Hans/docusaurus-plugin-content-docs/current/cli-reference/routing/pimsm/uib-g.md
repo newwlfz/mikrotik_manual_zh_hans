@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/pimsm/uib-g"
 sidebar_position: 8
 title: "uib-g"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/uib-g
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T18:50:55.895Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-上游信息库：(*,G) 表项，每个接收者加入的组对应一个，并包含该组的汇聚点（RP）。(S,G) 表项位于 [`uib-sg`](/docs/cli-reference/routing/pimsm/uib-sg) 中。这些菜单仅包含只读表项。请参阅 [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) 页面。
+上游信息库：(*,G) 表项，每个接收者加入的组对应一个，并包含该组的汇聚点（RP）。(S,G) 表项位于 [`uib-sg`](./uib-sg.md) 中。这些菜单仅包含只读表项。请参阅 [PIM-SM](../../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="R" typ="rp-local">The router itself is the Rendezvous Point (RP) for this group.</ArgTableRow>

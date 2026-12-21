@@ -2,7 +2,10 @@
 title: "QRT 5"
 slug: /qrt-5
 source: https://manual.mikrotik.com/hardware/qrt-5
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 5GHz AP/Backbone/CPE，双链，千兆以太网。完整规格和手册请参阅 [QRT 5 产品页面](https://mikrotik.com/product/RB911G-5HPnD-QRT)。

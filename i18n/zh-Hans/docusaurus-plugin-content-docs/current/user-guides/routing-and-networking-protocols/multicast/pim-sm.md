@@ -8,16 +8,12 @@ tags:
   - 'igmp'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 IP 组播将相同的数据传送给多个接收方。发送方向组播组地址传输数据，接收方告知网络自己希望接收发送到该组的数据。网络将数据从发送方传送至接收方。
 
-当组的发送方和接收方位于同一网段时，无需路由器，并且启用 [IGMP snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping) 的交换机会将流量限制在连接有接收方的端口。当它们位于不同网段时，组播路由协议会在它们之间建立路径。
+当组的发送方和接收方位于同一网段时，无需路由器，并且启用 [IGMP snooping](../../../bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md) 的交换机会将流量限制在连接有接收方的端口。当它们位于不同网段时，组播路由协议会在它们之间建立路径。
 
 Protocol Independent Multicast - Sparse Mode（PIM-SM，[RFC 7761](https://www.rfc-editor.org/rfc/rfc7761)）是 RouterOS 的组播路由协议。协议无关是指 PIM 不依赖于特定的单播路由协议：它使用路由表中的路由，无论这些路由由哪个协议创建。稀疏模式是指仅将数据传送至有接收方请求接收该数据的网段。为了查找其直连网络上的接收方，路由器对 IPv4 使用 Internet Group Management Protocol（IGMP），对 IPv6 使用 Multicast Listener Discovery（MLD）。
 
@@ -27,16 +23,16 @@ PIM-SM 是 RouterOS 主软件包的一部分。它在 SMIPS 设备（hAP lite、
 
 该配置包含以下部分，各部分位于各自的菜单中：
 
-- 实例（[`/routing/pimsm/instance`](/docs/cli-reference/routing/pimsm/instance)）：每个地址族一个，
+- 实例（[`/routing/pimsm/instance`](../../../cli-reference/routing/pimsm/instance.md)）：每个地址族一个，
   `afi=ip`（默认）或 `afi=ipv6`。
-- PIM 接口（[`/routing/pimsm/interface-template`](/docs/cli-reference/routing/pimsm/interface-template)）：
+- PIM 接口（[`/routing/pimsm/interface-template`](../../../cli-reference/routing/pimsm/interface-template.md)）：
   与其他路由器交换 PIM 消息并转发组播的接口。
 - IGMP 和 MLD 查询器
-  （[`/routing/pimsm/igmp-interface-template`](/docs/cli-reference/routing/pimsm/igmp-interface-template)）：
+  （[`/routing/pimsm/igmp-interface-template`](../../../cli-reference/routing/pimsm/igmp-interface-template.md)）：
   连接接收方的接口。路由器在此发送 IGMP（或 MLD）查询，并从报告中获知组播组。
 - 汇聚点（RP）：某个组的共享树的根。在
-  [`/routing/pimsm/static-rp`](/docs/cli-reference/routing/pimsm/static-rp) 中手动设置，或由引导路由器（BSR）
-  分发（[`/routing/pimsm/bsr`](/docs/cli-reference/routing/pimsm/bsr)）。
+  [`/routing/pimsm/static-rp`](../../../cli-reference/routing/pimsm/static-rp.md) 中手动设置，或由引导路由器（BSR）
+  分发（[`/routing/pimsm/bsr`](../../../cli-reference/routing/pimsm/bsr.md)）。
 
 ## 在单台路由器上为两个网络之间路由组播 {#route-multicast-between-two-networks-on-one-router}
 
@@ -65,7 +61,7 @@ add instance=pimsm-instance-1 interfaces=ether2
 add instance=pimsm-instance-1 interfaces=ether3
 ```
 
-要测试配置，请使用 RouterOS 设备作为发送方和客户端。在客户端上，使用 [Group Management Protocol](/docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol) 加入组 239.1.1.1，并添加一条 mangle 规则，用于统计到达该组的数据包：
+要测试配置，请使用 RouterOS 设备作为发送方和客户端。在客户端上，使用 [组管理协议](./group-management-protocol.md) 加入组 239.1.1.1，并添加一条 mangle 规则，用于统计到达该组的数据包：
 
 ```ros
 /ip/address
@@ -87,7 +83,7 @@ add chain=output dst-address=239.1.1.1 action=change-ttl new-ttl=set:16
 /ping 239.1.1.1 interface=ether2 count=5
 ```
 
-也可以使用发送方上的[流量生成器](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator)发送连续流。流量生成器仅在[Device-mode](/docs/system-information-and-utilities/device-mode)中启用 `traffic-gen` 时才能工作：
+也可以使用发送方上的[流量生成器](../../../diagnostics-monitoring-and-troubleshooting/traffic-generator.md)发送连续流。流量生成器仅在[Device-mode](../../../system-information-and-utilities/device-mode.md)中启用 `traffic-gen` 时才能工作：
 
 ```ros
 /tool/traffic-generator/packet-template
@@ -97,8 +93,8 @@ add interface=ether2 ip-dst=239.1.1.1 \
 ```
 
 在客户端，Mangle 规则的计数器显示已收到这五个数据包。也可以使用
-[Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) 或
-[Packet Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer)：
+[Torch](../../../diagnostics-monitoring-and-troubleshooting/torch.md) 或
+[数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)：
 
 ```ros
 [admin@MikroTik] > /ip/firewall/mangle/print stats
@@ -155,7 +151,7 @@ graph TB
     R3 ---|"ether3<br/>192.168.30.1/24"| C
 ```
 
-配置 IP 地址和 OSPF（参见 [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf)）。发送方和客户端的网络为 passive OSPF 接口：OSPF 通告这些网络，但不会在其中查找邻居。
+配置 IP 地址和 OSPF（参见 [OSPF](../unicast/ospf.md)）。发送方和客户端的网络为 passive OSPF 接口：OSPF 通告这些网络，但不会在其中查找邻居。
 
 **R1 (RP)**
 
@@ -417,4 +413,4 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 
 PIM-SM 日志记录在 `pim` 主题下。`route,pim,info` 消息显示实例、接口和组何时创建。
 
-有关所有属性，请参阅 CLI 参考中的 [`/routing/pimsm`](/docs/cli-reference/routing/pimsm)。
+有关所有属性，请参阅 CLI 参考中的 [`/routing/pimsm`](../../../cli-reference/routing/pimsm.md)。

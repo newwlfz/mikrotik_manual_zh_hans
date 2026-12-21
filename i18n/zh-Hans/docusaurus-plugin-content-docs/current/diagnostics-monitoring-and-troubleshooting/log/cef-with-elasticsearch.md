@@ -8,11 +8,7 @@ tags:
   - 'cef-logging'
   - 'kibana'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log/cef-with-elasticsearch
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CEF 与 Elasticsearch"
 ---
 
@@ -20,7 +16,7 @@ sidebar_label: "CEF 与 Elasticsearch"
 
 Elasticsearch 是一种流行的 NoSQL 数据库，可用于存储各种数据，包括 CEF 日志。结合 Kibana，可以构建一个强大的工具来分析来自 RouterOS 设备的 CEF 日志。以下步骤依赖 Elasticsearch 集成，因此需要先具备可正常运行的 Elasticsearch 环境。下面的步骤不涵盖 Elasticsearch 和 Kibana 的安装配置说明，而是介绍设置 CEF 日志收集与分析的相关步骤。
 
-Elasticsearch 支持多种配置方式。以下步骤使用这一种：
+Elasticsearch 支持多种配置方式。以下步骤采用其中一种：
 
 - RouterOS（10.0.0.1）设备将 CEF 日志发送到运行 [CEF 集成](https://www.elastic.co/docs/reference/integrations/cef) 的服务器（10.0.0.2）。
 - 运行 CEF 集成的服务器（10.0.0.2）接收 CEF 日志、处理数据并将其发送到 [Fleet Server](https://www.elastic.co/guide/en/fleet/current/fleet-server.html)（10.0.0.3）。

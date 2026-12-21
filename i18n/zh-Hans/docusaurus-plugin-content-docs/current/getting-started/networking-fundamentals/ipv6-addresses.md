@@ -8,11 +8,7 @@ tags:
   - 'ip'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "IPv6 地址"
 ---
 
@@ -95,7 +91,7 @@ IPv6 没有**广播地址**。组播完全取代广播。
 - 特殊用途地址。
 - 兼容性地址。
 
-节点可通过**无状态地址自动配置**（SLAAC）自动获取全局单播地址，具体请参阅 [IPv6 邻居发现](/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery)。
+节点可通过**无状态地址自动配置**（SLAAC）自动获取全局单播地址，具体请参阅 [IPv6 邻居发现](./ipv6-neighbor-discovery.md)。
 
 ### 链路本地地址 {#link-local-address}
 

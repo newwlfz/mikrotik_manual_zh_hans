@@ -6,17 +6,13 @@ description: "RouterOS 在单独的进程中运行 FIB 更新、路由协议和 
 tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "路由协议多核支持"
 ---
 
 RouterOS 将路由工作拆分为在独立进程中运行的任务，从而可以使用多个 CPU 核心。一个“main”任务会启动和停止其他任务，并处理它们之间的数据。每个任务都可以分配“私有”内存，只有该任务可以使用，也可以分配“共享”内存，所有路由任务都可以使用。
 
-[`/routing/stats/process`](/docs/cli-reference/routing/stats/process) 列出进程、每个进程运行的任务，以及它们的内存和 CPU 时间。
+[`/routing/stats/process`](../../cli-reference/routing/stats/process.md) 列出进程、每个进程运行的任务，以及它们的内存和 CPU 时间。
 
 ## 路由任务 {#routing-tasks}
 
@@ -37,7 +33,7 @@ RouterOS 将路由工作拆分为在独立进程中运行的任务，从而可�
 
 除 BGP 会话进程外，即使协议未配置，所有这些任务也会运行。
 
-在 `/routing/settings` 中设置 [`single-process=yes`](/docs/cli-reference/routing/settings) 后，任务会在重启后于主进程中共同运行。具有默认亲和性的 BGP 会话仍会获得各自的进程。CLI 参考行给出了默认值。
+在 `/routing/settings` 中设置 [`single-process=yes`](../../cli-reference/routing/settings.md) 后，任务会在重启后于主进程中共同运行。具有默认亲和性的 BGP 会话仍会获得各自的进程。CLI 参考行给出了默认值。
 
 ## 监控进程 {#monitor-the-processes}
 
@@ -69,11 +65,11 @@ Columns: TASKS, PRIVATE-MEM-BLOCKS, SHARED-MEM-BLOCKS, PSS, RSS, VMS, ID, PID, R
    bgp-output-10.99.0.3
 ```
 
-该路由器运行 OSPF，并具有三个 BGP 会话，其对等体为 10.99.0.2、10.99.0.3 和 10.99.0.4。每个 BGP 会话都有各自的进程（`bgp-remote-1` 至 `bgp-remote-3`），该进程同时运行其输入任务和输出任务。[`/routing/stats/memory`](/docs/cli-reference/routing/stats/memory) 菜单按对象类型显示每个进程的内存：预留、已使用和空闲内存。
+该路由器运行 OSPF，并具有三个 BGP 会话，其对等体为 10.99.0.2、10.99.0.3 和 10.99.0.4。每个 BGP 会话都有各自的进程（`bgp-remote-1` 至 `bgp-remote-3`），该进程同时运行其输入任务和输出任务。[`/routing/stats/memory`](../../cli-reference/routing/stats/memory.md) 菜单按对象类型显示每个进程的内存：预留、已使用和空闲内存。
 
 ## BGP 会话和亲和性 {#bgp-sessions-and-affinity}
 
-BGP 会话的输入（接收）和输出（发送）可以在各自独立的进程中运行，也可以共享一个进程运行。[connection](/docs/cli-reference/routing/bgp/connection) 或 [template](/docs/cli-reference/routing/bgp/template) 的 [`input.affinity`](/docs/cli-reference/routing/bgp/connection#input.affinity) 和 [`output.affinity`](/docs/cli-reference/routing/bgp/connection#output.affinity) 参数决定它们的运行位置：
+BGP 会话的输入（接收）和输出（发送）可以在各自独立的进程中运行，也可以共享一个进程运行。[connection](../../cli-reference/routing/bgp/connection.md#input.affinity) 或 [template](../../cli-reference/routing/bgp/connection.md#output.affinity) 的 [`input.affinity`](../../cli-reference/routing/bgp/connection.md) 和 [`output.affinity`](../../cli-reference/routing/bgp/template.md) 参数决定它们的运行位置：
 
 - 当两者都未设置时，每个会话获得一个进程，该进程同时运行其输入和输出。
 - `input.affinity=alone` 在独立进程中运行每个会话的输入。对于核心数和邻居数量都较多的路由器，这很可能就是最佳选项。
@@ -81,7 +77,7 @@ BGP 会话的输入（接收）和输出（发送）可以在各自独立的进�
 - `input.affinity` 设为 `remote-as`、`instance`、`afi` 或 `vrf` 时，会尝试将新会话的输入运行在与具有相同 remote AS、instance、地址族或 VRF 的会话相同的进程中。
 - `output.affinity` 接受相同的取值。`output.affinity=input` 使输出运行在与输入相同的进程中，`output.affinity` 未设置时也是如此。
 
-更改亲和性会重启会话。[`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session) 以 `input.procid` 和 `output.procid` 中的数字显示每个会话的进程。数字 1 为主进程。
+更改亲和性会重启会话。[`/routing/bgp/session`](../../cli-reference/routing/bgp/session.md) 以 `input.procid` 和 `output.procid` 中的数字显示每个会话的进程。数字 1 为主进程。
 
 在核心数较少的设备上，调整亲和性取值可以提升性能，因为任务之间共享数据比在单个任务内处理同样的数据略慢。例如，在单核或双核设备上，在主进程中运行输入和输出（`input.affinity=main`）可以提升性能。
 

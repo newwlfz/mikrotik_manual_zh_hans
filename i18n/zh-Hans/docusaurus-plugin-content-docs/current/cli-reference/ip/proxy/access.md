@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/proxy/access"
 title: "access"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy/access
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T10:49:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## ip/proxy/access
 **类型：** 目录
 
-允许、拒绝、重定向或更改代理客户端请求的规则，适用于 HTTP 和 HTTPS（`CONNECT`）请求。代理按从上到下的顺序检查规则，第一条匹配的规则决定处理结果。未匹配任何规则的请求将被允许。未设置匹配条件的规则匹配所有请求。在匹配器值前加上 `!` 前缀可对其取反，例如 `src-address=!192.168.88.0/24`。示例请参阅 [Web Proxy](/docs/network-management/proxy/web-proxy)。
+允许、拒绝、重定向或更改代理客户端请求的规则，适用于 HTTP 和 HTTPS（`CONNECT`）请求。代理按从上到下的顺序检查规则，第一条匹配的规则决定处理结果。未匹配任何规则的请求将被允许。未设置匹配条件的规则匹配所有请求。在匹配器值前加上 `!` 前缀可对其取反，例如 `src-address=!192.168.88.0/24`。示例请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled. The rule is not used. New rules are created enabled.</ArgTableRow>
@@ -67,5 +63,5 @@ What the proxy does with a matching request.
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="hits" typ="num">Number of requests the rule matched. Reset it with [`reset-counters`](/docs/cli-reference/ip/proxy/access/reset-counters) or [`reset-counters-all`](/docs/cli-reference/ip/proxy/access/reset-counters-all).</ArgTableRow>
+<ArgTableRow arg="hits" typ="num">Number of requests the rule matched. Reset it with [`reset-counters`](./access/reset-counters.md) or [`reset-counters-all`](./access/reset-counters-all.md).</ArgTableRow>
 </ArgTable>

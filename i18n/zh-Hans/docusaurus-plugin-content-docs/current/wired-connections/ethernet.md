@@ -8,18 +8,18 @@ tags:
   - 'auto-negotiation'
   - 'link-modes'
 source: https://manual.mikrotik.com/docs/wired-connections/ethernet
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "以太网"
 ---
 
-MikroTik RouterOS 支持多种类型的以太网接口，涵盖铜双绞线上的 10Mbps 至 10Gbps 以太网、1Gbps、10Gbps、25Gbps 的 SFP/SFP+/SFP28 接口，以及 40Gbps、100Gbps、200Gbps、400Gbps 的 QSFP+/QSFP28/QSFP56/QSFP56-DD 接口。某些 RouterBoard 设备配备 combo 接口，该接口同时包含两种接口类型（例如双绞线以太网和 SFP/SFP+ 接口），允许选择最合适的选项或创建物理链路故障切换。通过 RouterOS，可以控制链路速率、自动协商、双工模式等各种以太网相关属性，监控收发器诊断信息，并查看大量以太网相关统计信息。
+MikroTik RouterOS 支持多种类型的以太网接口，包括从 10Mbps 到 10Gbps 的铜质双绞线以太网、1Gbps、10Gbps、25Gbps SFP/SFP+/SFP28 接口以及 40Gbps、100Gbps、200Gbps、400Gbps QSFP+/QSFP28/QSFP56/QSFP56-DD 接口。部分 RouterBOARD 设备配有 combo 接口，该接口同时包含两种接口类型（例如铜质双绞线以太网和 SFP/SFP+ 接口），可选择最合适的类型，或建立物理链路故障转移。RouterOS 可控制链路速率、自动协商和双工模式等以太网属性，并显示收发器诊断信息和大量以太网统计信息。
 
 :::info
-有关 MikroTik SFP 和 QSFP 类型接口及其兼容性的更多信息，请参阅[有线接口兼容性](/docs/wired-connections/mikrotik-wired-interface-compatibility)页面。
+有关 MikroTik SFP 和 QSFP 接口及其兼容性，请参阅 [MikroTik 有线接口兼容性](./mikrotik-wired-interface-compatibility.md)。
 :::
 
 ## 自动协商与强制链路模式 {#auto-negotiation-and-forced-link-mode}
@@ -28,9 +28,9 @@ MikroTik RouterOS 支持多种类型的以太网接口，涵盖铜双绞线上�
 
 两端如何达成一致取决于接口以及线缆或模块：
 
-- **双绞线以太网（RJ45）：** 两端交换各自通告的链路模式，并使用双方都支持的最快速率模式。
-- **CRS8xx 交换机上 25 Gbit/s 及更快速的直连铜缆（DAC）：** 端口使用 IEEE 802.3 Clause 73 自动协商。两端交换各自通告的链路模式和 FEC 模式，使用双方都通告的最快速链路模式，然后通过链路训练对链路进行调优。两端不需要具有相同的最快速模式。使用 `fec-mode=auto` 时，两端还会就 FEC 模式达成一致。这些端口仅协商 25 Gbit/s 及更快速的链路模式：对于 10 Gbit/s 链路，请在两端使用强制模式（参见[强制模式](/docs/wired-connections/ethernet#forced-mode)）。
-- **其他 SFP 和 QSFP 链路以及光模块：** 两端不交换通告的链路模式。每一端都会尝试其通告的最快速链路模式，因此只有当两端具有相同的最快速通告模式时，链路才会建立。
+- **铜质双绞线以太网（RJ45）：** 两端交换各自通告的链路模式，并使用双方都支持的最快速率模式。
+- **CRS8xx 交换机上 25 Gbit/s 及更高速率的直连铜缆（DAC）：** 端口使用 IEEE 802.3 Clause 73 自动协商。两端交换各自通告的链路模式和 FEC 模式，使用双方都通告的最快链路模式，然后通过链路训练调整链路。两端不必具有相同的最快模式。使用 `fec-mode=auto` 时，两端还会就 FEC 模式达成一致。这些端口仅协商 25 Gbit/s 及更高速率的链路模式：如需 10 Gbit/s 链路，请在两端使用强制模式（参见[强制模式](./ethernet.md#forced-mode)）。
+- **其他 SFP 和 QSFP 链路以及光模块：** 两端不交换通告的链路模式。每一端都会尝试其通告的最快链路模式，因此只有当两端通告的最快模式相同时链路才会建立。
 
 在 CRS8xx DAC 链路上，协商和链路训练需要几秒钟，对于每通道 50 Gbit/s 的链路模式（如 `200G-baseCR4`）需要更长时间。如果未能建立链路，端口会自动重新开始自动协商。
 
@@ -87,23 +87,23 @@ set qsfp56-dd-1-1 advertise=25G-baseCR,100G-baseCR4
 :::info
 **链路模式命名规则**
 
-**传输速率**：第一个数字后跟 “M” 或 “G”（例如 10M、100M、1G），表示以兆比特每秒或千兆比特每秒为单位的数据传输速率。
+**传输速率**：第一个数字后跟 “M” 或 “G”（例如 10M、100M、1G），表示以兆比特每秒或吉比特每秒为单位的数据传输速率。
 
 **接口类型**：“base” 之后的符号表示接口类型：
 
-- **T**：表示双绞线电缆，后面跟双工模式（半双工或全双工）。
-- **SR-LR**：表示“短距离”和“长距离”光模块，还包括 LRM、ER、ZR 等其他变体。这些链路模式应与光模块配合使用。
-- **CR**：表示双轴铜缆，用于直连铜缆（DAC）。对于 1Gbps DAC，合适的链路模式是 1G-baseX。
-- **FX：**表示基于光纤电缆的快速以太网。这还包括 LX——长波长标准。
+- **T**：表示双绞线布线，其后为双工模式（half 或 full）。
+- **SR-LR**：表示“短距离”和“长距离”光模块，还包括 LRM、ER 和 ZR 等其他变体。这些链路模式应与光模块配合使用。
+- **CR**：表示双轴铜缆，与直接连接电缆（DAC）配合使用。对于 1Gbps DAC，适用的链路模式为 1G-baseX。
+- **FX：** 表示基于光纤电缆的快速以太网。还包括 LX——长波长标准。
 
 **线路数量**：
 
 - **SR2-LR2/CR2**：表示两条线路。
 - **SR4-LR4/CR4**：表示四条线路。
-- **SR8-LR8/CR8：**表示八条线路。
+- **SR8-LR8/CR8：** 表示八条线路。
 :::
 
-在手动为接口配置 advertise 位之前，请先执行命令 `/interface/ethernet/monitor` 并查看 “supported” 列表，以确定支持哪些位。您也可以在 “sfp-supported” 字段下查看收发器支持的 advertise 位。此外，“advertising” 将显示 RouterOS 已自动设置的位。该列表是通过比较接口和收发器上可用的最大链路模式值并选择匹配项生成的。
+手动设置 `advertise` 之前，请使用 `/interface/ethernet/monitor` 检查接口支持哪些链路模式：`supported` 列出接口的链路模式，`sfp-supported` 列出模块的链路模式。`advertising` 显示 RouterOS 自动设置的链路模式，即接口和模块都支持的链路模式。
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/monitor qsfp28-1-1
@@ -126,9 +126,9 @@ set [ find default-name=qsfp28-1-4 ] advertise=25G-baseCR
 ```
 
 :::warning
-**注意**：多通道接口链路模式（50G-baseCR2、50G-baseSR2-LR2）无法在单通道接口（SFP28/SFP56）上配置。
+多通道链路模式（`50G-baseCR2`、`50G-baseSR2-LR2`）无法在单通道接口（SFP28/SFP56）上配置。
 
-所有产品均禁用了 IEEE 802.3az Energy Efficient Ethernet（EEE）功能。无法手动启用或禁用 EEE 设置。
+所有 MikroTik 产品均禁用了 IEEE 802.3az 节能以太网（EEE），且没有可用于启用它的设置。
 :::
 
 ### 以太网 LED 行为 {#ethernet-led-behavior}
@@ -137,7 +137,7 @@ set [ find default-name=qsfp28-1-4 ] advertise=25G-baseCR
 
 - 常亮 – 最高速率
 
-#### Yellow/Amber LED (Activity/Speed)
+#### 黄色/琥珀色 LED（活动/速率） {#yellowamber-led-activityspeed}
 
 - 常亮 - 链路已建立。
 - 熄灭 – 无链路。
@@ -147,7 +147,41 @@ set [ find default-name=qsfp28-1-4 ] advertise=25G-baseCR
 
 当 `auto-negotiation=no` 时，接口仅使用 `speed` 中设置的链路模式和 `fec-mode` 中设置的 FEC 模式。在两端设置相同的链路模式和 FEC 模式。当两端无法协商链路模式时（例如 CRS8xx 交换机端口上的 10 Gbit/s DAC 链路），或自动配置因线缆或模块而失败时，使用强制模式。
 
-当连接 DAC 线缆或光模块后，日志记录中出现警告消息时，例如：
+不要只在一端强制设置链路模式。在以下示例中，`ether2` 被强制设置为 100 Mbit/s 全双工，而网线的另一端 `ether3` 仍使用自动协商：
+
+```ros
+/interface/ethernet/set ether2 auto-negotiation=no speed=100M-baseT-full
+```
+
+链路以 100 Mbit/s 建立，但 `ether3` 以半双工运行（`full-duplex: no`）：
+
+```ros
+[admin@MikroTik] > /interface/ethernet/monitor ether3 once
+                      name: ether3
+                    status: link-ok
+          auto-negotiation: done
+                      rate: 100Mbps
+               full-duplex: no
+           tx-flow-control: no
+           rx-flow-control: no
+                 supported: 10M-baseT-half
+                            10M-baseT-full
+                            100M-baseT-half
+                            100M-baseT-full
+                            1G-baseT-half
+                            1G-baseT-full
+               advertising: 10M-baseT-half
+                            10M-baseT-full
+                            100M-baseT-half
+                            100M-baseT-full
+                            1G-baseT-half
+                            1G-baseT-full
+  link-partner-advertising: 100M-baseT-half
+```
+
+在两端设置相同的链路模式，或在两端都保留自动协商并使用 `advertise` 限制速率，例如 `advertise=100M-baseT-full`。禁用自动协商时不支持千兆和 NBASE-T 双绞线链路。
+
+连接 DAC 线缆或光模块后，如果日志中出现如下警告：
 
 ```ros
 10:20:47 interface,warning sfp-sfpplus1 module auto-initialization failed, try forced-mode
@@ -155,7 +189,7 @@ set [ find default-name=qsfp28-1-4 ] advertise=25G-baseCR
 
 这可能表明已连接的线缆或模块的 EEPROM 校验和损坏或无效，从而导致自动连接配置失败。
 
-在这种情况下，可以尝试手动设置链路模式，这可能有助于建立可用的链路。下面提供了强制端口设置的示例：
+在此类情况下，手动设置链路模式有助于建立可用链路。强制端口设置示例：
 
 - 用于 DAC 线缆以及 1G/10G/25G 的连接速度。
 
@@ -167,7 +201,7 @@ set [ find default-name=sfp-sfpplus1 ] auto-negotiation=no speed=25G-baseCR
 ```
 
 :::info
-注意：选择接口速率设置时，请注意 DAC 线缆支持的速率（查看线缆规格数据）
+请选择 DAC 线缆支持的链路模式，并参阅线缆规格。
 :::
 
 - 适用于光模块及 1G/10G/25G 连接速率。
@@ -180,16 +214,16 @@ set [ find default-name=sfp-sfpplus1 ] auto-negotiation=no speed=25G-baseSR-LR
 ```
 
 :::warning
-注意：选择接口速率设置时，请注意光模块支持的速率（查看模块规格数据）
+请选择光模块支持的链路模式，并参阅模块规格。
 
-EEPROM 校验和有误的模块不会向以太网监控输出任何 EEPROM 信息，这也意味着 SFP DDM 监控对这类模块不起作用。
+EEPROM 校验和错误的模块在 Ethernet monitor 中不显示 EEPROM 信息，因此也不显示其 DDM 值。
 :::
 
 ### FEC
 
 FEC（Forward Error Correction）是一种数字信号处理方法，它通过在发送端的数据中添加信息（校验位）来改善 SFP28、QSFP+ 和 QSFP28 链路的误码率。接收端随后利用这些信息检测并纠正传输过程中可能引入的错误。
 
-为确保链路成功建立，链路两端应使用相同的 *fec-mode*。默认值为 *auto*，会禁用 FEC，但在两端协商 FEC 模式的情况除外：即 CRS8xx 交换机上速率达到 25 Gbit/s 及以上的 DAC 链路（参见[自动协商与强制链路模式](/docs/wired-connections/ethernet#auto-negotiation-and-forced-link-mode)）。可将其改为 *fec74*（也称为 FC-FEC）或 *fec91*（也称为 RS-FEC）。有关 FEC 模式选项的详细信息，请参阅[属性](/docs/wired-connections/ethernet#properties)说明。下表列出各链路模式及其支持的 FEC 模式：
+为确保链路成功建立，请在链路两端使用相同的 `fec-mode`。默认值 `auto` 会禁用 FEC，但两端协商 FEC 模式的情况除外：在 CRS8xx 交换机上速率达到 25 Gbit/s 及以上的 DAC 链路（请参阅[自动协商和强制链路模式](./ethernet.md#auto-negotiation-and-forced-link-mode)）。可将其改为 `fec74`（也称为 FC-FEC）或 `fec91`（也称为 RS-FEC）。有关 FEC 模式选项的更多信息，请参阅 [`/interface/ethernet` CLI 参考](./ethernet.md)中的 `fec-mode`。下表列出链路模式和支持的 FEC 模式：
 
 | 链路模式（用于 advertise 和 speed 属性） | 支持的 FEC 模式 |
 | :-- | :-- |
@@ -211,116 +245,19 @@ FEC（Forward Error Correction）是一种数字信号处理方法，它通过�
 | 400G-baseCR8 | fec91（必需） |
 
 :::warning
-**注意**：CCR2004-1G-2XS-PCIe 设备不支持在 SFP28 接口上使用 fec91。
+CCR2004-1G-2XS-PCIe 不支持在 SFP28 接口上使用 `fec91`。
 :::
-
-## 属性 {#properties}
-
-**Sub-menu:** `/interface/ethernet`
-
-本节介绍以太网接口的配置选项。
-
-| 属性 | 描述 |
-| :-- | :-- |
-| **advertise** （*链路模式，参见 [Advertise](/docs/wired-connections/ethernet#advertise)*；默认：） | 接口提供的链路模式，仅在启用自动协商时适用。两端如何使用这些模式取决于接口以及线缆或模块（参见 [自动协商与强制链路模式](/docs/wired-connections/ethernet#auto-negotiation-and-forced-link-mode)）。通告高于接口实际支持速率的速率可能导致未定义行为。允许使用多个选项。 |
-| **arp** （*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*；默认：**enabled**） | 地址解析协议模式：<ul><li>disabled - 接口将不使用 ARP</li><li>enabled - 接口将使用 ARP</li><li>local-proxy-arp - 路由器在接口上执行代理 ARP，并向同一接口发送应答</li><li>proxy-arp - 路由器在接口上执行代理 ARP，并向其他接口发送应答</li><li>reply-only - 接口仅回复来自匹配 IP 地址/MAC 地址组合的请求，这些组合作为静态条目输入到 <a href="/docs/wired-connections/network-management/arp" rel="nofollow">ARP</a> 表中。不会自动将动态条目存储到 ARP 表中。因此，要使通信成功，必须已经存在有效的静态条目。</li></ul> |
-| **arp-timeout** （*auto \| integer*；默认：**auto**） | 当未从 IP 收到数据包后，ARP 记录在 ARP 表中保留多长时间。值 `auto` 等于 IP/Settings 中 `arp-timeout` 的值，默认为 30s。 |
-| **arp-accept** （*yes \| no*；默认：**no**） | 定义接受从尚未出现在 ARP 表中的设备收到的免费 ARP（GARP）帧的行为：<ul><li>no - 不会在 ARP 表中创建新条目</li><li>yes - 会在 ARP 表中创建新条目</li></ul> 该设置自 RouterOS 版本 7.25.1 起可用。 |
-| **auto-negotiation** （*yes \| no*；默认：**yes**） | 启用后，接口会从 <code>advertise</code> 中的模式与另一端协商链路模式（参见 <a href="#auto-negotiation-and-forced-link-mode">自动协商与强制链路模式</a>）。禁用后，接口仅使用 <code>speed</code> 中设置的链路模式。<ul><li><strong>注 1：</strong>不应仅在一端禁用自动协商，否则以太网接口可能无法正常工作。</li><li><strong>注 2：</strong>在禁用自动协商时，千兆以太网和 NBASE-T 以太网链路无法工作。</li></ul> |
-| **bandwidth** （*integer/integer*；默认：**unlimited/unlimited**） | 设置接口将处理的最大 rx/tx 带宽（单位为 kbps）。所有 Atheros [switch-chip](/docs/bridging-and-switching/switch-chip-features) 端口均支持 TX 限制。仅 Atheros8327/QCA8337 switch-chip 端口支持 RX 限制。 |
-| **cable-setting** （*default \| short \| standard*；默认：**default**） | 更改线缆长度设置（仅适用于 NS DP83815/6 网卡）。 |
-| **combo-mode** （*auto \| copper \| sfp*；默认：**auto**） | 选择 auto 模式时，首先连接的端口将建立链路。如果该链路失败，另一个端口将尝试建立新链路。重启后，两个端口中的任意一个都可能处于运行状态，具体取决于哪个端口会先成功建立链路。选择 sfp 模式时，接口将仅通过 SFP/SFP+ 插槽工作。选择 copper 模式时，接口将仅通过 RJ45 以太网端口工作。 |
-| **comment** （*string*；默认：） | 条目的描述性名称。 |
-| **disable-running-check** （*yes \| no*；默认：**yes**） | 禁用运行检查。如果该值设置为 'no'，路由器会自动检测 NIC 是否已连接到网络中的设备。默认值为 'yes'，因为较旧的 NIC 不支持该功能。（仅与 CHR 和 x86 相关） |
-| **fec-mode** （*auto \| fec74 \| fec91 \| off*；默认：**auto**） | 更改 SFP28、QSFP+ 和 QSFP28 接口的前向纠错（FEC）模式。链路两端应使用相同的模式，否则 FEC 不匹配可能导致链路无法工作，甚至出现虚假链路连接。<br/><strong>建议启用 FEC，尤其是在 CRS3xx、CRS5xx 系列交换机之间创建链路时。某些光模块可能依赖 MAC 中的 FEC 功能。</strong><br/><ul><li>auto - 两端在 CRS8xx 交换机上的 25 Gbit/s 及更高速率的 DAC 链路上协商 FEC 模式。其他情况下与 off 相同</li><li>fec74 - 启用 IEEE 802.3 第 74 条 FEC（即 FC-FEC），可用于 25Gbps、40Gbps 和 50Gbps 链路模式</li><li>fec91 - 启用 IEEE 802.3 第 91 条 FEC（即 RS-FEC），可用于 25Gbps、50Gbps、100Gbps、200Gbps 和 400Gbps 链路模式</li><li>off - 禁用 FEC。</li></ul> |
-| **tx-flow-control** （*on \| off \| auto*；默认：**off**） | 设置为 on 时，端口会向上游设备生成暂停帧，以暂时停止数据包传输。仅当路由器的某个输出接口拥塞且数据包无法再传输时，才会生成暂停帧。**auto** 与 **on** 相同，区别在于当 auto-negotiation=yes 时，流控状态会考虑另一端通告的内容来确定。 |
-| **rx-flow-control** （*on \| off \| auto*；默认：**off**） | 设置为 on 时，端口会处理收到的暂停帧，并在需要时暂停传输。**auto** 与 **on** 相同，区别在于当 auto-negotiation=yes 时，流控状态会考虑另一端通告的内容来确定。 |
-| **l2mtu** （*integer [0..65536]*；默认：） | 二层最大传输单元。[了解更多](/docs/hardware/mtu-in-routeros)。 |
-| **mac-address** （*MAC*；默认：） | 接口的媒体访问控制地址。 |
-| **mdix-enable** （*yes \| no*；默认：**yes**） | 端口是否启用 MDI/X 自动交叉线缆修正功能（特定于硬件，例如 RB500 上的 ether1 可设置为 yes/no。在其他硬件上固定为 'yes'。） |
-| **mtu** （*integer [0..65536]*；默认：**1500**） | 三层最大传输单元 |
-| **name** （*string*；默认：） | 接口的名称。 |
-| **orig-mac-address** （*read-only: MAC*；默认：） | 接口的原始媒体访问控制地址。 |
-| **passthrough-interface** （*interface*；默认：） | 在 CCR2004-1G-2XS-PCIe 设备上将接口设置为直通模式。默认情况下，PCIe 接口将显示为四个虚拟以太网接口。两个接口以直通模式连接到 25G SFP28 插槽。其余两个虚拟 Ethernet-PCIe 接口与千兆以太网端口桥接，用于管理访问。 |
-| **poe-out** （*auto-on \| forced-on \| off*；默认：**off**） | PoE Out 设置。[`Read more`](/docs/hardware/poe-out)。 |
-| **poe-priority** （*integer [0..99]*；默认：） | PoE Out 设置。[`Read more`](/docs/hardware/poe-out)。 |
-| **sfp-shutdown-temperature** （*integer*；默认：**95** \| **80**） | 检测到 SFP 模块温度过高时，接口将暂时关闭的温度（摄氏度，引入于 v6.48）。SFP/SFP+/SFP28 接口的默认值为 95，QSFP+/QSFP28 接口的默认值为 80（引入于 v7.6）。 |
-| **sfp-rate-select** （*high \| low*；默认：**high**） | 允许控制 SFP 端口的速率选择引脚。 |
-| **speed** （*链路模式，参见 [Advertise](/docs/wired-connections/ethernet#advertise)*；默认：） | 设置接口的链路模式，仅在禁用自动协商时适用。设置高于接口实际支持速率的速率可能导致未定义行为。仅允许单个选项。 |
-
-**Read-only properties**
-
-| 属性 | 说明 |
-| :-- | :-- |
-| **running** (*yes \| no*) | 接口是否正在运行。注意，某些接口没有 running 检查，它们始终报告为“running”。 |
-| **slave** (*yes \| no*) | 接口是否配置为另一个接口的从属接口（例如 [Bonding](/docs/high-availability-solutions/bonding) 或 [Bridge](/docs/bridging-and-switching)） |
-| **switch** (*integer*) | 交换机芯片接口所属的 ID。 |
-
-## 菜单专用命令 {#menu-specific-commands}
-
-| 属性 | 说明 |
-| :-- | :-- |
-| **blink**（*[id, name]*） | 使以太网 LED 闪烁 |
-| **monitor**（*[id, name]*） | 监控以太网状态。[了解更多](/docs/wired-connections/ethernet#monitor)。 |
-| **reset-counters**（*[id, name]*） | 重置统计计数器。[了解更多](/docs/wired-connections/ethernet#stats)。 |
-| **reset-mac-address**（*[id, name]*） | 将 MAC 地址重置为厂商默认值。 |
-| **cable-test**（*string*） | 显示检测到的线对问题。[`Read More`](/docs/wired-connections/ethernet#detect-cable-problems)。 |
 
 ## Monitor
 
-要查看当前链路速率及其他以太网相关属性，或查看收发器的详细诊断信息，请使用 `/interface/ethernet/monitor` 命令。不同类型接口（例如双绞线以太网接口或 SFP 接口）或不同收发器（例如 SFP 和 QSFP）显示的信息可能有所不同。
+要查看当前链路速率和其他以太网属性，或查看收发器的详细诊断信息，请使用 `/interface/ethernet/monitor` 命令。不同接口类型（例如双绞线以太网或 SFP 接口）和不同收发器（例如 SFP 和 QSFP）显示的信息有所不同。
 
-### 属性 {#properties-1}
-
-| 属性 | 说明 |
-| :-- | :-- |
-| **advertising**（*链路模式*） | 接口通告的链路模式。仅当启用自动协商时生效。 |
-| **auto-negotiation**（*disabled \| done \| failed \| incomplete*） | 当前自动协商状态：<ul><li>disabled - 已禁用协商</li><li>done - 协商已完成</li><li>failed - 协商失败</li><li>incomplete - 协商尚未完成</li></ul> |
-| **default-cable-settings**（*short \| standard*） | 默认线缆长度设置（仅适用于 NS DP83815/6 网卡）<ul><li>short - 支持短线缆</li><li>standard - 支持标准线缆</li></ul> |
-| **fec**（*fec74 \| fec91 \| off*） | 当前 FEC 模式。 |
-| **full-duplex**（*yes \| no*） | 数据是否同时双向传输 |
-| **link-partner-advertising**（*链路模式*） | 链路对端通告的链路模式。仅当启用自动协商时生效。 |
-| **rate**（*10Mbps \| 100Mbps \| 1Gbps \| 2.5Gbps \| 5Gbps \| 10Gbps \| 25Gbps \| 40Gbps \| 50Gbps \| 100Gbps \| 200Gbps \| 400Gbps*） | 连接的实际数据速率。 |
-| **status**（*link-ok \| no-link \| unknown*） | 接口的当前链路状态<ul><li>link-ok - 网卡已连接到网络</li><li>no-link - 网卡未连接到网络</li><li>unknown - 无法识别连接状态（网卡不上报连接状态时）</li></ul> |
-| **tx-flow-control**（*yes \| no*） | 是否使用 TX 流控 |
-| **rx-flow-control**（*yes \| no*） | 是否使用 RX 流控 |
-| **combo-state**（*copper \| sfp*） | combo 接口使用的 combo 模式 |
-| **sfp-module-present**（*yes \| no*） | 笼中是否插有收发器 |
-| **sfp-rx-loss**（*yes \| no*） | 是否丢失接收信号 |
-| **sfp-tx-fault**（*yes \| no*） | 收发器发射端是否处于故障状态 |
-| **sfp-type**（*SFP/SFP+/SFP28/SFP56 \| DWDM-SFP/SFP+ \| QSFP \| QSFP+ \| QSFP28/QSFP56 \| QSFPDD*） | 所使用的收发器类型 |
-| **sfp-cmis-revision** *(string)* | 收发器 CMIS 修订号 |
-| **sfp-connector-type**（*SC \| LC \| optical-pigtail \| copper-pigtail \| multifiber-parallel-optic-1x12 \| multifiber-parallel-optic-1x16 \| no-separable-connector \| RJ45*） | 所使用的收发器连接器类型 |
-| **sfp-link-length-9um**（*m*） | 收发器支持的单模 9/125um 光纤链路长度 |
-| **sfp-link-length-sm** *(km)* | 收发器支持的单模光纤链路长度 |
-| **sfp-link-length-om3** *(m)* | 收发器支持的多模（OM3）链路长度 |
-| **sfp-link-length-om4** *(m)* | 收发器支持的多模（OM4）链路长度 |
-| **sfp-link-length-om5** *(m)* | 收发器支持的多模（OM5）链路长度 |
-| **sfp-link-length-om2** *(m)* | 收发器支持的多模 50/125um 光纤（OM2）链路长度 |
-| **sfp-link-length-om1** *(m)* | 收发器支持的多模 62.5/125um 光纤（OM1）链路长度 |
-| **sfp-link-length-copper** *(m)* | 铜缆收发器支持的链路长度 |
-| **sfp-vendor-name**（*string*） | 收发器制造商 |
-| **sfp-vendor-part-number**（*string*） | 收发器部件号 |
-| **sfp-vendor-revision**（*string*） | 收发器修订号 |
-| **sfp-vendor-serial**（*string*） | 收发器序列号 |
-| **sfp-manufacturing-date**（*date*） | 收发器生产日期 |
-| **sfp-power-class** *(string)* | 收发器功率等级 |
-| **sfp-max-power** *(W)* | 收发器最大功耗 |
-| **sfp-wavelength**（*nm*） | 收发器发射端光信号波长 |
-| **sfp-temperature***(C)* | 收发器温度 |
-| **sfp-supply-voltage** *(V)* | 收发器供电电压 |
-| **sfp-tx-bias-current** *(mA)* | 收发器 TX 偏置电流 |
-| **sfp-tx-power** *(dBm)* | 收发器发射光功率 |
-| **sfp-rx-power** *(dBm)* | 收发器接收光功率 |
-| **sfp-supported**(*10M-baseT-half \| 10M-baseT-full\| 100M-baseT-half \| 100M-baseT-full \| 1G-baseT-half \| 1G-baseT-full \| 1G-baseX \| 2.5G-baseT \| 2.5G-baseX \| 5G-baseT \| 10G-baseT \| 10G-baseSR-LR \| 10G-baseCR \| 40G-baseSR4-LR4 \| 40G-baseCR4 \| 25G-baseSR-LR \| 25G-baseCR \| 50G-baseSR2-LR2 \| 50G-baseCR2 \| 100G-baseSR4-LR4 \| 100G-baseCR4 \| 50G-baseSR-LR \| 50G-baseCR \| 100G-baseSR2-LR2 \| 100G-baseCR2 \| 200G-baseSR4-LR4 \| 200G-baseCR4 \| 400G-baseSR8-LR8 \| 400G-baseCR8*) | 模块支持的链路模式。该属性仅适用于部分设备。 |
-| **supported**（*10M-baseT-half \| 10M-baseT-full\| 100M-baseT-half \| 100M-baseT-full \| 1G-baseT-half \| 1G-baseT-full \| 1G-baseX \| 2.5G-baseT \| 2.5G-baseX \| 5G-baseT \| 10G-baseT \| 10G-baseSR-LR \| 10G-baseCR \| 40G-baseSR4-LR4 \| 40G-baseCR4 \| 25G-baseSR-LR \| 25G-baseCR \| 50G-baseSR2-LR2 \| 50G-baseCR2 \| 100G-baseSR4-LR4 \| 100G-baseCR4 \| 50G-baseSR-LR \| 50G-baseCR \| 100G-baseSR2-LR2 \| 100G-baseCR2 \| 200G-baseSR4-LR4 \| 200G-baseCR4 \| 400G-baseSR8-LR8 \| 400G-baseCR8*） | 显示接口硬件支持的链路模式能力。 |
-| **eeprom-checksum** *(good \| bad)* | EEPROM 校验和是否正确 |
-| **eeprom** *(hex dump)* | 收发器的原始 EEPROM 数据 |
+各值的含义请参阅 [`/interface/ethernet/monitor` CLI 参考](/docs/wired-connections/docs/cli-reference/interface/ethernet/monitor)。
 
 以太网状态示例输出：
 
 ```ros
-[admin@MikroTik] > /interface/ethernet/monitor ether2 
+[admin@MikroTik] > /interface/ethernet/monitor ether2 once
                       name: ether2
                     status: link-ok
           auto-negotiation: done
@@ -328,9 +265,24 @@ FEC（Forward Error Correction）是一种数字信号处理方法，它通过�
                full-duplex: yes
            tx-flow-control: no
            rx-flow-control: no
-                 supported: 10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full
-               advertising: 10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full
-  link-partner-advertising: 10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full
+                 supported: 10M-baseT-half
+                            10M-baseT-full
+                            100M-baseT-half
+                            100M-baseT-full
+                            1G-baseT-half
+                            1G-baseT-full
+               advertising: 10M-baseT-half
+                            10M-baseT-full
+                            100M-baseT-half
+                            100M-baseT-full
+                            1G-baseT-half
+                            1G-baseT-full
+  link-partner-advertising: 10M-baseT-half
+                            10M-baseT-full
+                            100M-baseT-half
+                            100M-baseT-full
+                            1G-baseT-half
+                            1G-baseT-full
 ```
 
 SFP 状态示例输出：
@@ -393,7 +345,7 @@ SFP 状态示例输出：
 - 到问题点的距离
 - 电缆具体如何损坏——短路还是断路
 
-如果另一端只是未插接，这也同样有效——在这种情况下，将显示电缆总长度。
+在其他一端拔出时同样有效：此时显示的是电缆总长度。
 
 以下是一个示例输出：
 
@@ -404,11 +356,11 @@ status: no-link
 cable-pairs: open:4,open:4,open:4,open:4
 ```
 
-在上面的示例中，线缆并未短路，而是在 4 米处“开路”；所有线缆对在距交换芯片相同距离处均存在相同故障。
+在此示例中，电缆未短路，而是在 4 米处“断路”；所有线对在与交换芯片距离相同的位置出现相同故障。
 
-目前，`cable-test` 已在以下设备上实现：
+`cable-test` 在以下设备上实现：
 
-| Devices |  |  |
+| 设备 |  |  |
 | :-- | :-- | :-- |
 | CCR1xxx series | RB952Ui-5ac2nD | RBLHGG-5acD |
 | CRS1xx series | RB962UiGS-5HacT2HnT | RB5009 series (eth1) |
@@ -426,94 +378,14 @@ cable-pairs: open:4,open:4,open:4,open:4
 | RB941-2nD | RBLDFG-5acD |  |
 
 :::warning
-目前，Combo 端口不支持 `cable-test`。
+`cable-test` 在 combo 端口上不受支持。
 :::
 
 ## 统计信息 {#stats}
 
-使用 `/interface/ethernet/print stats` 命令，可以查看各种与以太网相关的统计信息。由于以太网驱动不同，RouterBoard 设备之间的统计信息列表可能有所差异。下表列出了所有 RouterBoard 设备上可用的全部计数器。大多数以太网统计信息可通过 [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp) 和 MIKROTIK-MIB 远程监控。
+`/interface/ethernet/print stats` 命令显示大量以太网统计信息。由于以太网驱动程序不同，各设备的统计信息列表也有所差异。大多数以太网统计信息可通过 [SNMP](../diagnostics-monitoring-and-troubleshooting/snmp.md) 和 MIKROTIK-MIB 远程监控。
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **driver-rx-byte** (*integer*) | 设备 CPU 接收到的字节总数 |
-| **driver-rx-packet** (*integer*) | 设备 CPU 接收到的数据包总数 |
-| **driver-tx-byte** (*integer*) | 设备 CPU 发送的字节总数 |
-| **driver-tx-packet** (*integer*) | 设备 CPU 发送的数据包总数 |
-| **fc-fec-block-corrected** (*integer*) | FC-FEC 纠正块总数。仅在使用 fec74 模式时适用。 |
-| **fc-fec-block-uncorrected** (*integer*) | FC-FEC 未纠正块总数。仅在使用 fec74 模式时适用。 |
-| **fc-fec-rx-block** (*integer*) | FC-FEC 接收块总数。仅在使用 fec74 模式时适用。 |
-| **rs-fec-corrected** (*integer*) | RS-FEC 纠正码字总数。仅在使用 fec91 模式时适用。 |
-| **rs-fec-symbol-error** (*integer*) | RS-FEC 符号错误总数。仅在使用 fec91 模式时适用。 |
-| **rs-fec-uncorrected** (*integer*) | RS-FEC 未纠正码字总数。仅在使用 fec91 模式时适用。 |
-| **rx-64** (*integer*) | 接收到的 64 字节帧总数 |
-| **rx-65-127** (*integer*) | 接收到的 65 至 127 字节帧总数 |
-| **rx-128-255** (*integer*) | 接收到的 128 至 255 字节帧总数 |
-| **rx-256-511** (*integer*) | 接收到的 256 至 511 字节帧总数 |
-| **rx-512-1023** (*integer*) | 接收到的 512 至 1023 字节帧总数 |
-| **rx-1024-1518** (*integer*) | 接收到的 1024 至 1518 字节帧总数 |
-| **rx-1519-max** (*integer*) | 接收到的大于 1519 字节的帧总数 |
-| **rx-align-error** (*integer*) | 接收到的对齐错误事件总数 - 位未按八位组边界对齐的数据包 |
-| **rx-broadcast** (*integer*) | 接收到的广播帧总数 |
-| **rx-bytes** (*integer*) | 接收到的字节总数 |
-| **rx-carrier-error** (*integer*) | 接收到的带载波侦听错误的帧总数 |
-| **rx-code-error** (*integer*) | 接收到的带编码错误的帧总数 |
-| **rx-control** (*integer*) | 接收到的控制帧或暂停帧总数 |
-| **rx-error-events** (*integer*) | 接收到的带活动错误事件的帧总数 |
-| **rx-fcs-error** (*integer*) | 接收到的校验和错误的帧总数 |
-| **rx-fragment** (*integer*) | 接收到的分片帧总数（与 IP 分片无关） |
-| **rx-ip-header-checksum-error** (*integer*) | 接收到的 IP 头校验和错误的帧总数 |
-| **rx-jabber** (*integer*) | 接收到的超长包总数 - 传输长度超过最大数据包长度的数据包 |
-| **rx-length-error** (*integer*) | 接收到的帧长度错误的帧总数 |
-| **rx-multicast** (*integer*) | 接收到的组播帧总数 |
-| **rx-overflow** (*integer*) | 接收到的溢出帧总数，当设备资源不足以接收某个帧时可能发生 |
-| **rx-pause** (*integer*) | 接收到的暂停帧总数 |
-| **rx-runt** (*integer*) | 接收到的短于最小 64 字节的帧总数，通常由冲突引起 |
-| **rx-tcp-checksum-error** (*integer*) | 接收到的 TCP 头校验和错误的帧总数 |
-| **rx-too-long** (*integer*) | 接收到的超过网络设备支持的最大帧大小的帧总数，请参阅 max-l2mtu 属性 |
-| **rx-too-short** (*integer*) | 接收到的短于最小 64 字节的帧总数 |
-| **rx-udp-checksum-error** (*integer*) | 接收到的 UDP 头校验和错误的帧总数 |
-| **rx-unicast** (*integer*) | 接收到的单播帧总数 |
-| **rx-unknown-op** (*integer*) | 接收到的未知以太网协议的帧总数 |
-| **tx-64** (*integer*) | 发送的 64 字节帧总数 |
-| **tx-65-127** (*integer*) | 发送的 65 至 127 字节帧总数 |
-| **tx-128-255** (*integer*) | 发送的 128 至 255 字节帧总数 |
-| **tx-256-511** (*integer*) | 发送的 256 至 511 字节帧总数 |
-| **tx-512-1023** (*integer*) | 发送的 512 至 1023 字节帧总数 |
-| **tx-1024-1518** (*integer*) | 发送的 1024 至 1518 字节帧总数 |
-| **tx-1519-max** (*integer*) | 发送的大于 1519 字节的帧总数 |
-| **tx-align-error** (*integer*) | 发送的对齐错误事件总数 - 位未按八位组边界对齐的数据包 |
-| **tx-broadcast** (*integer*) | 发送的广播帧总数 |
-| **tx-bytes** (*integer*) | 发送的字节总数 |
-| **tx-collision** (*integer*) | 发生冲突的发送帧总数 |
-| **tx-control** (*integer*) | 发送的控制帧或暂停帧总数 |
-| **tx-deferred** (*integer*) | 由于介质已被占用而在首次发送尝试时延迟的发送帧总数 |
-| **tx-drop** (*integer*) | 由于输出队列已满而被丢弃的发送帧总数 |
-| **tx-excessive-collision** (*integer*) | 已发生多次冲突且始终未能成功发送的发送帧总数 |
-| **tx-excessive-deferred** (*integer*) | 由于介质已被占用而延迟过长时间的发送帧总数 |
-| **tx-fcs-error** (*integer*) | 发送的校验和错误的帧总数 |
-| **tx-fragment** (*integer*) | 发送的分片帧总数（与 IP 分片无关） |
-| **tx-carrier-sense-error** (*integer*) | 发送的带载波侦听错误的帧总数 |
-| **tx-late-collision** (*integer*) | 在已发送一半之后发生冲突的发送帧总数 |
-| **tx-multicast** (*integer*) | 发送的组播帧总数 |
-| **tx-multiple-collision** (*integer*) | 发生一次以上冲突并随后成功发送的帧总数 |
-| **tx-overflow** (*integer*) | 发送的溢出帧总数 |
-| **tx-pause** (*integer*) | 发送的暂停帧总数 |
-| **tx-all-queue-drop-byte** (*integer*) | 被所有输出队列丢弃的发送字节总数 |
-| **tx-all-queue-drop-packet** (*integer*) | 被所有输出队列丢弃的发送数据包总数 |
-| **tx-queueX-byte** (*integer*) | 某个队列上的发送字节总数，**X** 应替换为队列编号 |
-| **tx-queueX-packet** (*integer*) | 某个队列上的发送帧总数，**X** 应替换为队列编号 |
-| **tx-runt** (*integer*) | 发送的短于最小 64 字节的帧总数，通常由冲突引起 |
-| **tx-too-short** (*integer*) | 发送的短于最小 64 字节的帧总数 |
-| **tx-rx-64** (*integer*) | 发送和接收的 64 字节帧总数 |
-| **tx-rx-64-127** (*integer*) | 发送和接收的 64 至 127 字节帧总数 |
-| **tx-rx-128-255** (*integer*) | 发送和接收的 128 至 255 字节帧总数 |
-| **tx-rx-256-511** (*integer*) | 发送和接收的 256 至 511 字节帧总数 |
-| **tx-rx-512-1023** (*integer*) | 发送和接收的 512 至 1023 字节帧总数 |
-| **tx-rx-1024-max** (*integer*) | 发送和接收的大于 1024 字节的帧总数 |
-| **tx-single-collision** (*integer*) | 仅发生一次冲突并随后成功发送的帧总数 |
-| **tx-too-long** (*integer*) | 发送的超过最大数据包长度的数据包总数 |
-| **tx-underrun** (*integer*) | 欠载运行帧总数，当设备资源不足以发送某个帧时可能发生 |
-| **tx-unicast** (*integer*) | 发送的单播帧总数 |
+计数器在 [`/interface/ethernet` CLI 参考](./ethernet.md) 的只读参数中说明。
 
 例如，hAP ac2 设备上的以太网统计信息输出：
 
@@ -562,3 +434,5 @@ cable-pairs: open:4,open:4,open:4,open:4
                tx-deferred:                0      0              0             0      0
          tx-late-collision:                0      0              0             0      0
 ```
+
+有关所有参数，请参阅 [`/interface/ethernet` CLI 参考](./ethernet.md)。

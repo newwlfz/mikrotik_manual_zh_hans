@@ -2,10 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/network"
 title: "network"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/network
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -21,7 +18,7 @@ translation_model: "subq-savant-1.4-free"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="mlo" typ="bool" unset="1">Whether the network uses Multi-Link Operation: its interfaces on the radios of one `ml-group` are joined in an MLD interface. Changing it disconnects the clients of the network. See [Multi-Link Operation](/docs/wireless/wifi/multi-link-operation). Default: yes.</ArgTableRow>
+<ArgTableRow arg="mlo" typ="bool" unset="1">Whether the network uses Multi-Link Operation: its interfaces on the radios of one `ml-group` are joined in an MLD interface. Changing it disconnects the clients of the network. See [多链路操作（MLO）](../../../wireless/wifi/multi-link-operation.md). Default: yes.</ArgTableRow>
 <ArgTableRow arg="labels" typ="object" unset="1">Radios that run the network: a radio matches when it has one of the labels. Each radio has a label for its band (`2ghz`, `5ghz`, `6ghz`) and its MAC address; `-` before a label excludes radios with it. Default: all.</ArgTableRow>
 <ArgTableRow arg="ssid" typ="string" unset="1">Name of the Wi-Fi network.</ArgTableRow>
 <ArgTableRow arg="mode" typ="enum (ap | station | station-bridge | station-pseudobridge)" unset="1">

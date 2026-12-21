@@ -7,24 +7,20 @@ tags:
   - 'storage'
   - 'ramdisk'
 source: https://manual.mikrotik.com/docs/storage/ramdisk
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:15:06.164Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
-Ramdisk 是位于 RAM 中的块设备。与磁盘类似，它需要文件系统才能存放文件，并且可以作为 RAID 的成员，也可用于任何需要设备的地方。而 [tmpfs](/docs/storage/tmpfs) 则是 RAM 中的文件夹：无需格式化即可存放文件，但它不是设备，不能格式化，也不能作为 RAID 成员。
+Ramdisk 是位于 RAM 中的块设备。与磁盘类似，它需要文件系统才能存放文件，并且可以作为 RAID 的成员，也可用于任何需要设备的地方。而 [tmpfs](./tmpfs.md) 则是 RAM 中的文件夹：无需格式化即可存放文件，但它不是设备，不能格式化，也不能作为 RAID 成员。
 
 :::info
-Ramdisk 需要 `rose-storage` 软件包（请参阅 [存储](/docs/storage)）。当路由器上提供该软件包时，要安装它，请启用该软件包并应用更改。应用更改会重启路由器：
+Ramdisk 需要 `rose-storage` 软件包（请参阅 [存储](../storage.md)）。当路由器上提供该软件包时，要安装它，请启用该软件包并应用更改。应用更改会重启路由器：
 
 ```ros
 /system/package/enable rose-storage
 /system/package/apply-changes
 ```
 
-有关软件包的更多信息，请参阅 [Packages](/docs/getting-started/installation-and-upgrade/packages)。
+有关软件包的更多信息，请参阅 [软件包](../getting-started/installation-and-upgrade/packages.md)。
 :::
 
 ## 创建并格式化 ramdisk {#create-and-format-a-ramdisk}
@@ -71,4 +67,4 @@ Ramdisk 可以作为 RAID 成员，例如用于在没有磁盘的路由器上试
 /disk/remove ramdisk2
 ```
 
-所有参数的说明请参阅 [`/disk`](/docs/cli-reference/disk) CLI 参考。
+所有参数的说明请参阅 [`/disk`](../cli-reference/disk.md) CLI 参考。

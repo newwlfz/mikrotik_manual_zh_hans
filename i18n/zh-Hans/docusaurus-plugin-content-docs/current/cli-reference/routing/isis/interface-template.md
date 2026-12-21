@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/isis/interface-template"
 sidebar_position: 2
 title: "interface-template"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/isis/interface-template
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T16:45:06.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## routing/isis/interface-template
 **类型：** 目录
 
-接口模板用于将接口添加到 IS-IS 实例，并设置链路类型、级别以及各级别的计时器和度量值。每个匹配的接口都会显示在 [`/routing/isis/interface`](/docs/cli-reference/routing/isis/interface) 中。请参阅 [IS-IS](/docs/user-guides/routing-and-networking-protocols/unicast/is-is)。
+接口模板用于将接口添加到 IS-IS 实例，并设置链路类型、级别以及各级别的计时器和度量值。每个匹配的接口都会显示在 [`/routing/isis/interface`](./interface.md) 中。请参阅 [IS-IS](../../../user-guides/routing-and-networking-protocols/unicast/is-is.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

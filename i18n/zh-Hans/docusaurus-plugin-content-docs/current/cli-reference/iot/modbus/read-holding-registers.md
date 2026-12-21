@@ -3,10 +3,7 @@ sidebar_key: "cli-reference/iot/modbus/read-holding-registers"
 sidebar_position: 1
 title: "read-holding-registers"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/modbus/read-holding-registers
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

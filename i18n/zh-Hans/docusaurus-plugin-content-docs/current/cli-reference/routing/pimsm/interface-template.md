@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/pimsm/interface-template"
 sidebar_position: 4
 title: "interface-template"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/interface-template
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T17:15:38.839Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-接口模板菜单定义哪些接口将参与 PIM，以及每个接口将使用何种配置。它仅启用 PIM；如需在接口上同时运行 IGMP/MLD 查询器，请将该接口添加到 [`igmp-interface-template`](/docs/cli-reference/routing/pimsm/igmp-interface-template)。
+接口模板菜单定义哪些接口将参与 PIM，以及每个接口将使用何种配置。它仅启用 PIM；如需在接口上同时运行 IGMP/MLD 查询器，请将该接口添加到 [`igmp-interface-template`](./igmp-interface-template.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

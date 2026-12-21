@@ -8,11 +8,7 @@ tags:
   - 'tdma'
   - 'qos'
 source: https://manual.mikrotik.com/docs/wireless/abgn/nv2
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 **软件包：** `wireless`
@@ -208,8 +204,8 @@ Nv2 通过可配置数量的优先级队列实现 QoS。只有当所有更高优
 
 队列根据帧优先级选择。帧优先级不是报头字段：它仅在该数据包于本设备上处理期间有效。防火墙规则会显式设置它，或者转发过程根据入口优先级设置它，例如根据 MPLS EXP 位。有关帧优先级的更多信息：
 
-- [EXP bit and MPLS queuing](/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing)
-- [WMM and VLAN priority](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)
+- [EXP 位与 MPLS 队列](../../user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing.md)
+- [WMM 和 VLAN 优先级](../../bridging-and-switching/user-guides/wmm-and-vlan-priority.md)
 
 队列根据 802.1D 用户优先级到流量类别的映射来选择，该映射取决于队列数量（`nv2-queue-count`）。使用 4 个队列时，该映射与 WMM 使用的映射类似：
 

@@ -6,21 +6,17 @@ tags:
   - 'cmr'
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/cmr
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 :::info
-CMR 正在积极开发中：菜单、参数和行为可能随 RouterOS 版本而变化。
+CMR 正在积极开发中：菜单、参数和行为可能随 RouterOS 版本变化。
 :::
 
 CMR 是面向 RouterOS 设备机群的集中式监控平台，可对整个机群进行更新、监控和告警管理。
 
 :::info
-`cmr` [软件包](/docs/getting-started/installation-and-upgrade/packages#extra-packages) 仅支持 **arm**、**arm64** 和 **x86** 架构的设备。CMR 客户端是 RouterOS 的一部分，因此除 **smips** 和 **powerpc** 架构的设备外，所有设备均可作为 CMR 客户端。
+`cmr` [软件包](../getting-started/installation-and-upgrade/packages.md#extra-packages) 仅支持 **arm**、**arm64** 和 **x86** 架构的设备。CMR 客户端是 RouterOS 的一部分，因此除 **smips** 和 **powerpc** 架构的设备外，所有设备均可作为 CMR 客户端。
 :::
 
 ## 概述 {#overview}
@@ -63,9 +59,9 @@ CMR 从其中一台设备管理一组 RouterOS 设备。一台设备运行 CMR �
 4. 为设备分配标签，例如按站点和角色分配，以便规则可以选择设备组。
 5. 为标签创建升级规则和告警规则。
 
-[`CMR CLI Reference`](/docs/management-tools/cmr) 详细说明服务器上 [`/cmr`](/docs/management-tools/cmr) 菜单中的每个参数和命令。[`CMR-Client`](/docs/management-tools/cmr/client) 指南介绍客户端一侧，而 [`CMR-Client CLI Reference`](/docs/management-tools/cmr/client) 详细说明受管设备上 [`/cmr/client`](/docs/management-tools/cmr/client) 菜单中的每个参数和命令。
+[`CMR CLI Reference`](./cmr.md) 详细说明服务器上 [`/cmr`](./cmr.md) 菜单中的每个参数和命令。[`CMR-Client`](./cmr/client.md) 指南介绍客户端一侧，而 [`CMR-Client CLI Reference`](./cmr/client.md) 详细说明受管设备上 [`/cmr/client`](./cmr/client.md) 菜单中的每个参数和命令。
 
-CMR 服务器在 [`/cmr`](/docs/management-tools/cmr) 菜单中配置。
+CMR 服务器在 [`/cmr`](./cmr.md) 菜单中配置。
 
 ## Enable the CMR server
 
@@ -77,11 +73,11 @@ CMR 客户端通过 TCP 端口 `54321` 连接到服务器。在服务器的防�
 [admin@MikroTik] > /cmr set enabled=yes
 ```
 
-启用服务器后，路由器即为所连接 CMR 客户端的管理控制器。设备列表（包括服务器本身）显示在 [`/cmr/device`](/docs/cli-reference/cmr/device) 菜单中。
+启用服务器后，路由器即为所连接 CMR 客户端的管理控制器。设备列表（包括服务器本身）显示在 [`/cmr/device`](../cli-reference/cmr/device.md) 菜单中。
 
 ### 服务器设置 {#server-settings}
 
-[`/cmr`](/docs/management-tools/cmr) 菜单还控制客户端如何查找服务器，以及服务器从客户端收集哪些内容：
+[`/cmr`](./cmr.md) 菜单还控制客户端如何查找服务器，以及服务器从客户端收集哪些内容：
 
 - `controller-addresses` - 当设备无法通过邻居发现（MNDP）或 DNS 自动发现服务器时，发送给设备的服务器 IP 地址。
 - `track-topology` - 从客户端获取路由、WiFi 注册表、ARP 表、邻居、DHCP 状态和接口状态。网络拓扑布局的自动链接依赖这些数据。默认：`yes`。
@@ -122,11 +118,11 @@ CMR 客户端通过 TCP 端口 `54321` 连接到服务器。在服务器的防�
 - CMR 服务器：**confirm**，客户端：**none**——客户端会自动接受，但必须在服务器上运行 `pair` 命令。
 - CMR 服务器：**confirm**，客户端：**password**——服务器提供客户端上某个用户的凭据时，客户端接受配对，但还必须在服务器上运行 `pair` 命令。
 
-每个 `pair` 命令都接收**另一台**设备的用户名和密码：在服务器上，[`/cmr/device/pair`](/docs/cli-reference/cmr/device/pair) 接收被配对设备的用户；在客户端上，[`/cmr/client/pair`](/docs/cli-reference/cmr/client/pair) 接收服务器的用户。不带凭据运行 `pair` 会批准本设备一侧，当远端一侧的要求为 `none` 时，即可满足双方要求。配对通常可以在一个控制台上完成：在服务器上，`/cmr/device/pair` 已批准服务器一侧，因此服务器自身的 `password` 只会在客户端控制台上输入，从不在服务器上输入。服务器的 `password` 要求仅在从客户端发起配对时才有意义。`confirm` 是唯一强制要求在设备自身控制台上操作的要求：在服务器上设置后，无法仅从客户端完成配对；在客户端上设置后，无法仅从服务器完成配对。
+每个 `pair` 命令都接收**另一台**设备的用户名和密码：在服务器上，[`/cmr/device/pair`](../cli-reference/cmr/device/pair.md) 接收被配对设备的用户；在客户端上，[`/cmr/client/pair`](../cli-reference/cmr/client/pair.md) 接收服务器的用户。不带凭据运行 `pair` 会批准本设备一侧，当远端一侧的要求为 `none` 时，即可满足双方要求。配对通常可以在一个控制台上完成：在服务器上，`/cmr/device/pair` 已批准服务器一侧，因此服务器自身的 `password` 只会在客户端控制台上输入，从不在服务器上输入。服务器的 `password` 要求仅在从客户端发起配对时才有意义。`confirm` 是唯一强制要求在设备自身控制台上操作的要求：在服务器上设置后，无法仅从客户端完成配对；在客户端上设置后，无法仅从服务器完成配对。
 
-通过密码配对还会为你查找设备：服务器会向每台所选设备提交 `username` 和 `password`，因此无需知道哪台设备对应哪个密码。当某个站点的各台设备各自带有不同的出厂密码，且你手头有它们的包装盒时，请每盒运行一次 [`/cmr/device/pair`](/docs/cli-reference/cmr/device/pair) `username=admin password=<password from one box>`：每次运行会配对具有该密码的设备，其余设备保持待配对状态。使用 `labels` 代替 `all`，可将一次配对运行限定在部分设备上。
+通过密码配对还会为你查找设备：服务器会向每台所选设备提交 `username` 和 `password`，因此无需知道哪台设备对应哪个密码。当某个站点的各台设备各自带有不同的出厂密码，且你手头有它们的包装盒时，请每盒运行一次 [`/cmr/device/pair`](../cli-reference/cmr/device/pair.md) `username=admin password=<password from one box>`：每次运行会配对具有该密码的设备，其余设备保持待配对状态。使用 `labels` 代替 `all`，可将一次配对运行限定在部分设备上。
 
-要开始配对，请在某一台设备上运行 `pair` 命令：在 CMR 服务器上运行 [`/cmr/device/pair`](/docs/cli-reference/cmr/device/pair)，或在客户端上运行 [`/cmr/client/pair`](/docs/cli-reference/cmr/client/pair)。也可以使用物理复位按钮执行配对：在服务器上使用 [`/cmr/push-button`](/docs/management-tools/docs/cli-reference/cmr/push-button)，或在客户端上使用 [`/cmr/client/push-button`](/docs/cli-reference/cmr/client/push-button)。
+要开始配对，请在某一台设备上运行 `pair` 命令：在 CMR 服务器上运行 [`/cmr/device/pair`](../cli-reference/cmr/device/pair.md)，或在客户端上运行 [`/cmr/client/pair`](../cli-reference/cmr/client/pair.md)。也可以使用物理复位按钮执行配对：在服务器上使用 [`/cmr/push-button`](/docs/management-tools/docs/cli-reference/cmr/push-button)，或在客户端上使用 [`/cmr/client/push-button`](../cli-reference/cmr/client/push-button.md)。
 
 ### 配对之后 {#after-pairing}
 
@@ -140,7 +136,7 @@ TCP 端口 `54321` 上的连接从开始就使用 TLS 加密，因此配对时�
 
 ## 管理设备 {#managing-devices}
 
-[`/cmr/device`](/docs/cli-reference/cmr/device) 菜单列出由服务器管理的设备。设备连接到服务器后会立即出现在列表中；在配对获得批准之前，该设备会带有 **P**（待处理）标志。服务器本身显示为带有 **L** 标志的设备。每条记录显示设备标识、板卡、RouterOS 版本、标签和运行时间。对于已连接的设备，列表还会显示连接地址。较窄的控制台会省略无法容纳的列，因此其中可能不会显示地址；而 `print detail` 会显示每个值：
+[`/cmr/device`](../cli-reference/cmr/device.md) 菜单列出由服务器管理的设备。设备连接到服务器后会立即出现在列表中；在配对获得批准之前，该设备会带有 **P**（待处理）标志。服务器本身显示为带有 **L** 标志的设备。每条记录显示设备标识、板卡、RouterOS 版本、标签和运行时间。对于已连接的设备，列表还会显示连接地址。较窄的控制台会省略无法容纳的列，因此其中可能不会显示地址；而 `print detail` 会显示每个值：
 
 ```ros
 [admin@MikroTik] > /cmr/device/print where labels~"Group2"
@@ -154,7 +150,7 @@ Columns: IDENTITY, BOARD, VERSION, LABELS, UPTIME, ADDRESS
 
 设备的 `address` 是其连接到服务器的源地址。对于 NAT 后面的客户端，该地址是转换后的地址，因此多个客户端可能显示相同的地址。
 
-这些标志表示设备状态：`L` 表示服务器本身，`P` 表示配对待处理，`C` 表示已连接，`S` 表示失效（无连接），`U` 表示设备的升级通道中有其他版本可用。`U` 版本也可能早于已安装版本，例如设备运行测试版本且其升级规则使用 `stable` 通道时。 [`/cmr/device`](/docs/cli-reference/cmr/device) CLI 参考列出了所有标志和所有只读值，例如板卡、序列号、已安装软件包、告警数量以及适用于该设备的升级规则。
+这些标志表示设备状态：`L` 表示服务器本身，`P` 表示配对待处理，`C` 表示已连接，`S` 表示失效（无连接），`U` 表示设备的升级通道中有其他版本可用。`U` 版本也可能早于已安装版本，例如设备运行测试版本且其升级规则使用 `stable` 通道时。 [`/cmr/device`](../cli-reference/cmr/device.md) CLI 参考列出了所有标志和所有只读值，例如板卡、序列号、已安装软件包、告警数量以及适用于该设备的升级规则。
 
 ### 设置设备属性 {#set-device-properties}
 
@@ -195,13 +191,13 @@ WiFi 项目还可以通过频段标签选择某个频段的射频，VLAN 规则�
 
 设备菜单提供对所选设备执行操作的命令，以及这些命令报告的只读值：
 
-- [`run-script`](/docs/cli-reference/cmr/device/run-script) - 在每台所选设备上运行单行 RouterOS 脚本并显示其输出。脚本使用一组固定的策略运行，其中包括 `policy` 和 `sensitive`，因此它可以添加用户并读取密码。run-script 权限部分列出了这些策略。
-- [`upgrade`](/docs/cli-reference/cmr/device/upgrade) - 为所选设备启动升级任务，不受其升级规则计划的限制。
-- [`reboot`](/docs/cli-reference/cmr/device/reboot) - 重启所选设备。该命令会立即返回。设备重启完成后，`rebooted` 示例警报规则会记录 `<device> rebooted`，其中 `<device>` 为 `identity@address`。
-- [`pair`](/docs/cli-reference/cmr/device/pair) - 与所选设备开始配对。
-- [`wifi-logs`](/docs/cli-reference/cmr/device/wifi-logs) - 监控所选设备的 WiFi 日志。可按 `event`（`connected`、`disconnected` 或 `failed`）、客户端 MAC 地址（`address`）、`bssid` 或时间范围（`time-start` 和 `time-end`）筛选条目。由 CAPsMAN 管理的接入点事件由 CAPsMAN 设备记录，并显示在该设备下。未选择设备时，显示所有记录 WiFi 事件的设备的条目。使用 `labels` 选择设备，以仅显示其条目。按 `c` 切换到客户端视图，该视图列出每个客户端及其最后连接的接入点、连接、断开和失败次数、IP 地址、SSID 和信号；按 `l` 返回日志条目。
-- [`apptraffic`](/docs/cli-reference/cmr/device/apptraffic) - 所选设备的应用流量监视器。
-- [`dashboard`](/docs/cli-reference/cmr/device/dashboard) - 所选设备的实时视图。
+- [`run-script`](../cli-reference/cmr/device/run-script.md) - 在每台所选设备上运行单行 RouterOS 脚本并显示其输出。脚本使用一组固定的策略运行，其中包括 `policy` 和 `sensitive`，因此它可以添加用户并读取密码。run-script 权限部分列出了这些策略。
+- [`upgrade`](../cli-reference/cmr/device/upgrade.md) - 为所选设备启动升级任务，不受其升级规则计划的限制。
+- [`reboot`](../cli-reference/cmr/device/reboot.md) - 重启所选设备。该命令会立即返回。设备重启完成后，`rebooted` 示例警报规则会记录 `<device> rebooted`，其中 `<device>` 为 `identity@address`。
+- [`pair`](../cli-reference/cmr/device/pair.md) - 与所选设备开始配对。
+- [`wifi-logs`](../cli-reference/cmr/device/wifi-logs.md) - 监控所选设备的 WiFi 日志。可按 `event`（`connected`、`disconnected` 或 `failed`）、客户端 MAC 地址（`address`）、`bssid` 或时间范围（`time-start` 和 `time-end`）筛选条目。由 CAPsMAN 管理的接入点事件由 CAPsMAN 设备记录，并显示在该设备下。未选择设备时，显示所有记录 WiFi 事件的设备的条目。使用 `labels` 选择设备，以仅显示其条目。按 `c` 切换到客户端视图，该视图列出每个客户端及其最后连接的接入点、连接、断开和失败次数、IP 地址、SSID 和信号；按 `l` 返回日志条目。
+- [`apptraffic`](../cli-reference/cmr/device/apptraffic.md) - 所选设备的应用流量监视器。
+- [`dashboard`](../cli-reference/cmr/device/dashboard.md) - 所选设备的实时视图。
 
 每条命令通过 `labels`（或 `numbers`）选择设备，并按设备报告结果。例如，在带有 `Group2` 标签的所有设备上运行命令：
 
@@ -224,7 +220,7 @@ MikroTik@192.168.1.100  success   name: MikroTik
 
 #### run-script permissions
 
-通过 [`/cmr/device/run-script`](/docs/cli-reference/cmr/device/run-script) 发送的脚本在每台客户端上以 `reboot`、`read`、`write`、`policy`、`test`、`sniff` 和 `sensitive` 权限运行，没有用户会话。需要其他权限的命令会失败并提示 "not enough permissions (9)"，例如 `/export file=` 需要 `ftp` 权限。`/file copy` 也会以相同错误失败。`/export` 会在输出中返回客户端的配置，因此 `run-script` 可以从整个设备群收集配置导出。`/export` 会省略敏感值，而 `/export show-sensitive` 会包含它们，例如密码和 CMR 客户端的 `local-id`。`/file add` 和 `/system backup save` 会在客户端上创建文件。
+通过 [`/cmr/device/run-script`](../cli-reference/cmr/device/run-script.md) 发送的脚本在每台客户端上以 `reboot`、`read`、`write`、`policy`、`test`、`sniff` 和 `sensitive` 权限运行，没有用户会话。需要其他权限的命令会失败并提示 "not enough permissions (9)"，例如 `/export file=` 需要 `ftp` 权限。`/file copy` 也会以相同错误失败。`/export` 会在输出中返回客户端的配置，因此 `run-script` 可以从整个设备群收集配置导出。`/export` 会省略敏感值，而 `/export show-sensitive` 会包含它们，例如密码和 CMR 客户端的 `local-id`。`/file add` 和 `/system backup save` 会在客户端上创建文件。
 
 :::warning
 脚本可以添加用户、读取密码、捕获数据包，并重置所选设备的配置。`/system reset-configuration` 还会重置设备的 CMR 客户端设置。CMR 客户端被禁用，设备仍保留在 `/cmr/device` 中，但不带 **C** 标志。要再次管理该设备，请登录设备并使用 `/cmr/client set enabled=yes` 启用客户端。设备连接到同一条目并保留其标签。服务器保留其批准状态，新的配对只需满足客户端的 `pairing-requirement`。
@@ -257,7 +253,7 @@ system,info device added by cmr:admin@192.168.1.2 (*E = /interface bridge add co
 
 ## Dashboard
 
-[`/cmr/device/dashboard`](/docs/cli-reference/cmr/device/dashboard) 命令可打开所选设备的实时视图：已连接数量、CPU、内存和磁盘使用情况、接口状态、流量吞吐量以及接入点和其站点。该视图每隔几秒刷新一次，直到停止该视图。按 `m`、`l`、`a`、`p`、`w` 或 `s` 可在主视图、警报、设备、端口、WiFi 和资源视图之间切换；按 `D` 将当前视图写入 `console-dump.txt` 文件；按 <kbd>Control</kbd>+<kbd>Z</kbd> 暂停；按 `Q` 退出。在设备视图中，按 `m` 返回主视图：
+[`/cmr/device/dashboard`](../cli-reference/cmr/device/dashboard.md) 命令可打开所选设备的实时视图：已连接数量、CPU、内存和磁盘使用情况、接口状态、流量吞吐量以及接入点和其站点。该视图每隔几秒刷新一次，直到停止该视图。按 `m`、`l`、`a`、`p`、`w` 或 `s` 可在主视图、警报、设备、端口、WiFi 和资源视图之间切换；按 `D` 将当前视图写入 `console-dump.txt` 文件；按 <kbd>Control</kbd>+<kbd>Z</kbd> 暂停；按 `Q` 退出。在设备视图中，按 `m` 返回主视图：
 
 ```ros
 [admin@MikroTik] > /cmr/device/dashboard labels=Group2
@@ -285,7 +281,7 @@ ACCESS POINTS ------------------------  STATIONS -----------------------------
 3      N        ============----------
 ```
 
-`labels` 参数接受与 CMR 其余部分相同的标签语法，因此 `labels=Group2` 显示带有 `Group2` 标签的设备，`labels=house,-ap` 显示带有 `house` 标签但不带 `ap` 标签的设备。[`/cmr/device/dashboard`](/docs/cli-reference/cmr/device/dashboard) CLI 参考列出了其所有参数。
+`labels` 参数接受与 CMR 其余部分相同的标签语法，因此 `labels=Group2` 显示带有 `Group2` 标签的设备，`labels=house,-ap` 显示带有 `house` 标签但不带 `ap` 标签的设备。[`/cmr/device/dashboard`](../cli-reference/cmr/device/dashboard.md) CLI 参考列出了其所有参数。
 
 WebFig GUI 中显示相同的实时视图：
 
@@ -359,19 +355,19 @@ CMR 通过 [`/cmr/upgrade`](/docs/management-tools/docs/cli-reference/cmr/upgrad
 
 创建规则后，系统会根据其 `schedule-time` 调度作业。无需等待计划时间即可启动升级：
 
-- [`/cmr/upgrade/trigger`](/docs/cli-reference/cmr/upgrade/trigger) - 立即启动作业。无需等待计划时间，即可立即启动所选规则的作业，并提前升级其涵盖的设备。
-- [`/cmr/upgrade/job/run-next`](/docs/cli-reference/cmr/upgrade/job/run-next) - 立即运行已调度的作业。对于升级规则的作业，已调度的作业仍保持调度状态，而本次运行会作为新作业添加。通过 `/cmr/device/upgrade` 调度的作业没有需要保留的计划，因此 `run-next` 会直接启动该作业本身。
-- [`/cmr/device/upgrade`](/docs/cli-reference/cmr/device/upgrade) - 无论其规则的计划如何，都会升级所选设备：可以立即升级，也可以在 `schedule-time` 的下一次触发时升级。如果未指定 `channel`，每台设备将使用自己的升级通道，即 `/cmr/device` 中显示的 `channel` 值。
+- [`/cmr/upgrade/trigger`](../cli-reference/cmr/upgrade/trigger.md) - 立即启动作业。无需等待计划时间，即可立即启动所选规则的作业，并提前升级其涵盖的设备。
+- [`/cmr/upgrade/job/run-next`](../cli-reference/cmr/upgrade/job/run-next.md) - 立即运行已调度的作业。对于升级规则的作业，已调度的作业仍保持调度状态，而本次运行会作为新作业添加。通过 `/cmr/device/upgrade` 调度的作业没有需要保留的计划，因此 `run-next` 会直接启动该作业本身。
+- [`/cmr/device/upgrade`](../cli-reference/cmr/device/upgrade.md) - 无论其规则的计划如何，都会升级所选设备：可以立即升级，也可以在 `schedule-time` 的下一次触发时升级。如果未指定 `channel`，每台设备将使用自己的升级通道，即 `/cmr/device` 中显示的 `channel` 值。
 
-在控制台上，`/cmr/device/upgrade` 会显示该命令启动的任务所涉及的设备及其状态，直到按下 <kbd>Control</kbd>+<kbd>C</kbd> 或达到 `duration` 指定的时间。停止输出不会停止任务，任务会继续在服务器上运行。之后可使用 [`/cmr/upgrade/job/show-devices`](/docs/cli-reference/cmr/upgrade/job/show-devices) 查看。
+在控制台上，`/cmr/device/upgrade` 会显示该命令启动的任务所涉及的设备及其状态，直到按下 <kbd>Control</kbd>+<kbd>C</kbd> 或达到 `duration` 指定的时间。停止输出不会停止任务，任务会继续在服务器上运行。之后可使用 [`/cmr/upgrade/job/show-devices`](../cli-reference/cmr/upgrade/job/show-devices.md) 查看。
 
-同一时间只能运行一个升级任务。在另一个任务进行期间触发第二个任务时，新任务会处于 `queued` 状态，直到正在运行的任务结束。使用 [`/cmr/upgrade/version-check`](/docs/cli-reference/cmr/upgrade/version-check) 可查看升级规则中所配置渠道的最新可用版本。
+同一时间只能运行一个升级任务。在另一个任务进行期间触发第二个任务时，新任务会处于 `queued` 状态，直到正在运行的任务结束。使用 [`/cmr/upgrade/version-check`](../cli-reference/cmr/upgrade/version-check.md) 可查看升级规则中所配置渠道的最新可用版本。
 
 ### 升级来源 {#upgrade-sources}
 
-服务器会检查 MikroTik 更新服务器，以获取升级规则所用各渠道的最新版本。[`/cmr/upgrade/version-check`](/docs/cli-reference/cmr/upgrade/version-check) 显示检查结果，已连接的设备会在 [`/cmr/device`](/docs/cli-reference/cmr/device) 菜单的只读参数 `available-version` 中显示最新可用版本。[`/cmr`](/docs/management-tools/cmr) 菜单中的 `upgrade-check-interval` 设置控制检查的运行频率。
+服务器会检查 MikroTik 更新服务器，以获取升级规则所用各渠道的最新版本。[`/cmr/upgrade/version-check`](../cli-reference/cmr/upgrade/version-check.md) 显示检查结果，已连接的设备会在 [`/cmr/device`](../cli-reference/cmr/device.md) 菜单的只读参数 `available-version` 中显示最新可用版本。[`/cmr`](./cmr.md) 菜单中的 `upgrade-check-interval` 设置控制检查的运行频率。
 
-当执行升级且所需版本在本地尚不可用时，服务器会下载软件包文件、存储这些文件，然后将其发送到设备；定期版本检查仅查询哪些版本可用。[`/cmr`](/docs/management-tools/cmr) 菜单中提供缓存设置：`packages-cache-type` 决定下载的软件包是存储在服务器存储中（`directory`，即 `packages-directory` 下的 `cmrcache` 子目录），还是存储在内存中（`memory`）；`packages-cache-limit` 用于设置缓存的最大大小（单位为 MB）。缓存已满时，服务器会移除较旧的条目，以便为新下载的软件包腾出空间。
+当执行升级且所需版本在本地尚不可用时，服务器会下载软件包文件、存储这些文件，然后将其发送到设备；定期版本检查仅查询哪些版本可用。[`/cmr`](./cmr.md) 菜单中提供缓存设置：`packages-cache-type` 决定下载的软件包是存储在服务器存储中（`directory`，即 `packages-directory` 下的 `cmrcache` 子目录），还是存储在内存中（`memory`）；`packages-cache-limit` 用于设置缓存的最大大小（单位为 MB）。缓存已满时，服务器会移除较旧的条目，以便为新下载的软件包腾出空间。
 
 要让服务器提供自己准备的软件包，可将 `.npk` 文件放在服务器文件系统上的某个目录中，并将 `packages-directory` 设置为该目录。软件包是逐个解析的：所需版本若已存在于该目录中，则直接从该目录提供，无需重新下载；只有缺失的软件包才会被下载到缓存中。
 
@@ -400,9 +396,9 @@ CMR 通过 [`/cmr/upgrade`](/docs/management-tools/docs/cli-reference/cmr/upgrad
 
 ### 任务状态与结果 {#job-states-and-results}
 
-任务列于 [`/cmr/upgrade/job`](/docs/cli-reference/cmr/upgrade/job) 菜单中，代表一次升级运行。任务会依次经历 `scheduled`、`queued`、`waiting devices`、`version check`、`processing` 这些状态，最终变为 `done` 或 `cancelled`。`success` 计数器的格式为 `upgraded/total`，例如 `6/7`。由升级规则启动的任务会带有 `R` 标志。
+任务列于 [`/cmr/upgrade/job`](../cli-reference/cmr/upgrade/job.md) 菜单中，代表一次升级运行。任务会依次经历 `scheduled`、`queued`、`waiting devices`、`version check`、`processing` 这些状态，最终变为 `done` 或 `cancelled`。`success` 计数器的格式为 `upgraded/total`，例如 `6/7`。由升级规则启动的任务会带有 `R` 标志。
 
-由 `/cmr/device/upgrade` 为按编号选定的设备启动的任务没有 `labels`，且仅在指定了版本时才会显示 `channel`。其设备可通过 [`/cmr/upgrade/job/show-devices`](/docs/cli-reference/cmr/upgrade/job/show-devices) 列出。
+由 `/cmr/device/upgrade` 为按编号选定的设备启动的任务没有 `labels`，且仅在指定了版本时才会显示 `channel`。其设备可通过 [`/cmr/upgrade/job/show-devices`](../cli-reference/cmr/upgrade/job/show-devices.md) 列出。
 
 :::note
 `success` 计数器只统计任务实际完成升级的设备。任务无法升级的覆盖设备会保持 `pending` 状态并附带错误：当设备已处于目标版本或已被禁用，或者固定版本的软件包既不在 `packages-directory` 中也不在更新服务器上时，错误为 **no upgrade available**；当设备未连接到服务器时，错误为 **disconnected**。
@@ -412,7 +408,7 @@ CMR 通过 [`/cmr/upgrade`](/docs/management-tools/docs/cli-reference/cmr/upgrad
 
 当服务器升级自身时，其任务会以 `done` 状态结束并显示 `0/1`，并且即使升级成功，`show-devices` 仍会将服务器保持在 `rebooting` 状态：服务器在记录结果之前就重启了。请在 `/system/resource` 中检查已安装的版本，或检查 `/cmr/device` 中服务器自身条目的 `version`。目前，此类任务的 `start-time` 以 UTC 显示。
 
-可通过移除任务来取消任务。使用 [`/cmr/upgrade/job/remove`](/docs/cli-reference/cmr/upgrade/job) 移除任务。移除已计划或已排队的任务会将其标记为 `cancelled`，且该任务仍保留在列表中。移除正在处理的任务会停止该次运行，并将剩余设备标记为 `cancelled`。被中断的安装仍可在设备重启后完成。移除 `cancelled` 任务会将其从列表中删除。
+可通过移除任务来取消任务。使用 [`/cmr/upgrade/job/remove`](../cli-reference/cmr/upgrade/job.md) 移除任务。移除已计划或已排队的任务会将其标记为 `cancelled`，且该任务仍保留在列表中。移除正在处理的任务会停止该次运行，并将剩余设备标记为 `cancelled`。被中断的安装仍可在设备重启后完成。移除 `cancelled` 任务会将其从列表中删除。
 
 ### 策略和故障处理 {#strategy-and-failure-handling}
 
@@ -448,12 +444,12 @@ CMR 通过 [`/cmr/upgrade`](/docs/management-tools/docs/cli-reference/cmr/upgrad
 ### 备注 {#notes}
 
 - 移除升级规则不会取消已启动或已排队的作业。使用 `/cmr/upgrade/job/remove` 显式取消作业。
-- [`/cmr/upgrade/show-devices`](/docs/management-tools/docs/cli-reference/cmr/upgrade/show-devices) 和 [`/cmr/upgrade/job/show-devices`](/docs/cli-reference/cmr/upgrade/job/show-devices) 都会列出规则或作业的逐设备覆盖情况与状态。它们显示逐设备备注，例如上一节所述的“有可用升级”和“无可用升级”状态。
+- [`/cmr/upgrade/show-devices`](/docs/management-tools/docs/cli-reference/cmr/upgrade/show-devices) 和 [`/cmr/upgrade/job/show-devices`](../cli-reference/cmr/upgrade/job/show-devices.md) 都会列出规则或作业的逐设备覆盖情况与状态。它们显示逐设备备注，例如上一节所述的“有可用升级”和“无可用升级”状态。
 - 示例警报规则将每台设备升级的结果写入日志，主题为 `cmr`，例如 `<device> has successfully upgraded to version <version>` 或 `<device> failed to upgrade from <version> to <version>, error: <reason>`；当设备的升级通道为其提供新版本时，还会记录 `<device> has new version available`。警报规则的“示例规则”一节对此作了说明。
 
 ## 警报规则 {#alert-rules}
 
-警报规则定义条件（何时触发）和动作（执行什么）：写入日志消息、运行 RouterOS 脚本、发送 HTTP 请求，或组合这些动作。规则通过 `labels` 选择设备，并在 CMR 服务器上运行动作。请在 [`/cmr/alert`](/docs/cli-reference/cmr/alert) 菜单中管理规则。
+警报规则定义条件（何时触发）和动作（执行什么）：写入日志消息、运行 RouterOS 脚本、发送 HTTP 请求，或组合这些动作。规则通过 `labels` 选择设备，并在 CMR 服务器上运行动作。请在 [`/cmr/alert`](../cli-reference/cmr/alert.md) 菜单中管理规则。
 
 配置的条件决定规则是**状态警报**还是**事件警报**。状态警报在条件满足期间保持活动状态。事件警报对每次匹配的发生执行其动作，且从不保持活动状态。
 
@@ -488,7 +484,7 @@ CMR 通过 [`/cmr/upgrade`](/docs/management-tools/docs/cli-reference/cmr/upgrad
 
 ### Conditions
 
-规则使用 `labels` 选择其适用的设备，这与 CMR 中各处使用的标签相同。[`/cmr/alert`](/docs/cli-reference/cmr/alert) CLI 参考列出了所有条件和参数。
+规则使用 `labels` 选择其适用的设备，这与 CMR 中各处使用的标签相同。[`/cmr/alert`](../cli-reference/cmr/alert.md) CLI 参考列出了所有条件和参数。
 
 #### 状态警报 {#state-alerts}
 
@@ -593,15 +589,15 @@ upgrade-job-finished 事件是没有设备上下文的系统事件，因此上�
 
 ### 测试并检查规则 {#test-and-inspect-a-rule}
 
-- [`test`](/docs/cli-reference/cmr/alert/test) 立即运行规则的操作，并将占位符替换为 `[placeholder]` 值，以验证操作是否正常工作。目前，每次测试运行也会计入规则的 `fired` 值。
-- [`show-devices`](/docs/cli-reference/cmr/alert/show-devices) 列出规则的状态告警处于活动状态的设备。事件告警从不保持活动状态，因此 `show-devices` 不会为其列出任何设备，其 `fired` 值改为统计发生次数。
+- [`test`](../cli-reference/cmr/alert/test.md) 立即运行规则的操作，并将占位符替换为 `[placeholder]` 值，以验证操作是否正常工作。目前，每次测试运行也会计入规则的 `fired` 值。
+- [`show-devices`](../cli-reference/cmr/alert/show-devices.md) 列出规则的状态告警处于活动状态的设备。事件告警从不保持活动状态，因此 `show-devices` 不会为其列出任何设备，其 `fired` 值改为统计发生次数。
 - 由 `action.log` 写入的消息会显示在路由器日志中，位于规则所设置的主题下，因此使用 `/log/print where topics~"cmr"` 读取。
 
-[`/cmr/alert`](/docs/cli-reference/cmr/alert) CLI 参考详细说明了每个参数和只读值。
+[`/cmr/alert`](../cli-reference/cmr/alert.md) CLI 参考详细说明了每个参数和只读值。
 
 ## 网络拓扑 {#network-topology}
 
-[`/cmr/layout`](/docs/cli-reference/cmr/layout) 菜单用于存储网络拓扑。拓扑由节点和链路组成：[`node`](/docs/cli-reference/cmr/layout/node) 将设备或其他布局映射到某个位置，[`link`](/docs/cli-reference/cmr/layout/link) 则连接两个节点。链路可以通过 [`rebuild-links`](/docs/cli-reference/cmr/layout/rebuild-links) 根据端口数据自动生成，设备可以通过 [`add-devices`](/docs/cli-reference/cmr/layout/add-devices) 批量添加。拓扑本身仅在 GUI 中显示。
+[`/cmr/layout`](../cli-reference/cmr/layout.md) 菜单用于存储网络拓扑。拓扑由节点和链路组成：[`node`](../cli-reference/cmr/layout/node.md) 将设备或其他布局映射到某个位置，[`link`](../cli-reference/cmr/layout/link.md) 则连接两个节点。链路可以通过 [`rebuild-links`](../cli-reference/cmr/layout/rebuild-links.md) 根据端口数据自动生成，设备可以通过 [`add-devices`](../cli-reference/cmr/layout/add-devices.md) 批量添加。拓扑本身仅在 GUI 中显示。
 
 自动链路基于 `track-topology` 从客户端获取的数据构建，因此在使用 `rebuild-links` 时请保持 `track-topology=yes`。`rebuild-links` 仅在直接相连的设备之间创建链路。其他连接（例如通过 VPN 或非 CMR 客户端的交换机建立的连接）请自行添加为链路。自动链路会显示两台设备上已连接的端口及其流量计数器和 PoE 状态。一个节点可以表示另一个布局（`target-layout`），因此总览布局可以显示并链接各自包含设备的站点或楼宇布局。节点名称在所有布局中必须唯一。
 
@@ -651,7 +647,7 @@ upgrade-job-finished 事件是没有设备上下文的系统事件，因此上�
 右键单击现有节点，可创建指向另一个节点的链路。在 CLI 中也可以使用 `add`、`node` 和 `link` 命令完成上述操作。
 :::
 
-链路连接布局中的两个节点。由 [`rebuild-links`](/docs/cli-reference/cmr/layout/rebuild-links) 创建的链路还会显示两台设备上已连接的端口、其流量计数器以及 PoE 状态：
+链路连接布局中的两个节点。由 [`rebuild-links`](../cli-reference/cmr/layout/rebuild-links.md) 创建的链路还会显示两台设备上已连接的端口、其流量计数器以及 PoE 状态：
 
 ```ros
 [admin@MikroTik] > /cmr/layout/link/print detail where layout=Example
@@ -670,7 +666,7 @@ upgrade-job-finished 事件是没有设备上下文的系统事件，因此上�
 
 ### WiFi 链路 {#wifi-links}
 
-接入点与通过 WiFi 连接到它的设备（例如处于 station 模式的 CMR 客户端）之间的链路，通过两台设备之间的[邻居发现](/docs/system-information-and-utilities/neighbor-discovery)建立。在接入点上，发现必须运行在设备流量到达的接口上。该接口取决于 CMR WiFi 网络的 `vlan-id`，服务器上的 `/cmr/wifi/print` 会显示该值。在接入点上，`/ip/neighbor/discovery-settings/print` 在 `discover-interface-list` 中显示发现所使用的接口列表。
+接入点与通过 WiFi 连接到它的设备（例如处于 station 模式的 CMR 客户端）之间的链路，通过两台设备之间的[邻居发现](../system-information-and-utilities/neighbor-discovery.md)建立。在接入点上，发现必须运行在设备流量到达的接口上。该接口取决于 CMR WiFi 网络的 `vlan-id`，服务器上的 `/cmr/wifi/print` 会显示该值。在接入点上，`/ip/neighbor/discovery-settings/print` 在 `discover-interface-list` 中显示发现所使用的接口列表。
 
 不带 `vlan-id` 的 CMR WiFi 网络会使接入点的 WiFi 接口变为动态接口。仅包含静态接口的发现列表（例如默认配置的 `LAN` 或内置的 `static` 列表）不会包含这些动态接口。此类网络的客户端没有网络访问权限（请参阅 WiFi 配置中的 Bridge 和 VLAN 一节），但当列表包含正确的接口时，接入点和处于 station 模式的 CMR 客户端仍能相互发现：
 
@@ -697,7 +693,7 @@ upgrade-job-finished 事件是没有设备上下文的系统事件，因此上�
 
 ## 应用流量 {#application-traffic}
 
-CMR 可以从选定的设备收集应用流量统计信息。在 [`/cmr`](/docs/management-tools/cmr) 菜单中通过 `apptraffic-devices` 设置按标签选择设备，该设置默认选择带有 `gateway` 标签的设备；随后服务器会在所选设备上启用应用流量分类器（`/tool/apptraffic`）：
+CMR 可以从选定的设备收集应用流量统计信息。在 [`/cmr`](./cmr.md) 菜单中通过 `apptraffic-devices` 设置按标签选择设备，该设置默认选择带有 `gateway` 标签的设备；随后服务器会在所选设备上启用应用流量分类器（`/tool/apptraffic`）：
 
 ```ros
 [admin@MikroTik] > /cmr set apptraffic-devices=gateway
@@ -705,13 +701,13 @@ CMR 可以从选定的设备收集应用流量统计信息。在 [`/cmr`](/docs/
 
 分类器只能看到该设备路由的流量。如果接入点通过网桥快速路径转发其客户端的流量，则它只能看到自身的流量，例如自身的 DNS 查询和管理会话。若要查看客户端的应用程序，请选择路由网络流量的路由器，例如网关。
 
-统计数据在 GUI 的 **CMR > Traffic** 下按应用或按类别显示，包含最近一分钟、一小时、一天和一周的进、出流量。CLI 视图（[`/cmr/device/apptraffic`](/docs/cli-reference/cmr/device/apptraffic)）列出每个检测到的应用及其最近一分钟、一小时、一天和一周的流量。较窄的控制台会省略放不下的列。
+统计数据在 GUI 的 **CMR > Traffic** 下按应用或按类别显示，包含最近一分钟、一小时、一天和一周的进、出流量。CLI 视图（[`/cmr/device/apptraffic`](../cli-reference/cmr/device/apptraffic.md)）列出每个检测到的应用及其最近一分钟、一小时、一天和一周的流量。较窄的控制台会省略放不下的列。
 
 分类器在采用 **mmips**、**smips** 和 **powerpc** 架构的设备上不可用。
 
 ## WiFi 配置 {#wifi-configuration}
 
-[`/cmr/wifi`](/docs/cli-reference/cmr/wifi) 菜单定义设备群的 WiFi 网络，[`/cmr/wifi/radio`](/docs/cli-reference/cmr/wifi/radio) 菜单定义射频配置。条目会应用到与其 `labels` 匹配的设备，这一标签选择方式与升级和告警规则相同。参数延续 [`/interface/wifi`](/docs/wireless/wifi) 配置：网络条目包含连接性和 `security` 设置，射频条目包含 `configuration` 和 `channel` 设置。条目没有名称；`labels` 选择目标设备，`numbers` 选择要编辑的条目。
+[`/cmr/wifi`](../cli-reference/cmr/wifi.md) 菜单定义设备群的 WiFi 网络，[`/cmr/wifi/radio`](../cli-reference/cmr/wifi/radio.md) 菜单定义射频配置。条目会应用到与其 `labels` 匹配的设备，这一标签选择方式与升级和告警规则相同。参数延续 [`/interface/wifi`](../wireless/wifi.md) 配置：网络条目包含连接性和 `security` 设置，射频条目包含 `configuration` 和 `channel` 设置。条目没有名称；`labels` 选择目标设备，`numbers` 选择要编辑的条目。
 
 ### 定义 WiFi 网络 {#define-a-wifi-network}
 
@@ -730,7 +726,7 @@ CMR 可以从选定的设备收集应用流量统计信息。在 [`/cmr`](/docs/
    .authentication-types=wpa2-psk vlan-id=10
 ```
 
-网络的参数与 [`/interface/wifi`](/docs/wireless/wifi) 网络的参数一致：
+网络的参数与 [`/interface/wifi`](../wireless/wifi.md) 网络的参数一致：
 
 - `labels` - 该网络应用到的设备。
 - `ssid` - 向客户端广播的网络名称。
@@ -753,7 +749,7 @@ Flags: X - DISABLED
 
 ### 配置射频 {#configure-the-radio}
 
-[`/cmr/wifi/radio`](/docs/cli-reference/cmr/wifi/radio) 菜单用于设置所选设备的射频参数。一个 radio 条目会应用到它所选设备的每一个射频，因此需通过频段标签将信道设置限定到单一频段，例如 `+5ghz`。如果不加频段标签，5 GHz 频率也会应用到 2.4 GHz 射频，该射频随后会因“no available channels”而保持未激活状态。为带有 `Group2` 标签的设备的 5 GHz 射频设置监管域、射频链路和信道：
+[`/cmr/wifi/radio`](../cli-reference/cmr/wifi/radio.md) 菜单用于设置所选设备的射频参数。一个 radio 条目会应用到它所选设备的每一个射频，因此需通过频段标签将信道设置限定到单一频段，例如 `+5ghz`。如果不加频段标签，5 GHz 频率也会应用到 2.4 GHz 射频，该射频随后会因“no available channels”而保持未激活状态。为带有 `Group2` 标签的设备的 5 GHz 射频设置监管域、射频链路和信道：
 
 ```ros
 [admin@MikroTik] > /cmr/wifi/radio/add labels=Group2,+5ghz configuration.country=Latvia configuration.chains=0,1 channel.band=5ghz-ax channel.frequency=5180 channel.width=20mhz comment=office-radio
@@ -766,9 +762,9 @@ Flags: X - DISABLED
    channel.frequency=5180 .band=5ghz-ax .width=20mhz
 ```
 
-`configuration` 和 `channel` 组与 [`/interface/wifi`](/docs/wireless/wifi) 的射频参数一一对应：`configuration.country` 设置监管域，`configuration.chains` 设置射频链路，`channel.band`、`channel.frequency` 和 `channel.width` 设置信道选择。
+`configuration` 和 `channel` 组与 [`/interface/wifi`](../wireless/wifi.md) 的射频参数一一对应：`configuration.country` 设置监管域，`configuration.chains` 设置射频链路，`channel.band`、`channel.frequency` 和 `channel.width` 设置信道选择。
 
-[`/cmr/wifi`](/docs/cli-reference/cmr/wifi) 和 [`/cmr/wifi/radio`](/docs/cli-reference/cmr/wifi/radio) CLI 参考文档列出了这两个菜单的全部参数。
+[`/cmr/wifi`](../cli-reference/cmr/wifi.md) 和 [`/cmr/wifi/radio`](../cli-reference/cmr/wifi/radio.md) CLI 参考文档列出了这两个菜单的全部参数。
 
 ### 配置的应用方式 {#how-the-configuration-is-applied}
 
@@ -806,7 +802,7 @@ Flags: X - DISABLED
 
 ## VLAN 配置 {#vlan-provisioning}
 
-[`/cmr/vlan`](/docs/cli-reference/cmr/vlan) 菜单在选定的 CMR 客户端上创建网桥和 VLAN 配置。规则通过 `labels` 选择设备，通过 `port-labels` 选择端口（设备的接口名称，例如 `ether1`，或在 `/cmr/device` 中为端口分配的端口标签，例如 `uplink`），定义 `vlan-ids`（逗号分隔的列表或范围，例如 `10,20` 或 `10-20`），并为每个端口指定 `role`：`access`（默认）或 `trunk`。`port-labels` 参数为必填项，因此规则始终明确指定其配置的端口，不会意外地应用于设备的所有端口。
+[`/cmr/vlan`](../cli-reference/cmr/vlan.md) 菜单在选定的 CMR 客户端上创建网桥和 VLAN 配置。规则通过 `labels` 选择设备，通过 `port-labels` 选择端口（设备的接口名称，例如 `ether1`，或在 `/cmr/device` 中为端口分配的端口标签，例如 `uplink`），定义 `vlan-ids`（逗号分隔的列表或范围，例如 `10,20` 或 `10-20`），并为每个端口指定 `role`：`access`（默认）或 `trunk`。`port-labels` 参数为必填项，因此规则始终明确指定其配置的端口，不会意外地应用于设备的所有端口。
 
 在所选设备上，该规则会将所选端口添加到网桥中。网桥取决于设备的配置：
 
@@ -848,7 +844,7 @@ Flags: X - DISABLED
 
 客户端与服务器的 CMR 身份配对，而不是与其地址或硬件配对。该身份即服务器的 `local-id`。启用 CMR 时，服务器会创建该身份，并将其保留在配置中。已配对设备的 `ids` 值以服务器 `local-id` 的前半部分结尾。具有相同 `local-id` 和相同设备列表的替换服务器将接管已配对的客户端，无需重新配对任何客户端。
 
-使用 [`/system/backup`](/docs/getting-started/configuration-management/backup) 创建的二进制备份在还原到另一台设备时不会保留 `local-id`：替换服务器会创建新的 `local-id`，其客户端将保持 `paired,disconnected`。请改用 `export show-sensitive` 保存 CMR 配置。普通 `export` 会省略 `local-id`。请像保护其他包含密码的文件一样妥善保管该文件。
+使用 [`/system/backup`](../getting-started/configuration-management/backup.md) 创建的二进制备份在还原到另一台设备时不会保留 `local-id`：替换服务器会创建新的 `local-id`，其客户端将保持 `paired,disconnected`。请改用 `export show-sensitive` 保存 CMR 配置。普通 `export` 会省略 `local-id`。请像保护其他包含密码的文件一样妥善保管该文件。
 
 ### 为更换做准备 {#prepare-for-a-replacement}
 

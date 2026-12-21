@@ -8,11 +8,7 @@ tags:
   - 'diffserv'
   - 'flow-isolation'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/cake
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 CAKE（Common Applications Kept Enhanced）是一种具有整形能力的队列规则，结合了 COBALT 主动队列管理、缺额模式整形器、DRR++ 流隔离、简化的 DiffServ 处理和链路层开销补偿。
@@ -37,7 +33,7 @@ CAKE 只能控制通过其队列的流量。CAKE 无法纠正 Wi-Fi 干扰、路
 
 ## 基本配置 {#basic-configuration}
 
-CAKE 是队列类型，而不是完整的流量匹配规则。在 `/queue/type` 下创建 CAKE 条目会定义一个可重用的队列配置文件，但该配置文件本身不会处理任何流量。将该配置文件分配给 Simple Queue、Queue Tree 或 Interface Queue。自动生成的 [`/queue/type` CLI 参考](/docs/cli-reference/queue/type) 中列出了完整属性和可接受值。
+CAKE 是队列类型，而不是完整的流量匹配规则。在 `/queue/type` 下创建 CAKE 条目会定义一个可重用的队列配置文件，但该配置文件本身不会处理任何流量。将该配置文件分配给 Simple Queue、Queue Tree 或 Interface Queue。自动生成的 [`/queue/type` CLI 参考](../../../cli-reference/queue/type.md) 中列出了完整属性和可接受值。
 
 下面的示例将同一 CAKE 配置文件应用于 Simple Queue 的两个方向。HTB 提供上传和下载限制，因此 CAKE 内部整形器保持不限速：
 
@@ -109,7 +105,7 @@ add name=download parent=bridge packet-mark=no-mark max-limit=95M \
 
 ## 内存限制 {#memory-limit}
 
-速率限制和内存限制是不同的设置。[Queues](/docs/firewall-and-quality-of-service/queues) 中介绍的队列速率限制使用 `max-limit` 配合 HTB 来控制数据包离开队列的速度。`cake-memlimit` 控制 CAKE 实例在开始丢弃数据包之前可以在内存中保留多少排队流量。
+速率限制和内存限制是不同的设置。[队列](../../queues.md) 中介绍的队列速率限制使用 `max-limit` 配合 HTB 来控制数据包离开队列的速度。`cake-memlimit` 控制 CAKE 实例在开始丢弃数据包之前可以在内存中保留多少排队流量。
 
 CAKE 可以丢弃多余的数据包，也可以将其保留在内存中排队。达到内存限制时，CAKE 会丢弃数据包。`cake-memlimit` 属性用于选择内存上限。它属于 `/queue/type` 中的队列类型，而不属于 `/queue/simple`。
 
@@ -136,7 +132,7 @@ add name=limited parent=ether1 max-limit=9M queue=cake-limited \
     packet-mark=no-mark
 ```
 
-限制值过低会导致数据包被更早丢弃。这是正常的主动队列管理（AQM）行为。未设置 `cake-memlimit` 时，有效缓冲区可能大得多。[队列大小](/docs/firewall-and-quality-of-service/queues/queue-size) 中所述的数据包计数的队列大小并不控制 CAKE 的内存使用。
+限制值过低会导致数据包被更早丢弃。这是正常的主动队列管理（AQM）行为。未设置 `cake-memlimit` 时，有效缓冲区可能大得多。[队列大小](../queue-size.md) 中所述的数据包计数的队列大小并不控制 CAKE 的内存使用。
 
 :::warning
 在 RAM 有限的设备上，未加约束的 CAKE 队列可能耗尽内存。在简单队列上使用 CAKE 时，请设置 `cake-memlimit`。
@@ -175,7 +171,7 @@ CAKE 实例仅处理通过其所附加队列的数据包。它不会自动处理
 :::
 
 :::note
-经 FastTrack 处理的流量会绕过使用 `parent=global` 的简单队列和队列树。父级直接设置为接口的队列树可以处理经 FastTrack 处理的流量。参阅 [FastTrack](/docs/firewall-and-quality-of-service/connection-tracking#fasttrack)。
+经 FastTrack 处理的流量会绕过使用 `parent=global` 的简单队列和队列树。父级直接设置为接口的队列树可以处理经 FastTrack 处理的流量。参阅 [FastTrack](../../connection-tracking.md#fasttrack)。
 :::
 
 ## 开销补偿 {#overhead-compensation}

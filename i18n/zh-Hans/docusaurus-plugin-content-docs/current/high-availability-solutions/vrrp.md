@@ -7,11 +7,7 @@ tags:
   - 'vrrp'
   - 'routing-redundancy'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 VRRP（Virtual Router Redundancy Protocol）为 LAN 提供冗余的默认网关。两台或更多路由器组成一个虚拟路由器，共享同一个虚拟 IP 地址和虚拟 MAC 地址。其中一台路由器为主路由器，负责转发发往该地址的流量；其余路由器为备份路由器，在主路由器故障时接管。主机始终使用同一个网关地址，因此其配置无需更改。RouterOS 实现 VRRPv2（RFC 3768）和 VRRPv3（RFC 5798）；VRRPv3 支持 IPv4 和 IPv6。
@@ -22,7 +18,7 @@ VRRP（Virtual Router Redundancy Protocol）为 LAN 提供冗余的默认网关�
 共享同一 VRID 的所有路由器应使用相同的 RouterOS 版本。
 :::
 
-配置示例请参阅 [VRRP 配置示例](/docs/high-availability-solutions/user-guides/vrrp-configuration-examples)。
+配置示例请参阅 [VRRP 配置示例](./user-guides/vrrp-configuration-examples.md)。
 
 ## VRRP 工作原理 {#how-vrrp-works}
 
@@ -83,7 +79,7 @@ backup 上的该设置不会改变这一决定。请为所有成员设置相同�
 启用严格反向路径过滤（`rp-filter=strict`）时，发往虚拟地址的流量可能被丢弃：数据包从父接口进入，但指向虚拟地址的路由指向 VRRP 接口。在必须能够访问该虚拟地址的路由器上设置 `rp-filter=loose`。
 :::
 
-按同样方式配置第二台路由器，使用其自身的真实地址、相同的 VRID 和相同的虚拟地址。[配置示例](/docs/high-availability-solutions/user-guides/vrrp-configuration-examples) 展示了这两台路由器以及故障切换测试。将虚拟地址设置为 LAN 主机的默认网关，例如通过 DHCP Server 的 `gateway` 设置，而不是任一路由器的真实地址。
+按同样方式配置第二台路由器，使用其自身的真实地址、相同的 VRID 和相同的虚拟地址。[配置示例](./user-guides/vrrp-configuration-examples.md) 展示了这两台路由器以及故障切换测试。将虚拟地址设置为 LAN 主机的默认网关，例如通过 DHCP Server 的 `gateway` 设置，而不是任一路由器的真实地址。
 
 检查状态：
 
@@ -137,7 +133,7 @@ VRRP 接口会自动接收链路本地地址，并将其用于通告。使用 `a
 2026-11-13 14:52:11 vrrp,info Initial CTSYNC complete
 ```
 
-在默认的 `passive-active` 模式下，只有主路由器发送连接跟踪数据。当多个 VRRP 组将主路由器角色分散到各路由器时，请使用 `active-active` 模式；此时每个组都需要自己的 `connection-tracking-port`。同步参数请参阅 [`/interface/vrrp`](/docs/high-availability-solutions/vrrp) CLI 参考。
+在默认的 `passive-active` 模式下，只有主路由器发送连接跟踪数据。当多个 VRRP 组将主路由器角色分散到各路由器时，请使用 `active-active` 模式；此时每个组都需要自己的 `connection-tracking-port`。同步参数请参阅 [`/interface/vrrp`](./vrrp.md) CLI 参考。
 
 ## 组权限 {#group-authority}
 
@@ -164,7 +160,7 @@ VRRP 接口会自动接收链路本地地址，并将其用于通告。使用 `a
 
 启用 L3 硬件卸载后，主 VRRP 实例会进行硬件卸载。此时，交换机会路由发往虚拟 MAC 地址的帧。被路由流量的源 MAC 地址仍是父接口的 MAC 地址，而不是虚拟 MAC 地址。该实例在 `/interface/vrrp/print` 中将只读属性 `hw-offloaded` 报告为 `H` 标志。
 
-当实例不是主实例，或 L3 硬件卸载被禁用时，硬件卸载会被移除。并非所有支持 L3 硬件卸载的交换机都提供 VRRP 硬件卸载。有关配置和支持的设备列表，请参阅 [L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading)。
+当实例不是主实例，或 L3 硬件卸载被禁用时，硬件卸载会被移除。并非所有支持 L3 硬件卸载的交换机都提供 VRRP 硬件卸载。有关配置和支持的设备列表，请参阅 [L3 硬件卸载](../bridging-and-switching/l3-hardware-offloading.md)。
 
 ## 故障排除 {#troubleshooting}
 
@@ -230,4 +226,4 @@ RFC 3768 和 RFC 5798 将所有者定义为接口地址即虚拟地址的路由�
 
 VRRPv2 支持 `none`、`simple`（明文密码）和 `ah`（带 HMAC-MD5 的 IP 认证头）。RFC 5798 已弃用 VRRPv3 的认证。VRRPv2 虚拟路由器的所有成员必须使用相同的认证方式和密码。
 
-菜单及其参数的说明请参阅 [`/interface/vrrp`](/docs/high-availability-solutions/vrrp) CLI 参考。
+菜单及其参数的说明请参阅 [`/interface/vrrp`](./vrrp.md) CLI 参考。

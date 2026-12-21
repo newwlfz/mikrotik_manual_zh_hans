@@ -4,15 +4,11 @@ sidebar_position: 2
 title: "默认配置密码"
 description: "查找刚出厂或完全重置后的 MikroTik RouterOS 设备的默认登录凭据。"
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configuration-passwords
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:45:46.251Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "默认配置密码"
 ---
 
-MikroTik 设备出厂时带有默认配置，其中包括为 `admin` 用户预设的密码。除非重置时保留用户，否则[配置重置](/docs/getting-started/configuration-management/routeros-configuration-reset)会再次应用相同的密码。首次登录需要此密码。
+MikroTik 设备出厂时带有默认配置，其中包括为 `admin` 用户预设的密码。除非重置时保留用户，否则[配置重置](./routeros-configuration-reset.md)会再次应用相同的密码。首次登录需要此密码。
 
 :::tip[观看官方讲解]
 [默认密码：为什么？！](https://www.youtube.com/watch?v=mq7nIIILrVc) — 简要概述 MikroTik 设备如今为何出厂即带有唯一密码。
@@ -21,10 +17,10 @@ MikroTik 设备出厂时带有默认配置，其中包括为 `admin` 用户预�
 较早的 MikroTik 型号通常使用用户名 `admin` 且没有密码：登录时输入 `admin`，在提示输入密码时按 **Enter**。较新的型号在出厂时为每台设备生成唯一的默认密码。对于没有默认密码的设备，RouterOS 会在首次登录时要求你设置密码。
 
 :::note[定制品牌设备]
-定制品牌或 OEM 设备可能使用不同的默认密码。如果找不到标准贴纸，仍可使用 **[Netinstall 工具](/docs/getting-started/installation-and-upgrade/netinstall)**重置设备。
+定制品牌或 OEM 设备可能使用不同的默认密码。如果找不到标准贴纸，仍可使用 **[Netinstall 工具](../installation-and-upgrade/netinstall.md)**重置设备。
 :::
 
-如果贴纸上的密码在他人之前配置过的设备上无法使用，请使用 [reset button](/docs/getting-started/configuration-management/routeros-configuration-reset) 重置配置。除非安装了自定义默认配置，否则重置后会重新应用默认密码。
+如果贴纸上的密码在他人之前配置过的设备上无法使用，请使用 [reset button](./routeros-configuration-reset.md) 重置配置。除非安装了自定义默认配置，否则重置后会重新应用默认密码。
 
 ## 在哪里查找密码 {#where-to-find-the-password}
 
@@ -50,7 +46,7 @@ MikroTik 设备出厂时带有默认配置，其中包括为 `admin` 用户预�
 观看视频指南：[用于无缝配置的机密 CSV 密码文件](https://www.youtube.com/watch?v=q9F871KkGBw) — 了解如何使用 CSV 密码文件实现设备自动配置。
 :::
 
-如果无法联系到经销商，或者无法找回密码，仍可通过使用 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) 重新安装 RouterOS 来重新获得访问权限。仅当密码是在交付之后被更改的情况下，[配置重置](/docs/getting-started/configuration-management/routeros-configuration-reset) 才有帮助：它会恢复默认密码，而不是其他密码。
+如果无法联系到经销商，或者无法找回密码，仍可通过使用 [Netinstall](../installation-and-upgrade/netinstall.md) 重新安装 RouterOS 来重新获得访问权限。仅当密码是在交付之后被更改的情况下，[配置重置](./routeros-configuration-reset.md) 才有帮助：它会恢复默认密码，而不是其他密码。
 
 ## 在脚本中使用默认密码 {#use-the-default-password-in-a-script}
 

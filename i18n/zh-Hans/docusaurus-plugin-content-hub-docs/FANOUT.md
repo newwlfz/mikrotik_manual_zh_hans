@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-21T10:14:42.937Z"
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -32,8 +32,8 @@ hub（`newwlfz/mikrotik_manual_i18n`）是唯一的可信源。两次事故均�
 
 | Hub 变更 | 必须推送的内容 | 必须重新构建的仓库 | 原因 |
 | --- | --- | --- | --- |
-| `locales.json` 中任何 `available` 状态变化，或地址／标签变更 | 每个非默认语言仓库中的 `locales.json`（另加内容根目录） | **全部**（hub + 每个语言仓库，`pages.yml`） | 每个站点都从自身的注册表派生 `i18n.locales`、语言下拉列表、hreflang 和首次访问重定向 |
-| 对 `sidebars-hardware.ts` / `sidebars.ts` / `versions.json` / `versioned_sidebars/` 的结构性变更 | 每个语言仓库中对应的文件 | **全部** | 每个站点构建自己的导航；漏掉一个会导致 12/13 个分类的偏移 |
+| `locales.json` 中任何 `available` 状态变化，或地址／标签变更 | 每个非默认语言仓库中的 `locales.json`（另加内容根目录） | **全部**（hub 和每个语言仓库，`pages.yml`） | 每个站点都根据自身的注册表生成 `i18n.locales`、语言下拉列表、hreflang 和首次访问重定向 |
+| 对 `sidebars-hardware.ts` / `sidebars.ts` / `versions.json` / `versioned_sidebars/` 的结构性变更 | 每个语言仓库中对应的文件 | **全部** | 每个站点都会构建自己的导航；漏掉一个仓库会导致 12/13 个分类发生偏移 |
 | 内容根目录变更，例如 `docs/` | 目标语言仓库中对应的根目录 | 被推送的语言仓库（hub 本身已由其自身的推送触发） | 仅影响该站点的内容 |
 | 注册表／结构与内容同时变更 | 全部 | **全部** | 两者取并集；多构建一次更稳妥 |
 

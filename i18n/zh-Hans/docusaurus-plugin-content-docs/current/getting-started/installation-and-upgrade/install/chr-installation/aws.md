@@ -7,11 +7,7 @@ tags:
   - 'chr'
   - 'aws'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/aws
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:45:46.251Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CHR：AWS 安装"
 ---
 
@@ -21,7 +17,7 @@ sidebar_label: "CHR：AWS 安装"
 - 将 CHR 原始磁盘镜像导入为 Amazon Machine Image (AMI)，再基于它启动 EC2 实例。如需运行自选版本的 RouterOS，请使用这种方式。
 
 两种方式启动的 CHR 均处于免费许可级别，该级别将每个接口的上传速度限制为 1 Mbit/s。付费级别和试用请参阅
-[CHR licensing](/docs/getting-started/routeros-licensing/chr/chr-licensing)。
+[CHR：许可](../../../routeros-licensing/chr/chr-licensing.md)。
 
 ## 从 AWS Marketplace 启动 CHR {#launch-chr-from-the-aws-marketplace}
 
@@ -36,7 +32,7 @@ sidebar_label: "CHR：AWS 安装"
    ![The Create key pair form with the name CHR_key_pair, the type ED25519 and the .pem format](/img/a3104753cde203d1.webp)
    ![The key pair CHR_key_pair in the list after it was created](/img/30494a081ab804db.webp)
 
-4. 在商品页面上选择 **Launch**。选择启动方式、区域、实例类型、VPC 和子网。选择内存至少为 512 MiB 的实例类型，例如 t3.nano（系统要求请参阅 [CHR：安装](/docs/getting-started/installation-and-upgrade/install/chr-installation)）。创建或选择一个仅允许来自管理地址的 SSH（TCP 端口 22）的[安全组](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html)。选择步骤 3 中的密钥对。
+4. 在商品页面上选择 **Launch**。选择启动方式、区域、实例类型、VPC 和子网。选择内存至少为 512 MiB 的实例类型，例如 t3.nano（系统要求请参阅 [CHR：安装](../chr-installation.md)）。创建或选择一个仅允许来自管理地址的 SSH（TCP 端口 22）的[安全组](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html)。选择步骤 3 中的密钥对。
 
    ![The Launch Cloud Hosted Router form with One-click launch, the region, the instance type t3.nano, the VPC, the subnet, the security group CHR and the key pair CHR_key_pair](/img/8a12b75625afcb31.webp)
 
@@ -66,7 +62,7 @@ Change your password (Ctrl-C to skip)
 
 :::warning
 首次登录时为 `admin` 设置强密码，不要跳过密码更改。其他管理服务（WinBox、WebFig、API、Telnet 和 FTP）不使用该密钥对。在设置密码之前，请在 security 组中保持这些服务关闭，并使用 `/ip/service` 禁用不使用的服务
-（参见 [保护你的路由器](/docs/getting-started/securing-your-router)）。
+（参见 [保护你的路由器](../../../securing-your-router.md)）。
 :::
 
 实例通过 AWS DHCP 服务器从 `ether1` 获取地址（`/ip/dhcp-client/print`），RouterOS 将整个根卷用作磁盘。检查许可证级别：
@@ -81,7 +77,7 @@ Change your password (Ctrl-C to skip)
 ```
 
 实例通过 DHCP 客户端的默认路由访问 MikroTik 升级服务器，因此无需进一步配置即可使用 `/system/package/update/check-for-updates`（参见
-[升级](/docs/getting-started/installation-and-upgrade/upgrade)）。
+[升级](../../upgrade.md)）。
 
 ## 将原始磁盘映像导入为 AMI {#import-the-raw-disk-image-as-an-ami}
 
@@ -177,6 +173,6 @@ aws ec2 register-image \
    ```
 
 2. 首次登录时，设置强密码，然后按照
-   [保护路由器](/docs/getting-started/securing-your-router)操作。
+   [保护路由器](../../../securing-your-router.md)操作。
 3. 继续配置。后续步骤请参阅
-   [首次配置](/docs/getting-started/first-time-configuration)。
+   [首次配置](../../../first-time-configuration.md)。

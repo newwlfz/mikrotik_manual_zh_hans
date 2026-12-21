@@ -8,11 +8,7 @@ tags:
   - 'routing'
   - 'vrf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "路由区分符和路由目标"
 ---
 
@@ -21,7 +17,7 @@ BGP VPN 服务使用两个值来区分不同客户的路由：
 - 路由区分符（RD）使客户前缀在 BGP 中保持唯一，从而让不同客户可以使用相同的地址范围。
 - 路由目标（RT）决定由哪个 VRF 或 VPN 实例导入路由。
 
-RouterOS 在 [L3VPN](/docs/user-guides/routing-and-networking-protocols/vrf)（[`/routing/bgp/vpn`](/docs/cli-reference/routing/bgp/vpn)）、[EVPN](/docs/user-guides/routing-and-networking-protocols/unicast/evpn)（[`/routing/bgp/evpn`](/docs/user-guides/routing-and-networking-protocols/unicast/evpn)）和 [BGP VPLS](/docs/user-guides/routing-and-networking-protocols/mpls/vpls)（[`/routing/bgp/vpls`](/docs/user-guides/routing-and-networking-protocols/mpls/vpls)）中使用这两个值：
+RouterOS 在 [L3VPN](./vrf.md)（[`/routing/bgp/vpn`](../../cli-reference/routing/bgp/vpn.md)）、[EVPN](./unicast/evpn.md)（[`/routing/bgp/evpn`](./unicast/evpn.md)）和 [BGP VPLS](./mpls/vpls.md)（[`/routing/bgp/vpls`](./mpls/vpls.md)）中使用这两个值：
 
 | Menu | Route distinguisher | Route targets |
 | :-- | :-- | :-- |
@@ -59,7 +55,7 @@ RouterOS 根据管理员子字段选择类型：
 
 ## Route targets
 
-路由目标是用于控制路由实例之间路由信息导入和导出的 BGP 扩展团体。VRF 或 VPN 实例会将其导出路由目标添加到导出的路由中。它会导入路由目标位于其导入列表中的路由，无论这些路由的路由区分符是什么。没有路由目标的 EVPN 条目会自动设置路由目标，请参阅 [EVPN](/docs/user-guides/routing-and-networking-protocols/unicast/evpn)。
+路由目标是用于控制路由实例之间路由信息导入和导出的 BGP 扩展团体。VRF 或 VPN 实例会将其导出路由目标添加到导出的路由中。它会导入路由目标位于其导入列表中的路由，无论这些路由的路由区分符是什么。没有路由目标的 EVPN 条目会自动设置路由目标，请参阅 [EVPN](./unicast/evpn.md)。
 
 路由目标的写法与路由区分符相同，并由相同的规则决定扩展团体类型（RFC 4360、RFC 5668）。三种类型的路由目标子类型均为 0x02：
 
@@ -75,7 +71,7 @@ RouterOS 根据管理员子字段选择类型：
 
 ## 示例：两个使用相同子网的客户 {#example-two-customers-with-the-same-subnet}
 
-PE1 连接两个都使用 192.168.10.0/24 的客户：客户 A 位于 `ether5`，客户 B 位于 `ether6`。每个客户都会获得一个 VRF，并拥有各自的路由区分符和路由目标。PE1 已有 BGP 实例 `bgp1`（AS 65000）以及与 PE2 的 VPNv4 会话。有关完整的 L3VPN 配置（包括 MPLS），请参阅 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf)。
+PE1 连接两个都使用 192.168.10.0/24 的客户：客户 A 位于 `ether5`，客户 B 位于 `ether6`。每个客户都会获得一个 VRF，并拥有各自的路由区分符和路由目标。PE1 已有 BGP 实例 `bgp1`（AS 65000）以及与 PE2 的 VPNv4 会话。有关完整的 L3VPN 配置（包括 MPLS），请参阅 [VRF](./vrf.md)。
 
 在 PE1 上，添加客户 A 的 VRF：
 
@@ -137,4 +133,4 @@ Ab afi=vpnv4 contribution=active dst-address=192.168.10.0/24&65000:2
 
 如果 PE1 上的两个 VRF 都使用路由区分符 65000:1，它们将导出相同的 VPN 路由，而 PE2 只会收到一条 192.168.10.0/24 的路由。
 
-对于连接到多个 PE 的客户网络，请参阅 VRF 页面上的[按站点或按客户设置路由区分符](/docs/user-guides/routing-and-networking-protocols/vrf#route-distinguisher-per-site-or-per-customer)。
+对于连接到多个 PE 的客户网络，请参阅 VRF 页面上的[按站点或按客户设置路由区分符](./vrf.md#route-distinguisher-per-site-or-per-customer)。

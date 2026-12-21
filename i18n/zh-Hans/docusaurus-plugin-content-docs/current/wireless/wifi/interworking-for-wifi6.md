@@ -8,15 +8,11 @@ tags:
   - 'interworking'
   - 'hotspot-20'
 source: https://manual.mikrotik.com/docs/wireless/wifi/interworking-for-wifi6
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "WiFi6 互通"
 ---
 
-**Package:** `wifi-qcom`
+**软件包：** `wifi-qcom`
 
 信标和探测响应仅携带少量网络信息：网络名称、安全性和能力。IEEE 802.11u（外部网络互通）增加了更多信息，使客户端在关联之前能够根据接入点背后的网络和服务来选择接入点。
 
@@ -43,7 +39,7 @@ Hotspot 2.0 是 Wi-Fi 联盟基于互通性制定的规范。它为 Wi-Fi 带来
 
 其他参数是 ANQP（Access Network Query Protocol）元素。它们不在信标中；客户端会在关联前向接入点请求所需的元素。这些元素包括场馆名称、域名、NAI 域、3GPP 蜂窝网络信息、运营商名称、IPv4 和 IPv6 地址可用性、WAN 指标以及连接能力。
 
-[/interface/wifi/interworking CLI 参考](/docs/cli-reference/interface/wifi/interworking) 介绍了每个参数及其值。
+[/interface/wifi/interworking CLI 参考](../../cli-reference/interface/wifi/interworking.md) 介绍了每个参数及其值。
 
 ### 手动配置 NAI realm {#nai-realms-by-hand}
 
@@ -234,4 +230,4 @@ RADIUS 菜单显示服务器收到、接受和拒绝的请求数量，以及超�
 add topics=radius,debug,packet
 ```
 
-这些消息会显示在[日志](/docs/diagnostics-monitoring-and-troubleshooting/log)中。已连接的客户端会显示在 `/interface/wifi/registration-table/print` 中。
+这些消息会显示在[日志](../../diagnostics-monitoring-and-troubleshooting/log.md)中。已连接的客户端会显示在 `/interface/wifi/registration-table/print` 中。

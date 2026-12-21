@@ -8,11 +8,7 @@ tags:
   - 'ikev2'
   - 'certificates'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/road-warrior-ikev2-certificates
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "使用证书的 Road warrior"
 ---
 
@@ -27,13 +23,13 @@ graph LR
     s --- lan["Office network<br />10.1.202.0/24"]
 ```
 
-如果希望用户使用用户名和密码登录，而不是为每台设备使用证书，请参阅[使用 EAP 和 User Manager 的移动办公用户](/docs/virtual-private-networks/ipsec/road-warrior-ikev2-eap)。
+如果希望用户使用用户名和密码登录，而不是为每台设备使用证书，请参阅[使用 EAP 和 User Manager 的移动办公用户](./road-warrior-ikev2-eap.md)。
 
 ## Server
 
 ### 证书 {#certificates}
 
-服务器需要证书，每个客户端也需要证书。本例在路由器上使用其自带的证书颁发机构（CA）生成证书；也可以使用独立的 CA。[证书](/docs/authentication-authorization-accounting/certificates) 中介绍了相关命令。
+服务器需要证书，每个客户端也需要证书。本例在路由器上使用其自带的证书颁发机构（CA）生成证书；也可以使用独立的 CA。[证书](../../authentication-authorization-accounting/certificates.md) 中介绍了相关命令。
 
 服务器证书必须满足以下条件，否则部分客户端无法连接：
 
@@ -87,7 +83,7 @@ sign rw-client1 ca=ca
     mode-config=ike2-conf policy-template-group=ike2-policies
 ```
 
-在防火墙中，接受来自互联网的 IKE 和 ESP：规则请参阅 [IPsec 的防火墙和路由](/docs/virtual-private-networks/ipsec/firewall-and-routing)。
+在防火墙中，允许来自互联网的 IKE 和 ESP 流量：规则请参阅 [IPsec 的防火墙和路由](./firewall-and-routing.md)。
 
 当客户端连接时，服务器会显示该客户端的证书名称及其获取的地址：
 
@@ -121,7 +117,7 @@ Columns: ID, STATE, UPTIME, PH2-TOTAL, REMOTE-ADDRESS, DYNAMIC-ADDRESS
 ```
 
 :::warning
-如果客户端发送的 ID（ID\_i）与其证书不匹配，服务器将找不到对应的身份。请参阅 [identity 参考](/docs/cli-reference/ip/ipsec/identity)中的 `remote-id`。
+如果客户端发送的 ID（ID\_i）与其证书不匹配，服务器将找不到对应的身份。请参阅 [identity 参考](../../cli-reference/ip/ipsec/identity.md)中的 `remote-id`。
 :::
 
 ### 拆分隧道和 DNS {#split-tunnel-and-dns}
@@ -159,7 +155,7 @@ Columns: ID, STATE, UPTIME, PH2-TOTAL, REMOTE-ADDRESS, DYNAMIC-ADDRESS
     export-passphrase=Example-p12-pass-1 file-name=rw-client1
 ```
 
-文件 `rw-client1.p12` 现在位于路由器的 [files](/docs/system-information-and-utilities/files) 中。PKCS12 文件还包含 CA 证书，但某些系统不会从中安装它。请为这些系统单独导出 CA 证书：
+文件 `rw-client1.p12` 现在位于路由器的 [files](../../system-information-and-utilities/files.md) 中。PKCS12 文件还包含 CA 证书，但某些系统不会从中安装它。请为这些系统单独导出 CA 证书：
 
 ```ros
 /certificate/export-certificate ca file-name=ca
@@ -289,9 +285,9 @@ Flags: D - DYNAMIC
 
 Windows 10 与以下 Phase 1（profiles）和 Phase 2（proposals）提议集兼容：
 
-| Phase 1 |  |  |
+| 阶段 1 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | DH Group |
+| 哈希算法 | 加密算法 | DH 组 |
 | SHA1 | 3DES | modp1024 |
 | SHA256 | 3DES | modp1024 |
 | SHA1 | AES-128-CBC | modp1024 |
@@ -307,7 +303,7 @@ Windows 10 与以下 Phase 1（profiles）和 Phase 2（proposals）提议集兼
 
 | 阶段 2 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | PFS Group |
+| 哈希算法 | 加密算法 | PFS 组 |
 | SHA1 | AES-256-CBC | none |
 | SHA1 | AES-128-CBC | none |
 | SHA1 | 3DES | none |
@@ -326,9 +322,9 @@ Windows 10 与以下 Phase 1（profiles）和 Phase 2（proposals）提议集兼
 
 macOS 兼容以下 Phase 1（profiles）和 Phase 2（proposals）提案集：
 
-| Phase 1 |  |  |
+| 阶段 1 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | DH Group |
+| 哈希算法 | 加密算法 | DH 组 |
 | SHA256 | AES-256-CBC | modp2048 |
 | SHA256 | AES-256-CBC | ecp256 |
 | SHA256 | AES-256-CBC | modp1536 |
@@ -337,7 +333,7 @@ macOS 兼容以下 Phase 1（profiles）和 Phase 2（proposals）提案集：
 
 | 阶段 2 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | PFS Group |
+| 哈希算法 | 加密算法 | PFS 组 |
 | SHA256 | AES-256-CBC | none |
 | SHA1 | AES-128-CBC | none |
 | SHA1 | 3DES | none |
@@ -354,9 +350,9 @@ iOS 无法从 PKCS12 文件安装 CA 证书，因此需要将 CA 证书以单独
 
 iOS 兼容以下 Phase 1（配置文件）和 Phase 2（提案）提案集：
 
-| Phase 1 |  |  |
+| 阶段 1 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | DH Group |
+| 哈希算法 | 加密算法 | DH 组 |
 | SHA256 | AES-256-CBC | modp2048 |
 | SHA256 | AES-256-CBC | ecp256 |
 | SHA256 | AES-256-CBC | modp1536 |
@@ -365,7 +361,7 @@ iOS 兼容以下 Phase 1（配置文件）和 Phase 2（提案）提案集：
 
 | 阶段 2 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | PFS Group |
+| 哈希算法 | 加密算法 | PFS 组 |
 | SHA256 | AES-256-CBC | none |
 | SHA1 | AES-128-CBC | none |
 | SHA1 | 3DES | none |
@@ -382,9 +378,9 @@ iOS 兼容以下 Phase 1（配置文件）和 Phase 2（提案）提案集：
 
 勾选“Show advanced settings”复选框，即可在 strongSwan 中指定自定义加密设置。StrongSwan 默认兼容以下 Phase 1（profiles）和 Phase 2（proposals）提议集：
 
-| Phase 1 |  |  |
+| 阶段 1 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | DH Group |
+| 哈希算法 | 加密算法 | DH 组 |
 | SHA\* | AES-\*-CBC | modp2048 |
 | SHA\* | AES-\*-CBC | ecp256 |
 | SHA\* | AES-\*-CBC | ecp384 |
@@ -402,9 +398,9 @@ iOS 兼容以下 Phase 1（配置文件）和 Phase 2（提案）提案集：
 | SHA\* | AES-\*-GCM | modp6144 |
 | SHA\* | AES-\*-GCM | modp8192 |
 
-| Phase 2 |  |  |
+| 阶段 2 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | PFS Group |
+| 哈希算法 | 加密算法 | PFS 组 |
 | none | AES-256-GCM | none |
 | none | AES-128-GCM | none |
 | SHA256 | AES-256-CBC | none |
@@ -454,7 +450,7 @@ RouterOS 不支持 IKEv2 重新认证（RFC 4478）。如果 strongSwan 显示 `
 
 ## 阅读更多 {#read-more}
 
-- [IPsec](/docs/virtual-private-networks/ipsec)：IKE 的工作原理、菜单和算法
-- [使用 EAP 和 User Manager 的 Road warrior](/docs/virtual-private-networks/ipsec/road-warrior-ikev2-eap)
-- [证书](/docs/authentication-authorization-accounting/certificates)
-- [故障排查](/docs/virtual-private-networks/ipsec/troubleshooting)
+- [IPsec](../ipsec.md)：IKE 的工作原理、菜单和算法
+- [使用 EAP 和 User Manager 的 Road warrior](./road-warrior-ikev2-eap.md)
+- [证书](../../authentication-authorization-accounting/certificates.md)
+- [故障排查](./troubleshooting.md)

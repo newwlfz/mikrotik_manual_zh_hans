@@ -7,14 +7,14 @@ tags:
   - 'firewall'
   - 'raw'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T10:01:56.280Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
-防火墙 RAW 表在[连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking)之前处理数据包。它有两种用途：
+防火墙 RAW 表在[连接跟踪](../connection-tracking.md)之前处理数据包。它有两种用途：
 
 - 在连接跟踪以及 Mangle、NAT 和 filter 规则处理数据包之前，丢弃不需要的数据包。
 - 通过 `action=notrack` 将流量排除在连接跟踪之外。
@@ -45,7 +45,7 @@ add chain=prerouting action=drop in-interface-list=WAN \
     src-address-list=bad_src comment="Drop invalid source addresses"
 ```
 
-该规则会在 WAN 上丢弃来自这些地址的所有数据包，且发生在路由器为其创建连接跟踪条目之前。由于该规则是无状态的，因此它也会丢弃你自己的主机向这些地址发起连接时收到的回复。只将绝对不能访问你的地址放入列表中。有关如何维护列表，请参阅 [地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)。
+该规则会在 WAN 上丢弃来自这些地址的所有数据包，且发生在路由器为其创建连接跟踪条目之前。由于该规则是无状态的，因此它也会丢弃你自己的主机向这些地址发起连接时收到的回复。只将绝对不能访问你的地址放入列表中。有关如何维护列表，请参阅 [地址列表](./address-lists.md)。
 
 要检查该规则是否生效，请查看其计数器：
 
@@ -59,7 +59,7 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 
 要将计数器重置为零，请使用 `/ip/firewall/raw/reset-counters-all`。
 
-要检测并丢弃针对单个目标的泛洪攻击，请参阅 [DDoS 防护](/docs/firewall-and-quality-of-service/user-guides/ddos-protection)。
+要检测并丢弃针对单个目标的泛洪攻击，请参阅 [DDoS 防护](../user-guides/ddos-protection.md)。
 
 ## 将流量排除在连接跟踪之外 {#exclude-traffic-from-connection-tracking}
 
@@ -214,7 +214,7 @@ add chain=prerouting action=drop in-interface-list=WAN \
 
 ### 在数据包流程中的位置 {#place-in-the-packet-flow}
 
-RAW 规则是数据包遇到的第一批 IP 防火墙规则。完整示意图请参阅 [Packet Flow in RouterOS](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)。该位置具有以下影响：
+RAW 规则是数据包遇到的第一批 IP 防火墙规则。完整示意图请参阅 [RouterOS 中的数据包流程](../packet-flow-in-routeros.md)。该位置具有以下影响：
 
 - 连接跟踪尚未处理该数据包，因此 RAW 规则没有依赖连接跟踪的匹配项。
 - NAT 尚未应用。在 prerouting 链中，`dst-address` 是目的 NAT 之前的数据包目的地址。
@@ -236,12 +236,12 @@ RAW 规则是数据包遇到的第一批 IP 防火墙规则。完整示意图请
 
 ### 与 filter 的区别 {#differences-from-filter}
 
-|  | 过滤 | RAW |
+| | Filter | RAW |
 | :-- | :-- | :-- |
 | 内置链 | input、forward、output | prerouting、output |
-| 位置 | 在连接跟踪之后 | 在连接跟踪之前 |
+| 位置 | 连接跟踪之后 | 连接跟踪之前 |
 | 依赖连接跟踪的匹配项 | 是 | 否 |
-| 另一表中缺少的动作 | `fasttrack-connection`、`reject`、`tarpit` | `notrack` |
+| 另一个表缺少的动作 | `fasttrack-connection`、`reject`、`tarpit` | `notrack` |
 
 以下 filter 属性在 RAW 表中不可用：`connection-bytes`、`connection-limit`、`connection-mark`、`connection-nat-state`、`connection-rate`、`connection-state`、`connection-type`、`hw-offload`、`layer7-protocol`、`p2p`、`realm`、`reject-with` 和 `routing-mark`。
 
@@ -256,9 +256,9 @@ IPv4 和 IPv6 的 RAW 规则对分片数据包的可见方式不同：
 
 ## 阅读更多 {#read-more}
 
-- [Filter](/docs/firewall-and-quality-of-service/firewall/filter)
-- [Address lists](/docs/firewall-and-quality-of-service/firewall/address-lists)
-- [Connection tracking](/docs/firewall-and-quality-of-service/connection-tracking)
-- [Building advanced firewall](/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall)
+- [过滤器](./filter.md)
+- [地址列表](./address-lists.md)
+- [连接跟踪](../connection-tracking.md)
+- [构建高级防火墙](../user-guides/building-advanced-firewall.md)
 
-有关所有规则属性，请参阅 [`/ip/firewall/raw`](/docs/firewall-and-quality-of-service/firewall/raw) 和 [`/ipv6/firewall/raw`](/docs/firewall-and-quality-of-service/firewall/raw) 的 CLI 参考。
+有关所有规则属性，请参阅 [`/ip/firewall/raw`](./raw.md) 和 [`/ipv6/firewall/raw`](./raw.md) 的 CLI 参考。

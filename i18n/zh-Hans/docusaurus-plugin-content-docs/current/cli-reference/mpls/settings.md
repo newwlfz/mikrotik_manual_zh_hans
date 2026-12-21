@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/mpls/settings"
 sidebar_position: 5
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/settings
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T14:18:08.401Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 设置目录
 
-全局 MPLS 设置：动态分配标签的范围、TTL 传播和快速路径。请参阅 [MPLS](/docs/user-guides/routing-and-networking-protocols)。
+全局 MPLS 设置：动态分配标签的范围、TTL 传播和快速路径。请参阅 [MPLS](../../user-guides/routing-and-networking-protocols.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="dynamic-label-range" typ="range">Range of label numbers for dynamic allocation, within 16..1048575. Labels 0 to 15 are reserved for special purposes (RFC 3032). If you configure static labels, change the range so that it does not include them. Default: 16-1048575.</ArgTableRow>

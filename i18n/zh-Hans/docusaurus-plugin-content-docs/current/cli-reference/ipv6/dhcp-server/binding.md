@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ipv6/dhcp-server/binding"
 title: "binding"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/binding
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T12:49:20.527Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## ipv6/dhcp-server/binding
 **类型：** 目录
 
-DHCPv6 Server 的绑定：分配给客户端的前缀和地址。动态绑定从服务器的地址池中创建；静态绑定为通过 DUID 和 IAID 标识的客户端分配固定前缀或地址。详情请参阅 [DHCPv6 Server](/docs/network-management/dhcp/dhcpv6-server)。
+DHCPv6 Server 的绑定：分配给客户端的前缀和地址。动态绑定从服务器的地址池中创建；静态绑定为通过 DUID 和 IAID 标识的客户端分配固定前缀或地址。详情请参阅 [DHCPv6 Server](../../../network-management/dhcp/dhcpv6-server.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid">The binding is invalid.</ArgTableRow>

@@ -2,7 +2,10 @@
 title: "CCR1009-7G-1C-1S+"
 slug: /ccr1009-7g-1c-1s-plus
 source: https://manual.mikrotik.com/hardware/ccr1009-7g-1c-1s-plus
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/ccr1009-7g-1c-1s-plus-3bf1aecfa3a87edff1392ee44ed0b07d.pdf" target="_blank" rel="noopener">PDF 文件</a>。

@@ -8,11 +8,7 @@ tags:
   - 'mac-layer'
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/romon
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 RoMON（Router Management Overlay Network）在路由器之间构建独立的 MAC 层对等发现和数据转发网络。RoMON 数据包使用 EtherType 0x88bf 和目的组播 MAC 01:80:c2:00:88:bf，并且独立于 L2 或 L3 配置进行处理：即使路由器的 IP 配置、路由或防火墙出现故障，仍可通过 RoMON 访问该路由器。这使得 RoMON 成为进入配置错误路由器的恢复路径，每次经过一个覆盖跳。
@@ -31,7 +27,7 @@ RoMON 协议不对消息加密。加密由运行在其上的应用程序提供�
 
 ## Enable RoMON
 
-在 [`/tool/romon`](/docs/management-tools/romon) 菜单中启用该服务：
+在 [`/tool/romon`](./romon.md) 菜单中启用该服务：
 
 ```ros
 /tool/romon/set enabled=yes
@@ -48,7 +44,7 @@ RoMON 协议不对消息加密。加密由运行在其上的应用程序提供�
 
 ## 选择端口 {#choose-ports}
 
-参与 RoMON 网络的端口在 [`/tool/romon/port`](/docs/cli-reference/tool/romon/port) 菜单中配置。每个条目匹配一个物理接口名称（或内置通配符 `all`），并禁止在该接口上使用 RoMON，或允许使用并指定端口开销。网桥或其他主接口不能作为 RoMON 端口——请指定与网络通信的物理端口。更具体的条目会覆盖通配符条目。
+参与 RoMON 网络的端口在 [`/tool/romon/port`](../cli-reference/tool/romon/port.md) 菜单中配置。每个条目匹配一个物理接口名称（或内置通配符 `all`），并禁止在该接口上使用 RoMON，或允许使用并指定端口开销。网桥或其他主接口不能作为 RoMON 端口——请指定与网络通信的物理端口。更具体的条目会覆盖通配符条目。
 
 已预配置一个接口列表为 `all` 的默认条目，因此在更改之前，每个接口都会以开销 100 参与：
 
@@ -116,7 +112,7 @@ RoMON 密钥通过对消息内容进行 MD5 哈希来验证消息、检查其完
 
 ## 在 overlay 中查找路由器 {#find-routers-in-the-overlay}
 
-运行 [`/tool/romon/discover`](/docs/cli-reference/tool/romon/discover) 列出可达的路由器：
+运行 [`/tool/romon/discover`](../cli-reference/tool/romon/discover.md) 列出可达的路由器：
 
 ```ros
 [admin@MikroTik] > /tool/romon/discover
@@ -141,7 +137,7 @@ A F4:1E:57:46:89:89   200     1  F4:1E:57:46:89:89   1500  Router-B  7.26beta1
 
 ## 通过 RoMON 打开 SSH 会话 {#open-an-ssh-session-over-romon}
 
-[`/tool/romon/ssh`](/docs/management-tools/ssh) 通过覆盖网络打开 SSH 会话，即使远程路由器没有 IP 地址也是如此：
+[`/tool/romon/ssh`](./ssh.md) 通过覆盖网络打开 SSH 会话，即使远程路由器没有 IP 地址也是如此：
 
 ```ros
 [admin@MikroTik] > /tool/romon/ssh F4:1E:57:46:89:89 user=admin
@@ -149,7 +145,7 @@ A F4:1E:57:46:89:89   200     1  F4:1E:57:46:89:89   1500  Router-B  7.26beta1
 
 ## 使用 WinBox 连接 {#connect-with-winbox}
 
-在 WinBox 中，于登录界面选择 **Connect To > RoMON Agent**，选择一个已保存且启用 RoMON 的路由器作为代理，然后按目标路由器的 RoMON ID 进行连接（请参阅 [WinBox](/docs/management-tools/winbox)）。观看[视频教程](https://www.youtube.com/watch?v=Peg6UcSJ_eA)。
+在 WinBox 中，于登录界面选择 **Connect To > RoMON Agent**，选择一个已保存且启用 RoMON 的路由器作为代理，然后按目标路由器的 RoMON ID 进行连接（请参阅 [WinBox](./winbox.md)）。观看[视频教程](https://www.youtube.com/watch?v=Peg6UcSJ_eA)。
 
 也可以在命令行中启动 WinBox，并指定 RoMON 代理和目标路由器的 ID。要成功连接，该代理路由器必须已保存在 WinBox 的受管路由器列表中：
 
@@ -160,7 +156,7 @@ winbox.exe --romon 192.168.88.24 F4:1E:57:46:89:89 admin ""
 ## 技术细节 {#technical-details}
 
 - Discovery、Ping 和 RoMON SSH 都通过原始以太网帧运行，因此无需任何 IP 配置即可正常工作。
-- [packet sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) 和 [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) 仅显示路由器发出的 RoMON 帧；收到的 RoMON 帧不会显示。
+- [数据包嗅探器](../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md) 和 [Torch](../diagnostics-monitoring-and-troubleshooting/torch.md) 仅显示路由器发出的 RoMON 帧；收到的 RoMON 帧不会显示。
 - 发现表中的 `hops`、`path` 和 `cost` 描述 RoMON 路径：运行 RoMON 的路由器会转发叠加流量，因此相隔多个网段的目标会在 `path` 中显示中间 ID。
 - 始终存在一个 `[find default=yes]` 通配端口条目：无法删除、禁用或启用它，只能更改其 `cost`、`forbid` 和 `secrets`（“failure: only cost, forbid and secrets can be changed for preset”）。将其设置为 `forbid=yes` 会使默认条目变为“拒绝全部”。
 
@@ -180,4 +176,4 @@ Columns: TIME, DIRECTION, SRC-MAC, DST-MAC, PROTOCOL, SIZE
 
 要查看 RoMON 交互的两个方向，请在两台路由器之间的设备上执行捕获，例如通过交换机的镜像端口。
 
-有关所有参数，请参阅 [`/tool/romon`](/docs/management-tools/romon)、[`/tool/romon/port`](/docs/cli-reference/tool/romon/port)、[`/tool/romon/discover`](/docs/cli-reference/tool/romon/discover)、[`/tool/romon/ping`](/docs/cli-reference/tool/romon/ping) 和 [`/tool/romon/ssh`](/docs/management-tools/ssh) CLI 参考页。
+有关所有参数，请参阅 [`/tool/romon`](./romon.md)、[`/tool/romon/port`](../cli-reference/tool/romon/port.md)、[`/tool/romon/discover`](../cli-reference/tool/romon/discover.md)、[`/tool/romon/ping`](../cli-reference/tool/romon/ping.md) 和 [`/tool/romon/ssh`](./ssh.md) CLI 参考页。

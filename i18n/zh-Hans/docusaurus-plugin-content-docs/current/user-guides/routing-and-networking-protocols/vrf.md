@@ -7,8 +7,8 @@ tags:
   - 'routing'
   - 'vrf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/vrf
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -19,13 +19,13 @@ translation_source: "llm"
 RouterOS 以两种方式使用 VRF：
 
 - VRF-lite：在一台路由器上使用 VRF，并在每个 VRF 内运行静态路由或路由协议。
-- BGP/MPLS IP VPN（L3VPN，[RFC 4364](https://www.rfc-editor.org/rfc/rfc4364)）：PE 路由器通过多协议 BGP 以 VPNv4 路由的形式交换各自 VRF 的路由，并通过 [MPLS](/docs/user-guides/routing-and-networking-protocols/mpls) 网络转发流量。与承载二层帧的 BGP VPLS 不同，L3VPN 交换的是 IP 前缀。
+- BGP/MPLS IP VPN（L3VPN，[RFC 4364](https://www.rfc-editor.org/rfc/rfc4364)）：PE 路由器通过多协议 BGP 以 VPNv4 路由的形式交换各自 VRF 的路由，并通过 [MPLS](./mpls.md) 网络转发流量。与承载二层帧的 BGP VPLS 不同，L3VPN 交换的是 IP 前缀。
 
 BGP VPN 还可以在同一台路由器的不同 VRF 之间复制路由，而无需建立 BGP 会话。
 
 ## 创建 VRF {#create-a-vrf}
 
-VRF 在 [`/ip/vrf`](/docs/user-guides/routing-and-networking-protocols/vrf) 菜单中创建，需指定名称和接口列表。每个 VRF 都会获得一个与其同名的动态路由表，以及一个同名的虚拟接口。以下示例在一台 `ether2` 连接到互联网服务提供商的路由器上创建两个客户 VRF：
+VRF 在 [`/ip/vrf`](./vrf.md) 菜单中创建，需指定名称和接口列表。每个 VRF 都会获得一个与其同名的动态路由表，以及一个同名的虚拟接口。以下示例在一台 `ether2` 连接到互联网服务提供商的路由器上创建两个客户 VRF：
 
 ```ros
 /ip/vrf
@@ -79,7 +79,7 @@ DAc 192.168.1.0/24  ether3@cust-a  cust-a                0
 即使 VRF 中列出了某个网桥端口，该端口仍留在 `main` 中：其地址和直连路由仍保留在 `main` 表中。在采用默认配置的路由器上，请先从 `bridge` 中移除该端口（在 `/interface/bridge/port` 中），然后再将其添加到 VRF。
 
 :::warning
-路由器的各项服务仍留在 `main` 中（请参阅本页后面的服务章节）。通过已移入 VRF 的接口建立的 WinBox、SSH 或 Web 会话会被中断，并且无法再通过该接口连接。请改用其他接口连接，或使用 [Safe Mode](/docs/management-tools/console#safe-mode)，该模式会在会话丢失时撤销此次更改。
+路由器的各项服务仍留在 `main` 中（请参阅本页后面的服务章节）。通过已移入 VRF 的接口建立的 WinBox、SSH 或 Web 会话会被中断，并且无法再通过该接口连接。请改用其他接口连接，或使用 [Safe Mode](../../management-tools/console.md#safe-mode)，该模式会在会话丢失时撤销此次更改。
 :::
 
 ### VRF 条目的顺序 {#order-of-the-vrf-entries}
@@ -92,7 +92,7 @@ DAc 192.168.1.0/24  ether3@cust-a  cust-a                0
 
 ## 向 VRF 添加路由 {#add-routes-to-a-vrf}
 
-使用 [`/ip/route`](/docs/cli-reference/ip/route) 的 `routing-table` 参数向 VRF 添加路由。VRF 的路由表仅在创建 VRF 后才存在：请在单独的步骤中添加路由，不要在创建 VRF 的同一脚本中添加。若在同一脚本中操作，路由会失败并报错 `input does not match any value of routing-table`。
+使用 [`/ip/route`](../../cli-reference/ip/route.md) 的 `routing-table` 参数向 VRF 添加路由。VRF 的路由表仅在创建 VRF 后才存在：请在单独的步骤中添加路由，不要在创建 VRF 的同一脚本中添加。若在同一脚本中操作，路由会失败并报错 `input does not match any value of routing-table`。
 
 不带 `@` 的网关在 `main` 表中解析，即使该路由位于 VRF 表中也是如此。要在 VRF 中解析网关，请追加 `@` 和 VRF 名称。在本示例中，两个客户 VRF 均通过提供商位于 `main` 表中的网关获得默认路由：
 
@@ -126,7 +126,7 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
 
 VRF 的接口若未带有 `@vrf`（`gateway=ether4` 或 `gateway=192.168.2.2%ether4`），则路由在另一个表中会处于非活动状态。这也适用于隧道等点对点接口：`cust-b` 中的隧道接口只有写为 `tunnel-name@cust-b` 时，才能在另一个表中作为网关使用。网关位于另一个表中的路由会在 VRF 之间转发流量（路由泄漏）：请参阅本页后文的 route leaking 示例。
 
-当服务提供商的网关来自 DHCP Client 时，该客户端可将其默认路由添加到 VRF 表，而不是 `main`：在 [`/ip/dhcp-client`](/docs/network-management/dhcp/client) 中设置 `default-route-tables=cust-a,cust-b`。随后，默认路由将使用该客户端接收到的网关。
+当服务提供商的网关来自 DHCP Client 时，该客户端可将其默认路由添加到 VRF 表，而不是 `main`：在 [`/ip/dhcp-client`](../../network-management/dhcp/client.md) 中设置 `default-route-tables=cust-a,cust-b`。随后，默认路由将使用该客户端接收到的网关。
 
 ## 在 VRF 中运行服务 {#run-services-in-a-vrf}
 
@@ -152,30 +152,30 @@ Columns: NAME, PORT, PROTO, VRF, MAX-SESSIONS
 
 | 服务 | 配置 |
 | :-- | :-- |
-| [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp) | <code>/routing/bgp/template/add name=bgp-template1 vrf=vrf1</code><br/><code>/routing/bgp/vpls/add name=bgp-vpls1 site-id=10 vrf=vrf1</code><br/><code>/routing/bgp/vpn/add instance=bgp1 vrf=vrf1 ...</code> |
-| [DHCP Relay](/docs/network-management/dhcp/relay) | <code>/ip/dhcp-relay/add dhcp-server-vrf=vrf1 ...</code><br/>当 DHCP Server 与客户端位于同一 VRF 时无需配置。 |
-| [DNS](/docs/network-management/dns) | <code>/ip/dns/set vrf=vrf1</code> 设置路由器监听 DNS 查询的 VRF。<br/><code>/ip/dns/set servers=8.8.8.8@vrf1</code> 设置用于访问上游服务器的 VRF。 |
-| [电子邮件](/docs/system-information-and-utilities/e-mail) | `/tool/e-mail/set server=192.168.88.1 vrf=vrf1` |
-| [EoIP](/docs/virtual-private-networks/eoip) | `/interface/eoip/add remote-address=192.168.1.1@vrf1 tunnel-id=1` |
-| [Fetch](/docs/system-information-and-utilities/fetch) | `/tool/fetch address=192.168.1.2@vrf1 mode=ftp src-path=file.txt` |
-| [GRE](/docs/virtual-private-networks/gre) | `/interface/gre/add remote-address=192.168.1.1@vrf1` |
-| [IP 服务](/docs/system-information-and-utilities/services) | <code>/ip/service/set ftp vrf=vrf1</code><br/><code>/ip/service</code> 中的每个服务都有各自的 <code>vrf</code>：<code>ftp</code>、<code>ssh</code>、<code>telnet</code>、<code>www</code>、<code>www-ssl</code>、<code>winbox</code>、<code>api</code>、<code>api-ssl</code> 和 <code>reverse-proxy</code>。 |
-| [IPIP](/docs/virtual-private-networks/ipip) | `/interface/ipip/add remote-address=192.168.1.1@vrf1` |
-| [L2TP 客户端](/docs/virtual-private-networks/l2tp) | `/interface/l2tp-client/add connect-to=192.168.88.1@vrf1 name=l2tp-out1 user=l2tp-client` |
-| [L2TP-ether](/docs/virtual-private-networks/l2tp) | `/interface/l2tp-ether/add connect-to=192.168.2.2@vrf1` |
-| [MPLS LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) | `/mpls/ldp/add afi=ip vrf=vrf1 lsr-id=192.168.1.1` |
-| [Netwatch](/docs/diagnostics-monitoring-and-troubleshooting/netwatch) | <code>/tool/netwatch/add host=192.168.88.1@vrf1</code><br/>探测目标支持 <code>@vrf</code>。<code>dns</code> 探测的 <code>dns-server</code> 字段不支持。请在 <code>/ip/dns</code> 中使用带 VRF 限定的上游服务器。 |
-| [NTP](/docs/system-information-and-utilities/ntp) | <code>/system/ntp/client/set vrf=vrf1</code><br/><code>/system/ntp/server/set vrf=vrf1</code> |
-| [OpenVPN 服务器和客户端](/docs/virtual-private-networks/openvpn) | <code>/interface/ovpn-client/add connect-to=192.168.1.1@vrf1</code><br/>OpenVPN 服务器在 <code>/interface/ovpn-server/server</code> 中有一个 <code>vrf</code> 参数。 |
-| [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) | `/routing/ospf/instance/add name=ospf-instance-1 vrf=vrf1` |
-| [Ping](/docs/diagnostics-monitoring-and-troubleshooting/ping) | `/ping 192.168.88.1 vrf=vrf1` |
-| [RADIUS](/docs/authentication-authorization-accounting/radius) | <code>/radius/add address=192.168.88.1@vrf1</code><br/><code>/radius/incoming/set vrf=vrf1</code> |
-| [远程日志](/docs/diagnostics-monitoring-and-troubleshooting/log) | `/system/logging/action/add name=remote1 target=remote remote=192.168.1.1 vrf=vrf1` |
-| [RIP](/docs/user-guides/routing-and-networking-protocols/unicast/rip) | `/routing/rip/instance/add name=rip-instance-1 vrf=vrf1` |
-| [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) | `/routing/rpki/add group=rpki1 address=192.168.1.2 port=323 vrf=vrf1` |
-| [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp) | `/snmp/set vrf=vrf1` |
-| [SSTP 客户端](/docs/virtual-private-networks/sstp) | `/interface/sstp-client/add connect-to=192.168.1.1@vrf1` |
-| [VXLAN](/docs/bridging-and-switching/vxlan) | <code>/interface/vxlan/add vni=10 vtep-vrf=vrf1 port=8472</code><br/><code>vtep-vrf</code> 值不同的 VXLAN 接口需要使用不同的 UDP 端口。 |
+| [BGP](./unicast/bgp/understanding-bgp.md) | <code>/routing/bgp/template/add name=bgp-template1 vrf=vrf1</code><br/><code>/routing/bgp/vpls/add name=bgp-vpls1 site-id=10 vrf=vrf1</code><br/><code>/routing/bgp/vpn/add instance=bgp1 vrf=vrf1 ...</code> |
+| [DHCP relay](../../network-management/dhcp/relay.md) | <code>/ip/dhcp-relay/add dhcp-server-vrf=vrf1 ...</code><br/>当 DHCP server 与客户端位于同一 VRF 时无需配置。 |
+| [DNS](../../network-management/dns.md) | <code>/ip/dns/set vrf=vrf1</code> 设置路由器监听 DNS 查询所用的 VRF。<br/><code>/ip/dns/set servers=8.8.8.8@vrf1</code> 设置用于访问上游服务器的 VRF。 |
+| [电子邮件](../../system-information-and-utilities/e-mail.md) | `/tool/e-mail/set server=192.168.88.1 vrf=vrf1` |
+| [EoIP](../../virtual-private-networks/eoip.md) | `/interface/eoip/add remote-address=192.168.1.1@vrf1 tunnel-id=1` |
+| [Fetch](../../system-information-and-utilities/fetch.md) | `/tool/fetch address=192.168.1.2@vrf1 mode=ftp src-path=file.txt` |
+| [GRE](../../virtual-private-networks/gre.md) | `/interface/gre/add remote-address=192.168.1.1@vrf1` |
+| [服务](../../system-information-and-utilities/services.md) | <code>/ip/service/set ftp vrf=vrf1</code><br/><code>/ip/service</code> 中的每个服务都有自己的 <code>vrf</code>：<code>ftp</code>、<code>ssh</code>、<code>telnet</code>、<code>www</code>、<code>www-ssl</code>、<code>winbox</code>、<code>api</code>、<code>api-ssl</code> 和 <code>reverse-proxy</code>。 |
+| [IPIP](../../virtual-private-networks/ipip.md) | `/interface/ipip/add remote-address=192.168.1.1@vrf1` |
+| [L2TP client](../../virtual-private-networks/l2tp.md) | `/interface/l2tp-client/add connect-to=192.168.88.1@vrf1 name=l2tp-out1 user=l2tp-client` |
+| [L2TP-ether](../../virtual-private-networks/l2tp.md) | `/interface/l2tp-ether/add connect-to=192.168.2.2@vrf1` |
+| [MPLS LDP](./mpls/ldp.md) | `/mpls/ldp/add afi=ip vrf=vrf1 lsr-id=192.168.1.1` |
+| [Netwatch](../../diagnostics-monitoring-and-troubleshooting/netwatch.md) | <code>/tool/netwatch/add host=192.168.88.1@vrf1</code><br/>探测目标支持 <code>@vrf</code>。而 <code>dns</code> 探测的 <code>dns-server</code> 字段不支持。请在 <code>/ip/dns</code> 中使用带 VRF 限定的上游服务器。 |
+| [NTP](../../system-information-and-utilities/ntp.md) | <code>/system/ntp/client/set vrf=vrf1</code><br/><code>/system/ntp/server/set vrf=vrf1</code> |
+| [OpenVPN server 和 client](../../virtual-private-networks/openvpn.md) | <code>/interface/ovpn-client/add connect-to=192.168.1.1@vrf1</code><br/>OpenVPN server 在 <code>/interface/ovpn-server/server</code> 中有一个 <code>vrf</code> 参数。 |
+| [OSPF](./unicast/ospf.md) | `/routing/ospf/instance/add name=ospf-instance-1 vrf=vrf1` |
+| [Ping](../../diagnostics-monitoring-and-troubleshooting/ping.md) | `/ping 192.168.88.1 vrf=vrf1` |
+| [RADIUS](../../authentication-authorization-accounting/radius.md) | <code>/radius/add address=192.168.88.1@vrf1</code><br/><code>/radius/incoming/set vrf=vrf1</code> |
+| [远程日志](../../diagnostics-monitoring-and-troubleshooting/log.md) | `/system/logging/action/add name=remote1 target=remote remote=192.168.1.1 vrf=vrf1` |
+| [RIP](./unicast/rip.md) | `/routing/rip/instance/add name=rip-instance-1 vrf=vrf1` |
+| [RPKI](./unicast/rpki.md) | `/routing/rpki/add group=rpki1 address=192.168.1.2 port=323 vrf=vrf1` |
+| [SNMP](../../diagnostics-monitoring-and-troubleshooting/snmp.md) | `/snmp/set vrf=vrf1` |
+| [SSTP client](../../virtual-private-networks/sstp.md) | `/interface/sstp-client/add connect-to=192.168.1.1@vrf1` |
+| [VXLAN](../../bridging-and-switching/vxlan.md) | <code>/interface/vxlan/add vni=10 vtep-vrf=vrf1 port=8472</code><br/><code>vtep-vrf</code> 值不同的 VXLAN 接口需要使用不同的 UDP 端口。 |
 
 ## 在防火墙中匹配 VRF 流量 {#match-vrf-traffic-in-the-firewall}
 
@@ -426,7 +426,7 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
 
 ### 使用 BGP VPN 进行动态泄漏 {#dynamic-leaking-with-bgp-vpn}
 
-[`/routing/bgp/vpn`](/docs/cli-reference/routing/bgp/vpn) 使用导出路由目标导出 VRF 的路由，并导入其路由目标位于导入列表中的路由。在单台路由器上，这会在 VRF 之间复制路由，而无需 BGP 会话。BGP VPN 需要一个 BGP 实例。本例替换上一示例中的静态路由，并泄漏两个 VRF 的直连 IPv4 和 IPv6 网络：
+[`/routing/bgp/vpn`](../../cli-reference/routing/bgp/vpn.md) 使用导出路由目标导出 VRF 的路由，并导入其路由目标位于导入列表中的路由。在单台路由器上，这会在 VRF 之间复制路由，而无需 BGP 会话。BGP VPN 需要一个 BGP 实例。本例替换上一示例中的静态路由，并泄漏两个 VRF 的直连 IPv4 和 IPv6 网络：
 
 ```ros
 /ip/route
@@ -498,7 +498,7 @@ Ay afi=ip contribution=active dst-address=192.168.2.0/24 routing-table=cust-a
 
 ## 两台 PE 路由器之间的 MPLS VPN {#mpls-vpn-between-two-pe-routers}
 
-在本示例中，由两台运营商边缘路由器（PE1 和 PE2）组成的 MPLS 骨干网络连接客户 `cust-one` 的两个站点 CE1 和 CE2。从 PE 到客户路由器的链路位于 `cust-one` VRF 中。两台 PE 在骨干链路上运行 [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp)，并通过其环回地址之间的 iBGP 以 VPNv4 路由的形式交换 VRF 路由。
+在本示例中，由两台运营商边缘路由器（PE1 和 PE2）组成的 MPLS 骨干网络连接客户 `cust-one` 的两个站点 CE1 和 CE2。从 PE 到客户路由器的链路位于 `cust-one` VRF 中。两台 PE 在骨干链路上运行 [LDP](./mpls/ldp.md)，并通过其环回地址之间的 iBGP 以 VPNv4 路由的形式交换 VRF 路由。
 
 ```mermaid
 graph LR
@@ -580,7 +580,7 @@ add name=cust-one instance=bgp1 vrf=cust-one \
 ```
 
 在本示例中，使用指向对端 PE 环回地址的静态路由替代 IGP。在较大的骨干网中，应在 PE 与 P 路由器之间运行
-[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) 或其他 IGP，如 [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) 页面所示。每个 PE
+[OSPF](./unicast/ospf.md) 或其他 IGP，如 [LDP](./mpls/ldp.md) 页面所示。每个 PE
 使用各自的路由区分符（每个站点一个，本页后文将说明），且两者使用相同的路由目标 1.1.1.1:111，因此每个 PE 都会导入对端 PE 的 `cust-one` 路由。
 
 ### 检查 MPLS VPN {#check-the-mpls-vpn}
@@ -652,7 +652,7 @@ Traceroute 中的标签是该路由的 VPN 标签 16。PE2 为其环回地址（
 
 ### 按站点或按客户分配路由区分符 {#route-distinguisher-per-site-or-per-customer}
 
-一个客户网络可以连接到多台 PE，例如一个拥有两条上联链路的站点。在本示例中，网络 10.12.0.0/24 连接到 PE1（`ether5`，10.12.0.1）和 PE2（10.12.0.2），两者均属于 `cust-one`。[路由区分符](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target) 可通过两种方式分配：
+一个客户网络可以连接到多台 PE，例如一个拥有两条上联链路的站点。在本示例中，网络 10.12.0.0/24 连接到 PE1（`ether5`，10.12.0.1）和 PE2（10.12.0.2），两者均属于 `cust-one`。[路由区分符](./route-distinguisher-and-route-target.md) 可通过两种方式分配：
 
 - 按客户：该 VPN 在每台 PE 上使用相同的路由区分符。
 - 按站点：每台 PE 为该 VPN 使用各自的路由区分符。
@@ -717,7 +717,7 @@ Ab afi=vpnv4 contribution=active dst-address=10.12.0.0/24&1.1.1.2:111
    .origin=incomplete debug.fwp-ptr=0x202825A0
 ```
 
-如需影响最终使用哪条路由，请参阅[路由选择与过滤](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)。
+如需影响最终使用哪条路由，请参阅[路由选择与过滤](./route-selection-and-filtering.md)。
 
 下一节会添加第二个客户，其 VPN 导入 `cust-one`。继续之前，请在两台 PE 上从 `cust-one` 中移除共享网络：
 
@@ -929,11 +929,11 @@ exit-address-family
 
 ### 硬件卸载 {#hardware-offloading}
 
-在支持 L3 硬件卸载的设备上，VRF 路由可以卸载：请参阅[硬件卸载的 VRF](/docs/bridging-and-switching/l3-hardware-offloading#hardware-offloaded-vrf)。
+在支持 L3 硬件卸载的设备上，VRF 路由可以卸载：请参阅[硬件卸载的 VRF](../../bridging-and-switching/l3-hardware-offloading.md#hardware-offloaded-vrf)。
 
 ## References
 
 - [RFC 4364：BGP/MPLS IP 虚拟专用网络（VPN）](https://www.rfc-editor.org/rfc/rfc4364)
 - Luc De Ghein，*MPLS Fundamentals*，第 7 章，Cisco Press，2006。
 
-有关所有属性，请参阅 [`/ip/vrf`](/docs/user-guides/routing-and-networking-protocols/vrf) 和 [`/routing/bgp/vpn`](/docs/cli-reference/routing/bgp/vpn) 的 CLI 参考。
+有关所有属性，请参阅 [`/ip/vrf`](./vrf.md) 和 [`/routing/bgp/vpn`](../../cli-reference/routing/bgp/vpn.md) 的 CLI 参考。

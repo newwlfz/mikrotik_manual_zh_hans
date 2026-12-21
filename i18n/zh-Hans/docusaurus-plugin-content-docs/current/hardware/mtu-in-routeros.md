@@ -7,17 +7,17 @@ tags:
   - 'mtu'
   - 'l2mtu'
 source: https://manual.mikrotik.com/docs/hardware/mtu-in-routeros
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T17:53:41.449Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 sidebar_label: "RouterOS 中的 MTU"
 ---
 
 ## 简介 {#introduction}
 
-管理员必须配置最大传输单元（MTU），以确保预期的服务和应用程序能够在网络中成功部署。换言之，管理员负责配置 MTU 值，使数据包大小不超过网络设备的能力。
+管理员配置最大传输单元（MTU），使预期的服务和应用程序能够在网络中正常工作：MTU 值必须确保数据包大小不超过网络设备的能力范围。
 
 最初，引入 MTU 是因为错误率高且通信速度低。数据流分片允许仅重传损坏的分片而非整个数据流，从而纠正损坏错误。此外，在调制解调器等低速连接上，传输较大的分片可能耗时过长，因此只有使用较小的分片才能进行通信。
 
@@ -26,13 +26,29 @@ sidebar_label: "RouterOS 中的 MTU"
 - **Giant** 帧或 **Jumbo** 帧：超过标准（IEEE）Ethernet MTU 的帧。
 - **Baby Giant** 帧或 **Baby Jumbo** 帧：略大于标准（IEEE）Ethernet MTU 的帧。
 
-如今，以太网接口支持高于标准的物理 MTU 值已很常见，但这不能想当然。还必须考虑其他网络设备的能力。例如，如果两块带有支持物理 MTU 1526 的以太网接口的路由器板通过以太网交换机连接，则该交换机也必须支持转发这些大型以太网帧，应用才能正常工作。
+许多以太网接口支持高于标准的物理 MTU 值，但这不能想当然。还需考虑其他网络设备的能力。例如，如果两台以太网接口支持 1526 物理 MTU 的路由器通过以太网交换机连接，则该交换机也必须能够转发这些较大的以太网帧，应用程序才能正常工作。
 
 ## 最大传输单元 {#maximum-transmission-unit}
 
-|  |  |
-| :-- | :-- |
-| ![完整帧 MTU 示意图：Ethernet、VLAN、MPLS 和 IP 报头及数据，显示 L2、MPLS 和 IP MTU 的范围](/img/9536d9b1ecab1e58.webp) | <br/> MikroTik RouterOS 可识别以下几种 MTU：<br/><ul><li>IP/Layer-3/L3 MTU</li><li>MPLS/Layer-2.5/L2.5 MTU</li><li>MAC/Layer-2/L2 MTU</li><li>完整帧 MTU</li></ul> |
+RouterOS 可识别以下几种 MTU 类型：
+
+- IP/Layer-3/L3 MTU。
+- MPLS/Layer-2.5/L2.5 MTU。
+- MAC/Layer-2/L2 MTU。
+- 完整帧 MTU。
+
+![Diagram of full frame MTU: Ethernet, VLAN, MPLS and IP headers with data, showing L2, MPLS and IP MTU spans](/img/9536d9b1ecab1e58.webp)
+
+### IP/Layer-3/L3 MTU
+
+IP MTU 是接口的 `mtu` 属性：接口在不分片的情况下发送的最大 IP 数据包。`/interface/print` 中的 `actual-mtu` 显示实际生效的值。路由器会对发送的较大数据包进行分片，除非该数据包的 Don't Fragment 位已置位。
+
+要测试哪些数据包大小可以通过，请使用 `do-not-fragment` 和 `size`（IP 数据包大小）进行 Ping。大小超过出接口 MTU 的数据包会立即失败，状态为 `packet too large and cannot be fragmented`：
+
+```ros
+/ping 192.168.99.2 size=1500 do-not-fragment count=2
+/ping 192.168.99.2 size=1501 do-not-fragment count=2
+```
 
 ### 完整帧 MTU {#full-frame-mtu}
 
@@ -42,15 +58,37 @@ sidebar_label: "RouterOS 中的 MTU"
 
 L2MTU 表示该接口可发送的、不含 MAC 头的帧的最大大小。
 
-在 RouterOS 中，L2MTU 值可在“/interface”菜单中查看。所有与 Routerboard 相关的以太网接口、VLAN、Bridge、VPLS 和无线接口均增加了 L2MTU 支持。其中部分接口支持配置 L2MTU 值。其他所有以太网接口仅当芯片组与 Routerboard 以太网接口相同时，才可能显示 L2MTU。
+在 RouterOS 中，L2MTU 值显示在 `/interface` 菜单中：`L2MTU` 是配置值，`MAX-L2MTU` 是接口支持的最大值。所有与 RouterBOARD 相关的以太网接口、VLAN、Bridge、VPLS 和无线接口均添加了 L2MTU 支持。其中部分接口支持配置 L2MTU 值。所有其他以太网接口仅在芯片组与 RouterBOARD 以太网相同时才可能显示 L2MTU。例如，在 CCR2116 上：
 
-这样，用户便可检查所需配置是否可行。用户可以将额外的字节用于 VLAN 和 MPLS 标签，或者直接增大接口 MTU，以消除一些不必要的分片。
+```ros
+[admin@MikroTik] > /interface/print where name=ether1 or name=ether13 or name=sfp-sfpplus1
+Flags: R - RUNNING; S - SLAVE
+Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
+#    NAME          TYPE   ACTUAL-MTU  L2MTU  MAX-L2MTU  MAC-ADDRESS      
+0 RS ether1        ether        1500   1584       9570  48:A9:8A:A4:34:5E
+1    ether13       ether        1500   1600       9586  48:A9:8A:A4:34:6A
+2 R  sfp-sfpplus1  ether        1500   1584       9570  48:A9:8A:A4:34:5A
+```
 
-此表列出 MikroTik RouterBOARD 支持的 *max-l2mtu*（可在 `/interface/print` 菜单中作为只读“max-l2mtu”选项的值查看）：
+借助这些值，可以检查所需的设置是否可行：利用额外的字节承载 VLAN 和 MPLS 标签，或增大接口 MTU 以避免不必要的分片。要将以太网接口的 MTU 提高到其 L2MTU 之上，请先提高 L2MTU。设置在 L2MTU 之上的 MTU 会被降低到 L2MTU，并且当稍后提高 L2MTU 时仍保持该值：
 
-|  |  |
+```ros
+/interface/ethernet/set ether2 l2mtu=9000
+/interface/ethernet/set ether2 mtu=9000
+```
+
+:::danger
+L2MTU 配置更改会因必要的内部处理而触发所有接口重新加载（链路断开/链路连接）。配置 L2MTU 时请谨慎：该更改可能导致已连接设备短暂中断。
+
+较大的 L2MTU 还会增加每个接收帧占用的内存。在 hAP ac² 和 cAP ac 等低内存板卡上，将接口的 L2MTU 设置为 9000 或更高可能会占用数十兆字节，并最终导致内存耗尽重启。请根据网络承载的帧大小设置 L2MTU，并在低内存设备上更改后使用 `/system/resource/print` 检查可用内存。
+:::
+
+VLAN 接口的 L2MTU 比其父接口低 4 字节，即 VLAN 标签的大小。RouterOS 会拒绝高于该值的 VLAN MTU，并显示 `cannot set mtu bigger than l2mtu`。
+
+下表显示 MikroTik 设备的最大 L2MTU（`/interface/print` 中的 `max-l2mtu`）：
+
+| Model name | MTU description |
 | :-- | :-- |
-| **Model name** | **MTU description** |
 | **RB SXT series, RB LHG, RB LDF, PL6411-2nD, PL7411-2nD, RB711 series, wAP R-2nD, RB912R-2nD-LTm (LtAP mini), RB Metal series, RB SXT Lite series, RB Groove series, Cube Lite60, LHG Lite60** | ether1:2028 |
 | **RB SXT G series, RB DynaDish, wAP ac, RB QRT series, RB711G series, RB911G, RB912UAG** | ether1:4076 |
 | **RB OmniTik series, RB750, RB750UP, RB751U-2HnD, RB951-2n** | ether1:4076; ether2-ether5:2028 |
@@ -79,7 +117,7 @@ L2MTU 表示该接口可发送的、不含 MAC 头的帧的最大大小。
 | **CRS210-8G-2S+** | ether1-ether8:9204; sfp-sfpplus1:9204; sfpplus2:9204 |
 | **CRS212-1G-10S-1S+** | ether1:9204; sfp1-sfp10:9204; sfpplus1:9204 |
 | **CRS226-24G-2S+** | ether1-ether24:9204; sfp-sfpplus1:9204; sfpplus2:9204 |
-| **CRS326-24G-2S+, CSS326-24G-2S+** | ether1-ether24:10218; sfp-sfpplus1:10218; sfpplus2:10218 |
+| **CRS326-24G-2S+, CSS326-24G-2S+** | ether1-ether24:10218; sfp-sfpplus1:10218; sfp-sfpplus2:10218 |
 | **CRS317-1G-16S+** | ether1:10218; sfp-sfpplus1-sfp-sfpplus16:10218 |
 | **CRS328-24P-4S+** | ether1-ether24:10218; sfp-sfpplus1-sfp-sfpplus4:10218 |
 | **CRS328-4C-20S-4S+** | combo1-combo4:10218; sfp1-sfp20:10218; sfp-sfpplus1-sfp-sfpplus4:10218 |
@@ -101,6 +139,7 @@ L2MTU 表示该接口可发送的、不含 MAC 头的帧的最大大小。
 | **CRS812-8DS-2DQ-2DDQ-RM** | ether1-ether2:9586; qsfp56-1-1 - qsfp56-2-4:9570; qsfp56-dd-1-1 - qsfp56-dd-2-8:9570; sfp56-1 - sfp56-8:9570 |
 | **CSS610-8G-2S+, CSS610-8P-2S+** | ether1-ether8:10218; sfp-sfpplus1-sfp-sfpplus2:10218 |
 | **D52G-5HacD2HnD (hAP ac²)** | ether1-ether5:9214 |
+| **RBD53iG-5HacD2HnD (hAP ac³)** | ether1-ether5:9214 |
 | **C52iG-5HaxD2HaxD (hAP ax[^2])** | ether1-ether5:9214 |
 | **C53UiG+5HPaxD2HPaxD (hAP ax[^3])** | ether1-ether5:9214 |
 | **L41G-2axD (hAP ax lite)** | ether1-ether4:2026 |
@@ -130,28 +169,21 @@ L2MTU 表示该接口可发送的、不含 MAC 头的帧的最大大小。
 | **L009 series** | ether1: 8158; ether2-ether8: 8154; sfp1: 8154 |
 | **RB44Ge** | ether1-ether4:9116 |
 
-RouterOS 中的所有无线接口（包括 Nstreme2）均支持 2290 字节的 L2MTU。
-
-:::danger
-更改 L2MTU 配置会触发所有接口重新加载（链路断开/链路建立），这是由于必要的内部处理过程所致。
-建议谨慎配置 L2MTU，并注意这可能会对连接的设备造成短暂中断。
-
-更大的 L2MTU 也会增加每个接收帧所占用的内存。在 hAP ac² 和 cAP ac 等低内存设备上，将接口的 L2MTU 设置为 9000 或更高可能占用数十兆字节，并导致内存耗尽而重启。应根据网络承载的帧大小设置 L2MTU，并在低内存设备上更改后使用 `/system/resource/print` 检查可用内存。
-:::
+`wireless` 软件包的所有接口（包括 Nstreme2）均支持 2290 字节的 L2MTU。在 hAP ac³ 上，`wifi` 接口显示的 `max-l2mtu` 为 1560。
 
 ### MPLS/Layer-2.5/L2.5 MTU
 
 MPLS MTU 在 `/mpls/interface` 菜单中配置，用于指定可通过特定接口发送的最大数据包大小（包括 MPLS 标签）。
 
-确保 MPLS MTU 值小于或等于 L2MTU。MPLS MTU 对数据包的影响因 MPLS 路由器执行的操作而异。由于 MPLS MTU 会影响经 MPLS 交换的数据包，强烈建议在构成 MPLS 云的所有路由器上配置相同的 MPLS MTU 值。该要求意味着，加入 MPLS 云的所有接口都必须使用参与接口中最小的 MPLS MTU 值进行配置；因此，在选择要使用的硬件时必须慎重考虑。
+MPLS MTU 应小于或等于 L2MTU。MPLS MTU 对数据包的影响取决于 MPLS 路由器执行的操作。由于 MPLS MTU 会影响 MPLS 交换的数据包，强烈建议在构成 MPLS 云的所有路由器上配置相同的 MPLS MTU 值。该要求意味着，参与 MPLS 云的所有接口必须配置为参与接口中最小的 MPLS MTU 值；因此，在选择所用硬件时必须审慎考虑。
 
 ### MPLS 交换 {#mpls-switching}
 
-当包含 MPLS 标签的数据包超过所配置的 MPLS MTU 时，路由器会尝试确定 MPLS 帧内承载的协议类型：
+当包含 MPLS 标签的数据包超过配置的 MPLS MTU 时，路由器会尝试确定 MPLS 帧内承载的协议类型：
 
-- **IP 数据包**：如果封装后的数据包是 IP 数据包，MPLS 会生成 ICMP “Need Fragmentation” 错误消息。此行为与标准 IP 协议处理方式一致。请注意，该 ICMP 错误不会直接路由回数据包发起方；相反，它会被交换至标签交换路径（LSP）的末端，使出口路由器能够将其路由回源端。
+- **IP 数据包**：如果封装的报文是 IP 数据包，MPLS 会生成 ICMP“需要分片”错误消息。此行为与标准 IP 协议处理方式一致。该 ICMP 错误不会直接路由回数据包的发起方，而是沿标签交换路径（LSP）交换至末端，由出口路由器将其路由回源端。
 
-- **非 IP 数据包**：如果封装后的数据包不是 IP 数据包，MPLS 会直接将其丢弃，因为路由器无法解析数据包内容。此行为对于 VPLS 等 MPLS 应用尤为重要：在 VPLS 中，穿过 MPLS 网络的帧不是 IP 数据包，而是封装后的 Ethernet 帧。如果 LSP 沿途任一接口上配置的 MPLS MTU 小于入口路由器准备的数据包大小，这些帧将被静默丢弃。
+- **非 IP 数据包**：如果封装的不是 IP 数据包，MPLS 会将其丢弃，因为路由器无法解析数据包内容。此行为对于 VPLS 等 MPLS 应用尤为重要，因为穿过 MPLS 网络的帧不是 IP 数据包，而是封装的以太网帧。如果 LSP 沿线任一接口上配置的 MPLS MTU 小于入口路由器准备的数据包大小，帧将被静默丢弃。
 
 #### IP 入口 {#ip-ingress}
 
@@ -161,25 +193,25 @@ MPLS MTU 在 `/mpls/interface` 菜单中配置，用于指定可通过特定接�
 
 当路由器封装以太网帧以通过 VPLS 伪线转发时，会检查数据包大小是否超过出接口的 MPLS MTU，该大小包括 VPLS Control Word（4 字节）和任何必要的标签（通常为 2 个标签，即增加 8 字节）。如果超过，VPLS 会对数据包进行分片，使其符合出接口的 MPLS MTU。数据包在 VPLS 伪线的出口点进行重组。
 
-## 配置示例 {#setup-examples}
+## 设置示例 {#setup-examples}
 
-在以下示例中，我们将查看帧如何通过以太网接口进入和离开路由器。
+这些示例展示了通过以太网接口进入和离开路由器的帧。
 
 ### 简单路由 {#simple-routing}
 
-该图显示了简单路由时的数据包 MTU 大小，数据包大小不会被修改。
+图中显示了简单路由的数据包 MTU 大小；数据包大小不会被修改。
 
 ![Diagram of MTU sizes for simple routing, packet size is not modified by the router](/img/ef8a175a467f76f2.webp)
 
-### 使用 VLAN 封装的路由 {#routing-with-vlan-encap}
+### 使用 VLAN 封装的发送 {#routing-with-vlan-encapsulation}
 
-每个 VLAN 标签长度为 4 字节。VLAN 标签由路由器添加。L2-MTU 增加 4 字节。
+每个 VLAN 标签长 4 字节。路由器会添加 VLAN 标签，因此 L2MTU 必须增加 4 字节。
 
 ![Diagram of MTU sizes when a router adds a VLAN tag, L2 MTU increased by 4 bytes](/img/28a6b9c3bc3236ce.webp)
 
-### 带标签的简单 MPLS {#simple-mpls-with-tags}
+### 使用标签的简单 MPLS {#simple-mpls-with-tags}
 
-当 MPLS 用作 IP 路由的简单替代方案时，每个数据包只附加一个标签，因此数据包大小增加 4 字节。这里讨论使用两个 MPLS 标签的情况。为了在不进行分片的情况下转发标准大小（1500 字节）的 IP 数据包，对于两个 MPLS 标签，MPLS MTU 必须至少设置为 1508。
+当 MPLS 用作 IP 路由的直接替代方案时，每个数据包仅附加一个标签，因此数据包大小增加 4 字节。本示例有两个 MPLS 标签：要在不分片的情况下转发标准大小（1500 字节）的 IP 数据包，请将 MPLS MTU 至少设置为 1508。
 
 ![Diagram of MPLS labeling with 2 tags and the resulting IP, MPLS and L2 MTU](/img/5e9c949dd091d2e4.webp)
 
@@ -189,16 +221,14 @@ MPLS MTU 在 `/mpls/interface` 菜单中配置，用于指定可通过特定接�
 
 ![Diagram of a VPLS tunnel with two MPLS labels and the resulting MTU spans](/img/89d4d59759cf7056.webp)
 
-## 高级设置示例 {#advanced-setup-examples}
+## 高级设置示例 {#advanced-setup-example}
 
-本示例详细说明所有类以太网接口（包括网桥、VLAN 和 VPLS 接口）所需的 L2MTU。
+本示例说明所有类以太网接口所需的 L2MTU，包括网桥、VLAN 和 VPLS 接口。该设置包含三台路由器：
 
-本设置包含 3 台路由器：
-
-- Q-in-Q 路由器：该路由器将收到一个标准的 1500 字节以太网帧，并为该数据包添加两个 VLAN 标签。随后，数据包将通过以太网网络发送到第二台路由器。
-
-- VPLS 路由器：该路由器将移除外层 VLAN 标签，并将带有剩余 VLAN 标签的数据包与 VPLS 隧道进行桥接。VPLS 隧道将数据包通过 MPLS 网络传送到第三台路由器。
-
-- MPLS 边缘路由器：将移除 VPLS 和 VLAN 标签，并将数据包桥接到客户端以太网。
+- Q-in-Q 路由器 - 接收标准的 1500 字节以太网帧，并为数据包添加两个 VLAN 标签，然后通过以太网网络将数据包发送至第二台路由器。
+- VPLS 路由器 - 移除外层 VLAN 标签，并将带有剩余 VLAN 标签的数据包桥接到 VPLS 隧道。VPLS 隧道通过 MPLS 网络将数据包传送至第三台路由器。
+- MPLS 边缘路由器 - 移除 VPLS 和 VLAN 标签，并将数据包桥接到客户端以太网网络。
 
 ![Diagram of an advanced setup: Q-in-Q router, VPLS router and MPLS edge router linking Ethernet networks with MTU values](/img/84458d44b3e328e4.webp)
+
+MTU 属性在 CLI 参考中有详细说明：[`/interface`](/docs/hardware/docs/cli-reference/interface)、[`/interface/ethernet`](../cli-reference/interface/ethernet.md) 和 [`/mpls/interface`](/docs/hardware/docs/cli-reference/mpls/interface)。

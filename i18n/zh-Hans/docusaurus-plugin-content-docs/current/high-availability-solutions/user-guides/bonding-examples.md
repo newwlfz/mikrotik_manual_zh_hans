@@ -7,11 +7,7 @@ tags:
   - 'bonding'
   - 'eoip'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/bonding-examples
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "链路聚合示例"
 ---
 
@@ -19,7 +15,7 @@ sidebar_label: "链路聚合示例"
 
 两台路由器通过两条独立的 IP 链路连接，例如两条无线链路。此示例将两条链路合并为一条，以利用两条链路的容量，并在其中一条发生故障时保持连接。
 
-绑定仅适用于第 2 层（以太网）接口，因此每条链路首先建立一个 [EoIP](/docs/virtual-private-networks/eoip) 隧道。然后绑定使用这两个隧道。
+绑定仅适用于第 2 层（以太网）接口，因此每条链路首先建立一个 [EoIP](../../virtual-private-networks/eoip.md) 隧道。然后绑定使用这两个隧道。
 
 在示例中，第一条链路使用网络 10.0.1.0/24，第二条链路使用 10.2.2.0/24。R1 的地址为 10.0.1.2 和 10.2.2.2，R2 的地址为 10.0.1.1 和 10.2.2.1：
 
@@ -100,5 +96,5 @@ graph LR
 
 ## 阅读更多 {#read-more}
 
-- [Bonding](/docs/high-availability-solutions/bonding)
-- [EoIP](/docs/virtual-private-networks/eoip)
+- [绑定](../bonding.md)
+- [EoIP](../../virtual-private-networks/eoip.md)

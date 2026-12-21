@@ -3,18 +3,14 @@ sidebar_key: "cli-reference/tool/traffic-generator/raw-packet-template"
 sidebar_position: 6
 title: "raw-packet-template"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/raw-packet-template
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:52:23.961Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
 
 ## tool/traffic-generator/raw-packet-template 
 **类型：** 目录
-从原始头部字符串构建数据包内容。当需要 packet-template 构建器无法表达的底层数据包时，可使用本功能。请参阅 [Traffic Generator](/docs/diagnostics-monitoring-and-troubleshooting) 指南。
+从原始头部字符串构建数据包内容。当需要 packet-template 构建器无法表达的底层数据包时，可使用本功能。请参阅 [Traffic Generator](../../../diagnostics-monitoring-and-troubleshooting.md) 指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>

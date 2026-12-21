@@ -8,20 +8,16 @@ tags:
   - 'ipsec'
   - 'file-sync'
 source: https://manual.mikrotik.com/docs/storage/rsync
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:15:06.164Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 :::info
-该功能需要 `rose-storage` 软件包；详情请参阅 [Storage](/docs/storage)。
+该功能需要 `rose-storage` 软件包；详情请参阅 [存储](../storage.md)。
 :::
 
 `/file/sync` 用于将文件或文件夹与另一台 RouterOS 设备保持同步。文件发生变化时，仅传输变更的部分。
 
-一台路由器（主机）上的同步条目会连接到另一台路由器（远程设备），并使用 `user` 和 `password` 登录，方式与 WinBox 类似：它需要远程设备的 WinBox [服务](/docs/system-information-and-utilities/services)端口（TCP 8291），以及远程设备上的用户。RouterOS 设备之间的同步不需要 `/file/rsync-daemon` 中的 rsync 守护进程。设置 `password` 后，RouterOS 还会创建动态 IPsec 条目并对传输进行加密。
+一台路由器（主机）上的同步条目会连接到另一台路由器（远程设备），并使用 `user` 和 `password` 登录，方式与 WinBox 类似：它需要远程设备的 WinBox [服务](../system-information-and-utilities/services.md)端口（TCP 8291），以及远程设备上的用户。RouterOS 设备之间的同步不需要 `/file/rsync-daemon` 中的 rsync 守护进程。设置 `password` 后，RouterOS 还会创建动态 IPsec 条目并对传输进行加密。
 
 :::warning
 如果无法访问远程设备的 TCP 端口 8291，`/file/sync/print` 中的状态会一直停留在 `making control connection to <ip>`。使用密码时，设备之间的 IPsec 连接还需要 UDP 端口 500 和 IPsec ESP（协议 50）。

@@ -9,11 +9,7 @@ tags:
   - 'queues'
   - 'queue-types'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CoDel 和 FQ-CoDel"
 ---
 
@@ -37,7 +33,7 @@ RouterOS 提供两种类型：
 
 此示例将 LAN 的上传限制为 20 Mbps、下载限制为 100 Mbps。设置的限值应略低于 Internet 连接的实际速率，以便队列在路由器中建立。
 
-简单队列不会限制经 FastTrack 处理的连接，而默认配置包含一条针对已建立连接的 FastTrack 规则。示例的前两行会禁用该规则。有关让流量绕过 FastTrack 的其他方法，请参阅 [简单队列](/docs/firewall-and-quality-of-service/queues/simple-queue)。
+简单队列不会限制经 FastTrack 处理的连接，而默认配置中包含一条针对已建立连接的 FastTrack 规则。示例的前两行禁用该规则。关于使流量脱离 FastTrack 的其他方法，请参阅 [简单队列](../simple-queue.md)。
 
 ```ros
 /ip/firewall/filter
@@ -49,7 +45,7 @@ add name=lan target=192.168.88.0/24 max-limit=20M/100M \
     queue=fq-codel-wan/fq-codel-wan
 ```
 
-确认队列统计了 LAN 的流量：
+检查队列是否统计了 LAN 的流量：
 
 ```ros
 /queue/simple/print bytes where name=lan
@@ -114,6 +110,6 @@ Columns: NAME, TARGET, BYTES, TOTAL-BYTES
 
 ## 阅读更多 {#read-more}
 
-- [CAKE](/docs/firewall-and-quality-of-service/queues/queue-types/cake) - 流和主机公平性，内置整形器。
-- [队列类型](/docs/firewall-and-quality-of-service/queues/queue-types) - 所有类型和默认队列类型。
-- [`/queue/type` CLI 参考](/docs/cli-reference/queue/type) - 所有属性。
+- [CAKE](./cake.md) - 流和主机公平性，内置整形器。
+- [队列类型](../queue-types.md) - 所有类型和默认队列类型。
+- [`/queue/type` CLI 参考](../../../cli-reference/queue/type.md) - 所有属性。

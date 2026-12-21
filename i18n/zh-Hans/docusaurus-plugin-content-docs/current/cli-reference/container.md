@@ -2,10 +2,7 @@
 sidebar_key: "cli-reference/container"
 title: "container"
 source: https://manual.mikrotik.com/docs/cli-reference/container
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +11,7 @@ translation_model: "subq-savant-1.4-free"
 **软件包：** container
 **类型：** 目录
 
-Container 用于在路由器上运行 Linux 容器镜像（OCI）。必须安装 `container` 软件包，并在 device-mode 中启用 Container 功能。请参阅 [Container](/docs/containers)。
+Container 用于在路由器上运行 Linux 容器镜像（OCI）。必须安装 `container` 软件包，并在 device-mode 中启用 Container 功能。请参阅 [Container](../containers.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="S" typ="stopped">The container is stopped.</ArgTableRow>
@@ -98,7 +95,7 @@ When the router restarts the container:
  }">CPU cores the container may run on.</ArgTableRow>
 <ArgTableRow arg="memory-high" typ="num">Soft memory limit in bytes: above it, the container's processes are throttled and put under memory reclaim pressure. If both this and the global value are set, the lower one applies. Default: `unlimited`.</ArgTableRow>
 <ArgTableRow arg="memory-max" typ="num">Hard memory limit in bytes. A container that exceeds it is killed; `/container/print` then shows the comment `killed due to out of memory`. Values below 1 MB are refused. If both this and the global value in `/container/config` are set, the lower one applies. Default: `unlimited`.</ArgTableRow>
-<ArgTableRow arg="swap-max" typ="num">Maximum swap space in bytes for the container. Requires swap on the router (see [Swap space](/docs/hardware/disks)). Default: `unlimited`.</ArgTableRow>
+<ArgTableRow arg="swap-max" typ="num">Maximum swap space in bytes for the container. Requires swap on the router (see [Swap space](../hardware/disks.md)). Default: `unlimited`.</ArgTableRow>
 <ArgTableRow arg="devices" typ="object { dst-size-mode: composite { device: enum
 , container-dev-name: string
  }

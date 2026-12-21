@@ -8,18 +8,14 @@ tags:
   - 'docker'
   - 'container'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-postgres
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 PostgreSQL 是一款功能强大且广泛使用的 SQL 数据库引擎，为众多应用提供核心支撑，涵盖从小型 Web 项目到企业级系统。本指南将引导你完成在 RouterOS 上安装并运行 PostgreSQL 所需的关键步骤。此外，本指南还提供设置 pgAdmin 所需的说明——pgAdmin 是一个功能丰富、基于 Web 的界面，可让你轻松管理 PostgreSQL 数据库。
 
 ## 配置 {#configuration}
 
-本节提供在 MikroTik RouterOS 设备上设置 PostgreSQL Container 的分步说明。PostgreSQL 是一个强大的开源关系型数据库系统，支持 SQL 标准，并提供事务、子查询和用户自定义类型等高级功能。继续操作之前，请确保已按 [Container network](/docs/containers#networking-examples) 文档所述创建好 Container 网络。
+本节提供在 MikroTik RouterOS 设备上设置 PostgreSQL Container 的分步说明。PostgreSQL 是一个强大的开源关系型数据库系统，支持 SQL 标准，并提供事务、子查询和用户自定义类型等高级功能。继续操作之前，请确保已按 [Container network](../../containers.md#networking-examples) 文档所述创建好 Container 网络。
 
 ### 步骤 1：为 PostgreSQL Container 创建挂载点 {#step-1-create-mount-point-for-postgresql-container}
 
@@ -66,7 +62,7 @@ PostgreSQL 是一款功能强大且广泛使用的 SQL 数据库引擎，为众�
 /container/start [find where name=postgres]
 ```
 
-首次启动时，PostgreSQL 会根据环境变量创建初始数据库和用户。当日志显示 `database system is ready to accept connections` 时，PostgreSQL 会在容器的地址（在 [Bridge with NAT](/docs/containers#bridge-with-nat) 示例中为 `172.17.0.2`）的 5432 端口上接受连接。由于设置了 `start-on-boot=yes`，路由器启动时该容器也会随之启动。
+首次启动时，PostgreSQL 会根据环境变量创建初始数据库和用户。当日志显示 `database system is ready to accept connections` 时，PostgreSQL 会在容器的地址（在 [Bridge with NAT](../../containers.md#bridge-with-nat) 示例中为 `172.17.0.2`）的 5432 端口上接受连接。由于设置了 `start-on-boot=yes`，路由器启动时该容器也会随之启动。
 
 ## 进阶：PostgreSQL 与 pgAdmin {#advanced-postgresql-with-pgadmin}
 
@@ -134,4 +130,4 @@ add chain=dstnat action=dst-nat protocol=tcp dst-port=8080 \
 
 打开 `http://192.168.88.1:8080/`，并使用步骤 2 中的电子邮件地址和密码登录。要管理数据库，请使用主机 `172.17.0.2`、端口 `5432` 以及 PostgreSQL Container 的 `POSTGRES_USER` 和 `POSTGRES_PASSWORD` 值注册服务器。
 
-本指南中使用的 Container 命令请参阅 [`/container`](/docs/cli-reference/container)、[`/container/envs`](/docs/cli-reference/container/envs) 和 [`/container/mounts`](/docs/cli-reference/container/mounts)。
+本指南中使用的 Container 命令请参阅 [`/container`](../../cli-reference/container.md)、[`/container/envs`](../../cli-reference/container/envs.md) 和 [`/container/mounts`](../../cli-reference/container/mounts.md)。

@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/kid-control/device"
 title: "device"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/kid-control/device
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T10:19:31.791Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## ip/kid-control/device
 **类型：** 目录
 
-Kid Control 的设备。设备通过其 MAC 地址识别。该列表还会以动态条目的形式显示路由器已发现的其他设备。请参阅 [Kid Control](/docs/firewall-and-quality-of-service)。
+Kid Control 的设备。设备通过其 MAC 地址识别。该列表还会以动态条目的形式显示路由器已发现的其他设备。请参阅 [Kid Control](../../../firewall-and-quality-of-service.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The device entry is disabled.</ArgTableRow>

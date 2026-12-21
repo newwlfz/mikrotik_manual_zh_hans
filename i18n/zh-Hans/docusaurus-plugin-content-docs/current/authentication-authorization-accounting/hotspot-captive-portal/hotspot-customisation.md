@@ -8,12 +8,8 @@ tags:
   - 'servlet-pages'
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "Hotspot 自定义"
-translation_source: "llm"
 ---
 
 [HotSpot](../hotspot-captive-portal.md) 向用户显示的页面是路由器上的 HTML 文件。你可以编辑这些页面，也可以为每个 HotSpot 服务器配置文件分别指定一套页面。页面中包含变量，例如 `$(username)`；路由器在提供页面时，会将变量替换为对应的值。
@@ -26,7 +22,7 @@ translation_source: "llm"
 
 1. 将路由器文件中的 `hotspot` 目录下载到计算机，例如使用 WinBox、SFTP 或 FTP。
 2. 编辑页面。请使用文本编辑器：HTML 编辑器可能会删除变量以及 HotSpot 所需的其他部分。
-3. 以其他名称将目录上传到路由器，例如 `hs-custom`。如果路由器的文件列表中有 `flash` 文件夹，请将目录上传到 `flash` 中：该文件夹之外的文件在重启后会丢失。请参阅 [Files](/docs/system-information-and-utilities/files)。
+3. 以其他名称将目录上传到路由器，例如 `hs-custom`。如果路由器的文件列表中有 `flash` 文件夹，请将目录上传到 `flash` 中：该文件夹之外的文件在重启后会丢失。请参阅 [文件](../../system-information-and-utilities/files.md)。
 4. 在服务器配置文件中设置该目录：
 
    ```ros

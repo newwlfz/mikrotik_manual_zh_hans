@@ -3,10 +3,7 @@ sidebar_key: "cli-reference/cmr/vlan"
 sidebar_position: 7
 title: "vlan"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/vlan
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +12,7 @@ translation_model: "subq-savant-1.4-free"
 **软件包：** cmr
 **类型：** 目录
 
-`/cmr/vlan` 菜单用于在选定的 CMR 客户端上创建网桥和 VLAN 配置。每条规则通过 `labels` 选择设备，通过 `port-labels` 选择端口（与设备的接口名称以及 `/cmr/device` 中分配的端口标签进行匹配），列出 `vlan-ids`，并为每个端口分配 `role`。在选定的设备上，规则会将选定的端口及其 VLAN 条目添加到该设备已启用的网桥中。如果设备没有已启用的网桥，规则会创建一个名为 `cmr-bridge` 的网桥，并启用 VLAN 过滤。删除规则会移除该规则添加的端口和 VLAN 条目。请参阅 CMR 指南的 [VLAN 配置](/docs/management-tools#vlan-provisioning) 一节。
+`/cmr/vlan` 菜单用于在选定的 CMR 客户端上创建网桥和 VLAN 配置。每条规则通过 `labels` 选择设备，通过 `port-labels` 选择端口（与设备的接口名称以及 `/cmr/device` 中分配的端口标签进行匹配），列出 `vlan-ids`，并为每个端口分配 `role`。在选定的设备上，规则会将选定的端口及其 VLAN 条目添加到该设备已启用的网桥中。如果设备没有已启用的网桥，规则会创建一个名为 `cmr-bridge` 的网桥，并启用 VLAN 过滤。删除规则会移除该规则添加的端口和 VLAN 条目。请参阅 CMR 指南的 [VLAN 配置](../../management-tools.md#vlan-provisioning) 一节。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">VLAN provisioning rule is disabled.</ArgTableRow>

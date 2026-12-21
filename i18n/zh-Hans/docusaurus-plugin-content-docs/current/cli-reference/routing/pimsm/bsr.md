@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/routing/pimsm/bsr"
 title: "bsr"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T17:15:38.839Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 **条件:** !smips
 **类型:** 目录
 
-此路由器针对每个作用域所知的引导路由器（BSR）：当自身为当选 BSR 时，即为自身；否则为从引导消息中学习到的 BSR。只读。请在 [`candidate`](/docs/cli-reference/routing/pimsm/bsr/candidate) 和 [`rp-candidate`](/docs/cli-reference/routing/pimsm/bsr/rp-candidate) 中配置候选。详情请参阅 [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) 页面。
+此路由器针对每个作用域所知的引导路由器（BSR）：当自身为当选 BSR 时，即为自身；否则为从引导消息中学习到的 BSR。只读。请在 [`candidate`](./bsr/candidate.md) 和 [`rp-candidate`](./bsr/rp-candidate.md) 中配置候选。详情请参阅 [PIM-SM](../../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The entry is dynamic. All entries in this menu are dynamic.</ArgTableRow>

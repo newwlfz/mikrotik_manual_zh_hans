@@ -7,15 +7,11 @@ tags:
   - 'firewall'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "常用防火墙匹配器与动作"
 ---
 
-防火墙表 [filter](/docs/firewall-and-quality-of-service/firewall/filter)、[NAT](/docs/firewall-and-quality-of-service/firewall/nat)、[Mangle](/docs/firewall-and-quality-of-service/firewall/mangle) 和 [RAW](/docs/firewall-and-quality-of-service/firewall/raw) 有若干共同点。每条规则都会统计其匹配到的数据包。显示和重置这些计数器使用的是相同的命令。路由器按固定顺序检查规则的匹配条件。
+防火墙表 [filter](./filter.md)、[NAT](./nat.md)、[Mangle](./mangle.md) 和 [RAW](./raw.md) 有若干共同点。每条规则都会统计其匹配到的数据包。显示和重置这些计数器使用的是相同的命令。路由器按固定顺序检查规则的匹配条件。
 
 本页示例使用 IPv4 filter 表。计数器命令在其他表以及 IPv6 防火墙中相同，例如 `/ip/firewall/nat/print stats` 或 `/ipv6/firewall/filter/print stats`。
 
@@ -52,7 +48,7 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 /ip/firewall/filter/print stats where comment~"drop invalid"
 ```
 
-使用计数器检查新规则是否生效：发送该规则应当匹配的流量，然后查看其计数器。如果计数器不增长，说明该规则未匹配该流量，或者数据包未到达该规则：链中更早的规则已接受或丢弃这些数据包，或者由 [FastTrack](/docs/firewall-and-quality-of-service/connection-tracking#fasttrack) 处理该连接。在默认配置中，已建立的连接会在 `forward` 链开头被 FastTrack 处理并接受，因此其后的规则看不到这些连接的大部分数据包。
+使用计数器检查新规则是否生效：发送该规则应当匹配的流量，然后查看其计数器。如果计数器不增长，说明该规则未匹配该流量，或者数据包未到达该规则：链中更早的规则已接受或丢弃这些数据包，或者由 [FastTrack](../connection-tracking.md#fasttrack) 处理该连接。在默认配置中，已建立的连接会在 `forward` 链开头被 FastTrack 处理并接受，因此其后的规则看不到这些连接的大部分数据包。
 
 ## 重置计数器 {#reset-the-counters}
 
@@ -177,4 +173,4 @@ Flags: D - DYNAMIC
 33. 目标限制
 34. 日志
 
-匹配器的属性在各表的 CLI 参考中说明，例如 [`/ip/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter) 和 [`/ipv6/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter)。
+匹配器的属性在各表的 CLI 参考中说明，例如 [`/ip/firewall/filter`](./filter.md) 和 [`/ipv6/firewall/filter`](./filter.md)。

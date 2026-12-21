@@ -3,15 +3,11 @@ title: "文档更新 - 2026 年 9 月 9 日"
 date: 2026-09-09T00:00:00.000Z
 slug: /changelog-2026-09-09
 source: https://manual.mikrotik.com/changelog/changelog-2026-09-09
-captured_at: '2026-12-21T07:33:54.770Z'
+captured_at: '2026-12-21T10:05:12.864Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 9 月 9 日"
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 2026 年 9 月 9 日文档变更摘要。
@@ -28,6 +24,6 @@ translation_source: "llm"
 
 -   **[脚本](/docs/developer-guides/scripting)**：为 `print` 记录了 `!comments` 参数。
 
-## 身份验证和 AAA {#authentication--aaa}
+## 身份验证与 AAA {#authentication--aaa}
 
 -   **[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal)**：将整个手册中该功能名称的拼写统一为“HotSpot”。

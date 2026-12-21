@@ -8,11 +8,7 @@ tags:
   - 'bgp'
   - 'aspa'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rpki
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 资源公钥基础设施（RPKI）允许 IP 地址块持有者发布哪个自治系统（AS）被授权为该地址块始发路由。发布的对象是路由起源授权（ROA）：前缀、最大前缀长度和起源 AS。自治系统提供商授权（ASPA）对象列出客户 AS 的提供商 AS。
@@ -81,7 +77,7 @@ add group=rpki1 address=10.0.0.10 port=3323
 
 一个 RPKI 组可以有多个验证器：使用相同的 `group` 添加更多条目。该组一次只使用一个会话，其他条目保持 `idle` 状态。
 
-- 使用 [`preference`](/docs/user-guides/routing-and-networking-protocols/unicast/rpki#preference) 最高的条目。设置了首选值的条目优先于未设置首选值的条目。
+- 使用 [`preference`](./rpki.md#preference) 最高的条目。设置了首选值的条目优先于未设置首选值的条目。
 - 未设置首选值时，使用地址最小的条目；地址相同时，使用端口最小的条目。
 - 禁用正在使用的条目后，该组会连接到下一个条目。
 - 当正在使用的条目的验证器停止响应时，会话进入 `error` 状态，该组保留其数据。经过 `retry-interval` 后，路由器会再次尝试该验证器。如果该尝试也失败，则该组连接到下一个条目。
@@ -89,7 +85,7 @@ add group=rpki1 address=10.0.0.10 port=3323
 
 ## 检查前缀 {#check-a-prefix}
 
-[`rpki-check`](/docs/cli-reference/routing/rpki/rpki-check) 显示某组数据中某个前缀及其源 AS 的前缀源验证状态。在本示例中，验证器数据包含：前缀 192.0.2.0/24、源 AS 64497、最大长度 24 的 ROA；前缀 198.51.100.0/24、源 AS 64511 的 ROA；以及 203.0.113.0/24 没有 ROA：
+[`rpki-check`](../../../cli-reference/routing/rpki/rpki-check.md) 显示某组数据中某个前缀及其源 AS 的前缀源验证状态。在本示例中，验证器数据包含：前缀 192.0.2.0/24、源 AS 64497、最大长度 24 的 ROA；前缀 198.51.100.0/24、源 AS 64511 的 ROA；以及 203.0.113.0/24 没有 ROA：
 
 ```ros
 [admin@MikroTik] > /routing/rpki/rpki-check group=rpki1 prefix=192.0.2.0/24 origin-as=64497
@@ -102,7 +98,7 @@ add group=rpki1 address=10.0.0.10 port=3323
  unknown
 ```
 
-[`rpki-query`](/docs/cli-reference/routing/rpki/rpki-query) 列出覆盖某个前缀的 ROA：ROA 前缀、其最大长度和其源 AS。当 ROA 前缀与之相同或更短时，该 ROA 覆盖此前缀。使用 `exact` 时，仅列出与该前缀完全一致的 ROA。
+[`rpki-query`](../../../cli-reference/routing/rpki/rpki-query.md) 列出覆盖某个前缀的 ROA：ROA 前缀、其最大长度和其源 AS。当 ROA 前缀与之相同或更短时，该 ROA 覆盖此前缀。使用 `exact` 时，仅列出与该前缀完全一致的 ROA。
 
 当组中没有数据时（例如没有会话完成同步），这两个命令都会输出 `rpki group not ready`。
 
@@ -121,7 +117,7 @@ add name=upstream instance=bgp1 remote.address=10.0.12.2 \
     local.role=ebgp-customer input.filter=bgp-in
 ```
 
-`rpki-verify` 为链中后续部分选择组。请将其放在匹配 `rpki` 的规则之前。如果链中没有 `rpki-verify`，则任何 `rpki` 状态都不会匹配，连 `unverified` 也不会匹配。所选组同样适用于 `jump` 和 `return`：既适用于所跳转到的链，也适用于返回后的调用链。详情请参阅 [Route Selection and Filtering](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering) 页面中的 `rpki-verify` 命令。
+`rpki-verify` 为链中后续部分选择组。请将其放在匹配 `rpki` 的规则之前。如果链中没有 `rpki-verify`，则任何 `rpki` 状态都不会匹配，连 `unverified` 也不会匹配。所选组同样适用于 `jump` 和 `return`：既适用于所跳转到的链，也适用于返回后的调用链。详情请参阅 [路由选择与过滤](../route-selection-and-filtering.md) 页面中的 `rpki-verify` 命令。
 
 检查结果。每条路由的 `rpki` 属性显示其状态。被拒绝的路由仍保留在表中，并带有 `F`（filtered）标志：
 
@@ -172,7 +168,7 @@ ASPA 对象为客户 AS 授权一组提供商 AS。RouterOS 依据 ASPA 对象�
 Prerequisites:
 
 - 支持 RTR 协议版本 2 并提供经校验的 ASPA 数据的验证器。会话 `version` 为 `2`。
-- 在 eBGP 连接上使用 [`local.role`](/docs/cli-reference/routing/bgp/connection#local.role) 设置的 RFC 9234 角色集：`ebgp-provider`、`ebgp-customer`、`ebgp-peer`、`ebgp-rs` 或 `ebgp-rs-client`。`ibgp`、`ibgp-rr` 和 `ebgp` 角色不提供 ASPA 验证所需的角色信息，因此使用这些角色的会话不会运行 ASPA 验证。ASPA 验证使用本地角色：对端无需确认该角色，且当对端不发送角色时会话同样能建立。参见[路由泄漏防护](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention)。
+- 在 eBGP 连接上使用 [`local.role`](../../../cli-reference/routing/bgp/connection.md#local.role) 设置的 RFC 9234 角色集：`ebgp-provider`、`ebgp-customer`、`ebgp-peer`、`ebgp-rs` 或 `ebgp-rs-client`。`ibgp`、`ibgp-rr` 和 `ebgp` 角色不提供 ASPA 验证所需的角色信息，因此使用这些角色的会话不会运行 ASPA 验证。ASPA 验证使用本地角色：对端无需确认该角色，且当对端不发送角色时会话同样能建立。参见[路由泄漏防护](./bgp/route-leak-prevention.md)。
 - 输入过滤链中的 `rpki-aspa-verify`。
 
 以下示例为上一示例的连接添加 ASPA 验证。新链同时验证来自上游提供商的路由的前缀源和 AS 路径：
@@ -192,7 +188,7 @@ set [find name=upstream] input.filter=bgp-in-aspa
 
 ### ASPA 验证状态 {#aspa-validation-states}
 
-`rpki-aspa` 过滤属性和 [`rpki-aspa`](/docs/cli-reference/routing/route#rpki-aspa) 路由属性具有以下值：
+`rpki-aspa` 过滤属性和 [`rpki-aspa`](../../../cli-reference/routing/route.md#rpki-aspa) 路由属性具有以下值：
 
 检查取决于路由的来源方向，该方向由角色给出。对于来自客户、横向对等体、路由服务器或路由服务器客户端的路由，预期路径仅向上：路径中的每个 AS 都是其前一个 AS 的提供商。对于来自提供商的路由，预期路径先向上到达一个顶部 AS，然后仅向下。
 
@@ -217,7 +213,7 @@ ASPA 验证仅提供状态。过滤规则定义操作。示例的 `else` 分支�
 
 ### 会话状态 {#session-states}
 
-[`/routing/rpki/session`](/docs/cli-reference/routing/rpki/session) 的 `state` 字段显示：
+[`/routing/rpki/session`](../../../cli-reference/routing/rpki/session.md) 的 `state` 字段显示：
 
 - `idle` - 会话未连接，例如使用了该组中的另一个条目。
 - `connecting` - 路由器打开到验证器的 TCP 连接。
@@ -242,6 +238,6 @@ ASPA 验证仅提供状态。过滤规则定义操作。示例的 `else` 分支�
 
 ### 连接的去向 {#where-the-connection-goes}
 
-RTR 会话是从路由器到验证器的 TCP 连接，位于 [`vrf`](/docs/user-guides/routing-and-networking-protocols/unicast/rpki#vrf) 参数（默认 `main`）对应的路由表中。[VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 页面将 RPKI 列为支持 VRF 的服务之一。该连接使用纯 TCP：RouterOS 没有针对 SSH、TLS 或 TCP-AO 传输的设置。
+RTR 会话是从路由器到验证器的 TCP 连接，位于 [`vrf`](./rpki.md#vrf) 参数（默认 `main`）对应的路由表中。[VRF](../vrf.md) 页面将 RPKI 列为支持 VRF 的服务之一。该连接使用纯 TCP：RouterOS 没有针对 SSH、TLS 或 TCP-AO 传输的设置。
 
-所有菜单的属性：[`/routing/rpki`](/docs/user-guides/routing-and-networking-protocols/unicast/rpki)、[`/routing/rpki/session`](/docs/cli-reference/routing/rpki/session)、[`rpki-check`](/docs/cli-reference/routing/rpki/rpki-check)、[`rpki-query`](/docs/cli-reference/routing/rpki/rpki-query)。
+所有菜单的属性：[`/routing/rpki`](./rpki.md)、[`/routing/rpki/session`](../../../cli-reference/routing/rpki/session.md)、[`rpki-check`](../../../cli-reference/routing/rpki/rpki-check.md)、[`rpki-query`](../../../cli-reference/routing/rpki/rpki-query.md)。

@@ -3,20 +3,16 @@ title: "文档更新 - 2026 年 9 月 25 日"
 date: 2026-09-25T00:00:00.000Z
 slug: /changelog-2026-09-25
 source: https://manual.mikrotik.com/changelog/changelog-2026-09-25
-captured_at: '2026-12-21T07:33:54.770Z'
+captured_at: '2026-12-21T10:05:12.864Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 9 月 25 日"
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 2026 年 9 月 25 日的文档变更摘要。
 
-## 身份验证和 AAA {#authentication--aaa}
+## 身份验证与 AAA {#authentication--aaa}
 
 -   **[用户](/docs/authentication-authorization-accounting/user)**：整页重写：分步示例现已提前（创建组和用户、密码更改与过期、SSH 密钥导入、使用 User Manager 进行 RADIUS 登录），属性表已移至 CLI 参考。经实验验证后更正了若干过时信息：`key-owner` SSH 密钥参数改为 `info`，会话通过 `/user/active/remove` 关闭（`request-logout` 已移除），修改自己的密码使用 `/password`，并准确记录了用户名的字符规则。补充了经核实的内容：密码规则（可包含任意字符、可为空密码）、不活动的 `logout`/`lockscreen` 行为、SSH 密钥文件格式、`Mikrotik-Group` RADIUS 属性、`exclude-groups` 保护以及 RADIUS 计费（Start/Stop 和 interim updates）。
 

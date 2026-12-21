@@ -7,11 +7,7 @@ tags:
   - 'api'
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/api/python3-example
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "Python3 示例"
 ---
 
@@ -23,7 +19,7 @@ sidebar_label: "Python3 示例"
 - 在空行上按 `Ctrl-D` 退出
 - 在输出中，`<<<` 标记客户端发送的词，`>>>` 标记从路由器接收的词
 
-客户端会先尝试明文登录方法。如果路由器以质询（`=ret=`）响应登录，客户端则改为完成旧版质询-响应交换。安全选项连接到 API-SSL 服务（端口 8729）；路由器必须为 api-ssl 服务配置证书，并且客户端必须信任该证书（请参阅 [API 参考](/docs/developer-guides/api)）。
+客户端会先尝试明文登录方法。如果路由器以质询（`=ret=`）响应登录，客户端则改为完成旧版质询-响应交换。安全选项连接到 API-SSL 服务（端口 8729）；路由器必须为 api-ssl 服务配置证书，并且客户端必须信任该证书（请参阅 [API 参考](../api.md)）。
 
 对于旧版交换，空密码和质询 `93b438ec9b80057c06dd9fe67d56aa9a` 的响应为 `00e134102a9d330dd7b1849fedfea3cb57`——这对你自己的实现来说是一个有用的测试向量。
 

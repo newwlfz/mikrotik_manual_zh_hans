@@ -7,11 +7,7 @@ tags:
   - 'discovery-phase'
   - 'mtu'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 点到点协议以太网封装（PPPoE，[RFC 2516](https://tools.ietf.org/html/rfc2516)）用于在以太网网络上承载 PPP 链路。互联网服务提供商使用它为每个用户提供带用户名和密码的连接，以代替静态地址或 DHCP。RouterOS 同时支持两端：
@@ -19,7 +15,7 @@ translation_source: "llm"
 - PPPoE 客户端将路由器连接到任意 PPPoE 服务器，例如连接到互联网服务提供商。
 - PPPoE 服务器（也称为接入集中器）为众多 PPPoE 客户端提供服务。几乎所有操作系统和路由器都有对应的客户端。
 
-两端均可在任意二层接口上工作：以太网、无线、VLAN、EoIP 等。PPPoE 服务器的用户及其设置位于 PPP 用户数据库或 RADIUS 服务器中：请参阅 [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)。
+两端均可在任意二层接口上工作：以太网、无线、VLAN、EoIP 等。PPPoE 服务器的用户及其设置位于 PPP 用户数据库或 RADIUS 服务器中：请参阅 [PPP AAA](../authentication-authorization-accounting/ppp-aaa.md)。
 
 ## 连接到互联网服务提供商 {#connect-to-an-internet-provider}
 
@@ -92,7 +88,7 @@ Flags: D - DYNAMIC; R - RUNNING
 ```
 
 - 一个接口上可以有多个服务器，它们使用不同的服务名。客户端根据服务名和接入集中器的名称选择服务器。
-- 接入集中器的名称就是路由器的 [身份](/docs/system-information-and-utilities/identity)。
+- 接入集中器的名称就是路由器的 [身份](../system-information-and-utilities/identity.md)。
 - 不要在运行 PPPoE 服务器的接口上为客户端使用静态地址或 DHCP，也不要为该接口分配 IP 地址：否则设备可能无需 PPPoE 登录即可使用网络。
 - 服务器通过回显请求检查客户端是否仍然在线。使用 `keepalive-timeout=10`（默认值）时，服务器会关闭无响应的会话。设为 0 时，会话会一直保持，直到客户端注销或路由器重启；这种情况下 `one-session-per-host=yes` 会有所帮助。
 - 某些 Windows 操作说明将“电话号码”写作 `MikroTik_AC\mt1`：即接入集中器的名称，后面是服务名。
@@ -103,8 +99,8 @@ Flags: D - DYNAMIC; R - RUNNING
 
 TCP 连接通常借助路径 MTU 发现来找出较小的 MTU，但在路由器或防火墙丢弃其所需的 ICMP 报文时，该机制会失效。有两种方法可以应对：
 
-- 降低经过 PPPoE 链路的 TCP 连接的 MSS：请参阅[更改 MSS](/docs/firewall-and-quality-of-service/firewall/mangle)。内置 PPP 配置文件通过 `change-tcp-mss=yes` 实现此目的。
-- 在链路上使用 Multilink PPP。在服务器和客户端上配置 `mrru` 后，大包会被拆分并重新合并，1500 字节的数据包可以通过：请参阅[单链路和多链路 MLPPP](/docs/virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links)。
+- 降低经过 PPPoE 链路的 TCP 连接的 MSS：请参阅[更改 MSS](../firewall-and-quality-of-service/firewall/mangle.md)。内置 PPP 配置文件通过 `change-tcp-mss=yes` 实现此目的。
+- 在链路上使用 Multilink PPP。在服务器和客户端上配置 `mrru` 后，大包会被拆分并重新合并，1500 字节的数据包可以通过：请参阅[单链路和多链路 MLPPP](./pppoe/mlppp-over-single-and-multiple-links.md)。
 
 ## 使用一个服务器为多个 VLAN 提供服务 {#serve-vlans-with-one-server}
 
@@ -175,7 +171,7 @@ sequenceDiagram
 
 ## 阅读更多 {#read-more}
 
-- [`/interface/pppoe-client`](/docs/cli-reference/interface/pppoe-client), [`/interface/pppoe-server/server`](/docs/cli-reference/interface/pppoe-server/server), [`/interface/pppoe-server`](/docs/cli-reference/interface/pppoe-server)
-- [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)
-- [IPv6 PD over PPP](/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp)
-- [MLPPP over single and multiple links](/docs/virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links)
+- [`/interface/pppoe-client`](../cli-reference/interface/pppoe-client.md), [`/interface/pppoe-server/server`](../cli-reference/interface/pppoe-server/server.md), [`/interface/pppoe-server`](../cli-reference/interface/pppoe-server.md)
+- [PPP AAA](../authentication-authorization-accounting/ppp-aaa.md)
+- [PPP 上的 IPv6 PD](./pppoe/ipv6-pd-over-ppp.md)
+- [单链路和多链路上的 MLPPP](./pppoe/mlppp-over-single-and-multiple-links.md)

@@ -216,6 +216,8 @@ RouterOS 允许将网桥优先级设置为 0 到 65535 之间的任意值。然�
 
 **SW2:****ether1** 的根路径开销为 0 + 25=**25**。在 **ether2** 路径上，开销将为 10+10+10+0=**30**
 
+![Four bridges: SW1 (priority 0x1000) has two links each to SW2 (0x2000) and SW3 (0x3000), and both connect to SW4 (0x4000). ServerA connects to SW1 ether5 and ServerB to SW4 ether3. SW1 port priorities and SW4 path costs are labelled.](/img/4c8bc04b481c916d.webp)
+
 **SW3:** **ether2** 的根路径开销为 0 + 10=**10**。在 **ether4** 路径上，路径开销将为 10+5+25+0=**40**
 
 **SW4:** **ether1** 的根路径开销为 0+25+5=**30**。在 **ether4** 上，路径开销将为 10+10+0=**20**。
@@ -227,8 +229,6 @@ RouterOS 允许将网桥优先级设置为 0 到 65535 之间的任意值。然�
 :::
 
 #### STP 示例 {#stp-example}
-
-![STP Example 1](/img/4c8bc04b481c916d.webp)
 
 在本示例中，我们要确保 ServerA 到 ServerB 的连接具备二层冗余。如果某个端口连接到既不是网桥、也未运行 (R)STP 的设备，则该端口被视为边缘端口。在此情况下，ServerA 和 ServerB 连接到边缘端口。在网络中使用 STP 即可实现。以下是各交换机的配置示例：
 
@@ -450,9 +450,9 @@ MSTP 检查并选举根桥/端口时所依据的参数顺序与 (R)STP 相同，
 
 ### MSTP 示例 {#mstp-example}
 
-假设需要设计一个拓扑，并按如下方式配置 MSTP：VLAN 10,20 通过一条路径转发，而 VLAN 30,40 通过另一条路径转发，所有其他 VLAN ID 则通过其中一条路径转发。只需设置 MST Instance 并分配端口路径开销即可轻松实现。下面是一个示例网络拓扑，该拓扑需要按 VLAN 组进行负载均衡，并包含 3 个独立区域：
+![Nine bridges in three regions: R1_1, R1_2, R1_3 (region 1), R2_1, R2_2, R2_3 (region 2) and R3_1, R3_2, R3_3 (region 3), with labelled ports ether1 to ether4. Green arrows show the path of VLAN 10 and 20, blue arrows the path of VLAN 30 and 40.](/img/27652a7629c4268f.webp)
 
-![MSTP Example](/img/27652a7629c4268f.webp)
+假设需要设计一个拓扑，并按如下方式配置 MSTP：VLAN 10,20 通过一条路径转发，而 VLAN 30,40 通过另一条路径转发，所有其他 VLAN ID 则通过其中一条路径转发。只需设置 MST Instance 并分配端口路径开销即可轻松实现。下面是一个示例网络拓扑，该拓扑需要按 VLAN 组进行负载均衡，并包含 3 个独立区域：
 
 启用 MSTP 并按 VLAN 组进行负载均衡的网络拓扑
 

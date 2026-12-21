@@ -8,15 +8,11 @@ tags:
   - 'mtu'
   - 'jumbo-frames'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/esxi
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CHR：VMware ESXi 安装"
 ---
 
-按照 [CHR：安装](/docs/getting-started/installation-and-upgrade/install/chr-installation) 中的说明创建虚拟机，使用下载页面中的 VMDK 镜像或 OVA 虚拟设备，并使用本页中的网络适配器和磁盘控制器。
+按照 [CHR：安装](../chr-installation.md) 中的说明创建虚拟机，使用下载页面中的 VMDK 镜像或 OVA 虚拟设备，并使用本页中的网络适配器和磁盘控制器。
 
 ## 支持的网络适配器和磁盘控制器 {#supported-network-adapters-and-disk-controllers}
 
@@ -56,4 +52,4 @@ Flags: X - disabled, R - running, S - slave
  1 R  ether2        1500 00:0C:29:35:37:66 enabled
 ```
 
-更多虚拟化管理程序相关主题请参阅 [CHR：故障排除](/docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting)。
+更多虚拟化管理程序相关主题请参阅 [CHR：故障排除](./troubleshooting.md)。

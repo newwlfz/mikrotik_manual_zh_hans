@@ -2,10 +2,7 @@
 sidebar_key: "cli-reference/interface/vpls"
 title: "vpls"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vpls
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -39,7 +36,7 @@ translation_model: "subq-savant-1.4-free"
 <ArgTableRow arg="pw-type" typ="enum (tagged-ethernet | raw-ethernet | vpls)" unset="1">Pseudowire type (RFC 4447 Section 5.2). By default, `raw-ethernet` is used.</ArgTableRow>
 <ArgTableRow arg="pw-l2mtu" typ="num" unset="1">L2MTU value advertised to a remote peer (RFC 4447 Section 5.2).</ArgTableRow>
 <ArgTableRow arg="pw-control-word" typ="enum (default | enabled | disabled)" unset="1">
-Whether the pseudowire uses the control word (RFC 4623 Section 4), which lets the routers fragment and reassemble frames that do not fit the MPLS MTU. Read more in the [VPLS Control Word](/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word) article.
+Whether the pseudowire uses the control word (RFC 4623 Section 4), which lets the routers fragment and reassemble frames that do not fit the MPLS MTU. Read more in the [VPLS Control Word](../../user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md) article.
 - `default` (default) - LDP-signalled and BGP-signalled VPLS use the control word. Cisco-style VPLS does not.
 - `enabled` - Use the control word.
 - `disabled` - Do not use the control word.

@@ -8,16 +8,12 @@ tags:
   - 'vpn'
   - 'tls'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/sstp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Secure Socket Tunneling Protocol（SSTP）在 TLS 会话中承载 PPP 链路。它使用 TCP 端口 443（即 HTTPS 的端口），因此能通过大多数防火墙、NAT 设备和 Web 代理。当网络阻止其他 VPN 协议时，使用 SSTP。
 
-- 用户及其设置位于 PPP 用户数据库或 RADIUS 服务器中：请参阅 [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)。
+- 用户及其设置位于 PPP 用户数据库或 RADIUS 服务器中：请参阅 [PPP AAA](../authentication-authorization-accounting/ppp-aaa.md)。
 - SSTP 运行在 TCP 之上。在链路质量差时它仍然可靠，但相比使用 UDP 的 VPN 协议，其开销更大。
 - Microsoft Windows 带有 SSTP 客户端。
 
@@ -95,7 +91,7 @@ Flags: D - DYNAMIC; R - RUNNING
 
 ## 使用服务器证书保护隧道 {#secure-the-tunnel-with-a-server-certificate}
 
-有了证书，客户端就可以检查自己是否与正确的服务器通信。服务器需要一张包含其地址或 DNS 名称的证书，客户端需要签发该证书的证书颁发机构（CA）。[证书](/docs/authentication-authorization-accounting/certificates)介绍了如何创建、签发、导出和导入证书。在本示例中，服务器证书的名称为 `sstp-server`，其中包含地址 203.0.113.1。
+有了证书，客户端就可以检查自己是否与正确的服务器通信。服务器需要一张包含其地址或 DNS 名称的证书，客户端需要签发该证书的证书颁发机构（CA）。[证书](../authentication-authorization-accounting/certificates.md)介绍了如何创建、签发、导出和导入证书。在本示例中，服务器证书的名称为 `sstp-server`，其中包含地址 203.0.113.1。
 
 在服务器上设置证书：
 
@@ -154,7 +150,7 @@ Flags: D - DYNAMIC; R - RUNNING
 
 ## 通过隧道桥接以太网 {#bridge-ethernet-over-the-tunnel}
 
-与其他 PPP 隧道一样，SSTP 可以通过 Bridge Control Protocol（BCP）承载以太网帧，从而使两侧网络构成同一个二层网络。请在两侧的 PPP 配置文件中设置 `bridge`：具体步骤请参阅 [L2TP](/docs/virtual-private-networks/l2tp)。
+与其他 PPP 隧道一样，SSTP 可以通过 Bridge Control Protocol（BCP）承载以太网帧，从而使两侧网络构成同一个二层网络。请在两侧的 PPP 配置文件中设置 `bridge`：具体步骤请参阅 [L2TP](./l2tp.md)。
 
 ## 故障排查 {#troubleshoot}
 
@@ -180,7 +176,7 @@ RouterOS 客户端会将连接失败的原因写入日志。在以下输出中�
 
 ## 阅读更多 {#read-more}
 
-- [`/interface/sstp-server/server`](/docs/cli-reference/interface/sstp-server/server), [`/interface/sstp-server`](/docs/cli-reference/interface/sstp-server), [`/interface/sstp-client`](/docs/cli-reference/interface/sstp-client)
-- [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)
-- [Certificates](/docs/authentication-authorization-accounting/certificates)
-- [L2TP](/docs/virtual-private-networks/l2tp)
+- [`/interface/sstp-server/server`](../cli-reference/interface/sstp-server/server.md), [`/interface/sstp-server`](../cli-reference/interface/sstp-server.md), [`/interface/sstp-client`](../cli-reference/interface/sstp-client.md)
+- [PPP AAA](../authentication-authorization-accounting/ppp-aaa.md)
+- [证书](../authentication-authorization-accounting/certificates.md)
+- [L2TP](./l2tp.md)

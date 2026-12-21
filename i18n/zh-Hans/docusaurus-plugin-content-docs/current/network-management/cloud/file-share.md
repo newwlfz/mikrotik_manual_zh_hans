@@ -8,11 +8,7 @@ tags:
   - 'https'
   - 'cloud'
 source: https://manual.mikrotik.com/docs/network-management/cloud/file-share
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "文件共享"
 ---
 
@@ -95,7 +91,7 @@ Flags: I - INVALID
 
 路由器会请求中继服务器测试能否从互联网直接访问路由器。当无法直接访问时（例如在 NAT 后面），路由器会保持与中继的连接处于打开状态，并且该名称会解析到中继。中继会将访问者的加密连接转发到路由器，而路由器不会在其自身地址上监听 TCP 端口 443。当另一个服务（例如 `www-ssl`（通过 HTTPS 的 WebFig））已在使用路由器上的 TCP 端口 443 时，File Share 也会使用中继。`/ip/cloud/back-to-home-file/settings` 中的 `relay-ipv4-status` 和 `relay-ipv6-status` 会显示与中继的连接。
 
-[Back To Home](/docs/network-management/cloud/back-to-home) 用户若拥有 `file-access`，则使用同一服务。添加此类用户也会让路由器申请证书。
+[Back To Home](./back-to-home.md) 用户若拥有 `file-access`，则使用同一服务。添加此类用户也会让路由器申请证书。
 
 ### 路由器上的变化 {#what-changes-on-the-router}
 
@@ -103,4 +99,4 @@ Flags: I - INVALID
 - 证书以 `fileshare-<serial>.routingthecloud.net` 的名称存储在 `/certificate` 中。它由 ACME 客户端管理，续期由路由器调度；`certificate,info` 日志会显示证书的创建时间、导入时间以及下次更新的到期时间。
 - 删除最后一个共享后，`/ip/cloud/back-to-home-file/settings` 中的 `enabled` 为 `no`，但 `dns-name` 仍保留在设置中。
 
-有关所有属性的说明，请参阅 CLI 参考中的 [`/ip/cloud/back-to-home-file`](/docs/cli-reference/ip/cloud/back-to-home-file) 和 [`/ip/cloud/back-to-home-file/settings`](/docs/cli-reference/ip/cloud/back-to-home-file/settings)。
+有关所有属性的说明，请参阅 CLI 参考中的 [`/ip/cloud/back-to-home-file`](../../cli-reference/ip/cloud/back-to-home-file.md) 和 [`/ip/cloud/back-to-home-file/settings`](../../cli-reference/ip/cloud/back-to-home-file/settings.md)。

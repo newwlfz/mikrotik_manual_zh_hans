@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/watchdog"
 sidebar_position: 37
 title: "watchdog"
 source: https://manual.mikrotik.com/docs/cli-reference/system/watchdog
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T22:50:21.756Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## system/watchdog 
 **类型：** 设置目录
 
-当系统停止响应（软件 Watchdog 定时器）时，或当某个 IP 地址不再回复 Ping 请求（Ping Watchdog）时，重新启动路由器，并在软件故障后生成支持输出文件。详情请参阅 [Watchdog](/docs/cli-reference/system/watchdog)。
+当系统停止响应（软件 Watchdog 定时器）时，或当某个 IP 地址不再回复 Ping 请求（Ping Watchdog）时，重新启动路由器，并在软件故障后生成支持输出文件。详情请参阅 [Watchdog](./watchdog.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="watch-address" typ="alt { ip: ipAddr

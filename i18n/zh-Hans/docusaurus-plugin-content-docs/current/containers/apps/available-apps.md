@@ -4,19 +4,15 @@ sidebar_position: 1
 title: "可用应用列表"
 description: "RouterOS 应用目录中 Container 应用的参考列表，包含各应用的简要说明及其支持的 CPU 架构。"
 source: https://manual.mikrotik.com/docs/containers/apps/available-apps
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "可用应用列表"
 ---
 
-本页列出 RouterOS [Apps](/docs/containers/apps) 目录中的应用。路由器只显示支持其 CPU 架构的应用，因此某些设备上 `/app` 中的列表会更短。设备的架构在 `/system/resource` 中以 `architecture-name` 显示。要在路由器上查看该目录，请运行 `/app/print`。
+本页列出 RouterOS [应用](../apps.md) 目录中的应用。路由器只显示支持其 CPU 架构的应用，因此某些设备上 `/app` 中的列表会更短。设备的架构在 `/system/resource` 中以 `architecture-name` 显示。要在路由器上查看该目录，请运行 `/app/print`。
 
 | 应用 | 说明 | 架构 |
 | --- | --- | --- |
-| homeassistant-thread | 适用于 hAP be³ Media 的 Home Assistant，支持 Matter 和 Thread。原名 `ha-otbr-matter`。请参阅 [Pair Claire with Home Assistant](/docs/containers/user-guides/claire-homeassistant)。 | arm64, x86 |
+| homeassistant-thread | 适用于 hAP be³ Media 的 Home Assistant，支持 Matter 和 Thread。原名 `ha-otbr-matter`。请参阅 [在 hAP be³ Media 上将 Claire 与 Home Assistant 配对](../user-guides/claire-homeassistant.md)。 | arm64, x86 |
 | backrest | 基于 Web 的备份解决方案，支持本地和云存储后端 | arm, arm64, x86 |
 | birdnet-go | 实时 BirdNET 声景分析器 | arm64, x86 |
 | caddy | Caddy 2 是一款功能强大、面向企业、开源的 Web 服务器，使用 Go 编写，支持自动 HTTPS。 | arm, arm64, x86 |

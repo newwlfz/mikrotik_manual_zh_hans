@@ -8,21 +8,17 @@ tags:
   - 'packet-scheduling'
   - 'traffic-shaping'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-size
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "队列大小"
 ---
 
 队列的最大允许大小可以指定为最大内存限制，但许多算法将其简化为最大数据包数量，因此实际占用的内存会随数据包大小而变化。
 
-队列长度是[队列类型](/docs/firewall-and-quality-of-service/queues/queue-types)的一个属性。`pfifo`、`mq-pfifo` 和 `red` 类型按数据包计数（`pfifo-limit`、`mq-pfifo-limit`、`red-limit`）。`bfifo` 和 `pcq` 类型按字节计数（`bfifo-limit`、`pcq-limit`）。`pfifo-limit` 和 `pcq-limit` 的最小值为 1，`bfifo-limit` 的最小值为 1000。
+队列长度是[队列类型](./queue-types.md)的一个属性。`pfifo`、`mq-pfifo` 和 `red` 类型按数据包计数（`pfifo-limit`、`mq-pfifo-limit`、`red-limit`）。`bfifo` 和 `pcq` 类型按字节计数（`bfifo-limit`、`pcq-limit`）。`pfifo-limit` 和 `pcq-limit` 的最小值为 1，`bfifo-limit` 的最小值为 1000。
 
 本页其余部分以按数据包计数的队列为例，说明队列长度的效果。
 
-CAKE 有所不同：它通过 CAKE 队列类型上的 [`cake-memlimit`](/docs/firewall-and-quality-of-service/queues/queue-types/cake#memory-limit) 控制内存占用，而不是通过本页介绍的数据包计数形式的队列长度设置。
+CAKE 有所不同：它通过 CAKE 队列类型上的 [`cake-memlimit`](./queue-types/cake.md#memory-limit) 控制内存占用，而不是通过本页介绍的数据包计数形式的队列长度设置。
 
 ## 示例 {#example}
 
@@ -34,7 +30,7 @@ CAKE 有所不同：它通过 CAKE 队列类型上的 [`cake-memlimit`](/docs/fi
 
 共有 **25 个步骤**，在此时间范围内共有 **1610 个传入数据包**。
 
-### 100% 流量整形器 {#100-shaper}
+### 100% 整形器 {#100-shaper}
 
 当每个超出允许限制的数据包都被立即丢弃时，队列即为 100% 整形器。这样，所有未被丢弃的数据包都将无延迟地发送出去。
 

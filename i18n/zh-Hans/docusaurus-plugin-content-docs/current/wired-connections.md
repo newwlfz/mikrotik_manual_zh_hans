@@ -7,11 +7,7 @@ tags:
   - 'wired-connections'
   - 'interface'
 source: https://manual.mikrotik.com/docs/wired-connections
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "有线连接"
 ---
 

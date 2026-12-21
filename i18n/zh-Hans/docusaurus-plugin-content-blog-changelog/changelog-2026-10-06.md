@@ -3,15 +3,11 @@ title: "文档更新 - 2026 年 10 月 6 日"
 date: 2026-10-06T00:00:00.000Z
 slug: /changelog-2026-10-06
 source: https://manual.mikrotik.com/changelog/changelog-2026-10-06
-captured_at: '2026-12-21T07:33:54.770Z'
+captured_at: '2026-12-21T10:05:12.864Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 10 月 6 日"
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 2026 年 10 月 6 日的文档变更摘要。
@@ -60,7 +56,7 @@ translation_source: "llm"
 
 - **[LTE/5G](/docs/mobile-networking/lte-5g)**：新增“Multi APN”章节：使用 `show-capabilities` 检查 `max-apn-count`，为每个额外 APN 连接通过 `master=` 创建从属 LTE 接口，并且接口的 `apn-profiles` 参数已重命名为 `apn-profile`（单 APN 配置仍接受旧名称）。
 
-## 防火墙和 QoS {#firewall--qos}
+## 防火墙与 QoS {#firewall--qos}
 
 - **[Packet Flow](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)**：数据包流程图已更新。
 

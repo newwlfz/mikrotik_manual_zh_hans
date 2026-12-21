@@ -10,11 +10,7 @@ tags:
   - 'radius'
   - 'user-manager'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-enterprise-and-mac-authentication
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "企业 Wi-Fi 和 MAC 认证（使用 User Manager）"
 ---
 
@@ -22,14 +18,14 @@ sidebar_label: "企业 Wi-Fi 和 MAC 认证（使用 User Manager）"
 
 使用一个共享的 Wi-Fi 密码时，离职员工仍然知道该密码。使用 WPA2/WPA3-Enterprise 时，每个人使用自己的用户名和密码登录，由 User Manager 进行验证。无法以此方式登录的设备（例如打印机和传感器）则使用密码连接到单独的 SSID，且只有 MAC 地址在列表中的设备才被允许接入。
 
-本文介绍如何在 CAPsMAN 网络上同时配置这两种方式，并将 CAPsMAN 路由器上的 [User Manager](/docs/authentication-authorization-accounting/user-manager) 作为 RADIUS 服务器：
+本文介绍如何在 CAPsMAN 网络上同时配置这两种方式，并将 CAPsMAN 路由器上的 [用户管理器](../../authentication-authorization-accounting/user-manager.md) 作为 RADIUS 服务器：
 
 - `Staff` SSID，使用 WPA2/WPA3-Enterprise，用户为 `mario` 和 `normie`；
 - `IoT` SSID，使用密码和 MAC 地址认证。
 
 ## 开始之前 {#before-you-begin}
 
-- 接入点是 CAPsMAN 路由器的 CAP，设置方法如[在接入点之间引导客户端](/docs/wireless/wifi/configuring-steering)中所述。本指南使用该指南中的信道配置文件 `ch-5g` 和 `ch-2g` 以及引导配置文件 `steer-office`，并替换其中的配置规则。
+- 接入点是 CAPsMAN 路由器的 CAP，设置方法如[在接入点之间引导客户端](./configuring-steering.md)中所述。本指南使用该指南中的信道配置文件 `ch-5g` 和 `ch-2g` 以及引导配置文件 `steer-office`，并替换其中的配置规则。
 - CAPsMAN 路由器的地址为 `192.168.99.1`，且已安装 `user-manager` 软件包。
 
 当接入点为 CAP 时，CAPsMAN 路由器会为所有接入点发送 RADIUS 请求。接入点无需进行 RADIUS 配置，User Manager 只需将 CAPsMAN 路由器作为其客户端。
@@ -117,20 +113,20 @@ add action=create-dynamic-enabled supported-bands=2ghz-n \
 provision [find]
 ```
 
-各设置的作用：
+这些设置的作用：
 
 - `wpa2-eap,wpa3-eap` 使 `Staff` 成为企业级 SSID。客户端使用用户名和密码登录，由 User Manager 进行验证。
 - `username-format=aaaaaaaaaaaa` 将客户端的 MAC 地址以 12 位小写十六进制数字的形式发送，例如 `48a98ae02ca8`。默认格式为 `AA:AA:AA:AA:AA:AA`。User Manager 中的设备用户必须使用相同的格式。
 - `action=query-radius` 就 `IoT` 的每个客户端向 RADIUS 发起查询。MAC 地址不在 User Manager 中的客户端即使口令正确也无法连接。手机和笔记本电脑通常会为每个网络使用私有 MAC 地址；列表中的设备必须使用其自身的地址。
 - `slave-name-format=%m-iot` 以同一射频上 `Staff` 接口的名称为基础命名 `IoT` 接口，例如 `ap-meeting-5g-iot`。
-- `IoT` 客户端与 `Staff` 客户端位于同一 LAN 中。要将它们放入各自的网络，请使用 VLAN，方法参见 [使用 CAPsMAN 的办公室 Wi-Fi](/docs/wireless/wifi/capsman/office-network)。
-- `Staff` 没有引导配置文件。接入点不会为使用 EAP 的 SSID 构建邻居组；参见 [引导 CLI 参考](/docs/cli-reference/interface/wifi/steering)。
+- `IoT` 客户端与 `Staff` 客户端位于同一 LAN 中。要将它们放入各自的网络，请使用 VLAN，方法参见 [使用 CAPsMAN 的办公室 Wi-Fi](./capsman/office-network.md)。
+- `Staff` 没有引导配置文件。接入点不会为使用 EAP 的 SSID 构建邻居组；参见 [引导 CLI 参考](../../cli-reference/interface/wifi/steering.md)。
 
-`username-format` 的格式字符在 [AAA CLI 参考](/docs/cli-reference/interface/wifi/aaa)中说明。
+`username-format` 的格式字符在 [AAA CLI 参考](../../cli-reference/interface/wifi/aaa.md)中说明。
 
 ## 连接客户端 {#connect-a-client}
 
-将 `office-ca.crt` 从路由器的文件中复制到客户端，并将其安装为 Wi-Fi 的证书颁发机构。然后选择 `Staff`，输入用户名和密码。设备询问时，选择使用 MSCHAPv2 的 PEAP、CA 证书 `office-ca` 和域 `radius.office.lan`。没有该 CA 证书的设备会显示由 `office-ca` 签发的服务器证书 `radius.office.lan`，并询问是否信任它。Windows、Android 和 iOS 的说明见[使用 User Manager 的企业无线安全](/docs/wireless/user-guides/enterprise-wireless-security-user)。
+将 `office-ca.crt` 从路由器的文件中复制到客户端，并将其安装为 Wi-Fi 的证书颁发机构。然后选择 `Staff`，输入用户名和密码。设备询问时，选择使用 MSCHAPv2 的 PEAP、CA 证书 `office-ca` 和域 `radius.office.lan`。没有该 CA 证书的设备会显示由 `office-ca` 签发的服务器证书 `radius.office.lan`，并询问是否信任它。Windows、Android 和 iOS 的说明见[使用 User Manager 的企业无线安全](../user-guides/enterprise-wireless-security-user.md)。
 
 ## 检查是否正常工作 {#check-that-it-works}
 

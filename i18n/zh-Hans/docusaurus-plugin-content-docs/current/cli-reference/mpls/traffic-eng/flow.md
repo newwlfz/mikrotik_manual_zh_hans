@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/mpls/traffic-eng/flow"
 sidebar_position: 1
 title: "flow"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/flow
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T14:18:08.401Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-起始于、途经或终止于路由器的 RSVP-TE 会话。请参阅[流量工程](/docs/user-guides/routing-and-networking-protocols)。
+起始于、途经或终止于路由器的 RSVP-TE 会话。请参阅[流量工程](../../../user-guides/routing-and-networking-protocols.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="N" typ="ingress">The router is the head end of the session.</ArgTableRow>

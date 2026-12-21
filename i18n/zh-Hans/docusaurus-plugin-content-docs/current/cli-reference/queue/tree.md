@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/queue/tree"
 title: "tree"
 source: https://manual.mikrotik.com/docs/cli-reference/queue/tree
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T15:16:45.498Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## queue/tree 
 **类型：** 目录
 
-队列树：对按数据包标记选择的单向流量进行速率限制，可作用于接口或全局。请参阅[队列树](/docs/firewall-and-quality-of-service/queues/queue-tree)指南。
+队列树：对按数据包标记选择的单向流量进行速率限制，可作用于接口或全局。请参阅[队列树](../../firewall-and-quality-of-service/queues/queue-tree.md)指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The queue is disabled.</ArgTableRow>
@@ -26,14 +22,14 @@ translation_source: "llm"
 <ArgTableRow arg="parent" typ="enum (global) { global:0xfffff4 }" mandatory="1">Where the queue is attached: an interface, `global`, or another queue tree entry.</ArgTableRow>
 <ArgTableRow arg="packet-mark" typ="multi { array-id, packet-mark: enum
  }">Packet mark that the queue takes. `no-mark` takes the packets that have no packet mark. Leave it empty on a queue that has child queues. Default: empty.</ArgTableRow>
-<ArgTableRow arg="limit-at" typ="num">Rate that the queue gets when the queues of the same parent together ask for more than the parent allows. See [HTB](/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket). Default: `0`. The value is in bits per second; the suffixes `k` and `M` are accepted.</ArgTableRow>
+<ArgTableRow arg="limit-at" typ="num">Rate that the queue gets when the queues of the same parent together ask for more than the parent allows. See [HTB](../../firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md). Default: `0`. The value is in bits per second; the suffixes `k` and `M` are accepted.</ArgTableRow>
 <ArgTableRow arg="queue" typ="enum">Queue type. Default: `default-small`.</ArgTableRow>
 <ArgTableRow arg="priority" typ="num">Priority of a child queue, from `1` (highest) to `8` (lowest). Default: `8`.</ArgTableRow>
 <ArgTableRow arg="max-limit" typ="num">Highest rate that the queue allows. `0` means no limit. Default: `0`. The value is in bits per second; the suffixes `k` and `M` are accepted.</ArgTableRow>
-<ArgTableRow arg="burst-limit" typ="num">Highest rate that the queue allows while burst is active. See [Queue Burst](/docs/firewall-and-quality-of-service/queues/queue-burst). Default: `0`. The value is in bits per second; the suffixes `k` and `M` are accepted.</ArgTableRow>
+<ArgTableRow arg="burst-limit" typ="num">Highest rate that the queue allows while burst is active. See [队列突发](../../firewall-and-quality-of-service/queues/queue-burst.md). Default: `0`. The value is in bits per second; the suffixes `k` and `M` are accepted.</ArgTableRow>
 <ArgTableRow arg="burst-threshold" typ="num">Average rate up to which burst is allowed. Default: `0`. The value is in bits per second; the suffixes `k` and `M` are accepted.</ArgTableRow>
 <ArgTableRow arg="burst-time" typ="time">Time over which the average rate for burst is calculated. Default: `0s`.</ArgTableRow>
-<ArgTableRow arg="bucket-size" typ="num">Size of the HTB token bucket as a multiple of `max-limit`. See [HTB](/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket). Default: `0.1`.</ArgTableRow>
+<ArgTableRow arg="bucket-size" typ="num">Size of the HTB token bucket as a multiple of `max-limit`. See [HTB](../../firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md). Default: `0.1`.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

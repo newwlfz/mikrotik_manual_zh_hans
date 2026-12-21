@@ -7,11 +7,7 @@ tags:
   - 'ddns'
   - 'ntp'
 source: https://manual.mikrotik.com/docs/network-management/cloud
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "云"
 ---
 
@@ -23,11 +19,11 @@ MikroTik 为 RouterOS 设备提供免费的云服务。这些服务可为路由�
 | :-- | :-- | :-- | :-- |
 | DDNS | `/ip/cloud` | 否 | 获取一个随路由器公网 IP 地址变化的 DNS 名称。 |
 | 时间更新 | `/ip/cloud`、`/system/clock` | 是 | 在路由器启动时设置时钟和时区。 |
-| [云备份](/docs/network-management/cloud/cloud-backup) | `/system/backup/cloud` | 否 | 在 MikroTik 服务器上存储加密备份。 |
-| [Back To Home](/docs/network-management/cloud/back-to-home) | `/ip/cloud` | 否 | 通过手机或计算机上的 WireGuard VPN 访问家庭网络。 |
-| [文件共享](/docs/network-management/cloud/file-share) | `/ip/cloud/back-to-home-file` | 否 | 通过 HTTPS 链接共享路由器存储中的文件。 |
+| [云备份](./cloud/cloud-backup.md) | `/system/backup/cloud` | 否 | 在 MikroTik 服务器上存储加密备份。 |
+| [Back To Home](./cloud/back-to-home.md) | `/ip/cloud` | 否 | 通过手机或计算机上的 WireGuard VPN 访问家庭网络。 |
+| [文件共享](./cloud/file-share.md) | `/ip/cloud/back-to-home-file` | 否 | 通过 HTTPS 链接共享路由器存储中的文件。 |
 
-[与 MikroTik 云服务通信](/docs/network-management/cloud/communication-mikrotik-cloud-servers)列出了 RouterOS 到 MikroTik 服务器的所有连接，以及如何逐一关闭它们。
+[与 MikroTik 云服务通信](./cloud/communication-mikrotik-cloud-servers.md)列出了 RouterOS 到 MikroTik 服务器的所有连接，以及如何逐一关闭它们。
 
 :::info
 云服务适用于 MikroTik 设备，以及拥有付费永久许可证的 Cloud Hosted Router (CHR)。在 x86 平台的 RouterOS 中不提供这些服务。
@@ -57,7 +53,7 @@ MikroTik 为 RouterOS 设备提供免费的云服务。这些服务可为路由�
 /ip/cloud/force-update
 ```
 
-该名称仅使路由器更易于查找。它不会开放任何访问：默认防火墙会丢弃来自互联网的连接。如需远程访问路由器，请使用 [Back To Home](/docs/network-management/cloud/back-to-home)，或[通过 VPN 开放远程访问](/docs/getting-started/securing-your-router#remote-access-from-the-internet-advanced)。也可为该名称获取 [Let's Encrypt 证书](/docs/authentication-authorization-accounting/certificates#lets-encrypt-certificate)。
+该名称仅使路由器更易于查找。它不会开放任何访问：默认防火墙会丢弃来自互联网的连接。如需远程访问路由器，请使用 [Back To Home](./cloud/back-to-home.md)，或[通过 VPN 开放远程访问](../getting-started/securing-your-router.md#remote-access-from-the-internet-advanced)。也可为该名称获取 [Let's Encrypt 证书](../authentication-authorization-accounting/certificates.md#lets-encrypt-certificate)。
 
 要让该名称解析为路由器自身的地址而非公网地址，例如在您的网络内通过名称访问路由器：
 
@@ -75,7 +71,7 @@ MikroTik 为 RouterOS 设备提供免费的云服务。这些服务可为路由�
 
 ## 时间更新 {#time-update}
 
-路由器启动时，会从云服务器设置时钟和时区，除非已启用 [NTP 客户端](/docs/system-information-and-utilities/ntp)。此功能不需要 DDNS。云时间为近似值：如需准确的时钟，请使用 NTP 客户端。
+路由器启动时，会从云服务器设置时钟和时区，除非已启用 [NTP 客户端](../system-information-and-utilities/ntp.md)。此功能不需要 DDNS。云时间为近似值：如需准确的时钟，请使用 NTP 客户端。
 
 要阻止路由器向云服务器请求时间和时区：
 
@@ -113,4 +109,4 @@ MikroTik 为 RouterOS 设备提供免费的云服务。这些服务可为路由�
 
 - 对于 `time-zone-autodetect`，云服务器会查询路由器公网 IP 地址的位置，路由器随后应用该时区，包括夏令时。
 
-有关所有属性，请参阅 CLI 参考中的 [`/ip/cloud`](/docs/network-management/cloud) 和 [`/ip/cloud/advanced`](/docs/cli-reference/ip/cloud/advanced)。
+有关所有属性，请参阅 CLI 参考中的 [`/ip/cloud`](./cloud.md) 和 [`/ip/cloud/advanced`](../cli-reference/ip/cloud/advanced.md)。

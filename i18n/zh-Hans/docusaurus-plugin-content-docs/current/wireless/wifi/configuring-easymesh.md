@@ -10,11 +10,7 @@ tags:
   - 'controller'
   - 'agent'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-easymesh
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "配置 EasyMesh"
 ---
 
@@ -28,9 +24,9 @@ sidebar_label: "配置 EasyMesh"
 - 尚未实现 DPP（Wi-Fi Easy Connect）入网。要使代理入网，请使用 WPS 按钮，或通过以太网连接代理。
 :::
 
-EasyMesh 是 Wi-Fi 联盟的一项标准，用于将来自不同厂商的 Wi-Fi AP 和无线扩展器作为单一协调网络进行管理。控制器将前传（客户端 SSID）和回传（代理 SSID）设置分发给受管 AP（代理），这些 AP 通过二层将其前传接口桥接到无线或以太网回传接口，并在转发客户端流量期间保留客户端 MAC 地址。最终结果是在单一控制器下形成一个二层网络。有关所有设置，请参阅 [EasyMesh CLI 参考](/docs/cli-reference/interface/wifi/easymesh)。
+EasyMesh 是 Wi-Fi 联盟的一项标准，用于将来自不同厂商的 Wi-Fi AP 和无线扩展器作为单一协调网络进行管理。控制器将前传（客户端 SSID）和回传（代理 SSID）设置分发给受管 AP（代理），这些 AP 通过二层将其前传接口桥接到无线或以太网回传接口，并在转发客户端流量期间保留客户端 MAC 地址。最终结果是在单一控制器下形成一个二层网络。有关所有设置，请参阅 [EasyMesh CLI 参考](../../cli-reference/interface/wifi/easymesh.md)。
 
-[CAPsMAN](/docs/wireless/wifi/capsman) 为 MikroTik 设备提供类似的集中管理，但主要面向通过以太网连接到网络的接入点。它不提供标准化的无线回传和 WPS 入网。EasyMesh 认证允许控制器管理来自不同厂商的经认证代理。互操作性仍取决于设备，因此请在部署前测试控制器和代理的组合。
+[CAPsMAN](./capsman.md) 为 MikroTik 设备提供类似的集中管理，但主要面向通过以太网连接到网络的接入点。它不提供标准化的无线回传和 WPS 入网。EasyMesh 认证允许控制器管理来自不同厂商的经认证代理。互操作性仍取决于设备，因此请在部署前测试控制器和代理的组合。
 
 ## 拓扑 {#topology}
 
@@ -109,7 +105,7 @@ set [find default-name=wifi1] configuration.manager=easymesh
 set [find default-name=wifi2] configuration.manager=easymesh
 ```
 
-按照[配置独立接入点](/docs/wireless/wifi/configuring-standalone-access-point)中所述，配置网桥和管理 IP 地址。网桥必须包含用于有线回传的以太网端口。
+按照[配置独立接入点](./configuring-standalone-access-point.md)中所述，配置网桥和管理 IP 地址。网桥必须包含用于有线回传的以太网端口。
 
 ### Enable the agent
 

@@ -8,18 +8,14 @@ tags:
   - 'link-aggregation'
   - 'arp-monitoring'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/bonding
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "绑定"
 ---
 
 bonding 将多个类以太网接口合并为一个虚拟接口。流量会分散到各条链路上，当某条链路发生故障时，其余链路会承载流量。
 
 :::warning
-bonding 接口本身并不具有更高的链路速率。它会将流量均衡到各条链路上，因此在大多数模式下，单个连接的速度不会超过单条链路。详情请参阅 [LAG 接口和负载均衡](/docs/bridging-and-switching/user-guides/layer2-misconfiguration)。
+bonding 接口本身并不具有更高的链路速率。它会将流量均衡到各条链路上，因此在大多数模式下，单个连接的速度不会超过单条链路。详情请参阅 [LAG 接口和负载均衡](../bridging-and-switching/user-guides/layer2-misconfiguration.md)。
 :::
 
 ## 在两台路由器之间绑定两条链路 {#join-two-links-between-two-routers}
@@ -178,11 +174,11 @@ Flags: A - active, P - partner
 - 仅 `802.3ad`、`balance-xor` 和 `active-backup` 模式使用硬件卸载。其他模式使用 CPU。
 - 配备 Marvell Prestera 交换芯片的设备始终使用第 2、3、4 层字段计算发送哈希。88E6393X、88E6191X 和 88E6190 芯片仅使用第 2 层。使用硬件卸载时，更改 `transmit-hash-policy` 不会生效。
 
-请参阅 [Marvell Prestera 交换芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)，其中还包含结合使用 VLAN 和绑定接口的示例。
+请参阅 [Marvell Prestera 交换芯片功能](../bridging-and-switching/marvell-prestera-switch-chip-features.md)，其中还包含结合使用 VLAN 和绑定接口的示例。
 
 ## 阅读更多 {#read-more}
 
-- [`/interface/bonding`](/docs/high-availability-solutions/bonding)
-- [Bonding Examples](/docs/high-availability-solutions/user-guides/bonding-examples)
-- [Multi-chassis Link Aggregation Group](/docs/high-availability-solutions/multi-chassis-link-aggregation-group)
-- [Layer 2 misconfiguration](/docs/bridging-and-switching/user-guides/layer2-misconfiguration)
+- [`/interface/bonding`](./bonding.md)
+- [链路聚合示例](./user-guides/bonding-examples.md)
+- [多机箱链路聚合组](./multi-chassis-link-aggregation-group.md)
+- [Layer 2 misconfiguration](../bridging-and-switching/user-guides/layer2-misconfiguration.md)

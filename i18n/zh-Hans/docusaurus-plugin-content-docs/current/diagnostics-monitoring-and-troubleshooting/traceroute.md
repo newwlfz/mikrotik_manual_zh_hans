@@ -6,14 +6,10 @@ description: "RouterOS traceroute 工具：列出通往主机的路径上的路�
 tags:
   - 'traceroute'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
-Traceroute 列出数据包在前往远程主机途中经过的路由器，并显示每个路由器响应的探测次数和响应时间。使用该工具可查找连接故障或变慢的位置，包括自身网络、ISP 网关或更远处。若仅需测试单台主机是否响应，使用 [ping](/docs/diagnostics-monitoring-and-troubleshooting/ping)。
+Traceroute 列出数据包在前往远程主机途中经过的路由器，并显示每个路由器响应的探测次数和响应时间。使用该工具可查找连接故障或变慢的位置，包括自身网络、ISP 网关或更远处。若仅需测试单台主机是否响应，使用 [ping](./ping.md)。
 
 Traceroute 利用 IP 头中的生存时间（TTL）字段防止路由环路：每个路由器转发数据包时，都将数据包的 TTL 减 1；当 TTL 归零时，路由器丢弃该数据包，并向发送方返回 ICMP time exceeded 消息。Traceroute 以 TTL 1 发送第一个探测，因此路径上的第一个路由器会响应；下一个探测的 TTL 为 2，可到达第二个路由器，依此类推，直至探测到达目的地，由目的地直接响应探测。
 
@@ -46,7 +42,7 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV
 
 ## 显示主机名 {#show-host-names}
 
-使用 `use-dns=yes` 时，traceroute 显示每一跳的主机名，而不是其地址。路由器通过其自身的 [DNS 解析器](/docs/network-management/dns) 发送反向 DNS 查询来查找名称，因此没有反向 DNS 记录的跳仍保留其地址。目标也可以是主机名：
+使用 `use-dns=yes` 时，traceroute 显示每一跳的主机名，而不是其地址。路由器通过其自身的 [DNS 解析器](../network-management/dns.md) 发送反向 DNS 查询来查找名称，因此没有反向 DNS 记录的跳仍保留其地址。目标也可以是主机名：
 
 ```ros
 /tool/traceroute server.example.com count=3 use-dns=yes
@@ -83,7 +79,7 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV
 
 第一台路由器有响应，但其后无任何响应。问题位于最后一个有响应的跳点之后：链路中断、缺少路由、缺少返回您地址的路由（例如，跟踪时将 `src-address` 设置为远程网络不回程路由的 LAN 地址），或防火墙丢弃数据包且不回复。检查路由器 203.0.113.1：查看其到目的地的路由及其到下一跳的链路。未设置 `max-hops` 时，跟踪会持续显示超时，直至 30 跳为止。
 
-当路径中每台路由器均有响应，但目的地本身丢弃 ICMP echo 请求时，也会出现相同输出：最后一个路由器之后的行均为空。对目的地执行 [Ping](/docs/diagnostics-monitoring-and-troubleshooting/ping)，或在其位于直连子网时使用 [ARP ping](/docs/diagnostics-monitoring-and-troubleshooting/ping#find-a-host-that-does-not-answer-ping)。
+当路径中每台路由器均有响应，但目的地本身丢弃 ICMP echo 请求时，也会出现相同输出：最后一个路由器之后的行均为空。对目的地执行 [Ping](./ping.md)，或在其位于直连子网时使用 [ARP ping](./ping.md#find-a-host-that-does-not-answer-ping)。
 
 ### 路由器拒绝流量 {#a-router-rejects-the-traffic}
 
@@ -99,7 +95,7 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV, STATUS
 2               0%       0  0ms
 ```
 
-路由器 203.0.113.1 对第二个探测返回错误响应，而不是转发数据包，跟踪至此结束；其后的空行表示探测未到达的跳数。`host unreachable from 203.0.113.1` 表示路由器无法将数据包投递到主机；防火墙规则以 `reject-with=icmp-host-unreachable` 拒绝数据包时返回相同响应。`network unreachable from 203.0.113.1` 表示路由器没有到目标网络的路由，或防火墙规则以默认 `reject` 动作拒绝数据包。`packet filtered from 203.0.113.1` 表示路由器上的防火墙以“管理禁止”方式拒绝数据包（`reject-with=icmp-admin-prohibited`）；[ping](/docs/diagnostics-monitoring-and-troubleshooting/ping) 显示相同响应 `admin prohibited`。
+路由器 203.0.113.1 对第二个探测返回错误响应，而不是转发数据包，跟踪至此结束；其后的空行表示探测未到达的跳数。`host unreachable from 203.0.113.1` 表示路由器无法将数据包投递到主机；防火墙规则以 `reject-with=icmp-host-unreachable` 拒绝数据包时返回相同响应。`network unreachable from 203.0.113.1` 表示路由器没有到目标网络的路由，或防火墙规则以默认 `reject` 动作拒绝数据包。`packet filtered from 203.0.113.1` 表示路由器上的防火墙以“管理禁止”方式拒绝数据包（`reject-with=icmp-admin-prohibited`）；[ping](./ping.md) 显示相同响应 `admin prohibited`。
 
 ### 同一路由器重复出现 {#the-same-routers-repeat}
 
@@ -120,7 +116,7 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV
 7  203.0.113.6  0%       1  0.8ms  0.8  0.8   0.8          0
 ```
 
-两台路由器交替转发，形成路由环路。每台路由器都将目标路由指向另一台路由器，数据包来回转发，直至 TTL 耗尽。检查两台路由器上到目标的路由。向目标执行 [ping](/docs/diagnostics-monitoring-and-troubleshooting/ping) 时，返回其中一台路由器发出的 `TTL exceeded`，而不是回复。
+两台路由器交替转发，形成路由环路。每台路由器都将目标路由指向另一台路由器，数据包来回转发，直至 TTL 耗尽。检查两台路由器上到目标的路由。向目标执行 [ping](./ping.md) 时，返回其中一台路由器发出的 `TTL exceeded`，而不是回复。
 
 路由器 203.0.113.1 从 203.0.113.6 接收环路数据包的接口，与接收你的探测的接口不同，但每次都从自身地址向你返回响应。
 
@@ -161,11 +157,11 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV, STATUS
 3               0%       0  0ms
 ```
 
-路由器 203.0.113.6 的链路 MTU 较小。查找路径的 MTU，请参阅 ping 页面中的 [查找路径 MTU](/docs/diagnostics-monitoring-and-troubleshooting/ping#find-the-path-mtu)。
+路由器 203.0.113.6 的链路 MTU 较小。查找路径的 MTU，请参阅 ping 页面中的 [查找路径 MTU](./ping.md#find-the-path-mtu)。
 
 ## 从 VRF 或指定源地址跟踪 {#trace-from-a-vrf-or-a-specific-source}
 
-默认情况下，Traceroute 通过主路由表，从出口接口的地址发送探测包。在运营商路由器上，客户网络通常位于 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 中；`vrf` 可跟踪客户流量的路径：
+默认情况下，Traceroute 通过主路由表，从出口接口的地址发送探测包。在运营商路由器上，客户网络通常位于 [VRF](../user-guides/routing-and-networking-protocols/vrf.md) 中；`vrf` 可跟踪客户流量的路径：
 
 ```ros
 /tool/traceroute 198.51.100.10 vrf=customer1
@@ -173,7 +169,7 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV, STATUS
 
 `vrf` 仅接受 VRF。为策略路由创建的路由表不是 VRF，该命令会拒绝该路由表。
 
-若要跟踪特定网络流量所看到的路径，例如从 LAN 地址而非 WAN 地址发送，请设置探测包的源地址。与源地址匹配的[路由规则](/docs/user-guides/routing-and-networking-protocols/policy-routing)同样适用于探测包，因此 `src-address` 也可跟踪策略路由表的路径：
+若要跟踪特定网络流量所看到的路径，例如从 LAN 地址而非 WAN 地址发送，请设置探测包的源地址。与源地址匹配的[路由规则](../user-guides/routing-and-networking-protocols/policy-routing.md)同样适用于探测包，因此 `src-address` 也可跟踪策略路由表的路径：
 
 ```ros
 /tool/traceroute 198.51.100.10 src-address=192.168.88.1
@@ -192,6 +188,6 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV, STATUS
 
 ### WinBox 和 WebFig 中的主机名 {#host-names-in-winbox-and-webfig}
 
-在 WinBox 的 Tools > Traceroute 或 WebFig 中输入主机名时，路由器会使用其自身的 [DNS 解析器](/docs/network-management/dns) 解析该名称。旧版 WinBox 3 客户端则在其运行的计算机上解析该名称。
+在 WinBox 的 Tools > Traceroute 或 WebFig 中输入主机名时，路由器会使用其自身的 [DNS 解析器](../network-management/dns.md) 解析该名称。旧版 WinBox 3 客户端则在其运行的计算机上解析该名称。
 
-有关所有参数，请参阅 CLI 参考中的 [`/tool/traceroute`](/docs/diagnostics-monitoring-and-troubleshooting/traceroute)。
+有关所有参数，请参阅 CLI 参考中的 [`/tool/traceroute`](./traceroute.md)。

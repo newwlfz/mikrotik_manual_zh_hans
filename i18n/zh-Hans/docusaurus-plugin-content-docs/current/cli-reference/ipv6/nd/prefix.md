@@ -2,16 +2,13 @@
 sidebar_key: "cli-reference/ipv6/nd/prefix"
 title: "prefix"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/prefix
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T13:49:53.189Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
 
-## ipv6/nd/prefix 
+## ipv6/nd/prefix
+
 **类型：** 目录
 
 路由器通告（RA）消息中发送的前缀信息，用于无状态地址自动配置（[RFC 4862](https://tools.ietf.org/html/rfc4862)）。默认情况下，自动配置仅适用于主机，不适用于路由器。
@@ -34,9 +31,9 @@ translation_source: "llm"
 <ArgTableRow arg="valid-lifetime" typ="alt { special: enum (infinity) { infinity:0xffffffff }
 , value: time
 , ticking: time
- }">Length of time after the packet is sent that an address remains valid. The valid lifetime must be greater than or equal to the preferred lifetime. [`Read more >>`](/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery#address-states)</ArgTableRow>
+ }">Length of time after the packet is sent that an address remains valid. The valid lifetime must be greater than or equal to the preferred lifetime. [`Read more >>`](../../../getting-started/networking-fundamentals/ipv6-neighbor-discovery.md#address-states)</ArgTableRow>
 <ArgTableRow arg="preferred-lifetime" typ="alt { special: enum (infinity) { infinity:0xffffffff }
 , value: time
 , ticking: time
- }">Time after the packet is sent when the generated address becomes deprecated. A deprecated address is used only for existing connections and remains usable until the valid lifetime expires. [`Read more >>`](/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery#address-states)</ArgTableRow>
+ }">Time after the packet is sent when the generated address becomes deprecated. A deprecated address is used only for existing connections and remains usable until the valid lifetime expires. [`Read more >>`](../../../getting-started/networking-fundamentals/ipv6-neighbor-discovery.md#address-states)</ArgTableRow>
 </ArgTable>

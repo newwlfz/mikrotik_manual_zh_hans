@@ -2,11 +2,7 @@
 title: "LtAP mini kit-series"
 slug: /ltap-mini-kit-series
 source: https://manual.mikrotik.com/hardware/ltap-mini-kit-series
-captured_at: '2026-12-21T07:33:13.116Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:38.427Z'
 ---
 
 :::info[本文涵盖]
@@ -122,7 +118,7 @@ RouterOS 除本文档所述内容外，还包含许多配置选项。建议从�
 - 重新组装。
 将设备重新装入外壳并用之前拆下的螺丝固定后，将移动运营商的 SIM 卡滑入 SIM 卡槽，芯片朝向如端口标签所示。卡槽支持 miniSIM（2FF）。合上 SIM 卡的黑色锁扣，将其固定在卡槽中。
 
-## GPS 用法 {#gps-usage}
+## GPS 使用 {#gps-usage}
 
 要使用 GPS，需要连接外置天线。
 使用“ACGPSA”，可单独获取。ACGPSA 是一款独立的有源 GPS 天线，工作在 1575.4 MHz 频段。天线尺寸为 46.5 mm x 26.5 mm x 12.5 mm，防护等级为 IP67，内置磁铁和双面胶，因此可轻松固定在各种表面上。它配有一根 5m 长线缆，带 SMA 连接器，可通过 ACSMAUFL 尾纤连接到 LtAP mini（不包含，产品代码 ACSMAUFL）

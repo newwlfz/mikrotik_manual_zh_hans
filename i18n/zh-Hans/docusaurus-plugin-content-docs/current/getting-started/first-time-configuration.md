@@ -7,11 +7,7 @@ tags:
   - 'dhcp'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/getting-started/first-time-configuration
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "首次配置"
 ---
 
@@ -41,7 +37,7 @@ sidebar_label: "首次配置"
 
 本指南介绍配置 RouterOS 的两种方式：
 
-- 图形界面：[WinBox](/docs/management-tools/winbox) 或 [WebFig](/docs/management-tools/webfig)。任务包含图形操作步骤时，这些步骤位于 **WinBox / WebFig** 选项卡中。
+- 图形界面：[WinBox](../management-tools/winbox.md) 或 [WebFig](../management-tools/webfig.md)。任务包含图形操作步骤时，这些步骤位于 **WinBox / WebFig** 选项卡中。
 - 命令行接口（CLI）：代码块中的命令。可将其粘贴到 WinBox 或 WebFig 的 **New Terminal** 中，或粘贴到 SSH 会话中。本页面的大多数任务以 CLI 形式展示。
 
 :::tip
@@ -52,12 +48,12 @@ sidebar_label: "首次配置"
 Configuration backup saved
 ```
 
-要恢复到备份，请在 **Files** 窗口中选择该文件，然后选择 **Restore**。路由器会加载备份并重启。详情请参阅 [Backup](/docs/getting-started/configuration-management/backup) 页面。
+要恢复到备份，请在 **Files** 窗口中选择该文件，然后选择 **Restore**。路由器会加载备份并重启。详情请参阅 [备份](./configuration-management/backup.md) 页面。
 :::
 
 ## 访问路由器 {#accessing-the-router}
 
-大多数 MikroTik 路由器出厂时带有默认配置，可直接连接使用。部分专业设备（如 CCR 系列）出厂时仅带最小配置或不带配置。在这类设备上，请先按照[手动网络设置](/docs/getting-started/manual-network-setup)所述配置本地网络。
+大多数 MikroTik 路由器出厂时带有默认配置，可直接连接使用。部分专业设备（如 CCR 系列）出厂时仅带最小配置或不带配置。在这类设备上，请先按照[手动网络设置](./manual-network-setup.md)所述配置本地网络。
 
 ### 步骤 1：物理连接 {#step-1-physical-connection}
 
@@ -80,8 +76,8 @@ flowchart LR
 
 使用以下工具之一：
 
-- 网页浏览器：打开 `http://192.168.88.1` 访问 [WebFig](/docs/management-tools/webfig)。路由器采用默认配置时，此方式有效。
-- [WinBox](/docs/management-tools/winbox)，适用于 Windows、macOS 和 Linux 的桌面应用程序。它还能发现没有 IP 地址的路由器。
+- 网页浏览器：打开 `http://192.168.88.1` 访问 [WebFig](../management-tools/webfig.md)。路由器采用默认配置时，此方式有效。
+- [WinBox](../management-tools/winbox.md)，适用于 Windows、macOS 和 Linux 的桌面应用程序。它还能发现没有 IP 地址的路由器。
 - 适用于 iOS 和 Android 的 MikroTik 移动应用。
 
 获取 WinBox：针对你的操作系统[下载](https://mt.lv/winbox)：
@@ -98,7 +94,7 @@ WinBox 无需安装：
    - Linux：为二进制文件添加可执行权限并运行。
    - macOS：打开 `.dmg` 并启动 WinBox。
 
-[WinBox](/docs/management-tools/winbox) 页面提供了更多细节。
+[WinBox](../management-tools/winbox.md) 页面提供了更多细节。
 
 ### 步骤 3：通过邻居发现查找路由器 {#step-3-find-your-router-using-neighbor-discovery}
 
@@ -108,7 +104,7 @@ WinBox 无需安装：
 4. 双击该路由器以连接。如果 IP 地址不可达或显示为 `0.0.0.0`，请使用 **MAC address**。
 5. 登录：
    - **Username：**`admin`。
-   - **Password：**设备标签上打印的密码。较旧型号没有密码：将该字段留空。[Default Configuration Passwords](/docs/getting-started/configuration-management/default-configuration-passwords) 页面说明了标签的位置。
+   - **Password：**设备标签上打印的密码。较旧型号没有密码：将该字段留空。[默认配置密码](./configuration-management/default-configuration-passwords.md) 页面说明了标签的位置。
 
 ### 步骤 4：保护路由器 {#step-4-protecting-the-router}
 
@@ -166,7 +162,7 @@ confirm-new-password: ****************
 
 ## 了解默认配置 {#understanding-default-configuration}
 
-首次连接到 MikroTik 路由器时，可能会显示有关[默认配置](/docs/getting-started/configuration-management/default-configurations)的提示：
+首次连接到 MikroTik 路由器时，可能会显示有关[默认配置](./configuration-management/default-configurations.md)的提示：
 
 - **对于初学者：** 保留默认配置。它提供基本安全性和必要的服务。
 - **包含内容：** 在家庭路由器上，包括防火墙、用于本地网络的 DHCP Server、位于互联网端口上的 DHCP Client、NAT 以及 Wi-Fi 安全设置（无线型号）。
@@ -178,9 +174,9 @@ confirm-new-password: ****************
 删除默认配置会移除所有内置安全规则和服务。仅当您计划自行配置路由器时才执行此操作。
 :::
 
-要恢复默认配置，请按照 [RouterOS configuration reset](/docs/getting-started/configuration-management/routeros-configuration-reset) 中所述重置配置。
+要恢复默认配置，请按照 [RouterOS 配置重置](./configuration-management/routeros-configuration-reset.md) 中所述重置配置。
 
-如果设备**没有默认配置**，或者将其重置为干净状态，请先按照 [手动网络设置](/docs/getting-started/manual-network-setup) 中的说明设置网桥、LAN IP 地址和 DHCP Server，然后再继续此处操作。
+如果设备**没有默认配置**，或者将其重置为干净状态，请先按照 [手动网络设置](./manual-network-setup.md) 中的说明设置网桥、LAN IP 地址和 DHCP Server，然后再继续此处操作。
 
 ## 配置互联网连接（WAN） {#configuring-the-internet-connection-wan}
 
@@ -366,7 +362,7 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 
 ### 端口转发 {#port-forwarding}
 
-有时需要从互联网通过特定端口访问本地设备。为设备配置[静态 DHCP 租约](/docs/network-management/dhcp/server#give-a-device-a-fixed-address)，使其地址保持不变。例如，地址为 `192.168.88.254` 的计算机应接受远程桌面（RDP）连接，该连接使用 TCP 端口 3389。目的 NAT 规则会将这些连接转发到该计算机：
+有时需要从互联网通过特定端口访问本地设备。为设备配置[静态 DHCP 租约](../network-management/dhcp/server.md#give-a-device-a-fixed-address)，使其地址保持不变。例如，地址为 `192.168.88.254` 的计算机应接受远程桌面（RDP）连接，该连接使用 TCP 端口 3389。目的 NAT 规则会将这些连接转发到该计算机：
 
 ```ros
 /ip/firewall/nat/add chain=dstnat action=dst-nat protocol=tcp \
@@ -418,7 +414,7 @@ add name=myProfile authentication-types=wpa2-psk,wpa3-psk \
   passphrase="YOUR_STRONG_PASSWORD"
 ```
 
-配置无线模块。在只有一个无线模块的设备上，只需使用第一条命令：
+配置射频。对于只有一个射频的设备，仅使用第一条命令：
 
 ```ros
 /interface wifi
@@ -475,7 +471,7 @@ set [ find default-name=wlan2 ] band=5ghz-a/n/ac \
 为本地网络提供服务的每个无线接口都必须是 LAN 网桥的端口。否则，无线客户端可以连接到 Wi-Fi 网络，但无法从 DHCP Server 获取地址，也无法访问本地网络或互联网。
 
 :::note
-在**默认配置**下，无线接口已经是 LAN 网桥（名为 `bridge`）的端口，可以跳过此步骤。只有在[手动网络设置](/docs/getting-started/manual-network-setup)之后才需要执行此步骤，该设置会将网桥命名为 `bridge1`。
+在**默认配置**下，无线接口已经是 LAN 网桥（名为 `bridge`）的端口，可以跳过此步骤。只有在[手动网络设置](./manual-network-setup.md)之后才需要执行此步骤，该设置会将网桥命名为 `bridge1`。
 :::
 
 ```ros
@@ -501,7 +497,7 @@ add interface=wifi2 bridge=bridge1
 
 在将路由器投入生产环境之前，请保护其免受未经授权的访问：使用强密码和自定义的用户名，保留默认防火墙规则，限制管理服务，并禁用不使用的功能。
 
-[保护路由器安全](/docs/getting-started/securing-your-router) 提供了完整检查清单：针对互联网端口的防火墙规则、MAC 访问和邻居发现限制、管理服务端口，以及 SSH 强加密。
+[保护路由器安全](./securing-your-router.md) 提供了完整检查清单：针对互联网端口的防火墙规则、MAC 访问和邻居发现限制、管理服务端口，以及 SSH 强加密。
 
 ## 故障排除 {#troubleshooting}
 
@@ -516,7 +512,7 @@ Ping 只能告诉你目标**不可达**，而不能说明原因。如果路由�
 1. 路由器能否 Ping 通 `www.google.com`？如果不能，请检查路由器的 IP 地址、默认路由和 DNS 设置。
 2. 计算机能否 Ping 通路由器的 IP 地址？如果不能，请检查计算机的 IP 地址、默认路由以及网线。
 3. 计算机能否 Ping 通 `www.google.com`？如果能，说明连接正常。
-4. 如果不能，请检查 DNS：计算机需要可用的 DNS 服务器，或者路由器必须应答 DNS 请求（在 [`/ip/dns`](/docs/cli-reference/ip/dns) 中设置 `allow-remote-requests=yes`）。然后检查路由器是否具有源 NAT（masquerade）规则。
+4. 如果不能，请检查 DNS：计算机需要可用的 DNS 服务器，或者路由器必须应答 DNS 请求（在 [`/ip/dns`](../cli-reference/ip/dns.md) 中设置 `allow-remote-requests=yes`）。然后检查路由器是否具有源 NAT（masquerade）规则。
 5. 如果 DNS 和 NAT 均正常，计算机能否 Ping 通 ISP 的网关？如果不能，请返回第 2 步。
 6. 如果能，请对目标运行 `/tool/traceroute`。如果跟踪在 ISP 网络中超时，请联系你的 ISP。
 

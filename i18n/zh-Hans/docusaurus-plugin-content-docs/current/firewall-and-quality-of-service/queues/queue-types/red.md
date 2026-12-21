@@ -8,11 +8,7 @@ tags:
   - 'queues'
   - 'queue-types'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/red
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Random Early Drop（RED）是一个用于所有流量的队列，类似于 FIFO 队列。区别在于其丢弃数据包的方式。RED 根据平均队列大小进行处理：
@@ -31,7 +27,7 @@ Random Early Drop（RED）是一个用于所有流量的队列，类似于 FIFO 
 
 此示例创建一个 RED 队列类型，队列长度为 120 个数据包，并将其用于整个 LAN 的速率限制。
 
-简单队列不会限制 FastTracked 连接，而默认配置中包含一条针对已建立连接的 FastTrack 规则。示例的前两行会禁用该规则。有关让流量脱离 FastTrack 的其他方法，请参阅[简单队列](/docs/firewall-and-quality-of-service/queues/simple-queue)。
+简单队列不会限制经 FastTrack 处理的连接，而默认配置中包含一条针对已建立连接的 FastTrack 规则。示例的前两行禁用该规则。关于使流量脱离 FastTrack 的其他方法，请参阅 [简单队列](../simple-queue.md)。
 
 ```ros
 /ip/firewall/filter
@@ -44,7 +40,7 @@ add name=lan target=192.168.88.0/24 max-limit=20M/100M \
     queue=red-wan/red-wan
 ```
 
-检查队列是否统计 LAN 的流量：
+检查队列是否统计了 LAN 的流量：
 
 ```ros
 /queue/simple/print bytes where name=lan
@@ -55,5 +51,5 @@ Columns: NAME, TARGET, BYTES, TOTAL-BYTES
 
 ## 阅读更多 {#read-more}
 
-- [队列类型](/docs/firewall-and-quality-of-service/queues/queue-types) - 所有种类和默认队列类型。
-- [`/queue/type` CLI 参考](/docs/cli-reference/queue/type) - 所有属性。
+- [队列类型](../queue-types.md) - 各类队列类型和默认队列类型。
+- [`/queue/type` CLI 参考](../../../cli-reference/queue/type.md) - 全部属性。

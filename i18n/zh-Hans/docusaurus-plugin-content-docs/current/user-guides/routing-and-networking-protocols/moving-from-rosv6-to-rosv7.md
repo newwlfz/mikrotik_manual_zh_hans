@@ -9,25 +9,21 @@ tags:
   - 'rip'
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "从 ROSv6 迁移到 ROSv7"
 ---
 
 本页介绍 RouterOS v7 路由与 v6 相比有哪些不同之处，以及 v7 的配置形式。如需升级路由器并查看升级会自动转换哪些内容，请参阅
-[Upgrading to RouterOS v7](/docs/getting-started/upgrading-to-v7)。
+[升级到 v7](../../getting-started/upgrading-to-v7.md)。
 
-与 v6 一样，路由会进入 `main` 路由表。[`/routing/route`](/docs/cli-reference/routing/route)
+与 v6 一样，路由会进入 `main` 路由表。[`/routing/route`](../../cli-reference/routing/route.md)
 菜单显示所有地址族的路由，包括被过滤器拒绝的路由，并显示其全部属性。
-[`/ip/route`](/docs/cli-reference/ip/route) 和 `/ipv6/route` 菜单用于添加静态路由，仅显示基本属性。
-[IP Routing](/docs/getting-started/networking-fundamentals) 页面介绍路由的一般知识。
+[`/ip/route`](../../cli-reference/ip/route.md) 和 `/ipv6/route` 菜单用于添加静态路由，仅显示基本属性。
+[IP Routing](../../getting-started/networking-fundamentals.md) 页面介绍路由的一般知识。
 
 ## 路由表与策略路由 {#routing-tables-and-policy-routing}
 
-在路由、规则或 mangle 规则引用某张路由表之前，该路由表必须已在 [`/routing/table`](/docs/cli-reference/routing/table) 中存在。路由引用了不存在的路由表会失败，并提示
+在路由、规则或 mangle 规则引用某张路由表之前，该路由表必须已在 [`/routing/table`](../../cli-reference/routing/table.md) 中存在。路由引用了不存在的路由表会失败，并提示
 `input does not match any value of routing-table`。当需要该表中的路由用于转发时，在表上设置 `fib`。
 
 路由规则位于 [`/routing/rule`](/docs/user-guides/routing-and-networking-protocols/docs/cli-reference/routing/rule)（在 v6 中为 `/ip route rule`）。下面的示例将发往 8.8.8.8 的流量经由 ether4 发送到网关 10.0.12.2，而不是使用默认路由。`@main` 后缀用于在 `main` 表中解析网关：
@@ -122,7 +118,7 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
 
 ## OSPF
 
-OSPFv2 和 OSPFv3 在同一个菜单 [`/routing/ospf`](/docs/cli-reference/routing/ospf/instance) 中配置。新路由器没有 OSPF 实例或区域。为每个版本创建实例，并在每个实例中创建区域，然后创建将接口加入区域的接口模板。模板按名称（`interfaces=`）或按网络（`networks=`）选择接口：
+OSPFv2 和 OSPFv3 在同一个菜单 [`/routing/ospf`](../../cli-reference/routing/ospf/instance.md) 中配置。新路由器没有 OSPF 实例或区域。为每个版本创建实例，并在每个实例中创建区域，然后创建将接口加入区域的接口模板。模板按名称（`interfaces=`）或按网络（`networks=`）选择接口：
 
 ```ros
 /routing/ospf/instance
@@ -158,16 +154,16 @@ add chain=ospf_out \
     rule="if (protocol static && dst in 192.168.0.0/16) {accept}"
 ```
 
-[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) 章节包含完整配置、默认路由、区域类型和故障排除。
+[OSPF](./unicast/ospf.md) 章节包含完整配置、默认路由、区域类型和故障排除。
 
 ## BGP
 
 在 v7 中，BGP 通过四个菜单进行配置，取代了 v6 的 `instance` 和 `peer` 菜单：
 
-- [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance) 保存 AS 号和路由器 ID。如果不设置 `router-id`，该实例将使用 [`/routing/id`](/docs/cli-reference/routing/id) 中 `main` 条目的 ID，即路由器的某个地址。
-- [`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection) 保存对端地址、角色以及单个连接的设置。
-- [`/routing/bgp/template`](/docs/cli-reference/routing/bgp/template) 保存多个连接共享的设置。新路由器带有模板 `default`，其中不含 AS 号。
-- [`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session) 显示正在运行的会话。
+- [`/routing/bgp/instance`](../../cli-reference/routing/bgp/instance.md) 保存 AS 号和路由器 ID。如果不设置 `router-id`，该实例将使用 [`/routing/id`](../../cli-reference/routing/id.md) 中 `main` 条目的 ID，即路由器的某个地址。
+- [`/routing/bgp/connection`](../../cli-reference/routing/bgp/connection.md) 保存对端地址、角色以及单个连接的设置。
+- [`/routing/bgp/template`](../../cli-reference/routing/bgp/template.md) 保存多个连接共享的设置。新路由器带有模板 `default`，其中不含 AS 号。
+- [`/routing/bgp/session`](../../cli-reference/routing/bgp/session.md) 显示正在运行的会话。
 
 连接至少需要实例、远端地址和本地角色。如果连接缺少 `instance` 或 `local.role`，则会失败并报错 `missing value(s) of argument(s) instance local.role`。远端 AS 为可选项：不设置时，RouterOS 会从邻居的 OPEN 消息中获知 AS。仅在需要仅接受来自该 AS 的连接时才设置 `remote.as`。
 
@@ -197,9 +193,9 @@ add name=myAsTemplate as=65500 output.filter-chain=myAsFilter
 set default templates=myAsTemplate
 ```
 
-`input.affinity` 和 `output.affinity` 决定由哪个路由进程处理会话的输入和输出，例如 `alone`（每个会话一个进程，适用于具有多核心和大量对等体的路由器）或 `main`。[connection](/docs/cli-reference/routing/bgp/connection) 参考列出了可选值。
+`input.affinity` 和 `output.affinity` 决定由哪个路由进程处理会话的输入和输出，例如 `alone`（每个会话一个进程，适用于具有多核心和大量对等体的路由器）或 `main`。[connection](../../cli-reference/routing/bgp/connection.md) 参考列出了可选值。
 
-在启用了默认防火墙的路由器上，当邻居发起连接时，接受来自该邻居的 TCP 端口 179。请参阅[允许路由协议](/docs/firewall-and-quality-of-service/firewall/filter#allow-routing-protocols)。
+在启用了默认防火墙的路由器上，当邻居发起连接时，接受来自该邻居的 TCP 端口 179。请参阅[允许路由协议](../../firewall-and-quality-of-service/firewall/filter.md#allow-routing-protocols)。
 
 ### BGP 路由过滤器 {#routing-filters-for-bgp}
 
@@ -259,7 +255,7 @@ set to-isp output.network-blackhole=yes
 
 ### 监控 BGP {#monitor-bgp}
 
-`/routing/bgp/session/print` 显示每个会话的状态。连接发布的路由会列在 [`/routing/bgp/advertisements`](/docs/cli-reference/routing/bgp/advertisements) 中，会话名称位于 `PEER` 列：
+`/routing/bgp/session/print` 显示每个会话的状态。连接发布的路由会列在 [`/routing/bgp/advertisements`](../../cli-reference/routing/bgp/advertisements.md) 中，会话名称位于 `PEER` 列：
 
 ```ros
 [admin@MikroTik] > /routing/bgp/advertisements/print
@@ -284,7 +280,7 @@ enable to-isp
 dump-saved-advertisements [find] save-to=bgp-out.pcap
 ```
 
-[`/routing/stats/process`](/docs/cli-reference/routing/stats/process) 显示路由进程及其内存使用情况，包括 BGP 会话：
+[`/routing/stats/process`](../../cli-reference/routing/stats/process.md) 显示路由进程及其内存使用情况，包括 BGP 会话：
 
 ```ros
 [admin@MikroTik] > /routing/stats/process/print
@@ -312,7 +308,7 @@ Columns: TASKS, PRIVATE-MEM-BLOCKS, SHARED-MEM-BLOCKS, PSS, RSS
 
 ## 路由过滤器 {#routing-filters}
 
-[`/routing/filter/rule`](/docs/cli-reference/routing/filter/rule) 中的路由过滤规则使用类脚本语法。规则可以采用“if .. then”形式，在条件匹配时设置属性或应用动作。不拒绝也不接受路由的规则会将该路由传递给链中的下一条规则，因此多条规则的更改会按顺序叠加，类似防火墙规则。每条规则写入一个 `set`，可使更改顺序清晰可见。
+[`/routing/filter/rule`](../../cli-reference/routing/filter/rule.md) 中的路由过滤规则使用类脚本语法。规则可以采用“if .. then”形式，在条件匹配时设置属性或应用动作。不拒绝也不接受路由的规则会将该路由传递给链中的下一条规则，因此多条规则的更改会按顺序叠加，类似防火墙规则。每条规则写入一个 `set`，可使更改顺序清晰可见。
 
 要接受静态默认路由：
 
@@ -354,9 +350,9 @@ add chain=bgp_in rule="set bgp-large-communities 200001:200001:10"
 ```
 
 当多条规则使用相同的 communities 时，只需在列表中定义一次
-（[`community-list`](/docs/cli-reference/routing/filter/community-list)、
-[`community-large-list`](/docs/cli-reference/routing/filter/community-large-list) 或
-[`community-ext-list`](/docs/cli-reference/routing/filter/community-ext-list)），然后使用列表名称：
+（[`community-list`](../../cli-reference/routing/filter/community-list.md)、
+[`community-large-list`](../../cli-reference/routing/filter/community-large-list.md) 或
+[`community-ext-list`](../../cli-reference/routing/filter/community-ext-list.md)），然后使用列表名称：
 
 ```ros
 /routing/filter/community-large-list
@@ -372,11 +368,11 @@ route target 是 extended community，因此通过 extended communities 匹配�
 add chain=bgp_in rule="set bgp-ext-communities rt:327824:20"
 ```
 
-[路由选择与过滤](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)页面介绍了规则语法。
+[路由选择与过滤](./route-selection-and-filtering.md)页面介绍了规则语法。
 
 ## RPKI
 
-RouterOS 是 RTR 客户端：它连接到 RPKI 验证器并接收路由起源数据。路由过滤器使用 `rpki-verify` 对照 RPKI 组检查路由，并使用 `rpki` 匹配结果，例如 `if (rpki invalid) { reject }`。[RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) 页面包含配置说明。
+RouterOS 是 RTR 客户端：它连接到 RPKI 验证器并接收路由起源数据。路由过滤器使用 `rpki-verify` 对照 RPKI 组检查路由，并使用 `rpki` 匹配结果，例如 `if (rpki invalid) { reject }`。[RPKI](./unicast/rpki.md) 页面包含配置说明。
 
 ## RIP
 
@@ -389,6 +385,6 @@ add name=instance1 originate-default=never redistribute=connected,static
 add interfaces=ether1 instance=instance1
 ```
 
-以相同方式配置邻居路由器。在使用默认防火墙的路由器上，在 RIP 接口上接受 UDP 端口 520，详情请参阅[允许路由协议](/docs/firewall-and-quality-of-service/firewall/filter#allow-routing-protocols)。
+以相同方式配置邻居路由器。在使用默认防火墙的路由器上，在 RIP 接口上接受 UDP 端口 520，详情请参阅[允许路由协议](../../firewall-and-quality-of-service/firewall/filter.md#allow-routing-protocols)。
 
 v7 没有 prefix lists。使用 routing filters 过滤 RIP 路由。

@@ -3,10 +3,7 @@ sidebar_key: "cli-reference/interface/pptp-server/server"
 sidebar_position: 2
 title: "server"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pptp-server/server
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +11,7 @@ translation_model: "subq-savant-1.4-free"
 ## interface/pptp-server/server 
 **类型：** 设置目录
 
-[PPTP](/docs/virtual-private-networks/pptp) 服务器的全局设置。启用后，服务器监听 TCP 端口 1723。
+[PPTP](../../../virtual-private-networks/pptp.md) 服务器的全局设置。启用后，服务器监听 TCP 端口 1723。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Defines whether the PPTP server is enabled. Default: `no`.</ArgTableRow>

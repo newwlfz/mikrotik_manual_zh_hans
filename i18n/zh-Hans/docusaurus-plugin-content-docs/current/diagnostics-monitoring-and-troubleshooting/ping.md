@@ -7,18 +7,14 @@ tags:
   - 'icmp'
   - 'ping'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Ping 检查主机是否应答，以及应答耗时。路由器向主机发送 Internet Control Message Protocol (ICMP) 回显请求 (type 8)，主机逐一以回显回复 (type 0) 应答。请求与其回复之间的时间即往返时间。若回复未在 `interval` 时间内到达（默认 1 秒），则该请求报告为超时。
 
 每条回复还显示其生存时间 (TTL)。每个转发数据包的路由器都会将 TTL 减 1，TTL 耗尽的数据包将被丢弃。TTL 列显示回复到达时的 TTL，因此可大致判断该回复经过了多少个路由器：大多数系统发送时使用 TTL 64、128 或 255，因此到达时 TTL 为 62 的回复经过了两个路由器。路由器发送自身请求时使用 TTL 255 (IPv4) 或跳数限制 64 (IPv6)。
 
-`/ping` 是 `/tool/ping` 的简写形式。使用 [Traceroute](/docs/diagnostics-monitoring-and-troubleshooting/traceroute) 查找数据包在路径中停止的位置。
+`/ping` 是 `/tool/ping` 的简写形式。使用 [Traceroute](./traceroute.md) 查找数据包在路径中停止的位置。
 
 ## 检查主机是否可达 {#check-that-a-host-is-reachable}
 
@@ -48,7 +44,7 @@ Ping 检查主机是否应答，以及应答耗时。路由器向主机发送 In
     sent=3 received=3 packet-loss=0% min-rtt=1ms450us avg-rtt=1ms515us max-rtt=1ms582us
 ```
 
-路由器使用自身的 [DNS](/docs/network-management/dns) 设置解析名称。当地址有响应而名称无响应时，说明连接正常，故障出在 DNS 配置。名称无法解析时，将返回 `failure: resolve failed`；请参阅 DNS 页面中的 [检查与故障排除](/docs/network-management/dns#check-and-troubleshoot)。在 [WinBox](/docs/management-tools/winbox) 4 和 [WebFig](/docs/management-tools/webfig) 中，Tools > Ping 会将名称发送至路由器，由路由器使用其 DNS 进行解析；WinBox 3 则在运行它的计算机上解析名称。
+路由器使用自身的 [DNS](../network-management/dns.md) 设置解析名称。当地址有响应而名称无响应时，说明连接正常，故障出在 DNS 配置。名称无法解析时，将返回 `failure: resolve failed`；请参阅 DNS 页面中的 [检查与故障排除](../network-management/dns.md#check-and-troubleshoot)。在 [WinBox](../management-tools/winbox.md) 4 和 [WebFig](../management-tools/webfig.md) 中，Tools > Ping 会将名称发送至路由器，由路由器使用其 DNS 进行解析；WinBox 3 则在运行它的计算机上解析名称。
 
 每行对应一条回复：
 
@@ -130,11 +126,11 @@ Ping 检查主机是否应答，以及应答耗时。路由器向主机发送 In
 
 1400 是仍能收到回复的最大尺寸：路径 MTU 为 1400 字节。不使用 `do-not-fragment` 时，较大的 Ping 数据包会被分片并收到回复，因此无法显示 MTU 问题。当路径上的防火墙丢弃分片所需的消息时，超过路径 MTU 的 Ping 只会超时。
 
-若要查看路径上哪台路由器的链路 MTU 较小，可运行 [带 `do-not-fragment` 的 Traceroute](/docs/diagnostics-monitoring-and-troubleshooting/traceroute#find-the-hop-with-the-smaller-mtu)。若要保持 TCP 连接通过此类链路正常工作，请使用 [Mangle 规则](/docs/firewall-and-quality-of-service/firewall/mangle#change-mss) 限制 TCP MSS。
+若要查看路径上哪台路由器的链路 MTU 较小，可运行 [带 `do-not-fragment` 的 Traceroute](./traceroute.md#find-the-hop-with-the-smaller-mtu)。若要保持 TCP 连接通过此类链路正常工作，请使用 [Mangle 规则](../firewall-and-quality-of-service/firewall/mangle.md#change-mss) 限制 TCP MSS。
 
 ## 从指定地址、接口或 VRF 发起 Ping {#ping-from-a-specific-address-interface-or-vrf}
 
-默认情况下，路由器按照与其他流量相同的方式选择源地址：路由设置了 `pref-src` 时使用该地址，否则使用出接口地址。不过，测试所需的源地址并不总是该地址。例如，[IPsec](/docs/virtual-private-networks/ipsec) 站点到站点隧道仅承载两个 LAN 之间的流量：从路由器的 WAN 地址向远程 LAN 发送 Ping 时，该流量不符合 IPsec 策略，不会进入隧道。要测试该隧道，请从路由器的 LAN 地址发送 Ping：
+默认情况下，路由器按照与其他流量相同的方式选择源地址：路由设置了 `pref-src` 时使用该地址，否则使用出接口地址。不过，测试所需的源地址并不总是该地址。例如，[IPsec](../virtual-private-networks/ipsec.md) 站点到站点隧道仅承载两个 LAN 之间的流量：从路由器的 WAN 地址向远程 LAN 发送 Ping 时，该流量不符合 IPsec 策略，不会进入隧道。要测试该隧道，请从路由器的 LAN 地址发送 Ping：
 
 ```ros
 /ping 192.168.2.10 src-address=192.168.88.1 count=3
@@ -142,13 +138,13 @@ Ping 检查主机是否应答，以及应答耗时。路由器向主机发送 In
 
 `interface=` 设置请求发出的接口。当不存在经该接口到达目的地的路由时，路由器将目的地视为与该接口直连，并为其发送 ARP 请求。ARP Ping、向全局地址发送的 ND Ping 以及向 IPv6 链路本地地址发送的 Ping 需要设置 `interface=`。
 
-`vrf=` 在 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 中发送 Ping：
+`vrf=` 在 [VRF](../user-guides/routing-and-networking-protocols/vrf.md) 中发送 Ping：
 
 ```ros
 /ping 10.0.0.1 vrf=customer1 count=3
 ```
 
-仅接受 VRF。用于策略路由的路由表不是 VRF，Ping 将被拒绝，并提示 `input does not match any value of vrf`。测试此类路由表时，请将 `src-address` 设置为经某条[路由规则](/docs/user-guides/routing-and-networking-protocols/policy-routing)指向该路由表的地址：这些规则适用于路由器自身的 Ping 请求。
+仅接受 VRF。用于策略路由的路由表不是 VRF，Ping 将被拒绝，并提示 `input does not match any value of vrf`。测试此类路由表时，请将 `src-address` 设置为经某条[路由规则](../user-guides/routing-and-networking-protocols/policy-routing.md)指向该路由表的地址：这些规则适用于路由器自身的 Ping 请求。
 
 ## 查找不响应 Ping 的主机 {#find-a-host-that-does-not-answer-ping}
 
@@ -178,7 +174,7 @@ Ping 检查主机是否应答，以及应答耗时。路由器向主机发送 In
     sent=2 received=2 packet-loss=0% min-rtt=346us avg-rtt=366us max-rtt=386us
 ```
 
-要确定哪个设备具有该 MAC 地址，可在 [DHCP Server 租约](/docs/network-management/dhcp/server#leases) 中查找，或查看设备标签。
+要确定哪个设备具有该 MAC 地址，可在 [DHCP Server 租约](../network-management/dhcp/server.md#leases) 中查找，或查看设备标签。
 
 对于 IPv6，`nd-ping=yes` 通过 Neighbor Discovery 实现相同功能：路由器发送 Neighbor Solicitations（NS）而不是 ICMPv6 echo 请求，并将 Neighbor Advertisement（NA）视为回复。该操作可确认主机在线且 Neighbor Discovery 正常工作，即使 ICMPv6 echo 在主机上被过滤或关闭。ND Ping 仅适用于直接连接的 IPv6 子网上的地址；其他子网上的地址将返回 `no route to host` 错误。全局地址需要 `interface=`，否则 Ping 将失败并显示 `interface needs to be specified for ND ping`；链路本地地址在 `%interface` 后缀中指定接口：
 
@@ -218,7 +214,7 @@ WinBox 的 Tools > Ping 中，ARP Ping 旁有 ND Ping 复选框和接口选择�
 
 ## Ping MAC 地址 {#ping-a-mac-address}
 
-MAC ping 可通过 MAC 地址在同一 layer-2 网段内访问 MikroTik 设备，无需配置 IP。当目标的 MAC ping 服务器启用时，目标会作出回复；该服务器默认启用（见 [MAC server](/docs/management-tools/mac-server)）：
+MAC ping 可通过 MAC 地址在同一 layer-2 网段内访问 MikroTik 设备，无需配置 IP。当目标的 MAC ping 服务器启用时，目标会作出回复；该服务器默认启用（见 [MAC 服务器](../management-tools/mac-server.md)）：
 
 ```ros
 /tool/mac-server/ping/set enabled=yes
@@ -249,9 +245,9 @@ MAC ping 可通过 MAC 地址在同一 layer-2 网段内访问 MikroTik 设备�
 }
 ```
 
-当地址为无法解析的名称时，ping 将以 `resolve failed` 失败并停止执行脚本；请将其置于 `:do { ... } on-error={ ... }` 中处理该情况。如需定期运行该检查，请将脚本添加到 [scheduler](/docs/system-information-and-utilities/scheduler)。
+当地址为无法解析的名称时，ping 将以 `resolve failed` 失败并停止执行脚本；请将其置于 `:do { ... } on-error={ ... }` 中处理该情况。如需定期运行该检查，请将脚本添加到 [scheduler](../system-information-and-utilities/scheduler.md)。
 
-使用 `as-value` 时，ping 为每次回复返回一个条目，其中包含回复的 `host`、`seq`、`size`、`ttl` 和 `time`，或在失败时包含其 `status`。如需持续监控主机，并在其断开或恢复时运行脚本，请使用 [Netwatch](/docs/diagnostics-monitoring-and-troubleshooting/netwatch) 代替定时 ping 检查。
+使用 `as-value` 时，ping 为每次回复返回一个条目，其中包含回复的 `host`、`seq`、`size`、`ttl` 和 `time`，或在失败时包含其 `status`。如需持续监控主机，并在其断开或恢复时运行脚本，请使用 [Netwatch](./netwatch.md) 代替定时 ping 检查。
 
 ## 技术细节 {#technical-details}
 
@@ -275,4 +271,4 @@ MAC ping 可通过 MAC 地址在同一 layer-2 网段内访问 MikroTik 设备�
 
 IPv6 链路本地地址（`fe80::/10`）存在于每条链路上，因此需要将接口作为后缀：`fe80::1%ether1`。
 
-所有参数请参阅 [`/tool/ping` CLI 参考](/docs/diagnostics-monitoring-and-troubleshooting/ping)。
+所有参数请参阅 [`/tool/ping` CLI 参考](./ping.md)。

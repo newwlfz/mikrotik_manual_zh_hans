@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/user/profile"
 sidebar_position: 1
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/user/profile
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## ip/hotspot/user/profile 
 **类型：** 目录
 
-`/ip/hotspot/user/profile` 菜单列出用户配置文件。配置文件包含用户共享的设置：速率限制、超时时间、设备数量、地址列表以及登录和注销脚本。请参阅 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 指南。
+`/ip/hotspot/user/profile` 菜单列出用户配置文件。配置文件包含用户共享的设置：速率限制、超时时间、设备数量、地址列表以及登录和注销脚本。请参阅 [HotSpot](../../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">The default profile. It cannot be removed.</ArgTableRow>

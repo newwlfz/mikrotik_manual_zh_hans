@@ -8,11 +8,7 @@ tags:
   - 'ap-router'
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "默认配置"
 ---
 
@@ -29,7 +25,7 @@ sidebar_label: "默认配置"
 
 ## 读取设备的默认配置 {#read-the-default-configuration-of-your-device}
 
-默认配置是存储在设备上的脚本。安装后以及[配置重置](/docs/getting-started/configuration-management/routeros-configuration-reset)后，RouterOS 会运行该脚本，除非重置使用 `no-defaults=yes`
+默认配置是存储在设备上的脚本。安装后以及[配置重置](./routeros-configuration-reset.md)后，RouterOS 会运行该脚本，除非重置使用 `no-defaults=yes`
 或 `run-after-reset`。要查看该脚本，请运行：
 
 ```routeros
@@ -50,7 +46,7 @@ sidebar_label: "默认配置"
 
   `:if ($action = "apply")` 下的命令用于创建配置。`:if ($action = "revert")` 下的命令则在你选择移除默认配置时再次将其删除。
 - `caps-mode-script` 是 CAP 配置，当设备以 CAP 模式启动时使用，替代 `script`（请参阅本页的 CAP 章节）。
-- `custom-script` 是通过 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) 或 [TR-069](/docs/management-tools/tr-069) 安装的自定义默认配置脚本。它会替换 RouterOS 自带的脚本，未安装时为空。`/system/default-configuration/custom-script/print` 可单独显示该脚本。
+- `custom-script` 是通过 [Netinstall](../installation-and-upgrade/netinstall.md) 或 [TR-069](../../management-tools/tr-069.md) 安装的自定义默认配置脚本。它会替换 RouterOS 自带的脚本，未安装时为空。`/system/default-configuration/custom-script/print` 可单独显示该脚本。
 
 本页各章节介绍每种配置类型。其中链接的配置预览仅为示例，设备上的脚本可能在细节上与之不同。除非安装了自定义脚本，否则 `/system/default-configuration/print` 显示的 `script` 字段就是设备实际运行的内容。
 
@@ -75,7 +71,7 @@ sidebar_label: "默认配置"
 - 无线接口已连接到运营商网络（WAN 端口）；
 - WAN 端口受防火墙保护，并已启用 DHCP Client
 
-**wlan1 Configuration**
+**wlan1 配置**
 
 | Setting | Value |
 | :-- | :-- |
@@ -87,7 +83,7 @@ sidebar_label: "默认配置"
 | *wpa2* | no |
 | *ht-extension* | 20/40mhz-XX |
 
-**LAN Configuration:**
+**LAN 配置：**
 
 | 设置 | 值 |
 | :-- | :-- |
@@ -129,7 +125,7 @@ sidebar_label: "默认配置"
 - LTE 接口已连接到提供商网络（WAN）
 - WAN 端口受防火墙保护，并已启用 DHCP Client
 
-**LAN Configuration**
+**LAN 配置**
 
 | 设置 | 值 |
 | :-- | :-- |
@@ -179,7 +175,7 @@ sidebar_label: "默认配置"
 - WAN 端口受防火墙保护，并已启用 DHCP Client
 - 无线和以太网接口（WAN 端口除外）均属于 LAN 网桥
 
-**LAN Configuration:**
+**LAN 配置：**
 
 | 设置 | 值 |
 | :-- | :-- |
@@ -187,7 +183,7 @@ sidebar_label: "默认配置"
 | *DHCP Server* | 已启用 |
 | *DNS* | 已启用 |
 
-**wlan1 Configuration**
+**wlan1 配置**
 
 | Setting | Value |
 | :-- | :-- |
@@ -221,7 +217,7 @@ sidebar_label: "默认配置"
 
 使用此类配置的路由器列表：
 
-- DynaDish - as CPE
+- DynaDish - 用作 CPE
 
 **PTP 网桥模式**
 
@@ -249,7 +245,7 @@ sidebar_label: "默认配置"
 
 - W60G 和 LAN 接口已桥接；
 
-**wlan60-1 Configuration**
+**wlan60-1 配置**
 
 | 设置 | 值 |
 | :-- | :-- |
@@ -283,7 +279,7 @@ sidebar_label: "默认配置"
 
 - 无线和 LAN 接口已桥接；
 
-**wlan1 Configuration**
+**wlan1 配置**
 
 | Setting | Value |
 | :-- | :-- |
@@ -295,7 +291,7 @@ sidebar_label: "默认配置"
 | *wpa2* | no |
 | *ht-extension* | 20/40mhz-XX |
 
-**wlan2 Configuration**
+**wlan2 配置**
 
 | Setting | Value |
 | :-- | :-- |
@@ -307,7 +303,7 @@ sidebar_label: "默认配置"
 | *wpa2* | no |
 | *ht-extension* | 20/40/80mhz-XXXX |
 
-**LAN Configuration:**
+**LAN 配置：**
 
 | 设置 | 值 |
 | :-- | :-- |
@@ -366,8 +362,8 @@ sidebar_label: "默认配置"
 
 ## CAP
 
-当设备需要作为由 CAPsMAN 控制的接入点运行时，使用此配置类型：对于搭载 WiFi 软件包（`wifi-qcom`、`wifi-qcom-ac`）的设备，使用 [WiFi CAPsMAN](/docs/wireless/wifi/capsman)；对于搭载 `wireless` 软件包的设备，使用 [CAPsMAN](/docs/wireless/abgn/capsman)。CAP 脚本同时支持这两种软件包。诸如 cAP 之类的设备默认以 AP router 配置启动，只有在重置为 CAPs 模式后才会获得 CAP 配置。
+当设备需要作为由 CAPsMAN 控制的接入点运行时，使用此配置类型：对于搭载 WiFi 软件包（`wifi-qcom`、`wifi-qcom-ac`）的设备，使用 [WiFi CAPsMAN](../../wireless/wifi/capsman.md)；对于搭载 `wireless` 软件包的设备，使用 [CAPsMAN](../../wireless/abgn/capsman.md)。CAP 脚本同时支持这两种软件包。诸如 cAP 之类的设备默认以 AP router 配置启动，只有在重置为 CAPs 模式后才会获得 CAP 配置。
 
 加载 CAP 默认配置后，所有以太网接口都会被添加到网桥 `bridgeLocal`，由 CAPsMAN 管理的无线接口会与这些接口一起加入网桥，并且网桥上会运行一个 DHCP client。无线接口被设置为由 CAPsMAN 管理，CAP 会在网桥上查找 CAPsMAN。如果设备上印有默认密码，则 `admin` 用户受该密码保护。
 
-加载 CAP 配置的方法，请参阅 [RouterOS configuration reset](/docs/getting-started/configuration-management/routeros-configuration-reset)。
+加载 CAP 配置的方法，请参阅 [RouterOS 配置重置](./routeros-configuration-reset.md)。

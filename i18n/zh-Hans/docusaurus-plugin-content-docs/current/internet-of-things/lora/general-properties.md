@@ -8,11 +8,7 @@ tags:
   - 'iot-package'
   - 'sub-menu'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/general-properties
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "常规属性"
 ---
 
@@ -34,7 +30,7 @@ LoRa 软件包不再是必需的，仅出于兼容性原因保留。
 
 此菜单用于将设置应用到 LoRa 接口。
 
-**Sub-menu:** `/iot/lora`
+**子菜单：** `/iot/lora`
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -53,14 +49,14 @@ LoRa 软件包不再是必需的，仅出于兼容性原因保留。
 | **spoof-gps** (*bool \| lat \| long \| alt*；默认：) | 设置自定义 GPS 位置。使用 `lat`、`long`、`alt` 指定纬度、经度和海拔值。 |
 
 :::info
-选择服务器并使用 `/iot/lora/enable [find]` 命令启用 LoRa 接口后，设备将开始作为 LoRaWAN 网关运行，并开始将 LoRa 载荷从 [`/iot/lora/traffic`](/docs/internet-of-things/lora/general-properties#traffic) 标签页转发至已配置的服务器。
+选择服务器并使用 `/iot/lora/enable [find]` 命令启用 LoRa 接口后，设备将开始作为 LoRaWAN 网关运行，并开始将 LoRa 载荷从 [`/iot/lora/traffic`](./general-properties.md#traffic) 标签页转发至已配置的服务器。
 :::
 
 ## Channels
 
 本节用于修改与信道/频率相关的设置。
 
-**Sub-menu:** `/iot/lora/channels`
+**子菜单：** `/iot/lora/channels`
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -113,7 +109,7 @@ Columns: NAME, TYPE, RADIO, FREQ-OFF, BANDWIDTH, FREQ, SPREAD-FACTOR, DATARATE
 
 网关会将收到的每一个 LoRaWAN 载荷转发到服务器。这也包括相邻 LoRaWAN 节点的载荷。转发所有内容可能并不理想，例如，这会增加所用的数据量（并直接影响 ISP 套餐费用）。
 
-Join EUI 菜单允许你指定 JOIN EUI 的黑名单或白名单范围：若为“白名单”，网关应转发该范围；若为“黑名单”，网关应阻止该范围。添加范围后，请务必将其应用到[服务器](/docs/internet-of-things/lora/general-properties#servers)设置。
+Join EUI 菜单允许你指定 JOIN EUI 的黑名单或白名单范围：若为“白名单”，网关应转发该范围；若为“黑名单”，网关应阻止该范围。添加范围后，请务必将其应用到[服务器](./general-properties.md#servers)设置。
 
 过滤器按以下原则工作：
 
@@ -127,7 +123,7 @@ Join EUI 菜单允许你指定 JOIN EUI 的黑名单或白名单范围：若为�
 
 ![WinBox LoRa Traffic tab with a join-request packet open](/img/66e2220bdef5fcad.webp)
 
-**Sub-menu:** `/iot/lora/joineui`
+**子菜单：** `/iot/lora/joineui`
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -169,7 +165,7 @@ Join EUI 的示例如下：**E0 E1 E2 01 02 03 04 05**。它由 8 个八位组�
 
 网关会将它收到的每一个 LoRaWAN 载荷都转发给服务器。这也包括邻近 LoRaWAN 节点的载荷。转发所有内容可能并不理想，例如，这会增加所使用的数据量（并直接影响 ISP 套餐费用）。
 
-NetID 菜单可用于指定 NetID 的黑名单或白名单范围，网关应转发（若为“白名单”）或应阻止（若为“黑名单”）这些 NetID。添加列表后，请务必将其应用到[服务器](/docs/internet-of-things/lora/general-properties#servers)设置。
+NetID 菜单可用于指定 NetID 的黑名单或白名单范围，网关应转发（若为“白名单”）或应阻止（若为“黑名单”）这些 NetID。添加列表后，请务必将其应用到[服务器](./general-properties.md#servers)设置。
 
 过滤器按以下原则工作：
 
@@ -185,7 +181,7 @@ DevAddr 在与服务器通信完成后由 LoRaWAN 服务器分配给 LoRaWAN 节
 
 假设 TTN 为你的节点分配了 **26 1B D8 D1** Dev Addr。根据 [TTN 指南](https://www.thethingsnetwork.org/docs/lorawan/prefix-assignments/)，它属于 26000000 - 27FFFFFF DevAddr 范围，并且属于 **000013 NetID**。
 
-**Sub-menu:** `/iot/lora/netid`
+**子菜单：** `/iot/lora/netid`
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -223,7 +219,7 @@ DevAddr 在与服务器通信完成后由 LoRaWAN 服务器分配给 LoRaWAN 节
 
 本节用于添加新的服务器设置或更改当前服务器设置。
 
-**Sub-menu:** `/iot/lora/servers`
+**子菜单：** `/iot/lora/servers`
 
 有一些预定义的服务器可供使用（使用前需要注册一个 [The Things Network](https://thethingsnetwork.org) 账户）：
 
@@ -251,9 +247,9 @@ Columns: NAME, UP-PORT, DOWN-PORT, ADDRESS
 | **netid**(*list of string*; Default: ) | 选择 UDP 协议时使用的参数。应用过滤器，仅发送与所配置的网络 ID（Net ID）过滤器匹配的 LoRaWAN 载荷。 |
 | **joineui** (*list of string*; Default: ) | 选择 UDP 协议时使用的参数。应用过滤器，仅发送与所配置的 Join EUI 过滤器匹配的 LoRaWAN 载荷。 |
 | **port** (*integer [0..65535]*; Default: **8887**) | 选择 LNS 或 CUPS 协议时使用的参数。对于 LNS，定义 WSS（WebSocket）端口；对于 CUPS，定义 HTTPS 端口。 |
-| **key** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 选择 LNS 或 CUPS 协议时使用的参数。指定 LoRa Basics Station LNS 身份验证密钥或 CUPS API 密钥（二者均在服务器上生成）。 |
-| **ssl** (*yes or no*; Default: no) | 选择 LNS 或 CUPS 协议时使用的参数。指定是否使用 SSL（服务器支持 TLS 服务器身份验证时）。选择该选项时，必须在 [certificates](/docs/authentication-authorization-accounting/certificates) 菜单下上传根 SSL 证书。 |
-| **certificate** (*list of string*; Default: **none**) | 选择 LNS 或 CUPS 协议时使用的参数。从[证书存储中选择客户端证书](/docs/authentication-authorization-accounting/certificates)（服务器要求 TLS 客户端身份验证时）。如果服务器不需要 TLS 客户端身份验证，请使用默认的“**none**”设置。 |
+| **key** (*string*; Default: ) *[sensitive](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 选择 LNS 或 CUPS 协议时使用的参数。指定 LoRa Basics Station LNS 身份验证密钥或 CUPS API 密钥（二者均在服务器上生成）。 |
+| **ssl** (*yes or no*; Default: no) | 选择 LNS 或 CUPS 协议时使用的参数。指定是否使用 SSL（服务器支持 TLS 服务器身份验证时）。选择该选项时，必须在 [certificates](../../authentication-authorization-accounting/certificates.md) 菜单下上传根 SSL 证书。 |
+| **certificate** (*list of string*; Default: **none**) | 选择 LNS 或 CUPS 协议时使用的参数。从[证书存储中选择客户端证书](../../authentication-authorization-accounting/certificates.md)（服务器要求 TLS 客户端身份验证时）。如果服务器不需要 TLS 客户端身份验证，请使用默认的“**none**”设置。 |
 | **interval**(*integer [0..65535]*; Default: ) | 选择 CUPS 协议时使用的参数。指定 LoRa Basics Station 查询 CUPS 服务器以获取配置更新/变更的时间间隔。 |
 
 有几个预配置的 The Things 默认服务器。如果删除了其中一个并希望恢复默认服务器，可以使用以下命令：
@@ -270,7 +266,7 @@ Columns: NAME, UP-PORT, DOWN-PORT, ADDRESS
 
 本节显示周围节点广播的 LoRa 负载。
 
-**Sub-menu:** `/iot/lora/traffic`
+**子菜单：** `/iot/lora/traffic`
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -298,7 +294,7 @@ Columns: TIME, GWID, MSGTYPE, DEVADDR, MVER, FCNT, CRC, TYPE, JOINEUI, DEVEUI
 
 Traffic 选项卡显示“LoRa”有效载荷。一旦使用 `/iot/lora/enable [find]` 命令启用 LoRa 接口，列表中的所有有效载荷都将转换为 TCP/UDP 数据包（取决于使用 UDP 1700 还是 LNS/CUPS 协议），并转发至已配置的服务器。
 
-如果不使用 LoRaWAN 拓扑，而是希望将“原始”LoRa 载荷转发到自己的服务器，也可以这样做：通过 [MQTT](/docs/internet-of-things/mqtt) 或 [Fetch](/docs/system-information-and-utilities/fetch) 按自选的时间间隔运行脚本，持续发送数据。
+如果不使用 LoRaWAN 拓扑，而是希望将“原始”LoRa 载荷转发到自己的服务器，也可以这样做：通过 [MQTT](../mqtt.md) 或 [Fetch](../../system-information-and-utilities/fetch.md) 按自选的时间间隔运行脚本，持续发送数据。
 
 一个基本示例（脚本的第一步），说明如何将流量载荷转换为名为“traffic”的变量：
 
@@ -335,4 +331,4 @@ in=1;mod=LoRa;msgtype=Proprietary;mver=RFU;rfchain=1;rssi=-116.00;rxcrc=3809;siz
  13:50:52 lora,info gateway-0 forwarder is ready
 ```
 
-更多日志信息请参阅 [Log](/docs/diagnostics-monitoring-and-troubleshooting/log) 指南。
+更多日志信息请参阅 [日志](../../diagnostics-monitoring-and-troubleshooting/log.md) 指南。

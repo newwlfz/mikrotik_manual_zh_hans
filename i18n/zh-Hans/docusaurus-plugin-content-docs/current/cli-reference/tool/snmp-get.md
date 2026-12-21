@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/snmp-get"
 sidebar_position: 21
 title: "snmp-get"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/snmp-get
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:22:55.830Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## tool/snmp-get
 **类型：** 命令
 
-从 SNMP 代理检索一个 OID，例如用于测试路由器是否响应 SNMP 查询，如 [SNMP 指南](/docs/cli-reference/snmp) 所述。要一次检索整个子树，请使用 `/tool/snmp-walk`。
+从 SNMP 代理检索一个 OID，例如用于测试路由器是否响应 SNMP 查询，如 [SNMP 指南](../snmp.md) 所述。要一次检索整个子树，请使用 `/tool/snmp-walk`。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="oid" typ="object { oid: string

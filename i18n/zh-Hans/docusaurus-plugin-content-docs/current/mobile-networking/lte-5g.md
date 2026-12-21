@@ -8,11 +8,7 @@ tags:
   - '5g'
   - 'apn'
 source: https://manual.mikrotik.com/docs/mobile-networking/lte-5g
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 ```ros
@@ -30,14 +26,14 @@ Optional lte-mipsbe.npk package is only required for SXT 3-7 built-in modem.
 
 ## LTE 客户端 {#lte-client}
 
-**Sub-menu:** `/interface/lte`
+**子菜单：** `/interface/lte`
 
 ### 属性 {#properties}
 
 | 属性 | 描述 |
 | :-- | :-- |
 | **allow-roaming** (*yes \| no*；默认值：**no**) | 启用数据漫游，以连接其他国家/地区的数据提供商。并非所有 LTE 调制解调器都支持此功能。某些不完全支持此功能的调制解调器在 `allow-roaming` 设为 `no` 时会连接到网络，但不会建立 IP 数据连接。 |
-| **apn-profile** (*string*；默认值：**default**) | 此接口使用的 APN 配置文件（已弃用的旧值 "apn-profiles" 仍可用于单个 APN 配置；多 APN 请参阅 [Multi APN](/docs/mobile-networking/lte-5g#multi-apn) 章节）|
+| **apn-profile** (*string*；默认值：**default**) | 此接口使用的 APN 配置文件（已弃用的旧值 "apn-profiles" 仍可用于单个 APN 配置；多 APN 请参阅 [Multi APN](./lte-5g.md#multi-apn) 章节）|
 | **band** (*integer list*；默认值：**""**) | 通信中使用的 LTE 频段 `LTE Bands and bandwidths` |
 | **nr-band** (*integer list*；默认值：**""**) | 通信中使用的 5G NR 频段 `5G NR Bands and bandwidths` |
 | **comment** (*string*；默认值：**""**) | 项目的描述性名称 |
@@ -47,14 +43,14 @@ Optional lte-mipsbe.npk package is only required for SXT 3-7 built-in modem.
 | **name** (*string*；默认值：**""**) | 接口的描述性名称。 |
 | **network-mode** (*3g \| gsm \| lte \| 5g*) | 选择/强制 LTE 接口使用的 RAT 模式。要使 5G NSA 正常工作，必须同时选择 `lte` 和 `5g` 网络模式！仅选择 `5g` 只能连接到 5G SA。 |
 | **operator** (*integer*；默认值：**""**) | 用于将设备锁定到特定运营商。锁定使用完整的 PLMN 号码，由 MCC+MNC 组成。[PLMN 代码](https://en.wikipedia.org/wiki/Public_land_mobile_network) |
-| **pin** (*integer*；默认值：**""**) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | SIM 卡的 PIN 码。 |
+| **pin** (*integer*；默认值：**""**) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | SIM 卡的 PIN 码。 |
 | **sms-protocol** (*at \| auto \| mbim*) | SMS 功能。**mbim**：使用 MBIM 驱动程序。**at**：使用 AT 命令。**auto**：根据调制解调器选择合适的选项。 |
 
 ### APN 配置文件 {#apn-profiles}
 
 所有与网络相关的设置均在配置文件下
 
-**Sub-menu:** `/interface/lte/apn`
+**子菜单：** `/interface/lte/apn`
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -69,7 +65,7 @@ Optional lte-mipsbe.npk package is only required for SXT 3-7 built-in modem.
 | **passthrough-interface**（；默认：） | 用于透传 IP 配置的接口（激活透传） |
 | **passthrough-mac**（*MAC*；默认：**auto**） | 如果设置为 auto，则从第一个数据包中学习 MAC 地址 |
 | **passthrough-subnet-selection**（*auto / p2p*；默认：**auto**） | “auto”会选择可用于透传接口的最小子网。“p2p”会将透传接口的子网设置为 /32，并从 10.177.0.0/16 范围中选择网关地址。网关地址保持不变，直到 apn 配置发生更改。 |
-| **password**（*string*；默认：） *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 任一认证协议处于活动状态时使用的密码 |
+| **password**（*string*；默认：） *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 任一认证协议处于活动状态时使用的密码 |
 | **use-network-apn**（*yes \| no*；默认：**yes**） | 该参数从 RouterOS v7 开始可用，且仅用于 MBIM 调制解调器。如果设置为 yes，则使用网络提供的 APN。 |
 | **use-peer-dns**（*yes \| no*；默认：**yes**） | 如果设置为 yes，则使用从 LTE 接口接收的 DNS |
 | **user**（*string*） | 任一认证协议处于活动状态时使用的用户名 |
@@ -78,12 +74,12 @@ Optional lte-mipsbe.npk package is only required for SXT 3-7 built-in modem.
 
 LTE 及路由器特定的 LTE 设置。该菜单从 RouterOS v7 开始可用。
 
-**Sub-menu:** `/interface/lte/settings`
+**子菜单：** `/interface/lte/settings`
 
 | 属性 | 描述 |
 | :-- | :-- |
 | **mode** (*auto \| mbim \| serial* / *user*；*默认：**auto***) | 工作模式设置。<br/><ul><li>auto - 自动选择工作模式。</li><li>serial - 仅提供串口</li><li>mbim - 如果可行，将调制解调器切换为 MBIM 模式</li><li>user - 操作系统不会尝试自动切换调制解调器模式。（从 RouterOS 7.16 开始可用）</li></ul> |
-| **firmware-path** (*string*) | 主机操作系统中的固件路径。[调制解调器 gobi 固件](/docs/mobile-networking/lte-5g#modem-fotadfota-downloads) |
+| **firmware-path** (*string*) | 主机操作系统中的固件路径。[调制解调器 gobi 固件](./lte-5g.md#modem-fotadfota-downloads) |
 | **external-antenna** (*auto \| both \| div \| main \| none*；默认：**auto**) | 该设置仅适用于 "Chateau" 路由器，Chateau 5G 版本除外。 <ul><li>auto - 测量内部和外部天线上的信号电平，并选择信号最佳（RSRP）的天线。</li><li>both - 两个天线均设置为外部</li><li>div - 分集天线设置为外部</li><li>main - 主天线设置为外部</li><li>none - 未选择外部天线（使用内部天线） </li></ul> |
 | **external-antenna-selected** () | 该设置仅适用于 "Chateau" 路由器，Chateau 5G 版本除外。当 "**external-antenna**" 设置为 "auto" 时，显示当前选择的天线 |
 | **sim-slot** () | 该设置适用于具有可切换 SIM 卡槽的路由器（LtAP、LtAP mini、SXT）。选择选项因产品而异。在具有硬连线 SIM 卡槽的设备上不可用，例如 LtAP-5HaxT2HaxD&EG120K-EA，此类设备请使用 **sim-link**。 |
@@ -283,11 +279,11 @@ LMT         24701  -36dBm  -63dBm  -7dB
 | 参数 / 属性 | 说明 |
 | :-- | :-- |
 | **upgrade**（*yes \| no；默认：**no***） | 设置命令执行模式：<br/><ul><li><em>no</em> - 显示当前调制解调器固件版本，并显示可用的最新固件版本</li><li><em>yes</em> - 执行固件安装</li></ul> |
-| <strong>update-channel</strong>（<em>stable &#124; testing</em>；默认：<strong>stable</strong>） <br/> | 设置使用的固件更新通道：<br/><ul><li><em>stable</em> - 供一般使用的固件版本</li><li><em>testing</em> - 早期访问/测试通道，调制解调器固件在发布到 stable 通道之前会先在此发布</li></ul> 该功能从 v7.17beta2 起可用。 |
+| <strong>update-channel</strong>（<em>stable &#124; testing</em>；默认：<strong>stable</strong>）<br/> | 设置使用的固件更新通道：<br/><ul><li><em>stable</em> - 供一般使用的固件版本</li><li><em>testing</em> - 抢先体验/测试通道，调制解调器固件会在 stable 通道发布前先在此通道发布</li></ul> 该功能从 v7.17beta2 起可用。 |
 | **firmware-file**（*string*；默认：""） | 允许用户覆盖固件更新来源，并在无法通过互联网连接 MikroTik 升级服务器进行升级的环境中（例如专用网络等），从自定义位置（文件、URL）执行升级。 |
 
 :::warning
-在尝试升级 LTE 调制解调器固件之前，请先将 RouterOS 版本升级到最新版本 [如何升级 RouterOS](/docs/getting-started/installation-and-upgrade/upgrade)
+在尝试升级 LTE 调制解调器固件之前，请先将 RouterOS 版本升级到最新版本 [如何升级 RouterOS](../getting-started/installation-and-upgrade/upgrade.md)
 :::
 
 #### 支持固件更新且需要连接的调制解调器 {#modems-with-firmware-update-support-and-connectivity-required}
@@ -355,7 +351,7 @@ https://box.mikrotik.com/d/bfa49081454e4da1972d/
 这些 FOTA 文件可用于离线更新，也可用于无法访问 MikroTik 升级服务器进行标准调制解调器固件升级的环境。
 
 :::warning
-在尝试升级 LTE 调制解调器固件之前，请先将 RouterOS 升级到最新版本。[如何升级 RouterOS](/docs/getting-started/installation-and-upgrade/upgrade)
+在尝试升级 LTE 调制解调器固件之前，请先将 RouterOS 升级到最新版本。[如何升级 RouterOS](../getting-started/installation-and-upgrade/upgrade.md)
 
 LTE 调制解调器在设计上会尽可能拒绝不兼容的 FOTA/DFOTA 固件包。但是，手动升级固件始终存在风险。安装错误的固件镜像可能导致调制解调器故障、功能丢失或永久损坏，甚至可能需要更换调制解调器。
 
@@ -711,13 +707,13 @@ SIM 卡槽切换命令
 /interface/lte/settings/set sim-slot=down
 ```
 
-- RouterOS v6 after 6.45.1
+- RouterOS v6（6.45.1 之后）
 
 ```ros
 /system/routerboard/modem/set sim-slot=down
 ```
 
-- RouterOS v6 pre 6.45.1:
+- RouterOS v6（6.45.1 之前）：
 
 ```ros
 /system/routerboard/sim/set sim-slot=down
@@ -727,7 +723,7 @@ SIM 卡槽切换命令
 
 ### 使用示例 {#usage-example}
 
-请访问此链接：[双 SIM 应用](/docs/mobile-networking/dual-sim-application)，查看相关示例：如何根据漫游状态更改 SIM 卡槽，以及如何在接口状态为 down 时借助 RouterOS 脚本和调度器处理。
+请访问此链接：[双 SIM 应用](./dual-sim-application.md)，查看相关示例：如何根据漫游状态更改 SIM 卡槽，以及如何在接口状态为 down 时借助 RouterOS 脚本和调度器处理。
 
 ## 技巧与提示 {#tips-and-tricks}
 
@@ -986,7 +982,7 @@ where
 6. 不建议将此命令用于商业用途。
 :::
 
-**for FG621-EA**
+**适用于 FG621-EA**
 
 ```text
 AT+GTCELLLOCK=<mode>[,<rat>,<type>,<earfcn>[,<PCI>]]

@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/hotspot"
 title: "hotspot"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## ip/hotspot
 **类型：** 目录
 
-`/ip/hotspot` 菜单列出路由器的 HotSpot 服务器。一个服务器运行在一个接口上。使用 [`/ip/hotspot/setup`](/docs/cli-reference/ip/hotspot/setup) 创建服务器及其所需的配置。请参阅 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 指南。
+`/ip/hotspot` 菜单列出路由器的 HotSpot 服务器。一个服务器运行在一个接口上。使用 [`/ip/hotspot/setup`](./hotspot/setup.md) 创建服务器及其所需的配置。请参阅 [HotSpot](../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The server is disabled.</ArgTableRow>

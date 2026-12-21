@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/user-manager/user/group"
 sidebar_position: 3
 title: "group"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/user/group
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:18:38.219Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

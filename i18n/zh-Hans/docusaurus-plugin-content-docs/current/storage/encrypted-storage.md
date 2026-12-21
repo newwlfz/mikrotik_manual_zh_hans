@@ -8,16 +8,12 @@ tags:
   - 'encryption'
   - 'storage'
 source: https://manual.mikrotik.com/docs/storage/encrypted-storage
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:15:06.164Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "加密存储（dm-crypt）"
 ---
 
 :::info
-该功能需要 `rose-storage` 软件包；详情请参阅 [Storage](/docs/storage)。
+该功能需要 `rose-storage` 软件包；详情请参阅 [存储](../storage.md)。
 :::
 
 RouterOS 支持使用 `dm-crypt` 进行透明的块设备加密。添加 `type=crypted` 的磁盘项，并将 `crypted-backend` 指向要加密的驱动器或分区；解密通过 `encryption-key` 完成。写入后端磁盘的数据会被加密，后端磁盘在 `/disk/print` 中会带有 `c`（已加密）标志。

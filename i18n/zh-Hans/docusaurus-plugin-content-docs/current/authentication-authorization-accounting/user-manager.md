@@ -8,19 +8,18 @@ tags:
   - 'authentication'
   - 'authorization'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T10:01:56.280Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "用户管理器"
-translation_source: "llm"
 ---
 
 User Manager 是运行在 RouterOS 上的 RADIUS 服务器。它为多台路由器维护同一个用户数据库，每台路由器通过 [RADIUS](./radius.md) 客户端请求它认证用户。DHCP、[Dot1X](./dot1x.md)、HotSpot、IPsec、[PPP](./ppp-aaa.md)、无线以及路由器登录均可使用它。
 
-- User Manager 是一个单独的[软件包](/docs/getting-started/installation-and-upgrade/packages)，即 `user-manager`。它适用于除 SMIPS 外的所有架构。数据库存储在路由器上，因此请检查磁盘较小设备的可用空间。
+- User Manager 是一个单独的[软件包](../getting-started/installation-and-upgrade/packages.md)，即 `user-manager`。它适用于除 SMIPS 外的所有架构。数据库存储在路由器上，因此请检查磁盘较小设备的可用空间。
 - 认证方法包括 PAP、CHAP、MS-CHAP、MS-CHAPv2、EAP-TLS、EAP-TTLS 和 EAP-PEAP。
-- 许可级别限制活动会话的数量：请参阅 [MikroTik 设备](/docs/getting-started/routeros-licensing/mikrotik-hardware) 和 [x86 与 CHR](/docs/getting-started/routeros-licensing/x86) 的表格。同一用户的两个会话按两个会话计算。
+- 许可级别限制活动会话的数量：请参阅 [MikroTik 设备](../getting-started/routeros-licensing/mikrotik-hardware.md) 和 [x86 与 CHR](../getting-started/routeros-licensing/x86.md) 的表格。同一用户的两个会话按两个会话计算。
 - User Manager 遵循 [RFC 2865](https://tools.ietf.org/html/rfc2865) 和 [RFC 3579](https://tools.ietf.org/html/rfc3579)。
 
 ![PPPoE, DHCP and VPN servers, wireless access points, 802.1X switches and HotSpot routers send RADIUS requests to User Manager](/img/074aaadffaa40983.webp)
@@ -483,7 +482,7 @@ NAS 会针对每个会话接受来自 `/radius` 中每台服务器的更改请�
 - `otp-secret` 是 Base32 格式的密钥，Google Authenticator 等身份验证器应用即使用该格式。请在应用中输入相同的密钥。
 - 用户将密码和验证码一起输入。当应用显示 620872 时，luigi 使用 `Luigi-Pass-2620872` 登录。
 - 仅提供密码会被拒绝，且验证码仅能用于一次登录。
-- 验证码取决于时间。请正确设置 User Manager 路由器的 [clock](/docs/system-information-and-utilities/clock)，例如使用 NTP 客户端。
+- 验证码取决于时间。请正确设置 User Manager 路由器的 [clock](../system-information-and-utilities/clock.md)，例如使用 NTP 客户端。
 
 ### 使用一次性密码登录路由器 {#log-in-to-the-router-with-a-one-time-password}
 
@@ -557,7 +556,7 @@ Login,Password
 
 ![Three printable vouchers with the MikroTik logo, the user name, the password, the profile name trial and the text "If you want to extend time, please contact reception"](/img/abee06aa890ea583.png)
 
-这些文件可以像其他[文件](/docs/system-information-and-utilities/files)一样从路由器复制，也可以在 Web 浏览器中打开 `/um/PRIVATE/GENERATED/vouchers/`。在设置名称和密码之前，Web 服务器会拒绝访问 `PRIVATE` 文件夹：
+这些文件可以像其他[文件](../system-information-and-utilities/files.md)一样从路由器复制，也可以在 Web 浏览器中打开 `/um/PRIVATE/GENERATED/vouchers/`。在设置名称和密码之前，Web 服务器会拒绝访问 `PRIVATE` 文件夹：
 
 ```ros
 /user-manager/advanced/set web-private-username=report \
@@ -603,7 +602,7 @@ Login,Password
 
 ## 用户网页 {#web-page-for-users}
 
-每个用户都可以打开一个网页，查看账户和配置文件的统计信息。该页面位于 User Manager 路由器的 `/um/`，例如 `http://172.31.30.195/um/`。它使用路由器的 `www` 和 `www-ssl` [服务](/docs/system-information-and-utilities/services)。
+每个用户都可以打开一个网页，查看账户和配置文件的统计信息。该页面位于 User Manager 路由器的 `/um/`，例如 `http://172.31.30.195/um/`。它使用路由器的 `www` 和 `www-ssl` [服务](../system-information-and-utilities/services.md)。
 
 该页面可以修改。其文件位于 `um5files` 文件夹中：
 
@@ -642,7 +641,7 @@ Login,Password
 
 User Manager 将用户、配置文件、路由器、会话和支付记录保存在自己的数据库中，该数据库位于由 `db-path` 指定的文件夹 `/user-manager/database` 内。
 
-- 路由器的系统[备份](/docs/getting-started/configuration-management/backup)和 `/export` 不包含数据库。
+- 路由器的系统[备份](../getting-started/configuration-management/backup.md)和 `/export` 不包含数据库。
 - `enabled` 和 `db-path` 属于路由器配置，而不属于数据库。重置配置会更改这些设置。
 - 在进行重大更改前后，请保存数据库。
 
@@ -819,11 +818,11 @@ Tunnel-Medium-Type 的取值：
 
 ## 阅读更多 {#read-more}
 
-- [`/user-manager`](./user-manager.md), [`/user-manager/user`](./user.md), [`/user-manager/user/group`](/docs/cli-reference/user-manager/user/group), [`/user-manager/router`](/docs/cli-reference/user-manager/router), [`/user-manager/session`](/docs/cli-reference/user-manager/session)
-- [`/user-manager/limitation`](/docs/cli-reference/user-manager/limitation), [`/user-manager/profile`](/docs/cli-reference/user-manager/profile), [`/user-manager/profile-limitation`](/docs/cli-reference/user-manager/profile-limitation), [`/user-manager/user-profile`](/docs/cli-reference/user-manager/user-profile)
-- [`/user-manager/attribute`](/docs/cli-reference/user-manager/attribute), [`/user-manager/database`](/docs/cli-reference/user-manager/database), [`/user-manager/advanced`](/docs/cli-reference/user-manager/advanced), [`/user-manager/payment`](/docs/cli-reference/user-manager/payment)
+- [`/user-manager`](./user-manager.md), [`/user-manager/user`](./user.md), [`/user-manager/user/group`](../cli-reference/user-manager/user/group.md), [`/user-manager/router`](../cli-reference/user-manager/router.md), [`/user-manager/session`](../cli-reference/user-manager/session.md)
+- [`/user-manager/limitation`](../cli-reference/user-manager/limitation.md), [`/user-manager/profile`](../cli-reference/user-manager/profile.md), [`/user-manager/profile-limitation`](../cli-reference/user-manager/profile-limitation.md), [`/user-manager/user-profile`](../cli-reference/user-manager/user-profile.md)
+- [`/user-manager/attribute`](../cli-reference/user-manager/attribute.md), [`/user-manager/database`](../cli-reference/user-manager/database.md), [`/user-manager/advanced`](../cli-reference/user-manager/advanced.md), [`/user-manager/payment`](../cli-reference/user-manager/payment.md)
 - [RADIUS](./radius.md)
 - [PPP AAA](./ppp-aaa.md)
 - [Dot1X](./dot1x.md)
-- [Enterprise wireless security with User Manager](/docs/wireless/user-guides/enterprise-wireless-security-user)
-- [Enterprise Wi-Fi and MAC authentication with User Manager](/docs/wireless/wifi/configuring-enterprise-and-mac-authentication)
+- [使用 User Manager 实现企业无线安全](../wireless/user-guides/enterprise-wireless-security-user.md)
+- [企业 Wi-Fi 和 MAC 认证（使用 User Manager）](../wireless/wifi/configuring-enterprise-and-mac-authentication.md)

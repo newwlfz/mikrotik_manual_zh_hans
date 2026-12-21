@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/bgp/vpls"
 sidebar_position: 7
 title: "vpls"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/vpls
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T16:16:28.598Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -20,7 +16,7 @@ translation_source: "tm"
 
 基于 MP-BGP 的自动发现和信令（RFC 4761）。
 
-Cisco VPLS BGP-based auto-discovery (draft-ietf-l2vpn-signaling-08).
+Cisco VPLS 基于 BGP 的自动发现（draft-ietf-l2vpn-signaling-08）。
 
 为基于 BGP 的 VPLS 支持多个导入/导出的路由目标扩展团体（同时支持 RFC 4761 和 draft-ietf-l2vpn-signaling-08）。
 
@@ -32,7 +28,7 @@ Cisco VPLS BGP-based auto-discovery (draft-ietf-l2vpn-signaling-08).
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" unset="1"></ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum" unset="1"></ArgTableRow>
-<ArgTableRow arg="rd" typ="address (flags=R)" unset="1">Specifies the value that gets attached to VPLS NLRI so that receiving routers can distinguish advertisements that may otherwise look the same. This implies that a unique route-distinguisher for every VPLS must be used. It is not necessary to use the same route distinguisher for some VPLS on all routers forming that VPLS as distinguisher is not used for determining if some BGP NLRI is related to a particular VPLS (Route Target attribute is used for this), but it is mandatory to have different distinguishers for different VPLSes. Accepts three formats: `<AS>:<number>`, `<AS>L:<number>` and `<IPv4 address>:<number>`. See [Route Distinguisher and Route Target](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target).</ArgTableRow>
+<ArgTableRow arg="rd" typ="address (flags=R)" unset="1">Specifies the value that gets attached to VPLS NLRI so that receiving routers can distinguish advertisements that may otherwise look the same. This implies that a unique route-distinguisher for every VPLS must be used. It is not necessary to use the same route distinguisher for some VPLS on all routers forming that VPLS as distinguisher is not used for determining if some BGP NLRI is related to a particular VPLS (Route Target attribute is used for this), but it is mandatory to have different distinguishers for different VPLSes. Accepts three formats: `<AS>:<number>`, `<AS>L:<number>` and `<IPv4 address>:<number>`. See [路由区分符和路由目标](../../../user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target.md).</ArgTableRow>
 <ArgTableRow arg="site-id" typ="num" unset="1">Unique site identifier. Each site must have a unique site-id. A parameter must be set for&nbsp;RFC 4761 style VPLS signaling.</ArgTableRow>
 <ArgTableRow arg="cisco-id" typ="address" unset="1">Unique identifier. A parameter must be set for cisco-style VPLS signaling. In most cases this should not be used, any modern software supports RFC 4761 style signaling (see site-id parameter). Parameter is a merge of l2-router-id and RD, for example: 10.155.155.1&amp;6550:123</ArgTableRow>
 <ArgTableRow arg="import-route-targets" typ="multi { array-id, rt: address (flags=R)
@@ -44,7 +40,7 @@ Cisco VPLS BGP-based auto-discovery (draft-ietf-l2vpn-signaling-08).
 <ArgTableRow arg="pw-type" typ="enum (tagged-ethernet | raw-ethernet | vpls)" unset="1">Pseudowire type (RFC 4447 Section 5.2). By default, `raw-ethernet` is used.</ArgTableRow>
 <ArgTableRow arg="pw-l2mtu" typ="num" unset="1">L2MTU value advertised to a remote peer (RFC 4447 Section 5.2).</ArgTableRow>
 <ArgTableRow arg="pw-control-word" typ="enum (default | enabled | disabled)" unset="1">
-Whether the dynamic pseudowires use the control word (RFC 4623 Section 4). Read more in the [VPLS Control Word](/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word) article.
+Whether the dynamic pseudowires use the control word (RFC 4623 Section 4). Read more in the [VPLS Control Word](../../../user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md) article.
 - `default` (default) - RFC 4761 VPLS (`site-id`) uses the control word. Cisco-style VPLS (`cisco-id`) does not.
 - `enabled` - Use the control word.
 - `disabled` - Do not use the control word.

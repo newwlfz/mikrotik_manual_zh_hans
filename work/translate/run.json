@@ -1,38 +1,28 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T10:14:44.584Z",
- "finished_at": "2026-12-21T10:19:25.791Z",
+ "started_at": "2026-12-21T10:28:50.853Z",
+ "finished_at": "2026-12-21T10:43:13.306Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 6,
- "translated_blocks": 6,
- "translated_titles": 0,
+ "translated": 1530,
+ "translated_blocks": 1480,
+ "translated_titles": 2,
  "translated_sidebar_labels": 0,
- "translated_comments": 0,
- "llm_translated": 6,
- "tm_reused": 0,
- "pages": 58,
+ "translated_comments": 1,
+ "llm_translated": 1480,
+ "tm_reused": 50,
+ "pages": 151,
  "block_errors": [
-  {
-   "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
-   "reason": "echo",
-   "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 | | :-- | :-- | :-- | --: | | 高 | 时间关键型 PTP "
-  },
   {
    "file": "docs-7.24/developer-guides/rest-api.md",
    "reason": "not_translated",
    "sample": "| HTTP 方法 | CRUD | ROS | 说明 | |:--|:--|:--|:--| | GET | 读取 | print | 获取记录。 | | P"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "#### `VLAN Map`"
-  },
-  {
    "file": "docs-7.24/system-information-and-utilities/device-mode.md",
-   "reason": "table-rows-untranslated:1",
+   "reason": "echo",
    "sample": "| **功能 / 属性** | **Home** | **Basic** | **Advanced** | **ROSE** | | :-- | :-- | :"
   },
   {
@@ -42,17 +32,17 @@
   },
   {
    "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | IGMP Snooping¹ | ✓ | | DHC"
   },
   {
    "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | DHCP Snooping¹ | ✓ | | MST"
   },
   {
    "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✗ | | VLAN Filterin"
   },
   {
@@ -71,14 +61,14 @@
    "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN 过滤¹ | ✓ "
   },
   {
+   "file": "docs-7.25/system-information-and-utilities/device-mode.md",
+   "reason": "echo",
+   "sample": "| 功能/属性 | 操作/不可用的菜单 | Home | Basic | Advanced | ROSE | | :-- | :-- | :-- | :-- |"
+  },
+  {
    "file": "docs-7.25/bridging-and-switching.md",
    "reason": "echo",
    "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | IGMP 侦听¹ | ✓ | | DHCP 侦听¹ "
-  },
-  {
-   "file": "docs-7.25/system-information-and-utilities/device-mode.md",
-   "reason": "not_translated",
-   "sample": "| 功能/属性 | 操作/不可用的菜单 | Home | Basic | Advanced | ROSE | | :-- | :-- | :-- | :-- |"
   },
   {
    "file": "docs-7.25/hardware/peripherals.md",
@@ -86,74 +76,83 @@
    "sample": "| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | :"
   },
   {
-   "file": "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-   "reason": "echo",
-   "sample": "| PPK 来源 | 描述 | | :-- | :-- | | Static | 持久化、手动配置的密钥。 | | PSK | 动态生成的一次性预共享密钥。可选"
-  },
-  {
-   "file": "docs/getting-started/installation-and-upgrade/packages.md",
-   "reason": "echo",
-   "sample": "| 软件包列表 | 使用“Check for updates”加载列表后 | 启用软件包 | 选择“Apply Changes” | | :--- | :---"
-  },
-  {
-   "file": "docs/developer-guides/scripting/console-inspect.md",
-   "reason": "echo",
-   "sample": "| 类型 | 符号 | 符号类型 | 嵌套 | Nonorm | 文本 | | :-- | :-- | :-- | :-- | :-- | :-- | | sy"
+   "file": "docs/hardware/routerboard.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- RBcAP-2nD (cAP) - RBcAPGi-5acD2nD (cAP ac) - RBwsAP5Hac2nD (wsAP ac lite) - RB"
   },
   {
    "file": "docs/system-information-and-utilities/device-mode.md",
    "reason": "echo",
-   "sample": "| 功能 / 属性 | 相关操作 / 不可用的菜单 | Home | Basic | Advanced | ROSE | | :-- | :-- | :-- |"
+   "sample": "| 功能 / 属性 | 相关操作 / 不可用菜单 | Home | Basic | Advanced | ROSE | | :-- | :-- | :-- | "
   },
   {
    "file": "docs/developer-guides/scripting/console-inspect.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| 类型 | 符号 | 符号类型 | 嵌套 | Nonorm | 文本 | | :-- | :-- | :-- | :-- | :-- | :-- | | sy"
+   "sample": "| Type | Symbol | Symbol type | Nested | Nonorm | Text | | :-- | :-- | :-- | :--"
   },
   {
-   "file": "docs/bridging-and-switching.md",
+   "file": "docs/developer-guides/scripting/console-inspect.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| Type | Symbol | Symbol type | Nested | Nonorm | Text | | :-- | :-- | :-- | :--"
+  },
+  {
+   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
    "reason": "echo",
-   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN 过滤¹ | ✓ "
+   "sample": "| | Filter | RAW | | :-- | :-- | :-- | | 内置链 | input、forward、output | prerouting"
   },
   {
-   "file": "docs/bridging-and-switching.md",
+   "file": "docs/getting-started/installation-and-upgrade/packages.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN 过滤¹ | ✓ "
+   "sample": "| 软件包列表 | 使用“Check for updates”加载列表后 | 启用软件包 | 选择“Apply Changes” | | :--- | :---"
   },
   {
-   "file": "docs/bridging-and-switching.md",
+   "file": "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
+   "reason": "echo",
+   "sample": "| PPK 来源 | 描述 | | :-- | :-- | | Static | 持久化、手动配置的密钥。 | | PSK | 一次性动态生成的预共享密钥。可选"
+  },
+  {
+   "file": "docs/cli-reference/iot/mqtt/brokers.md",
+   "reason": "structure",
+   "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\">The broker entry has a last will"
+  },
+  {
+   "file": "docs/bridging-and-switching/quality-of-service.md",
+   "reason": "echo",
+   "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 | | :-- | :-- | :-- | --: | | High | 时间关键型 P"
+  },
+  {
+   "file": "docs/bridging-and-switching/switch-chip-features.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | IGMP Snooping¹ | ✓ | | DHC"
+   "sample": "| Switch chip | Port switching | Port mirroring | TX limit¹ | RX limit¹ | Host t"
   },
   {
-   "file": "docs/bridging-and-switching.md",
+   "file": "docs/hardware/peripherals.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✗ | | MSTP | ✗ | | VLAN Filterin"
+   "sample": "| Model | vendor-id | device-id | Tested RouterOS version | Comments | Format | "
   },
   {
-   "file": "hardware/iot-products/tg-lr-setup-guide.md",
-   "reason": "not_translated",
-   "sample": "| 序号 | PIN 模式 | 命令说明 | | --- | --- | --- | | 2 | 可选 | 激活：启用 [RUN](./hardware/tg-"
+   "file": "docs/bridging-and-switching/switch-chip-features.md",
+   "reason": "length_ratio",
+   "sample": "Specify the interfaces from which the device can be accessed:"
   },
   {
    "file": "hardware/switches/netpower-lite-8p.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| Standby | 2 · **容量（Ah）** 小时，并保持启用状态，直到被阻止或重置 | 很少循环使用、且必须始终保持满电以备 UPS 应用的铅酸电池。"
+   "reason": "echo",
+   "sample": "| Standby | 2 · **Capacity (Ah)** 小时，并保持启用状态，直到被阻止或重置 | 很少循环使用、且必须始终保持满电以备 UPS 应"
+  },
+  {
+   "file": "hardware/iot-products/tg-lr-setup-guide.md",
+   "reason": "echo",
+   "sample": "| 序号 | PIN 模式 | 命令说明 | | --- | --- | --- | | 2 | 可选 | 激活：启用 [RUN](./hardware/tg-"
   },
   {
    "file": "hub-docs/FANOUT.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| Hub 变更 | 必须推送的内容 | 必须重新构建的仓库 | 原因 | | --- | --- | --- | --- | | `locales.json`"
   }
  ],
  "policy_bilingual": {},
- "heading_untranslated": [
-  {
-   "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
-   "heading": "`VLAN Map`",
-   "reason": "model-kept-english-after-retry"
-  }
- ],
+ "heading_untranslated": [],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
  "script_warnings": [],
@@ -161,19 +160,22 @@
   "dryRun": false,
   "skipped": false,
   "reason": "cjk-regression",
-  "scanned": 4909,
-  "unchanged": 4677,
+  "scanned": 4911,
+  "unchanged": 2854,
   "baselined": 0,
-  "created": 136,
+  "created": 138,
   "preserved": 0,
-  "stale": 96,
-  "rebuilt": 0,
-  "blocked": 96,
+  "stale": 1919,
+  "rebuilt": 1764,
+  "blocked": 155,
   "dirty": true,
-  "tmHits": 0,
-  "reusedOverlay": 0,
-  "pendingBlocks": 0,
+  "tmHits": 29431,
+  "reusedOverlay": 72,
+  "pendingBlocks": 2714,
   "blocked_pages": [
+   "docs/bridging-and-switching/user-guides/basic-vlan-switching.md",
+   "docs/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+   "docs/bridging-and-switching.md",
    "docs/cli-reference/app/network.md",
    "docs/cli-reference/app/remove.md",
    "docs/cli-reference/app/restart.md",
@@ -187,6 +189,8 @@
    "docs/cli-reference/disk/btrfs/filesystem/remove-device.md",
    "docs/cli-reference/disk/btrfs/filesystem/scrub-start.md",
    "docs/cli-reference/disk/btrfs/filesystem.md",
+   "docs/cli-reference/disk/btrfs/subvolume.md",
+   "docs/cli-reference/disk/btrfs/transfer.md",
    "docs/cli-reference/disk/check.md",
    "docs/cli-reference/disk/nvme-discover.md",
    "docs/cli-reference/disk/raid-scrub.md",
@@ -218,9 +222,7 @@
    "docs/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
    "docs/cli-reference/interface/ethernet/switch/policer-qos-map.md",
    "docs/cli-reference/interface/ethernet/switch/port/reset-counters.md",
-   "docs/cli-reference/interface/ethernet/switch/port-isolation.md",
    "docs/cli-reference/interface/ethernet/switch/port-leakage.md",
-   "docs/cli-reference/interface/ethernet/switch/port.md",
    "docs/cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
    "docs/cli-reference/interface/ethernet/switch/qos/map/ip.md",
    "docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md",
@@ -237,12 +239,11 @@
    "docs/cli-reference/interface/ethernet/switch/reset-counters.md",
    "docs/cli-reference/interface/ethernet/switch/rule/reset-counters-all.md",
    "docs/cli-reference/interface/ethernet/switch/rule/reset-counters.md",
-   "docs/cli-reference/interface/ethernet/switch/rule.md",
    "docs/cli-reference/interface/ethernet/switch/shaper.md",
    "docs/cli-reference/interface/ethernet/switch/unicast-fdb/flush.md",
    "docs/cli-reference/interface/ethernet/switch/unicast-fdb.md",
    "docs/cli-reference/interface/ethernet/switch/vlan.md",
-   "docs/cli-reference/interface/ethernet/switch.md",
+   "docs/cli-reference/interface/mesh.md",
    "docs/cli-reference/interface/pppoe-server/monitor.md",
    "docs/cli-reference/interface/pwr-line/blink.md",
    "docs/cli-reference/interface/pwr-line/configure.md",
@@ -265,23 +266,80 @@
    "docs/cli-reference/iot/gpio/digital.md",
    "docs/cli-reference/iot/gpio.md",
    "docs/cli-reference/ip/cloud/advanced.md",
+   "docs/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate.md",
    "docs/cli-reference/ip/cloud/back-to-home-file/settings.md",
    "docs/cli-reference/ip/cloud/back-to-home-file.md",
    "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md",
+   "docs/cli-reference/ip/hotspot/service-port.md",
+   "docs/cli-reference/ip/pool/used.md",
+   "docs/cli-reference/ip/proxy/lookups.md",
+   "docs/cli-reference/ip/traffic-flow/target.md",
+   "docs/cli-reference/ipv6/dhcp-relay/option.md",
+   "docs/cli-reference/ipv6/firewall/filter.md",
+   "docs/cli-reference/lcd/backlight.md",
+   "docs/cli-reference/lcd/interface/display.md",
+   "docs/cli-reference/lcd/interface/pages.md",
+   "docs/cli-reference/lcd/interface.md",
+   "docs/cli-reference/lcd/recalibrate.md",
+   "docs/cli-reference/lcd/screen.md",
+   "docs/cli-reference/lcd/show.md",
+   "docs/cli-reference/lcd/take-screenshot.md",
+   "docs/cli-reference/partitions/restore-config-from.md",
+   "docs/cli-reference/ppp/secret.md",
+   "docs/cli-reference/radius.md",
+   "docs/cli-reference/routing/filter/community-large-list.md",
+   "docs/cli-reference/routing/ospf/area/range.md",
+   "docs/cli-reference/routing/ospf/area.md",
+   "docs/cli-reference/routing/rip/interface-template.md",
+   "docs/cli-reference/system/default-configuration/wps-sync-mode-script.md",
+   "docs/cli-reference/system/gps.md",
+   "docs/cli-reference/system/health/settings/detect-fans.md",
+   "docs/cli-reference/system/health.md",
+   "docs/cli-reference/system/license/generate-new-id.md",
+   "docs/cli-reference/system/license/output.md",
+   "docs/cli-reference/system/license/renew.md",
+   "docs/cli-reference/system/package/local-update.md",
+   "docs/cli-reference/system/package.md",
+   "docs/cli-reference/system/ptp/monitor.md",
+   "docs/cli-reference/system/ptp/port.md",
+   "docs/cli-reference/system/ptp/status.md",
+   "docs/cli-reference/system/ptp.md",
+   "docs/cli-reference/system/resource/cpu.md",
+   "docs/cli-reference/system/resource/irq/rps.md",
+   "docs/cli-reference/system/resource/irq.md",
+   "docs/cli-reference/system/resource/monitor.md",
+   "docs/cli-reference/system/swos/load-config.md",
+   "docs/cli-reference/system/swos/password.md",
+   "docs/cli-reference/system/swos/upgrade.md",
+   "docs/cli-reference/task/terminate.md",
+   "docs/cli-reference/tool/romon/ssh.md",
+   "docs/cli-reference/tool/traffic-generator/stats/port.md",
+   "docs/cli-reference/tool/traffic-generator/stats/raw.md",
+   "docs/cli-reference/tool/traffic-generator/stats/stream.md",
+   "docs/cli-reference/tool/traffic-generator/stream.md",
+   "docs/cli-reference/tool/traffic-generator.md",
+   "docs/cli-reference/user/group.md",
+   "docs/cli-reference/user-manager/advanced.md",
+   "docs/cli-reference/user-manager/database.md",
+   "docs/cli-reference/user-manager.md",
+   "docs/internet-of-things/bluetooth.md",
+   "docs/management-tools/winbox.md",
+   "hardware/accessories/ftc21-ups.md",
    "hardware/indoor-wireless/hap-ac-2.md",
-   "hardware/indoor-wireless/hap-ac-lite.md"
+   "hardware/indoor-wireless/hap-ac-lite.md",
+   "hardware/iot-products/tg-lr-setup-guide.md"
   ]
  },
  "pending": {
-  "blocks": 75,
+  "blocks": 73,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 58,
-  "units": 75,
+  "pages": 59,
+  "units": 73,
   "bySection": {
    "docs": {
-    "blocks": 24,
+    "blocks": 22,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -339,7 +397,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/switch-chip-features.md",
-    "blocks": 1,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -347,7 +405,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching.md",
-    "blocks": 5,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -403,6 +461,14 @@
    {
     "section": "docs",
     "path": "hardware/peripherals.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "hardware/routerboard.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -781,13 +847,13 @@
  },
  "pending_comments": 0,
  "intentional_english": {
-  "blocks": 1978,
+  "blocks": 1987,
   "rules": {
-   "heading-exempt": 1945,
+   "heading-exempt": 1954,
    "policy-satisfied": 10,
    "tm-identity": 23
   },
-  "files": 711,
+  "files": 713,
   "top_files": {
    "hardware/iot-products/tg-lr-setup-guide.md": 42,
    "docs/mobile-networking/bg77-modem-at-commands.md": 14,
@@ -804,18 +870,18 @@
    "docs/mobile-networking/lte-5g.md": 10,
    "docs/wired-connections/mikrotik-wired-interface-compatibility.md": 10,
    "versioned_docs/version-7.25/wired-connections/mikrotik-wired-interface-compatibility.md": 10,
+   "docs/bridging-and-switching/l3-hardware-offloading.md": 9,
    "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md": 9,
    "docs/wireless/abgn/wireless-interface.md": 9,
    "versioned_docs/version-7.24/wired-connections/mikrotik-wired-interface-compatibility.md": 9,
-   "versioned_docs/version-7.25/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md": 9,
-   "docs/storage/raid.md": 8
+   "versioned_docs/version-7.25/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md": 9
   },
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 61509,
-  "completion": 28434,
-  "calls": 37
+  "prompt": 646943,
+  "completion": 247771,
+  "calls": 474
  },
  "model": "deepseek-v4.1-flash",
  "error": null

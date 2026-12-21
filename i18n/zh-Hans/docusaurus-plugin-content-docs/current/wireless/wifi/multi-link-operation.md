@@ -8,11 +8,7 @@ tags:
   - 'wifi7'
   - 'mlo'
 source: https://manual.mikrotik.com/docs/wireless/wifi/multi-link-operation
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "多链路操作（MLO）"
 ---
 
@@ -42,7 +38,7 @@ Columns: RADIO-MAC, ML-GROUP, INTERFACE
 
 ## 使用网络菜单设置 MLO {#set-up-mlo-with-the-network-menu}
 
-`/interface/wifi/network` 中的网络默认使用 MLO（`mlo=yes`）：RouterOS 会将一个 `ml-group` 中所有匹配射频上的网络接口合并到一个 MLD 接口中。该网络来自 [hAP be³ Media 入门](/docs/wireless/wifi/first-steps-hap-be3-media)：
+`/interface/wifi/network` 中的网络默认使用 MLO（`mlo=yes`）：RouterOS 会将一个 `ml-group` 中所有匹配射频上的网络接口合并到一个 MLD 接口中。该网络来自 [hAP be³ Media 入门](./first-steps-hap-be3-media.md)：
 
 ```ros
 /interface/wifi/network
@@ -109,7 +105,7 @@ Flags: A - AUTHORIZED
 - `master`：仅主接口。
 - `disabled`（默认）：不创建 MLD 接口。
 
-在 CAP 上，`/interface/wifi/cap` 中的 `mld-datapath` 用于将 MLD 接口添加到网桥；CAP 模式将其设置为 `capdp`。MLD 接口保留在 CAP 上：即使配置将 `traffic-processing` 设置为 CAPsMAN，其流量仍在 CAP 上处理。有关示例，请参阅 [WiFi CAPsMAN](/docs/wireless/wifi/capsman)。
+在 CAP 上，`/interface/wifi/cap` 中的 `mld-datapath` 用于将 MLD 接口添加到网桥；CAP 模式将其设置为 `capdp`。MLD 接口保留在 CAP 上：即使配置将 `traffic-processing` 设置为 CAPsMAN，其流量仍在 CAP 上处理。有关示例，请参阅 [WiFi CAPsMAN](./capsman.md)。
 
 ## 检查客户端 {#check-a-client}
 
@@ -124,6 +120,6 @@ Flags: A - AUTHORIZED
 
 ## 相关页面 {#related-pages}
 
-- [hAP be³ Media 入门](/docs/wireless/wifi/first-steps-hap-be3-media)
+- [hAP be³ Media 入门](./first-steps-hap-be3-media.md)
 - [WiFi](/docs/wireless/wifi/docs/wireless/wifi)：`/interface/wifi` 的 Network 部分和 MLD 属性。
-- [WiFi CAPsMAN](/docs/wireless/wifi/capsman)
+- [WiFi CAPsMAN](./capsman.md)

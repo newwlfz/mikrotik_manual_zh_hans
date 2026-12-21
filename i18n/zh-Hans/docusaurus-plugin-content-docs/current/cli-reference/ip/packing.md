@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/ip/packing"
 sidebar_position: 15
 title: "packing"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/packing
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T10:49:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## ip/packing 
 **类型：** 目录
 
-打包规则将接口的出站数据包聚合为更大的数据包，可选压缩，并在接收端解包。两台路由器都需要在该接口上启用邻居发现。路由器通过打包链路发起的 TCP 连接会失败，详情请参阅 [IP Packing](/docs/system-information-and-utilities/ip-packing)。
+打包规则将接口的出站数据包聚合为更大的数据包，可选压缩，并在接收端解包。两台路由器都需要在该接口上启用邻居发现。路由器通过打包链路发起的 TCP 连接会失败，详情请参阅 [IP 打包](../../system-information-and-utilities/ip-packing.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Packing rule is disabled.</ArgTableRow>

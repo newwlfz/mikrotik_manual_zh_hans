@@ -3,10 +3,7 @@ sidebar_key: "cli-reference/cmr/device/run-script"
 sidebar_position: 5
 title: "run-script"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/device/run-script
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +12,7 @@ translation_model: "subq-savant-1.4-free"
 **软件包：** cmr
 **类型：** Command
 
-在每台所选设备上运行单行 RouterOS 脚本，并显示每台设备的状态和输出。使用 `numbers` 或 `labels` 选择设备。未选择设备时，命令会失败并提示“numbers and/or labels required”。如果标签未匹配任何设备，则命令会失败并提示“no devices selected”。脚本在每台设备上以固定的一组策略运行，其中包括 `policy` 和 `sensitive`。[CMR](/docs/management-tools) 页面的 run-script 权限部分列出了这些策略，以及脚本可利用它们执行的操作。
+在每台所选设备上运行单行 RouterOS 脚本，并显示每台设备的状态和输出。使用 `numbers` 或 `labels` 选择设备。未选择设备时，命令会失败并提示“numbers and/or labels required”。如果标签未匹配任何设备，则命令会失败并提示“no devices selected”。脚本在每台设备上以固定的一组策略运行，其中包括 `policy` 和 `sensitive`。[CMR](../../../management-tools.md) 页面的 run-script 权限部分列出了这些策略，以及脚本可利用它们执行的操作。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="script" typ="alt { script: string

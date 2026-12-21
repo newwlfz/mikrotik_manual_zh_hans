@@ -3,18 +3,14 @@ sidebar_key: "cli-reference/tool/traffic-generator/packet-template"
 sidebar_position: 3
 title: "packet-template"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/packet-template
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:22:55.830Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
 
 ## tool/traffic-generator/packet-template 
 **类型：** 目录
-根据头部参数构建数据流的数据包内容：MAC、VLAN、IPv4/IPv6、UDP 和 TCP 字段，以及有效载荷。许多头部字段值在可推导时会被假定；假定值只读，编辑模板时会重新推导。请参阅 [Traffic Generator](/docs/diagnostics-monitoring-and-troubleshooting) 指南。
+根据头部参数构建数据流的数据包内容：MAC、VLAN、IPv4/IPv6、UDP 和 TCP 字段，以及有效载荷。许多头部字段值在可推导时会被假定；假定值只读，编辑模板时会重新推导。请参阅 [Traffic Generator](../../../diagnostics-monitoring-and-troubleshooting.md) 指南。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Descriptive name of the packet template.</ArgTableRow>

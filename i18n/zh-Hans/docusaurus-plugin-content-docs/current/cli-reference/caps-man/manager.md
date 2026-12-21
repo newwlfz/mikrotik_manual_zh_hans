@@ -2,10 +2,7 @@
 sidebar_key: "cli-reference/caps-man/manager"
 title: "manager"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/manager
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +11,7 @@ translation_model: "subq-savant-1.4-free"
 **软件包：** wireless-rep
 **类型：** 设置目录
 
-`wireless` 软件包的 CAPsMAN 设置。参见 [CAPsMAN 的工作原理](/docs/wireless/abgn/capsman/ap-controller-capsman)。
+`wireless` 软件包的 CAPsMAN 设置。参见 [CAPsMAN 的工作原理](../../wireless/abgn/capsman/ap-controller-capsman.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Whether CAPsMAN runs on this router. Default: no.</ArgTableRow>

@@ -8,11 +8,7 @@ tags:
   - 'container'
   - 'freeradius'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-freeradius-server
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "Container - FreeRADIUS 服务器"
 ---
 
@@ -20,13 +16,13 @@ sidebar_label: "Container - FreeRADIUS 服务器"
 
 借助 Container，RouterOS 可以运行原本需要网络中单独设备或机器才能运行的服务器。
 
-[RADIUS](/docs/authentication-authorization-accounting/radius)（Remote Authentication Dial-In User Service）让 RouterOS 能够对照中央服务器检查用户名和密码，例如用于 [PPP](/docs/mobile-networking/ppp)、[PPPoE](/docs/virtual-private-networks/pppoe)、[L2TP](/docs/virtual-private-networks/l2tp)、HotSpot 和路由器登录。本指南在路由器的 Container 中运行 [FreeRADIUS](https://www.freeradius.org/) 服务器，添加一个用户，并使用该用户登录路由器。
+[RADIUS](../../authentication-authorization-accounting/radius.md)（Remote Authentication Dial-In User Service）让 RouterOS 能够对照中央服务器检查用户名和密码，例如用于 [PPP](../../mobile-networking/ppp.md)、[PPPoE](../../virtual-private-networks/pppoe.md)、[L2TP](../../virtual-private-networks/l2tp.md)、HotSpot 和路由器登录。本指南在路由器的 Container 中运行 [FreeRADIUS](https://www.freeradius.org/) 服务器，添加一个用户，并使用该用户登录路由器。
 
 镜像为 [Docker Hub 上的 freeradius/freeradius-server](https://hub.docker.com/r/freeradius/freeradius-server)。查看其 [tags](https://hub.docker.com/r/freeradius/freeradius-server/tags) 以了解所支持的架构；`alpine` 标签体积更小，且使用的配置路径与本指南不同。
 
 ## 摘要 {#summary}
 
-先阅读 [container](/docs/containers) 指南，尤其是[免责声明](/docs/containers#disclaimer)和[要求](/docs/containers#requirements)：必须安装 `container` 软件包，并在 device-mode 中启用 Container。
+请先阅读 [Container](../../containers.md) 指南，尤其是[免责声明](../../containers.md#disclaimer)和[要求](../../containers.md#requirements)：必须安装 `container` 软件包，并在 device-mode 中启用容器。
 
 该镜像下载约需 90 MB，解压后占用空间更大，因此本示例将其解压到外部磁盘 `disk1`。
 
@@ -45,7 +41,7 @@ sidebar_label: "Container - FreeRADIUS 服务器"
 /interface/veth/add name=veth3 address=172.20.0.2/24 gateway=172.20.0.1
 ```
 
-为 Container 创建网桥，为其分配地址，并将 veth 接口添加到该网桥：
+为 Container 创建网桥，为其分配地址，并将 veth 接口添加到其中：
 
 ```routeros
 /interface/bridge/add name=freeradius
@@ -63,7 +59,7 @@ sidebar_label: "Container - FreeRADIUS 服务器"
 
 ### Image
 
-本示例从 Docker Hub 下载镜像（参见 [Registry](/docs/containers#registry)）；也可以从 [.tar](/docs/containers#option-b-import-image-from-pc) 文件导入。设置下载镜像的解压目录：
+本示例从 Docker Hub 下载镜像（见 [Registry](../../containers.md#registry)）；也可以从 [.tar](../../containers.md#option-b-import-image-from-pc) 文件导入。设置下载镜像的解压目录：
 
 ```routeros
 /container/config/set tmpdir=disk1/pull
@@ -79,7 +75,7 @@ sidebar_label: "Container - FreeRADIUS 服务器"
 
 `cmd="-X"` 以调试模式启动 FreeRADIUS：它会将每个请求及其结果写入日志，有助于你配置服务器。
 
-RouterOS 会下载并解压镜像。使用 `/container/print` 查看进度；解压完成后，Container 状态为 `stopped`。
+RouterOS 下载并解压镜像。使用 `/container/print` 检查进度；解压完成后，Container 状态为 `stopped`。
 
 ### 启动 Container {#start-the-container}
 
@@ -87,7 +83,7 @@ RouterOS 会下载并解压镜像。使用 `/container/print` 查看进度；解
 /container/start [find where name=freeradius]
 ```
 
-启用 Container 日志记录后，[日志](/docs/diagnostics-monitoring-and-troubleshooting/log) 中会显示服务器启动信息（`/log/print where topics~"container"`，部分行已省略）：
+启用 Container 日志记录后，[日志](../../diagnostics-monitoring-and-troubleshooting/log.md) 中会显示服务器启动信息（`/log/print where topics~"container"`，部分行已省略）：
 
 ```text
 2026-11-24 07:11:43 container,info,debug freeradius: FreeRADIUS Version 3.2.10 
@@ -98,7 +94,7 @@ RouterOS 会下载并解压镜像。使用 `/container/print` 查看进度；解
 
 ## 服务器配置 {#server-configuration}
 
-服务器的配置文件位于 Container 根目录下的 `disk1/freeradius/etc/freeradius`。使用 SFTP 下载这些文件（必须启用 SSH [服务](/docs/system-information-and-utilities/services)），编辑后再上传回去。本指南会修改两个文件：
+服务器的配置文件位于 Container 根目录下的 `disk1/freeradius/etc/freeradius`。使用 SFTP 下载这些文件（必须启用 SSH [服务](../../system-information-and-utilities/services.md)），编辑后再上传回去。本指南会修改两个文件：
 
 - `clients.conf` - 可向服务器发送请求的 RADIUS 客户端（如路由器等设备）；
 - `mods-config/files/authorize` - 用户。
@@ -202,7 +198,7 @@ Columns: NAME, VIA, GROUP
 0 R bob   ssh  read 
 ```
 
-`R` 标志表示该会话已通过 RADIUS 认证。`bob` 属于 `read` 组，即 `/user/aaa` 的 `default-group`，因为服务器未针对该用户发送组信息。关于如何在服务器上设置组，以及 RADIUS 账户登录路由器时需要注意的事项，请参阅[使用 RADIUS 账户登录路由器](/docs/authentication-authorization-accounting/radius#log-in-to-the-router-with-radius-accounts)。
+`R` 标志表示该会话已通过 RADIUS 认证。`bob` 属于 `read` 组，即 `/user/aaa` 的 `default-group`，因为服务器未针对该用户发送组信息。关于如何在服务器上设置组，以及 RADIUS 账户登录路由器时需要注意的事项，请参阅[使用 RADIUS 账户登录路由器](../../authentication-authorization-accounting/radius.md#log-in-to-the-router-with-radius-accounts)。
 
 Container 日志显示了请求与应答：
 
@@ -234,6 +230,6 @@ Container 日志显示了请求与应答：
  2026-11-24 07:12:56 container,info,debug freeradius: (7) Sent Access-Reject Id 5 from 172.20.0.2:1812 to 172.20.0.1:52158 length 121
 ```
 
-如需在路由器侧进行更多检查，请参阅 RADIUS 页面中的[检查与故障排查](/docs/authentication-authorization-accounting/radius#check-and-troubleshoot)。
+如需在路由器侧进行更多检查，请参阅 RADIUS 页面中的[检查与故障排查](../../authentication-authorization-accounting/radius.md#check-and-troubleshoot)。
 
-本指南使用的命令，请参阅 [`/container`](/docs/cli-reference/container)、[`/container/config`](/docs/cli-reference/container/config)、[`/radius`](/docs/cli-reference/radius) 和 [`/user/aaa`](/docs/cli-reference/user/aaa)。
+本指南使用的命令，请参阅 [`/container`](../../cli-reference/container.md)、[`/container/config`](../../cli-reference/container/config.md)、[`/radius`](../../cli-reference/radius.md) 和 [`/user/aaa`](../../cli-reference/user/aaa.md)。

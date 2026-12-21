@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/history"
 sidebar_position: 11
 title: "history"
 source: https://manual.mikrotik.com/docs/cli-reference/system/history
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T20:21:19.170Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## system/history 
 **类型：** 目录
 
-配置更改列表，可从任意会话（CLI、GUI 或 API）进行。`/undo` 和 `/redo` 会撤销或重新应用上一次更改；每再执行一次 `/undo` 会撤销其之前的那次更改。该列表保留最近 100 次更改，并在路由器重启时清空。安全模式开启时所做的更改会以 `F` 标志保留，如果安全模式会话在没有解除安全模式的情况下结束，这些更改将被撤销。请参阅[配置管理](/docs/getting-started/configuration-management#undo-and-redo-changes)。
+配置更改列表，可从任意会话（CLI、GUI 或 API）进行。`/undo` 和 `/redo` 会撤销或重新应用上一次更改；每再执行一次 `/undo` 会撤销其之前的那次更改。该列表保留最近 100 次更改，并在路由器重启时清空。安全模式开启时所做的更改会以 `F` 标志保留，如果安全模式会话在没有解除安全模式的情况下结束，这些更改将被撤销。请参阅[配置管理](../../getting-started/configuration-management.md#undo-and-redo-changes)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="U" typ="undoable">The change can be undone with `/undo`.</ArgTableRow>

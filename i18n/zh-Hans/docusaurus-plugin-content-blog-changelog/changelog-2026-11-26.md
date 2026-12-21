@@ -3,15 +3,11 @@ title: "文档更新 - 2026 年 11 月 26 日"
 date: 2026-11-26T00:00:00.000Z
 slug: /changelog-2026-11-26
 source: https://manual.mikrotik.com/changelog/changelog-2026-11-26
-captured_at: '2026-12-21T07:33:54.770Z'
+captured_at: '2026-12-21T10:05:12.864Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 11 月 26 日"
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 2026 年 11 月 26 日文档更改摘要。
@@ -23,7 +19,7 @@ translation_source: "llm"
 -   **[企业级 Wi-Fi 与 MAC 认证](/docs/wireless/wifi/configuring-enterprise-and-mac-authentication)**：新增的 Wi-Fi 指南。`/interface/wifi/aaa` 以及使用 `query-radius` 的 MAC 认证此前没有示例；现有的企业级指南介绍的是使用 `/radius` 的独立接入点，而非 CAPsMAN。该指南创建证书，为员工创建使用 PEAP/MSCHAPv2 的 User Manager 组，为设备创建使用 PAP 的组；创建一个 Staff SSID，启用 WPA2-Enterprise 和带 FT 的 WPA3-Enterprise，以及一个使用 PSK 的 IoT SSID，并添加一条访问列表规则，通过 `username-format=aaaaaaaaaaaa` 将 MAC 地址发送到 RADIUS。该指南链接自 [User Manager](/docs/authentication-authorization-accounting/user-manager) 页面。
 -   **[hAP be3 Media 快速入门](/docs/wireless/wifi/first-steps-hap-be3-media) 和 [多链路操作](/docs/wireless/wifi/multi-link-operation)**：新增的 Wi-Fi 页面。第一篇介绍连接、默认配置的作用、互联网连接检查、使用 `/interface/wifi/network` 创建自有 Wi-Fi 网络，以及独立的 2.4 GHz IoT 网络。第二篇介绍支持 MLO 的射频、通过 network 菜单配置 MLO、`mlo=no`、WPA3 要求、不使用 network 菜单的 MLD、在 CAPsMAN 中使用 MLO，以及如何检查客户端。
 
-## 防火墙和 QoS {#firewall--qos}
+## 防火墙与 QoS {#firewall--qos}
 
 -   **[数据包流程](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)**：四个交换芯片示意图已按页面其他示意图的风格重绘为 SVG，提供浅色和深色版本，菱形更宽，并高亮显示了每个操作步骤的路径。
 
@@ -40,7 +36,7 @@ translation_source: "llm"
 
 -   **[GRE](/docs/virtual-private-networks/gre) 和 [EoIP](/docs/virtual-private-networks/eoip)**：纯 IPv6 站点示例：桥接的 EoIPv6 隧道和 IPv4-over-GRE6 隧道，两者均运行在采用默认防火墙的纯 IPv6 链路上，无需添加规则。`remote-address` 在 `gre`、`gre6`、`eoip` 和 `eoipv6` 上接受 DNS 名称，解析后的地址会显示在 `current-remote-address` 中。修正了 GRE 故障排除中声称其仅接受 IP 地址的表述。
 
-## 认证和 AAA {#authentication--aaa}
+## 身份验证与 AAA {#authentication--aaa}
 
 -   **[User Manager](/docs/authentication-authorization-accounting/user-manager) 和 [RADIUS](/docs/authentication-authorization-accounting/radius)**：新增“在用户连接期间更改套餐”一节，说明如何通过 CoA 使用 `activate-user-profile` 更改限制，并提供一张表格，列出哪些更改会发送 CoA、哪些会发送 Disconnect，以及 NAS 无响应时会发生什么。另有新增：“带域名的用户名”和“将另一个 realm 的用户发送到另一台服务器”。RADIUS 现在说明：传入请求使用地址与源地址匹配的条目的密钥进行校验；通过 `Acct-Session-Id` 查找 DHCP 租约；路由器登录会返回 NAK。所有示例均使用中性的用户名。
 

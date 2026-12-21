@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/note"
 sidebar_position: 17
 title: "note"
 source: https://manual.mikrotik.com/docs/cli-reference/system/note
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T20:52:04.474Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## system/note
 **类型：** 设置目录
 
-路由器在登录时向管理员显示的文本，例如路由器的用途、联系方式或警告。示例请参阅 [Note](/docs/cli-reference/system/note)。
+路由器在登录时向管理员显示的文本，例如路由器的用途、联系方式或警告。示例请参阅 [Note](./note.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="show-at-login" typ="bool">Show the note after login: in interactive command-line sessions such as SSH or Telnet, right after the banner, and in WinBox. A command run over SSH without an interactive session does not show it. Default: yes.</ArgTableRow>

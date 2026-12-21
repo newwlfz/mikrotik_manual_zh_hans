@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ipv6/dhcp-relay"
 title: "dhcp-relay"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-relay
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T12:49:20.527Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## ipv6/dhcp-relay
 **类型：** 目录
 
-DHCPv6 relay 将其接口上客户端的 DHCPv6 消息封装为 Relay-Forward 消息并转发至 DHCPv6 服务器，并将服务器的 Relay-Reply 消息回送至客户端。概览请参阅 [DHCP Relay](/docs/network-management/dhcp/relay)。
+DHCPv6 relay 将其接口上客户端的 DHCPv6 消息封装为 Relay-Forward 消息并转发至 DHCPv6 服务器，并将服务器的 Relay-Reply 消息回送至客户端。概览请参阅 [DHCP Relay](../../network-management/dhcp/relay.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The relay is disabled.</ArgTableRow>

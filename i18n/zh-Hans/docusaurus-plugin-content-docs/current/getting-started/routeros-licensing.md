@@ -7,11 +7,7 @@ tags:
   - 'mikrotik-hardware'
   - 'chr'
 source: https://manual.mikrotik.com/docs/getting-started/routeros-licensing
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "RouterOS 许可证密钥"
 ---
 
@@ -26,13 +22,13 @@ sidebar_label: "RouterOS 许可证密钥"
 
 | 平台 | 标识符 | 授权方式 | 指南 |
 | :-- | :-- | :-- | :-- |
-| MikroTik 硬件 | Software ID | 许可证已预装；可购买更高级别的许可证 | [MikroTik 硬件授权](/docs/getting-started/routeros-licensing/mikrotik-hardware) |
-| x86（PC） | Software ID | 24 小时试用，之后可使用免费演示许可证，或将购买的许可证密钥粘贴到路由器中 | [x86 授权](/docs/getting-started/routeros-licensing/x86) |
-| CHR | System ID | 默认使用免费级别；试用级别和付费级别可通过 MikroTik.com 账户获取 | [CHR 授权](/docs/getting-started/routeros-licensing/chr/chr-licensing) |
+| MikroTik 硬件 | Software ID | 许可证已预装；可购买更高级别的许可证 | [MikroTik 硬件授权](./routeros-licensing/mikrotik-hardware.md) |
+| x86（PC） | Software ID | 24 小时试用，之后可使用免费演示许可证，或将购买的许可证密钥粘贴到路由器中 | [x86 授权](./routeros-licensing/x86.md) |
+| CHR | System ID | 默认使用免费级别；试用级别和付费级别可通过 MikroTik.com 账户获取 | [CHR 授权](./routeros-licensing/chr/chr-licensing.md) |
 
 ## 检查路由器许可证 {#check-the-license-of-a-router}
 
-[`/system/license`](/docs/cli-reference/system/license) 菜单显示标识符和许可证级别。相同信息也可在 [WinBox](/docs/management-tools/winbox) 和 [WebFig](/docs/management-tools/webfig) 的 License 菜单中查看。
+[`/system/license`](../cli-reference/system/license.md) 菜单显示标识符和许可证级别。相同信息也可在 [WinBox](../management-tools/winbox.md) 和 [WebFig](../management-tools/webfig.md) 的 License 菜单中查看。
 
 在 MikroTik 硬件上，`nlevel` 是许可证级别编号，`features` 列出已授权的额外功能：
 
@@ -53,6 +49,6 @@ sidebar_label: "RouterOS 许可证密钥"
 
 ## 安装指南 {#installation-guides}
 
-- [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)：在 MikroTik 硬件上重新安装或恢复 RouterOS。
-- [x86 安装](/docs/getting-started/installation-and-upgrade/install/x86-installation)：通过 USB 驱动器或使用 Netinstall 进行 x86 安装。
-- [CHR 安装](/docs/getting-started/installation-and-upgrade/install/chr-installation)：在受支持的虚拟化平台和云平台上安装 CHR。
+- [Netinstall](./installation-and-upgrade/netinstall.md)：在 MikroTik 硬件上重新安装或恢复 RouterOS。
+- [x86 安装](./installation-and-upgrade/install/x86-installation.md)：通过 USB 驱动器或使用 Netinstall 进行 x86 安装。
+- [CHR 安装](./installation-and-upgrade/install/chr-installation.md)：在受支持的虚拟化平台和云平台上安装 CHR。

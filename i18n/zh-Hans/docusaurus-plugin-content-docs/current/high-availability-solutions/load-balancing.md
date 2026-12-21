@@ -7,11 +7,7 @@ tags:
   - 'firewall-mangle'
   - 'bonding'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "负载均衡"
 ---
 
@@ -35,12 +31,12 @@ sidebar_label: "负载均衡"
 
 | 您要 | 参阅 |
 | :-- | :-- |
-| 仅当第一条互联网链路发生故障时才使用第二条互联网链路 | [故障转移（WAN 备份）](/docs/high-availability-solutions/load-balancing/failover-wan-backup) |
-| 同时使用两条互联网链路 | [按连接分类器](/docs/high-availability-solutions/load-balancing/per-connection-classifier) |
-| 在您自己的两台设备之间聚合多条链路 | [Bonding](/docs/high-availability-solutions/bonding) |
-| 检查递归路由如何选择下一跳 | [路由决策](/docs/user-guides/routing-and-networking-protocols/routing-decision) |
-| 在路由协议的等价路由上进行均衡 | [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) |
-| 为自定义均衡规则标记数据包和连接 | [Mangle](/docs/firewall-and-quality-of-service/firewall/mangle) |
+| 仅当第一条互联网链路发生故障时才使用第二条互联网链路 | [故障转移（WAN 备份）](./load-balancing/failover-wan-backup.md) |
+| 同时使用两条互联网链路 | [按连接分类器](./load-balancing/per-connection-classifier.md) |
+| 在您自己的两台设备之间聚合多条链路 | [绑定](./bonding.md) |
+| 检查递归路由如何选择下一跳 | [路由决策](../user-guides/routing-and-networking-protocols/routing-decision.md) |
+| 在路由协议的等价路由上进行均衡 | [OSPF](../user-guides/routing-and-networking-protocols/unicast/ospf.md) |
+| 为自定义均衡规则标记数据包和连接 | [Mangle](../firewall-and-quality-of-service/firewall/mangle.md) |
 
 ## 简单故障切换 {#simple-failover}
 
@@ -51,7 +47,7 @@ sidebar_label: "负载均衡"
 /ip/route/add gateway=192.168.2.1 distance=2 check-gateway=ping
 ```
 
-路由器会 Ping 每条路由的网关。当第一个网关不应答时，其路由变为非活动状态，第二条路由随即接管。当第一个网关再次应答时，其路由重新变为活动状态，第二条路由则作为备用。[故障切换（WAN Backup）](/docs/high-availability-solutions/load-balancing/failover-wan-backup) 提供完整设置，以及检查网关后路径是否可达的方法。
+路由器会 Ping 每条路由的网关。当第一个网关不应答时，其路由变为非活动状态，第二条路由随即接管。当第一个网关再次应答时，其路由重新变为活动状态，第二条路由则作为备用。[故障切换（WAN Backup）](./load-balancing/failover-wan-backup.md) 提供完整设置，以及检查网关后路径是否可达的方法。
 
 ## 本节内容 {#in-this-section}
 

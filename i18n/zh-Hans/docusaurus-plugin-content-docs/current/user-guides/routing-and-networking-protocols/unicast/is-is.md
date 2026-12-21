@@ -7,11 +7,7 @@ tags:
   - 'is-is'
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/is-is
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 IS-IS（Intermediate System to Intermediate System）是一种内部网关协议（IGP），用于在一个自治系统内分发 IP 路由信息。它最初针对 CLNP 设计，后来扩展至支持 IP（Integrated IS-IS）。RouterOS 将其用于 IPv4 和 IPv6。
@@ -31,9 +27,9 @@ IS-IS 按两个级别进行路由。Level 1（L1）路由在区域内运行。Le
 ## 术语 {#terms}
 
 - **IS**（Intermediate System）— 路由器。
-- **LSP**（Link State PDU）— 路由器对其链路、邻居和前缀的描述。RouterOS 在 [`/routing/isis/lsp`](/docs/cli-reference/routing/isis/lsp) 中显示该数据库。
+- **LSP**（Link State PDU）— 路由器对其链路、邻居和前缀的描述。RouterOS 在 [`/routing/isis/lsp`](../../../cli-reference/routing/isis/lsp.md) 中显示该数据库。
 - **SPF**（shortest path first）— 根据 LSP 数据库计算路由的算法。
-- **邻接关系**（Adjacency）— 完成 Hello 交换后与邻居路由器建立的链路。RouterOS 在 [`/routing/isis/neighbor`](/docs/cli-reference/routing/isis/neighbor) 中显示邻接关系。
+- **邻接关系**（Adjacency）— 完成 Hello 交换后与邻居路由器建立的链路。RouterOS 在 [`/routing/isis/neighbor`](../../../cli-reference/routing/isis/neighbor.md) 中显示邻接关系。
 - **DIS**（Designated Intermediate System）— 在数据库中代表广播链路、并保持该链路上各路由器同步的路由器。L1 和 L2 各自选举独立的 DIS。
 - **Level 1（L1）路由** — 区域内的路由。L1 路由器仅与同一区域的路由器形成邻接关系。
 - **Level 2（L2）路由** — 区域之间的路由。
@@ -64,8 +60,8 @@ IS-IS 使用 OSI 编址。NSAP 地址属于节点，而不属于接口。它由�
 - 最后一个点将 System ID 与 N-selector 分隔开。
 
 RouterOS 将 NET 拆分为两个实例属性。AFI 和 Area ID（前三个字节）
-放入 [`areas`](/docs/cli-reference/routing/isis/instance#areas)，System ID 放入
-[`system-id`](/docs/cli-reference/routing/isis/instance#system-id)。N-selector 始终为零
+放入 [`areas`](../../../cli-reference/routing/isis/instance.md#areas)，System ID 放入
+[`system-id`](../../../cli-reference/routing/isis/instance.md#system-id)。N-selector 始终为零
 且无需配置。
 
 AFI `49` 是私有地址空间，类似于 IPv4 私有地址范围。某些其他厂商的路由器可能要求特定的 AFI，例如经典 ISO NSAP 地址使用 `47`。
@@ -85,7 +81,7 @@ AFI `49` 是私有地址空间，类似于 IPv4 私有地址范围。某些其�
                                 +-------------+
 ```
 
-每台路由器都需要在 [`/routing/isis/instance`](/docs/cli-reference/routing/isis/instance) 中创建一个包含其区域和系统 ID 的实例，并为每组接口在 [`/routing/isis/interface-template`](/docs/cli-reference/routing/isis/interface-template) 中创建一个接口模板。模板必须设置 `levels`。否则，RouterOS 会以 `levels must be configured` 拒绝该模板。请将接口名称替换为你自己的名称。
+每台路由器都需要在 [`/routing/isis/instance`](../../../cli-reference/routing/isis/instance.md) 中创建一个包含其区域和系统 ID 的实例，并为每组接口在 [`/routing/isis/interface-template`](../../../cli-reference/routing/isis/interface-template.md) 中创建一个接口模板。模板必须设置 `levels`。否则，RouterOS 会以 `levels must be configured` 拒绝该模板。请将接口名称替换为你自己的名称。
 
 R1，L1 路由器。LAN 网桥和 loopback 为被动接口：IS-IS 会通告其前缀，但不会在这些接口上建立邻接关系。
 
@@ -192,7 +188,7 @@ R1 和 R3 的 LAN 可以互相访问：
 
 点对点链路（`ptp`）没有 DIS，也没有伪节点 LSP。仅在恰好连接两台路由器的链路上使用，例如两台路由器之间的 `/30`。两端必须使用相同的链路类型：只有一端配置 `ptp` 的链路无法建立邻接关系。
 
-`ptp.hello-3way` 开关将 RFC 5303 的三次握手添加到点对点 Hello 中。该开关默认关闭。两端均开启该开关时，[`/routing/isis/interface`](/docs/cli-reference/routing/isis/interface) 显示 `3way-state=up`。仅一端开启该开关时，邻接关系仍会建立，但该端显示 `3way-state=down`。
+`ptp.hello-3way` 开关将 RFC 5303 的三次握手添加到点对点 Hello 中。该开关默认关闭。两端均开启该开关时，[`/routing/isis/interface`](../../../cli-reference/routing/isis/interface.md) 显示 `3way-state=up`。仅一端开启该开关时，邻接关系仍会建立，但该端显示 `3way-state=down`。
 
 `ptp`、`passive` 和 `ptp.hello-3way` 是开关型参数：写入参数名即可开启，写入带 `!` 的参数名即可关闭（`ptp`、`!ptp`）。不接受 `ptp=yes`。
 
@@ -211,7 +207,7 @@ R1 和 R3 的 LAN 可以互相访问：
 
 每个接口在每个级别上都有一个度量值：点对点链路上为 `ptp.l1.metric` 和 `ptp.l2.metric`，广播链路上为 `bcast.l1.metric` 和 `bcast.l2.metric`。默认值为 20。
 
-实例上的 [`metric-type`](/docs/cli-reference/routing/isis/instance#metric-type) 选择承载度量值的 TLV：
+实例上的 [`metric-type`](../../../cli-reference/routing/isis/instance.md#metric-type) 选择承载度量值的 TLV：
 
 - `old` - 仅窄度量（TLV 2 和 128）。
 - `wide` - 仅宽度量（TLV 22 和 135）。
@@ -269,7 +265,7 @@ DAi 172.16.0.0/16  10.0.23.2%ether3  main                115
 ## 路由过滤器 {#route-filters}
 
 `in-filter-chain` 在路由器安装 IS-IS 路由之前，先让这些路由经过路由过滤链。该过滤器只更改本路由器的路由表：LSP 仍会泛洪，因此其他路由器会保留这些路由。规则语法请参阅
-[路由选择与过滤](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)。
+[路由选择与过滤](../route-selection-and-filtering.md)。
 
 例如，R2 不安装 R3 的 LAN：
 
@@ -337,9 +333,9 @@ router isis
 
 ## 监控 IS-IS {#monitor-is-is}
 
-- [`/routing/isis/neighbor`](/docs/cli-reference/routing/isis/neighbor) - 邻接关系及其状态。
-- [`/routing/isis/interface`](/docs/cli-reference/routing/isis/interface) - 模板创建的接口，以及正在使用的计时器和度量值。
-- [`/routing/isis/lsp`](/docs/cli-reference/routing/isis/lsp) - LSP 数据库。
+- [`/routing/isis/neighbor`](../../../cli-reference/routing/isis/neighbor.md) - 邻接关系及其状态。
+- [`/routing/isis/interface`](../../../cli-reference/routing/isis/interface.md) - 模板创建的接口，以及正在使用的计时器和度量值。
+- [`/routing/isis/lsp`](../../../cli-reference/routing/isis/lsp.md) - LSP 数据库。
 - `/ip/route/print where is-is` 和 `/routing/route/print where isis` - IS-IS 路由。
 
 LSP 的主体列出其内容：`areas`、协议（`nlpid`）、IS 邻居（`is-reach`、`is-reach-ext`）以及带度量值的前缀（`ip-reach`、`ip-reach-ext`、`ip6-reach`）。R2 所看到的 R1 的 LSP：
@@ -367,7 +363,7 @@ Flags: D - DYNAMIC
 
 ## 技术细节 {#technical-details}
 
-- **定时器。** Hello 每 3 秒发送一次。广播链路上的 DIS 每秒发送一次。路由器通告的保持时间是 Hello 间隔乘以 Hello 乘数（10）：30 秒，DIS 为 10 秒。DIS 每 10 秒发送一次 CSNP。点到点链路在邻接关系建立时发送 CSNP。用于确认和请求 LSP 的部分序列号 PDU（PSNP）的间隔为 2 秒。正在使用的定时器和度量值显示在 [`/routing/isis/interface`](/docs/cli-reference/routing/isis/interface) 中。
+- **定时器。** Hello 每 3 秒发送一次。广播链路上的 DIS 每秒发送一次。路由器通告的保持时间是 Hello 间隔乘以 Hello 乘数（10）：30 秒，DIS 为 10 秒。DIS 每 10 秒发送一次 CSNP。点到点链路在邻接关系建立时发送 CSNP。用于确认和请求 LSP 的部分序列号 PDU（PSNP）的间隔为 2 秒。正在使用的定时器和度量值显示在 [`/routing/isis/interface`](../../../cli-reference/routing/isis/interface.md) 中。
 - **LSP 生存时间。** 发送的 LSP 剩余生存时间为 1200 秒。
 - **实例更改。** 更改实例的属性会重启该实例：其邻接关系会重新建立，路由也会重新计算。
 - **防火墙。** IS-IS 数据包不是 IP 数据包，因此 IP 防火墙不会对它们进行过滤。
@@ -387,8 +383,8 @@ Flags: D - DYNAMIC
 
 ## Reference
 
-- [`/routing/isis/instance`](/docs/cli-reference/routing/isis/instance)
-- [`/routing/isis/interface-template`](/docs/cli-reference/routing/isis/interface-template)
-- [`/routing/isis/interface`](/docs/cli-reference/routing/isis/interface)
-- [`/routing/isis/neighbor`](/docs/cli-reference/routing/isis/neighbor)
-- [`/routing/isis/lsp`](/docs/cli-reference/routing/isis/lsp)
+- [`/routing/isis/instance`](../../../cli-reference/routing/isis/instance.md)
+- [`/routing/isis/interface-template`](../../../cli-reference/routing/isis/interface-template.md)
+- [`/routing/isis/interface`](../../../cli-reference/routing/isis/interface.md)
+- [`/routing/isis/neighbor`](../../../cli-reference/routing/isis/neighbor.md)
+- [`/routing/isis/lsp`](../../../cli-reference/routing/isis/lsp.md)

@@ -7,16 +7,12 @@ tags:
   - 'upnp'
   - 'nat'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/upnp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Universal Plug and Play (UPnP) 允许本地网络中的应用程序向路由器请求端口映射。客户端请求映射时，RouterOS 会创建动态目标 NAT 规则，将请求的外部端口转发到该客户端。接受传入连接的应用程序，例如游戏、对等网络客户端以及语音或视频通话，无需手动进行端口转发即可在 NAT 后工作。
 
-RouterOS 实现了 IPv4 的 UPnP Internet Gateway Device (IGD) 规范。客户端通过 SSDP 发现路由器，并通过 WANIPConnection 服务请求映射。UPnP 服务默认禁用。RouterOS 还支持 [NAT-PMP](/docs/firewall-and-quality-of-service/nat-pmp)，这是一种在 Apple 设备上常见的类似协议。
+RouterOS 实现了 IPv4 的 UPnP Internet Gateway Device (IGD) 规范。客户端通过 SSDP 发现路由器，并通过 WANIPConnection 服务请求映射。UPnP 服务默认禁用。RouterOS 还支持 [NAT-PMP](./nat-pmp.md)，这是一种在 Apple 设备上常见的类似协议。
 
 UPnP 仅处理目标 NAT 一侧。外部接口仍需要常规的 source-NAT (masquerade) 规则，以确保回复流量能够到达客户端。
 
@@ -28,7 +24,7 @@ UPnP 仅处理目标 NAT 一侧。外部接口仍需要常规的 source-NAT (mas
 仅在网络需要时将 `allow-disable-external-interface` 设置为 `yes`：此时任意本地客户端都可以无需身份验证地禁用路由器的外部接口，其端口映射也将被删除。
 :::
 
-如 [保护您的路由器](/docs/getting-started/securing-your-router) 中所述，不使用时请保持 UPnP 服务禁用。
+如 [保护您的路由器](../getting-started/securing-your-router.md) 中所述，不使用时请保持 UPnP 服务禁用。
 
 ## 配置示例 {#configuration-example}
 
@@ -81,4 +77,4 @@ Flags: D - DYNAMIC
 - 默认情况下，该服务在客户端枚举映射时，会将一条未激活的占位映射作为第一条条目返回，以避免客户端应用在无映射时出现异常行为。使用 `show-dummy-rule=no` 禁用此功能。
 - 每个外部接口都通告为独立的 WAN 连接设备，因此多个外部接口可同时提供映射服务。
 
-所有属性请参阅 CLI reference 中的 [`/ip/upnp`](/docs/firewall-and-quality-of-service/upnp) 和 [`/ip/upnp/interfaces`](/docs/cli-reference/ip/upnp/interfaces)。
+所有属性请参阅 CLI reference 中的 [`/ip/upnp`](./upnp.md) 和 [`/ip/upnp/interfaces`](../cli-reference/ip/upnp/interfaces.md)。

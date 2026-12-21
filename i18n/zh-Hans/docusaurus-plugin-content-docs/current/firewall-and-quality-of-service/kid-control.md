@@ -6,11 +6,7 @@ description: "Kid Control 限制孩子设备的互联网访问：每周每天的
 tags:
   - 'kid-control'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:45:58.131Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Kid Control 是一项家长控制功能，用于限制本地网络中设备的互联网访问。为每个孩子创建一个配置文件，设置每天允许访问互联网的时段，并将孩子的设备添加到该配置文件中，路由器会根据该配置文件阻止或限制这些设备。
@@ -187,4 +183,4 @@ Columns: NAME, SUN, MON, TUE, WED, THU, FRI, SAT
 
 删除配置文件时，同时从 `/ip/kid-control/device` 中删除其设备：路由器会保留设备条目，而这些条目已不再属于任何配置文件。
 
-所有属性均在 [`/ip/kid-control`](/docs/firewall-and-quality-of-service/kid-control) 和 [`/ip/kid-control/device`](/docs/cli-reference/ip/kid-control/device) 的 CLI 参考中说明。
+所有属性均在 [`/ip/kid-control`](./kid-control.md) 和 [`/ip/kid-control/device`](../cli-reference/ip/kid-control/device.md) 的 CLI 参考中说明。

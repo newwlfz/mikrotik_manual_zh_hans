@@ -7,14 +7,10 @@ tags:
   - 'dhcpv6'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
-**Sub-menu:** `/ipv6/dhcp-server`
+**子菜单：** `/ipv6/dhcp-server`
 
 **Standards:** RFC 8415
 
@@ -22,7 +18,7 @@ DHCPv6 Server 负责委派 IPv6 前缀（DHCPv6-PD），并为客户端分配 IP
 
 每个绑定由客户端的 DUID 和 IAID 标识。当客户端绑定到某个前缀时，服务器会通过该客户端为该前缀添加一条动态路由（`route-distance`），以便委派前缀的流量到达客户端路由器。
 
-大多数主机仅当所在网络的路由器通告设置了 managed 标志时，才会通过 DHCPv6 请求地址，如下文地址委派示例所示。RouterOS 的 DHCPv6 服务器和客户端使用相同的 DUID。有关 DHCPv6 的工作原理，请参阅 [DHCP 概念](/docs/network-management/dhcp)。
+大多数主机仅当所在网络的路由器通告设置了 managed 标志时，才会通过 DHCPv6 请求地址，如下文地址委派示例所示。RouterOS 的 DHCPv6 服务器和客户端使用相同的 DUID。有关 DHCPv6 的工作原理，请参阅 [DHCP 概念](../dhcp.md)。
 
 ## 配置示例 {#configuration-example}
 
@@ -42,7 +38,7 @@ DHCPv6 Server 负责委派 IPv6 前缀（DHCPv6-PD），并为客户端分配 IP
 /ipv6/dhcp-server/add name=myServer prefix-pool=myPool interface=local
 ```
 
-要测试服务器，可以使用 RouterOS DHCPv6 客户端（请参阅 [DHCPv6 Client](/docs/network-management/dhcp/dhcpv6-client)），或者像本示例一样，在 Linux 主机上使用 wide-dhcpv6 客户端：
+要测试服务器，可以使用 RouterOS DHCPv6 客户端（请参阅 [DHCPv6 客户端](./dhcpv6-client.md)），或者像本示例一样，在 Linux 主机上使用 wide-dhcpv6 客户端：
 
 1. 安装 wide-dhcpv6-client。
 2. 配置 `/etc/wide-dhcpv6/dhcp6c.conf`，在 eth2 上请求前缀，并从中为 eth3 分配编号：
@@ -169,7 +165,7 @@ add interface=bridge
 
 ### 发送 DNS 服务器、域搜索列表和 NTP 服务器 {#send-dns-servers-a-domain-search-list-and-ntp-servers}
 
-服务器以 DHCPv6 选项形式发送其他设置，这些选项在 [`/ipv6/dhcp-server/option`](/docs/cli-reference/ipv6/dhcp-server/option) 中定义。选项值的写法与 [DHCP (IPv4) 选项值](/docs/cli-reference/ip/dhcp-server/option) 相同：引号中的 IPv6 地址会转换为 16 字节，引号中的文本按文本发送，`0x` 表示十六进制字符串的开头。相邻书写的各部分会拼接在一起，因此 `"'2001:db8:1::53''2001:db8:1::54'"` 会发送两个 DNS 服务器。
+服务器以 DHCPv6 选项形式发送其他设置，这些选项在 [`/ipv6/dhcp-server/option`](../../cli-reference/ipv6/dhcp-server/option.md) 中定义。选项值的写法与 [DHCP (IPv4) 选项值](../../cli-reference/ip/dhcp-server/option.md) 相同：引号中的 IPv6 地址会转换为 16 字节，引号中的文本按文本发送，`0x` 表示十六进制字符串的开头。相邻书写的各部分会拼接在一起，因此 `"'2001:db8:1::53''2001:db8:1::54'"` 会发送两个 DNS 服务器。
 
 此示例在 ether2 上分配地址，并发送三个选项：
 
@@ -274,7 +270,7 @@ set [find address=2001:db8:1::1000/128] dhcp-option=ntp-lab
 
 ## 属性 {#properties}
 
-DHCPv6 Server 的所有属性均在 [`/ipv6/dhcp-server`](/docs/cli-reference/ipv6/dhcp-server) CLI 参考中说明。以下行为需要进一步解释。
+DHCPv6 Server 的所有属性均在 [`/ipv6/dhcp-server`](../../cli-reference/ipv6/dhcp-server.md) CLI 参考中说明。以下行为需要进一步解释。
 
 ### 服务器发起的续期 {#server-initiated-renewal}
 
@@ -286,9 +282,9 @@ DHCPv6 Server 的所有属性均在 [`/ipv6/dhcp-server`](/docs/cli-reference/ip
 
 ## Bindings
 
-**Sub-menu:** `/ipv6/dhcp-server/binding`
+**子菜单：** `/ipv6/dhcp-server/binding`
 
-动态绑定与客户端的 DUID 相关联，因此 DUID 发生变化的客户端会获得与之前不同的前缀。静态绑定为通过 DUID 和 IAID 标识的客户端提供固定的前缀或地址。所有绑定属性、状态值和命令均在 [`/ipv6/dhcp-server/binding`](/docs/cli-reference/ipv6/dhcp-server/binding) CLI 参考中说明。
+动态绑定与客户端的 DUID 相关联，因此 DUID 发生变化的客户端会获得与之前不同的前缀。静态绑定为通过 DUID 和 IAID 标识的客户端提供固定的前缀或地址。所有绑定属性、状态值和命令均在 [`/ipv6/dhcp-server/binding`](../../cli-reference/ipv6/dhcp-server/binding.md) CLI 参考中说明。
 
 例如，动态分配的 /62 前缀
 

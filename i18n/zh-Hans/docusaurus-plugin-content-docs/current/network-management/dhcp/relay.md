@@ -7,22 +7,18 @@ tags:
   - 'dhcp'
   - 'dhcpv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/relay
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T11:29:26.667Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
-DHCP Relay 会将某个网络中的 DHCP Client 请求转发到另一个网络中的 DHCP Server，并将回复送回客户端。当一台集中式 DHCP Server 为多个与其并非直接相连的网络提供服务时，可使用 DHCP Relay。关于 DHCP Relay 与 DHCP Server 如何协同工作，请参阅 [DHCP 概念](/docs/network-management/dhcp)。
+DHCP Relay 会将某个网络中的 DHCP Client 请求转发到另一个网络中的 DHCP Server，并将回复送回客户端。当一台集中式 DHCP Server 为多个与其并非直接相连的网络提供服务时，可使用 DHCP Relay。关于 DHCP Relay 与 DHCP Server 如何协同工作，请参阅 [DHCP 概念](../dhcp.md)。
 
 ## DHCPv4 Relay
 
-**Sub-menu:** `/ip/dhcp-relay`
+**子菜单：** `/ip/dhcp-relay`
 
 DHCP Relay 在其接口上监听 DHCP 请求，并将每个请求转发给 `dhcp-server` 中列出的所有 DHCP Server；它不会从中选择一个。它将 `local-address`（若未设置 `local-address`，则为其接口的地址）写入所转发请求的网关地址字段（`giaddr`）。DHCP Server 将回复发送到该地址，并利用该地址区分不同的 DHCP Relay：将服务器的 `relay` 属性设置为该 DHCP Relay 的地址，如下例所示。新建的 DHCP Relay 默认处于禁用状态，请在添加后启用。
 
-DHCP Relay 的所有属性均在 [`/ip/dhcp-relay`](/docs/cli-reference/ip/dhcp-relay) CLI 参考中说明。
+DHCP Relay 的所有属性均在 [`/ip/dhcp-relay`](../../cli-reference/ip/dhcp-relay.md) CLI 参考中说明。
 
 ### Relay agent information (option 82)
 
@@ -117,13 +113,13 @@ add dst-address=192.168.2.0/24 gateway=Local2@vrf2 routing-table=vrf_server
 
 ## DHCPv6 Relay
 
-**Sub-menu:** `/ipv6/dhcp-relay`
+**子菜单：** `/ipv6/dhcp-relay`
 
 DHCPv6 中继会将其接口上的客户端发送的 DHCPv6 消息转发到 `dhcp-server` 中列出的服务器。它会把每条客户端消息封装在 Relay-Forward 消息中，该消息还携带客户端的链路本地地址、Interface-ID 选项，并默认携带客户端链路层地址（选项 79，通过 `dhcp-options` 设置）。除非设置 `link-address`，否则 Relay-Forward 消息的链路地址字段为 `::`；例如，如果 DHCPv6 服务器需要据此识别客户端网络，可将其设为客户端网络的某个地址。服务器会应答中继，中继再将应答传回客户端。这样，一台 DHCPv6 服务器无需直接连接到每个网络，即可为多个网络提供服务。
 
 中继通过 UDP 端口 547 接收客户端消息。如果路由器过滤入站流量，请在客户端侧接口上允许 UDP 端口 547：RouterOS 的默认防火墙配置会在不属于 `LAN` 接口列表的接口上丢弃该流量。服务器的应答会作为同一连接的一部分被接受。要路由客户端的流量，路由器还需要 IPv6 转发，该功能默认启用。
 
-所有中继属性均在 [`/ipv6/dhcp-relay`](/docs/cli-reference/ipv6/dhcp-relay) CLI 参考中说明。
+所有中继属性均在 [`/ipv6/dhcp-relay`](../../cli-reference/ipv6/dhcp-relay.md) CLI 参考中说明。
 
 ### 通往委派前缀的路由 {#routes-to-delegated-prefixes}
 

@@ -7,10 +7,7 @@ tags:
   - 'firewall'
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "HotSpot - 强制门户"
 ---
 
@@ -28,9 +25,9 @@ HotSpot 可以：
 ## 开始之前 {#before-you-start}
 
 - HotSpot 仅支持 IPv4。
-- [Device-mode](/docs/system-information-and-utilities/device-mode) 可能会阻止 HotSpot。请确认 `/system/device-mode/print` 中的 `hotspot` 为 `yes`。
+- [Device-mode](../system-information-and-utilities/device-mode.md) 可能会阻止 HotSpot。请确认 `/system/device-mode/print` 中的 `hotspot` 为 `yes`。
 - 一个 HotSpot 服务器运行在一个接口上。要为多个端口提供服务，请将这些端口放入网桥，并在网桥接口上运行 HotSpot，而不是在网桥端口上运行。不要将连接 Internet 的接口加入该网桥。
-- 用户速率限制会创建一个简单队列。简单队列不会限制经过 FastTrack 的连接，请参阅[简单队列](/docs/firewall-and-quality-of-service/queues/simple-queue)。
+- 用户速率限制会创建一个简单队列。简单队列不会限制经过 FastTrack 的连接，请参阅[简单队列](../firewall-and-quality-of-service/queues/simple-queue.md)。
 - 如果在管理路由器的接口上设置 HotSpot，则在登录页面登录之前将无法访问路由器。请通过其他接口管理路由器，或先为你的计算机添加 IP binding，具体如本页的 IP bindings 部分所述。
 
 ## 设置 HotSpot {#set-up-a-hotspot}
@@ -501,4 +498,4 @@ Flags: D - DYNAMIC
 ## 阅读更多 {#read-more}
 
 - [HotSpot 定制](./hotspot-captive-portal/hotspot-customisation.md)：你自己的登录页面。
-- CLI 参考：[`/ip/hotspot`](/docs/cli-reference/ip/hotspot)、[`/ip/hotspot/profile`](/docs/authentication-authorization-accounting/docs/cli-reference/ip/hotspot/profile)、[`/ip/hotspot/user`](./user.md)、[`/ip/hotspot/user/profile`](/docs/cli-reference/ip/hotspot/user/profile)、[`/ip/hotspot/active`](../cli-reference/ip/hotspot/active.md)、[`/ip/hotspot/host`](../cli-reference/ip/hotspot/host.md)、[`/ip/hotspot/walled-garden`](/docs/cli-reference/ip/hotspot/walled-garden)、[`/ip/hotspot/walled-garden/ip`](/docs/cli-reference/ip/hotspot/walled-garden)、[`/ip/hotspot/ip-binding`](../cli-reference/ip/hotspot/ip-binding.md)、[`/ip/hotspot/cookie`](../cli-reference/ip/hotspot/cookie.md)、[`/ip/hotspot/setup`](/docs/cli-reference/ip/hotspot/setup)。
+- CLI 参考：[`/ip/hotspot`](../cli-reference/ip/hotspot.md)、[`/ip/hotspot/profile`](/docs/authentication-authorization-accounting/docs/cli-reference/ip/hotspot/profile)、[`/ip/hotspot/user`](./user.md)、[`/ip/hotspot/user/profile`](../cli-reference/ip/hotspot/user/profile.md)、[`/ip/hotspot/active`](../cli-reference/ip/hotspot/active.md)、[`/ip/hotspot/host`](../cli-reference/ip/hotspot/host.md)、[`/ip/hotspot/walled-garden`](../cli-reference/ip/hotspot/walled-garden.md)、[`/ip/hotspot/walled-garden/ip`](../cli-reference/ip/hotspot/walled-garden.md)、[`/ip/hotspot/ip-binding`](../cli-reference/ip/hotspot/ip-binding.md)、[`/ip/hotspot/cookie`](../cli-reference/ip/hotspot/cookie.md)、[`/ip/hotspot/setup`](../cli-reference/ip/hotspot/setup.md)。

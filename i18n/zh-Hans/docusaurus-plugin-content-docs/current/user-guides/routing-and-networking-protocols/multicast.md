@@ -7,11 +7,7 @@ tags:
   - 'igmp'
   - 'pim'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "组播路由协议"
 ---
 
@@ -19,11 +15,11 @@ RouterOS 通过两种方式在网络之间转发 IP 组播，并且可以作为�
 
 | 任务 | 页面 | 菜单 |
 | :-- | :-- | :-- |
-| Route multicast between networks and routers, IPv4 and IPv6 | [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) | `/routing/pimsm` |
-| Forward IPv4 multicast from one upstream interface (for example IPTV from the WAN) to the LAN | [IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy) | `/routing/igmp-proxy` |
-| Make an interface join multicast groups (IGMP and MLD), to test routing or snooping | [Group Management Protocol](/docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol) | `/routing/gmp` |
+| Route multicast between networks and routers, IPv4 and IPv6 | [PIM-SM](./multicast/pim-sm.md) | `/routing/pimsm` |
+| Forward IPv4 multicast from one upstream interface (for example IPTV from the WAN) to the LAN | [IGMP Proxy](./multicast/igmp-proxy.md) | `/routing/igmp-proxy` |
+| Make an interface join multicast groups (IGMP and MLD), to test routing or snooping | [组管理协议](./multicast/group-management-protocol.md) | `/routing/gmp` |
 
 在同一个二层网络内，组播不需要路由。要将其限制到有接收者的网桥端口上，请参阅
-[IGMP/MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)。
+[IGMP/MLD snooping](../../bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md)。
 
 <DocCardList />

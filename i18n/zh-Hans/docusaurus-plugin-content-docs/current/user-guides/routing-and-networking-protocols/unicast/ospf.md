@@ -6,32 +6,28 @@ tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 OSPF（Open Shortest Path First）是一种链路状态内部网关协议（IGP）。RouterOS 运行用于 IPv4 的 OSPF 版本 2 和用于 IPv6 的 OSPF 版本 3。每个版本都是独立的实例，拥有各自的区域、邻居和链路状态数据库。
 
 RouterOS 中的 OSPF 配置包含三个部分：
 
-- [`/routing/ospf/instance`](/docs/cli-reference/routing/ospf/instance) 中的实例用于设置版本、Router ID、重分发、默认路由和路由过滤器。
-- [`/routing/ospf/area`](/docs/cli-reference/routing/ospf/area) 中的区域隶属于某个实例，用于设置区域 ID 和区域类型。
-- [`/routing/ospf/interface-template`](/docs/cli-reference/routing/ospf/interface-template) 中的接口模板按名称或按网络选择接口，并将其加入某个区域，同时设置网络类型、开销、计时器和认证。
+- [`/routing/ospf/instance`](../../../cli-reference/routing/ospf/instance.md) 中的实例用于设置版本、Router ID、重分发、默认路由和路由过滤器。
+- [`/routing/ospf/area`](../../../cli-reference/routing/ospf/area.md) 中的区域隶属于某个实例，用于设置区域 ID 和区域类型。
+- [`/routing/ospf/interface-template`](../../../cli-reference/routing/ospf/interface-template.md) 中的接口模板按名称或按网络选择接口，并将其加入某个区域，同时设置网络类型、开销、计时器和认证。
 
-RouterOS 根据这些模板在 [`/routing/ospf/interface`](/docs/cli-reference/routing/ospf/interface) 中创建动态条目。邻居显示在 [`/routing/ospf/neighbor`](/docs/cli-reference/routing/ospf/neighbor) 中，链路状态数据库显示在 [`/routing/ospf/lsa`](/docs/cli-reference/routing/ospf/lsa) 中。
+RouterOS 根据这些模板在 [`/routing/ospf/interface`](../../../cli-reference/routing/ospf/interface.md) 中创建动态条目。邻居显示在 [`/routing/ospf/neighbor`](../../../cli-reference/routing/ospf/neighbor.md) 中，链路状态数据库显示在 [`/routing/ospf/lsa`](../../../cli-reference/routing/ospf/lsa.md) 中。
 
 该协议本身在以下页面中说明：
 
 | 页面 | 主题 |
 | :-- | :-- |
-| [了解 OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf) | 术语和支持的标准。 |
-| [邻居关系](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship) | 数据包、各网络类型上的邻居发现、DR 和 BDR、数据库同步。 |
-| [路由表计算](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation) | 开销、SPF 计算、转发地址。 |
-| [区域和虚链路](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links) | 区域类型、LSA 类型、外部路由、路由汇总、虚链路。 |
-| [故障排查](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq) | 无法建立的邻居关系、缺失的路由。 |
+| [了解 OSPF](./ospf/understanding-ospf.md) | 术语和支持的标准。 |
+| [邻居关系](./ospf/neighbour-relationship.md) | 数据包、各网络类型上的邻居发现、DR 和 BDR、数据库同步。 |
+| [路由表计算](./ospf/routing-calculation.md) | 开销、SPF 计算、转发地址。 |
+| [区域和虚链路](./ospf/areas-and-virtual-links.md) | 区域类型、LSA 类型、外部路由、路由汇总、虚链路。 |
+| [故障排查](./ospf/faq.md) | 无法建立的邻居关系、缺失的路由。 |
 
 ## 在三台路由器上配置 OSPF {#configure-ospf-on-three-routers}
 
@@ -111,7 +107,7 @@ add area=backbone interfaces=lo,bridge passive
 
 配置说明：
 
-- 模板按名称选择接口。模板也可以按网络选择接口，例如 `networks=10.0.12.0/30`，详情请参阅 [邻居关系](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship)。
+- 模板按名称选择接口。模板也可以按网络选择接口，例如 `networks=10.0.12.0/30`，详情请参阅 [邻居关系](./ospf/neighbour-relationship.md)。
 - 被动接口会被通告，但 OSPF 不会在其上发送 Hello 数据包，也不会建立邻接关系。除非 LAN 上还有其他路由器，否则请将 LAN 接口设为被动。
 - R2 与 R3 之间的链路只有两台路由器，因此 `type=ptp` 会跳过 DR 和 BDR 选举。请在两端设置相同的网络类型。
 - 在采用默认配置的路由器上，input 链会丢弃所有不是来自 `LAN` 接口列表的流量。其他接口上的 OSPF 数据包也会被丢弃，因此不会建立邻接关系。R2 的配置在该规则之前接受 OSPF。请在每台防火墙会丢弃 OSPF 接口上流量的路由器上添加相同的规则。
@@ -223,7 +219,7 @@ DAo 192.168.3.0/24   10.0.12.2%ether4  main                110
    max-rtt=1ms208us
 ```
 
-如果邻居未达到 `Full` 状态，请参阅[故障排除](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq)。
+如果邻居未达到 `Full` 状态，请参阅[故障排除](./ospf/faq.md)。
 
 ## IPv6 的 OSPFv3 {#ospfv3-for-ipv6}
 
@@ -327,7 +323,7 @@ DAo fd00:255::3/128  fe80::ff:fe00:202%ether4  main                110
 
 ## 更改链路的开销 {#change-the-cost-of-a-link}
 
-OSPF 选择总开销最低的路径。接口的 [`cost`](/docs/cli-reference/routing/ospf/interface-template#cost) 默认为 1，且在所有链路速率下均如此，因此不做更改时 OSPF 按跳数计算。开销适用于离开该接口的流量，因此请在链路两端都进行设置，以更改两个方向上的路径。
+OSPF 选择总开销最低的路径。接口的 [`cost`](../../../cli-reference/routing/ospf/interface-template.md#cost) 默认为 1，且在所有链路速率下均如此，因此不做更改时 OSPF 按跳数计算。开销适用于离开该接口的流量，因此请在链路两端都进行设置，以更改两个方向上的路径。
 
 要使某条链路不那么优先（例如备份链路），请在链路两端提高其 cost。这样，只要存在其他路径，OSPF 就会使用其他路径，而仅在该路径失效时才使用备份链路。在示例网络中，R2 与 R3 之间的链路是唯一路径，因此该修改只会提高经过它的路由的 metric。在 R2 上：
 
@@ -351,7 +347,7 @@ OSPF 路由的 metric 位于 `ospf.metric` 字段中：
 
 ## 对 OSPF 数据包进行认证 {#authenticate-ospf-packets}
 
-认证用于保护邻接关系，防止未携带密钥的路由器发送 OSPF 数据包。请在链路两端设置相同的 [`auth`](/docs/cli-reference/routing/ospf/interface-template#auth) 类型、[`auth-key`](/docs/cli-reference/routing/ospf/interface-template#auth-key) 和 [`auth-id`](/docs/cli-reference/routing/ospf/interface-template#auth-id)。在 R1 上：
+认证用于保护邻接关系，防止未携带密钥的路由器发送 OSPF 数据包。请在链路两端设置相同的 [`auth`](../../../cli-reference/routing/ospf/interface-template.md#auth) 类型、[`auth-key`](../../../cli-reference/routing/ospf/interface-template.md#auth-key) 和 [`auth-id`](../../../cli-reference/routing/ospf/interface-template.md#auth-id)。在 R1 上：
 
 ```ros
 /routing/ospf/interface-template
@@ -370,8 +366,8 @@ set [find interfaces=ether2] auth=sha256 auth-key=Ex4mple-key auth-id=1
 ## 使用 BFD 检测链路故障 {#detect-link-failures-with-bfd}
 
 当在 dead interval 内未收到 Hello 时，OSPF 会声明邻居断开，该间隔默认为 40 秒。
-[BFD](/docs/user-guides/routing-and-networking-protocols/unicast/bfd) 可在约 1 秒内检测到链路故障。BFD 仅在
-[`/routing/bfd/configuration`](/docs/cli-reference/routing/bfd/configuration) 条目允许的接口上运行。
+[BFD](./bfd.md) 可在约 1 秒内检测到链路故障。BFD 仅在
+[`/routing/bfd/configuration`](../../../cli-reference/routing/bfd/configuration.md) 条目允许的接口上运行。
 在 R2 上：
 
 ```ros
@@ -405,14 +401,14 @@ BFD 控制数据包使用 UDP 端口 3784，因此运行默认防火墙的 R2 �
 
 ## 重分发路由并生成默认路由 {#redistribute-routes-and-originate-a-default-route}
 
-发布来自 OSPF 之外的路由的路由器是自治系统边界路由器（ASBR）。[`redistribute`](/docs/cli-reference/routing/ospf/instance#redistribute) 将所列类型的活动路由作为外部路由发布。这些路由的 metric 为 1，外部类型为 1。例如，要发布 R3 的静态路由：
+发布来自 OSPF 之外的路由的路由器是自治系统边界路由器（ASBR）。[`redistribute`](../../../cli-reference/routing/ospf/instance.md#redistribute) 将所列类型的活动路由作为外部路由发布。这些路由的 metric 为 1，外部类型为 1。例如，要发布 R3 的静态路由：
 
 ```ros
 /routing/ospf/instance
 set [find name=ospf-v2] redistribute=static
 ```
 
-静态默认路由同样是静态路由，因此这也会发布 R3 的默认路由。使用 [`originate-default`](/docs/cli-reference/routing/ospf/instance#originate-default) 控制默认路由：
+静态默认路由同样是静态路由，因此这也会发布 R3 的默认路由。使用 [`originate-default`](../../../cli-reference/routing/ospf/instance.md#originate-default) 控制默认路由：
 
 - `never` 不发布默认路由，即使重分发协议带有默认路由也是如此。
 - `always` 通告 `0.0.0.0/0`，即使路由器没有默认路由也是如此。
@@ -427,7 +423,7 @@ set [find name=ospf-v2] redistribute=static \
 ```
 
 要更改度量值或外部类型，请在
-[`out-filter-chain`](/docs/cli-reference/routing/ospf/instance#out-filter-chain) 中使用路由过滤器。以下
+[`out-filter-chain`](../../../cli-reference/routing/ospf/instance.md#out-filter-chain) 中使用路由过滤器。以下
 过滤器将外部路由通告为类型 2，度量值为 50：
 
 ```ros
@@ -439,7 +435,7 @@ set [find name=ospf-v2] out-filter-chain=ospf-out
 ```
 
 该过滤器同样适用于来自 `originate-default` 的默认路由：它会更改其属性，而
-`reject` 会将其移除。[区域和虚拟链路](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links) 说明了外部路由类型以及重分发和过滤器的应用顺序。
+`reject` 会将其移除。[区域和虚拟链路](./ospf/areas-and-virtual-links.md) 说明了外部路由类型以及重分发和过滤器的应用顺序。
 
 ## 汇总区域间的路由 {#summarize-routes-between-areas}
 
@@ -452,4 +448,4 @@ add area=area1 prefix=192.168.0.0/23 advertise=yes cost=10
 
 之后骨干区域收到的是 192.168.0.0/23，而不是 192.168.1.0/24。只要该范围内至少有一个区域 1 的前缀存在，R2 就会为其安装一条 blackhole 路由，因此发往该范围内未使用部分的流量会在 R2 上被丢弃。设置 `advertise=no` 后，该范围内的任何前缀都不会被通告到区域之外。
 
-CLI 参考列出了所有 OSPF 参数：[`/routing/ospf`](/docs/cli-reference/routing/ospf/instance)。
+CLI 参考列出了所有 OSPF 参数：[`/routing/ospf`](../../../cli-reference/routing/ospf/instance.md)。

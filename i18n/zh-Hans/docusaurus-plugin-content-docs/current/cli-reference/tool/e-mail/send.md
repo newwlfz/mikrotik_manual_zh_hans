@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/e-mail/send"
 sidebar_position: 1
 title: "send"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/e-mail/send
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T00:22:12.669Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## tool/e-mail/send 
 **类型：** 命令
 
-通过 [`/tool/e-mail`](/docs/cli-reference/tool/e-mail/docs/cli-reference/tool/e-mail) 中的 SMTP 服务器发送一封电子邮件消息。命令参数会覆盖此邮件的服务器设置。结果显示在 `/tool/e-mail` 的 `last-status` 中。参阅 [电子邮件](/docs/system-information-and-utilities)。
+通过 [`/tool/e-mail`](/docs/cli-reference/tool/e-mail/docs/cli-reference/tool/e-mail) 中的 SMTP 服务器发送一封电子邮件消息。命令参数会覆盖此邮件的服务器设置。结果显示在 `/tool/e-mail` 的 `last-status` 中。参阅 [电子邮件](../../../system-information-and-utilities.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="server" typ="alt { ipv6: ip6Addr

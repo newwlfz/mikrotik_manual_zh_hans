@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T10:14:42.937Z"
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -809,7 +809,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 | IGMP Snooping¹ | ✓ |
 | DHCP Snooping¹ | ✓ |
 | MSTP | ✗ |
-| VLAN Filtering | ✗ |
+| VLAN 过滤 | ✗ |
 | DHCPv6 Snooping | ✗ |
 | RA Guard | ✗ |
 | Bonding | ✗ |
@@ -827,7 +827,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 | STP/RSTP | ✓ |
 | DHCP Snooping¹ | ✓ |
 | MSTP | ✗ |
-| VLAN Filtering | ✗ |
+| VLAN 过滤 | ✗ |
 | IGMP Snooping | ✗ |
 | DHCPv6 Snooping | ✗ |
 | RA Guard | ✗ |
@@ -845,7 +845,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✗ |
-| VLAN Filtering | ✗ |
+| VLAN 过滤 | ✗ |
 | IGMP Snooping | ✗ |
 | DHCP Snooping | ✗ |
 | DHCPv6 Snooping | ✗ |

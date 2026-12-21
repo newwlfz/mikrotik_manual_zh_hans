@@ -8,15 +8,15 @@ tags:
   - 'route-selection'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T17:53:41.449Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "tm"
 sidebar_label: "路由选择与过滤"
 ---
 
-路由过滤器接受、拒绝和修改路由协议接收或发送的路由。过滤规则在 [`/routing/filter/rule`](/docs/cli-reference/routing/filter/rule) 菜单中分组到命名链。协议按名称使用链，例如 [BGP 连接](/docs/cli-reference/routing/bgp/connection) 的 `input.filter` 和 `output.filter-chain`，或 [OSPF 实例](/docs/cli-reference/routing/ospf/instance) 的 `in-filter-chain` 和 `out-filter-chain`。[`/routing/filter/select-rule`](/docs/cli-reference/routing/filter/select-rule) 中的选择规则决定 BGP 向对等体发送哪些候选路由。
+路由过滤器接受、拒绝和修改路由协议接收或发送的路由。过滤规则在 [`/routing/filter/rule`](../../cli-reference/routing/filter/rule.md) 菜单中分组到命名链。协议按名称使用链，例如 [BGP 连接](../../cli-reference/routing/bgp/connection.md) 的 `input.filter` 和 `output.filter-chain`，或 [OSPF 实例](../../cli-reference/routing/ospf/instance.md) 的 `in-filter-chain` 和 `out-filter-chain`。[`/routing/filter/select-rule`](../../cli-reference/routing/filter/select-rule.md) 中的选择规则决定 BGP 向对等体发送哪些候选路由。
 
 本页示例使用 eBGP。路由器位于 AS 65001。它从 BGP 连接 `peer1`（AS 65002）和 `peer2`（AS 65004）接收路由，并向 `peer3`（AS 65003）发送路由。
 
@@ -44,7 +44,7 @@ RouterOS 会按顺序对每条路由运行链中的规则：
 - 既不接受也不拒绝的规则会将该路由及其所做的更改传递给下一条规则。多条规则所做的更改会累加。
 - 到达链末尾的路由会被拒绝。不含 `accept` 的链会拒绝所有路由。
 - `jump` 会运行另一条链。在该链末尾或执行到 `return` 时，调用链会继续执行其下一条规则。被调用链中的 `accept` 或 `reject` 会结束处理。
-- 在 input 链中，被拒绝的路由会保留在路由表中，并带有 `F`（filtered）标志。它不会成为最佳路由的候选，但会占用内存。要在 BGP 前缀存储之前将其丢弃，请使用 [BGP connection](/docs/cli-reference/routing/bgp/connection) 的 `input.accept-*` 参数，例如 `input.accept-nlri`。
+- 在 input 链中，被拒绝的路由会保留在路由表中，并带有 `F`（filtered）标志。它不会成为最佳路由的候选，但会占用内存。要在 BGP 前缀存储之前将其丢弃，请使用 [BGP connection](../../cli-reference/routing/bgp/connection.md) 的 `input.accept-*` 参数，例如 `input.accept-nlri`。
 - 在 output 链中，被拒绝的路由不会发送给对等体。
 
 输入链或输出链发生更改后，会作用于路由器已有的路由。BGP 会话无需重置。
@@ -148,8 +148,8 @@ Ab afi=ip contribution=active dst-address=192.0.2.0/24 routing-table=main
 | `origin` | instance name | 匹配来自特定 OSPF 或 RIP 实例的路由：`if (origin ospf-instance-1)`。 |
 | `ospf-type` | `ext1`, `ext2`, `inter`, `intra`, `nssa1`, `nssa2` | OSPF 路由的类型：带 type 1 或 type 2 度量的外部路由（type 5 LSA）、区域间路由（type 3 LSA）、区域内路由（type 1 或 2 LSA），或带 type 1 或 type 2 度量的 NSSA 路由（type 7 LSA）。 |
 | `protocol` | `bgp`, `bgp-mpls-vpn`, `connected`, `dhcp`, `fantasy`, `isis`, `modem`, `ospf`, `rip`, `slaac`, `static`, `vpn` | 路由来源的协议。 |
-| `rpki` | `invalid`, `unknown`, `valid`, `unverified` | 路由的 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) 前缀来源验证状态。 |
-| `rpki-aspa` | `invalid`, `unknown`, `valid`, `unverified` | AS 路径的 [ASPA](/docs/user-guides/routing-and-networking-protocols/unicast/rpki#aspa-validation) 验证状态。 |
+| `rpki` | `invalid`, `unknown`, `valid`, `unverified` | 路由的 [RPKI](./unicast/rpki.md) 前缀来源验证状态。 |
+| `rpki-aspa` | `invalid`, `unknown`, `valid`, `unverified` | AS 路径的 [ASPA](./unicast/rpki.md#aspa-validation) 验证状态。 |
 | `rtab` | table name | 路由所属的路由表。 |
 | `vrf` | VRF name | 路由所属的 VRF。 |
 
@@ -182,7 +182,7 @@ Ab afi=ip contribution=active dst-address=192.0.2.0/24 routing-table=main
 | :-- | :-- |
 | `ospf-ext-dn` | 外部 OSPF 路由的 DN 位。 |
 | `blackhole` | 将该路由设为黑洞路由。 |
-| `suppress-hw-offload` | 是否[抑制路由的 L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading#suppressing-hw-offload)。 |
+| `suppress-hw-offload` | 是否[抑制路由的 L3 硬件卸载](../../bridging-and-switching/l3-hardware-offloading.md#suppressing-hw-offload)。 |
 | `use-te-nexthop` | |
 
 其他属性：
@@ -215,8 +215,8 @@ Ab afi=ip contribution=active dst-address=192.0.2.0/24 routing-table=main
 | `append <property> <value>` | 添加到 `bgp-communities`、`bgp-ext-communities`、`bgp-large-communities` 或 `comment`。 |
 | `delete <property> <value>` | 从 `bgp-communities`、`bgp-ext-communities` 或 `bgp-large-communities` 中删除团体。关键字列于“删除 BGP 团体”部分。 |
 | `filter <property> <value>` | `delete` 的反向操作：仅保留给定团体并删除其余团体。作用于与 `delete` 相同的属性。 |
-| `rpki-verify <group>` | 对照 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) 组检查链中的路由，以进行前缀源验证。将其放在该链的 `rpki` 匹配器之前：`rpki-verify group1`，然后 `if (rpki invalid) { reject }`。若链中没有 `rpki-verify`，则 `rpki unknown` 和 `rpki unverified` 不匹配。当该组没有 RPKI 数据时，状态为 `unverified`。 |
-| `rpki-aspa-verify <group>` | 对照 RPKI 组检查链中的路由，以进行 [ASPA](/docs/user-guides/routing-and-networking-protocols/unicast/rpki#aspa-validation) 验证。 |
+| `rpki-verify <group>` | 对照 [RPKI](./unicast/rpki.md) 组检查链中的路由，以进行前缀源验证。将其放在该链的 `rpki` 匹配器之前：`rpki-verify group1`，然后 `if (rpki invalid) { reject }`。若链中没有 `rpki-verify`，则 `rpki unknown` 和 `rpki unverified` 不匹配。当该组没有 RPKI 数据时，状态为 `unverified`。 |
+| `rpki-aspa-verify <group>` | 对照 RPKI 组检查链中的路由，以进行 [ASPA](./unicast/rpki.md#aspa-validation) 验证。 |
 
 ### Operators
 
@@ -345,7 +345,7 @@ add chain=myChain rule="if (bgp-as-path .1234.) {accept}"
 
 #### 测试正则表达式 {#test-a-regexp}
 
-`/routing/filter/test-as-path-regexp` 命令可在过滤器中使用正则表达式之前，先将其与 AS 路径进行比对。该命令还接受来自 [`/routing/filter/num-list`](/docs/cli-reference/routing/filter/num-list) 的数字列表。创建列表：
+`/routing/filter/test-as-path-regexp` 命令可在过滤器中使用正则表达式之前，先将其与 AS 路径进行比对。该命令还接受来自 [`/routing/filter/num-list`](../../cli-reference/routing/filter/num-list.md) 的数字列表。创建列表：
 
 ```ros
 /routing/filter/num-list/add list=test range=100-1500
@@ -378,9 +378,9 @@ add chain=myChain rule="if (bgp-as-path .1234.) {accept}"
 
 ### 社区列表和数字列表 {#community-and-number-lists}
 
-[`/routing/filter/num-list`](/docs/cli-reference/routing/filter/num-list) 菜单中的数字列表保存数字和范围。AS path 正则表达式将其用作 `[[:list_name:]]`，数字匹配器将其用作 `in list_name`，例如 `if (bgp-input-remote-as in list_name)`。
+[`/routing/filter/num-list`](../../cli-reference/routing/filter/num-list.md) 菜单中的数字列表保存数字和范围。AS path 正则表达式将其用作 `[[:list_name:]]`，数字匹配器将其用作 `in list_name`，例如 `if (bgp-input-remote-as in list_name)`。
 
-社区列表保存 BGP 社区，用于匹配、追加和设置。每种社区类型都有各自的菜单：[`community-list`](/docs/cli-reference/routing/filter/community-list)、[`community-ext-list`](/docs/cli-reference/routing/filter/community-ext-list) 和 [`community-large-list`](/docs/cli-reference/routing/filter/community-large-list)。
+社区列表保存 BGP 社区，用于匹配、追加和设置。每种社区类型都有各自的菜单：[`community-list`](../../cli-reference/routing/filter/community-list.md)、[`community-ext-list`](../../cli-reference/routing/filter/community-ext-list.md) 和 [`community-large-list`](../../cli-reference/routing/filter/community-large-list.md)。
 
 例如，匹配携带某列表中全部社区的路由，并删除其所有社区：
 
@@ -427,7 +427,7 @@ add chain=bgp-in \
 
 ## 路由选择 {#route-selection}
 
-当 BGP 向对等体发送路由时，默认会为每个前缀发送最佳路由。启用 [BGP 附加路径](/docs/cli-reference/routing/bgp/connection)（`output.add-path`）时也是如此。路由器针对 192.0.2.0/24 有两条候选路由。来自 `peer1` 的路由处于活动状态，因为前面示例中的输入过滤器为其设置了更高的本地优先级：
+当 BGP 向对等体发送路由时，默认会为每个前缀发送最佳路由。启用 [BGP 附加路径](../../cli-reference/routing/bgp/connection.md)（`output.add-path`）时也是如此。路由器针对 192.0.2.0/24 有两条候选路由。来自 `peer1` 的路由处于活动状态，因为前面示例中的输入过滤器为其设置了更高的本地优先级：
 
 ```ros
 [admin@MikroTik] > /routing/route/print where dst-address=192.0.2.0/24
@@ -439,7 +439,7 @@ Ab 192.0.2.0/24  172.16.1.2  ip   main        20     40  10  172.16.1.2%ether2
  b 192.0.2.0/24  172.16.4.4  ip   main        20     40  10  172.16.4.4%ether3
 ```
 
-在 [`/routing/filter/select-rule`](/docs/cli-reference/routing/filter/select-rule) 菜单中选择规则以选择其他路由。将 select 链设置为 BGP 连接的 `output.filter-select`。带有 `do-where` 的 select 规则会选择 `do-where` 的路由过滤链所接受的路由。当 select 链未为某个前缀选到任何路由时，BGP 不会将该前缀发送给对端。
+在 [`/routing/filter/select-rule`](../../cli-reference/routing/filter/select-rule.md) 菜单中选择规则以选择其他路由。将 select 链设置为 BGP 连接的 `output.filter-select`。带有 `do-where` 的 select 规则会选择 `do-where` 的路由过滤链所接受的路由。当 select 链未为某个前缀选到任何路由时，BGP 不会将该前缀发送给对端。
 
 以下 select 链执行与默认选择相同的操作，并选择活动路由：
 
@@ -496,7 +496,7 @@ DST             PEER     AFI  NEXTHOP
 
 ## 路由过滤器向导 {#routing-filter-wizard}
 
-[`/routing/filter/filter-wizard`](/docs/cli-reference/routing/filter/filter-wizard) 命令根据参数构建过滤规则，作为编写规则语法的一种替代方式。该命令会显示其创建的规则，将规则添加到链的末尾，并为其添加注释 `added by filter-wizard`：
+[`/routing/filter/filter-wizard`](../../cli-reference/routing/filter/filter-wizard.md) 命令根据参数构建过滤规则，作为编写规则语法的一种替代方式。该命令会显示其创建的规则，将规则添加到链的末尾，并为其添加注释 `added by filter-wizard`：
 
 ```ros
 [admin@MikroTik] > /routing/filter/filter-wizard action=accept chain=vpn-in afi=vpnv4 set-bgp-ext-communities=rt:2:2

@@ -8,11 +8,7 @@ tags:
   - 'ddos'
   - 'syn-flood'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/ddos-protection
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "DDoS 防护"
 ---
 
@@ -24,7 +20,7 @@ sidebar_label: "DDoS 防护"
 
 路由器上的任何规则都无法应对占满 Internet 连接本身的攻击：流量抵达时带宽已被占用。此类攻击必须由 ISP 在上游进行过滤。
 
-这些规则是正确配置的防火墙的补充，不能替代防火墙。基本配置请参阅 [保护路由器安全](/docs/getting-started/securing-your-router)。
+这些规则是正确配置的防火墙的补充，不能替代防火墙。基本配置请参阅 [保护路由器安全](../../getting-started/securing-your-router.md)。
 
 ## 检测并丢弃连接洪泛 {#detect-and-drop-connection-floods}
 
@@ -47,7 +43,7 @@ add chain=prerouting action=drop \
 
 在采用默认配置的路由器上，可将 jump 规则添加到 forward 链的末尾。已建立的连接会在链的靠前位置被接受，因此只有新连接会到达该规则：来自 LAN 的连接，以及来自互联网并经 destination NAT 规则转发到路由器后方主机的连接。
 
-对于此类端口转发服务，raw 规则不会匹配。[RAW](/docs/firewall-and-quality-of-service/firewall/raw) 表在目的 NAT 之前处理数据包，因此其看到的目的地址是路由器的公网地址，而 `ddos-targets` 中保存的是路由器后方主机的地址。若要同时丢弃这些泛洪流量，请添加一条过滤规则，在 NAT 之后、默认 fasttrack 规则之前丢弃所列出的配对：
+对于此类端口转发服务，raw 规则不会匹配。[RAW](../firewall/raw.md) 表在目的 NAT 之前处理数据包，因此其看到的目的地址是路由器的公网地址，而 `ddos-targets` 中保存的是路由器后方主机的地址。若要同时丢弃这些泛洪流量，请添加一条过滤规则，在 NAT 之后、默认 fasttrack 规则之前丢弃所列出的配对：
 
 ```ros
 /ip/firewall/filter/add chain=forward action=drop \
@@ -115,8 +111,8 @@ SYN-ACK 洪水攻击是向目标服务器以高速率发送伪造 SYN-ACK 数据
 
 ## 相关主题 {#related-topics}
 
-- [SSH 防暴力破解](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention) 通过地址列表采用相同方式，保护路由器自身的 SSH 服务免受密码猜测攻击。
-- [端口敲门](/docs/firewall-and-quality-of-service/user-guides/port-knocking) 在客户端发送正确的连接尝试序列之前，保持管理端口关闭。
-- [连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking) 说明规则所匹配的连接状态。
+- [SSH 防暴力破解](./bruteforce-prevention.md) 通过地址列表采用相同方式，保护路由器自身的 SSH 服务免受密码猜测攻击。
+- [端口敲门](./port-knocking.md) 在客户端发送正确的连接尝试序列之前，保持管理端口关闭。
+- [连接跟踪](../connection-tracking.md) 说明规则所匹配的连接状态。
 
-所有规则属性，请参阅 CLI 参考中的 [`/ip/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter)、[`/ip/firewall/raw`](/docs/firewall-and-quality-of-service/firewall/raw) 和 [`/ip/settings`](/docs/firewall-and-quality-of-service/user-guides/docs/cli-reference/ip/settings)。
+所有规则属性，请参阅 CLI 参考中的 [`/ip/firewall/filter`](../firewall/filter.md)、[`/ip/firewall/raw`](../firewall/raw.md) 和 [`/ip/settings`](/docs/firewall-and-quality-of-service/user-guides/docs/cli-reference/ip/settings)。

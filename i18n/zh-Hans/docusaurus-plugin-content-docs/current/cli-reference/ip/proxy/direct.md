@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/proxy/direct"
 title: "direct"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy/direct
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T11:19:16.107Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## ip/proxy/direct
 **类型：** 目录
 
-当在 [`/ip/proxy`](/docs/cli-reference/ip/proxy/docs/cli-reference/ip/proxy) 中通过 `parent-proxy` 和 `parent-proxy-port` 设置父代理时，以下规则决定哪些请求直接发送到服务器。代理从上到下依次检查规则，第一条匹配的规则决定请求走向。未匹配任何规则的请求经父代理发送。若未设置父代理，所有请求均直接发送到服务器，该列表无效。匹配器的工作方式与 [`/ip/proxy/access`](/docs/cli-reference/ip/proxy/access) 相同。在匹配器值前添加 `!` 即可取反，例如 `src-address=!192.168.88.0/24`。示例请参阅 [Web Proxy](/docs/network-management/proxy/web-proxy)。
+当在 [`/ip/proxy`](/docs/cli-reference/ip/proxy/docs/cli-reference/ip/proxy) 中通过 `parent-proxy` 和 `parent-proxy-port` 设置父代理时，以下规则决定哪些请求直接发送到服务器。代理从上到下依次检查规则，第一条匹配的规则决定请求走向。未匹配任何规则的请求经父代理发送。若未设置父代理，所有请求均直接发送到服务器，该列表无效。匹配器的工作方式与 [`/ip/proxy/access`](./access.md) 相同。在匹配器值前添加 `!` 即可取反，例如 `src-address=!192.168.88.0/24`。示例请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled. The rule is not used. New rules are created enabled.</ArgTableRow>
@@ -64,5 +60,5 @@ How the proxy sends a matching request.
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="hits" typ="num">Number of requests the rule matched. Reset it with [`reset-counters`](/docs/cli-reference/ip/proxy/direct/reset-counters) or [`reset-counters-all`](/docs/cli-reference/ip/proxy/direct/reset-counters-all).</ArgTableRow>
+<ArgTableRow arg="hits" typ="num">Number of requests the rule matched. Reset it with [`reset-counters`](./direct/reset-counters.md) or [`reset-counters-all`](./direct/reset-counters-all.md).</ArgTableRow>
 </ArgTable>

@@ -8,15 +8,11 @@ tags:
   - 'storage'
   - 'tcp'
 source: https://manual.mikrotik.com/docs/storage/nvme-over-tcp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 :::info
-该功能需要 `rose-storage` 软件包；详情请参阅 [Storage](/docs/storage)。
+该功能需要 `rose-storage` 软件包；详情请参阅 [存储](../storage.md)。
 :::
 
 NVMe over TCP 允许在发起端（客户端）侧通过网络将存储作为 NVMe 块设备访问。在目标端（主机）侧，该设备可以是 HDD/SSD/NVMe 驱动器、文件或 RAID 阵列。
@@ -123,7 +119,7 @@ nvme disconnect -n nqn.2000-02.com.mikrotik:disk1
 3. **Client** 现在有一块新磁盘 `nvme-tcp1`，尽管在 **Host** 上该存储设备是一个文件。
 
 :::tip
-要在 Linux **Client** 上挂载块设备，请参阅 [Linux 客户端](/docs/storage/nvme-over-tcp#linux-client) 一节。
+要在 Linux **客户端**上挂载块设备，请参阅 [Linux 客户端](./nvme-over-tcp.md#linux-client) 一节。
 :::
 
 ### 挂载 RAID 阵列 {#mount-a-raid-array}
@@ -155,7 +151,7 @@ nvme disconnect -n nqn.2000-02.com.mikrotik:disk1
 3. 现在，**Client** 看到的是一块磁盘，该磁盘是 **Host** 上的 RAID 阵列。
 
 :::tip
-要在 Linux **客户端**上挂载块设备，请参阅 [Linux 客户端](/docs/storage/nvme-over-tcp#linux-client) 一节。
+要在 Linux **客户端**上挂载块设备，请参阅 [Linux 客户端](./nvme-over-tcp.md#linux-client) 一节。
 :::
 
 :::danger
@@ -173,4 +169,4 @@ nvme disconnect -n nqn.2000-02.com.mikrotik:disk1
 /disk/set nvme-tcp1 nvme-tcp-host-name=backup-client
 ```
 
-使用其他主机名的客户端无法使用该磁盘；其 `state` 显示 `I/O error`。有关使用密钥进行身份验证的信息，请参阅 [`/disk`](/docs/cli-reference/disk) 参考中的 `nvme-tcp-server-password` 和 `nvme-tcp-server-secret`。
+使用其他主机名的客户端无法使用该磁盘；其 `state` 显示 `I/O error`。有关使用密钥进行身份验证的信息，请参阅 [`/disk`](../cli-reference/disk.md) 参考中的 `nvme-tcp-server-password` 和 `nvme-tcp-server-secret`。

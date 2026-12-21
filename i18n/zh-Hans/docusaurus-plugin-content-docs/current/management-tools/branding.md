@@ -8,11 +8,7 @@ tags:
   - 'webfig'
   - 'customization'
 source: https://manual.mikrotik.com/docs/management-tools/branding
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "品牌定制"
 ---
 
@@ -32,9 +28,9 @@ RouterOS 允许借助品牌定制包对系统进行细微定制（修改默认�
 
 可使用品牌包配置的选项：
 
-- **路由器名称** - 品牌定制包名称、设备标识和 RouterOS 中的[平台名称](/docs/diagnostics-monitoring-and-troubleshooting/resource)，只能为一个单词，不要使用空格或特殊字符。
+- **路由器名称** - 品牌定制包名称、设备标识和 RouterOS 中的[平台名称](../diagnostics-monitoring-and-troubleshooting/resource.md)，只能为一个单词，不要使用空格或特殊字符。
 - **公司 URL** - 连接到 RouterOS 设备时在控制台中显示的值。
-- **手册 URL** - 文档链接，可在 [WebFig](/docs/management-tools/webfig) 中打开。
+- **手册 URL** - 文档链接，可在 [WebFig](./webfig.md) 中打开。
 - **ASCII 徽标** - 登录命令行接口（即 Telnet、SSH、WinBox Terminal）时显示的文本徽标。徽标可在[品牌定制生成器](https://mikrotik.com/client/branding)中创建，或从任意其他纯文本编辑器复制。徽标高度不能超过 8 行，宽度不限，但注意在较窄的终端窗口中徽标可能会变形。
 - **从 SNMP 信息中隐藏 “MikroTik”** - 在 SNMP 信息中隐藏 MikroTik 名称。
 - **安装时不运行脚本** - 安装品牌定制包时不运行 Default configuration 脚本。
@@ -53,7 +49,7 @@ WebFig 登录页面、WebFig 标志、hotspot、皮肤、默认配置、LCD 标�
 
 WebFig 登录页面是访问路由器 IP 地址时显示的自定义默认 RouterOS 登录界面。可根据品牌或功能需求自定义此页面。
 
-- **Customization Files:**
+- **自定义文件：**
 
   - **`/index2.html`**：登录页面的主模板。
   - **`/assets/style.css`**：MikroTik RouterOS 样式表。
@@ -108,5 +104,5 @@ RouterOS 默认配置文件将覆盖 RouterOS 默认配置。即使重置 Router
 一个 RouterOS CAPs 模式脚本，用于覆盖 RouterOS 默认的 CAPs 模式脚本。可通过只读变量 *$defconfPassword* 和 *$defconfWifiPassword* 重新应用出厂密码（自 RouterOS 7.15 起可用）。
 
 :::warning
-设备完全启动后，CAPs 模式脚本只能通过 GUI 或 CLI 执行[配置重置](/docs/getting-started/configuration-management#reset-the-configuration)来应用。
+设备完全启动后，CAPs 模式脚本只能通过 GUI 或 CLI 执行[配置重置](../getting-started/configuration-management.md#reset-the-configuration)来应用。
 :::

@@ -7,20 +7,16 @@ tags:
   - 'storage'
   - 'configuration'
 source: https://manual.mikrotik.com/docs/storage/raid
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 :::info
-该功能需要 `rose-storage` 软件包；详情请参阅 [Storage](/docs/storage)。
+该功能需要 `rose-storage` 软件包；详情请参阅 [存储](../storage.md)。
 :::
 
 RAID（独立磁盘冗余阵列）将数据存储在多个驱动器上，并将它们合并为一个逻辑磁盘，以获得更好的性能、更好的磁盘故障保护，或两者兼得。
 
-RouterOS 支持软件 RAID 级别 0、1、4、5、6、linear 和嵌套 RAID（由其他 RAID 阵列组成的 RAID 阵列）。当冗余阵列中的成员发生故障时，阵列会以降级状态继续工作。配置了[热备盘](/docs/storage/raid/hot-spare)后，重建会立即在热备盘上开始；否则，请[更换故障磁盘](/docs/storage/docs/storage/raid#replace-a-failed-disk)。
+RouterOS 支持软件 RAID 级别 0、1、4、5、6、linear 和嵌套 RAID（由其他 RAID 阵列组成的 RAID 阵列）。当冗余阵列中的成员发生故障时，阵列会以降级状态继续工作。配置了[热备盘](./raid/hot-spare.md)后，重建会立即在热备盘上开始；否则，请[更换故障磁盘](/docs/storage/docs/storage/raid#replace-a-failed-disk)。
 
 <DocCardList />
 

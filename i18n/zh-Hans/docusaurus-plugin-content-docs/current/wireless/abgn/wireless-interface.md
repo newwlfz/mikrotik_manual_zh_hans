@@ -8,11 +8,7 @@ tags:
   - 'arp'
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 # 无线接口 {#wireless-interface}
@@ -23,11 +19,11 @@ translation_source: "llm"
 
 **软件包：** `wireless`
 
-`/interface/wireless` 菜单用于配置运行 `wireless` 软件包设备的射频模块：802.11a/b/g/n 设备，以及使用此软件包而非 `wifi-qcom-ac` 的 802.11ac 设备。除 802.11 接入点和站点外，它还提供使用预共享密钥或 EAP 的 WPA 和 WPA2、WEP、无线分布式系统（WDS）、动态频率选择（DFS）、虚拟接入点，以及 MikroTik 协议 Nstreme 和 [Nv2](/docs/wireless/abgn/nv2)。
+`/interface/wireless` 菜单用于配置运行 `wireless` 软件包设备的射频模块：802.11a/b/g/n 设备，以及使用此软件包而非 `wifi-qcom-ac` 的 802.11ac 设备。除 802.11 接入点和站点外，它还提供使用预共享密钥或 EAP 的 WPA 和 WPA2、WEP、无线分布式系统（WDS）、动态频率选择（DFS）、虚拟接入点，以及 MikroTik 协议 Nstreme 和 [Nv2](./nv2.md)。
 
-无线接口可用作接入点（模式 `ap-bridge`、`bridge` 和 `wds-slave`）或站点。各站点模式在链路上承载第 2 层地址的方式有所不同。[无线站点模式](/docs/wireless/user-guides/wireless-station-modes) 说明了桥接链路应使用哪种模式。
+无线接口可用作接入点（模式 `ap-bridge`、`bridge` 和 `wds-slave`）或站点。各站点模式在链路上承载第 2 层地址的方式有所不同。[无线站点模式](../user-guides/wireless-station-modes.md) 说明了桥接链路应使用哪种模式。
 
-本页中这些菜单的每项设置均在 CLI 参考中说明：[`/interface/wireless`](/docs/wireless/abgn/docs/cli-reference/interface/wireless)、[`security-profiles`](/docs/cli-reference/interface/wireless/security-profiles)、[`access-list`](/docs/cli-reference/interface/wireless/access-list)、[`connect-list`](/docs/cli-reference/interface/wireless/connect-list) 和 [`registration-table`](/docs/cli-reference/interface/wireless/registration-table)。本页说明它们如何协同工作。
+本页中这些菜单的每项设置均在 CLI 参考中说明：[`/interface/wireless`](/docs/wireless/abgn/docs/cli-reference/interface/wireless)、[`security-profiles`](../../cli-reference/interface/wireless/security-profiles.md)、[`access-list`](../../cli-reference/interface/wireless/access-list.md)、[`connect-list`](../../cli-reference/interface/wireless/connect-list.md) 和 [`registration-table`](../../cli-reference/interface/wireless/registration-table.md)。本页说明它们如何协同工作。
 
 ### 设置接入点 {#set-up-an-access-point}
 
@@ -77,7 +73,7 @@ Columns: INTERFACE, MAC-ADDRESS, AP, SIGNAL-STRENGTH, TX-RATE, UPTIME
 
 ## 通用接口属性 {#general-interface-properties}
 
-**Sub-menu:** `/interface/wireless`
+**子菜单：** `/interface/wireless`
 
 接口设置及其默认值和取值范围，请参阅 [`/interface/wireless` CLI 参考](/docs/wireless/abgn/docs/cli-reference/interface/wireless)。`/interface/wireless/print advanced` 会显示某个接口的全部设置。下文各节介绍需配合使用的设置。
 
@@ -175,7 +171,7 @@ Columns: INTERFACE, MAC-ADDRESS, AP, SIGNAL-STRENGTH, TX-RATE, UPTIME
 
 ### Nv2
 
-Nv2 是一种基于 TDMA（时分多址）的 MikroTik 无线协议。其说明位于 [Nv2](/docs/wireless/abgn/nv2) 页面。
+Nv2 是一种基于 TDMA（时分多址）的 MikroTik 无线协议。其说明位于 [Nv2](./nv2.md) 页面。
 
 TDMA 是共享介质网络的一种信道接入方法。它通过将信号划分为不同的时隙，使多个用户能够共享同一频率信道。各用户依次快速连续发送，每个用户使用自己的时隙。这使多个站点能够共享同一传输介质（例如射频信道），而每个站点仅使用其容量的一部分。
 
@@ -292,19 +288,19 @@ Columns: INTERFACE, MAC-ADDRESS, AP, SIGNAL-STRENGTH, TX-RATE, UPTIME
 0  wlan2      02:00:00:00:30:01  no  -52dBm@6Mbps     6Mbps    14s
 ```
 
-规则设置及其默认值请参阅 [`access-list` CLI 参考](/docs/cli-reference/interface/wireless/access-list)。
+规则设置及其默认值请参阅 [`access-list` CLI 参考](../../cli-reference/interface/wireless/access-list.md)。
 
 ## Align
 
 **Sub-menu:** `/interface/wireless/align`
 
-align 工具用于对准两台都运行该工具的设备的天线。一台设备发送帧，另一台上的 `monitor` 命令显示接收信号；`test-audio` 测试蜂鸣器。设置位于 [`align` CLI 参考](/docs/cli-reference/interface/wireless/align) 中。
+align 工具用于对准两台都运行该工具的设备的天线。一台设备发送帧，另一台上的 `monitor` 命令显示接收信号；`test-audio` 测试蜂鸣器。设置位于 [`align` CLI 参考](../../cli-reference/interface/wireless/align.md) 中。
 
 ## 连接列表 {#connect-list}
 
 **Sub-menu:** `/interface/wireless/connect-list`
 
-连接列表为与远程接入点的连接分配优先级和安全设置，并限制允许的连接。它是一个有序的规则列表。每条规则应用于一个无线接口，该接口在其 `interface` 属性中设置，这一点与可应用于所有接口的访问列表规则不同。规则可以匹配远程接入点的 MAC 地址、SSID、信号强度和其他参数。规则设置位于 [`connect-list` CLI 参考](/docs/cli-reference/interface/wireless/connect-list) 中。
+连接列表为与远程接入点的连接分配优先级和安全设置，并限制允许的连接。它是一个有序的规则列表。每条规则应用于一个无线接口，该接口在其 `interface` 属性中设置，这一点与可应用于所有接口的访问列表规则不同。规则可以匹配远程接入点的 MAC 地址、SSID、信号强度和其他参数。规则设置位于 [`connect-list` CLI 参考](../../cli-reference/interface/wireless/connect-list.md) 中。
 
 Operation:
 
@@ -388,13 +384,13 @@ add interface=station-wlan connect=no mac-address=02:00:00:00:30:03
   extra-info: pciinfo:0x0, cid:1, gain:6
 ```
 
-有关这些命令，请参阅 [`info` CLI 参考](/docs/cli-reference/interface/wireless/info)。
+有关这些命令，请参阅 [`info` CLI 参考](../../cli-reference/interface/wireless/info.md)。
 
 ## 手动发射功率表 {#manual-tx-power-table}
 
 **Sub-menu:** `/interface/wireless/manual-tx-power-table`
 
-该表为每个无线接口保存一个条目，并为每个数据速率保存一个发射功率。接口通过 `tx-power-mode=manual-table` 使用该表。请参阅 [`manual-tx-power-table` CLI 参考](/docs/cli-reference/interface/wireless/manual-tx-power-table)。
+该表为每个无线接口保存一个条目，并为每个数据速率保存一个发射功率。接口通过 `tx-power-mode=manual-table` 使用该表。请参阅 [`manual-tx-power-table` CLI 参考](../../cli-reference/interface/wireless/manual-tx-power-table.md)。
 
 ## 无线硬件表 {#wireless-hardware-table}
 
@@ -409,11 +405,11 @@ add interface=station-wlan connect=no mac-address=02:00:00:00:30:03
 
 **集成无线接口频率表：**
 
-| 设备型号 | 无线接口数量 | 频率范围 [MHz] | 支持的通道宽度 [MHz] |
+| 板卡名称 | 无线接口 | 频率范围 [MHz] | 支持的通道宽度 [MHz] |
 | :-- | --: | :-- | :-- |
 | 2011UAS-2HnD | 1 | 2312-2732 | 20,40 |
-| 751G-2HnD | 1 | 2200-2700 | 20,40 并支持高级通道 |
-| 751U-2HnD | 1 | 2200-2700 | 20,40 并支持高级通道 |
+| 751G-2HnD | 1 | 2200-2700 | 20,40 和高级通道支持 |
+| 751U-2HnD | 1 | 2200-2700 | 20,40 和高级通道支持 |
 | 911-2Hn | 1 | 2312-2732 | 20,40 |
 | 911-5HacD | 1 | 4920-6100 | 20,40,80 |
 | 911-5Hn | 1 | 4920-6100 | 5,10,20,40 |
@@ -454,8 +450,8 @@ add interface=station-wlan connect=no mac-address=02:00:00:00:30:03
 | mAP2n | 1 | 2312-2732 | 20,40 |
 | mAP2nD | 1 | 2312-2732 | 20,40 |
 | mAPL-2nD | 1 | 2312-2732 | 20,40 |
-| Metal2SHPn | 1 | 2200-2700 | 20,40 并支持高级通道 |
-| Metal5SHPn | 1 | 4800-6100 | 5,10,20,40 并支持高级通道 |
+| Metal2SHPn | 1 | 2200-2700 | 20,40 和高级通道支持 |
+| Metal5SHPn | 1 | 4800-6100 | 5,10,20,40 和高级通道支持 |
 | Metal9HPn | 1 | 902-928 | 5,10,20 |
 | MetalG-52SHPacn | 1 | 4920-6100,2312-2732 | 20,40,80 和 20,40 |
 | OmniTikG-5HacD | 1 | 4920-6100 | 20,40,80 |
@@ -482,11 +478,11 @@ add interface=station-wlan connect=no mac-address=02:00:00:00:30:03
 | R11e-5HacD | 1 | 4920-6100 | 20,40,80 |
 | R11e-5HacT | 1 | 4920-6100 | 20,40,80 |
 | R11e-5HnD | 1 | 4920-6100 | 20,40 |
-| R2SHPn | 1 | 2200-2700 | 20,40 并支持高级通道 |
+| R2SHPn | 1 | 2200-2700 | 20,40 和高级通道支持 |
 | R52H | 1 | 4920-6100,2192-2507 | 20 和 20 |
 | R52HnD | 1 | 4800-6100,2200-2700 | 20,40 和 20,40 |
-| R52nM | 1 | 4800-6100,2200-2700 | 20,40 和 20,40 并支持高级通道 |
-| R5SHPn | 1 | 4800-6100 | 20,40 并支持高级通道 |
+| R52nM | 1 | 4800-6100,2200-2700 | 20,40 和 20,40 和高级通道支持 |
+| R5SHPn | 1 | 4800-6100 | 20,40 和高级通道支持 |
 
 **Notes:**
 
@@ -566,7 +562,7 @@ set wlan1 scan-list=20MHz-list,10MHz-list
 
 **Sub-menu:** `/interface/wireless/nstreme`
 
-此菜单将无线接口切换为 Nstreme 协议（`enable-nstreme=yes`），并设置其轮询和成帧。处于 Nstreme 模式的接口仅与 Nstreme 客户端配合工作。相关设置位于 [`nstreme` CLI 参考](/docs/cli-reference/interface/wireless/nstreme)。`wireless-protocol` 接口设置也可选择 Nstreme（`nstreme`、`nv2-nstreme`、`nv2-nstreme-802.11`）。
+此菜单将无线接口切换为 Nstreme 协议（`enable-nstreme=yes`），并设置其轮询和成帧。处于 Nstreme 模式的接口仅与 Nstreme 客户端配合工作。相关设置位于 [`nstreme` CLI 参考](../../cli-reference/interface/wireless/nstreme.md)。`wireless-protocol` 接口设置也可选择 Nstreme（`nstreme`、`nv2-nstreme`、`nv2-nstreme-802.11`）。
 
 :::note
 除启用 Nstreme 外，此处设置仅与接入点相关，在客户端设备上会被忽略。客户端会适应 AP 的设置。
@@ -586,7 +582,7 @@ Nstreme 协议的 WDS 要求其中一个对等端使用 `station-wds` 模式。�
 - tx-power-mode
 - antenna-mode
 
-相关设置位于 [`nstreme-dual` CLI 参考](/docs/cli-reference/interface/wireless/nstreme-dual)。
+相关设置位于 [`nstreme-dual` CLI 参考](../../cli-reference/interface/wireless/nstreme-dual.md)。
 
 :::warning
 Nstreme dual 链路不能使用 WDS。
@@ -604,7 +600,7 @@ Nstreme dual 链路不能使用 WDS。
 
 **Sub-menu:** `/interface/wireless/registration-table`
 
-注册表显示已连接的对等节点：在接入点上显示其客户端和 WDS 对等节点；在站点上显示其连接的接入点。`print` 显示摘要，`print stats` 显示每个对等节点的计数器、信号电平、速率和安全信息。各字段在 [`registration-table` CLI 参考](/docs/cli-reference/interface/wireless/registration-table) 中说明。条目的 `comment` 来自接受该客户端的访问列表规则。
+注册表显示已连接的对等节点：在接入点上显示其客户端和 WDS 对等节点；在站点上显示其连接的接入点。`print` 显示摘要，`print stats` 显示每个对等节点的计数器、信号电平、速率和安全信息。各字段在 [`registration-table` CLI 参考](../../cli-reference/interface/wireless/registration-table.md) 中说明。条目的 `comment` 来自接受该客户端的访问列表规则。
 
 ```ros
 /interface/wireless/registration-table/print stats
@@ -623,7 +619,7 @@ Nstreme dual 链路不能使用 WDS。
    tx-rate-set="OFDM:6-54 BW:1x-2x SGI:1x-2x HT:0-15 VHTMCS:SS1=0-9,SS2=0-9"
 ```
 
-`frames` 统计必须发送的帧数，`hw-frames` 统计驱动程序实际发送的帧数。两者之差为重传次数；详情请参阅[故障排查页面](/docs/wireless/abgn/wireless-troubleshooting)。
+`frames` 统计必须发送的帧数，`hw-frames` 统计驱动程序实际发送的帧数。两者之差为重传次数；详情请参阅[故障排查页面](./wireless-troubleshooting.md)。
 
 ## 安全配置文件 {#security-profiles}
 
@@ -639,7 +635,7 @@ Nstreme dual 链路不能使用 WDS。
 - RADIUS MAC 认证和计费，以及发送到 RADIUS 服务器的 MAC 地址格式。
 - 管理帧保护。
 
-每项设置及其默认值请参阅 [`security-profiles` CLI 参考](/docs/cli-reference/interface/wireless/security-profiles)。认证类型不包含 WPA3 或快速漫游（802.11r）；如需使用这些功能，请在支持相应功能的设备上使用 `wifi` 软件包。
+每项设置及其默认值请参阅 [`security-profiles` CLI 参考](../../cli-reference/interface/wireless/security-profiles.md)。认证类型不包含 WPA3 或快速漫游（802.11r）；如需使用这些功能，请在支持相应功能的设备上使用 `wifi` 软件包。
 
 :::note
 RouterOS 还允许为特定客户端覆盖预共享密钥，可通过访问列表规则的 `private-pre-shared-key` 属性，或 RADIUS MAC 认证响应中的 `Mikrotik-Wireless-Psk` 属性实现。这是 RouterOS 的扩展功能。
@@ -732,7 +728,7 @@ RADIUS MAC 认证缓存可为需要接入点对其关联请求作出极快响应
 - Session-Timeout - 在此时间之后客户端断开连接。接入点还会记住认证结果：如果客户端在此期间重新连接，则会立即获得授权，无需重复 EAP 认证。
 - Acct-Interim-Interval - 覆盖 `interim-update` 的值。
 
-关于以 User Manager 作为 RADIUS 服务器的分步设置，请参阅[使用 User Manager 的企业无线安全](/docs/wireless/user-guides/enterprise-wireless-security-user)。
+关于以 User Manager 作为 RADIUS 服务器的分步设置，请参阅[使用 User Manager 的企业无线安全](../user-guides/enterprise-wireless-security-user.md)。
 
 #### 静态配置的 WEP 密钥 {#statically-configured-wep-keys}
 
@@ -793,7 +789,7 @@ add master-interface=wlan1 name=wlan1-guests ssid=guests \
     security-profile=guests disabled=no
 ```
 
-[无线网络上的 VLAN](/docs/wireless/abgn/vlans-on-wireless) 会将虚拟 AP 置于其自身的 VLAN 中。
+[无线网络上的 VLAN](./vlans-on-wireless.md) 会将虚拟 AP 置于其自身的 VLAN 中。
 
 :::note
 每个物理接口最多可创建 127 个虚拟接口。不建议创建超过 30 个，因为性能会开始下降。
@@ -819,7 +815,7 @@ add mode=station master-interface=wlan1 name=wlan1-uplink \
 
 **Sub-menu:** `/interface/wireless/sniffer`
 
-无线嗅探器捕获帧，包括射频头、802.11 报头和其他无线相关信息。它可将这些帧保存在内存中、保存到文件中，或以流式方式发送到服务器。相关设置位于 [`sniffer` CLI 参考](/docs/cli-reference/interface/wireless/sniffer)。
+无线嗅探器捕获帧，包括射频头、802.11 报头和其他无线相关信息。它可将这些帧保存在内存中、保存到文件中，或以流式方式发送到服务器。相关设置位于 [`sniffer` CLI 参考](../../cli-reference/interface/wireless/sniffer.md)。
 
 :::note
 启用 `multiple-channels=yes` 时，嗅探器使用接口 `scan-list` 中的信道。使用 `/interface/wireless/info/scan-list` 检查这些信道。
@@ -883,13 +879,13 @@ snooper 的设置项为 `multiple-channels`（默认 `yes`）、`channel-time`�
 
 ## 频谱扫描 {#spectral-scan}
 
-请参阅单独的页面 [Spectral scan](/docs/wireless/abgn/spectral-scan)。
+请参阅单独的页面 [频谱扫描](./spectral-scan.md)。
 
 ## WDS
 
 **Sub-menu:** `/interface/wireless/wds`
 
-WDS 接口是从一个接入点到另一个接入点（或到处于 `station-wds` 模式的站点）的点对点链路，其自身具有用于透明网桥的 MAC 地址处理机制。主接口的 `wds-mode` 设置决定链路的创建方式：仅通过此菜单中的静态条目创建（`static`、`static-mesh`），或在另一台设备连接时动态创建（`dynamic`、`dynamic-mesh`）。静态 WDS 接口用于设置 `master-interface` 和 `wds-address` 中的远端 MAC 地址。`wds-default-bridge` 会在 WDS 接口启用时将其添加到网桥（或 mesh）中。相关设置位于 [`wds` CLI 参考](/docs/cli-reference/interface/wireless/wds)，[HWMP+ mesh](/docs/wireless/abgn/hwmpplus-mesh) 中提供了一个示例。
+WDS 接口是从一个接入点到另一个接入点（或到处于 `station-wds` 模式的站点）的点对点链路，其自身具有用于透明网桥的 MAC 地址处理机制。主接口的 `wds-mode` 设置决定链路的创建方式：仅通过此菜单中的静态条目创建（`static`、`static-mesh`），或在另一台设备连接时动态创建（`dynamic`、`dynamic-mesh`）。静态 WDS 接口用于设置 `master-interface` 和 `wds-address` 中的远端 MAC 地址。`wds-default-bridge` 会在 WDS 接口启用时将其添加到网桥（或 mesh）中。相关设置位于 [`wds` CLI 参考](../../cli-reference/interface/wireless/wds.md)，[HWMP+ 网状网络](./hwmpplus-mesh.md) 中提供了一个示例。
 
 ## WPS
 
@@ -982,13 +978,13 @@ WPS 客户端从已启用 WPS 的接入点获取预共享密钥配置。按下�
 
 ## VLAN 标记 {#vlan-tagging}
 
-**Sub-menu:** `/interface/wireless`
+**子菜单：** `/interface/wireless`
 
 VLAN 标记用于在接入点的以太网侧分隔虚拟 AP 的流量；该接入点将其无线接口与以太网桥接，例如“management”和“guest”网络。
 
-通过 `vlan-mode=use-tag` 和 `vlan-id` 将 VLAN 分配给无线接口。来自无线客户端的流量在网桥中获得此标签，并且只有带此标签的流量才会以未打标签的形式通过无线接口发送出去。虚拟 AP 需要 802.11 协议；Nv2 不支持虚拟 AP。`use-service-tag` 使用 802.1ad 标签而不是 802.1Q。[无线接口上的 VLAN](/docs/wireless/abgn/vlans-on-wireless) 提供了包含网桥 VLAN 过滤的完整示例。
+通过 `vlan-mode=use-tag` 和 `vlan-id` 将 VLAN 分配给无线接口。来自无线客户端的流量在网桥中获得此标签，并且只有带此标签的流量才会以未打标签的形式通过无线接口发送出去。虚拟 AP 需要 802.11 协议；Nv2 不支持虚拟 AP。`use-service-tag` 使用 802.1ad 标签而不是 802.1Q。[无线接口上的 VLAN](./vlans-on-wireless.md) 提供了包含网桥 VLAN 过滤的完整示例。
 
-RADIUS 服务器可在用户向网络进行身份验证时，使用 [RADIUS 属性](/docs/authentication-authorization-accounting/radius) 将用户或用户组分配到 VLAN。
+RADIUS 服务器可在用户向网络进行身份验证时，使用 [RADIUS 属性](../../authentication-authorization-accounting/radius.md) 将用户或用户组分配到 VLAN。
 
 ### VLAN 标签覆盖 {#vlan-tag-override}
 
@@ -1006,7 +1002,7 @@ add mac-address=02:00:00:00:30:01 interface=wlan2 vlan-mode=use-tag \
 
 ## WinBox
 
-[WinBox](/docs/management-tools/winbox) 在 Wireless 窗口中显示无线菜单。
+[WinBox](../../management-tools/winbox.md) 在 Wireless 窗口中显示无线菜单。
 
 :::note
 Current Tx Power 显示特定数据速率下使用的发射功率。Atheros 802.11ac 芯片（例如 QCA98xx）不支持该功能。
@@ -1014,7 +1010,7 @@ Current Tx Power 显示特定数据速率下使用的发射功率。Atheros 802.
 
 ## Interworking 域 {#interworking-realms}
 
-包括 `realms-raw` 设置在内的 Interworking 配置文件说明请参阅 [Interworking Profiles](/docs/wireless/abgn/interworking-profiles) 页面。
+包括 `realms-raw` 设置在内的 Interworking 配置文件说明请参阅 [互通配置文件](./interworking-profiles.md) 页面。
 
 ## 迁移说明 {#migration-notes}
 

@@ -2,10 +2,7 @@
 sidebar_key: "cli-reference/interface/wireless/registration-table"
 title: "registration-table"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/registration-table
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +11,7 @@ translation_model: "subq-savant-1.4-free"
 **软件包：** wireless-rep
 **类型：** 目录
 
-客户端连接到接入点；在 station 设备上，则是它所连接的接入点。请参阅[无线接口](/docs/wireless/abgn/wireless-interface)。
+客户端连接到接入点；在 station 设备上，则是它所连接的接入点。请参阅[无线接口](../../../wireless/abgn/wireless-interface.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="iface_enum">Name of the wireless interface to which the wireless client is associated.</ArgTableRow>

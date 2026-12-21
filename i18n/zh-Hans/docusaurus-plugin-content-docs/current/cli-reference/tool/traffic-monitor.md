@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/traffic-monitor"
 sidebar_position: 27
 title: "traffic-monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-monitor
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:52:23.961Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## tool/traffic-monitor 
 **类型：** 目录
 
-阈值触发：当接口的发送或接收速率越过阈值时，运行[脚本](/docs/developer-guides/scripting)（`on-event`）。
+阈值触发：当接口的发送或接收速率越过阈值时，运行[脚本](../../developer-guides/scripting.md)（`on-event`）。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

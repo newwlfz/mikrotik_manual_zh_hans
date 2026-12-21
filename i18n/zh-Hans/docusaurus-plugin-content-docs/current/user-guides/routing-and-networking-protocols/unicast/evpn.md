@@ -9,15 +9,11 @@ tags:
   - 'vxlan'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/evpn
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 以太网虚拟专用网络（EVPN）通过路由 IP 网络在站点或机架之间扩展二层网络。
-BGP 是控制平面：路由器在 BGP 更新中交换其后方主机的 MAC 地址以及自身隧道端点的地址，而不是通过泛洪流量来学习这些地址。RouterOS 在 [VXLAN](/docs/bridging-and-switching/vxlan) 中承载以太网帧。
+BGP 是控制平面：路由器在 BGP 更新中交换其后方主机的 MAC 地址以及自身隧道端点的地址，而不是通过泛洪流量来学习这些地址。RouterOS 在 [VXLAN](../../../bridging-and-switching/vxlan.md) 中承载以太网帧。
 
 [RFC 7432](https://www.rfc-editor.org/rfc/rfc7432) 定义了以 BGP 作为控制平面、面向 MPLS 数据平面的 EVPN。[RFC 8365](https://www.rfc-editor.org/rfc/rfc8365) 增加了其他数据平面（其中包括 VXLAN），并将 EVPN 描述为网络虚拟化叠加（NVO）。
 
@@ -34,9 +30,9 @@ RouterOS EVPN 路由器（leaf）执行以下操作：
 - NVO（Network Virtualization Overlay）：在 IP 底层网络之上提供二层和三层 VPN 服务的网络。
 - NVE（Network Virtualization Edge）：NVO 的运营商边缘（PE）路由器，负责封装和解封装 VPN 流量。在 VXLAN 中，NVE 即 VTEP（VXLAN 隧道端点）。
 - VNI：二层段的 VXLAN 网络标识符。
-- EVI：EVPN 实例。在 RouterOS 中，指 [`/routing/bgp/evpn`](/docs/user-guides/routing-and-networking-protocols/unicast/evpn) 中的一条条目及其 VNI。
-- RD：[路由区分符](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target#route-distinguisher)，一个 64 位值，用于使每个 leaf 和实例的路由保持唯一。
-- RT：[路由目标](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target#route-targets)，一种扩展 BGP 团体属性，决定哪个实例导入某条路由。
+- EVI：EVPN 实例。在 RouterOS 中，指 [`/routing/bgp/evpn`](./evpn.md) 中的一条条目及其 VNI。
+- RD：[路由区分符](../route-distinguisher-and-route-target.md#route-distinguisher)，一个 64 位值，用于使每个 leaf 和实例的路由保持唯一。
+- RT：[路由目标](../route-distinguisher-and-route-target.md#route-targets)，一种扩展 BGP 团体属性，决定哪个实例导入某条路由。
 - MAC-VRF：PE（VTEP）上单个 EVPN 实例的 MAC 地址表。
 - BUM：广播、未知单播和组播流量，即二层段的多目的地流量。
 - 入口复制：入口 VTEP 向该 VNI 的每个 VTEP 各发送一份 BUM 帧副本。EVPN 通过这些 inclusive multicast（IMET）路由发现这些 VTEP。
@@ -69,7 +65,7 @@ Host1 的地址为 192.168.10.11/24，Host2 的地址为 192.168.10.12/24，两�
 ### Underlay 配置 {#underlay-configuration}
 
 underlay 负责路由 BGP 会话和 VXLAN 隧道所使用的 loopback 地址。它可以使用 eBGP、
-[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf)、IS-IS 或静态路由。该示例使用 OSPF。
+[OSPF](./ospf.md)、IS-IS 或静态路由。该示例使用 OSPF。
 
 Spine:
 
@@ -131,11 +127,11 @@ DAo 192.0.2.10/32  172.16.1.1%ether2  main                110
 
 ### BGP EVPN overlay
 
-overlay 是 loopback 地址之间的 [multihop](/docs/cli-reference/routing/bgp/connection#multihop) eBGP，仅使用 EVPN 地址族（请参阅 [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp) 和[对等会话](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions)）。
+overlay 是 loopback 地址之间的 [multihop](../../../cli-reference/routing/bgp/connection.md#multihop) eBGP，仅使用 EVPN 地址族（请参阅 [BGP](./bgp/understanding-bgp.md) 和[对等会话](./bgp/peering-sessions.md)）。
 
-在 spine 上，由一个[模板](/docs/cli-reference/routing/bgp/template)保存公共设置，由一个[连接](/docs/cli-reference/routing/bgp/connection)监听整个 loopback 范围。spine 无需更改配置即可接受该范围内的新 leaf，无论该 leaf 使用哪个 AS 号。
+在 spine 上，由一个[模板](../../../cli-reference/routing/bgp/template.md)保存公共设置，由一个[连接](../../../cli-reference/routing/bgp/connection.md)监听整个 loopback 范围。spine 无需更改配置即可接受该范围内的新 leaf，无论该 leaf 使用哪个 AS 号。
 
-在 eBGP spine 上将 [`nexthop-choice`](/docs/cli-reference/routing/bgp/connection#nexthop-choice) 设置为 `propagate`。否则 spine 会将自身设置为所传递路由的下一跳，leaf 便会把发往远端 MAC 地址的 VXLAN 流量发送到 spine，而 spine 没有 VTEP，会丢弃该流量。其他厂商的 spine 需要启用保持 EVPN 路由下一跳不变的相应设置。使用 iBGP overlay 时，spine 是路由反射器并保留下一跳（请参阅路由反射器章节）。
+在 eBGP spine 上将 [`nexthop-choice`](../../../cli-reference/routing/bgp/connection.md#nexthop-choice) 设置为 `propagate`。否则 spine 会将自身设置为所传递路由的下一跳，leaf 便会把发往远端 MAC 地址的 VXLAN 流量发送到 spine，而 spine 没有 VTEP，会丢弃该流量。其他厂商的 spine 需要启用保持 EVPN 路由下一跳不变的相应设置。使用 iBGP overlay 时，spine 是路由反射器并保留下一跳（请参阅路由反射器章节）。
 
 Spine:
 
@@ -171,7 +167,7 @@ add name=to-spine instance=evpn-overlay afi=evpn multihop=yes \
     remote.address=192.0.2.10 .as=65000
 ```
 
-在 BGP 实例中设置 `router-id`：自动生成的路由区分符由它生成。在 Leaf1 上检查 [session](/docs/cli-reference/routing/bgp/session)：
+在 BGP 实例中设置 `router-id`：自动生成的路由区分符由它生成。在 Leaf1 上检查 [session](../../../cli-reference/routing/bgp/session.md)：
 
 ```text
 [admin@MikroTik] > /routing/bgp/session/print
@@ -189,7 +185,7 @@ Flags: E - ESTABLISHED
 
 每个 leaf 都有一个支持 VLAN 感知的网桥，主机端口位于 VLAN 10 中，并有一个 VNI 为 1010 的 VXLAN 接口。`bridge` 和 `bridge-pvid` 将该 VXLAN 接口作为 VLAN 10 的未标记成员添加到网桥中。`local-address` 为环回地址，与 BGP 会话使用的地址相同。
 
-在由 EVPN 控制的 VXLAN 接口上设置 `learning=no`：其他 leaf 后面的 MAC 地址来自 EVPN 路由。[`/routing/bgp/evpn`](/docs/user-guides/routing-and-networking-protocols/unicast/evpn) 条目将 BGP 实例关联到该 VNI。EVPN 控制具有相同 VNI 的 VXLAN 接口。VNI 未出现在任何 EVPN 条目中的 VXLAN 接口无法从 EVPN 获取 VTEP。
+在由 EVPN 控制的 VXLAN 接口上设置 `learning=no`：其他 leaf 后面的 MAC 地址来自 EVPN 路由。[`/routing/bgp/evpn`](./evpn.md) 条目将 BGP 实例关联到该 VNI。EVPN 控制具有相同 VNI 的 VXLAN 接口。VNI 未出现在任何 EVPN 条目中的 VXLAN 接口无法从 EVPN 获取 VTEP。
 
 Leaf1:
 
@@ -438,7 +434,7 @@ Ab [192.0.2.2:100]imet:1020|192.0.2.2           192.0.2.2  evpn   20  40  30
 
 ## 使用以太网段为主机实现多归属 {#multihome-a-host-with-an-ethernet-segment}
 
-主机可以通过一条 LACP 链路聚合连接到两台 leaf，每台 leaf 一条链路（EVPN 多归属，也称为 ESI-LAG 或 EVPN-LAG）。每台 leaf 将各自的链路放入具有相同 `esi` 的 `802.3ad` [bond](/docs/cli-reference/interface/bonding) 中。同时为两个 bond 配置相同的 `lacp-system-id`，使两台 leaf 对主机使用相同的 LACP system ID。RouterOS 仅接受 `802.3ad` 模式 bond 上的 `esi`。
+主机可以通过一条 LACP 链路聚合连接到两台 leaf，每台 leaf 一条链路（EVPN 多归属，也称为 ESI-LAG 或 EVPN-LAG）。每台 leaf 将各自的链路放入具有相同 `esi` 的 `802.3ad` [bond](../../../cli-reference/interface/bonding.md) 中。同时为两个 bond 配置相同的 `lacp-system-id`，使两台 leaf 对主机使用相同的 LACP system ID。RouterOS 仅接受 `802.3ad` 模式 bond 上的 `esi`。
 
 在两台 leaf 上，将 `ether4` 连接到主机：
 
@@ -450,7 +446,7 @@ add name=bond1 slaves=ether4 mode=802.3ad \
 add bridge=bridge1 interface=bond1 pvid=10
 ```
 
-leaf 通过以太网段路由相互发现，并为该段的每个 VLAN 选举指定转发器（DF）。VLAN 的 DF 是按 VTEP 地址排序（从 0 开始计数）的该段 leaf 列表中位置为 `<VLAN ID> mod <number of leaves>` 的 leaf：有两台 leaf 时，地址较低的 leaf 是偶数 VLAN ID 的 DF，另一台则是奇数 VLAN ID 的 DF。[`/routing/bgp/evpn/esi`](/docs/cli-reference/routing/bgp/evpn/esi) 菜单显示该段、另一台 leaf 以及每个 VLAN 的角色。
+leaf 通过以太网段路由相互发现，并为该段的每个 VLAN 选举指定转发器（DF）。VLAN 的 DF 是按 VTEP 地址排序（从 0 开始计数）的该段 leaf 列表中位置为 `<VLAN ID> mod <number of leaves>` 的 leaf：有两台 leaf 时，地址较低的 leaf 是偶数 VLAN ID 的 DF，另一台则是奇数 VLAN ID 的 DF。[`/routing/bgp/evpn/esi`](../../../cli-reference/routing/bgp/evpn/esi.md) 菜单显示该段、另一台 leaf 以及每个 VLAN 的角色。
 
 Leaf1:
 
@@ -1039,7 +1035,7 @@ Ab [203.0.255.134:1010]ad:0|00:00:00:00:00:00:03:33:33:33           203.0.255.13
 
 ### 路由表中的 EVPN 路由 {#evpn-routes-in-the-routing-table}
 
-RouterOS 在 [`/routing/route`](/docs/cli-reference/routing/route) 中以 `afi=evpn` 显示本地和接收到的 EVPN 路由。本地路由带有 `e`（EVPN）标志，距离为 200。通过 eBGP 接收的路由距离为 20，通过 iBGP 接收的路由距离为 200。
+RouterOS 在 [`/routing/route`](../../../cli-reference/routing/route.md) 中以 `afi=evpn` 显示本地和接收到的 EVPN 路由。本地路由带有 `e`（EVPN）标志，距离为 200。通过 eBGP 接收的路由距离为 20，通过 iBGP 接收的路由距离为 200。
 
 EVPN 路由的 `dst-address` 编码了该路由：
 
@@ -1070,4 +1066,4 @@ RouterOS 不会为这些地址抑制 ARP：叶节点不回应针对这些地址�
 
 VXLAN 会为每个帧添加外层以太网、IP、UDP 和 VXLAN 头部（IPv4 下为 50 字节，参见 [RFC 7348](https://www.rfc-editor.org/rfc/rfc7348)）。示例中的 EVPN VXLAN 接口 MTU 为 1500。在 underlay MTU 为 1500 的情况下，带有 `do-not-fragment` 的 1450 字节 Ping 数据包可在主机之间通过，而 1500 字节的数据包无法通过。当主机发送全尺寸帧时，请提高 underlay MTU 或降低主机 MTU。
 
-所有 EVPN 属性均见 [`/routing/bgp/evpn`](/docs/user-guides/routing-and-networking-protocols/unicast/evpn) CLI 参考。
+所有 EVPN 属性均见 [`/routing/bgp/evpn`](./evpn.md) CLI 参考。

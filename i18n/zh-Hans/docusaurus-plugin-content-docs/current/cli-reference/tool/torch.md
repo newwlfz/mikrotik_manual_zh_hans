@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/torch"
 sidebar_position: 24
 title: "torch"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/torch
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:22:55.830Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## tool/torch
 **类型：** 命令
 
-显示当前通过单个接口的流量，按地址、协议、端口和 DSCP 分组为流，并显示每个流双向的速率。Torch 在防火墙之前查看数据包，并在运行期间关闭 IP fast path。持续运行，直至使用 Ctrl-C 停止或 `duration` 结束。示例和输出解读请参阅 [Torch](/docs/cli-reference/tool/torch)。
+显示当前通过单个接口的流量，按地址、协议、端口和 DSCP 分组为流，并显示每个流双向的速率。Torch 在防火墙之前查看数据包，并在运行期间关闭 IP fast path。持续运行，直至使用 Ctrl-C 停止或 `duration` 结束。示例和输出解读请参阅 [Torch](./torch.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="iface_enum">Interface to watch. The name can be given without `interface=`, for example `/tool/torch bridge`.</ArgTableRow>

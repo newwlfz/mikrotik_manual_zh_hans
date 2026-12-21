@@ -3,11 +3,7 @@ sidebar_key: "cli-reference"
 title: "CLI 参考"
 description: "CLI 参考文档按控制台路径说明 RouterOS 的命令菜单和属性。使用本节可查阅 RouterOS 功能的命令语法、配置对象和操作命令。"
 source: https://manual.mikrotik.com/docs/cli-reference
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:18:38.219Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CLI 参考"
 ---
 
@@ -15,7 +11,7 @@ CLI 参考文档按控制台路径说明 RouterOS 命令菜单和属性。使用
 
 ## 参数类型 {#argument-types}
 
-- **address** — 通用地址参数，呈现为 `address (flags=...)`；参见下方的[地址标志](/docs/cli-reference#address-flags)
+- **address** — 通用地址参数，呈现为 `address (flags=...)`；参见下方的[地址标志](./cli-reference.md#address-flags)
 - **alt** — 备选类型，可接受多种不同值类型中的一种
 - **as** — 自治系统号（用于 BGP 路由）
 - **bool** — 布尔值（true/false、yes/no）

@@ -690,10 +690,38 @@
   },
   {
    "file": "docs/bridging-and-switching/l3-hardware-offloading.md",
+   "hash": "99c6ccc4d26e33a2",
+   "rule": "heading-exempt",
+   "first_seen": "2026-12-21T10:29:33.365Z",
+   "updated": "2026-12-21T10:29:33.365Z"
+  },
+  {
+   "file": "docs/bridging-and-switching/l3-hardware-offloading.md",
    "hash": "9b3c4d0f844ce1b5",
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:02.066Z",
    "updated": "2026-12-20T15:54:02.066Z"
+  },
+  {
+   "file": "docs/bridging-and-switching/l3-hardware-offloading.md",
+   "hash": "a0f772a9000b219b",
+   "rule": "heading-exempt",
+   "first_seen": "2026-12-21T10:29:33.364Z",
+   "updated": "2026-12-21T10:29:33.364Z"
+  },
+  {
+   "file": "docs/bridging-and-switching/l3-hardware-offloading.md",
+   "hash": "b0b09fbb23c98326",
+   "rule": "heading-exempt",
+   "first_seen": "2026-12-21T10:29:33.365Z",
+   "updated": "2026-12-21T10:29:33.365Z"
+  },
+  {
+   "file": "docs/bridging-and-switching/l3-hardware-offloading.md",
+   "hash": "c7d18a9082156f96",
+   "rule": "heading-exempt",
+   "first_seen": "2026-12-21T10:29:33.356Z",
+   "updated": "2026-12-21T10:29:33.356Z"
   },
   {
    "file": "docs/bridging-and-switching/macsec.md",
@@ -708,6 +736,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:02.165Z",
    "updated": "2026-12-20T15:54:02.165Z"
+  },
+  {
+   "file": "docs/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "hash": "2d4c3cbe34f49936",
+   "rule": "heading-exempt",
+   "first_seen": "2026-12-21T10:29:33.426Z",
+   "updated": "2026-12-21T10:29:33.426Z"
   },
   {
    "file": "docs/bridging-and-switching/marvell-prestera-switch-chip-features.md",
@@ -787,11 +822,25 @@
    "updated": "2026-12-20T15:54:02.528Z"
   },
   {
+   "file": "docs/bridging-and-switching/user-guides/loop-protect.md",
+   "hash": "b8ae606cb5787238",
+   "rule": "heading-exempt",
+   "first_seen": "2026-12-21T10:29:33.751Z",
+   "updated": "2026-12-21T10:29:33.751Z"
+  },
+  {
    "file": "docs/bridging-and-switching/user-guides/nvidia-dgx-spark.md",
    "hash": "18e3dd02fc2ce574",
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:02.603Z",
    "updated": "2026-12-20T15:54:02.603Z"
+  },
+  {
+   "file": "docs/bridging-and-switching/user-guides/wireless-vlan-trunk.md",
+   "hash": "60b2dfe5ca6d27bd",
+   "rule": "heading-exempt",
+   "first_seen": "2026-12-21T10:29:33.827Z",
+   "updated": "2026-12-21T10:29:33.827Z"
   },
   {
    "file": "docs/containers.md",
@@ -1523,6 +1572,13 @@
   },
   {
    "file": "docs/hardware/mtu-in-routeros.md",
+   "hash": "b6526ea984a5a32a",
+   "rule": "heading-exempt",
+   "first_seen": "2026-12-21T10:29:38.293Z",
+   "updated": "2026-12-21T10:29:38.293Z"
+  },
+  {
+   "file": "docs/hardware/mtu-in-routeros.md",
    "hash": "bdc6e6891d9b268d",
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:08.768Z",
@@ -1688,6 +1744,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:08.879Z",
    "updated": "2026-12-20T15:54:08.879Z"
+  },
+  {
+   "file": "docs/hardware/routerboard.md",
+   "hash": "6f224746535f90d1",
+   "rule": "heading-exempt",
+   "first_seen": "2026-12-21T10:29:38.423Z",
+   "updated": "2026-12-21T10:29:38.423Z"
   },
   {
    "file": "docs/hardware/routerboard.md",

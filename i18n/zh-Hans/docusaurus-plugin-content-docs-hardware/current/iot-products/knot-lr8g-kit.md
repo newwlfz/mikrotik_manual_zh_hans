@@ -2,12 +2,8 @@
 title: "KNOT LR8G 套件"
 slug: /knot-lr8g-kit
 source: https://manual.mikrotik.com/hardware/knot-lr8g-kit
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
 sidebar_label: "KNOT LR8G 套件"
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/knot-lr8g-kit-eb514d60bec37cac504b3d907df8b108.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -229,7 +225,7 @@ Flags: X - disabled; R - running
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住 Reset 按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -239,7 +235,7 @@ Flags: X - disabled; R - running
 
 无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
-## GPIO 引脚布局 {#gpio-pinout}
+## GPIO 引脚定义 {#gpio-pinout}
 
 GPIO 引脚位于外壳下方的板卡上，如图所示：
 

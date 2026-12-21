@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/rpki/rpki-query"
 sidebar_position: 2
 title: "rpki-query"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rpki/rpki-query
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T18:50:55.895Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## routing/rpki/rpki-query 
 **类型：** 命令
 
-列出 RPKI 组中覆盖某前缀的 ROA：ROA 前缀、其最大长度及其源 AS。请参阅 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast)。
+列出 RPKI 组中覆盖某前缀的 ROA：ROA 前缀、其最大长度及其源 AS。请参阅 [RPKI](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="group" typ="enum">RPKI group whose data is used.</ArgTableRow>

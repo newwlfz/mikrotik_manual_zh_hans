@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/sup-output"
 sidebar_position: 33
 title: "sup-output"
 source: https://manual.mikrotik.com/docs/cli-reference/system/sup-output
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T22:50:21.756Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## system/sup-output
 **类型：** 命令
 
-创建技术支持输出文件（`supout.rif`），即路由器的诊断快照，供 MikroTik 技术支持使用，并在 `created` 中显示进度。该文件为编码格式，可在您的 MikroTik 账户中使用 Supout.rif 查看器打开。参阅 [Supout.rif](/docs/getting-started/supout-rif)。
+创建技术支持输出文件（`supout.rif`），即路由器的诊断快照，供 MikroTik 技术支持使用，并在 `created` 中显示进度。该文件为编码格式，可在您的 MikroTik 账户中使用 Supout.rif 查看器打开。参阅 [Supout.rif](../../getting-started/supout-rif.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Name of the file, or a path such as `usb1/supout` to write it into a folder. RouterOS adds the `.rif` extension when the name has none, so `supout.rif` also writes `supout.rif`. Default: supout.</ArgTableRow>

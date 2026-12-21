@@ -2,18 +2,14 @@
 sidebar_key: "cli-reference/ip/traffic-flow"
 title: "traffic-flow"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T12:18:36.753Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
 
 ## ip/traffic-flow
 **类型：** 设置目录
-Traffic-Flow（兼容 NetFlow/IPFIX）配置。使用 `enabled=yes` 启用它，并在 [`target`](/docs/cli-reference/ip/traffic-flow/target) 下添加导出目标。流仅经过路由器的 CPU 路径，因此无法导出 HW-offloaded 流量。请参阅 [Traffic Flow](/docs/cli-reference/ip/traffic-flow) 指南。
+Traffic-Flow（兼容 NetFlow/IPFIX）配置。使用 `enabled=yes` 启用它，并在 [`target`](./traffic-flow/target.md) 下添加导出目标。流仅经过路由器的 CPU 路径，因此无法导出 HW-offloaded 流量。请参阅 [Traffic Flow](./traffic-flow.md) 指南。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Enable or disable the Traffic-Flow service</ArgTableRow>

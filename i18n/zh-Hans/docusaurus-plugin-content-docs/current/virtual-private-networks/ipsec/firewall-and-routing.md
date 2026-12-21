@@ -8,11 +8,7 @@ tags:
   - 'firewall'
   - 'routing'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/firewall-and-routing
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "IPsec 的防火墙与路由"
 ---
 
@@ -74,7 +70,7 @@ add chain=input action=drop in-interface-list=WAN log=yes \
     comment="drop all"
 ```
 
-对于 L2TP 服务器，服务器的 `use-ipsec=required` 无需防火墙规则即可实现此目的：请参阅 [L2TP](/docs/virtual-private-networks/l2tp)。若使用防火墙规则，要仅接受通过 IPsec 的 L2TP：
+对于 L2TP 服务器，服务器的 `use-ipsec=required` 无需防火墙规则即可实现此目的：请参阅 [L2TP](../l2tp.md)。若使用防火墙规则，要仅接受通过 IPsec 的 L2TP：
 
 ```ros
 /ip/firewall/filter
@@ -224,7 +220,7 @@ masquerade 规则会将 IKE 连接的源地址更改为已连接路由的首选�
 
 ## 阅读更多 {#read-more}
 
-- [IPsec](/docs/virtual-private-networks/ipsec)：IKE 的工作原理、菜单和算法
-- [站点到站点隧道](/docs/virtual-private-networks/ipsec/site-to-site)：NAT 绕过和 FastTrack
-- [过滤器](/docs/firewall-and-quality-of-service/firewall/filter)
-- [故障排除](/docs/virtual-private-networks/ipsec/troubleshooting)
+- [IPsec](../ipsec.md)：IKE 的工作原理、菜单和算法
+- [站点到站点隧道](./site-to-site.md)：NAT 绕过和 FastTrack
+- [过滤器](../../firewall-and-quality-of-service/firewall/filter.md)
+- [故障排除](./troubleshooting.md)

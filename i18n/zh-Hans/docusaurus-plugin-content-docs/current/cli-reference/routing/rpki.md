@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/routing/rpki"
 title: "rpki"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rpki
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T18:50:55.895Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## routing/rpki
 **类型：** 目录
 
-RTR 连接到 RPKI 验证器。每个条目对应 RPKI 组中的一个验证器。路由过滤器通过 `rpki-verify` 和 `rpki-aspa-verify` 对照组检查路由。该组每次使用一个条目。请参阅 [RPKI](/docs/cli-reference/routing/rpki)。
+RTR 连接到 RPKI 验证器。每个条目对应 RPKI 组中的一个验证器。路由过滤器通过 `rpki-verify` 和 `rpki-aspa-verify` 对照组检查路由。该组每次使用一个条目。请参阅 [RPKI](./rpki.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The entry is disabled. When the entry in use is disabled, the group connects to the next entry.</ArgTableRow>

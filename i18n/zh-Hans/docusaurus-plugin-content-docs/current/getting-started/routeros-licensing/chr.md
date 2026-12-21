@@ -5,11 +5,7 @@ description: "Cloud Hosted Router（CHR）是适用于 x86_64 和 ARM64 主机�
 tags:
   - 'licensing'
 source: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "云托管路由器，CHR"
 ---
 
@@ -17,5 +13,5 @@ Cloud Hosted Router（CHR）是 RouterOS 的一个版本，以虚拟机或云实
 
 ## 指南 {#guides}
 
-- [CHR 授权](/docs/getting-started/routeros-licensing/chr/chr-licensing)：许可证级别、免费试用、续订、升级和许可证转移。
-- [CHR 安装](/docs/getting-started/installation-and-upgrade/install/chr-installation)：在受支持的虚拟化和云平台上部署。
+- [CHR 授权](./chr/chr-licensing.md)：许可证级别、免费试用、续订、升级和许可证转移。
+- [CHR 安装](../installation-and-upgrade/install/chr-installation.md)：在受支持的虚拟化和云平台上部署。

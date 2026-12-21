@@ -8,17 +8,13 @@ tags:
   - 'xfrm'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "基于路由的 IPsec（XFRM）"
 ---
 
 基于策略的 IPsec 根据策略的源地址和目的地址选择流量。XFRM 接口增加了基于路由的模式：将策略组绑定到虚拟接口，路由到该接口的流量使用该组的策略。随后由路由表决定哪些流量进入隧道，并且可以在隧道上运行动态路由协议。
 
-XFRM 接口的行为与其他接口相同：具有 IP 地址、MTU 和运行状态。在 [`/interface/xfrm`](/docs/cli-reference/interface/xfrm) 中配置。
+XFRM 接口的行为与其他接口相同：具有 IP 地址、MTU 和运行状态。在 [`/interface/xfrm`](../../cli-reference/interface/xfrm.md) 中配置。
 
 适用场景：
 
@@ -184,7 +180,7 @@ Flags: D - DYNAMIC
 
 ## 阅读更多 {#read-more}
 
-- [IPsec](/docs/virtual-private-networks/ipsec)：IKE 的工作方式、菜单和算法
-- [站点到站点隧道](/docs/virtual-private-networks/ipsec/site-to-site)
-- [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf)
-- [故障排查](/docs/virtual-private-networks/ipsec/troubleshooting)
+- [IPsec](../ipsec.md)：IKE 的工作方式、菜单和算法
+- [站点到站点隧道](./site-to-site.md)
+- [OSPF](../../user-guides/routing-and-networking-protocols/unicast/ospf.md)
+- [故障排查](./troubleshooting.md)

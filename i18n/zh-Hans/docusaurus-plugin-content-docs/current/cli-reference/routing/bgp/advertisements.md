@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/bgp/advertisements"
 sidebar_position: 1
 title: "advertisements"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/advertisements
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T15:46:33.646Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-路由器向其 BGP 对等体发送的路由（只读），每条路由和每个会话各占一个条目。`print` 显示前缀、会话和下一跳，`print detail` 还会显示已发送的属性。该列表不需要 `output.keep-sent-attributes`。请参阅[对等会话](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions)。
+路由器向其 BGP 对等体发送的路由（只读），每条路由和每个会话各占一个条目。`print` 显示前缀、会话和下一跳，`print detail` 还会显示已发送的属性。该列表不需要 `output.keep-sent-attributes`。请参阅[对等会话](../../../user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="peer" typ="enum">Session the route is sent to, for example `toR2-1`.</ArgTableRow>

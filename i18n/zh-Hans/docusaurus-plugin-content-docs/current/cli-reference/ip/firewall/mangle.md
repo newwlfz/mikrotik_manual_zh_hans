@@ -2,7 +2,10 @@
 sidebar_key: "cli-reference/ip/firewall/mangle"
 title: "mangle"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
@@ -42,7 +45,7 @@ Action to take if a packet is matched by the rule:
 <ArgTableRow arg="jump-target" typ="enum ()">Name of the target chain to jump to. Applicable only if `action=jump`.</ArgTableRow>
 <ArgTableRow arg="new-packet-mark" typ="enum ()">Sets the new packet mark value.</ArgTableRow>
 <ArgTableRow arg="new-connection-mark" typ="enum ()">Sets the new connection mark value.</ArgTableRow>
-<ArgTableRow arg="new-routing-mark" typ="enum ()">Sets a new `routing-mark` value. In RouterOS v7 routing mark must be created beforehand as a new [Routing table](/docs/user-guides/routing-and-networking-protocols/policy-routing)</ArgTableRow>
+<ArgTableRow arg="new-routing-mark" typ="enum ()">Sets a new `routing-mark` value. In RouterOS v7 routing mark must be created beforehand as a new [Routing table](../../../user-guides/routing-and-networking-protocols/policy-routing.md)</ArgTableRow>
 <ArgTableRow arg="new-mss" typ="alt { mss-action: enum (clamp-to-pmtu) { clamp-to-pmtu:65535 }
 , mss-value: num [40 .. 65534]
  }">Sets a new MSS for a packet. **Important:** Clamp-to-pmtu feature sets the DF bit in the IP header to dynamically discover the PMTU of a path. The host sends all datagrams on that path with the DF bit set until it receives ICMP Destination Unreachable messages with a code meaning "fragmentation needed and DF set". Upon receipt of such a message, the source host reduces its assumed PMTU for the path.</ArgTableRow>

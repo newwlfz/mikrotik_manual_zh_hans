@@ -7,11 +7,7 @@ tags:
   - 'openflow'
   - 'sdn'
 source: https://manual.mikrotik.com/docs/network-management/openflow
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:45:35.955Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 RouterOS 支持 OpenFlow [1.0](https://opennetworking.org/wp-content/uploads/2013/04/openflow-spec-v1.0.0.pdf) 和 [1.3](https://opennetworking.org/wp-content/uploads/2014/10/openflow-spec-v1.3.0.pdf)，可在 OpenFlow 控制器与 OpenFlow 代理之间进行通信。
@@ -26,9 +22,9 @@ RouterOS 在未使用“goto table”流的简单环境中支持 OpenFlow 快速
 
 OpenFlow 会覆盖常规数据包处理。在作为 OpenFlow 交换机端口的接口上接收的数据包不会经过常规网络栈，除非 OpenFlow 控制器设置了允许此行为的流；例如，此类端口上的 IP 地址不会应答。配置 OpenFlow 时，注意不要禁用对设备的访问：应通过非 OpenFlow 端口管理路由器并连接控制器。
 
-OpenFlow 支持位于 `openflow` 额外软件包中（请参阅 [软件包](/docs/getting-started/installation-and-upgrade/packages)）。
+OpenFlow 支持位于 `openflow` 额外软件包中（请参阅 [软件包](../getting-started/installation-and-upgrade/packages.md)）。
 
-与控制器断开连接时，路由器会保留已安装的流并据此转发；不会回退到常规转发。路由器连接到 `controllers` 中的控制器，或监听 `passive-port` 以等待控制器连接；TLS 连接使用 `certificate` 和 `verify-peer`（请参阅 [CLI 参考](/docs/network-management/openflow)）。
+与控制器断开连接时，路由器会保留已安装的流并据此转发；不会回退到常规转发。路由器连接到 `controllers` 中的控制器，或监听 `passive-port` 以等待控制器连接；TLS 连接使用 `certificate` 和 `verify-peer`（请参阅 [CLI 参考](./openflow.md)）。
 
 ## 支持的基本功能 {#supported-basic-capabilities}
 

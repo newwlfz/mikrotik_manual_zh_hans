@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/ntp/client/servers"
 sidebar_position: 2
 title: "servers"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ntp/client/servers
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T20:52:04.474Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## system/ntp/client/servers 
 **类型：** 目录
 
-客户端的 NTP 服务器。静态条目在此处添加，或在 [`/system/ntp/client`](/docs/cli-reference/system/ntp/client/docs/cli-reference/system/ntp/client) 中通过 `servers` 添加；从 DHCP 学习到的条目（DHCP Client 启用 `use-peer-ntp=yes` 时）为动态条目。详情请参阅 [NTP](/docs/system-information-and-utilities) 指南。
+客户端的 NTP 服务器。静态条目在此处添加，或在 [`/system/ntp/client`](/docs/cli-reference/system/ntp/client/docs/cli-reference/system/ntp/client) 中通过 `servers` 添加；从 DHCP 学习到的条目（DHCP Client 启用 `use-peer-ntp=yes` 时）为动态条目。详情请参阅 [NTP](../../../../system-information-and-utilities.md) 指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>
@@ -27,7 +23,7 @@ translation_source: "tm"
 <ArgTableRow arg="min-poll" typ="num">Shortest interval between queries to this server, as the power of 2 in seconds (6 means every 64 s). Must be lower than `max-poll`. Range: 3..17. Default: 6.</ArgTableRow>
 <ArgTableRow arg="max-poll" typ="num">Longest interval between queries to this server, as the power of 2 in seconds (10 means every 1024 s). Range: 3..17. Default: 10.</ArgTableRow>
 <ArgTableRow arg="iburst" typ="bool">When enabled, the client sends a burst of about a second interval queries right after the server is added, to get an initial estimate quickly. Default: yes.</ArgTableRow>
-<ArgTableRow arg="auth-key" typ="enum (none) { none:0 }">Key from [`/system/ntp/key`](/docs/cli-reference/system/ntp/key) used to authenticate replies from this server. Replies that fail authentication are rejected (crypto NAK) and the client does not synchronize. Default: none.</ArgTableRow>
+<ArgTableRow arg="auth-key" typ="enum (none) { none:0 }">Key from [`/system/ntp/key`](../key.md) used to authenticate replies from this server. Replies that fail authentication are rejected (crypto NAK) and the client does not synchronize. Default: none.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

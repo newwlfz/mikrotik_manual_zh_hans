@@ -3,10 +3,7 @@ sidebar_key: "cli-reference/disk/format"
 sidebar_position: 6
 title: "format"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/format
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -21,8 +18,8 @@ What filesystem to format the disk.
 - `ext4` - Format with ext4; the default for most use cases.
 - `fat32` - Format with FAT32, readable by almost any device.
 - `exfat` - Format with exFAT, for large files on memory cards and USB drives.
-- `btrfs` - Format with Btrfs (data checksums, snapshots, RAID); needs the [Storage](/docs/storage) package.
-- `xfs` - Format with XFS; needs the [Storage](/docs/storage) package.
+- `btrfs` - Format with Btrfs (data checksums, snapshots, RAID); needs the [存储](../../storage.md) package.
+- `xfs` - Format with XFS; needs the [存储](../../storage.md) package.
 - `discard` - Discard all blocks of the disk (the equivalent of `blkdiscard`) without writing a file system.
 - `discard-secure` - Same, but with a secure discard that also erases the underlying data.
 - `wipe` - Overwrite all data on the disk so it cannot be recovered.

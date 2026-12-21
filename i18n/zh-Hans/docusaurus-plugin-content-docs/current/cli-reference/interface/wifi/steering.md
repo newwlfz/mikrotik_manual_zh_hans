@@ -2,10 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/steering"
 title: "steering"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/steering
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -13,7 +10,7 @@ translation_model: "subq-savant-1.4-free"
 ## interface/wifi/steering 
 **类型：** 目录
 
-Steering 配置文件：AP 如何借助 802.11k 邻居报告和 802.11v BSS 转换管理请求，向其客户端推荐更优的 AP。在接口或配置模板上使用 `steering=` 指定配置文件，或通过 `steering.<parameter>` 内联设置其参数。请参阅 [WiFi](../wireless.md) 和[在接入点之间引导客户端](/docs/wireless/wifi/configuring-steering)。
+Steering 配置文件：AP 如何借助 802.11k 邻居报告和 802.11v BSS 转换管理请求，向其客户端推荐更优的 AP。在接口或配置模板上使用 `steering=` 指定配置文件，或通过 `steering.<parameter>` 内联设置其参数。请参阅 [WiFi](../wireless.md) 和[在接入点之间引导客户端](../../../wireless/wifi/configuring-steering.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

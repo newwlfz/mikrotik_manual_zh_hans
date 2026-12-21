@@ -3,20 +3,16 @@ title: "文档更新 - 2026 年 6 月 3 日"
 date: 2026-06-03T00:00:00.000Z
 slug: /changelog-2026-06-03
 source: https://manual.mikrotik.com/changelog/changelog-2026-06-03
-captured_at: '2026-12-21T07:33:54.770Z'
+captured_at: '2026-12-21T10:05:12.864Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 6 月 3 日"
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 更新于 2026 年 6 月 3 日的文档变更摘要。
 
-认证和 AAA
+## 身份验证与 AAA {#authentication--aaa}
 
 -   **[证书](/docs/authentication-authorization-accounting/certificates)**：更新了 ACME 示例，使 Let's Encrypt 证书生成在省略 `directory-url` 时使用默认目录 URL。
 -   **[证书](/docs/authentication-authorization-accounting/certificates)**：为 `trust-store` 和 `builtin-trust-store` 证书设置新增了受支持的值 `wiliot` 和 `logging`。

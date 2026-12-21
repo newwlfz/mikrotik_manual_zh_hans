@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/pimsm/interface"
 sidebar_position: 5
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/interface
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T18:50:55.895Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

@@ -8,23 +8,19 @@ tags:
   - 'installation'
   - 'boot-priority'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/x86-installation
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "x86 安装"
 ---
 
 RouterOS 可运行在 x86 计算机（PC 和服务器）上，也可运行在 MikroTik 硬件上。安装方式有两种：
 
 - 使用 U 盘或 CD 上的 **CD 映像**（ISO 文件）。计算机从该驱动器启动安装程序，在屏幕上选择目标磁盘和软件包。
-- 通过网络使用 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)。计算机从网络启动，由另一台计算机上的 Netinstall 安装你提供的软件包。
+- 通过网络使用 [Netinstall](../netinstall.md)。计算机从网络启动，由另一台计算机上的 Netinstall 安装你提供的软件包。
 
 两种方法都会格式化目标磁盘。
 
 x86 安装需要许可证密钥。没有密钥时，RouterOS 以试用模式运行 24 小时。
-有关 Software ID、试用和许可证级别的信息，请参阅 [x86 许可证](/docs/getting-started/routeros-licensing/x86)。要在虚拟机中运行 RouterOS，请改用 [Cloud Hosted Router](/docs/getting-started/installation-and-upgrade/install/chr-installation)。
+有关 Software ID、试用和许可证级别的信息，请参阅 [x86 许可证](../../routeros-licensing/x86.md)。要在虚拟机中运行 RouterOS，请改用 [Cloud Hosted Router](./chr-installation.md)。
 
 ## 固件设置 {#firmware-settings}
 
@@ -118,7 +114,7 @@ Press ENTER to reboot
 
 5. 移除 USB 驱动器（或将磁盘设置为启动顺序中的第一项），然后按 <kbd>Enter</kbd>。
 
-安装程序不会询问是否保留先前安装中的任何内容：磁盘上的配置和文件都会被擦除。CD 镜像中未包含的额外软件包可在稍后从路由器上安装；详情请参阅 [Packages](/docs/getting-started/installation-and-upgrade/packages)。
+安装程序不会询问是否保留先前安装中的任何内容：磁盘上的配置和文件都会被擦除。CD 镜像中未包含的额外软件包可在稍后从路由器上安装；详情请参阅 [软件包](../packages.md)。
 
 ## 首次登录 {#first-login}
 
@@ -156,15 +152,15 @@ Columns: ADDRESS, NETWORK, INTERFACE, VRF
 0 192.168.88.1/24  192.168.88.0  ether1     main
 ```
 
-然后使用 [WinBox](/docs/management-tools/winbox)、SSH 或 WebFig 连接到路由器，并继续执行[首次配置](/docs/getting-started/first-time-configuration)。
+然后使用 [WinBox](../../../management-tools/winbox.md)、SSH 或 WebFig 连接到路由器，并继续执行[首次配置](../../first-time-configuration.md)。
 
 ## 使用 Netinstall 安装 {#install-with-netinstall}
 
-[Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) 用于在从网络启动的 x86 计算机上安装 RouterOS。该 x86 计算机必须以 **UEFI 模式**启动网络引导（基于 IPv4 的 PXE）：Netinstall 不响应传统 BIOS 发出的网络引导请求。
+[Netinstall](../netinstall.md) 用于在从网络启动的 x86 计算机上安装 RouterOS。该 x86 计算机必须以 **UEFI 模式**启动网络引导（基于 IPv4 的 PXE）：Netinstall 不响应传统 BIOS 发出的网络引导请求。
 
 1. 将 x86 计算机直接或通过交换机连接到运行 Netinstall 的计算机。使用固件可从中启动的网卡。
 2. 从 [MikroTik 下载页面](https://mikrotik.com/download)下载适用于你的操作系统的 Netinstall，以及 x86 `routeros-<version>.npk` 软件包（和其他软件包）。
-3. 使用这些软件包启动 Netinstall。请参阅 [Linux 版 Netinstall](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux) 或 [Windows 版 Netinstall](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows)。
+3. 使用这些软件包启动 Netinstall。请参阅 [Linux 版 Netinstall](../netinstall/netinstall-linux.md) 或 [Windows 版 Netinstall](../netinstall/netinstall-windows.md)。
 4. 在 x86 计算机的固件设置中，为 IPv4 启用网络引导（PXE），然后从网络启动计算机：将网络引导置于启动顺序首位，或通过启动菜单从网络启动一次。
 5. Netinstall 会安装这些软件包并重启计算机。安装完成后，将磁盘设为启动顺序中的第一项。如果网络引导仍排在首位，则每次启动都会等待网络引导尝试超时。
 

@@ -8,16 +8,12 @@ tags:
   - 'authentication'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 RADIUS（Remote Authentication Dial-In User Service）将用户账户集中保存在中央服务器上。RouterOS 的 RADIUS 客户端向服务器询问某用户是否允许连接，应用服务器为该用户返回的设置（地址、速率限制、会话时长），并将会话上报给服务器用于计费。一台服务器可以管理多台路由器的用户。
 
-`/radius` 菜单中保存着服务器列表。每个条目指定使用该服务器的路由器服务：`ppp`、`login`（[路由器用户](./user.md)）、`hotspot`（[HotSpot](./hotspot-captive-portal.md)）、`dhcp`（[DHCP 服务器](/docs/network-management/dhcp/server)）、`dot1x`（[Dot1X](./dot1x.md)）、`ipsec`（[IPsec](/docs/virtual-private-networks/ipsec)）和 `wireless`。`ppp` 服务涵盖所有 PPP 服务器：PPPoE、L2TP、SSTP 等。每个服务还有各自的设置来启用 RADIUS。
+`/radius` 菜单中保存着服务器列表。每个条目指定使用该服务器的路由器服务：`ppp`、`login`（[路由器用户](./user.md)）、`hotspot`（[HotSpot](./hotspot-captive-portal.md)）、`dhcp`（[DHCP 服务器](../network-management/dhcp/server.md)）、`dot1x`（[Dot1X](./dot1x.md)）、`ipsec`（[IPsec](../virtual-private-networks/ipsec.md)）和 `wireless`。`ppp` 服务涵盖所有 PPP 服务器：PPPoE、L2TP、SSTP 等。每个服务还有各自的设置来启用 RADIUS。
 
 路由器上已有的 PPP secret 或路由器用户，由路由器本地进行校验。路由器不会就该名称向服务器询问。
 
@@ -25,7 +21,7 @@ RADIUS（Remote Authentication Dial-In User Service）将用户账户集中保�
 
 ## 认证 PPP 用户 {#authenticate-ppp-users}
 
-本示例将 PPP 服务器（例如 [PPPoE 服务器](/docs/virtual-private-networks/pppoe)）的登录信息发送到位于 192.0.2.10 的 RADIUS 服务器。添加该服务器并为 PPP 启用 RADIUS：
+本示例将 PPP 服务器（例如 [PPPoE 服务器](../virtual-private-networks/pppoe.md)）的登录信息发送到位于 192.0.2.10 的 RADIUS 服务器。添加该服务器并为 PPP 启用 RADIUS：
 
 ```ros
 /radius/add service=ppp address=192.0.2.10 secret=Example-secret-1
@@ -61,7 +57,7 @@ Flags: D - DYNAMIC
     bucket-size=0.1/0.1
 ```
 
-默认配置包含一条 FastTrack 规则，而简单队列不会限制经 FastTrack 处理的连接。在依赖这些队列之前，请参阅[简单队列](/docs/firewall-and-quality-of-service/queues/simple-queue)。
+默认配置包含一条 FastTrack 规则，而简单队列不会限制经 FastTrack 处理的连接。在依赖这些队列之前，请参阅[简单队列](../firewall-and-quality-of-service/queues/simple-queue.md)。
 
 服务器下发的 Framed-IP-Address 或 Framed-Pool 会替换 PPP 配置文件的 `remote-address`。服务器未发送的设置取自 PPP 服务器的默认配置文件（服务器设置中的 `default-profile`）。响应中的 `Mikrotik-Group` 会为用户选择另一个 PPP 配置文件。
 
@@ -101,7 +97,7 @@ Columns: WHEN, NAME, ADDRESS, VIA
 
 ## 授权 DHCP 客户端 {#authorize-dhcp-clients}
 
-使用 RADIUS 时，[DHCP server](/docs/network-management/dhcp/server) 在分配租约前会先询问 RADIUS 服务器。服务器可为每台设备设置地址、租约时间和速率限制。示例使用默认配置 `defconf` 中的 DHCP server：
+使用 RADIUS 时，[DHCP server](../network-management/dhcp/server.md) 在分配租约前会先询问 RADIUS 服务器。服务器可为每台设备设置地址、租约时间和速率限制。示例使用默认配置 `defconf` 中的 DHCP server：
 
 ```ros
 /radius/set [find address=192.0.2.10] service=ppp,login,dhcp
@@ -136,7 +132,7 @@ Columns: ADDRESS, MAC-ADDRESS, HOST-NAME, SERVER, RATE-LIMIT, STATUS,
 
 ## 认证 IPsec 用户 {#authenticate-ipsec-users}
 
-IKEv2 服务器可以将客户端的 EAP 认证传递给 RADIUS。[IPsec](/docs/virtual-private-networks/ipsec) 包含完整的服务器设置；本示例仅展示 RADIUS 部分。服务器证书为 `ike-server`。将 `ipsec` 添加到该条目的服务中，并在身份中设置 `auth-method=eap-radius`：
+IKEv2 服务器可以将客户端的 EAP 认证传递给 RADIUS。[IPsec](../virtual-private-networks/ipsec.md) 包含完整的服务器设置；本示例仅展示 RADIUS 部分。服务器证书为 `ike-server`。将 `ipsec` 添加到该条目的服务中，并在身份中设置 `auth-method=eap-radius`：
 
 ```ros
 /radius/set [find address=192.0.2.10] \
@@ -784,11 +780,11 @@ MikroTik 的厂商 ID 为 14988。
 
 ## 阅读更多 {#read-more}
 
-- [`/radius`](./radius.md), [`/radius/monitor`](/docs/authentication-authorization-accounting/docs/cli-reference/radius/monitor), [`/radius/incoming`](/docs/cli-reference/radius/incoming), [`/radius/incoming/monitor`](/docs/cli-reference/radius/incoming/monitor)
+- [`/radius`](./radius.md), [`/radius/monitor`](/docs/authentication-authorization-accounting/docs/cli-reference/radius/monitor), [`/radius/incoming`](../cli-reference/radius/incoming.md), [`/radius/incoming/monitor`](../cli-reference/radius/incoming/monitor.md)
 - [用户](./user.md)
 - [PPP AAA](./ppp-aaa.md)
 - [HotSpot](./hotspot-captive-portal.md)
 - [Dot1X](./dot1x.md)
-- [IPsec](/docs/virtual-private-networks/ipsec)
+- [IPsec](../virtual-private-networks/ipsec.md)
 - [用户管理器](./user-manager.md)
 - [证书](./certificates.md)

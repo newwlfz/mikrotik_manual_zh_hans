@@ -6,11 +6,11 @@ description: "在 MikroTik RouterOS 中，路由决策涉及使用 FIB 和 RIB �
 tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "路由决策"
 ---
 
@@ -39,7 +39,7 @@ RIB 的作用不仅是存储路由：它还会过滤路由信息以计算每个�
 
 - 直连路由 `dst-address` 的 **address** 部分等于 IP address 条目的网络。
 - 直连路由 `dst-address` 的 **netmask** 部分等于 IP address 条目地址的 netmask 部分。
-- 直连路由的 **gateway** 等于 IP address 条目的 [`actual-interface`](/docs/cli-reference/ip/address#actual-interface)（与接口相同，但 bridge 接口端口除外），表示可到达该特定 Layer3 网络中直连主机的接口。
+- 直连路由的 **gateway** 等于 IP address 条目的 [`actual-interface`](../../cli-reference/ip/address.md#actual-interface)（与接口相同，但 bridge 接口端口除外），表示可到达该特定 Layer3 网络中直连主机的接口。
 
 直连网络示例：
 
@@ -70,7 +70,7 @@ DAd 0.0.0.0/0    198.51.100.1  main                  1
 
 ### 硬件卸载路由 {#hardware-offloaded-route}
 
-支持[三层硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading)（L3HW，也称为 IP 交换或硬件路由）的设备可以将数据包转发卸载到交换芯片。启用 L3HW 后，符合条件的路由会显示 **H** 标志：
+支持[三层硬件卸载](../../bridging-and-switching/l3-hardware-offloading.md)（L3HW，也称为 IP 交换或硬件路由）的设备可以将数据包转发卸载到交换芯片。启用 L3HW 后，符合条件的路由会显示 **H** 标志：
 
 ```text
 [admin@MikroTik] > /ip/route print where static
@@ -82,7 +82,7 @@ Columns: DST-ADDRESS, GATEWAY, DISTANCE
 2 AsH 192.168.3.0/24    172.16.2.1      1
 ```
 
-默认情况下，所有路由都是硬件卸载的候选对象。可以通过在单条 IPv4 或 IPv6 静态路由上启用或禁用 [`suppress-hw-offload`](/docs/cli-reference/ip/route#suppress-hw-offload) 选项来微调卸载行为。
+默认情况下，所有路由都是硬件卸载的候选对象。可以通过在单条 IPv4 或 IPv6 静态路由上启用或禁用 [`suppress-hw-offload`](../../cli-reference/ip/route.md#suppress-hw-offload) 选项来微调卸载行为。
 例如，如果大部分流量都发往某个服务器网络，则只为该目标启用卸载：
 
 ```ros
@@ -141,11 +141,11 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
 
 |          | IPv4                  | IPv6                                      |
 |:--|:--|:--|
-| L3       | srcIPv4, dstIPv4      | srcIPv6, dstIPv6, 流标签, IP proto    |
-| L4       | srcIPv4, dstIPv4, srcPort, dstPort, IP proto | srcIPv6, dstIPv6, srcPort, dstPort, IP Proto |
-| L3-Inner | <ul><li>srcIPv4, dstIPv4（内部为 IPv4 时）</li><li>srcIPv6, dstIPv6, 流标签, IP proto（内部为 IPv6 时）</li><li>如果不存在内部头部，则与 L3 相同。</li></ul> | <ul><li>srcIPv4, dstIPv4（内部为 IPv4 时）</li><li>srcIPv6, dstIPv6, 流标签, IP proto（内部为 IPv6 时）</li><li>如果不存在内部头部，则与 L3 相同。</li></ul> |
+| L3       | srcIPv4, dstIPv4      | srcIPv6, dstIPv6, 流标签, IP 协议    |
+| L4       | srcIPv4, dstIPv4, srcPort, dstPort, IP 协议 | srcIPv6, dstIPv6, srcPort, dstPort, IP 协议 |
+| L3-Inner | <ul><li>srcIPv4, dstIPv4（内部为 IPv4 时）</li><li>srcIPv6, dstIPv6, 流标签, IP 协议（内部为 IPv6 时）</li><li>如果不存在内部头部，则与 L3 相同。</li></ul> | <ul><li>srcIPv4, dstIPv4（内部为 IPv4 时）</li><li>srcIPv6, dstIPv6, 流标签, IP 协议（内部为 IPv6 时）</li><li>如果不存在内部头部，则与 L3 相同。</li></ul> |
 
-当 ECMP 由 [L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading) 卸载时，交换芯片使用自身的哈希掩码，其中包含用于 TCP/UDP 的 L4 端口；对于硬件转发的 ECMP，配置的哈希策略会被忽略。[FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 对 IPv4 和 IPv6 流量应用 **Layer4** 策略，因此到同一目的地的流可以使用不同的下一跳。FastPath 不读取内层报头，因此 **inner Layer3** 策略不会为 FastPath 缓存的流量提供按流分发。
+当 ECMP 由 [L3 硬件卸载](../../bridging-and-switching/l3-hardware-offloading.md) 卸载时，交换芯片使用自身的哈希掩码，其中包含用于 TCP/UDP 的 L4 端口；对于硬件转发的 ECMP，配置的哈希策略会被忽略。[FastPath](../../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path) 对 IPv4 和 IPv6 流量应用 **Layer4** 策略，因此到同一目的地的流可以使用不同的下一跳。FastPath 不读取内层报头，因此 **inner Layer3** 策略不会为 FastPath 缓存的流量提供按流分发。
 
 ### 路由选择 {#route-selection}
 
@@ -222,7 +222,7 @@ Matrix shows which route type (line) can resolve gateways of route types (column
 </Column>
 </Columns>
 
-多跳 eBGP 会话无需为此做任何更改：使用 [`multihop=yes`](/docs/cli-reference/routing/bgp/connection#multihop) 时，其路由的 target scope 为 30，并通过 IGP 和静态路由解析，请参阅[下一跳选择](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection)。要更改默认行为，请使用路由过滤器调整 `scope` 和 `target-scope` 值。例如，可按此方式通过 iBGP 路由解析 eBGP 路由。
+多跳 eBGP 会话无需为此做任何更改：使用 [`multihop=yes`](../../cli-reference/routing/bgp/connection.md#multihop) 时，其路由的 target scope 为 30，并通过 IGP 和静态路由解析，请参阅[下一跳选择](./unicast/bgp/nexthop-selection.md)。要更改默认行为，请使用路由过滤器调整 `scope` 和 `target-scope` 值。例如，可按此方式通过 iBGP 路由解析 eBGP 路由。
 
 路由按 scope 顺序处理，对 scope 较大的路由所做的更新不会影响 scope 较小的路由的下一跳查找状态。
 
@@ -232,9 +232,9 @@ RIB 为每个地址保留多个 nexthop 对象，每个 scope 和网关检查的
 
 RouterOS 会自动修正无效的 scope 值：如果路由的 scope 不大于其 `target-scope`，RouterOS 会将 `/routing/nexthop` 中该路由 nexthop 的 scope 设置为 `target-scope + 1`。
 
-可以在 [`/routing/nexthop`](/docs/cli-reference/routing/nexthop) 菜单中查看实际的 `scope` 和 `target-scope` 值。
+可以在 [`/routing/nexthop`](../../cli-reference/routing/nexthop.md) 菜单中查看实际的 `scope` 和 `target-scope` 值。
 
-可以使用路由的 [`check-gateway`](/docs/cli-reference/ip/route#check-gateway) 参数扩展网关检查。路由器随后通过 ARP 请求（`arp`）、ICMP echo 请求（`ping`）或 BFD 会话（`bfd`）检查网关。[`/routing/settings`](/docs/cli-reference/routing/settings) 中的 `check-gateway-ping-interval`、`check-gateway-ping-timeout` 和 `check-gateway-ping-count` 设置分别指定路由器检查的频率（默认 10 秒）、等待回复的时长（1 秒）以及可容忍的未回复次数（默认 2 次）。在默认设置下，网关会在下一次未收到回复时变为不可达，即在三次未收到回复后。收到回复会重置计数，并使网关重新变为可达。
+可以使用路由的 [`check-gateway`](../../cli-reference/ip/route.md#check-gateway) 参数扩展网关检查。路由器随后通过 ARP 请求（`arp`）、ICMP echo 请求（`ping`）或 BFD 会话（`bfd`）检查网关。[`/routing/settings`](../../cli-reference/routing/settings.md) 中的 `check-gateway-ping-interval`、`check-gateway-ping-timeout` 和 `check-gateway-ping-count` 设置分别指定路由器检查的频率（默认 10 秒）、等待回复的时长（1 秒）以及可容忍的未回复次数（默认 2 次）。在默认设置下，网关会在下一次未收到回复时变为不可达，即在三次未收到回复后。收到回复会重置计数，并使网关重新变为可达。
 
 :::warning
 将 `gateway` 设置为非点对点接口时，无法用于转发目的地址相距多跳的数据包。
@@ -314,7 +314,7 @@ graph LR
 **最坏情况**：在 `in-filter` 中更改属性会使路由程序占用更多内存！因为 ***private*** 和 ***updated*** 属性会有所不同！大量不同的正则表达式会使匹配变慢并占用大量内存！因为每个值都会有一个包含数千条目的缓存！
 :::
 
-[`/routing/stats/memory`](/docs/cli-reference/routing/stats/memory) 菜单显示路由协议使用的内存。
+[`/routing/stats/memory`](../../cli-reference/routing/stats/memory.md) 菜单显示路由协议使用的内存。
 
 ## 转发信息库 {#forwarding-information-base}
 
@@ -347,7 +347,7 @@ FIB 使用数据包中的以下信息来确定其目的地：
 - 丢弃数据包（静默丢弃，或向该数据包的发送方发送 ICMP 报文）
 - 将数据包发送到特定接口上的特定 IP 地址
 
-路由决策动作由 [`/routing/settings`](/docs/cli-reference/routing/settings) 中的 `policy-rules` 参数决定。
+路由决策动作由 [`/routing/settings`](../../cli-reference/routing/settings.md) 中的 `policy-rules` 参数决定。
 默认情况下：
 
 ```ros

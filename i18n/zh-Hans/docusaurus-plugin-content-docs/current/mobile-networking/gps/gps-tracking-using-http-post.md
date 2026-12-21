@@ -8,11 +8,7 @@ tags:
   - 'scripting'
   - 'sqlite3'
 source: https://manual.mikrotik.com/docs/mobile-networking/gps/gps-tracking-using-http-post
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "使用 HTTP POST 进行 GPS 跟踪"
 ---
 
@@ -48,7 +44,7 @@ sidebar_label: "使用 HTTP POST 进行 GPS 跟踪"
 }
 ```
 
-## index.php file
+## index.php 文件 {#indexphp-file}
 
 在 index.php 文件旁创建一个名为 **sqlite\_db** 的空目录。使用 **chmod -R a+w sqlite\_db/** 确保该目录和文件对组可写。
 

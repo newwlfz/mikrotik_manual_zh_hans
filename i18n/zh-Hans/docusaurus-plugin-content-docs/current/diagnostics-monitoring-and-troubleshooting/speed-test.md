@@ -7,22 +7,18 @@ tags:
   - 'speed-test'
   - 'bandwidth'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/speed-test
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "速度测试"
 ---
 
-速度测试通过一条命令测量本路由器与另一台 MikroTik 路由器之间的链路：通过 Ping 测试延迟和抖动，然后测试两个方向上的 TCP 和 UDP 吞吐量。该功能连接至另一台路由器的带宽测试服务器，并在吞吐量结果旁显示两台路由器的 CPU 占用率。使用该功能可检查两个站点之间的链路、无线回程链路或 VPN 隧道能达到的实际性能。如需测试单个协议或单个方向，或设置数据包大小和速率限制，请改用[带宽测试](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test)。
+速度测试通过一条命令测量本路由器与另一台 MikroTik 路由器之间的链路：通过 Ping 测试延迟和抖动，然后测试两个方向上的 TCP 和 UDP 吞吐量。该功能连接至另一台路由器的带宽测试服务器，并在吞吐量结果旁显示两台路由器的 CPU 占用率。使用该功能可检查两个站点之间的链路、无线回程链路或 VPN 隧道能达到的实际性能。如需测试单个协议或单个方向，或设置数据包大小和速率限制，请改用[带宽测试](./bandwidth-test.md)。
 
 ## 前提条件 {#prerequisites}
 
 - 带宽测试服务器运行在远端路由器上。它默认启用，设置为 `authenticate=yes`（`/tool/bandwidth-server`）。
 - 远端路由器上有一个用于测试的用户，属于具有 `test` 和 `winbox` 策略的组。默认的 `read` 和 `full` 组均具有这两项策略。
 - 防火墙允许测试通过：远端路由器接受来自测试路由器的 ICMP（默认防火墙已允许）、TCP 端口 2000 和 UDP 端口 2000-65535，测试路由器接受来自远端路由器的 UDP。
-- [Device mode](/docs/system-information-and-utilities/device-mode) 允许在两台路由器上使用 `bandwidth-test`。使用 `/system/device-mode/print` 检查（`bandwidth-test: yes`）。大多数出厂即带 device mode 的路由器使用 `home` 或 `basic` 模式，这两种模式会关闭该功能（CCR 和 1100 系列路由器出厂为 `advanced`）。启用它需要能够物理接触路由器。
+- [设备模式](../system-information-and-utilities/device-mode.md) 允许在两台路由器上使用 `bandwidth-test`。使用 `/system/device-mode/print` 检查（`bandwidth-test: yes`）。大多数出厂即带 device mode 的路由器使用 `home` 或 `basic` 模式，这两种模式会关闭该功能（CCR 和 1100 系列路由器出厂为 `advanced`）。启用它需要能够物理接触路由器。
 
 要限制哪些路由器可以对路由器运行测试，请设置其带宽测试服务器的 `allowed-addresses4` 和 `allowed-addresses6`。测试用户的 `address` 设置不会限制带宽测试登录。不要在可被 Internet 访问的路由器上设置 `authenticate=no`。
 
@@ -136,7 +132,7 @@ Ping 测试在吞吐量测试部分之前执行，此时链路处于空闲状态
 - `loss: 100%`：远程路由器不响应 Ping 请求。检查地址及其路由路径。若仍出现吞吐量行，则说明路径或远程路由器过滤了 ICMP。
 - 仅显示 Ping 结果，无吞吐量行：远程路由器的带宽测试服务器已关闭，其防火墙丢弃 TCP 端口 2000，或其 `allowed-addresses4` 或 `allowed-addresses6` 未包含本路由器。测试仍会运行全部阶段。
 - 显示 TCP 行，但缺失一条或两条 UDP 行：远程路由器或本路由器的防火墙丢弃了测试的 UDP 流量。本页防火墙章节包含两台路由器的规则。
-- 命令失败并显示 `not allowed by device-mode`：Device mode 已在本路由器上禁用 `bandwidth-test`。参见 [Device mode](/docs/system-information-and-utilities/device-mode)。
+- 命令失败并显示 `not allowed by device-mode`：Device mode 已在本路由器上禁用 `bandwidth-test`。参见 [设备模式](../system-information-and-utilities/device-mode.md)。
 
 ## 技术细节 {#technical-details}
 
@@ -152,4 +148,4 @@ Ping 阶段发送 ICMP 回显请求，速率为每秒 20 次：使用默认 `tes
 
 TCP 部分使用 `connection-count` 个 TCP 连接，范围为 1 到 255。默认值为 20；当运行测试的路由器超过 20 个 CPU 核心时，则使用其 CPU 核心数：64 核路由器使用 64 个连接，即使远程服务器的核心数更少。远程服务器的会话列表（`/tool/bandwidth-server/session/print detail`）以 `tcp-connection-count` 显示该数量。TCP 连接使用远程路由器的端口 2000。UDP 部分使用远程路由器上从 `allocate-udp-ports-from`（默认值为 2000）开始递增的端口。
 
-有关所有参数，请参阅 [`/tool/speed-test`](/docs/diagnostics-monitoring-and-troubleshooting/speed-test) 和 [`/tool/bandwidth-server`](/docs/cli-reference/tool/bandwidth-server) CLI 参考。
+有关所有参数，请参阅 [`/tool/speed-test`](./speed-test.md) 和 [`/tool/bandwidth-server`](../cli-reference/tool/bandwidth-server.md) CLI 参考。

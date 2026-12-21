@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/routing/bgp/evpn"
 title: "evpn"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/evpn
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T16:16:28.598Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-EVPN 实例。每个条目将一个 BGP 实例关联到一个 VNI 或一个 VNI 范围。RouterOS 使用这些 VNI 控制 VXLAN 接口：它会将其他叶子节点的 VTEP 作为动态表项添加，并将其背后的 MAC 地址添加到网桥主机表。示例请参阅 [EVPN](/docs/cli-reference/routing/bgp/evpn) 页面。
+EVPN 实例。每个条目将一个 BGP 实例关联到一个 VNI 或一个 VNI 范围。RouterOS 使用这些 VNI 控制 VXLAN 接口：它会将其他叶子节点的 VTEP 作为动态表项添加，并将其背后的 MAC 地址添加到网桥主机表。示例请参阅 [EVPN](./evpn.md) 页面。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The EVPN entry is disabled.</ArgTableRow>

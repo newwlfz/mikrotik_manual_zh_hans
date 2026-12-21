@@ -2,7 +2,10 @@
 title: "mANT 系列"
 slug: /mant-series
 source: https://manual.mikrotik.com/hardware/mant-series
-captured_at: '2026-12-21T07:33:13.116Z'
+captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "mANT 系列"
 ---
 

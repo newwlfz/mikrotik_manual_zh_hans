@@ -7,11 +7,7 @@ tags:
   - 'routing'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "下一跳选择"
 ---
 
@@ -19,7 +15,7 @@ BGP 路由的 NEXT_HOP 属性是接收路由器将流量转发到的地址。本
 
 ## 接收的路由 {#received-routes}
 
-RouterOS 不会因为接收路由的下一跳不可达而拒绝该路由。它会存储该路由，并由路由表决定该下一跳是否可用。下一跳无法解析的路由会保留在表中，带有 `U`（不可达）标记且不被使用。下一跳的检查取决于你创建的[路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)。
+RouterOS 不会因为接收路由的下一跳不可达而拒绝该路由。它会存储该路由，并由路由表决定该下一跳是否可用。下一跳无法解析的路由会保留在表中，带有 `U`（不可达）标记且不被使用。下一跳的检查取决于你创建的[路由过滤器](../../route-selection-and-filtering.md)。
 
 输入时会发生什么：
 
@@ -33,15 +29,15 @@ RouterOS 不会因为接收路由的下一跳不可达而拒绝该路由。它�
 - 路由进入路由表，在其中确定下一跳的可达性。
 
 下一跳通过其他路由进行解析，如
-[下一跳查找](/docs/user-guides/routing-and-networking-protocols/routing-decision#nexthop-lookup) 中所述。来自单跳 eBGP 对等体的路由目标范围为 10：
+[下一跳查找](../../routing-decision.md#nexthop-lookup) 中所述。来自单跳 eBGP 对等体的路由目标范围为 10：
 其下一跳必须位于直连网络上。来自 iBGP 对等体的路由，以及
-[`multihop`](/docs/cli-reference/routing/bgp/connection#multihop) 设置为 `yes` 的 eBGP 对等体的路由，目标范围为 30，因此
+[`multihop`](../../../../cli-reference/routing/bgp/connection.md#multihop) 设置为 `yes` 的 eBGP 对等体的路由，目标范围为 30，因此
 其下一跳也可以通过 IGP 和静态路由解析。
 
 ## 通告的路由 {#advertised-routes}
 
 路由器发送的下一跳取决于会话类型和
-[`nexthop-choice`](/docs/cli-reference/routing/bgp/connection#nexthop-choice)。通常的结果如下：
+[`nexthop-choice`](../../../../cli-reference/routing/bgp/connection.md#nexthop-choice)。通常的结果如下：
 
 | 会话 | 发送的下一跳 |
 | :-- | :-- |
@@ -55,13 +51,13 @@ RouterOS 不会因为接收路由的下一跳不可达而拒绝该路由。它�
 
 路由器按以下顺序判断：
 
-- 如果 [`nexthop-choice`](/docs/cli-reference/routing/bgp/connection#nexthop-choice) 不是 `force-self`，或者路由的地址族不是 IPv4 或 IPv6：
+- 如果 [`nexthop-choice`](../../../../cli-reference/routing/bgp/connection.md#nexthop-choice) 不是 `force-self`，或者路由的地址族不是 IPv4 或 IPv6：
   - 如果对端是路由反射器，或 `nexthop-choice` 为 `propagate`，或对端不是 eBGP：
     - 检查下一跳的地址族，并尝试设置出站链路本地下一跳。
     - 检查下一跳的地址族，并尝试设置出站下一跳。
   - 如果出站下一跳仍未设置且对端不是多跳：
     - 遍历可用的直连下一跳，并尝试设置出站下一跳和链路本地下一跳。
-  - 如果出站下一跳等于对端的 [`router-id`](/docs/cli-reference/routing/bgp/instance#router-id)，将其取消设置。
+  - 如果出站下一跳等于对端的 [`router-id`](../../../../cli-reference/routing/bgp/instance.md#router-id)，将其取消设置。
   - 如果出站下一跳等于对端地址，将其取消设置。
   - 如果对端地址所在的接口不是链路本地下一跳所在的接口，将出站链路本地下一跳取消设置。
   - 如果出站链路本地下一跳等于对端地址，将其取消设置。

@@ -7,21 +7,17 @@ tags:
   - 'ip'
   - 'tunnel'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipip
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 IPIP（IP-in-IP）将一个 IPv4 数据包封装在另一个 IP 头部内，并在两个隧道端点之间发送。它适用于通过普通 IP 路径在两个网络之间建立路由链路，例如不需要二层或加密的站点到站点连接。该隧道仅承载 IPv4，在 IPv4 路径上增加 20 字节开销，在 IPv6 路径上增加 40 字节开销。
 
-IPIP 接口是虚拟接口：为其分配地址并在其上创建路由，与物理链路一样。IPIP 不具备加密、认证或完整性保护。请使用 IPsec 保护隧道，或仅在可信路径上使用它。如需同时承载 IPv6 的隧道，请使用 [GRE](/docs/virtual-private-networks/gre)；如需扩展二层网段，请使用 [EoIP](/docs/virtual-private-networks/eoip)；如需不使用 IPsec 的加密隧道，请使用 [WireGuard](/docs/virtual-private-networks/wireguard)。
+IPIP 接口是虚拟接口：为其分配地址并在其上创建路由，与物理链路一样。IPIP 不具备加密、认证或完整性保护。请使用 IPsec 保护隧道，或仅在可信路径上使用它。如需同时承载 IPv6 的隧道，请使用 [GRE](./gre.md)；如需扩展二层网段，请使用 [EoIP](./eoip.md)；如需不使用 IPsec 的加密隧道，请使用 [WireGuard](./wireguard.md)。
 
 RouterOS 有两个 IPIP 菜单：
 
-- [`/interface/ipip`](/docs/virtual-private-networks/ipip) 在 IPv4 内承载 IPv4。
-- [`/interface/ipipv6`](/docs/cli-reference/interface/ipipv6) 在 IPv6 内承载 IPv4。
+- [`/interface/ipip`](./ipip.md) 在 IPv4 内承载 IPv4。
+- [`/interface/ipipv6`](../cli-reference/interface/ipipv6.md) 在 IPv6 内承载 IPv4。
 
 两个菜单的大部分属性相同；`/interface/ipip` 有 `allow-fast-path`，而 `/interface/ipipv6` 没有。开始之前，请确认 `local-address` 是已分配给路由器的地址，每台路由器都有一条到达另一台路由器端点地址且不使用该隧道的路由，并且路径能够放行隧道数据包。接口名称是本地名称，在另一台路由器上不必相同。
 
@@ -136,7 +132,7 @@ RouterOS 防火墙中的协议名 `ipip` 表示 IP 协议 94。IPIP 隧道本身
 
 在 `src-address` 中使用远程端点地址，并为每个对等端创建一条规则。如果路由器没有该默认规则，请在 input 链的顶部添加接受规则。
 
-当 `allow-fast-path=yes`（默认值）时，已建立流的数据包可以绕过防火墙，因此规则计数器不会显示每个数据包。如果要求每个数据包都必须经过防火墙，请在隧道上设置 `allow-fast-path=no`；详情请参阅 [Packet flow in RouterOS](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)。
+当 `allow-fast-path=yes`（默认值）时，已建立流的数据包可以绕过防火墙，因此规则计数器不会显示每个数据包。如果要求每个数据包都必须经过防火墙，请在隧道上设置 `allow-fast-path=no`；详情请参阅 [RouterOS 中的数据包流程](../firewall-and-quality-of-service/packet-flow-in-routeros.md)。
 
 ## 使用 IPsec 保护隧道 {#protect-the-tunnel-with-ipsec}
 
@@ -254,5 +250,5 @@ IPIP 是无状态的：不进行会话建立，running 标志是唯一的状态�
 不对内层数据包进行分片：超过隧道 MTU 的数据包依赖外层分片或发送方减小其数据包大小。
 
 IPv4 封装定义于 [RFC 2003](https://www.rfc-editor.org/rfc/rfc2003)。各菜单
-和所有属性均在 [`/interface/ipip`](/docs/virtual-private-networks/ipip) 和
-[`/interface/ipipv6`](/docs/cli-reference/interface/ipipv6) CLI 参考中描述。
+和所有属性均在 [`/interface/ipip`](./ipip.md) 和
+[`/interface/ipipv6`](../cli-reference/interface/ipipv6.md) CLI 参考中描述。

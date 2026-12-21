@@ -2,11 +2,10 @@
 title: "MQS"
 slug: /mqs
 source: https://manual.mikrotik.com/hardware/mqs
-captured_at: '2026-12-21T07:33:13.116Z'
-translated_at: "2026-12-21T10:01:56.280Z"
+captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/mqs-730ca0e01348be39d48a1c6ba055c4f0.pdf" target="_blank" rel="noopener">PDF 文件</a>。

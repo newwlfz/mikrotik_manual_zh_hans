@@ -8,24 +8,20 @@ tags:
   - 'container'
   - 'https'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-haproxy
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 [HAProxy](https://www.haproxy.org/) 是一款反向代理和负载均衡器。在 Container 中，它位于用户与其他 Container 所运行的服务之间，从而使这些服务不会直接暴露于网络。HAProxy 还可以为这些服务终止 HTTPS。
 
-本指南先使用最小化的 HTTP 配置运行 HAProxy，然后添加 HTTPS，使用由 [Certbot](https://certbot.eff.org/) 在第二个 Container 中获取并续订的 [Let's Encrypt](https://letsencrypt.org/) 证书。
+本指南先使用最小化的 HTTP 配置运行 HAProxy，然后添加 HTTPS，使用由 [Certbot](https://letsencrypt.org/) 在第二个 Container 中获取并续订的 [Let's Encrypt](https://certbot.eff.org/) 证书。
 
 ## 摘要 {#summary}
 
-先阅读 [Container](/docs/containers) 指南，尤其是 [免责声明](/docs/containers#disclaimer) 和 [要求](/docs/containers#requirements)：必须安装 `container` 软件包，并在 Device-mode 中启用 Container。
+请先阅读 [Container](../../containers.md) 指南，尤其是[免责声明](../../containers.md#disclaimer)和[要求](../../containers.md#requirements)：必须安装 `container` 软件包，并在 device-mode 中启用容器。
 
-示例使用该 Container 指南中的 [Container 网络](/docs/containers#bridge-with-nat)：接口为 `veth1`、地址为 `172.17.0.2` 的 veth 接口，以及名为 `disk1` 的磁盘。使用同一 veth 接口的 Container 会共享其地址，因此 HAProxy 通过 `veth1` 上的 `172.17.0.2` 和后端端口访问后端。
+示例使用该 Container 指南中的 [Container 网络](../../containers.md#bridge-with-nat)：接口为 `veth1`、地址为 `172.17.0.2` 的 veth 接口，以及名为 `disk1` 的磁盘。使用同一 veth 接口的 Container 会共享其地址，因此 HAProxy 通过 `veth1` 上的 `172.17.0.2` 和后端端口访问后端。
 
-示例使用 SFTP 将文件上传到路由器；必须启用 SSH [服务](/docs/system-information-and-utilities/services)。
+示例使用 SFTP 将文件上传到路由器；必须启用 SSH [服务](../../system-information-and-utilities/services.md)。
 
 ## 基本配置 {#basic-configuration}
 
@@ -44,7 +40,7 @@ translation_source: "llm"
        name=haproxy logging=yes
    ```
 
-3. 在计算机上创建配置文件 `haproxy.cfg`。此示例将端口 80 上的 HTTP 请求转发到同一 veth 接口端口 8008 上的后端，例如 [Matrix Synapse](/docs/containers/user-guides/container-matrix-synapse) 服务器：
+3. 在计算机上创建配置文件 `haproxy.cfg`。此示例将端口 80 上的 HTTP 请求转发到同一 veth 接口端口 8008 上的后端，例如 [Matrix Synapse](./container-matrix-synapse.md) 服务器：
 
    ```text
    defaults
@@ -77,7 +73,7 @@ translation_source: "llm"
    /container/start [find where name=haproxy]
    ```
 
-要从 LAN 或互联网访问 HAProxy，请将端口 80 和 443 转发到 `172.17.0.2`，与 [Bridge with NAT](/docs/containers#bridge-with-nat) 示例中针对其他端口的做法相同。
+要从 LAN 或互联网访问 HAProxy，请将端口 80 和 443 转发到 `172.17.0.2`，与 [Bridge with NAT](../../containers.md#bridge-with-nat) 示例中针对其他端口的做法相同。
 
 ## 使用 Certbot 配置 HTTPS {#https-with-certbot}
 
@@ -293,4 +289,4 @@ Certbot 从 `/etc/letsencrypt/cli.ini` 读取其选项。使用该文件中的�
  2026-11-24 07:00:07 container,info,debug certbot: Successfully received certificate.
 ```
 
-本指南中使用的命令请参阅 [`/container`](/docs/cli-reference/container)、[`/container/mounts`](/docs/cli-reference/container/mounts) 和 [`/system/scheduler`](/docs/cli-reference/system/scheduler)。
+本指南中使用的命令请参阅 [`/container`](../../cli-reference/container.md)、[`/container/mounts`](../../cli-reference/container/mounts.md) 和 [`/system/scheduler`](../../cli-reference/system/scheduler.md)。

@@ -3,13 +3,16 @@ sidebar_key: "cli-reference/interface/ethernet/reset-counters"
 sidebar_position: 6
 title: "reset-counters"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/reset-counters
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
 
 ## interface/ethernet/reset-counters 
 **类型：** 命令
+
+重置接口的统计计数器。

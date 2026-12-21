@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/bgp/instance"
 sidebar_position: 4
 title: "instance"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/instance
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T16:16:28.598Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-BGP 实例。实例是一个 BGP 发言人，拥有自己的 AS 号和路由器 ID。连接属于某个实例，最佳路径选择仅比较同一实例内的路由。请参阅[了解 BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp)和[对等会话](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions)。
+BGP 实例。实例是一个 BGP 发言人，拥有自己的 AS 号和路由器 ID。连接属于某个实例，最佳路径选择仅比较同一实例内的路由。请参阅[了解 BGP](../../../user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp.md)和[对等会话](../../../user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
@@ -34,7 +30,7 @@ BGP 实例。实例是一个 BGP 发言人，拥有自己的 AS 号和路由器 
 , [sub-as] [ /as]
  }" unset="1">32-bit BGP autonomous system number. Enter the value in AS-Plain or AS-Dot formats. Configure BGP confederation using the following format: _`confederation_as/as`_. For example, if your AS is 34 and your confederation AS is 43, set `as=43/34`.</ArgTableRow>
 <ArgTableRow arg="cluster-id" typ="ipAddr" unset="1">For route reflector instances, specify the cluster ID of the route reflector cluster. This attribute identifies routing updates from other route reflectors in the cluster to avoid routing information loops. Typically, only one route reflector exists per cluster. In this case, do not configure `cluster-id`: the BGP router ID is used instead (the reflector adds it to the CLUSTER_LIST of reflected routes).</ArgTableRow>
-<ArgTableRow arg="ignore-as-path-len" typ="bool" unset="1">Skip the AS path length step of [best-path selection](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp#best-path-selection): paths with a longer AS_PATH are not less preferred. Default: no.</ArgTableRow>
-<ArgTableRow arg="multipath" typ="num" unset="1">Install the specified number of ECMP routes received by add-path or selected by [best path selection](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp#best-path-selection).</ArgTableRow>
+<ArgTableRow arg="ignore-as-path-len" typ="bool" unset="1">Skip the AS path length step of [best-path selection](../../../user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp.md#best-path-selection): paths with a longer AS_PATH are not less preferred. Default: no.</ArgTableRow>
+<ArgTableRow arg="multipath" typ="num" unset="1">Install the specified number of ECMP routes received by add-path or selected by [best path selection](../../../user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp.md#best-path-selection).</ArgTableRow>
 <ArgTableRow arg="always-compare-med" typ="bool" unset="1">Compare the MED of all paths in best-path selection. When not set, MED is compared only between paths from the same neighboring AS. Default: no.</ArgTableRow>
 </ArgTable>

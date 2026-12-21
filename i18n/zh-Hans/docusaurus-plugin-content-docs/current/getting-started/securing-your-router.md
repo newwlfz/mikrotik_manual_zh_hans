@@ -8,15 +8,11 @@ tags:
   - 'vpn'
   - 'security'
 source: https://manual.mikrotik.com/docs/getting-started/securing-your-router
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:46:58.961Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "保护路由器安全"
 ---
 
-以下步骤为建议，介绍如何利用已配置的[强防火墙规则](/docs/firewall-and-quality-of-service/firewall/filter)进一步保护设备。
+以下步骤为建议，介绍如何利用已配置的[强防火墙规则](../firewall-and-quality-of-service/firewall/filter.md)进一步保护设备。
 
 ## RouterOS 版本 {#routeros-version}
 
@@ -55,13 +51,13 @@ MikroTik 路由器需要配置密码。使用密码生成工具创建安全且�
 
 ## 用户账户和组 {#user-accounts-and-groups}
 
-为每位管理员创建单独账户，不要共用一个账户，并为每个账户分配仅含所需策略的自定义组。内置的 `read` 组可以重启路由器并查看敏感配置，因此不适合作为监控账户。使用基于密钥的登录时，导入每位管理员的公钥 SSH key。为用户分配密钥后，该用户的 SSH 密码登录将被禁用。详情请参阅 [User](/docs/authentication-authorization-accounting/user)。
+为每位管理员创建单独账户，不要共用一个账户，并为每个账户分配仅含所需策略的自定义组。内置的 `read` 组可以重启路由器并查看敏感配置，因此不适合作为监控账户。使用基于密钥的登录时，导入每位管理员的公钥 SSH key。为用户分配密钥后，该用户的 SSH 密码登录将被禁用。详情请参阅 [用户](../authentication-authorization-accounting/user.md)。
 
 ## 保护对设备的访问 {#securing-access-to-the-device}
 
 MikroTik 家用和办公路由器的预配置防火墙会阻止来自 WAN（面向互联网）接口的所有管理访问。**这是有意为之——除非你完全理解其后果，否则不要删除这些规则。**
 
-请先检查防火墙。未使用默认配置安装的路由器（例如 CHR、x86，或使用 Netinstall 安装且无默认配置的设备）完全没有防火墙，其管理服务会在所有接口上监听。运行 `/ip/firewall/filter/print`。列表为空表示没有任何规则过滤 input 流量，此时你需要 [构建 IPv4 防火墙](/docs/firewall-and-quality-of-service/firewall/filter#build-an-ipv4-firewall) 中的完整 input 链。
+请先检查防火墙。未使用默认配置安装的路由器（例如 CHR、x86，或使用 Netinstall 安装且无默认配置的设备）完全没有防火墙，其管理服务会在所有接口上监听。运行 `/ip/firewall/filter/print`。列表为空表示没有任何规则过滤 input 流量，此时你需要 [构建 IPv4 防火墙](../firewall-and-quality-of-service/firewall/filter.md#build-an-ipv4-firewall) 中的完整 input 链。
 
 :::danger[不要将管理服务暴露到互联网]
 向互联网开放管理接口的网络设备会持续遭到扫描和自动化攻击。将 WinBox、SSH 或其他管理服务直接暴露到互联网可能导致：
@@ -70,12 +66,12 @@ MikroTik 家用和办公路由器的预配置防火墙会阻止来自 WAN（面�
 - 利用未打补丁的 RouterOS 版本中的**已知漏洞**。
 - **设备被完全攻陷** — 攻击者可以拦截流量、重定向 DNS、安装恶意软件，或将路由器用作代理进行进一步攻击。
 
-如果需要远程访问设备，**请使用 VPN**，例如 [WireGuard](/docs/virtual-private-networks/wireguard)，以创建加密隧道。这样管理流量将完全不经过公共互联网。
+如果需要远程访问设备，**请使用 VPN**，例如 [WireGuard](../virtual-private-networks/wireguard.md)，以创建加密隧道。这样管理流量将完全不经过公共互联网。
 :::
 
 ### 从互联网远程访问（高级） {#remote-access-from-the-internet-advanced}
 
-不要将 WinBox、WebFig 或 SSH 开放到互联网。仅暴露一个需认证服务的端口，例如 WireGuard，并通过其隧道管理路由器。WireGuard 只响应拥有已配置密钥的对端，因此开放的 UDP 端口对其他所有来源都保持沉默。密钥和对端配置参见 [RoadWarrior WireGuard tunnel](/docs/virtual-private-networks/wireguard#roadwarrior-wireguard-tunnel)。
+不要将 WinBox、WebFig 或 SSH 开放到互联网。仅暴露一个需认证服务的端口，例如 WireGuard，并通过其隧道管理路由器。WireGuard 只响应拥有已配置密钥的对端，因此开放的 UDP 端口对其他所有来源都保持沉默。密钥和对端配置参见 [RoadWarrior WireGuard tunnel](../virtual-private-networks/wireguard.md#roadwarrior-wireguard-tunnel)。
 
 :::note
 本页中的规则仅为示例。它们在 UDP 端口 13231 上开放 WireGuard。请将协议和端口替换为所要暴露服务的协议和端口。
@@ -190,7 +186,7 @@ MikroTik Neighbor Discovery 协议用于发现并识别网络中的其他 MikroT
 
 DNS 缓存将解析后的 DNS 查询结果存储在路由器本地，从而提高性能，缩短客户端设备向远程服务器解析 DNS 请求所需的时间。
 
-当路由器充当网络的 DNS 服务器时（例如家庭和办公室路由器的[默认配置](/docs/getting-started/configuration-management/default-configurations)），请保留 `allow-remote-requests=yes`，以便本地设备可以使用它。默认防火墙会丢弃来自互联网的 DNS 查询。如果使用自定义防火墙规则，也要丢弃这些查询。详情请参阅[将路由器用作网络的 DNS 服务器](/docs/network-management/dns#use-the-router-as-the-dns-server-for-your-network)。
+当路由器充当网络的 DNS 服务器时（例如家庭和办公室路由器的[默认配置](./configuration-management/default-configurations.md)），请保留 `allow-remote-requests=yes`，以便本地设备可以使用它。默认防火墙会丢弃来自互联网的 DNS 查询。如果使用自定义防火墙规则，也要丢弃这些查询。详情请参阅[将路由器用作网络的 DNS 服务器](../network-management/dns.md#use-the-router-as-the-dns-server-for-your-network)。
 
 如果路由器不需要应答来自其他设备的 DNS 查询（例如网络中的另一台设备负责处理 DNS），请关闭远程请求。此时路由器仅为自己解析名称，即使防火墙规则允许，也无法应答来自互联网的 DNS 查询：
 
@@ -204,7 +200,7 @@ DNS 缓存将解析后的 DNS 查询结果存储在路由器本地，从而提�
 /ip/dns/set use-doh-server=https://cloudflare-dns.com/dns-query verify-doh-cert=yes
 ```
 
-路由器会通过其当前的 `servers` 查询 DoH 服务器名称，因此请在列表中至少保留一个可用的服务器。详情请参阅 [DNS over HTTPS](/docs/network-management/dns#dns-over-https)。
+路由器会通过其当前的 `servers` 查询 DoH 服务器名称，因此请在列表中至少保留一个可用的服务器。详情请参阅 [DNS over HTTPS](../network-management/dns.md#dns-over-https)。
 
 ## 附加服务 {#additional-services}
 
@@ -262,7 +258,7 @@ SSH 服务器使用 ed25519 主机密钥，并且默认还提供 128 位、CBC �
 /ip/ssh/set strong-crypto=yes
 ```
 
-不支持更强算法的旧版 SSH 客户端随后将无法连接。对于不依赖客户端的访问控制，请先导入公钥（如[使用公钥登录](/docs/management-tools/ssh#log-in-with-a-public-key)所述），然后关闭密码登录：
+不支持更强算法的旧版 SSH 客户端随后将无法连接。对于不依赖客户端的访问控制，请先导入公钥（如[使用公钥登录](../management-tools/ssh.md#log-in-with-a-public-key)所述），然后关闭密码登录：
 
 ```ros
 /ip/ssh/set password-authentication=no

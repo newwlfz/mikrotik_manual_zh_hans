@@ -8,11 +8,7 @@ tags:
   - 'back-to-home'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/network-management/cloud/back-to-home
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "Back To Home（远程回家）"
 ---
 
@@ -24,7 +20,7 @@ Back To Home 可将路由器变为 WireGuard VPN 服务器，让你可从任意�
 
 当路由器拥有公网 IP 地址时，手机直接连接到该地址。否则，连接将通过 MikroTik 中继服务器。无论哪种情况，连接都采用端到端加密，中继服务器无法读取流量（参见[路由器如何连接到云](/docs/network-management/cloud/docs/network-management/cloud#how-the-router-reaches-the-cloud)）。通过中继服务器时，速度可能较低。你的流量从路由器发往互联网，因此网站看到的是你家庭网络的地址。
 
-Back To Home 旨在实现对家庭网络的简单访问，而非用于匿名。如需更精细地控制 VPN 访问，请自行配置 [WireGuard](/docs/virtual-private-networks/wireguard)。
+Back To Home 旨在实现对家庭网络的简单访问，而非用于匿名。如需更精细地控制 VPN 访问，请自行配置 [WireGuard](../../virtual-private-networks/wireguard.md)。
 
 ## 使用 App 设置 Back To Home {#set-up-back-to-home-with-the-app}
 
@@ -158,7 +154,7 @@ IPv6 地址 fc00:0:0:216::1/64 以 `advertise=yes` 创建。路由器是否在�
 
 ### 直接连接和中继连接 {#direct-and-relayed-connections}
 
-`/ip/cloud` 中的 `vpn-relay-ipv4-status` 和 `vpn-relay-ipv6-status` 显示客户端如何连接到路由器。当值为 `reachable directly` 时，`vpn.mynetname.net` 名称解析到路由器的公网地址，客户端直接连接到路由器本身。当值为 `reachable via relay` 时，该名称解析到中继，由中继转发加密流量。File Share 会单独判断：当 Back To Home 直接连接时，它仍可使用中继，例如当 `www-ssl` 使用 TCP 端口 443 时（参见 [File Share](/docs/network-management/cloud/file-share)）。
+`/ip/cloud` 中的 `vpn-relay-ipv4-status` 和 `vpn-relay-ipv6-status` 显示客户端如何连接到路由器。当值为 `reachable directly` 时，`vpn.mynetname.net` 名称解析到路由器的公网地址，客户端直接连接到路由器本身。当值为 `reachable via relay` 时，该名称解析到中继，由中继转发加密流量。File Share 会单独判断：当 Back To Home 直接连接时，它仍可使用中继，例如当 `www-ssl` 使用 TCP 端口 443 时（参见 [文件共享](./file-share.md)）。
 
 Back To Home 应用创建的隧道是 `/ip/cloud/back-to-home-user` 中的用户。该应用将 `name` 设置为手机的型号标识符，例如 `iPhone18,1`，并将注释设置为应用中显示的隧道名称。
 
@@ -176,4 +172,4 @@ Back To Home 应用创建的隧道是 `/ip/cloud/back-to-home-user` 中的用户
 
 撤销会立即删除路由器上的所有内容，即使云服务器没有响应（`/ip/cloud` 中的 `status` 显示 `failed to connect`）也是如此。此后，`vpn.mynetname.net` 和 `sn.mynetname.net` 名称会一直保持注册状态，直到云服务器收到删除请求。要删除它们，请在路由器能够访问云服务器时启用 Back To Home 并再次撤销。
 
-有关所有属性，请参阅 CLI 参考中的 [`/ip/cloud`](/docs/network-management/cloud/docs/cli-reference/ip/cloud) 和 [`/ip/cloud/back-to-home-user`](/docs/cli-reference/ip/cloud/back-to-home-user)。
+有关所有属性，请参阅 CLI 参考中的 [`/ip/cloud`](/docs/network-management/cloud/docs/cli-reference/ip/cloud) 和 [`/ip/cloud/back-to-home-user`](../../cli-reference/ip/cloud/back-to-home-user.md)。

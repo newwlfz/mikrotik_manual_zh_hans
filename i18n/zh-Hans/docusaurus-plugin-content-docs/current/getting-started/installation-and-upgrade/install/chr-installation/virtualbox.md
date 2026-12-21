@@ -8,11 +8,7 @@ tags:
   - 'routeros-configuration'
   - 'network-adapters'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/virtualbox
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CHR：VirtualBox 安装"
 ---
 
@@ -43,7 +39,7 @@ MikroTik 视频“CHR：在 VirtualBox 上安装”演示了安装过程：
 
 ## 第 2 步：设置内存和 CPU {#step-2-set-the-memory-and-the-cpus}
 
-- 为虚拟机分配至少 **256 MB** 内存；建议 512 MB（参阅 [CHR: Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation) 中的系统要求）。
+- 为虚拟机分配至少 **256 MB** 内存；建议 512 MB（参阅 [CHR：安装](../chr-installation.md) 中的系统要求）。
 - 选择 CPU 数量。
 
 ![The Specify virtual hardware part of the dialog with 512 MB base memory and 1 CPU](/img/4e95cf301fba533d.png)
@@ -93,7 +89,7 @@ MikroTik 视频“CHR：在 VirtualBox 上安装”演示了安装过程：
 
 ![The console of the running virtual machine with the MikroTik login prompt](/img/c90c90493a21cb3c.png)
 
-在控制台、WinBox 或 WebFig 中继续配置（请参阅[首次配置](/docs/getting-started/first-time-configuration)和[保护路由器安全](/docs/getting-started/securing-your-router)）。
+在控制台、WinBox 或 WebFig 中继续配置（请参阅[首次配置](../../../first-time-configuration.md)和[保护路由器安全](../../../securing-your-router.md)）。
 
 ## 支持的网络适配器和磁盘控制器 {#supported-network-adapters-and-disk-controllers}
 

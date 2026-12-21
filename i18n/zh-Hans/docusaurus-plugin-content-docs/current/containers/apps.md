@@ -7,30 +7,26 @@ tags:
   - 'apps'
   - 'security'
 source: https://manual.mikrotik.com/docs/containers/apps
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "应用"
 ---
 
 Apps 菜单提供可在 RouterOS 上运行的应用程序目录。一个应用可以包含一个或多个 Container，RouterOS 会创建所需的 Container 配置、VETH 接口、网桥端口、防火墙规则和反向代理条目。该目录由 MikroTik 维护，镜像来自 Docker Hub、GCR、Quay 和其他注册表。启用应用前可以编辑其配置，并随时查看其 YAML。
 
-[可用 Apps 列表](/docs/containers/apps/available-apps)展示了该目录。目录应用和自定义应用使用相同的 YAML 格式。
+[可用 Apps 列表](./apps/available-apps.md)展示了该目录。目录应用和自定义应用使用相同的 YAML 格式。
 
 ## 前提条件 {#prerequisites}
 
 - 安装 `container` 软件包。
 - 使用 arm64、arm32 或 x86 设备。配备 EN7562CT CPU 的设备（例如 hEX Refresh）仅能运行 arm32v5 镜像，因此只有 `supported-archs` 中列出 `arm_v5` 的应用可用。
-- 使用 `/system/device-mode/update container=yes` 启用 Container 模式。这需要物理接触，并通过复位按钮确认；在 x86 上则需要冷重启。请参阅 [Device mode](/docs/system-information-and-utilities/device-mode)。
+- 使用 `/system/device-mode/update container=yes` 启用 Container 模式。这需要物理接触，并通过复位按钮确认；在 x86 上则需要冷重启。请参阅 [设备模式](../system-information-and-utilities/device-mode.md)。
 - 将存储磁盘格式化为 ext4、btrfs 或 xfs，并挂载到 `/disk`。建议使用外部存储。配备 16 MB SPI 闪存的设备需要外部存储来存放 Container 镜像。
 - 为 Container 提供足够的内存。应用当前的内存使用量显示在 `/app/print detail` 的 `memory-current` 中。
-- 在 `/app/settings` 中或通过[设置向导](/docs/containers/apps#setup-wizard)配置应用磁盘、路由器 IP 地址和 LAN 网桥。
+- 在 `/app/settings` 中或通过[设置向导](./apps.md#setup-wizard)配置应用磁盘、路由器 IP 地址和 LAN 网桥。
 - 对于 HTTPS 应用 URL，路由器需要从云服务获取可用的应用证书。
 
 :::warning
-运行第三方 Container 镜像会使设备面临与镜像本身相同的安全风险。被入侵的路由器还可能利用 Container 安装恶意软件。启用 Container 模式前，请查阅 [Container](/docs/containers)。
+运行第三方 Container 镜像会使设备面临与镜像本身相同的安全风险。被入侵的路由器还可能利用 Container 安装恶意软件。启用 Container 模式前，请查阅 [Container](../containers.md)。
 :::
 
 ## 设置向导 {#setup-wizard}
@@ -78,7 +74,7 @@ Apps 菜单提供可在 RouterOS 上运行的应用程序目录。一个应用�
 
 应用启动期间，`status` 显示 `downloading/extracting` 或 `starting`。应用运行后，`status` 为空，出现标志 `R`，且 `ui-url` 包含访问 URL。
 
-使用 `use-https=yes` 时，RouterOS 会创建反向代理规则，并使用 `/app/settings` 中的应用证书。URL 使用云主机名。如果没有有效的应用证书，带有 `use-https=yes` 的应用会停留在 `status=wait for reverse proxy`；此时在应用上设置 `use-https=no` 以改用纯 HTTP。使用 `use-https=no` 时，URL 为 `http://<router-ip>:<port>`。端口名为 `web` 的应用会获得 UI URL。反向代理的详细信息，请参阅 [Container 应用](/docs/network-management/proxy/reverse-proxy#container-apps)。
+使用 `use-https=yes` 时，RouterOS 会创建反向代理规则，并使用 `/app/settings` 中的应用证书。URL 使用云主机名。如果没有有效的应用证书，带有 `use-https=yes` 的应用会停留在 `status=wait for reverse proxy`；此时在应用上设置 `use-https=no` 以改用纯 HTTP。使用 `use-https=no` 时，URL 为 `http://<router-ip>:<port>`。端口名为 `web` 的应用会获得 UI URL。反向代理的详细信息，请参阅 [Container 应用](../network-management/proxy/reverse-proxy.md#container-apps)。
 
 ## 管理应用 {#manage-apps}
 
@@ -519,8 +515,8 @@ networks:
 
 ## 相关主题 {#related-topics}
 
-- [Container](/docs/containers) 用于手动配置 Container。
-- [VETH](/docs/containers/veth) 用于虚拟以太网接口。
-- [反向代理](/docs/network-management/proxy/reverse-proxy#container-apps) 用于 HTTPS 应用 URL。
-- [证书](/docs/authentication-authorization-accounting/certificates) 用于证书管理。
-- [可用应用列表](/docs/containers/apps/available-apps)。
+- [Container](../containers.md) 用于手动配置 Container。
+- [VETH](./veth.md) 用于虚拟以太网接口。
+- [反向代理](../network-management/proxy/reverse-proxy.md#container-apps) 用于 HTTPS 应用 URL。
+- [证书](../authentication-authorization-accounting/certificates.md) 用于证书管理。
+- [可用应用列表](./apps/available-apps.md)。

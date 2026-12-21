@@ -8,11 +8,7 @@ tags:
   - 'multicast'
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Internet Group Management Protocol（IGMP）Proxy 将 IPv4 多播从一个上游接口转发到下游接口，无需多播路由协议。在以下方面，它遵循 [RFC 4605](https://www.rfc-editor.org/rfc/rfc4605) 基于 IGMP 的转发模型：
@@ -21,9 +17,9 @@ Internet Group Management Protocol（IGMP）Proxy 将 IPv4 多播从一个上游
 - 在上游接口上，路由器充当主机：它为接收者已加入的组发送成员关系报告，以便上游路由器或交换机将这些组发送给它。
 - 到达上游接口的多播数据会转发到有该组接收者的下游接口。
 
-典型应用是 IPTV：服务提供商将电视频道（多播组）发送到路由器的 WAN 接口，LAN 上的机顶盒加入其要观看的频道。当服务提供商在 VLAN 中发送 IPTV 时，上游接口是 VLAN 接口。要将 LAN 上的流限制到有接收者的网桥端口，还需在网桥上启用 [IGMP snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)。
+典型应用是 IPTV：服务提供商将电视频道（多播组）发送到路由器的 WAN 接口，LAN 上的机顶盒加入其要观看的频道。当服务提供商在 VLAN 中发送 IPTV 时，上游接口是 VLAN 接口。要将 LAN 上的流限制到有接收者的网桥端口，还需在网桥上启用 [IGMP snooping](../../../bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md)。
 
-与 [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) 相比，IGMP Proxy 的配置更简单：无需多播路由协议，也无需汇聚点。它不适用于复杂的多播路由：它只有一个上游接口，且不会检测或避免路由环路，因此拓扑必须为树形。IGMP Proxy 仅处理 IPv4。对于 IPv6 多播，请使用 PIM-SM。
+与 [PIM-SM](./pim-sm.md) 相比，IGMP Proxy 的配置更简单：无需多播路由协议，也无需汇聚点。它不适用于复杂的多播路由：它只有一个上游接口，且不会检测或避免路由环路，因此拓扑必须为树形。IGMP Proxy 仅处理 IPv4。对于 IPv6 多播，请使用 PIM-SM。
 
 IGMP Proxy 是 RouterOS 主软件包的一部分。
 
@@ -62,7 +58,7 @@ Columns: INTERFACE, UPSTREAM, THRESHOLD, ROBUSTNESS, QUERY-INTERVAL,
 1 bridge     no                1           2  2m5s            10s  1s
 ```
 
-机顶盒自行加入频道。若没有机顶盒，可使用 LAN 中的 RouterOS 设备作为接收端进行测试：通过[组管理协议](/docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol)加入组，并添加一条 Mangle 规则，用于统计到达该组的数据包：
+机顶盒自行加入频道。若没有机顶盒，可使用 LAN 中的 RouterOS 设备作为接收端进行测试：通过[组管理协议](./group-management-protocol.md)加入组，并添加一条 Mangle 规则，用于统计到达该组的数据包：
 
 ```ros
 /ip/address
@@ -149,7 +145,7 @@ Flags: A - ACTIVE; D - DYNAMIC
       bytes=168 packets=3 wrong-packets=0
 ```
 
-还可以在 [`/routing/igmp-proxy/mfc`](/docs/cli-reference/routing/igmp-proxy/mfc) 中为源和组添加静态转发条目。
+还可以在 [`/routing/igmp-proxy/mfc`](../../../cli-reference/routing/igmp-proxy/mfc.md) 中为源和组添加静态转发条目。
 
 ## 当防火墙丢弃 IGMP 或流时 {#when-the-firewall-drops-igmp-or-the-streams}
 
@@ -214,8 +210,8 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 - 仅一个上游接口：第二个带 `upstream=yes` 的接口会被拒绝，并返回 `failure: only one upstream interface allowed`。
 - 上游接口上的 IGMP 版本：路由器发送 IGMPv3 成员报告。收到 IGMPv1 或 IGMPv2 查询时，回退到相应版本。如果在旧版本查询器存在超时时间内未收到 IGMPv1 或 IGMPv2 查询，则恢复为 IGMPv3。
 - 下游接口上的 IGMP 版本：路由器发送 IGMPv2 查询。支持 IGMPv3 的接收方以 IGMPv2 报告应答。IGMPv2 报告不包含源地址，因此位于 IGMP Proxy 之后的接收方无法请求来自特定源的组播组。
-- 查询计时器：下游接口使用 [`/routing/igmp-proxy`](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy) 的 `robustness`、`query-interval`、`query-response-interval` 和 `last-member-query-interval` 值，除非接口设置了自己的值。
+- 查询计时器：下游接口使用 [`/routing/igmp-proxy`](./igmp-proxy.md) 的 `robustness`、`query-interval`、`query-response-interval` 和 `last-member-query-interval` 值，除非接口设置了自己的值。
 - 当最后一个接收方离开组播组，或某个下游接口被禁用时，路由器会在上游接口上发送针对该组的离开报告。
 - 日志：IGMP Proxy 在 `igmp-proxy` 主题下记录日志。调试消息会显示其接收和发送的每个报告和查询，以及 MFC 的每次变更。
 
-有关所有属性，请参阅 CLI 参考中的 [`/routing/igmp-proxy`](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy)、[`/routing/igmp-proxy/interface`](/docs/cli-reference/routing/igmp-proxy/interface) 和 [`/routing/igmp-proxy/mfc`](/docs/cli-reference/routing/igmp-proxy/mfc)。
+有关所有属性，请参阅 CLI 参考中的 [`/routing/igmp-proxy`](./igmp-proxy.md)、[`/routing/igmp-proxy/interface`](../../../cli-reference/routing/igmp-proxy/interface.md) 和 [`/routing/igmp-proxy/mfc`](../../../cli-reference/routing/igmp-proxy/mfc.md)。

@@ -6,11 +6,7 @@ description: "RouterOS 中的 WAN 故障转移：当第一条互联网链路发�
 tags:
   - 'failover'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "故障转移（WAN 备份）"
 ---
 
@@ -52,7 +48,7 @@ add distance=1 gateway=10.111.0.1 check-gateway=ping
 add distance=2 gateway=10.112.0.1 check-gateway=ping
 ```
 
-使用 `check-gateway=ping` 时，路由器会 Ping 该路由的网关。当网关不应答时，该路由变为非活动状态，由下一 distance 的路由接管。当网关再次应答时，第一条路由重新变为活动状态。[路由决策](/docs/user-guides/routing-and-networking-protocols/routing-decision)介绍了检查的计时机制。
+使用 `check-gateway=ping` 时，路由器会 Ping 该路由的网关。当网关不应答时，该路由变为非活动状态，由下一 distance 的路由接管。当网关再次应答时，第一条路由重新变为活动状态。[路由决策](../../user-guides/routing-and-networking-protocols/routing-decision.md)介绍了检查的计时机制。
 
 在 `/ip/route/print` 中，ISP1 的路由带有标志 `A`（活动）。当 ISP1 的网关停止应答后，该路由获得标志 `I`（非活动），ISP2 的路由变为活动状态。路由器每 10 秒 Ping 一次网关，并且需要连续三次检查失败，因此在默认计时下这大约需要 20 秒。
 
@@ -86,7 +82,7 @@ add distance=2 gateway=8.8.4.4 target-scope=11 check-gateway=ping
 
 这些是递归路由：默认路由的网关不是直连的，路由器通过另一条路由找到到达该网关的路径。`scope` 和 `target-scope` 决定哪些路由可用于此：路由通过其 `scope` 不大于该路由 `target-scope` 的路由来解析其网关。主机路由的 `scope=10`，默认路由的 `target-scope=11`。
 
-`scope=10` 起了作用。静态路由的默认 `scope` 为 30，而保留默认值的主机路由无法解析 `target-scope=11` 的路由的网关：这样默认路由就没有有效的下一跳，会保持非活动状态。[路由决策](/docs/user-guides/routing-and-networking-protocols/routing-decision)列出了 connected、IGP、静态和 BGP 路由的默认 `scope` 与 `target-scope`。
+`scope=10` 起了作用。静态路由的默认 `scope` 为 30，而保留默认值的主机路由无法解析 `target-scope=11` 的路由的网关：这样默认路由就没有有效的下一跳，会保持非活动状态。[路由决策](../../user-guides/routing-and-networking-protocols/routing-decision.md)列出了 connected、IGP、静态和 BGP 路由的默认 `scope` 与 `target-scope`。
 
 detail 输出在 `immediate-gw` 中显示每条默认路由的实际下一跳：
 
@@ -134,11 +130,11 @@ add distance=2 gateway=208.67.220.220 target-scope=11 \
 
 路由变化时已打开的连接可能会中断。设备会重新打开该连接。新连接使用活动路由所对应的链路。
 
-如需同时使用两条链路，请参阅[按连接分类器](/docs/high-availability-solutions/load-balancing/per-connection-classifier)。
+如需同时使用两条链路，请参阅[按连接分类器](./per-connection-classifier.md)。
 
 ## 阅读更多 {#read-more}
 
-- [`/ip/route`](/docs/cli-reference/ip/route)
-- [Routing decision](/docs/user-guides/routing-and-networking-protocols/routing-decision)
-- [Load Balancing](/docs/high-availability-solutions/load-balancing)
-- [Per connection classifier](/docs/high-availability-solutions/load-balancing/per-connection-classifier)
+- [`/ip/route`](../../cli-reference/ip/route.md)
+- [路由决策](../../user-guides/routing-and-networking-protocols/routing-decision.md)
+- [负载均衡](../load-balancing.md)
+- [每连接分类器](./per-connection-classifier.md)

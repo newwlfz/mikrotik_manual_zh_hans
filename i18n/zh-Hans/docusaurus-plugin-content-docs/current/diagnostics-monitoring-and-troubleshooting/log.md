@@ -7,11 +7,7 @@ tags:
   - 'syslog'
   - 'system-management'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/log
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "日志"
 ---
 
@@ -76,7 +72,7 @@ RouterOS 将事件写入系统日志：登录和登录失败、配置更改及�
 /log/print where time>"2026-10-02 01:00:00" and time<"2026-10-02 06:00:00"
 ```
 
-上行链路中断通常会显示为 WAN 接口的 `interface,info ether1 link down` 和 `link up` 条目，以及 DHCP Client 或 PPP 条目。当上行链路保持连通，但运营商停止转发流量时，不会记录任何日志；请使用 [Netwatch](/docs/diagnostics-monitoring-and-troubleshooting/netwatch) 记录此类中断。默认缓冲区中 1000 条日志条目的时间跨度取决于路由器的日志量。如需保留更多日志，请将日志记录到磁盘或 syslog 服务器。
+上行链路中断通常会显示为 WAN 接口的 `interface,info ether1 link down` 和 `link up` 条目，以及 DHCP Client 或 PPP 条目。当上行链路保持连通，但运营商停止转发流量时，不会记录任何日志；请使用 [Netwatch](./netwatch.md) 记录此类中断。默认缓冲区中 1000 条日志条目的时间跨度取决于路由器的日志量。如需保留更多日志，请将日志记录到磁盘或 syslog 服务器。
 
 ### 查找配置更改者 {#find-out-who-changed-the-configuration}
 
@@ -89,7 +85,7 @@ RouterOS 将事件写入系统日志：登录和登录失败、配置更改及�
 
 ### 写入自定义日志条目 {#write-your-own-entries}
 
-脚本通过 `:log info`、`:log warning`、`:log error` 和 `:log debug` 向日志写入内容。在命令行中，`/log/info`、`/log/warning`、`/log/error` 和 `/log/debug` 执行相同操作。这些条目的主题为 `script,info`、`script,warning` 等。详情请参阅 [脚本编写](/docs/developer-guides/scripting)。
+脚本通过 `:log info`、`:log warning`、`:log error` 和 `:log debug` 向日志写入内容。在命令行中，`/log/info`、`/log/warning`、`/log/error` 和 `/log/debug` 执行相同操作。这些条目的主题为 `script,info`、`script,warning` 等。详情请参阅 [脚本编写](../developer-guides/scripting.md)。
 
 ## 为单个功能记录 debug 日志 {#log-debug-messages-for-one-feature}
 
@@ -184,11 +180,11 @@ Columns: NAME, TYPE, SIZE, LAST-MODIFIED
 - `syslog` - BSD syslog（RFC 3164），即大多数 syslog 服务器通过 UDP 期望的格式：在消息前添加优先级、时间和路由器的标识（`/system/identity`）。设施为 `daemon`，严重程度根据主题确定；设置 `syslog-facility` 和 `syslog-severity` 可更改这两项。主题不会发送；设置 `add-topics-string=yes` 可将主题添加到消息前，使服务器能够区分例如 DHCP 条目与防火墙条目。不支持 RFC 5424。
 - `cef` - Common Event Format，适用于安全信息和事件管理（SIEM）系统：登录条目和防火墙条目的附加字段（用户、服务、地址、接口）将转换为 CEF 字段。
 
-BSD 时间不包含年份和时区，因此服务器使用自身的时间。路由器和服务器位于不同时区时，设置 `syslog-time-format=iso8601`（`cef` 也使用该格式），并使用 [NTP](/docs/system-information-and-utilities/ntp) 保持路由器时钟准确。
+BSD 时间不包含年份和时区，因此服务器使用自身的时间。路由器和服务器位于不同时区时，设置 `syslog-time-format=iso8601`（`cef` 也使用该格式），并使用 [NTP](../system-information-and-utilities/ntp.md) 保持路由器时钟准确。
 
 通过 UDP 传输时，服务器不可达期间的条目将丢失。使用 `remote-protocol=tcp` 或 `tls` 时，连接中断期间，路由器会在内存中保留所有远程操作合计最多 1000 条条目，连接恢复后发送这些条目；缓冲区满时，将丢弃更新的条目，重启后缓冲区内容将丢失。在 TCP 和 TLS 上使用 `remote-log-format=cef`：CEF 条目以分隔符（`cef-event-delimiter`）结尾，而 `default` 和 `syslog` 条目在数据流中连续出现且没有分隔符，因此大多数服务器无法判断一条条目的结束位置。
 
-使用 `src-address` 选择源地址，在服务器通过 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 可达时使用 `vrf`。
+使用 `src-address` 选择源地址，在服务器通过 [VRF](../user-guides/routing-and-networking-protocols/vrf.md) 可达时使用 `vrf`。
 
 以下指南介绍如何配置 Elasticsearch 以接收和分析 RouterOS 日志：
 
@@ -218,7 +214,7 @@ BSD 时间不包含年份和时区，因此服务器使用自身的时间。路�
 
 ## 电子邮件日志消息 {#email-log-messages}
 
-`email` 目标会为每条记录发送一封电子邮件，将主题和消息分别用作邮件主题和正文。该目标使用 `/tool/e-mail` 的服务器、端口、TLS 模式和发件人，因此先配置这些设置（请参阅 [电子邮件](/docs/system-information-and-utilities/e-mail)）。例如，如需为每条严重记录发送电子邮件（例如登录失败、Watchdog 重启或时钟校正）：
+`email` 目标会为每条记录发送一封电子邮件，将主题和消息分别用作邮件主题和正文。该目标使用 `/tool/e-mail` 的服务器、端口、TLS 模式和发件人，因此先配置这些设置（请参阅 [电子邮件](../system-information-and-utilities/e-mail.md)）。例如，如需为每条严重记录发送电子邮件（例如登录失败、Watchdog 重启或时钟校正）：
 
 ```ros
 /system/logging/action/add name=mail target=email \
@@ -232,7 +228,7 @@ BSD 时间不包含年份和时区，因此服务器使用自身的时间。路�
 /system/logging/add topics=critical regex="^login failure" action=mail
 ```
 
-`email-cc` 添加更多收件人。每封发送的电子邮件均记录为 `e-mail,info sent <topics message> to: <address>`。谨慎选择主题：每条记录都会发送一封电子邮件，因此密码猜测攻击可能发送数百封电子邮件。使用防火墙阻止此类攻击（请参阅 [SSH 暴力破解防护](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention)）。
+`email-cc` 添加更多收件人。每封发送的电子邮件均记录为 `e-mail,info sent <topics message> to: <address>`。谨慎选择主题：每条记录都会发送一封电子邮件，因此密码猜测攻击可能发送数百封电子邮件。使用防火墙阻止此类攻击（请参阅 [SSH 暴力破解防护](../firewall-and-quality-of-service/user-guides/bruteforce-prevention.md)）。
 
 ## 根据日志消息运行脚本 {#run-a-script-on-a-log-message}
 
@@ -256,7 +252,7 @@ BSD 时间不包含年份和时区，因此服务器使用自身的时间。路�
     action=loginfailure
 ```
 
-规则的 `regex` 将脚本限定为仅处理如下条目：`login failure for user admin from 192.168.88.17 via ssh`。消息中的用户名来自客户端，可能包含空格和单词 `from`，因此脚本会取最后一个 ` from ` 之后的地址，该地址由路由器写入。该列表本身不起任何作用：将其用于防火墙规则（参阅 [地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)），并将自身的管理地址排除在外，以免输错密码导致无法登录。
+规则的 `regex` 将脚本限定为仅处理如下条目：`login failure for user admin from 192.168.88.17 via ssh`。消息中的用户名来自客户端，可能包含空格和单词 `from`，因此脚本会取最后一个 ` from ` 之后的地址，该地址由路由器写入。该列表本身不起任何作用：将其用于防火墙规则（参阅 [地址列表](../firewall-and-quality-of-service/firewall/address-lists.md)），并将自身的管理地址排除在外，以免输错密码导致无法登录。
 
 ## 规则如何匹配条目 {#how-rules-match-entries}
 
@@ -426,4 +422,4 @@ Nov 18 10:43:49 MikroTik CEF:0|MikroTik|CHR QEMU Standard PC (i440FX + PIIX, 199
 
 每个文件的每一行均以其自身格式的日期 `Oct/02/2026 16:49:36` 开头，后接主题和消息。`/system/logging/action/clear` 仅清空内存操作；在磁盘操作上执行时失败，并返回 `cleanup not supported on this target`。
 
-所有参数请参阅 [`/system/logging`](/docs/cli-reference/system/logging) 和 [`/system/logging/action`](/docs/cli-reference/system/logging/action) CLI 参考，日志条目请参阅 [`/log`](/docs/diagnostics-monitoring-and-troubleshooting/log)。
+所有参数请参阅 [`/system/logging`](../cli-reference/system/logging.md) 和 [`/system/logging/action`](../cli-reference/system/logging/action.md) CLI 参考，日志条目请参阅 [`/log`](./log.md)。

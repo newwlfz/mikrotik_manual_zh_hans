@@ -7,11 +7,7 @@ tags:
   - 'lora'
   - 'winbox'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/step-by-step-installation
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "分步安装"
 ---
 
@@ -68,4 +64,4 @@ sidebar_label: "分步安装"
 转到 Traffic 选项卡，监控周围节点发送的请求：
 ![WinBox LoRa Traffic 选项卡，列出周围节点发送的 join-request 数据包](/img/399073389e674daf.webp)
 
-以上是 LoRa mini-PCIe 卡的基本安装和配置。如需其他设置，请参阅：[General Properties](/docs/internet-of-things/lora/general-properties)
+以上是 LoRa mini-PCIe 卡的基本安装和配置。如需其他设置，请参阅：[常规属性](../general-properties.md)

@@ -8,13 +8,10 @@ tags:
   - 'aaa'
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
-RouterOS 的所有 PPP 服务器（[PPPoE](/docs/virtual-private-networks/pppoe)、[L2TP](/docs/virtual-private-networks/l2tp)、[SSTP](/docs/virtual-private-networks/sstp)、[OpenVPN](/docs/virtual-private-networks/openvpn)、[PPTP](/docs/virtual-private-networks/pptp)）共用一个用户数据库：
+RouterOS 的所有 PPP 服务器（[PPPoE](../virtual-private-networks/pppoe.md)、[L2TP](../virtual-private-networks/l2tp.md)、[SSTP](../virtual-private-networks/sstp.md)、[OpenVPN](../virtual-private-networks/openvpn.md)、[PPTP](../virtual-private-networks/pptp.md)）共用一个用户数据库：
 
 - `/ppp/secret` 包含用户：名称、密码以及单个用户的设置。
 - `/ppp/profile` 包含配置文件：多个用户共享的设置，例如地址、DNS 服务器、速率限制和防火墙链。
@@ -51,7 +48,7 @@ RouterOS 的所有 PPP 服务器（[PPPoE](/docs/virtual-private-networks/pppoe)
     place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
 
-[L2TP](/docs/virtual-private-networks/l2tp) 介绍了服务器以及与之配合使用的 IPsec。
+[L2TP](../virtual-private-networks/l2tp.md) 介绍了服务器以及与之配合使用的 IPsec。
 
 配置文件中的 `dns-server` 会在链路建立时向客户端提供一个或两个 DNS 服务器（RFC 1877 的 IPCP DNS 选项）。客户端只有在请求时才会使用它们：RouterOS PPP 客户端可通过 `use-peer-dns=yes` 请求。当该地址为路由器自身时，路由器必须应答 DNS 请求（在 `/ip/dns` 中设置 `allow-remote-requests=yes`），并且其防火墙必须接受来自 PPP 用户的这类请求。
 
@@ -116,7 +113,7 @@ Flags: D - DYNAMIC
     dropped=3219/2273 total-dropped=0
 ```
 
-默认配置中包含一条 FastTrack 规则，而简单队列不会限制经 FastTrack 处理的连接。有关如何让简单队列与其配合工作，请参阅[简单队列](/docs/firewall-and-quality-of-service/queues/simple-queue)。
+默认配置中包含一条 FastTrack 规则，而简单队列不会限制经 FastTrack 处理的连接。有关如何让简单队列与其配合工作，请参阅[简单队列](../firewall-and-quality-of-service/queues/simple-queue.md)。
 
 该值还可设置突发量、优先级和保证速率；[RADIUS](./radius.md) 页面介绍了格式。`parent-queue` 使用户队列成为现有简单队列的子队列，`queue-type` 设置上传和下载的队列类型，`insert-queue-before` 设置队列在列表中的位置。
 
@@ -152,7 +149,7 @@ Flags: D - DYNAMIC
 
 ## 将用户地址放入地址列表 {#put-the-addresses-of-users-in-an-address-list}
 
-使用 `address-list` 时，路由器会将该配置文件中每个已连接用户的地址添加到防火墙[地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)。随后，防火墙规则可匹配该配置文件的所有用户：
+使用 `address-list` 时，路由器会将该配置文件中每个已连接用户的地址添加到防火墙[地址列表](../firewall-and-quality-of-service/firewall/address-lists.md)。随后，防火墙规则可匹配该配置文件的所有用户：
 
 ```ros
 /ppp/profile/set vpn address-list=vpn-users
@@ -251,7 +248,7 @@ Columns: ADDRESS, DUID, SERVER, STATUS
 0 D 2001:db8:20::/56  0x0003000102ffe1f54851  <l2tp-alice>  bound
 ```
 
-在 secret 中，`remote-ipv6-prefix` 可为单个用户提供固定前缀。[PPP 上的 IPv6 PD](/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp) 提供了完整示例。
+在 secret 中，`remote-ipv6-prefix` 可为单个用户提供固定前缀。[PPP 上的 IPv6 PD](../virtual-private-networks/pppoe/ipv6-pd-over-ppp.md) 提供了完整示例。
 
 ## 限制用户的连接来源 {#restrict-where-a-user-connects-from}
 
@@ -295,8 +292,8 @@ RADIUS 服务器的 Framed-MTU 属性不会生效：PPP 在认证之前就已通
 
 ## 阅读更多 {#read-more}
 
-- [`/ppp/profile`](/docs/cli-reference/ppp/profile), [`/ppp/secret`](/docs/cli-reference/ppp/secret), [`/ppp/active`](/docs/cli-reference/ppp/active), [`/ppp/aaa`](/docs/cli-reference/ppp/aaa), [`/ppp/l2tp-secret`](/docs/cli-reference/ppp/l2tp-secret)
+- [`/ppp/profile`](../cli-reference/ppp/profile.md), [`/ppp/secret`](../cli-reference/ppp/secret.md), [`/ppp/active`](../cli-reference/ppp/active.md), [`/ppp/aaa`](../cli-reference/ppp/aaa.md), [`/ppp/l2tp-secret`](../cli-reference/ppp/l2tp-secret.md)
 - [RADIUS](./radius.md)
-- [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue)
-- [PPPoE](/docs/virtual-private-networks/pppoe)
-- [L2TP](/docs/virtual-private-networks/l2tp)
+- [简单队列](../firewall-and-quality-of-service/queues/simple-queue.md)
+- [PPPoE](../virtual-private-networks/pppoe.md)
+- [L2TP](../virtual-private-networks/l2tp.md)

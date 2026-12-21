@@ -4,11 +4,7 @@ sidebar_position: 20
 title: "RouterOS 降级"
 description: "了解如何将 RouterOS 降级到先前的版本，包括降级前检查、架构验证以及分步操作说明。"
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/downgrading-routeros
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "RouterOS 降级"
 ---
 
@@ -42,11 +38,11 @@ sidebar_label: "RouterOS 降级"
 尝试安装低于 `minimum-version` 的版本可能导致严重的系统不稳定，甚至使设备无法启动。
 :::
 
-RouterOS 还会拒绝版本不在 Device-mode `allowed-versions` 列表中的软件包。在 `/system/device-mode/print` 中检查该列表；目标版本不在其中时会失败并提示 `will not install package ... not allowed by device-mode`。在 [Device mode](/docs/system-information-and-utilities/device-mode) 中启用 `install-any-version` 可允许安装此类目标版本。
+RouterOS 还会拒绝版本不在 Device-mode `allowed-versions` 列表中的软件包。在 `/system/device-mode/print` 中检查该列表；目标版本不在其中时会失败并提示 `will not install package ... not allowed by device-mode`。在 [设备模式](../system-information-and-utilities/device-mode.md) 中启用 `install-any-version` 可允许安装此类目标版本。
 
 ## 开始之前 {#before-you-start}
 
-- **备份所有内容。** 配置语法在不同主版本之间会发生变化。直接降级可能损坏设置。操作前请生成 [二进制备份（`.backup`）](/docs/getting-started/configuration-management/backup) 和 [导出文件（`.rsc`）](/docs/getting-started/configuration-management#export-the-configuration)。
+- **备份所有内容。** 配置语法在不同主版本之间会发生变化。直接降级可能损坏设置。操作前请生成 [二进制备份（`.backup`）](../getting-started/configuration-management/backup.md) 和 [导出文件（`.rsc`）](../getting-started/configuration-management.md#export-the-configuration)。
 - **安全与稳定性。** 请注意，回退到旧版本会使路由器面临旧版软件缺陷和已修复的安全漏洞。
 
 ## 降级步骤 {#downgrade-procedure}

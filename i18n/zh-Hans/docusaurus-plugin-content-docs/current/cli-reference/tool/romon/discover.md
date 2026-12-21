@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/romon/discover"
 sidebar_position: 1
 title: "discover"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/romon/discover
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:22:55.830Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## tool/romon/discover
 **类型：** 命令
 
-发现可通过 [RoMON](/docs/management-tools) 覆盖网络访问的路由器。表格会持续刷新（按 `q` 停止）；`duration` 会在指定时间后停止。
+发现可通过 [RoMON](../../../management-tools.md) 覆盖网络访问的路由器。表格会持续刷新（按 `q` 停止）；`duration` 会在指定时间后停止。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="active">active</ArgTableRow>

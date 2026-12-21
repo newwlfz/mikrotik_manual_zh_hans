@@ -7,11 +7,7 @@ tags:
   - 'upgrade'
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "安装和升级"
 ---
 
@@ -19,11 +15,11 @@ sidebar_label: "安装和升级"
 
 | 任务 | 页面 | 菜单 |
 | :-- | :-- | :-- |
-| 在 MikroTik 设备上重新安装 RouterOS，或恢复无法启动的设备 | [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) | `/tool/netinstall` |
-| 在 x86 计算机上安装 RouterOS | [x86 安装](/docs/getting-started/installation-and-upgrade/install/x86-installation) | |
-| 以虚拟机或云实例方式运行 RouterOS | [CHR：安装](/docs/getting-started/installation-and-upgrade/install/chr-installation) | |
-| 安装、禁用、卸载或降级软件包 | [软件包](/docs/getting-started/installation-and-upgrade/packages) | `/system/package` |
-| 从路由器或软件包文件升级 RouterOS | [升级](/docs/getting-started/installation-and-upgrade/upgrade) | `/system/package/update` |
-| 升级引导加载程序，使用复位按钮或串行控制台 | [RouterBOOT](/docs/getting-started/installation-and-upgrade/routerboot) | `/system/routerboard` |
+| 在 MikroTik 设备上重新安装 RouterOS，或恢复无法启动的设备 | [Netinstall](./installation-and-upgrade/netinstall.md) | `/tool/netinstall` |
+| 在 x86 计算机上安装 RouterOS | [x86 安装](./installation-and-upgrade/install/x86-installation.md) | |
+| 以虚拟机或云实例方式运行 RouterOS | [CHR：安装](./installation-and-upgrade/install/chr-installation.md) | |
+| 安装、禁用、卸载或降级软件包 | [软件包](./installation-and-upgrade/packages.md) | `/system/package` |
+| 从路由器或软件包文件升级 RouterOS | [升级](./installation-and-upgrade/upgrade.md) | `/system/package/update` |
+| 升级引导加载程序，使用复位按钮或串行控制台 | [RouterBOOT](./installation-and-upgrade/routerboot.md) | `/system/routerboard` |
 
 <DocCardList />

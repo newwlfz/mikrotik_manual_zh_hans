@@ -8,11 +8,7 @@ tags:
   - 'chr'
   - 'kvm'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/proxmox
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "CHR：Proxmox VE 安装"
 ---
 
@@ -23,7 +19,7 @@ Proxmox VE 使用 KVM/QEMU 运行虚拟机。CHR 从原始磁盘镜像运行，�
 ### 步骤 1：创建虚拟机 {#step-1-create-a-virtual-machine}
 
 - 在 Proxmox VE Web 界面中创建新的虚拟机。
-- 为其分配所需的 CPU、内存和网络接口（系统要求见 [CHR: Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation)）。
+- 为其分配所需的 CPU、内存和网络接口（系统要求见 [CHR：安装](../chr-installation.md)）。
 - 不要安装操作系统。手动附加 CHR 磁盘。
 
 ### 步骤 2：下载并解压 CHR 镜像 {#step-2-download-and-extract-the-chr-image}
@@ -132,4 +128,4 @@ sed -i -e 's/\r$//' *.sh
 优先使用 VirtIO 网络适配器。
 
 如果 IPv6 无法通过主机的 Linux 网桥正常工作，请参阅
-[CHR：故障排查](/docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting)。
+[CHR：故障排查](./troubleshooting.md)。

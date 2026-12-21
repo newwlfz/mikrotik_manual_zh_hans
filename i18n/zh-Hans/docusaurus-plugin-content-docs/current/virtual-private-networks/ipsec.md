@@ -7,11 +7,10 @@ tags:
   - 'ike'
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T10:01:56.280Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 Internet Protocol Security（IPsec）是互联网工程任务组（IETF）的一套协议，用于在互联网等不受信任的网络上保护 IP 数据包。它对两台路由器之间，或路由器与远程设备之间的流量进行加密和认证，并可与大多数厂商的设备配合使用。
@@ -26,15 +25,15 @@ Internet Protocol Security（IPsec）是互联网工程任务组（IETF）的一
 
 | 您想要 | 请参阅 |
 | :-- | :-- |
-| 连接两个办公室的网络 | [站点到站点隧道](/docs/virtual-private-networks/ipsec/site-to-site) |
-| 在隧道上运行动态路由，或将流量路由到隧道中 | [使用 XFRM 的基于路由的 IPsec](/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm) |
-| 让远程计算机和手机使用证书连接 | [使用证书的 Road warrior](/docs/virtual-private-networks/ipsec/road-warrior-ikev2-certificates) |
-| 让远程用户使用用户名和密码连接 | [使用 EAP 和 User Manager 的 Road warrior](/docs/virtual-private-networks/ipsec/road-warrior-ikev2-eap) |
-| 使用共享密钥保护 L2TP、GRE、IPIP 或 EoIP 隧道 | 隧道的 `ipsec-secret`：请参阅 [L2TP](/docs/virtual-private-networks/l2tp)、[GRE](/docs/virtual-private-networks/gre)、[IPIP](/docs/virtual-private-networks/ipip)、[EoIP](/docs/virtual-private-networks/eoip) |
-| 仅允许加密流量，或使用特定的 WAN 地址 | [IPsec 的防火墙和路由](/docs/virtual-private-networks/ipsec/firewall-and-routing) |
-| 排查隧道无法工作的原因 | [故障排除](/docs/virtual-private-networks/ipsec/troubleshooting) |
-| 连接到 NordVPN | [NordVPN 与 RouterOS 之间的 IKEv2 EAP](/docs/virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros) |
-| 使用量子密钥分发添加抗量子预共享密钥（PPK） | [RouterOS IPsec 中的 QKD 集成](/docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk) |
+| 连接两个办公室的网络 | [站点到站点隧道](./ipsec/site-to-site.md) |
+| 在隧道上运行动态路由，或将流量路由到隧道中 | [使用 XFRM 的基于路由的 IPsec](./ipsec/route-based-ipsec-xfrm.md) |
+| 让远程计算机和手机使用证书连接 | [使用证书的 Road warrior](./ipsec/road-warrior-ikev2-certificates.md) |
+| 让远程用户使用用户名和密码连接 | [使用 EAP 和 User Manager 的 Road warrior](./ipsec/road-warrior-ikev2-eap.md) |
+| 使用共享密钥保护 L2TP、GRE、IPIP 或 EoIP 隧道 | 隧道的 `ipsec-secret`：请参阅 [L2TP](./l2tp.md)、[GRE](./gre.md)、[IPIP](./ipip.md)、[EoIP](./eoip.md) |
+| 仅允许加密流量，或使用特定的 WAN 地址 | [IPsec 的防火墙和路由](./ipsec/firewall-and-routing.md) |
+| 排查隧道无法工作的原因 | [故障排除](./ipsec/troubleshooting.md) |
+| 连接到 NordVPN | [NordVPN 与 RouterOS 之间的 IKEv2 EAP](./ipsec/ikev2-eap-between-nordvpn-and-routeros.md) |
+| 使用量子密钥分发添加抗量子预共享密钥（PPK） | [RouterOS IPsec 中的 QKD 集成](./ipsec/qkd-integration-in-routeros-ipsec-ppk.md) |
 
 ## 配置菜单 {#the-configuration-menus}
 
@@ -42,15 +41,15 @@ RouterOS 中的 IPsec 连接由 `/ip/ipsec` 下的若干条目组成：
 
 | 菜单 | 内容 |
 | :-- | :-- |
-| [`profile`](/docs/cli-reference/ip/ipsec/profile) | IKE 连接（阶段 1）的算法和计时器。 |
-| [`proposal`](/docs/cli-reference/ip/ipsec/proposal) | 加密流量的算法和生存时间（阶段 2）。 |
-| [`peer`](/docs/cli-reference/ip/ipsec/peer) | 对端：其地址、IKE 版本（`exchange-mode`）和 profile。`passive=yes` 的 peer 等待连接。 |
-| [`identity`](/docs/cli-reference/ip/ipsec/identity) | 双方相互认证的方式：预共享密钥、证书或 EAP。它还为 peer 选择 mode config 和策略组。 |
-| [`policy`](/docs/cli-reference/ip/ipsec/policy) | 加密哪些流量：源地址、目标地址以及 peer。`template=yes` 的 policy 是动态生成的策略的模式。 |
-| [`policy/group`](/docs/cli-reference/ip/ipsec/policy/group) | 将策略模板与 identity 关联起来的名称。 |
-| [`mode-config`](/docs/cli-reference/ip/ipsec/mode-config) | 服务器提供给远程客户端的地址、DNS 服务器和网络，或客户端请求的地址、DNS 服务器和网络。 |
-| [`active-peers`](/docs/cli-reference/ip/ipsec/active-peers) | 当前存在的 IKE 连接。 |
-| [`installed-sa`](/docs/cli-reference/ip/ipsec/installed-sa) | 当前用于加密流量的安全关联（SA）。 |
+| [`profile`](../cli-reference/ip/ipsec/profile.md) | IKE 连接（阶段 1）的算法和计时器。 |
+| [`proposal`](../cli-reference/ip/ipsec/proposal.md) | 加密流量的算法和生存时间（阶段 2）。 |
+| [`peer`](../cli-reference/ip/ipsec/peer.md) | 对端：其地址、IKE 版本（`exchange-mode`）和 profile。`passive=yes` 的 peer 等待连接。 |
+| [`identity`](../cli-reference/ip/ipsec/identity.md) | 双方相互认证的方式：预共享密钥、证书或 EAP。它还为 peer 选择 mode config 和策略组。 |
+| [`policy`](../cli-reference/ip/ipsec/policy.md) | 加密哪些流量：源地址、目标地址以及 peer。`template=yes` 的 policy 是动态生成的策略的模式。 |
+| [`policy/group`](../cli-reference/ip/ipsec/policy/group.md) | 将策略模板与 identity 关联起来的名称。 |
+| [`mode-config`](../cli-reference/ip/ipsec/mode-config.md) | 服务器提供给远程客户端的地址、DNS 服务器和网络，或客户端请求的地址、DNS 服务器和网络。 |
+| [`active-peers`](../cli-reference/ip/ipsec/active-peers.md) | 当前存在的 IKE 连接。 |
+| [`installed-sa`](../cli-reference/ip/ipsec/installed-sa.md) | 当前用于加密流量的安全关联（SA）。 |
 
 安装后，profile、proposal 和 policy template 的 `default` 条目即存在。示例会添加各自的条目，因此针对某条连接的更改不会影响另一条。
 
@@ -100,17 +99,17 @@ Diffie-Hellman（DH）密钥交换使双方在没有共享密钥的情况下也�
 
 | Diffie-Hellman 组 | 名称 | 参考 |
 | :-- | :-- | :-- |
-| Group 1 | 768-bit MODP group | RFC 2409 |
-| Group 2 | 1024-bit MODP group | RFC 2409 |
-| Group 5 | 1536-bit MODP group | RFC 3526 |
-| Group 14 | 2048-bit MODP group | RFC 3526 |
-| Group 15 | 3072-bit MODP group | RFC 3526 |
-| Group 16 | 4096-bit MODP group | RFC 3526 |
-| Group 17 | 6144-bit MODP group | RFC 3526 |
-| Group 18 | 8192-bit MODP group | RFC 3526 |
-| Group 19 | 256-bit random ECP group | RFC 5903 |
-| Group 20 | 384-bit random ECP group | RFC 5903 |
-| Group 21 | 521-bit random ECP group | RFC 5903 |
+| 组 1 | 768 位 MODP 组 | RFC 2409 |
+| 组 2 | 1024 位 MODP 组 | RFC 2409 |
+| 组 5 | 1536 位 MODP 组 | RFC 3526 |
+| 组 14 | 2048 位 MODP 组 | RFC 3526 |
+| 组 15 | 3072 位 MODP 组 | RFC 3526 |
+| 组 16 | 4096 位 MODP 组 | RFC 3526 |
+| 组 17 | 6144 位 MODP 组 | RFC 3526 |
+| 组 18 | 8192 位 MODP 组 | RFC 3526 |
+| 组 19 | 256 位随机 ECP 组 | RFC 5903 |
+| 组 20 | 384 位随机 ECP 组 | RFC 5903 |
+| 组 21 | 521 位随机 ECP 组 | RFC 5903 |
 
 该配置文件也接受 `x25519`。[IANA 注册表](https://www.iana.org/assignments/ipsec-registry/ipsec-registry.xhtml)提供了有关这些标准的更多信息。
 
@@ -125,7 +124,7 @@ Diffie-Hellman（DH）密钥交换使双方在没有共享密钥的情况下也�
 
 ### EAP 认证方法 {#eap-authentication-methods}
 
-| Outer Auth | Inner Auth |
+| 外部认证 | 内部认证 |
 | :-- | :-- |
 | EAP-GTC |  |
 | EAP-MD5 |  |

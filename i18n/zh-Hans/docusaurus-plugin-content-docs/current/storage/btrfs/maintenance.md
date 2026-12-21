@@ -8,11 +8,7 @@ tags:
   - 'raid'
   - 'maintenance'
 source: https://manual.mikrotik.com/docs/storage/btrfs/maintenance
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:45:35.955Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "Btrfs 维护"
 ---
 
@@ -20,7 +16,7 @@ sidebar_label: "Btrfs 维护"
 
 ## 定期清理 {#scrub-periodically}
 
-在 RAID 阵列中，数据存储在多个磁盘上，或者由多个磁盘保存用于重组数据的信息。在没有 RAID 的情况下，磁盘在极少数情况下可能会损坏数据中的几个字节，而你甚至可能不会察觉数据已经损坏。使用 RAID 阵列时，读取文件会将数据与其他副本进行比较（或在组装时校验），并在数据损坏时发出提醒。使用[常规 RAID](/docs/storage/btrfs/raid) 时，例如在 RAID1 配置中，RAID 阵列无法判断文件的哪个副本是正确的，只会告知你已检测到数据损坏。使用 Btrfs RAID 时，你不仅能检测到数据损坏，还能通过校验和判断文件的哪个副本是正确的，并自动恢复。
+在 RAID 阵列中，数据存储在多个磁盘上，或者由多个磁盘保存用于重组数据的信息。在没有 RAID 的情况下，磁盘在极少数情况下可能会损坏数据中的几个字节，而你甚至可能不会察觉数据已经损坏。使用 RAID 阵列时，读取文件会将数据与其他副本进行比较（或在组装时校验），并在数据损坏时发出提醒。使用[常规 RAID](./raid.md) 时，例如在 RAID1 配置中，RAID 阵列无法判断文件的哪个副本是正确的，只会告知你已检测到数据损坏。使用 Btrfs RAID 时，你不仅能检测到数据损坏，还能通过校验和判断文件的哪个副本是正确的，并自动恢复。
 
 scrub 是一种重新读取整个 RAID 阵列的过程，在 Btrfs RAID 中还会纠正数据损坏。尽管 Btrfs RAID 会在文件读取操作中纠正数据（例如，当你从 RouterOS 设备下载文件时），仍强烈**不**建议跳过 scrub。在极少数情况下，例如在 RAID1 配置中，两块磁盘的数据都可能已损坏，而 Btrfs RAID 可能无法恢复数据。为避免此类情况并保护重要数据，请考虑定期执行 scrub。
 
@@ -33,7 +29,7 @@ scrub 是一种重新读取整个 RAID 阵列的过程，在 Btrfs RAID 中还�
 
 - 摘要：用于检测并纠正数据损坏
 - 建议间隔：1 周
-- [完整示例](/docs/storage/btrfs/raid#monitor-the-array-with-the-braid-scripts)
+- [完整示例](./raid.md#monitor-the-array-with-the-braid-scripts)
 
 示例命令：
 
@@ -59,7 +55,7 @@ balance 的一个重要参数是 `data-usage`。该过滤器会阻止 balance �
 - 摘要：用于恢复可用空间并提升性能。
 - 建议间隔：每月两次。
 - 建议 `data-usage`：50。
-- [工作示例](/docs/storage/btrfs/raid#monitor-the-array-with-the-braid-scripts)。
+- [工作示例](./raid.md#monitor-the-array-with-the-braid-scripts)。
 
 示例命令：
 

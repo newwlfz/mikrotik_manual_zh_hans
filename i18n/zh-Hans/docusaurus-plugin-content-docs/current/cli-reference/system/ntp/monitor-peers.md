@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/ntp/monitor-peers"
 sidebar_position: 3
 title: "monitor-peers"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ntp/monitor-peers
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T21:22:48.478Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## system/ntp/monitor-peers
 **类型：** 命令
 
-持续显示客户端视角下的时间源，并在原地更新。启用 `use-local-clock` 时，也会包含本地参考时钟（127.127.1.0）。详见 [NTP](/docs/system-information-and-utilities) 指南。
+持续显示客户端视角下的时间源，并在原地更新。启用 `use-local-clock` 时，也会包含本地参考时钟（127.127.1.0）。详见 [NTP](../../../system-information-and-utilities.md) 指南。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="type" typ="string">Association type, for example `ucast-client` for a unicast server.</ArgTableRow>

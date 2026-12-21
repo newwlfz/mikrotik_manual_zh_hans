@@ -7,11 +7,7 @@ tags:
   - 'radius'
   - 'access-list'
 source: https://manual.mikrotik.com/docs/wireless/abgn/capsman
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "用于 wireless 软件包的 CAPsMAN"
 ---
 
@@ -20,7 +16,7 @@ sidebar_label: "用于 wireless 软件包的 CAPsMAN"
 CAPsMAN（Controlled Access Point system Manager，受控接入点系统管理器）可从一台路由器管理大量接入点。本节介绍 `wireless` 软件包的 CAPsMAN（`/caps-man`），适用于使用 `/interface/wireless` 的接入点：即运行 `wireless` 软件包的 802.11a/b/g/n/ac 接入点。`/system/package/print` 显示设备所安装的软件包。
 
 :::info
-使用 `wifi-qcom` 或 `wifi-qcom-ac` 软件包（`/interface/wifi`）的接入点使用另一套 CAPsMAN：请参阅 [WiFi CAPsMAN](/docs/wireless/abgn/capsman)。`wireless` CAP 只能连接到 `wireless` 软件包的 CAPsMAN，WiFi CAP 只能连接到 WiFi CAPsMAN。没有 Wi-Fi 射频的路由器可以同时安装这两个软件包，并同时运行两套 CAPsMAN。
+使用 `wifi-qcom` 或 `wifi-qcom-ac` 软件包（`/interface/wifi`）的接入点使用另一套 CAPsMAN：请参阅 [WiFi CAPsMAN](./capsman.md)。`wireless` CAP 只能连接到 `wireless` 软件包的 CAPsMAN，WiFi CAP 只能连接到 WiFi CAPsMAN。没有 Wi-Fi 射频的路由器可以同时安装这两个软件包，并同时运行两套 CAPsMAN。
 :::
 
 ## 各部分运行位置 {#what-runs-where}
@@ -36,4 +32,4 @@ CAPsMAN（Controlled Access Point system Manager，受控接入点系统管理�
 
 <DocCardList />
 
-`/caps-man` 所有菜单的设置均见 CLI reference：[`/caps-man/manager`](/docs/cli-reference/caps-man/manager) 以及其他 `/caps-man` 菜单。
+`/caps-man` 所有菜单的设置均见 CLI reference：[`/caps-man/manager`](../../cli-reference/caps-man/manager.md) 以及其他 `/caps-man` 菜单。

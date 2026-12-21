@@ -8,11 +8,7 @@ tags:
   - 'wireless'
   - 'monitoring'
 source: https://manual.mikrotik.com/docs/wireless/abgn/spectral-scan
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "频谱扫描"
 ---
 
@@ -67,17 +63,17 @@ Options:
 
 `show-interference=yes` 会添加一列，显示检测到的干扰源。已分类的干扰类型如下：
 
-- Bluetooth-headset
-- Bluetooth-stereo
-- cordless-phone
-- microwave-oven
+- 蓝牙耳机
+- 蓝牙立体声
+- 无绳电话
+- 微波炉
 - CWA
-- video-bridge
+- 视频桥接
 - wifi
 
 ## The Dude
 
-[The Dude](/docs/management-tools/dude) 可以显示任何配备受支持无线网卡的 RouterOS 设备的图形化频谱扫描。在 Dude 地图上选择该设备，右键单击它，然后选择 **Tools** > **Spectral Scan**。
+[The Dude](../../management-tools/dude.md) 可以显示任何配备受支持无线网卡的 RouterOS 设备的图形化频谱扫描。在 Dude 地图上选择该设备，右键单击它，然后选择 **Tools** > **Spectral Scan**。
 
 ![The Dude device context menu with Tools > Spectral Scan highlighted](/img/18dad4df3abf7fc5.webp)
 

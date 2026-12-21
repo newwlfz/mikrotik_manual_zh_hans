@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/filter/select-rule"
 sidebar_position: 8
 title: "select-rule"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/select-rule
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T16:16:28.598Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## routing/filter/select-rule
 **类型：** 目录
 
-选择规则决定 BGP 向对等体发送哪些候选路由。将 BGP 连接的选择链设置为 `output.filter-select`。若未设置选择链，BGP 会为每个前缀发送最优路由。请参阅[路由选择与过滤](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)。
+选择规则决定 BGP 向对等体发送哪些候选路由。将 BGP 连接的选择链设置为 `output.filter-select`。若未设置选择链，BGP 会为每个前缀发送最优路由。请参阅[路由选择与过滤](../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

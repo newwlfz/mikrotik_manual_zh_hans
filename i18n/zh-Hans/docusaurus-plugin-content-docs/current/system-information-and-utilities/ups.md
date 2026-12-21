@@ -6,11 +6,7 @@ description: "APC UPS 设备的 UPS 监控功能支持串口/USB 连接，可通
 tags:
   - 'ups'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/ups
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 ## 摘要 {#summary}
@@ -50,11 +46,11 @@ failure: port is inactive
 
 串行 APC UPS（BackUPS Pro 或 SmartUPS）需要专用串行线缆。如果 UPS 未附带线缆，可从 APC 订购，或按图示自制。请使用以下接线图：
 
-| Router Side (DB9f) | Signal | Direction | UPS Side (DB9m) |
+| 路由器侧（DB9f） | 信号 | 方向 | UPS 侧（DB9m） |
 | --: | :-- | :-- | --: |
-| 2 | Receive | IN | 2 |
-| 3 | Send | OUT | 1 |
-| 5 | Ground |  | 4 |
+| 2 | 接收 | IN | 2 |
+| 3 | 发送 | OUT | 1 |
+| 5 | 接地 |  | 4 |
 | 7 | CTS | IN | 6 |
 
 如果使用 RouterBOARD 设备，请务必将“RouterBOOT setup key”设置为 *Delete*，而不是默认的 *Any key*。这样做是为了避免在 RouterBOARD 启动期间，因 UPS 设备向串口发送数据而意外打开设置菜单。可在启动时通过 RouterBOOT 选项完成此设置，也可通过 Winbox 中的 RouterBoard Settings 完成：
@@ -113,7 +109,7 @@ Flags: X - disabled, I - invalid
 
 ## 运行时间校准 {#runtime-calibration}
 
-**Command:**  `/system/ups/rtc/<id>`
+**命令：**  `/system/ups/rtc/<id>`
 
 启动运行时间校准。UPS 将使用电池供电，直至剩余容量低于 25%，并根据测量结果重新校准其报告的运行时间值。
 
@@ -149,7 +145,7 @@ Flags: X - disabled, I - invalid
 
 ## 监控 {#monitoring}
 
-**Command:**  `/system/ups/monitor <id>`
+**命令：**  `/system/ups/monitor <id>`
 
 | Property | Description |
 | :-- | :-- |

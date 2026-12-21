@@ -8,11 +8,7 @@ tags:
   - 'bgp'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/getting-started/upgrading-to-v7
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:16:23.503Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "升级到 v7"
 ---
 
@@ -22,7 +18,7 @@ sidebar_label: "升级到 v7"
 
 ## 前提条件 {#prerequisites}
 
-- 如果路由器运行的是较旧的版本，请先将其升级到最新的 long-term 或 stable v6 版本。[Upgrade](/docs/getting-started/installation-and-upgrade/upgrade) 页面介绍了操作步骤。
+- 如果路由器运行的是较旧的版本，请先将其升级到最新的 long-term 或 stable v6 版本。[升级](./installation-and-upgrade/upgrade.md) 页面介绍了操作步骤。
 - 使用内存至少为 64 MB 的硬件。不要在内存不足的设备上运行 v7。`/system resource print` 会显示内存（`total-memory`）和架构（`architecture-name`）。
 - 保存备份和配置导出文件，并将这两个文件从路由器复制到您的计算机：
 
@@ -43,7 +39,7 @@ RouterOS v7 只有一个 `routeros` 软件包，其中包含在 v6 中作为独�
 
 使用软件包文件进行升级时，将这些软件包与 `routeros` 软件包一同上传。
 
-[Packages](/docs/getting-started/installation-and-upgrade/packages) 页面列出了所有额外软件包。
+[软件包](./installation-and-upgrade/packages.md) 页面列出了所有额外软件包。
 
 v6 的 `multicast` 软件包在 v7 中没有对应项：组播路由是 `routeros` 软件包的一部分。安装 `multicast` 软件包后，“Check for updates”的 `install` 命令可能会停止并报告缺少 v7 软件包。此时请使用软件包文件进行升级。RouterOS v7 没有 `lcd` 和 `kvm` 软件包。
 
@@ -79,7 +75,7 @@ v6 的 `multicast` 软件包在 v7 中没有对应项：组播路由是 `routero
    /system reboot
    ```
 
-[升级](/docs/getting-started/installation-and-upgrade/upgrade)页面详细介绍了这两种方法。
+[升级](./installation-and-upgrade/upgrade.md)页面详细介绍了这两种方法。
 
 ## 升级后检查路由器 {#check-the-router-after-the-upgrade}
 
@@ -136,23 +132,23 @@ v6 的 `multicast` 软件包在 v7 中没有对应项：组播路由是 `routero
 路由协议配置仅在首次启动 v7 时转换一次。如果将路由器降级到 v6、在那里更改配置后再次升级，则路由器不会转换更改后的配置：它会以降级前已有的 v7 配置启动。
 :::
 
-要再次转换 v6 配置，请在 v6 上保存包含该配置的备份，升级路由器，然后在 v7 上使用 [`/system/backup/load`](/docs/cli-reference/system/backup/load) 的 `force-v6-to-v7-configuration-upgrade=yes` 选项加载该备份：
+要再次转换 v6 配置，请在 v6 上保存包含该配置的备份，升级路由器，然后在 v7 上使用 [`/system/backup/load`](../cli-reference/system/backup/load.md) 的 `force-v6-to-v7-configuration-upgrade=yes` 选项加载该备份：
 
 ```ros
 /system/backup/load name=before-v7 password=StrongPassword \
     force-v6-to-v7-configuration-upgrade=yes
 ```
 
-路由器会要求确认，随后恢复 v6 配置、重启并进行转换。加载的配置会替换升级后在 v7 上所做的全部配置。如果没有此类备份，请改为在 v7 配置中执行更改。[Backup](/docs/getting-started/configuration-management/backup) 页面介绍了如何保存和恢复备份。
+路由器会要求确认，随后恢复 v6 配置、重启并进行转换。加载的配置会替换升级后在 v7 上所做的全部配置。如果没有此类备份，请改为在 v7 配置中执行更改。[备份](./configuration-management/backup.md) 页面介绍了如何保存和恢复备份。
 
 ## BGP
 
 BGP 配置采用了新的结构。v6 的 `instance` 和 `peer` 菜单被以下菜单取代：
 
-- [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance) 保存 BGP 实例的 AS 号和路由器 ID。
-- [`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection) 定义对等体：连接或侦听的位置，以及该对等体属于哪个实例。
-- [`/routing/bgp/template`](/docs/cli-reference/routing/bgp/template) 保存多个连接可共享的 BGP 协议选项。模板也用于动态对等体。大多数选项与 v6 中的类似。适用于接收或发送路由的选项分别归入 `input.` 和 `output.` 下，以表明该选项生效的方向。
-- [`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session) 显示所有已连接和已断开对等体的状态。
+- [`/routing/bgp/instance`](../cli-reference/routing/bgp/instance.md) 保存 BGP 实例的 AS 号和路由器 ID。
+- [`/routing/bgp/connection`](../cli-reference/routing/bgp/connection.md) 定义对等体：连接或侦听的位置，以及该对等体属于哪个实例。
+- [`/routing/bgp/template`](../cli-reference/routing/bgp/template.md) 保存多个连接可共享的 BGP 协议选项。模板也用于动态对等体。大多数选项与 v6 中的类似。适用于接收或发送路由的选项分别归入 `input.` 和 `output.` 下，以表明该选项生效的方向。
+- [`/routing/bgp/session`](../cli-reference/routing/bgp/session.md) 显示所有已连接和已断开对等体的状态。
 
 连接需要 `instance` 和 `local.role`。对等体角色是必填项：在基本配置中，使用 `ebgp` 或 `ibgp`。将 `remote.address` 设置为对等体的地址。
 
@@ -181,13 +177,13 @@ add name=peer1 instance=bgp1 local.role=ebgp \
 /routing/bgp/session/print
 ```
 
-[`/routing/stats`](/docs/cli-reference/routing/stats/process) 菜单显示所有路由进程的调试信息，例如内存使用情况。
+[`/routing/stats`](../cli-reference/routing/stats/process.md) 菜单显示所有路由进程的调试信息，例如内存使用情况。
 
-[BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp) 页面详细介绍配置。
+[BGP](../user-guides/routing-and-networking-protocols/unicast/bgp.md) 页面详细介绍配置。
 
 ## OSPF
 
-OSPFv2 和 OSPFv3 在同一个菜单 [`/routing/ospf`](/docs/cli-reference/routing/ospf/instance) 中配置。新的 v7 路由器没有默认实例和默认区域：要启动 OSPF，请创建实例、向其中添加区域，并添加接口模板。
+OSPFv2 和 OSPFv3 在同一个菜单 [`/routing/ospf`](../cli-reference/routing/ospf/instance.md) 中配置。新的 v7 路由器没有默认实例和默认区域：要启动 OSPF，请创建实例、向其中添加区域，并添加接口模板。
 
 ```ros
 /routing/ospf/instance
@@ -198,7 +194,7 @@ add name=backbone-v2 area-id=0.0.0.0 instance=ospf-v2
 add area=backbone-v2 networks=10.255.0.0/30
 ```
 
-RouterOS v7 将接口与 [`/routing/ospf/interface-template`](/docs/cli-reference/routing/ospf/interface-template) 的条目进行匹配，并使用模板中的设置在每一个匹配的接口上运行 OSPF。[`interface`](/docs/cli-reference/routing/ospf/interface) 和 [`neighbor`](/docs/cli-reference/routing/ospf/neighbor) 菜单显示匹配的接口和已发现的邻居，用于监控。
+RouterOS v7 将接口与 [`/routing/ospf/interface-template`](../cli-reference/routing/ospf/interface-template.md) 的条目进行匹配，并使用模板中的设置在每一个匹配的接口上运行 OSPF。[`interface`](../cli-reference/routing/ospf/interface.md) 和 [`neighbor`](../cli-reference/routing/ospf/neighbor.md) 菜单显示匹配的接口和已发现的邻居，用于监控。
 
 升级会按如下方式转换 v6 配置：
 
@@ -207,21 +203,21 @@ RouterOS v7 将接口与 [`/routing/ospf/interface-template`](/docs/cli-referenc
 - v6 的 `network` 和 `interface` 条目变为接口模板。网络类型、开销和认证等接口设置会被保留。
 - 实例的 `in-filter` 和 `out-filter` 链变为 `in-filter-chain` 和 `out-filter-chain`。
 
-[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) 页面详细介绍了配置方法。
+[OSPF](../user-guides/routing-and-networking-protocols/unicast/ospf.md) 页面详细介绍了配置方法。
 
 ## MPLS
 
 谨慎升级 MPLS 配置，并在升级前保存备份。
 
-升级会将 LDP 设置转换为 [`/mpls/ldp`](/docs/cli-reference/mpls/ldp) 中的一个条目，该条目具有相同的 LSR ID 和传输地址，并保留 LDP 接口、accept 和 advertise 过滤器以及 VPLS 接口。
+升级会将 LDP 设置转换为 [`/mpls/ldp`](../cli-reference/mpls/ldp.md) 中的一个条目，该条目具有相同的 LSR ID 和传输地址，并保留 LDP 接口、accept 和 advertise 过滤器以及 VPLS 接口。
 
 LDP 需要到每个邻居传输地址的路由。如果路由来自路由协议，则 LDP 会话仅在该协议正常工作后才会建立：请先检查 OSPF 和路由过滤器，然后运行 `/mpls/ldp/neighbor/print`。
 
-[MPLS](/docs/user-guides/routing-and-networking-protocols/mpls) 页面详细介绍了相关配置。
+[MPLS](../user-guides/routing-and-networking-protocols/mpls.md) 页面详细介绍了相关配置。
 
 ## 路由过滤器 {#routing-filters}
 
-路由过滤器在 v7 中使用类似脚本的语法。[`/routing/filter/rule`](/docs/cli-reference/routing/filter/rule) 中的规则可以采用“if .. then”形式：当条件匹配时，设置路由属性或执行操作。
+路由过滤器在 v7 中使用类似脚本的语法。[`/routing/filter/rule`](../cli-reference/routing/filter/rule.md) 中的规则可以采用“if .. then”形式：当条件匹配时，设置路由属性或执行操作。
 
 ```ros
 /routing/filter/rule
@@ -242,15 +238,15 @@ add chain=bgp-set rule="if (dst in 10.0.0.0/8) { accept; }"
 - v7 不支持的 v6 选项会从转换后的规则中省略。路由器会在该规则的注释中添加一条以 `upgrade-notes:` 开头的说明，其中指明该选项，例如 `'set-routing-mark to-isp2' not supported`，并禁用该链中的所有规则。在规则被禁用期间，该链不接受任何路由。请检查该链，替换不支持的选项，然后启用这些规则。
 - 该链中没有任何规则接受的路由会被拒绝。在 v6 中，未匹配任何规则的路由会被接受。请确保每条链的末尾都带有你期望对剩余路由执行的操作。
 
-[Route Selection and Filtering](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering) 页面介绍了规则语法，[Moving from ROSv6 to ROSv7](/docs/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7#routing-filters) 中还有更多转换后规则的示例。
+[路由选择与过滤](../user-guides/routing-and-networking-protocols/route-selection-and-filtering.md) 页面介绍了规则语法，[从 ROSv6 迁移到 ROSv7](../user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md#routing-filters) 中还有更多转换后规则的示例。
 
 ## PIM-SM
 
-升级不会保留 PIM 配置。组播路由在 [`/routing/pimsm`](/docs/cli-reference/routing/pimsm) 菜单中配置，无需单独的 `multicast` 软件包。升级后请按照 [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) 页面所述重新配置 PIM-SM。
+升级不会保留 PIM 配置。组播路由在 [`/routing/pimsm`](../cli-reference/routing/pimsm.md) 菜单中配置，无需单独的 `multicast` 软件包。升级后请按照 [PIM-SM](../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面所述重新配置 PIM-SM。
 
 ## User Manager
 
-RouterOS v7 采用了新的 [User Manager](/docs/authentication-authorization-accounting/user-manager) 实现。可在 WinBox 和控制台中进行配置；不提供供管理员使用的 Web 界面。
+RouterOS v7 采用了新的 [用户管理器](../authentication-authorization-accounting/user-manager.md) 实现。可在 WinBox 和控制台中进行配置；不提供供管理员使用的 Web 界面。
 
 升级不会转换 User Manager 配置：无法直接迁移。v6 数据库会保留在路由器上的原文件夹中，v7 User Manager 则以空数据库启动。找到 v6 数据库时，`database` 菜单会显示其所在文件夹：
 
@@ -265,7 +261,7 @@ RouterOS v7 采用了新的 [User Manager](/docs/authentication-authorization-ac
        free-disk-space: 27.6MiB       
 ```
 
-要迁移 v6 数据库，请使用该文件夹的路径运行 [`/user-manager/database/migrate-legacy-db`](/docs/cli-reference/user-manager/database/migrate-legacy-db)：
+要迁移 v6 数据库，请使用该文件夹的路径运行 [`/user-manager/database/migrate-legacy-db`](../cli-reference/user-manager/database/migrate-legacy-db.md)：
 
 ```ros
 /user-manager/database/migrate-legacy-db database-path=user-manager
@@ -273,7 +269,7 @@ RouterOS v7 采用了新的 [User Manager](/docs/authentication-authorization-ac
 
 该命令会迁移用户、配置文件、限制、它们之间的关联以及路由器。当 v7 数据库已包含数据时，命令会报错并停止。添加 `overwrite=yes` 可删除 v7 数据库中的数据并重新迁移。
 
-启用 User Manager 前，检查迁移后的条目，例如每个限制的限制值。或者，从头配置 User Manager。系统[备份](/docs/getting-started/configuration-management/backup)不包含 User Manager 数据库。
+启用 User Manager 前，检查迁移后的条目，例如每个限制的限制值。或者，从头配置 User Manager。系统[备份](./configuration-management/backup.md)不包含 User Manager 数据库。
 
 ## v7 新增功能 {#new-features-in-v7}
 

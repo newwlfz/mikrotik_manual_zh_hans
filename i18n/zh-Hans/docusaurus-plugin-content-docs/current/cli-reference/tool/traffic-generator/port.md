@@ -3,18 +3,14 @@ sidebar_key: "cli-reference/tool/traffic-generator/port"
 sidebar_position: 4
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/port
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:52:23.961Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
 
 ## tool/traffic-generator/port
 **类型：** 目录
-端口将接口绑定到流量生成器，用于发送和接收生成的数据包。请参阅[流量生成器](/docs/diagnostics-monitoring-and-troubleshooting)指南。
+端口将接口绑定到流量生成器，用于发送和接收生成的数据包。请参阅[流量生成器](../../../diagnostics-monitoring-and-troubleshooting.md)指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

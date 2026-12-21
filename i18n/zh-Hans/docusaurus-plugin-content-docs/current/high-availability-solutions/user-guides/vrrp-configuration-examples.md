@@ -6,17 +6,13 @@ description: "RouterOS 的基础 VRRP 配置示例：带共享网关的主备对
 tags:
   - 'vrrp'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "VRRP 配置示例"
 ---
 
 以下示例使用两台 RouterOS 路由器 R1 和 R2 配置冗余网关。示例使用 `ether5` 作为面向 LAN 的接口；请将其替换为连接到 LAN 的接口或网桥。两台路由器共享相同的 VRID、虚拟地址和通告间隔，并且运行同一版本的 RouterOS。
 
-有关协议、虚拟 MAC 地址、主设备选举和抢占的详细信息，请参阅 [VRRP](/docs/high-availability-solutions/vrrp)。
+有关协议、虚拟 MAC 地址、主设备选举和抢占的详细信息，请参阅 [VRRP](../vrrp.md)。
 
 ## 基本设置 {#basic-setup}
 

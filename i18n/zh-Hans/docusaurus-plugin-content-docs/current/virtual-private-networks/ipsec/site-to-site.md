@@ -8,11 +8,7 @@ tags:
   - 'ike'
   - 'site-to-site'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "站点到站点隧道"
 ---
 
@@ -168,7 +164,7 @@ add chain=input action=accept protocol=ipsec-esp \
 
 ## 基于 IPsec 的无静态地址办公室 GRE 隧道 {#gre-tunnel-over-ipsec-for-an-office-without-a-static-address}
 
-在 IPsec 之上建立 GRE 隧道后，每台路由器都会获得一个通往另一办公室的接口。随后即可使用路由，并且隧道流量无需为每一对网络分别配置 IPsec 策略。在本示例中，只有服务器办公室需要一个对端可访问的地址：可以是静态地址，也可以是 DNS 名称，例如 [IP Cloud](/docs/network-management/cloud) 的名称。
+在 IPsec 之上建立 GRE 隧道后，每台路由器都会获得一个通往另一办公室的接口。随后即可使用路由，并且隧道流量无需为每一对网络分别配置 IPsec 策略。在本示例中，只有服务器办公室需要一个对端可访问的地址：可以是静态地址，也可以是 DNS 名称，例如 [云](../../network-management/cloud.md) 的名称。
 
 本示例中 Office 1 为服务器，Office 2 为客户端：
 
@@ -182,7 +178,7 @@ graph LR
 服务器通过 mode config 向客户端分配地址 192.168.99.2。GRE 隧道运行在该地址与服务器的地址 192.168.99.1 之间，IPsec 恰好保护这一对地址。
 
 :::tip
-当两个办公室都拥有静态地址时，GRE 接口的 `ipsec-secret` 是使用 IPsec 保护 GRE 隧道的一种更简便的方法：请参阅 [GRE](/docs/virtual-private-networks/gre) 及其[参考文档](/docs/virtual-private-networks/gre)。
+当两个办公室都拥有静态地址时，GRE 接口的 `ipsec-secret` 是使用 IPsec 保护 GRE 隧道的一种更简便的方法：请参阅 [GRE](../gre.md) 及其[参考文档](../gre.md)。
 :::
 
 ### Server
@@ -282,8 +278,8 @@ AES-GCM 提议需要设置 `auth-algorithms=""`：该算法自身会对数据包
 
 ## 阅读更多 {#read-more}
 
-- [IPsec](/docs/virtual-private-networks/ipsec)：IKE 的工作原理、各菜单和算法
-- [基于路由的 IPsec 与 XFRM](/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm)
-- [IPsec 的防火墙与路由](/docs/virtual-private-networks/ipsec/firewall-and-routing)
-- [故障排除](/docs/virtual-private-networks/ipsec/troubleshooting)
-- [GRE](/docs/virtual-private-networks/gre)
+- [IPsec](../ipsec.md)：IKE 的工作原理、各菜单和算法
+- [基于路由的 IPsec 与 XFRM](./route-based-ipsec-xfrm.md)
+- [IPsec 的防火墙与路由](./firewall-and-routing.md)
+- [故障排除](./troubleshooting.md)
+- [GRE](../gre.md)

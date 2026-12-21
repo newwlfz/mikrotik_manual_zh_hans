@@ -8,21 +8,17 @@ tags:
   - 'smtp'
   - 'tls'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "电子邮件"
 ---
 
-路由器通过 SMTP 服务器发送电子邮件：该服务器可以是电子邮件提供商的服务器，也可以是您自己的邮件服务器。脚本和 [scheduler](/docs/system-information-and-utilities/scheduler) 使用它发送告警、备份和配置导出文件，而 [watchdog](/docs/diagnostics-monitoring-and-troubleshooting/watchdog) 使用它发送支持输出文件。
+路由器通过 SMTP 服务器发送电子邮件：该服务器可以是电子邮件提供商的服务器，也可以是您自己的邮件服务器。脚本和 [scheduler](./scheduler.md) 使用它发送告警、备份和配置导出文件，而 [watchdog](../diagnostics-monitoring-and-troubleshooting/watchdog.md) 使用它发送支持输出文件。
 
 路由器使用 AUTH PLAIN 登录服务器。加密方面，它从连接建立之初就使用 TLS（`tls=yes`），或者通过 STARTTLS 将明文连接升级（`tls=starttls`）。如果不使用 TLS，用户名和密码会在网络上以未加密方式传输，因此请对所有不在您自己网络中的服务器使用 TLS。
 
 ## 配置 SMTP 服务器 {#configure-the-smtp-server}
 
-服务器设置在 [`/tool/e-mail`](/docs/system-information-and-utilities/e-mail) 中。请选择与服务器端口匹配的 `tls`：
+服务器设置在 [`/tool/e-mail`](./e-mail.md) 中。请选择与服务器端口匹配的 `tls`：
 
 | 端口 | `tls` | 用途 |
 | :-- | :-- | :-- |
@@ -56,7 +52,7 @@ Gmail 不接受来自路由器等设备的 Google 账号密码。请为你的 Go
 
 ## 发送邮件 {#send-a-message}
 
-使用 [`/tool/e-mail/send`](/docs/cli-reference/tool/e-mail/send) 发送消息：
+使用 [`/tool/e-mail/send`](../cli-reference/tool/e-mail/send.md) 发送消息：
 
 ```ros
 /tool/e-mail/send to=admin@example.com subject="Router alert" \
@@ -91,7 +87,7 @@ Gmail 不接受来自路由器等设备的 Google 账号密码。请为你的 Go
    /tool/e-mail/set server=192.0.2.25 port=25 from=router@example.com
    ```
 
-2. 添加名为 `export-email` 的[脚本](/docs/developer-guides/scripting)，用于写出导出文件并发送：
+2. 添加名为 `export-email` 的[脚本](../developer-guides/scripting.md)，用于写出导出文件并发送：
 
    ```ros
    /export file=export
@@ -100,14 +96,14 @@ Gmail 不接受来自路由器等设备的 Google 账号密码。请为你的 Go
        body="$[/system/clock/get date] configuration file"
    ```
 
-3. 添加[计划任务](/docs/system-information-and-utilities/scheduler)条目，每 24 小时运行一次该脚本：
+3. 添加[计划任务](./scheduler.md)条目，每 24 小时运行一次该脚本：
 
    ```ros
    /system/scheduler/add name=export-email on-event=export-email \
        start-time=00:00:00 interval=24h
    ```
 
-默认情况下，导出会隐藏密码和其他敏感值，详情请参阅 [配置导出](/docs/getting-started/configuration-management#export-the-configuration)。
+默认情况下，导出会隐藏密码和其他敏感值，详情请参阅 [配置导出](../getting-started/configuration-management.md#export-the-configuration)。
 
 ## 故障排查 {#troubleshoot}
 
@@ -139,4 +135,4 @@ Gmail 不接受来自路由器等设备的 Google 账号密码。请为你的 Go
 
 `/tool/e-mail` 中的 `vrf` 用于选择路由器打开到服务器连接时所使用的 VRF。
 
-有关所有参数，请参阅 [`/tool/e-mail`](/docs/system-information-and-utilities/e-mail) 和 [`/tool/e-mail/send`](/docs/cli-reference/tool/e-mail/send) 的 CLI 参考。
+有关所有参数，请参阅 [`/tool/e-mail`](./e-mail.md) 和 [`/tool/e-mail/send`](../cli-reference/tool/e-mail/send.md) 的 CLI 参考。

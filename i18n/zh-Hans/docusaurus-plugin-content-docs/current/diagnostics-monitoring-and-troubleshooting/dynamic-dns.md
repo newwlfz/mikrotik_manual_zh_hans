@@ -8,11 +8,7 @@ tags:
   - 'dynamic-ip'
   - 'hmac-md5'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/dynamic-dns
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "DNS 更新"
 ---
 
@@ -20,15 +16,15 @@ sidebar_label: "DNS 更新"
 
 以下两种常见情况无需使用该命令：
 
-- 无需运行 DNS 服务器、但需要名称跟随路由器自身的公网地址时，请使用 [IP Cloud](/docs/network-management/cloud#ddns) 的 DDNS 服务。
-- 通过 HTTP 更新的动态 DNS 服务（如 DynDNS），请改用 [Fetch](/docs/system-information-and-utilities/fetch) 更新。
+- 无需运行 DNS 服务器、但需要名称跟随路由器自身的公网地址时，请使用 [云](../network-management/cloud.md#ddns) 的 DDNS 服务。
+- 通过 HTTP 更新的动态 DNS 服务（如 DynDNS），请改用 [Fetch](../system-information-and-utilities/fetch.md) 更新。
 
 ## 前提条件 {#prerequisites}
 
 - 一台对该区域具有权威性的 DNS 服务器，且支持通过 TCP 端口 53 进行动态更新。
 - 服务器接受用于更新该区域的 TSIG 密钥，算法为 hmac-md5。RouterOS 仅使用 hmac-md5 签名；该命令没有算法设置项。
 - 密钥名称及其以 base64 编码的密钥值，与服务器上的配置一致。例如，在 BIND 上使用 `tsig-keygen -a hmac-md5 dns-update-key` 创建密钥，因为 BIND 默认使用其他算法创建密钥，并通过 `update-policy` 仅允许该密钥更新所需名称。
-- 路由器时钟与服务器时钟的差值小于 5 分钟。签名允许 300 秒的差值，因此请通过 [NTP](/docs/system-information-and-utilities/ntp) 保持时钟同步。
+- 路由器时钟与服务器时钟的差值小于 5 分钟。签名允许 300 秒的差值，因此请通过 [NTP](../system-information-and-utilities/ntp.md) 保持时钟同步。
 - 服务器端防火墙允许来自路由器的 TCP 端口 53 流量。
 
 ## 将名称指向地址 {#point-a-name-at-an-address}
@@ -54,13 +50,13 @@ sidebar_label: "DNS 更新"
 
 ## 保持名称最新 {#keep-the-name-current}
 
-该命令每次运行都会发送一次更新。要使名称始终指向变化的地址，请在地址变化时通过脚本运行该命令，例如在 WAN 接口的 [DHCP Client](/docs/network-management/dhcp/client) 租约脚本中运行，或定期在 [调度程序](/docs/system-information-and-utilities/scheduler) 条目中运行。脚本会读取当前地址并去除前缀长度（参见 [去除子网掩码](/docs/developer-guides/scripting/scripting-examples#strip-netmask)），然后将该地址传递给 `/tool/dns-update`。
+该命令每次运行都会发送一次更新。要使名称始终指向变化的地址，请在地址变化时通过脚本运行该命令，例如在 WAN 接口的 [DHCP Client](../network-management/dhcp/client.md) 租约脚本中运行，或定期在 [调度程序](../system-information-and-utilities/scheduler.md) 条目中运行。脚本会读取当前地址并去除前缀长度（参见 [去除子网掩码](../developer-guides/scripting/scripting-examples.md#strip-netmask)），然后将该地址传递给 `/tool/dns-update`。
 
 此类脚本需注意以下事项：
 
 - 每次更新都会更改服务器上的区域。将地址与名称当前指向的地址（`:resolve`）进行比较，仅在两者不同时发送更新。
-- 在启动时，请等待 [NTP](/docs/system-information-and-utilities/ntp) 同步时钟，以确保服务器接受签名。
-- 若路由器位于 NAT 或运营商级 NAT 之后，WAN 接口上的地址不是公网地址。路由器的公网地址见 [IP Cloud](/docs/network-management/cloud) 中的 `public-address`。
+- 在启动时，请等待 [NTP](../system-information-and-utilities/ntp.md) 同步时钟，以确保服务器接受签名。
+- 若路由器位于 NAT 或运营商级 NAT 之后，WAN 接口上的地址不是公网地址。路由器的公网地址见 [云](../network-management/cloud.md) 中的 `public-address`。
 - 密钥包含在命令中，因此有权读取该脚本的每个用户都能读取该密钥。
 
 ## 故障排查 {#troubleshoot}
@@ -83,4 +79,4 @@ sidebar_label: "DNS 更新"
 
 若同时设置 `key-name` 和 `key`，消息将携带 TSIG 记录，其算法为 `hmac-md5.sig-alg.reg.int`，fudge（允许的时钟偏差）为 300 秒。`key` 为该密钥的 base64 编码值。若未设置 `key-name` 和 `key`，更新将以未签名方式发送，多数服务器会拒绝该更新。
 
-所有参数详情请参阅 [`/tool/dns-update`](/docs/cli-reference/tool/dns-update) 的 CLI 参考。
+所有参数详情请参阅 [`/tool/dns-update`](../cli-reference/tool/dns-update.md) 的 CLI 参考。

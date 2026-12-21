@@ -6,11 +6,7 @@ description: "MikroTik 硬件预装 RouterOS 许可证。本页列出各许可�
 tags:
   - 'licensing'
 source: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/mikrotik-hardware
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "MikroTik 硬件许可"
 ---
 
@@ -20,7 +16,7 @@ sidebar_label: "MikroTik 硬件许可"
 
 ## RouterOS 许可证密钥级别 {#routeros-license-key-levels}
 
-[`/system/license`](/docs/cli-reference/system/license) 菜单显示 Software ID 和许可证级别编号（`nlevel`）；示例请参阅[检查路由器许可证](/docs/getting-started/routeros-licensing#check-the-license-of-a-router)。
+[`/system/license`](../../cli-reference/system/license.md) 菜单显示 Software ID 和许可证级别编号（`nlevel`）；示例请参阅[检查路由器许可证](../routeros-licensing.md#check-the-license-of-a-router)。
 
 Level 2 是来自旧版（2.8 之前）许可证格式的过渡性许可证。此类许可证已不再提供。现有的 Level 2 许可证仍可继续使用，但升级需要新的许可证。Level 3 许可证仅用于无线站点（客户端或 CPE）。
 
@@ -66,7 +62,7 @@ Level 2 是来自旧版（2.8 之前）许可证格式的过渡性许可证。�
 
 要将设备的许可证级别提高，请购买更高级别的许可证，可以是预付费密钥，也可以是直接为该设备的 **Software ID** 购买的 RouterOS 许可证密钥。
 
-许可证密钥是一串字符。请从您的 MikroTik 账户或购买后收到的电子邮件中复制该密钥，然后将其粘贴到路由器中：可直接粘贴到终端，或在 WinBox 的 License 菜单中使用 **Paste Key**。许可证生效需要重启路由器。
+许可证密钥是一串字符。从 MikroTik 账户或购买后收到的电子邮件中复制该密钥，然后将其粘贴到路由器中：可直接粘贴到终端，或在 WinBox 的 License 菜单中使用 **Paste Key**。许可证生效需要重启路由器。
 
 ### 购买许可证密钥 {#buy-a-license-key}
 
@@ -81,7 +77,7 @@ Level 2 是来自旧版（2.8 之前）许可证格式的过渡性许可证。�
 
    ![Purchase a RouterOS License Key form](/img/8bbe36f9bc0a6d5f.png)
 
-9. 检查订单并使用信用卡或 PayPal 支付。
+9. 检查订单，并使用信用卡或 PayPal 付款。
 
    ![Order review and payment](/img/bcf666707f80bd5b.png)
 
@@ -108,7 +104,7 @@ Level 2 是来自旧版（2.8 之前）许可证格式的过渡性许可证。�
 更换密钥仅适用于 x86，不适用于 MikroTik 硬件。
 
 :::warning
-如果许可证因经销商在保修范围之外进行的维修而丢失，则必须以全价购买新的 RouterOS 许可证。
+如果许可证因分销商未在保修范围内进行的维修而丢失，则必须以全价购买新的 RouterOS 许可证。
 :::
 
 ## 转移许可证 {#transfer-a-license}
@@ -117,5 +113,5 @@ MikroTik 硬件许可证嵌入在设备中，在任何情况下均无法转移�
 
 ## 相关指南 {#related-guides}
 
-- [x86 安装](/docs/getting-started/installation-and-upgrade/install/x86-installation)：通过 USB 驱动器或使用 Netinstall 进行 x86 安装。
-- [x86 授权](/docs/getting-started/routeros-licensing/x86) 和 [CHR 授权](/docs/getting-started/routeros-licensing/chr/chr-licensing)。
+- [x86 安装](../installation-and-upgrade/install/x86-installation.md)：通过 USB 驱动器或使用 Netinstall 进行 x86 安装。
+- [x86 授权](./x86.md) 和 [CHR 授权](./chr/chr-licensing.md)。

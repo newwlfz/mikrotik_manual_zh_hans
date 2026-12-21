@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/reset-configuration"
 sidebar_position: 23
 title: "reset-configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T21:51:58.417Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## system/reset-configuration 
 **类型：** 命令
 
-移除配置，重启路由器并应用默认配置（如果已安装自定义默认配置脚本，则应用该脚本）。在交互式会话中，命令会先询问 `Dangerous! Reset anyway? [y/N]:`。用户将被删除，`admin` 会恢复默认密码；文件会保留。请参阅[配置管理](/docs/getting-started/configuration-management#reset-the-configuration)。
+移除配置，重启路由器并应用默认配置（如果已安装自定义默认配置脚本，则应用该脚本）。在交互式会话中，命令会先询问 `Dangerous! Reset anyway? [y/N]:`。用户将被删除，`admin` 会恢复默认密码；文件会保留。请参阅[配置管理](../../getting-started/configuration-management.md#reset-the-configuration)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="keep-users" typ="bool">Keeps the users and their passwords.</ArgTableRow>

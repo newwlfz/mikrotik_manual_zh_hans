@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/kid-control"
 title: "kid-control"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/kid-control
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T10:19:31.791Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## ip/kid-control 
 **类型：** 目录
 
-Kid Control 的 Profiles：每天允许的时间以及孩子设备的速率限制。参见 [Kid Control](/docs/cli-reference/ip/kid-control)。
+Kid Control 的 Profiles：每天允许的时间以及孩子设备的速率限制。参见 [Kid Control](./kid-control.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled and does not restrict its devices.</ArgTableRow>

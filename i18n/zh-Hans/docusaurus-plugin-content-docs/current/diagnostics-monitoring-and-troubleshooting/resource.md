@@ -8,15 +8,11 @@ tags:
   - 'cpu'
   - 'hardware'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "资源"
 ---
 
-[`/system/resource`](/docs/diagnostics-monitoring-and-troubleshooting/resource) 菜单显示路由器的整体资源使用情况和身份信息：uptime、版本、内存、磁盘、CPU 型号、架构以及 NAND 的坏块百分比。所有值均为只读。
+[`/system/resource`](./resource.md) 菜单显示路由器的整体资源使用情况和身份信息：uptime、版本、内存、磁盘、CPU 型号、架构以及 NAND 的坏块百分比。所有值均为只读。
 
 ```ros
 [admin@MikroTik] > /system/resource/print
@@ -40,7 +36,7 @@ sidebar_label: "资源"
                  platform: MikroTik
 ```
 
-属性（uptime、version、build-time、内存、hdd 空间、write-sector 和 bad-block 计数器、board 和 platform 名称）在 [`/system/resource`](/docs/diagnostics-monitoring-and-troubleshooting/resource) CLI 参考页面中说明。
+属性（uptime、version、build-time、内存、hdd 空间、write-sector 和 bad-block 计数器、board 和 platform 名称）在 [`/system/resource`](./resource.md) CLI 参考页面中说明。
 
 ## 实时监视使用情况 {#watch-usage-live}
 
@@ -74,7 +70,7 @@ Columns: CPU, LOAD, IRQ, DISK
 
 ## 中断（IRQ） {#interrupts-irq}
 
-[`/system/resource/irq`](/docs/cli-reference/system/resource/irq) 菜单显示路由器上所有已使用的 IRQ，包括 IRQ 所分配的 CPU，以及每个设备的中断计数器行：
+[`/system/resource/irq`](../cli-reference/system/resource/irq.md) 菜单显示路由器上所有已使用的 IRQ，包括 IRQ 所分配的 CPU，以及每个设备的中断计数器行：
 
 ```ros
 [admin@MikroTik] > /system/resource/irq/print where count>0
@@ -96,7 +92,7 @@ Columns: IRQ, USERS, CPU, ACTIVE-CPU, COUNT
 
 ### 接收数据包引导 {#receive-packet-steering}
 
-[`/system/resource/irq/rps`](/docs/cli-reference/system/resource/irq/rps) 是接收数据包引导（RPS），类似于接收端缩放（RSS），但在软件中实现：它将接口的数据包处理工作引导到选定的 CPU。当数据包需要额外处理且占用相对较多的 CPU 时间时（例如 PPP 隧道终止、VPLS 或防火墙处理），RPS 很有用：RPS 引导的开销会被分摊到各核心上的繁重工作所抵消。
+[`/system/resource/irq/rps`](../cli-reference/system/resource/irq/rps.md) 是接收数据包引导（RPS），类似于接收端缩放（RSS），但在软件中实现：它将接口的数据包处理工作引导到选定的 CPU。当数据包需要额外处理且占用相对较多的 CPU 时间时（例如 PPP 隧道终止、VPLS 或防火墙处理），RPS 很有用：RPS 引导的开销会被分摊到各核心上的繁重工作所抵消。
 
 RPS 并非总是划算。如果网络设备具有多个硬件队列，其接收端缩放（RSS）已将队列映射到 CPU，此时 RPS 引导的代价大于收益。当硬件队列数少于 CPU 数，或 RSS 未覆盖该路径时（例如从隧道接口解封装的数据包），才需要配置 RPS。
 
@@ -106,11 +102,11 @@ RPS 并非总是划算。如果网络设备具有多个硬件队列，其接收�
 
 ### USB 设备授权 {#usb-device-authorization}
 
-全局开启 USB 设备授权后（在 [`/system/resource/hardware/usb-settings`](/docs/cli-reference/system/resource/hardware/usb-settings) 中设置 `authorization=yes`），新接入的 USB 设备将保持禁用状态，直到管理员在 [`/system/resource/hardware/authorize`](/docs/cli-reference/system/resource/hardware/authorize) 中允许该设备。
+全局开启 USB 设备授权后（在 [`/system/resource/hardware/usb-settings`](../cli-reference/system/resource/hardware/usb-settings.md) 中设置 `authorization=yes`），新接入的 USB 设备将保持禁用状态，直到管理员在 [`/system/resource/hardware/authorize`](../cli-reference/system/resource/hardware/authorize.md) 中允许该设备。
 
 ### 重置 USB 设备 {#reset-usb-devices}
 
-如需在不重启路由器的情况下重置出现异常的 USB 调制解调器或驱动器，可使用 [`/system/resource/hardware/usb-power-reset`](/docs/cli-reference/system/resource/hardware/usb-power-reset) 对其 USB 端口执行断电重启（`bus` 和 `slot` 取自设备的 `/system/resource/hardware` 行）：
+如需在不重启路由器的情况下重置出现异常的 USB 调制解调器或驱动器，可使用 [`/system/resource/hardware/usb-power-reset`](../cli-reference/system/resource/hardware/usb-power-reset.md) 对其 USB 端口执行断电重启（`bus` 和 `slot` 取自设备的 `/system/resource/hardware` 行）：
 
 ```ros
 /system/resource/hardware/usb-power-reset bus=1 slot=2 duration=5s
@@ -119,6 +115,6 @@ RPS 并非总是划算。如果网络设备具有多个硬件队列，其接收�
 ## 技术细节 {#technical-details}
 
 - `cpu-load` 是所有核心的平均使用率，因此双核中一个核心满载时显示为 50%；如需查看各核心的明细，请使用 `/system/resource/cpu` 或 `monitor`。
-- `write-sect-since-reboot`/`write-sect-total` 和 `bad-blocks` 有助于发现 NAND 设备上的闪存磨损（结合 [Health](/docs/diagnostics-monitoring-and-troubleshooting/health) 读数以及 `.65` 样式的早期警告）。
+- `write-sect-since-reboot`/`write-sect-total` 和 `bad-blocks` 有助于发现 NAND 设备上的闪存磨损（结合 [健康](./health.md) 读数以及 `.65` 样式的早期警告）。
 
-有关所有参数及其默认值，请参阅 [`/system/resource`](/docs/diagnostics-monitoring-and-troubleshooting/resource)、[`cpu`](/docs/cli-reference/system/resource/cpu)、[`irq`](/docs/cli-reference/system/resource/irq)、[`irq/rps`](/docs/cli-reference/system/resource/irq/rps)、[`hardware`](/docs/cli-reference/system/resource/hardware)、[`usb-settings`](/docs/cli-reference/system/resource/hardware/usb-settings)、[`authorize`](/docs/cli-reference/system/resource/hardware/authorize) 和 [`usb-power-reset`](/docs/cli-reference/system/resource/hardware/usb-power-reset) 的 CLI 参考页面。
+有关所有参数及其默认值，请参阅 [`/system/resource`](./resource.md)、[`cpu`](../cli-reference/system/resource/cpu.md)、[`irq`](../cli-reference/system/resource/irq.md)、[`irq/rps`](../cli-reference/system/resource/irq/rps.md)、[`hardware`](../cli-reference/system/resource/hardware.md)、[`usb-settings`](../cli-reference/system/resource/hardware/usb-settings.md)、[`authorize`](../cli-reference/system/resource/hardware/authorize.md) 和 [`usb-power-reset`](../cli-reference/system/resource/hardware/usb-power-reset.md) 的 CLI 参考页面。

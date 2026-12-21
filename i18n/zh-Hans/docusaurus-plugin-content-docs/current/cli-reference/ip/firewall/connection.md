@@ -2,7 +2,10 @@
 sidebar_key: "cli-reference/ip/firewall/connection"
 title: "connection"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 ## ip/firewall/connection 
 **类型：** 目录
 
-列出连接跟踪保留的 IPv4 连接。所有属性均为只读。详情请参阅[连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking)。
+列出连接跟踪保留的 IPv4 连接。所有属性均为只读。详情请参阅[连接跟踪](../../../firewall-and-quality-of-service/connection-tracking.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="E" typ="expected">The connection was expected by a connection helper (`/ip/firewall/service-port`), for example the data connection of an FTP session.</ArgTableRow>

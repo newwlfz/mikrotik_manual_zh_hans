@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/mpls/traffic-eng/tunnel"
 title: "tunnel"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/tunnel
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T14:18:08.401Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-头端路由器上的 TE 隧道。发往隧道 `to-address` 的 VPLS 伪线将使用该隧道。请参阅[流量工程](/docs/user-guides/routing-and-networking-protocols)。
+头端路由器上的 TE 隧道。发往隧道 `to-address` 的 VPLS 伪线将使用该隧道。请参阅[流量工程](../../../user-guides/routing-and-networking-protocols.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

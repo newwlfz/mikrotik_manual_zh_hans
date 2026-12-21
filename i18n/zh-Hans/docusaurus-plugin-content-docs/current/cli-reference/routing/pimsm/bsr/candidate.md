@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/pimsm/bsr/candidate"
 sidebar_position: 1
 title: "candidate"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr/candidate
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T17:15:38.839Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-候选自举路由器（BSR）设置。优先级最高的候选者将成为 BSR，并将 RP 集合分发给所有 PIM 路由器。请参阅 [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) 页面。
+候选自举路由器（BSR）设置。优先级最高的候选者将成为 BSR，并将 RP 集合分发给所有 PIM 路由器。请参阅 [PIM-SM](../../../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The candidate is disabled.</ArgTableRow>

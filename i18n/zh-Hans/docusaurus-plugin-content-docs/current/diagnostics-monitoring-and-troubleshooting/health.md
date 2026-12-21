@@ -8,11 +8,7 @@ tags:
   - 'fan-control'
   - 'temperature'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/health
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "健康"
 ---
 
@@ -101,7 +97,7 @@ Columns: NAME, VALUE, TYPE
 
 ### 电源状态 {#power-supply-states}
 
-配备冗余电源的设备会报告每个电源的状态。对于带电池备份的设备，请参阅 [UPS](/docs/system-information-and-utilities/ups) 页面。可能的取值有：
+配备冗余电源的设备会报告每个电源的状态。对于带电池备份的设备，请参阅 [UPS](../system-information-and-utilities/ups.md) 页面。可能的取值有：
 
 | 值 | 说明 |
 | :-- | :-- |
@@ -121,7 +117,7 @@ Columns: NAME, VALUE, TYPE
 
 ## 风扇控制与行为 {#fan-control-and-behavior}
 
-[/system/health/settings](/docs/cli-reference/system/health/settings) 菜单控制带风扇设备的风扇行为。
+[/system/health/settings](../cli-reference/system/health/settings.md) 菜单控制带风扇设备的风扇行为。
 
 有三个参数可启动风扇：PoE-out 功耗、SFP 温度和 CPU 温度。当其中一个参数超过最佳值时，风扇启动。
 
@@ -143,7 +139,7 @@ Columns: NAME, VALUE, TYPE
 
 CRS3xx、CRS5xx 和 CCR2xxx 设备，以及修订版 CCR1036-8G-2S+-r2、CCR1036-12G-4S-r2 和 CCR1016-12S-1S+-r2 设备支持手动风扇控制。
 
-在 [`/system/health/settings`](/docs/cli-reference/system/health/settings) 中进行设置——所有参数，包括手动风扇控制选项 `fan-mode`、`use-fan`、`use-fan2`、`fan-switch` 和 `fan-on-threshold`，以及只读的 `active-fan`/`active-fan2` 状态，均在 CLI 参考中说明。带主风扇和辅助风扇的设备（如 RB1100、CCR1016 和 CCR1036 设备）也支持手动风扇控制。
+在 [`/system/health/settings`](../cli-reference/system/health/settings.md) 中进行设置——所有参数，包括手动风扇控制选项 `fan-mode`、`use-fan`、`use-fan2`、`fan-switch` 和 `fan-on-threshold`，以及只读的 `active-fan`/`active-fan2` 状态，均在 CLI 参考中说明。带主风扇和辅助风扇的设备（如 RB1100、CCR1016 和 CCR1036 设备）也支持手动风扇控制。
 
 例如，要让风扇至少以其最大转速的四分之一持续运行：
 
@@ -180,11 +176,11 @@ PWM 和 DC 风扇对风扇控制的反应不同。PWM 风扇会以线性方式�
 
 在 PoE out 设备上，`poe-fault` 类型与设备专用的 PoE 故障 LED 配合使用（它不像其他状态那样被分配）；当 PoE out 预算接近所支持的最大限制时，该类型会点亮 PoE 故障 LED。
 
-有关 LED 类型和设备支持的完整列表，请参阅 [LED](/docs/hardware/leds) 页面。
+有关 LED 类型和设备支持的完整列表，请参阅 [LED](../hardware/leds.md) 页面。
 
 ### SNMP trap
 
-如需基于 SNMP 的监控，请启用 `temp-exception` trap 生成器。温度达到 100 C 或达到 `cpu-overtemp-threshold` 设置的值时，路由器会发送 SNMP trap。详情请参阅 [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp) 页面。
+如需基于 SNMP 的监控，请启用 `temp-exception` trap 生成器。温度达到 100 C 或达到 `cpu-overtemp-threshold` 设置的值时，路由器会发送 SNMP trap。详情请参阅 [SNMP](./snmp.md) 页面。
 
 ### SNMP OIDs
 
@@ -224,11 +220,11 @@ PWM 和 DC 风扇对风扇控制的反应不同。PWM 风扇会以线性方式�
 curl -k -u admin https://192.168.88.1/rest/system/health
 ```
 
-详情请参阅 [REST API](/docs/developer-guides/rest-api) 页面。
+详情请参阅 [REST API](../developer-guides/rest-api.md) 页面。
 
 ### 通过电子邮件发送告警 {#send-an-email-alert}
 
-可以使用脚本配合 scheduler 定期检查读数，并在超过限值时发送电子邮件。先配置 [E-mail](/docs/system-information-and-utilities/e-mail) 设置，再添加脚本和 scheduler 条目：
+可以使用脚本配合 scheduler 定期检查读数，并在超过限值时发送电子邮件。先配置 [E-mail](../system-information-and-utilities/e-mail.md) 设置，再添加脚本和 scheduler 条目：
 
 ```ros
 /system/script/add name=temp-alert source={
@@ -241,4 +237,4 @@ curl -k -u admin https://192.168.88.1/rest/system/health
 
 脚本中的值为 CLI 打印的普通数字（54 C 对应 54），因此示例与 65 进行比较。
 
-有关所有参数，请参阅 [`/system/health`](/docs/diagnostics-monitoring-and-troubleshooting/health) 和 [`/system/health/settings`](/docs/cli-reference/system/health/settings) CLI 参考页面。
+有关所有参数，请参阅 [`/system/health`](./health.md) 和 [`/system/health/settings`](../cli-reference/system/health/settings.md) CLI 参考页面。

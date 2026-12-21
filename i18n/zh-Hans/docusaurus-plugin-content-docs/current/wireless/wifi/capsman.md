@@ -7,20 +7,16 @@ tags:
   - 'caps-man'
   - 'capsman'
 source: https://manual.mikrotik.com/docs/wireless/wifi/capsman
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 **Package:** `wifi-qcom`, `wifi-qcom-ac`
 
 CAPsMAN（Controlled Access Point system Manager）通过一台路由器管理多个接入点。这些接入点是 CAP（受控接入点）：它们连接到 CAPsMAN，从 CAPsMAN 获取 Wi-Fi 设置，并为客户端提供服务。设置仅保存在 CAPsMAN 路由器上，因此在此处更改设置会应用到所有接入点。
 
-本页介绍 WiFi 菜单中的 CAPsMAN，适用于使用 `wifi-qcom` 和 `wifi-qcom-ac` 软件包的接入点。使用旧版 `wireless` 软件包的接入点使用不同的 CAPsMAN：请参阅 [wireless 软件包的 CAPsMAN](/docs/wireless/wifi/capsman)。WiFi CAP 仅连接到 WiFi CAPsMAN，而 `wireless` CAP 仅连接到 `wireless` 软件包的 CAPsMAN。
+本页介绍 WiFi 菜单中的 CAPsMAN，适用于使用 `wifi-qcom` 和 `wifi-qcom-ac` 软件包的接入点。使用旧版 `wireless` 软件包的接入点使用不同的 CAPsMAN：请参阅 [wireless 软件包的 CAPsMAN](./capsman.md)。WiFi CAP 仅连接到 WiFi CAPsMAN，而 `wireless` CAP 仅连接到 `wireless` 软件包的 CAPsMAN。
 
-要逐步搭建网络，请从 [使用 CAPsMAN 的办公室 Wi-Fi](/docs/wireless/wifi/capsman/office-network) 开始。
+要逐步搭建网络，请从 [使用 CAPsMAN 的办公室 Wi-Fi](./capsman/office-network.md) 开始。
 
 ## 各部分运行位置 {#what-runs-where}
 
@@ -114,7 +110,7 @@ datapath 中的 `traffic-processing` 决定客户端流量从 Wi-Fi 接口发出
 
 `/interface/wifi/print` 中每个接口的注释显示模式，例如 `traffic processing on CAPsMAN (no encryption)`。
 
-使用 `wifi-qcom-ac` 软件包的接入点不会从 CAPsMAN 获取 `vlan-id`（`vlan-id configured, but interface does not support assigning vlans`），也无法向 CAPsMAN 发送客户端流量（`data channel not supported`）。将这些接口放入其自身网桥上的 VLAN 中，如[办公室指南](/docs/wireless/wifi/capsman/office-network)所述。多链路操作（MLO）不支持在 CAPsMAN 上处理流量。
+使用 `wifi-qcom-ac` 软件包的接入点不会从 CAPsMAN 获取 `vlan-id`（`vlan-id configured, but interface does not support assigning vlans`），也无法向 CAPsMAN 发送客户端流量（`data channel not supported`）。将这些接口放入其自身网桥上的 VLAN 中，如[办公室指南](./capsman/office-network.md)所述。多链路操作（MLO）不支持在 CAPsMAN 上处理流量。
 
 ## 证书 {#certificates}
 
@@ -125,7 +121,7 @@ CAPsMAN 可使用证书确保只有已知的 CAP 才能连接，并且 CAP 仅�
 - CAP 上的 `lock-to-caps-man=yes` 会将其锁定到所连接 CAPsMAN 的证书；`locked-caps-man-common-name` 会显示该证书。
 - CAPsMAN 上的 `require-peer-certificate=yes` 会拒绝没有证书的 CAP（`ssl: empty certificate chain received`）。该选项启用期间，新 CAP 无法请求其首个证书。待所有 CAP 都获得证书后再启用该选项。更改该选项会重新连接所有 CAP。
 
-如果 CAPsMAN 丢失其证书颁发机构（例如在重置后），则 CAP 会被拒绝并显示 `ssl: unknown CA certificate`，直到每个 CAP 都移除其证书并请求新证书。相关步骤请参阅[办公室网络指南](/docs/wireless/wifi/capsman/office-network)。
+如果 CAPsMAN 丢失其证书颁发机构（例如在重置后），则 CAP 会被拒绝并显示 `ssl: unknown CA certificate`，直到每个 CAP 都移除其证书并请求新证书。相关步骤请参阅[办公室网络指南](./capsman/office-network.md)。
 
 ## 升级 CAPs {#upgrade-the-caps}
 
@@ -196,8 +192,8 @@ set ca-certificate=auto enabled=yes
 
 ## 本节内容 {#in-this-section}
 
-- [使用 CAPsMAN 的办公室 Wi-Fi](/docs/wireless/wifi/capsman/office-network)：在 VLAN 中配置员工和访客 SSID、每个接入点的例外、`wifi-qcom-ac` 接入点、在 CAPsMAN 上处理流量、证书。
-- [在接入点之间引导客户端](/docs/wireless/wifi/configuring-steering)
-- [为单个 SSID 配置每设备密码和 VLAN](/docs/wireless/wifi/configuring-ppsk)
-- [使用 User Manager 配置企业级 Wi-Fi 和 MAC 认证](/docs/wireless/wifi/configuring-enterprise-and-mac-authentication)
-- CLI 参考：[`/interface/wifi/capsman`](/docs/wireless/wifi/capsman)、[`/interface/wifi/capsman/remote-cap`](/docs/cli-reference/interface/wifi/capsman/remote-cap)、[`/interface/wifi/provisioning`](/docs/cli-reference/interface/wifi/provisioning)、[`/interface/wifi/cap`](/docs/cli-reference/interface/wifi/cap)、[`/interface/wifi/datapath`](/docs/cli-reference/interface/wifi/datapath)。
+- [使用 CAPsMAN 的办公室 Wi-Fi](./capsman/office-network.md)：在 VLAN 中配置员工和访客 SSID、每个接入点的例外、`wifi-qcom-ac` 接入点、在 CAPsMAN 上处理流量、证书。
+- [在接入点之间引导客户端](./configuring-steering.md)
+- [为单个 SSID 配置每设备密码和 VLAN](./configuring-ppsk.md)
+- [使用 User Manager 配置企业级 Wi-Fi 和 MAC 认证](./configuring-enterprise-and-mac-authentication.md)
+- CLI 参考：[`/interface/wifi/capsman`](./capsman.md)、[`/interface/wifi/capsman/remote-cap`](../../cli-reference/interface/wifi/capsman/remote-cap.md)、[`/interface/wifi/provisioning`](../../cli-reference/interface/wifi/provisioning.md)、[`/interface/wifi/cap`](../../cli-reference/interface/wifi/cap.md)、[`/interface/wifi/datapath`](../../cli-reference/interface/wifi/datapath.md)。

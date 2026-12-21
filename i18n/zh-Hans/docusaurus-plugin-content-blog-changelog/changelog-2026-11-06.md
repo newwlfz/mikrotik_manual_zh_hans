@@ -3,20 +3,16 @@ title: "文档更新 - 2026 年 11 月 6 日"
 date: 2026-11-06T00:00:00.000Z
 slug: /changelog-2026-11-06
 source: https://manual.mikrotik.com/changelog/changelog-2026-11-06
-captured_at: '2026-12-21T07:33:54.770Z'
+captured_at: '2026-12-21T10:05:12.864Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 11 月 6 日"
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 2026 年 11 月 6 日文档变更摘要。
 
-## 认证和 AAA {#authentication--aaa}
+## 身份验证与 AAA {#authentication--aaa}
 
 -   **[证书](/docs/authentication-authorization-accounting/certificates)**：可以使用 `pem` 参数直接粘贴证书或私钥，而不必从文件导入。`/certificate/add` 仅接受未加密的私钥，而 `/certificate/import` 在提供 `passphrase` 时也接受加密的密钥。CLI 参考文档已描述该新参数。
 

@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/user"
 title: "user"
 source: https://manual.mikrotik.com/docs/cli-reference/user
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:18:38.219Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -17,14 +13,14 @@ translation_source: "tm"
 路由器管理用户账号。每个用户恰好属于一个 [组](/docs/cli-reference/docs/cli-reference/user/group)，该组授予用户拥有的权限（策略）。完整说明请参阅 [用户](/docs/cli-reference/docs/authentication-authorization-accounting/user)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="E" typ="expired">Password expired with [`/user/expire-password`](/docs/cli-reference/user/expire-password). At the next interactive login the user is asked to set a new password; setting a new password clears the flag.</ArgTableRow>
+<ArgTableRow arg="E" typ="expired">Password expired with [`/user/expire-password`](./user/expire-password.md). At the next interactive login the user is asked to set a new password; setting a new password clears the flag.</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">User account is disabled and cannot log in.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" mandatory="1">Login user name. Letters, digits and the characters `_` `.` `#` `-` `@` are allowed; the name must end with a letter or a digit and cannot start with `.` or `-`.</ArgTableRow>
 <ArgTableRow arg="group" typ="enum" mandatory="1">User group that grants the rights (policies) the user has.</ArgTableRow>
-<ArgTableRow arg="password" typ="string" mandatory="1">Login password. Any characters are accepted, including spaces, symbols and UTF-8. An explicitly empty value (`password=""`) allows logging in with a blank password. The complexity policy from [`/user/settings`](/docs/cli-reference/user/settings) applies when set.</ArgTableRow>
+<ArgTableRow arg="password" typ="string" mandatory="1">Login password. Any characters are accepted, including spaces, symbols and UTF-8. An explicitly empty value (`password=""`) allows logging in with a blank password. The complexity policy from [`/user/settings`](./user/settings.md) applies when set.</ArgTableRow>
 <ArgTableRow arg="inactivity-timeout" typ="time">Idle time after which `inactivity-policy` is applied to an interactive console session. Range 00:01:00 to 1d00:00:00. Default: 10m.</ArgTableRow>
 <ArgTableRow arg="inactivity-policy" typ="enum (none | logout | lockscreen)">
 Action taken when `inactivity-timeout` expires:

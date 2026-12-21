@@ -7,11 +7,7 @@ tags:
   - '802-11abgn'
   - 'nstreme'
 source: https://manual.mikrotik.com/docs/wireless/abgn
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 **软件包：** `wireless`
@@ -22,17 +18,17 @@ translation_source: "llm"
 
 | 页面 | 涵盖内容 |
 | :-- | :-- |
-| [无线接口](/docs/wireless/abgn/wireless-interface) | 接入点和站点模式、安全配置文件、访问列表和连接列表、虚拟接入点、扫描、WPS、中继器设置 |
-| [Nv2](/docs/wireless/abgn/nv2) | 用于点对点和点对多点链路的 TDMA 协议 |
-| [HWMP+ mesh](/docs/wireless/abgn/hwmpplus-mesh) | 基于 WDS 链路的二层 mesh |
-| [无线 VLAN](/docs/wireless/abgn/vlans-on-wireless) | 各自位于独立 VLAN 中的虚拟接入点，以及网桥 VLAN 过滤 |
-| [互通配置文件](/docs/wireless/abgn/interworking-profiles) | 供客户端使用的 Hotspot 2.0 (802.11u) 信息 |
-| [频谱扫描](/docs/wireless/abgn/spectral-scan) | 支持的射频的频谱分析仪 |
-| [无线故障排查](/docs/wireless/abgn/wireless-troubleshooting) | 调试日志、重传和常见连接问题 |
-| [wireless 软件包的 CAPsMAN](/docs/wireless/abgn/capsman) | 集中管理 `wireless` 接入点 |
+| [无线接口](./abgn/wireless-interface.md) | 接入点和站点模式、安全配置文件、访问列表和连接列表、虚拟接入点、扫描、WPS、中继器设置 |
+| [Nv2](./abgn/nv2.md) | 用于点对点和点对多点链路的 TDMA 协议 |
+| [HWMP+ 网状网络](./abgn/hwmpplus-mesh.md) | 基于 WDS 链路的二层 mesh |
+| [无线 VLAN](./abgn/vlans-on-wireless.md) | 各自位于独立 VLAN 中的虚拟接入点，以及网桥 VLAN 过滤 |
+| [互通配置文件](./abgn/interworking-profiles.md) | 供客户端使用的 Hotspot 2.0 (802.11u) 信息 |
+| [频谱扫描](./abgn/spectral-scan.md) | 支持的射频的频谱分析仪 |
+| [无线故障排查](./abgn/wireless-troubleshooting.md) | 调试日志、重传和常见连接问题 |
+| [wireless 软件包的 CAPsMAN](./abgn/capsman.md) | 集中管理 `wireless` 接入点 |
 
 :::info
-部分 802.11ac 设备可使用 `wifi-qcom-ac` 软件包运行 `/interface/wifi` 菜单。选择时请参阅 [Wi-Fi 5 (802.11ac)](/docs/wireless/wifi-ac)。`wireless` 软件包不支持 WPA3，也不支持快速漫游（802.11r）；这些功能需要使用 `/interface/wifi` 菜单。
+部分 802.11ac 设备可使用 `wifi-qcom-ac` 软件包运行 `/interface/wifi` 菜单。选择时请参阅 [Wi-Fi 5 (802.11ac)](./wifi-ac.md)。`wireless` 软件包不支持 WPA3，也不支持快速漫游（802.11r）；这些功能需要使用 `/interface/wifi` 菜单。
 :::
 
 <DocCardList />

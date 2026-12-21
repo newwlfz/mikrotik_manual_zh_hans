@@ -3,10 +3,7 @@ sidebar_key: "cli-reference/interface/vpls/monitor"
 sidebar_position: 1
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vpls/monitor
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -34,7 +31,7 @@ imposed-labels: 800000
 <ArgTableRow arg="local-label" typ="num">MPLS label assigned locally for this pseudowire (RFC 4447 Section 5.1).</ArgTableRow>
 <ArgTableRow arg="remote-status" typ="ubit (not-forwarding, attachment-circuit-rx-fault, attachment-circuit-tx-fault, pw-rx-fault, pw-tx-fault)">Pseudowire status received from the remote peer via LDP status signaling (RFC 4447 Section 5.4).</ArgTableRow>
 <ArgTableRow arg="remote-group" typ="num">Group ID of the remote peer, used for LDP status withdrawal aggregation (RFC 4447 Section 5.3).</ArgTableRow>
-<ArgTableRow arg="te-tunnel" typ="enum">Name of the transport tunnel. Shown when VPLS is running over a [Traffic Engineering](/docs/cli-reference/mpls/traffic-eng) tunnel.</ArgTableRow>
+<ArgTableRow arg="te-tunnel" typ="enum">Name of the transport tunnel. Shown when VPLS is running over a [Traffic Engineering](../../mpls/traffic-eng.md) tunnel.</ArgTableRow>
 <ArgTableRow arg="nexthops" typ="object { label: enum (expl-null | alert | expl-null6 | impl-null) { expl-null:0, alert:1, expl-null6:2, impl-null:3 }
 , nh: address
 , interface: iface_enum

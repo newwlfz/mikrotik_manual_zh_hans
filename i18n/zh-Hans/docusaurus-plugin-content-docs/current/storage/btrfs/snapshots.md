@@ -8,16 +8,12 @@ tags:
   - 'btrfs'
   - 'snapshots'
 source: https://manual.mikrotik.com/docs/storage/btrfs/snapshots
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:15:06.164Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "Btrfs 子卷和快照"
 ---
 
 :::info
-该功能需要 `rose-storage` 软件包；详情请参阅 [Storage](/docs/storage)。
+该功能需要 `rose-storage` 软件包；详情请参阅 [存储](../../storage.md)。
 :::
 
 ## 创建子卷 {#create-subvolumes}
@@ -158,7 +154,7 @@ sidebar_label: "Btrfs 子卷和快照"
 
 ## 传输快照 {#transfer-your-snapshots}
 
-[`/disk/btrfs/transfer`](/docs/cli-reference/disk/btrfs/transfer) 将只读快照以流的形式发送，并可在另一个 Btrfs 文件系统上接收。在本示例中，`RouterA`（10.99.0.1）存有快照，`RouterB`（10.99.0.2）将备份保存在标记为 `BackupBtrfsDisk` 的 Btrfs 文件系统上。
+[`/disk/btrfs/transfer`](../../cli-reference/disk/btrfs/transfer.md) 将只读快照以流的形式发送，并可在另一个 Btrfs 文件系统上接收。在本示例中，`RouterA`（10.99.0.1）存有快照，`RouterB`（10.99.0.2）将备份保存在标记为 `BackupBtrfsDisk` 的 Btrfs 文件系统上。
 
 ### 在 RouterOS 设备之间 {#between-routeros-devices}
 
@@ -173,7 +169,7 @@ sidebar_label: "Btrfs 子卷和快照"
 
    写入完成后，`/disk/btrfs/transfer/print detail` 中的条目为 `status="done"`，大小以 `bytes` 表示。
 
-2. 将文件复制到 `RouterB`，例如使用 [`/file/sync`](/docs/storage/rsync)，然后删除该同步条目：  
+2. 将文件复制到 `RouterB`，例如使用 [`/file/sync`](../rsync.md)，然后删除该同步条目：  
 
    ```routeros
    /file/sync/add local-path=BtrfsDisk/doc.send remote-address=10.99.0.2 \
@@ -191,4 +187,4 @@ sidebar_label: "Btrfs 子卷和快照"
 
 ### 通过 SSH 发送到 Linux 主机 {#send-over-ssh-to-a-linux-host}
 
-使用 `ssh-address`、`ssh-user` 和 `ssh-receive-mount` 代替 `file` 时，路由器会通过 SSH 连接到远程主机，并在该主机上运行 `btrfs` 命令来接收数据流。因此，接收端必须是安装了 Btrfs 工具的主机，例如 Linux 服务器；RouterOS 路由器无法通过 SSH 接收数据。路由器使用为其用户在 [`/user/ssh-keys/private`](/docs/cli-reference/user/ssh-keys/private) 中导入的私钥进行身份验证，并且远程主机密钥必须在 [`/ip/ssh/known-hosts`](/docs/management-tools/ssh#verify-remote-host-keys) 中受信任；请在接收主机上检查结果。
+使用 `ssh-address`、`ssh-user` 和 `ssh-receive-mount` 代替 `file` 时，路由器会通过 SSH 连接到远程主机，并在该主机上运行 `btrfs` 命令来接收数据流。因此，接收端必须是安装了 Btrfs 工具的主机，例如 Linux 服务器；RouterOS 路由器无法通过 SSH 接收数据。路由器使用为其用户在 [`/user/ssh-keys/private`](../../cli-reference/user/ssh-keys/private.md) 中导入的私钥进行身份验证，并且远程主机密钥必须在 [`/ip/ssh/known-hosts`](../../management-tools/ssh.md#verify-remote-host-keys) 中受信任；请在接收主机上检查结果。

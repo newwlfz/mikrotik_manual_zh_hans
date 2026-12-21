@@ -6,15 +6,11 @@ description: "netinstall-cli 是 Netinstall 的 Linux 命令行版本：准备�
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "Netinstall Linux 版"
 ---
 
-`netinstall-cli` 是 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) 的 Linux 版本，这是一个命令行程序，功能与 Windows 版本几乎相同。
+`netinstall-cli` 是 [Netinstall](../netinstall.md) 的 Linux 版本，这是一个命令行程序，功能与 Windows 版本几乎相同。
 
 `netinstall-cli` 需要 root 权限：请以 root 身份运行，或使用 `sudo` 运行。
 
@@ -50,7 +46,7 @@ sidebar_label: "Netinstall Linux 版"
    `-e` 会以空配置启动设备。要保留现有配置，省略
    `-e`（请参阅配置选项）。
 
-5. 在 Etherboot 模式下启动设备（请参阅 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)）。
+5. 在 Etherboot 模式下启动设备（请参阅 [Netinstall](../netinstall.md)）。
 
 `netinstall-cli` 等待设备，完成安装后退出：
 
@@ -98,7 +94,7 @@ netinstall-cli [-r] [-e] [-b] [-m [-o]] [-f] [-c] [-v] [--reboot] [--shutdown] [
 | 选项 | 描述 |
 | :-- | :-- |
 | **-s \<userscript>** | 安装自定义默认配置脚本。该脚本替换 RouterOS 的默认配置脚本（参见 `/system/default-configuration/custom-script/print`）。该脚本在 RouterOS 升级后仍保留在设备上，并在每次配置重置后使用，直到设备通过另一个脚本或不使用脚本重新安装。 |
-| **-sm \<modescript>** | 仅在安装后的首次启动时运行一次的脚本，在自定义或默认配置脚本之前运行。用于在部署期间设置 [device-mode](/docs/system-information-and-utilities/device-mode)、受保护的 RouterBOOT 和其他设置。脚本运行后，RouterOS 会将其删除。如果该脚本更改 device-mode，设备会在脚本运行后立即重启。 |
+| **-sm \<modescript>** | 仅在安装后的首次启动时运行一次的脚本，在自定义或默认配置脚本之前运行。用于在部署期间设置 [device-mode](../../../system-information-and-utilities/device-mode.md)、受保护的 RouterBOOT 和其他设置。脚本运行后，RouterOS 会将其删除。如果该脚本更改 device-mode，设备会在脚本运行后立即重启。 |
 | **-k \<keyfile>** | 从 `.key` 文件安装许可证密钥。 |
 
 ### 多台设备 {#several-devices}
@@ -130,5 +126,5 @@ netinstall-cli [-r] [-e] [-b] [-m [-o]] [-f] [-c] [-v] [--reboot] [--shutdown] [
 | **PACKAGE** | 要安装的 RouterOS 软件包（`.npk` 文件）。`routeros` 软件包必须放在第一位。 |
 
 :::tip
-如需其他安装方法，请参阅 [Netinstall for Windows](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows) 或 [Netinstall package](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package)。
+如需其他安装方法，请参阅 [Windows 版 Netinstall](./netinstall-windows.md) 或 [Netinstall 软件包](./netinstall-package.md)。
 :::

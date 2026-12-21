@@ -7,11 +7,7 @@ tags:
   - 'netflow'
   - 'ipfix'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "流量流"
 ---
 
@@ -28,7 +24,7 @@ Traffic Flow 仅处理经过路由器 CPU 的流量。HW-offloaded 流量（例�
 
 ## Enable Traffic Flow and choose interfaces
 
-在 [`/ip/traffic-flow`](/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow) 中启用该服务：
+在 [`/ip/traffic-flow`](./traffic-flow.md) 中启用该服务：
 
 ```ros
 [admin@MikroTik] > /ip/traffic-flow/set enabled=yes
@@ -43,7 +39,7 @@ Traffic Flow 仅处理经过路由器 CPU 的流量。HW-offloaded 流量（例�
          sampling-space: 0
 ```
 
-`cache-entries` 的默认值取决于设备内存（较大规格的板卡为 256k，最小规格的板卡为 4k）。`active-flow-timeout` 和 `inactive-flow-timeout` 决定流何时过期并导出（参见[参数说明](/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow)）。
+`cache-entries` 的默认值取决于设备内存（较大规格的板卡为 256k，最小规格的板卡为 4k）。`active-flow-timeout` 和 `inactive-flow-timeout` 决定流何时过期并导出（参见[参数说明](./traffic-flow.md)）。
 
 ### 数据包采样 {#packet-sampling}
 
@@ -58,7 +54,7 @@ Traffic Flow 仅处理经过路由器 CPU 的流量。HW-offloaded 流量（例�
 
 ## 添加导出目标 {#add-export-targets}
 
-在 [`/ip/traffic-flow/target`](/docs/cli-reference/ip/traffic-flow/target) 中添加接收流数据的主机：
+在 [`/ip/traffic-flow/target`](../cli-reference/ip/traffic-flow/target.md) 中添加接收流数据的主机：
 
 ```ros
 [admin@MikroTik] > /ip/traffic-flow/target/add dst-address=192.168.0.2 \
@@ -87,7 +83,7 @@ Columns: SRC-ADDRESS, DST-ADDRESS, PORT, VERSION
 
 ## 为 IPFIX 选择导出的字段 {#choose-exported-fields-for-ipfix}
 
-[`/ip/traffic-flow/ipfix`](/docs/cli-reference/ip/traffic-flow/ipfix) 菜单用于选择 IPFIX 流记录中包含哪些字段：地址、端口、协议、标志、接口、时间信息（例如 `sys-init-time`、`first-forwarded`、`last-forwarded`）、NAT 地址和端口等，所有行均在 [CLI reference](/docs/cli-reference/ip/traffic-flow/ipfix) 中列出。
+[`/ip/traffic-flow/ipfix`](../cli-reference/ip/traffic-flow/ipfix.md) 菜单用于选择 IPFIX 流记录中包含哪些字段：地址、端口、协议、标志、接口、时间信息（例如 `sys-init-time`、`first-forwarded`、`last-forwarded`）、NAT 地址和端口等，所有行均在 [CLI reference](../cli-reference/ip/traffic-flow/ipfix.md) 中列出。
 
 所有字段默认启用；使用 `set` 删除不需要的字段：
 
@@ -97,7 +93,7 @@ Columns: SRC-ADDRESS, DST-ADDRESS, PORT, VERSION
 
 ## 备注 {#notes}
 
-流量流（traffic flow）在 [packet flow](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) 图中 input、forward 和 output 链堆栈的末端记录流量，因此只有到达这些链之一的流量才会被统计。
+流量流（traffic flow）在 [RouterOS 中的数据包流程](../firewall-and-quality-of-service/packet-flow-in-routeros.md) 图中 input、forward 和 output 链堆栈的末端记录流量，因此只有到达这些链之一的流量才会被统计。
 
 因此，不能使用连接到路由器的交换机上的镜像端口来统计镜像数据包：镜像帧在到达 input 链之前就会被丢弃。
 

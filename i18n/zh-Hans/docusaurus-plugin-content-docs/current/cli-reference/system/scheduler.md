@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/scheduler"
 sidebar_position: 27
 title: "scheduler"
 source: https://manual.mikrotik.com/docs/cli-reference/system/scheduler
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T22:19:59.584Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## system/scheduler
 **类型：** 目录
 
-Scheduler 条目在设定的日期和时间、按设定的间隔重复、系统启动时或选定的工作日运行 RouterOS 命令或 `/system/script` 条目。示例及下次运行时间的计算方法，请参阅 [Scheduler](/docs/cli-reference/system/scheduler) 指南。`reset` 命令会清除 `on-event`，并将 `interval` 设置为 `0s`；该命令不会重置 `run-count`。
+Scheduler 条目在设定的日期和时间、按设定的间隔重复、系统启动时或选定的工作日运行 RouterOS 命令或 `/system/script` 条目。示例及下次运行时间的计算方法，请参阅 [Scheduler](./scheduler.md) 指南。`reset` 命令会清除 `on-event`，并将 `interval` 设置为 `0s`；该命令不会重置 `run-count`。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled entry; it does not run until enabled.</ArgTableRow>
@@ -50,7 +46,7 @@ An `interval` of `1d` or longer is not supported when `days` is set; the entry t
 <ArgTableRow arg="on-event" typ="alt { script: string
  }">RouterOS commands to run, or the name of a `/system/script` entry. A script called by name runs with this entry's `policy`; it is refused with `not enough permissions` when the script's own policy has rights this entry's policy lacks. Default: empty.</ArgTableRow>
 <ArgTableRow arg="policy" typ="multi { array-id, policy: enum
- }">Policies the commands run with. Commands that need a missing policy fail with `not enough permissions (9)` in the log. See [script permissions](/docs/developer-guides/scripting#script-permissions). Default: the policies of the user who adds the entry, limited to `ftp`, `reboot`, `read`, `write`, `policy`, `test`, `password`, `sniff`, `sensitive` and `romon`.</ArgTableRow>
+ }">Policies the commands run with. Commands that need a missing policy fail with `not enough permissions (9)` in the log. See [script permissions](../../developer-guides/scripting.md#script-permissions). Default: the policies of the user who adds the entry, limited to `ftp`, `reboot`, `read`, `write`, `policy`, `test`, `password`, `sniff`, `sensitive` and `romon`.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

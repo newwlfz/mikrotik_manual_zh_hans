@@ -7,14 +7,10 @@ tags:
   - 'mpls'
   - 'ldp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/ldp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
-RouterOS 为 IPv4 和 IPv6 实现标签分发协议（LDP，[RFC 5036](https://www.rfc-editor.org/rfc/rfc5036) 和 [RFC 7552](https://www.rfc-editor.org/rfc/rfc7552)）。LDP 路由器（标签交换路由器，LSR）交换其路由表中路由的标签，从而沿路由协议的路径建立标签交换路径（LSP）。标签交换的工作方式请参阅 [MPLS](/docs/user-guides/routing-and-networking-protocols/mpls/ldp)。
+RouterOS 为 IPv4 和 IPv6 实现标签分发协议（LDP，[RFC 5036](https://www.rfc-editor.org/rfc/rfc5036) 和 [RFC 7552](https://www.rfc-editor.org/rfc/rfc7552)）。LDP 路由器（标签交换路由器，LSR）交换其路由表中路由的标签，从而沿路由协议的路径建立标签交换路径（LSP）。标签交换的工作方式请参阅 [MPLS](./ldp.md)。
 
 ## MPLS 前提条件 {#prerequisites-for-mpls}
 
@@ -32,11 +28,11 @@ add address=10.255.255.1/32 interface=lo
 
 ### IP 连通性 {#ip-connectivity}
 
-LDP 为活动路由分发标签，因此必须首先确保 IP 路由正常工作。默认情况下，LDP 为活动 IGP 路由分发标签：直连路由、静态路由以及从路由协议学习到的路由，但不包括 BGP。请按照各自页面中的说明配置 IGP，例如 [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) 或[静态路由](/docs/user-guides/routing-and-networking-protocols/routing-decision)。LDP 支持 ECMP 路由。
+LDP 为活动路由分发标签，因此必须首先确保 IP 路由正常工作。默认情况下，LDP 为活动 IGP 路由分发标签：直连路由、静态路由以及从路由协议学习到的路由，但不包括 BGP。请按照各自页面中的说明配置 IGP，例如 [OSPF](../unicast/ospf.md) 或[静态路由](../routing-decision.md)。LDP 支持 ECMP 路由。
 
 配置 LDP 之前，先检查每台路由器是否都能到达其他路由器的 loopback 地址：从 loopback 地址向 loopback 地址执行 Ping 或 Traceroute。
 
-## 示例配置 {#example-setup}
+## 示例设置 {#example-setup}
 
 本示例在一条由四台路由器组成的链路上构建 LDP。每台路由器都有一个 loopback 地址 10.255.255.N，链路上运行 OSPF 并宣告这些 loopback 地址。
 
@@ -285,7 +281,7 @@ set [find] tcp-md5-key=Ex4mple-ldp-key
 当密钥不同时，TCP 连接会失败，邻居无法进入运行状态：
 `/mpls/ldp/neighbor/print` 不会为其显示 `O` 标志。更改实例密钥会重启实例，因此其所有 LDP 会话都会中断并重新建立。
 
-要为某个邻居使用不同的密钥，请在 [`/mpls/ldp/neighbor`](/docs/cli-reference/mpls/ldp/neighbor) 中的静态条目上设置 `tcp-md5-key`。对于该邻居，邻居密钥优先于实例密钥。在 R1 上：
+要为某个邻居使用不同的密钥，请在 [`/mpls/ldp/neighbor`](../../../cli-reference/mpls/ldp/neighbor.md) 中的静态条目上设置 `tcp-md5-key`。对于该邻居，邻居密钥优先于实例密钥。在 R1 上：
 
 ```ros
 /mpls/ldp/neighbor
@@ -307,7 +303,7 @@ add transport=10.255.255.1 tcp-md5-key=Ex4mple-peer-key
 
 [RFC 4950](https://www.rfc-editor.org/rfc/rfc4950) 为 ICMP 增加了 MPLS 扩展：ICMP 报文可以携带导致该报文的那个数据包上的标签栈。对 MPLS 而言，相关的 ICMP 报文是 Time Exceeded 和 Fragmentation Needed。
 
-标签既携带标签值，也携带 TTL 字段。在 [`/mpls/settings`](/docs/cli-reference/mpls/settings) 中设置 `propagate-ttl=yes`（默认值）时，为 IP 数据包添加标签的路由器会把 IP TTL 复制到标签中，而移除最后一个标签的路由器会把标签 TTL 复制回 IP 首部。因此，支持该 MPLS 扩展的 traceroute 会显示 MPLS 网络内部的路由器及其收到的标签。以下是 R1 到 R4 的 traceroute：
+标签既携带标签值，也携带 TTL 字段。在 [`/mpls/settings`](../../../cli-reference/mpls/settings.md) 中设置 `propagate-ttl=yes`（默认值）时，为 IP 数据包添加标签的路由器会把 IP TTL 复制到标签中，而移除最后一个标签的路由器会把标签 TTL 复制回 IP 首部。因此，支持该 MPLS 扩展的 traceroute 会显示 MPLS 网络内部的路由器及其收到的标签。以下是 R1 到 R4 的 traceroute：
 
 ```text
 [admin@MikroTik] > /tool/traceroute 10.255.255.4 src-address=10.255.255.1 count=3
@@ -336,8 +332,8 @@ STATUS 列显示数据包在触发 ICMP Time Exceeded 消息时所携带的标�
 
 标签绑定过滤器可减少路由器分发的绑定，从而降低资源占用和网络负载。RouterOS 有两个过滤器列表：
 
-- [`/mpls/ldp/advertise-filter`](/docs/cli-reference/mpls/ldp/advertise-filter)：路由器向 LDP 邻居通告哪些标签绑定。
-- [`/mpls/ldp/accept-filter`](/docs/cli-reference/mpls/ldp/accept-filter)：路由器从 LDP 邻居接受哪些标签绑定。
+- [`/mpls/ldp/advertise-filter`](../../../cli-reference/mpls/ldp/advertise-filter.md)：路由器向 LDP 邻居通告哪些标签绑定。
+- [`/mpls/ldp/accept-filter`](../../../cli-reference/mpls/ldp/accept-filter.md)：路由器从 LDP 邻居接受哪些标签绑定。
 
 每个列表都有顺序。规则匹配绑定的条件为：规则的 prefix 包含绑定的 prefix，且规则的 neighbor 匹配（未配置 neighbor 时匹配所有邻居）。未匹配任何规则的绑定会被通告或接受。
 
@@ -438,4 +434,4 @@ set [find] afi=ip,ipv6 preferred-afi=ipv6 \
 5. ipv4,ipv6：使用 IPv6 会话并分发 IPv4 和 IPv6 标签。
 6. ipv4,ipv6+ds6：使用 IPv6 会话并分发 IPv4 和 IPv6 标签。
 
-所有 LDP 参数均在 [LDP CLI 参考](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) 中进行了描述。
+所有 LDP 参数均在 [LDP CLI 参考](./ldp.md) 中进行了描述。

@@ -7,382 +7,305 @@ tags:
   - 'iot'
   - 'publish-subscribe'
 source: https://manual.mikrotik.com/docs/internet-of-things/mqtt
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 ---
 
-本节介绍 MQTT 集成示例。可借助这些示例将 RouterOS 的 MQTT 发布和订阅工作流连接到 Kaa IoT、ThingsBoard 等物联网平台。
+MQTT 是 OASIS 和 ISO 的开放标准，是一种轻量级的发布-订阅协议，用于在设备之间传输消息。典型的 MQTT 部署包含三种角色：
+
+- 发布者向代理上的主题发送消息。
+- 代理（MQTT 服务器）接收消息，并将每条消息转发给订阅了该主题的客户端。
+- 订阅者接收其订阅主题的消息。
+
+RouterOS 是 MQTT 客户端：它在代理上发布消息并订阅主题。如需在路由器本身上运行代理，请使用 [Container](../containers.md)，具体示例请参阅 [Container - mosquitto MQTT 服务器](../containers/user-guides/container-mosquitto-mqtt-server.md)。
+
+MQTT 客户端属于 `iot` 软件包，这是针对路由器架构的额外软件包（请参阅[软件包](../getting-started/installation-and-upgrade/packages.md)）。安装后会出现 `/iot/mqtt` 菜单。
+
+使用云平台和 IoT 服务的示例：
+
+- [MQTT/HTTPS example with the AWS cloud platform](./bluetooth/user-guides/mqtt-https-and-aws-configuration.md)
+- [MQTT example with the Azure cloud platform](./bluetooth/user-guides/mqtt-and-azure-configuration.md)
+- [MQTT 和 ThingsBoard 配置](./mqtt/mqtt-and-thingsboard-configuration.md)
+- [Kaa IoT 设置](./mqtt/kaa-iot-setup.md)
+
+AWS 和 Azure 示例会发布 Bluetooth 标签数据，因此需要使用内置 Bluetooth 芯片的设备，例如 [KNOT](https://mikrotik.com/product/knot)。
 
 <DocCardList />
 
-MQTT 是一种开放的 OASIS 和 ISO 标准轻量级发布-订阅网络协议，用于在设备之间传输消息。典型的 MQTT 通信拓扑包括：
+## 连接到代理 {#connect-to-a-broker}
 
-- MQTT 发布者 → 向服务器发送信息的设备。
-- MQTT 代理 → 存储数据的服务器。
-- MQTT 订阅者 → 读取/监控服务器上发布的数据的设备。
-
-RouterOS 可以充当 MQTT 发布者和订阅者（从 **7.11beta2** 开始）。还可以通过 [Container](/docs/containers) 功能运行 MQTT 代理/服务器。有关 Mosquitto MQTT 代理配置，请访问[此链接](/docs/containers/user-guides/container-mosquitto-mqtt-server)。
-
-以下列出了 MQTT 发布场景的应用示例：
-
-a) [MQTT/HTTPS example with AWS cloud platform](https://help.mikrotik.com/docs/pages/viewpage.action?pageId=63045633)
-
-b) [MQTT example with Azure cloud platform](https://help.mikrotik.com/docs/display/UM/MQTT+and+Azure+configuration)
-
-c) [MQTT and ThingsBoard configuration](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)
-
-请注意，AWS 和 Azure 示例（脚本）演示了发布蓝牙标签数据。目前，只有 [KNOT](https://mikrotik.com/product/knot) 内置蓝牙芯片。
-
-## 配置 {#configuration}
-
-**Sub-menu:** `/iot/mqtt`
-
-***注意**：* 需要 **iot** 软件包。
-
-IoT 软件包在 RouterOS 6.48.3 版本中提供。可从[下载页面](https://mikrotik.com/download)获取，位于“Extra packages”下。
-
-| 属性 | 说明 |
-| :-- | :-- |
-| **brokers** | 已配置的 MQTT broker 列表。 |
-| **connect** | 用于指定要连接的 broker 的命令。 |
-| **disconnect** | 用于指定要断开连接的 broker 的命令。 |
-| **publish** | 用于定义需要发布的 MQTT 消息的命令。 |
-| **subscribe** | 用于定义要订阅的 MQTT 主题的命令。 |
-| **subscriptions** | 已订阅主题和已接收消息的列表。 |
-| **unsubscribe** | 用于指定要取消订阅的主题的命令。 |
-
-### Brokers
-
-**Sub-menu:** `/iot/mqtt/brokers`
-
-要添加新的 MQTT broker（或 MQTT 服务器），请运行以下命令：
+添加代理并连接到它。在本示例中，代理位于 192.168.99.10，使用默认的 MQTT 端口 1883，并接受用户 `mario`：
 
 ```ros
-/iot/mqtt/brokers/add
+/iot/mqtt/brokers/add name=mq-broker address=192.168.99.10 \
+    client-id=office-router username=mario password=mqtt-example-pass
+/iot/mqtt/connect broker=mq-broker
 ```
 
-可配置属性如下所示：
-
-| 属性 | 描述 |
-| :-- | :-- |
-| **address** (*IP\|hostname*; Default: ) | 代理的 IP 地址或主机名。 |
-| **auto-connect** (*yes \| no*; Default: **no**) | 启用后，当与 MQTT 代理的连接断开或中断时，RouterOS 会反复尝试重新建立连接。 |
-| **certificate** (*string*; Default: ) | 用于 SSL 连接的[证书存储中的证书](/docs/authentication-authorization-accounting/certificates)。 |
-| **client-id** (*string*; Default: ) | 用于连接的唯一 ID。代理使用此 ID 识别客户端。 |
-| **keep-alive** (*integer:30..64800*; Default: **60**) | 定义时间（以秒为单位）的参数，超过该时间后客户端应“ping”MQTT 代理以表明自己“存活”，从而确保连接持续。此值应根据 MQTT 代理设置进行设置。 |
-| **name** (*string*; Default: ) | 代理的描述性名称。 |
-| **parallel-scripts-limit**(*integer:3..1000;* Default: off) | 定义此代理的 [on-message](/docs/internet-of-things/mqtt#subscriptions) 功能允许同时运行的脚本数量。当大量消息持续发布时，可用于降低 CPU 使用率。 |
-| **password** (*string*; Default: ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 代理的密码（如果代理要求）。 |
-| **port** (*integer:*0..4294967295**; Default: **1883**) | 代理使用的网络端口。 |
-| **ssl** (*yes \| no*; Default: **no**) | 安全套接层配置。 |
-| **username** (*string*; Default: ) | 代理的用户名（如果代理要求）。 |
-| **will-message** (*string*; Default: ) | 配置最后遗嘱（LWT）消息，该消息将在连接期间发送到代理。此消息将存储在代理上。除非 RouterOS 意外断开与代理的连接（未发送正确的“DISCONNECT”数据包），否则该消息不会（由代理）发布。 |
-| **will-qos**(*integer*; Default: ) | 配置 LWT 消息的 QoS 值。 |
-| **will-retain**(yes \| no; Default: ) | 配置是否保留 LWT 消息。 |
-| **will-topic**(*string*; Default: ) | 配置 LWT 主题，**will-message** 将发布到该主题。 |
-
-添加代理的示例：
+检查路由器是否已连接：
 
 ```ros
-/iot/mqtt/brokers/add name="broker" address="192.168.88.33" port=1883 ssl=no client-id="test-client" auto-connect=no keep-alive=60
+[admin@MikroTik] > /iot/mqtt/brokers/print proplist=name,client-id,username,connected
+0  name="mq-broker" client-id="office-router" username="mario" connected=yes
 ```
 
-结果：
+为每台路由器设置各自的 `client-id`。代理通过此 ID 识别客户端；当第二个客户端使用已连接的 ID 连接时，代理会关闭第一个连接。`client-id` 为空时，路由器以 `MT` 身份连接。
+
+`connect` 仅打开一次连接。要在代理重启或网络故障后保持路由器连接，请设置 `auto-connect=yes`，如本页“遗嘱”一节所述。要关闭连接，请运行 `/iot/mqtt/disconnect broker=mq-broker`。无法删除已连接的代理：请先断开连接。
+
+## 发布消息 {#publish-a-message}
+
+将路由器的状态发布到 `office/router/status` 主题：
 
 ```ros
-/iot/mqtt/brokers/print
- 0 name="broker" address="192.168.88.33" port=1883 ssl=no client-id="test-client" auto-connect=no keep-alive=60 connected=no 
+/iot/mqtt/publish broker=mq-broker topic="office/router/status" \
+    message="online" qos=1 retain=yes
 ```
 
-### 连接 {#connect}
+设置 `retain=yes` 后，代理会保留该主题的最后一条消息，并将其发送给之后订阅的每个客户端。在另一台主机上使用 Mosquitto 命令行客户端进行检查：
 
-**Sub-menu:** `/iot/mqtt/connect`
+```bash
+$ mosquitto_sub -h 192.168.99.10 -u mario -P mqtt-example-pass \
+    -t office/router/status -v -C 1
+office/router/status online
+```
 
-要连接到预配置的 MQTT 代理，请执行以下命令：
+`qos` 参数用于选择消息的 MQTT 服务质量：
+
+- `0`（默认）- 消息最多接收一次：路由器发送一次，不等待确认。
+- `1` - 消息至少接收一次：路由器会持续发送，直到收到代理的确认（`PUBACK`）。
+- `2` - 消息恰好接收一次：路由器与代理交换四个数据包（`PUBLISH`、`PUBREC`、`PUBREL`、`PUBCOMP`）。
+
+`publish` 在路由器尚未连接时会先连接到代理，之后连接保持打开。若仅通过已打开的连接发布，请设置 `force=no`：此时命令会失败并返回 `Broker not connected`。若要在消息发送后关闭连接，请设置 `disconnect-after=yes`。
+
+不能向包含通配符 `+` 或 `#` 的主题发布。此时命令会失败并返回 `Invalid topic`。
+
+## 订阅主题 {#subscribe-to-topics}
+
+订阅路由器接收命令的主题，以及 `office/sensors/` 下的所有主题：
 
 ```ros
-/iot/mqtt/connect broker="broker"
+/iot/mqtt/subscribe broker=mq-broker topic="office/router/cmd"
+/iot/mqtt/subscribe broker=mq-broker topic="office/sensors/#" qos=1
 ```
 
-如果连接成功，“**connected**”参数应变为“**yes**”：
+主题可以包含 MQTT 通配符：
 
-```ros
-/iot/mqtt/brokers/print
- 0 name="broker" address="192.168.88.33" port=1883 ssl=no client-id="test-client" auto-connect=no keep-alive=60 connected=yes
-```
+- `#` 匹配主题末尾任意数量的层级。`office/sensors/#` 会接收 `office/sensors/humidity` 和 `office/sensors/hall/temperature`。
+- `+` 匹配恰好一个层级。`office/+/temperature` 会接收 `office/kitchen/temperature`，但不会接收 `office/sensors/hall/temperature`。
 
-### Disconnect
-
-**Sub-menu:** `/iot/mqtt/disconnect`
-
-要从 MQTT 代理断开连接，请执行以下命令：
-
-```ros
-/iot/mqtt/disconnect broker="broker"
-```
-
-要确认已从代理断开连接，请执行以下命令，应显示“**connected=no**”：
-
-```ros
-/iot/mqtt/brokers/print            
- 0 name="broker" address="192.168.88.33" port=1883 ssl=no client-id="test-client" auto-connect=no keep-alive=60 connected=no 
-```
-
-### 发布 {#publish}
-
-**Sub-menu:** `/iot/mqtt/publish`
-
-Publish 菜单用于向 MQTT broker 发送 MQTT 消息。
-
-| 属性 | 说明 |
-| :-- | :-- |
-| **broker** (*string*; Default: ) | 选择 broker，即消息发布的目标位置。 |
-| **disconnect-after** (*yes \| no*; Default: **no**) | 该参数确保发布的消息发送后，与 broker 的连接自动断开。 |
-| **force** (*yes \| no*; Default: **yes**) | 若设为 “yes”，当与 broker 的连接尚未建立（“**connected=no**”）且尝试发布消息时，RouterOS 会先尝试与指定的 broker 建立 MQTT 连接，然后再发布消息。若设为 “no”，除非连接事先已建立（“**connected=yes**”），否则 RouterOS 无法发送该消息。 |
-| **message** (*string*; Default: ) | 希望发布到 broker 的消息。 |
-| **qos** (*integer*: 0..2; Default: **0**) | 服务质量参数，由 broker 定义。 <br/><ul><li>qos=0 → 消息最多被接收一次（消息发出后即不再关心结果，即发即忘）；</li><li>qos=1 → 消息至少被接收一次（消息会持续发送，直到发布者从 broker 收到确认数据包 <code>PUBACK</code>）；</li><li>qos=2 → 消息恰好被接收一次（消息发出后经过四次数据包交互，以确保只投递一次）；</li></ul> |
-| **retain** (*yes \| no*; Default: **no**) | 在无人订阅该主题时，是保留消息还是丢弃消息。该参数由 broker 定义。 <br/> 保留消息保存在 broker 上，并由 broker 自动发送给新的订阅者。 |
-| **topic** (*string*; Default: ) | 主题，由 broker 定义。 |
-
-发布消息的示例：
-
-```ros
-/iot/mqtt/publish message="test-message" broker="broker" topic="my/test/topic"
-```
-
-### 订阅 {#subscribe}
-
-**Sub-menu:** `/iot/mqtt/subscribe`
+`subscribe` 命令会在已打开的连接上立即订阅；如果路由器尚未连接，则先建立连接（设置 `force=no` 则改为直接失败）。该命令还会将订阅保存到 `/iot/mqtt/subscriptions`，路由器每次连接时都会订阅该列表中的每个主题。
 
 :::info
-请记住，如果与 broker 的连接仍在进行中（连接状态为“**connected=yes**”），且你通过该 broker 订阅主题，则必须重新建立连接！
+直接在 `/iot/mqtt/subscriptions` 中添加（使用 `add`）的订阅只会在下一次连接时到达代理：如果路由器已连接，请重新建立连接。
 :::
 
-该菜单用于从 broker 订阅 MQTT 主题。
+当传感器发布值时，例如使用 Mosquitto 客户端：
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **broker** (*string*; Default: ) | 选择要订阅的 broker。 |
-| **force** (*yes \| no*; Default: **yes**) | 如果设置为“yes”，当与 broker 的连接尚未建立（“**connected=no**”）并尝试订阅时，RouterOS 会先尝试与指定的 broker 建立 MQTT 连接，然后订阅该主题。如果设置为“no”，除非事先已建立连接（“**connected=yes**”），否则 RouterOS 将无法订阅该主题。 |
-| **qos** (*integer:*0..2**; Default: **0**) | 服务质量参数，由 broker 定义。 |
-| **topic** (*string*; Default: ) | 要订阅的主题，由 broker 定义。 |
-
-#### 订阅示例 {#an-example-of-a-subscription}
-
-```ros
-/iot/mqtt/subscribe broker="broker" topic="my/test/topic"
+```bash
+$ mosquitto_pub -h 192.168.99.10 -u mario -P mqtt-example-pass \
+    -t office/sensors/hall/temperature -m 21.5
 ```
 
-也支持通配符订阅（单级通配符 “**+**” 和多级通配符 “**#**”）（RouterOS **不允许向通配符主题发布消息，但允许订阅**此类主题）：
+订阅和接收到的消息会显示在 RouterOS 中：
 
 ```ros
-/iot/mqtt/subscribe broker="broker" topic="my/test/#"
-/iot/mqtt/subscribe broker="broker" topic="my/test/+"
-```
+[admin@MikroTik] > /iot/mqtt/subscriptions/print
+0  broker=mq-broker topic="office/router/cmd" qos=0 on-message=""
+ 
+1  broker=mq-broker topic="office/sensors/#" qos=1 on-message=""
 
-这意味着，如果订阅 `topic="my/test/#"`，就能收到发布到任何以通配符符号 “#” 之前那段模式开头的主题的消息（例如 `"my/test/topic"`、`"my/test/topic/something"`）。
-
-同样，如果订阅 `topic="my/test/+"`，就能收到发布到 +1 级主题上的消息（例如 `"my/test/topic"`、`"my/test/something"`）。
-
-### 订阅 {#subscriptions}
-
-**Sub-menu:** `/iot/mqtt/subscriptions`
-
-本节用于管理已添加的订阅（此前通过 [Subscribe](/docs/internet-of-things/mqtt#subscribe) 一节添加）。
-
-其属性与 [Subscribe](/docs/internet-of-things/mqtt#subscribe) 一节相同。
-
-:::info
-从 **v7.12beta9** 开始，此菜单允许你为订阅添加“**on-message**”设置。
-:::
-
-| 属性 | 说明 |
-| :-- | :-- |
-| **on-message**（*string*；默认值：） | 配置一个[脚本](/docs/developer-guides/scripting)，当订阅的主题中收到新消息时，该脚本将自动启动/运行。 |
-
-要检查已订阅的主题，请执行以下命令：
-
-```ros
-/iot/mqtt/subscriptions/print
-0 broker=broker topic="my/test/topic" qos=0
-```
-
-按上文 **发布** 部分所示发布测试消息后：
-
-```ros
-/iot/mqtt/publish message="test-message" broker="broker" topic="my/test/topic"
-```
-
-你应当可以在以下位置查看接收到的消息：
-
-```ros
-/iot/mqtt/subscriptions/recv/print
- 0 broker=broker topic="my/test/topic" data="test-message" time=2023-05-22 16:57:00 
+[admin@MikroTik] > /iot/mqtt/subscriptions/recv/print
+0  broker=mq-broker topic="office/sensors/hall/temperature" data="21.5"
+   time=2026-12-18 14:58:30
 ```
 
 :::info
-接收到的消息列表最多保留 1024 个条目，超过后，较旧的条目将被新条目覆盖。
+接收到的消息列表最多约 1024 条：新消息会覆盖最旧的消息。
 :::
 
-要清除已存储的消息，请执行以下命令：
+路由器订阅某个主题后，就会收到代理上的保留消息。要清空列表，请运行 `/iot/mqtt/subscriptions/recv/clear`。要实时查看到达的消息，请运行 `/iot/mqtt/subscriptions/monitor-data`。该命令显示最后接收到的消息，并在有新消息到达时刷新。
+
+要停止接收某个主题，请取消订阅。该命令还会从 `/iot/mqtt/subscriptions` 中删除该条目：
 
 ```ros
-/iot/mqtt/subscriptions/recv/clear
+/iot/mqtt/unsubscribe broker=mq-broker topic="office/sensors/#"
 ```
 
-要在订阅的主题中出现任何新消息时运行[脚本](/docs/developer-guides/scripting)（例如一个基本的“log”脚本），可以使用 `on-message` 功能：
+## 收到消息时运行脚本 {#run-a-script-when-a-message-arrives}
+
+订阅的 `on-message` 设置包含一个 [脚本](../developer-guides/scripting.md)，该脚本会在其主题收到每条消息时运行。在脚本中，`$msgData` 保存消息，`$msgTopic` 保存消息发布到的主题。记录路由器收到的每条命令：
 
 ```ros
-/iot/mqtt/subscriptions/set on-message={:log info "Got data {$msgData} from topic {$msgTopic}"} broker=broker 0
+/iot/mqtt/subscriptions/set [find topic="office/router/cmd"] \
+    on-message={:log info "MQTT {$msgTopic}: {$msgData}"}
 ```
 
-脚本可以使用 **$msgData** 和 **$msgTopic** 变量。**$msgData** 表示已发布的 MQTT 消息，**$msgTopic** 表示该消息发布到的 MQTT 主题。当有新消息出现时，这两个变量会自动生成。
+客户端向 `office/router/cmd` 发布 `ping` 后，日志显示：
+
+```ros
+[admin@MikroTik] > /log/print where message~"^MQTT"
+ 2026-12-18 14:58:32 script,info MQTT {office/router/cmd}: {ping}
+```
+
+使用[条件语句](../developer-guides/scripting.md#conditional-statement)仅对部分消息执行操作。该订阅通过将路由器的运行时间发布到 `office/router/uptime` 来应答消息 `uptime`：
+
+```ros
+/iot/mqtt/subscriptions/set [find topic="office/router/cmd"] \
+    on-message={
+    :if ($msgData = "uptime") do={
+        /iot/mqtt/publish broker=mq-broker \
+            topic="office/router/uptime" \
+            message=[/system/resource/get uptime]
+    }
+}
+```
+
+客户端将 `uptime` 发布到 `office/router/cmd` 后，`office/router/uptime` 的订阅者会收到应答：
+
+```bash
+$ mosquitto_sub -h 192.168.99.10 -u mario -P mqtt-example-pass \
+    -t office/router/uptime -v -C 1
+office/router/uptime 00:16:41
+```
+
+要匹配消息的一部分，请使用正则表达式运算符 `~`。例如，`($msgData~"\\{\"test\":\"123\"\\}")` 对包含 JSON 文本 `{"test":"123"}` 的消息为真，而 `($msgData~"test")` 对任何包含 `test` 的消息为真。
 
 :::note
 
-- **$msgData** 和 **$msgTopic** 变量在“**System>Script**”中创建的脚本里不会生效，也就是说，它们不会在通过“/iot/mqtt/subscriptions/set **on-message=\{`/system/script/run` x}**”添加的脚本中生效。这两个变量仅在“**on-message=\{}**”中编写的脚本内使用时才会生效，例如“**on-message=\{:log info "Got data \{$msgData} from topic \{$msgTopic}"}**”。
-- 对 [global](/docs/developer-guides/scripting#scopes) 变量的使用也是如此。如果某些全局变量是由其他脚本“生成”的（即出现在 System>Script>Environment 下的变量），它们在“on-message”脚本中也不会生效。
+`$msgData` 和 `$msgTopic` 仅存在于 `on-message` 脚本本身中。通过 `on-message="/system/script/run <name>"` 启动的来自 `/system/script` 的脚本无法获取它们，即使使用 `:global msgData` 也不行。其他脚本创建的全局变量在 `on-message` 内同样为空。
 :::
 
-向已订阅的主题发布新的 MQTT 消息后，应出现一条新的日志记录：
+### 匹配多个订阅的消息 {#messages-that-match-several-subscriptions}
 
-```ros
-/log/print
-10:19:15 script,info Got data {test-message} from topic {my/test/topic}
-```
+当收到的消息与多个订阅的主题匹配时，RouterOS 会按以下顺序运行其中一个订阅的 `on-message` 脚本：
 
-第二个示例演示如何在出现特定消息（消息中的关键字）时运行脚本。若要在 MQTT 消息包含特定内容或关键字时才运行脚本，可以使用 **if** [条件语句](/docs/developer-guides/scripting#conditional-statement)：
+1. 主题与消息主题完全相同的订阅。
+2. 使用单级通配符 `+` 的订阅。
+3. 使用多级通配符 `#` 的订阅。在多个此类订阅中，`#` 之前主题层级更多的订阅优先。
 
-```ros
-/iot/mqtt/subscriptions/set 0 on-message={:if ($msgData~"\\{\"test\":\"123\"\\}") do={:log info "Got data {$msgData} from topic {$msgTopic}"}}
-```
+例如，订阅了以下四个主题时：
 
-Or:
-
-```ros
-/iot/mqtt/subscriptions/set 0 on-message={:if ($msgData~"test") do={:log info "Got data {$msgData} from topic {$msgTopic}"}}
-```
-
-因此，每收到一条 MQTT 消息，脚本都会检查 if 条件是否为真。如果为真（即 **$msgData** 包含 JSON 字符串 **\{"test":"123"}**，或 **$msgData** 包含字符串“**test**”），就会生成日志条目。否则不会发生任何事。
-
-这意味着，仅当您发布如下消息时，脚本才会运行：
-
-```ros
-/iot/mqtt/publish broker=broker topic="my/test/topic" message="{\"test\":\"123\"}"
-```
-
-当从同时属于多个配置了 `on-message` 的订阅的主题收到消息时，只会运行 **1 个** `on-message` 脚本。RouterOS 将按以下逻辑/优先级选择要运行哪个 `on-message` 脚本：
-
-1. 如果为订阅配置的主题精确匹配 → 第一优先级。
-2. 如果主题名称不是精确匹配（使用了通配符）→ 第二优先级用于单层通配符主题。
-3. 如果主题不属于单层通配符类别 → 第三优先级用于按主题层级划分的多层通配符主题。
-
-示例：
-
-```ros
-/iot/mqtt/subscriptions/print
- 0 broker=broker topic="some/sort/of/topic" qos=0 on-message="/system/script/run script1" 
-
- 1 broker=broker topic="some/#" qos=0 on-message="/system/script/run script2" 
-
- 2 broker=broker topic="some/sort/of/+" qos=0 on-message="/system/script/run script3"  
-
- 3 broker=broker topic="some/thing/#" qos=0 on-message="/system/script/run script4"   
-```
-
-将数据发布到 `some/sort/of/topic` 时，将启动 script1，因为该主题完全匹配。
-
-将数据发布到 `some/sort/of/thing` 时，将启动 script3 → 因为它属于单层 1v1 通配符主题名称。
-
-将数据发布到 `some/name` 时，将启动 script2 → 因为它属于多级通配符主题名称。
-
-当向 `some/thing/else` 发布数据时，脚本 4 将被触发 → 因为它落在多级通配符主题名下（尽管它也会被 `some/#` 通配符匹配，但它距离 `some/thing/#` 条目更近一级）。
-
-### 取消订阅 {#unsubscribe}
-
-**Sub-menu:** `/iot/mqtt/unsubscribe`
-
-| 属性 | 描述 |
+| 订阅主题 | 其脚本针对发布到以下主题的消息运行 |
 | :-- | :-- |
-| **broker**（*字符串*；默认值：） | 选择要取消订阅的 broker。 |
-| **topic**（*字符串*；默认值：） | 选择要取消订阅的主题（由 broker 定义）。 |
+| `some/sort/of/topic` | `some/sort/of/topic` |
+| `some/sort/of/+` | `some/sort/of/thing` |
+| `some/thing/#` | `some/thing/else` 和 `some/thing`（两者也匹配 `some/#`） |
+| `some/#` | `some/name` 和 `some/sort/x/y` |
 
-以下示例展示了如何从 broker 和主题取消订阅：
+对于匹配的每个订阅，代理都可以发送一份消息副本（Mosquitto 即如此）。每份副本随后都会显示在接收列表中，并且每份副本都会运行一次所选脚本。
 
-```ros
-/iot/mqtt/unsubscribe broker="broker" topic="my/test/topic"
+### 限制同时运行的脚本数量 {#limit-the-number-of-scripts-that-run-at-once}
+
+代理设置 [`parallel-scripts-limit`](../cli-reference/iot/mqtt/brokers.md#parallel-scripts-limit) 用于设置该代理可同时运行多少个 `on-message` 脚本（默认 3）。达到该限制时，新消息不会启动其脚本。该消息仍会显示在接收列表中，日志中会显示类似如下的一行：
+
+```text
+ 2026-12-18 14:53:01 mqtt,warning mq-broker: Ignoring script execution on topic 'office/test/slow'. Too many broker scripts already running (3/3)
 ```
 
-## 使用脚本发布 RouterOS 统计信息 {#publishing-routeros-statistics-using-scripts}
+## 按计划发布路由器统计信息 {#publish-router-statistics-on-a-schedule}
 
-还可以使用[脚本](/docs/developer-guides/scripting)来构建包含 RouterOS 统计信息的 MQTT 消息。然后，可使用 [scheduler](/docs/system-information-and-utilities/scheduler) 随时运行该脚本。
-
-例如，可以运行类似 [mqttpublish.rsc](pathname:///assets/200573055_mqttpublish.rsc) 的脚本（将下方显示的 RouterOS 代码内容复制到新终端中，然后按 <kbd>Enter</kbd>）：
+该脚本收集型号、序列号、RouterOS 版本、CPU 负载、已用和可用内存以及运行时间，并将其作为一条 JSON 消息发布。[scheduler](../system-information-and-utilities/scheduler.md) 条目每五分钟运行一次。将 `broker` 和 `topic` 改为你自己的值：
 
 ```ros
-/system/script/add dont-require-permissions=no name=mqttpublish owner=admin policy=\
-    ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon source="#\
-    \_Required packages: iot\r\
-    \n\r\
-    \n################################ Configuration #########################\
-    #######\r\
-    \n# Name of an existing MQTT broker that should be used for publishing\r\
-    \n:local broker \"broker\"\r\
-    \n\r\
-    \n# MQTT topic where the message should be published\r\
-    \n:local topic \"my/test/topic\"\r\
-    \n\r\
-    \n#################################### System ############################\
-    #######\r\
-    \n:put (\"[*] Gathering system info...\")\r\
-    \n:local cpuLoad [/system/resource/get cpu-load]\r\
-    \n:local freeMemory [/system/resource/get free-memory]\r\
-    \n:local usedMemory ([/system/resource/get total-memory] - \$freeMemory)\r\
-    \n:local rosVersion [/system/package/get value-name=version \\\r\
-    \n\A0 \A0 [/system/package/find where name ~ \"^routeros\"]]\r\
-    \n:local model [/system/routerboard/get value-name=model]\r\
-    \n:local serialNumber [/system/routerboard/get value-name=serial-number]\r\
-    \n:local upTime [/system/resource/get uptime]\r\
-    \n\r\
-    \n#################################### MQTT ##############################\
-    #######\r\
-    \n:local message \\\r\
-    \n\A0 \A0 \"{\\\"model\\\":\\\"\$model\\\",\\\r\
-    \n\A0 \A0 \A0 \A0 \A0 \A0 \A0 \A0 \\\"sn\\\":\\\"\$serialNumber\\\",\\\r\
-    \n\A0 \A0 \A0 \A0 \A0 \A0 \A0 \A0 \\\"ros\\\":\\\"\$rosVersion\\\",\\\r\
-    \n\A0 \A0 \A0 \A0 \A0 \A0 \A0 \A0 \\\"cpu\\\":\$cpuLoad,\\\r\
-    \n\A0 \A0 \A0 \A0 \A0 \A0 \A0 \A0 \\\"umem\\\":\$usedMemory,\\\r\
-    \n\A0 \A0 \A0 \A0 \A0 \A0 \A0 \A0 \\\"fmem\\\":\$freeMemory,\\\r\
-    \n\A0 \A0 \A0 \A0 \A0 \A0 \A0 \A0 \\\"uptime\\\":\\\"\$upTime\\\"}\"\r\
-    \n\r\
-    \n:log info \"\$message\";\r\
-    \n:put (\"[*] Total message size: \$[:len \$message] bytes\")\r\
-    \n:put (\"[*] Sending message to MQTT broker...\")\r\
-    \n/iot/mqtt/publish broker=\$broker topic=\$topic message=\$message\r\
-    \n:put (\"[*] Done\")"
+/system/script/add name=mq-publish-stats source={
+    :local broker "mq-broker"
+    :local topic "office/router/stats"
+    :local free [/system/resource/get free-memory]
+    :local total [/system/resource/get total-memory]
+    :local data {
+        "model"=[/system/routerboard/get model];
+        "sn"=[/system/routerboard/get serial-number];
+        "ros"=[/system/package/get [find name=routeros] version];
+        "cpu"=[/system/resource/get cpu-load];
+        "umem"=($total - $free);
+        "fmem"=$free;
+        "uptime"=[/system/resource/get uptime]
+    }
+    :local message [:serialize to=json value=$data]
+    :put "Sending $[:len $message] bytes to broker $broker"
+    /iot/mqtt/publish broker=$broker topic=$topic message=$message
+}
+/system/scheduler/add name=mq-publish-stats interval=5m \
+    on-event=mq-publish-stats
 ```
 
-脚本从 RouterOS 收集数据（型号名称、序列号、RouterOS 版本、当前 CPU、已用内存、空闲内存和运行时间），并以 JSON 格式将消息（数据）发布到消息代理：
+运行一次脚本以检查：
 
 ```ros
-/system/script/run mqttpublish
-[*] Gathering system info...
-[*] Total message size: 125 bytes
-[*] Sending message to MQTT broker...
-
-[*] Done
+[admin@MikroTik] > /system/script/run mq-publish-stats
+Sending 123 bytes to broker mq-broker
 ```
 
-可以订阅该主题以查看结果：
+订阅 `office/router/stats` 的客户端会收到一个 JSON 对象，其中包含键 `cpu`、`fmem`、`model`、`ros`、`sn`、`umem` 和 `uptime`。
+
+## 通过 TLS 连接 {#connect-over-tls}
+
+为加密连接，代理需要 TLS 监听器，通常使用端口 8883。路由器会校验代理的证书，因此需要签发该证书的证书颁发机构（CA）的证书。将 CA 证书上传到路由器（例如通过 SFTP 或将其拖入 WinBox 的 **Files** 窗口），导入该证书，然后将代理切换为 TLS：
 
 ```ros
-/iot/mqtt/subscriptions/recv/print
- 0 broker=broker topic="my/test/topic" data="{"model":"RB924i-2nD-BT5&BG77","sn":"E9C80EAEXXXX","ros":"7.9","cpu":13,"umem":47476736,
-     "fmem":19632128,"uptime":"02:21:18"}" 
-   time=2023-05-22 17:03:52 
+/certificate/import file-name=mq-ca.crt name=mq-ca
+/iot/mqtt/disconnect broker=mq-broker
+/iot/mqtt/brokers/set [find name=mq-broker] ssl=yes port=8883
+/iot/mqtt/connect broker=mq-broker
 ```
 
-不要忘记根据你的设置修改脚本中的“Configuration”部分（主题和消息代理）。
+`ssl=yes` 不会更改端口：请将 `port` 设置为代理的 TLS 端口。如果没有签发代理证书的可信 CA 证书，`connect` 会失败并提示 `Connection failed`，日志中会显示 `mqtt,error ssl failure [ssl: no trusted CA certificate found]`。导入证书并信任证书的方法请参阅[证书](../authentication-authorization-accounting/certificates.md)。
+
+当代理要求客户端证书时，导入路由器证书及其私钥，并在代理的 `certificate` 设置中选择该证书：
+
+```ros
+/certificate/import file-name=mq-client.crt name=mq-client
+/certificate/import file-name=mq-client.key name=mq-client
+/iot/mqtt/brokers/set [find name=mq-broker] certificate=mq-client
+```
+
+## 保持连接并设置遗嘱消息 {#keep-the-connection-up-and-set-a-last-will}
+
+使用 `auto-connect=yes` 时，路由器会在连接丢失后（例如 broker 重启时）重新连接到 broker，并持续尝试直到 broker 响应。通过 `/iot/mqtt/disconnect` 断开的 broker 会保持断开状态。
+
+遗嘱消息是当路由器的连接在没有路由器发送 `DISCONNECT` 数据包的情况下结束时，由 broker 代路由器发布的消息。其他客户端可由此得知该路由器已离线。路由器在连接时会向 broker 发送遗嘱消息，因此更改后请重新连接：
+
+```ros
+/iot/mqtt/brokers/set [find name=mq-broker] auto-connect=yes \
+    will-topic="office/router/status" will-message="offline" \
+    will-qos=1 will-retain=yes
+/iot/mqtt/disconnect broker=mq-broker
+/iot/mqtt/connect broker=mq-broker
+```
+
+`W` 标志表示该 broker 条目已设置遗嘱消息：
+
+```ros
+[admin@MikroTik] > /iot/mqtt/brokers/print proplist=name,will-topic,will-message,auto-connect,connected
+Flags: W - WILL MESSAGE ENABLED
+0  W name="mq-broker" will-topic="office/router/status" will-message="offline"
+     auto-connect=yes connected=yes
+```
+
+将 `will-retain=yes` 时，代理会将 `offline` 保留为 `office/router/status` 的保留消息。之后以 `retain=yes` 执行 `publish` 发布 `online`（如本页发布示例所示）会将其替换。当路由器通过 `/iot/mqtt/disconnect` 或 `disconnect-after=yes` 断开连接时，代理不会发布遗嘱消息。
+
+路由器按 [`keep-alive`](../cli-reference/iot/mqtt/brokers.md#keep-alive) 间隔（默认 60 秒）向代理发送 `PINGREQ` 数据包，以便代理确认客户端仍在线。请根据代理的设置调整该值。
+
+## 故障排除 {#troubleshooting}
+
+- `connect` 后出现 `connected=no`：使用 `/log/print where topics~"mqtt"` 查看日志。用户名或密码错误会显示为 `mqtt,warning peer disconnected`。
+- TLS 错误显示为 `mqtt,error ssl failure [...]`，同时会有一条 `ssld,error` 行指明代理地址。检查 CA 证书和 `port`。
+- 当 `auto-connect=yes` 尝试连接无响应的代理时，`mqtt,warning mq-broker: couldn't write packet (-1) [Connection refused]` 会重复出现。
+- 脚本收不到消息：应在 `on-message` 脚本本身中使用 `$msgData` 和 `$msgTopic`，而不是在其启动的脚本中使用。
+- 在 `/iot/mqtt/subscriptions` 中添加的订阅收不到任何内容：请断开后重新连接，或使用 `subscribe` 命令。
+- 删除代理时出现 `failure: Broker is connected`：请先断开连接。
+
+## 技术细节 {#technical-details}
+
+- 路由器使用 MQTT 版本 3.1.1 和 clean session 进行连接。
+- `publish` 支持 `qos` 0、1 和 2。更高的值会失败并提示 `Max QoS is 2`。
+- 主题最长可达 16384 个字符，消息最长可达 32768 个字符。
+- `mqtt` 日志主题记录客户端的连接和 TLS 消息。
+- 当 `auto-connect=yes` 无法连接代理时，路由器每 10 秒重试一次。
+- 代理的密码属于[敏感参数](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)：`export` 仅在启用 `show-sensitive` 时显示该密码。
+
+所有设置和命令均在 CLI 参考中有说明：[`/iot/mqtt`](./mqtt.md)、[brokers](../cli-reference/iot/mqtt/brokers.md)、[publish](../cli-reference/iot/mqtt/publish.md)、[subscribe](../cli-reference/iot/mqtt/subscribe.md)、[unsubscribe](../cli-reference/iot/mqtt/unsubscribe.md) 和 [subscriptions](../cli-reference/iot/mqtt/subscriptions.md)。

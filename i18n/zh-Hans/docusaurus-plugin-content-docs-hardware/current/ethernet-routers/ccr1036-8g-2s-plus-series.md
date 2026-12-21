@@ -2,11 +2,7 @@
 title: "CCR1036-8G-2S+-series"
 slug: /ccr1036-8g-2s-plus-series
 source: https://manual.mikrotik.com/hardware/ccr1036-8g-2s-plus-series
-captured_at: '2026-12-21T07:33:13.116Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:38.427Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ccr1036-8g-2s-plus-series-4701cd8b8267413df831e91ecc941851.pdf" target="_blank" rel="noopener">PDF 文件</a>。

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/ip/socksify"
 sidebar_position: 24
 title: "socksify"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/socksify
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T12:18:36.753Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -17,7 +13,7 @@ translation_source: "tm"
 
 该服务通过上游 SOCKS5 服务器转发经防火墙 NAT 规则（`action=socksify`，通常位于 `dstnat` 链中）重定向至此服务的流量。禁用并重新启用该记录后，记录属性的更改才会生效。
 
-完整文档请参阅 [Socksify](/docs/cli-reference/ip/socksify)。
+完整文档请参阅 [Socksify](./socksify.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled (set by default)</ArgTableRow>

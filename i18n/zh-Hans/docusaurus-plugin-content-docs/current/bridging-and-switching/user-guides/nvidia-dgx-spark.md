@@ -8,12 +8,8 @@ tags:
   - 'pfc'
   - 'mtu'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "NVIDIA DGX Spark 集群"
-translation_source: "llm"
 ---
 
 NVIDIA DGX Spark 是一台配备 128 GB 内存的桌面 AI 计算机。将多台设备连接成集群，即可运行单台设备无法容纳的模型，或与团队共享本地 AI 助手。当多台设备分担工作时，即使模型能在一台设备上运行，回答速度也会更快。
@@ -446,6 +442,6 @@ IP 流量类别是整个 IP 头字节：DSCP 26 左移两位（104），再加�
 
 - [服务质量](../quality-of-service.md)
 - [Bridges on a single switch chip](./layer2-misconfiguration.md#bridges-on-a-single-switch-chip)
-- [MTU in RouterOS](/docs/hardware/mtu-in-routeros)
+- [RouterOS 中的 MTU](../../hardware/mtu-in-routeros.md)
 
 有关所有属性，请参阅 [`/interface/ethernet/switch/qos/priority-flow-control`](../../cli-reference/interface/ethernet/switch/qos/priority-flow-control.md)、[`/interface/ethernet/switch/qos/port`](../../cli-reference/interface/ethernet/switch/qos/port.md) 和 [`/interface/ethernet/switch/qos/profile`](../../cli-reference/interface/ethernet/switch/qos/profile.md) 的 CLI 参考。

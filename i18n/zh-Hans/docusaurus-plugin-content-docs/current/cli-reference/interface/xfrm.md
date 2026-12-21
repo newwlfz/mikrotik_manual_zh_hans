@@ -3,10 +3,7 @@ sidebar_key: "cli-reference/interface/xfrm"
 sidebar_position: 44
 title: "xfrm"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/xfrm
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +13,7 @@ translation_model: "subq-savant-1.4-free"
 
 XFRM 接口提供基于路由的 IPsec 端点。将 IPsec 策略组绑定到该接口，然后通过该接口路由远程网络的流量。策略组中的策略对进入该接口的流量进行加密，解密后的流量通过同一接口传递。
 
-配置示例请参阅 [基于路由的 IPsec 与 XFRM 接口](/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm)。
+配置示例请参阅 [基于路由的 IPsec 与 XFRM 接口](../../virtual-private-networks/ipsec/route-based-ipsec-xfrm.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether the interface is disabled.</ArgTableRow>

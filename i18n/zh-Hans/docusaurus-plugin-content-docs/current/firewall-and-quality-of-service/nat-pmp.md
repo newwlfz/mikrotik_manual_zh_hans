@@ -6,14 +6,10 @@ description: "NAT-PMP 使 LAN 客户端能够获取路由器的外部 IPv4 地�
 tags:
   - 'nat-pmp'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/nat-pmp
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:45:58.131Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
-NAT Port Mapping Protocol（NAT-PMP，[RFC 6886](https://www.rfc-editor.org/rfc/rfc6886)）允许局域网中的应用程序获取路由器的外部 IPv4 地址并请求端口映射，从而使接受传入连接的应用程序（例如游戏、对等客户端以及语音或视频通话）无需手动进行端口转发即可在 NAT 后正常工作。NAT-PMP 常见于 Apple 设备。RouterOS 还支持 [UPnP](/docs/firewall-and-quality-of-service/upnp)，这是一种用途相同的替代协议。
+NAT Port Mapping Protocol（NAT-PMP，[RFC 6886](https://www.rfc-editor.org/rfc/rfc6886)）允许局域网中的应用程序获取路由器的外部 IPv4 地址并请求端口映射，从而使接受传入连接的应用程序（例如游戏、对等客户端以及语音或视频通话）无需手动进行端口转发即可在 NAT 后正常工作。NAT-PMP 常见于 Apple 设备。RouterOS 还支持 [UPnP](./upnp.md)，这是一种用途相同的替代协议。
 
 客户端通过 UDP 端口 5351 向路由器发送请求，每个映射的有效期有限，由客户端续期。有效期到期后，映射将被删除。NAT-PMP 服务默认禁用。
 
@@ -55,4 +51,4 @@ NAT Port Mapping Protocol（NAT-PMP，[RFC 6886](https://www.rfc-editor.org/rfc/
 
 根据 RFC 6886：客户端请求以秒为单位的生存期所对应的映射（推荐值为两小时），网关可以授予更短的生存期，客户端在映射有效期过半时续订该映射。生存期已到期的映射将自动删除，发送生存期为 0 的请求将立即删除客户端的映射。
 
-所有属性请参阅 CLI 参考中的 [`/ip/nat-pmp`](/docs/firewall-and-quality-of-service/nat-pmp) 和 [`/ip/nat-pmp/interfaces`](/docs/cli-reference/ip/nat-pmp/interfaces)。
+所有属性请参阅 CLI 参考中的 [`/ip/nat-pmp`](./nat-pmp.md) 和 [`/ip/nat-pmp/interfaces`](../cli-reference/ip/nat-pmp/interfaces.md)。

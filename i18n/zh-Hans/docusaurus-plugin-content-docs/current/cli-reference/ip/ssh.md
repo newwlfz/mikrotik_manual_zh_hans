@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/ssh"
 title: "ssh"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ssh
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T12:18:36.753Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## ip/ssh
 **类型：** 设置目录
 
-SSH 服务器设置（加密算法、转发、身份验证）以及路由器作为 SSH 客户端连接时如何验证远程服务器的设置。完整指南请参阅 [SSH](/docs/cli-reference/ip/ssh)。
+SSH 服务器设置（加密算法、转发、身份验证）以及路由器作为 SSH 客户端连接时如何验证远程服务器的设置。完整指南请参阅 [SSH](./ssh.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="ciphers" typ="multi { array-id, cipher: enum (aes-gcm | aes-ctr | aes-cbc | 3des-cbc | null | auto)
@@ -23,7 +19,7 @@ SSH 服务器设置（加密算法、转发、身份验证）以及路由器作�
 <ArgTableRow arg="password-authentication" typ="enum (yes | no | yes-if-no-key)">Whether to allow password login when public key authorization is configured for a user.</ArgTableRow>
 <ArgTableRow arg="publickey-authentication-options" typ="enum (none | touch-required | verify-required)">Public key authentication options. The `touch-required` option causes public key authentication by using a FIDO authenticator algorithm to always require the signature to attest that a physically present user explicitly confirmed the authentication (usually by touching the authenticator). The `verify-required` option requires a FIDO key signature to attest that the user was verified, for example, by using a PIN.</ArgTableRow>
 <ArgTableRow arg="strong-crypto" typ="bool">Use stronger encryption, HMAC algorithms, use bigger DH primes and disallow weaker ones: use 256 and 192 bit encryption instead of 128 bits, disable null encryption, use sha256 for hashing instead of sha1, disable md5, use 2048bit prime for Diffie-Hellman exchange instead of 1024bit, stop offering the `ssh-rsa` host key signature, and offer `rsa-sha2-512` in addition to `rsa-sha2-256`.</ArgTableRow>
-<ArgTableRow arg="known-hosts-validation" typ="bool">Verify the server's host key against the keys stored in [`known-hosts`](/docs/cli-reference/ip/ssh/known-hosts) whenever the router connects as an SSH client (fetch SFTP, [`/system/ssh`](/docs/cli-reference/ip/ssh), [`/system/ssh-exec`](/docs/cli-reference/system/ssh-exec)). With validation enabled and no matching key stored, the interactive client shows the server's fingerprint and asks `do you want to trust this host key?`, while non-interactive commands fail with `host key not trusted`. On new installations validation is enabled; upgraded routers keep the previous value. Default: yes.</ArgTableRow>
+<ArgTableRow arg="known-hosts-validation" typ="bool">Verify the server's host key against the keys stored in [`known-hosts`](./ssh/known-hosts.md) whenever the router connects as an SSH client (fetch SFTP, [`/system/ssh`](./ssh.md), [`/system/ssh-exec`](../system/ssh-exec.md)). With validation enabled and no matching key stored, the interactive client shows the server's fingerprint and asks `do you want to trust this host key?`, while non-interactive commands fail with `host key not trusted`. On new installations validation is enabled; upgraded routers keep the previous value. Default: yes.</ArgTableRow>
 <ArgTableRow arg="known-hosts-trusted-subnets" typ="object { subnets: ip6Prefix
  }">Skip host key validation for servers whose address belongs to these subnets, even when `known-hosts-validation` is enabled. Hosts outside the listed subnets are still validated.</ArgTableRow>
 <ArgTableRow arg="host-key-size" typ="enum (1024 | 1536 | 2048 | 4096 | 8192) { 1024:1024, 1536:1536, 2048:2048, 4096:4096, 8192:8192 }">RSA key size when host key is regenerated.</ArgTableRow>

@@ -8,11 +8,7 @@ tags:
   - 'netflow'
   - 'kibana'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "使用 Elasticsearch 进行 NetFlow 分析"
 ---
 
@@ -85,7 +81,7 @@ graph LR
 
 ### RouterOS
 
-1. （可选）创建[接口列表](/docs/cli-reference/interface/list)（例如 “NetFlow\_interfaces”），并添加需要 NetFlow 数据分析的接口。  
+1. （可选）创建[接口列表](../../cli-reference/interface/list.md)（例如 “NetFlow\_interfaces”），并添加需要 NetFlow 数据分析的接口。  
 
    ```routeros
    /interface/list

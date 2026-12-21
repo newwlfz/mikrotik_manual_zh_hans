@@ -8,101 +8,102 @@ tags:
   - 'baud-rate'
   - 'remote-access'
 source: https://manual.mikrotik.com/docs/hardware/ports
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:46:58.961Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 sidebar_label: "端口"
 ---
 
-## 摘要 {#summary}
-
-路由器为其端口提供了多种使用方式。最常用的是串行端口，安装后用于 RouterOS 的初始配置。默认情况下，serial0 由串行终端使用。
+`/port` 菜单列出路由器的串口：内置串口，以及 USB 串行适配器和调制解调器的端口。串口最常见的用途是串口控制台，安装后可通过它访问 RouterOS 进行初始配置。默认情况下，`serial0` 用于串口控制台。
 
 串行端口和 USB 端口还可用于：
 
 - 连接 3G 调制解调器。
-- 通过串行线缆连接到另一台设备。
-- 远程访问通过串行线缆连接的设备。
+- 通过串口线连接到另一台设备。
+- 通过网络远程访问通过串口线连接的设备。
 
-## 常规 {#general}
+## 查看端口 {#view-the-ports}
 
-**Sub-menu:** `/port`
+:::warning
+端口列表由 RouterOS 自动维护：无法添加或删除端口，只能更改其设置。
+:::
 
-该菜单显示路由器上所有可用的串行端口和 USB 端口，并允许你配置端口参数，例如 baud-rate、flow-control 及其他设置。
-
-以下示例展示 LtAP 设备的默认端口配置：
+`USED-BY` 列显示使用该端口和通道的服务：
 
 ```ros
-[admin@LtAP] > /port/print                 
+[admin@MikroTik] > /port/print
+Columns: NAME, CHANNELS, USED-BY, BAUD-RATE
+#  NAME     CHANNELS  USED-BY             BAUD-RATE
+0  serial0         1  Serial Console(#0)     115200
+```
+
+具有更多端口的设备会为每个端口列出一行。在 LtAP 上，GPS 模块拥有自己的端口：
+
+```ros
+/port/print
+```
+
+```text
 Columns: DEVICE, NAME, CHANNELS, USED-BY, BAUD-RATE
 # DEVICE  NAME     CHANNELS  USED-BY                                     BAUD-RATE
 0         serial0         1  Serial Console(#0)                          auto     
 1         gps             1  GPS(#0)                                     115200   
 ```
 
+## 释放串口控制台 {#release-the-serial-console}
+
+服务正在使用的端口无法更改，也无法分配给其他服务：当串口控制台位于 `serial0` 时，`/port/set serial0` 会失败并提示 `Cannot change port while in use!`。
+
 :::warning
-端口列表由 RouterOS 自动维护。
+默认情况下，`serial0` 由串行控制台使用。在将其用于远程访问或其他服务之前，请先释放该端口。在重新启用控制台之前，该端口上的控制台访问将停止。
 :::
 
-## 属性 {#properties}
-
-| 属性 | 说明 |
-| :-- | :-- |
-| **baud-rate**（*integer \| auto*；默认：**auto**） | 端口使用的波特率（速度）。如果设置为 **auto**，RouterOS 会尝试自动检测波特率。 |
-| **data-bits**（*7 \| 8*；默认：） | 每个字符中的数据位数。<ul><li><strong>7</strong> - 标准 ASCII</li><li><strong>8</strong> - 任意数据（与一个字节的大小相同）</li></ul> |
-| **dtr**（*on \| off*；默认：） | 是否启用流控所用的 RS-232 DTR 信号电路。 |
-| **flow-control**（*hardware \| none \| xon-xoff*；默认：） | 用于暂停和恢复数据传输的流控方式。 |
-| **name**（*string*；默认：） | 端口名称。 |
-| **parity**（*even \| none \| odd*；默认：） | 错误检测方式。如果启用，将额外发送一位用于检测通信错误。多数情况下奇偶校验设置为 **none**，错误由通信协议处理。 |
-| **rts**（*on \| off*；默认：） | 是否启用流控所用的 RS-232 RTS 信号电路。 |
-| **stop-bits**（*1 \| 2*；默认：） | 每个字符之后发送的停止位。电子设备通常使用 1 个停止位。 |
-
-### 只读属性 {#read-only-properties}
-
-| 属性 | 描述 |
-| :-- | :-- |
-| **channels** (*integer*) | 端口支持的通道数。 |
-| **inactive** (*yes \| no*) | 显示当前端口状态，**inactive=yes** 表示该端口先前连接的设备当前不存在 |
-| **line-state** () |  |
-| **used-by** (*string*) | 显示当前正在使用端口和通道（#）的对象。例如，默认情况下 **Serial0** 由 serial-console 使用。 |
-
-## 远程访问 {#remote-access}
-
-**Sub-menu:** `/port/remote-access`
-
-远程访问功能可用于连接位于路由器后方、通过 COM 端口通信的串行设备。借助 RFC 2217，RouterOS 可通过 TCP 连接与串行设备之间收发数据。
-
-在 RouterOS 上启用远程访问很简单：
+禁用该端口上的控制台以释放它：
 
 ```ros
-/port/remote-access/add port=serial0 protocol=rfc2217 tcp-port=9999
+/system/console/disable [find port=serial0]
 ```
 
-:::warning
-默认情况下，serial0 由串行终端使用。必须先释放该端口，remote-access 或其他服务才能使用它。
-:::
+随后 `/port/print` 的 `USED-BY` 列为空。要将端口交还给控制台，请移除使用该端口的服务，然后使用 `/system/console/enable [find port=serial0]` 重新启用控制台。
 
-### 属性 {#properties-1}
+## 设置串行线路参数 {#set-the-serial-line-parameters}
 
-| Property | Description |
-| :-- | :-- |
-| **allowed-addresses** (*IP address range*; Default: **0.0.0.0/0**) | 允许远程访问端口的 IP 地址范围。 |
-| **channel** (*integer [0..4294967295]*; Default: **0**) | 将使用的端口通道。如果端口只有一个通道，则通道号应始终为 **0**。 |
-| **disabled** (*yes \| no*; Default: **no**) |  |
-| **local-address** (*IP address*; Default: ) | 用作源地址的 IP 地址。 |
-| **log-file** (*string*; Default: **""**) | 记录通信日志的文件名。默认禁用日志记录。 |
-| **port** (*string*; Default: ) | Port 列表中端口的名称。 |
-| **protocol** (*raw \| rfc2217*; Default: **rfc2217**) | RFC 2217 定义了一种通过 TCP 与串行设备之间传输数据的协议。如果设置为 **raw**，则数据按原样发送到串口。 |
-| **tcp-port** (*integer [0..65535]*; Default: **0**) | 用于监听传入连接的 TCP 端口。 |
+将端口设置与线缆另一端的设备匹配。大多数设备使用 8 个数据位、无奇偶校验和 1 个停止位，只有速度不同：
 
-### 只读属性 {#read-only-properties-1}
+```ros
+/port/set serial0 baud-rate=9600 data-bits=8 parity=none stop-bits=1
+```
 
-| Property | Description |
-| :-- | :-- |
-| **active** (*yes \| no*) | 远程访问是否已启用并准备好接受连接。 |
-| **busy** (*yes \| no*) | 端口当前是否繁忙。 |
-| **inactive** (*yes \| no*) |  |
-| **logging-active** (*yes \| no*) | 当前是否正在将日志写入文件 |
-| **remote-address** (*IP address*) | 当前已连接的远程位置的 IP 地址。 |
+端口会拒绝其硬件不支持的设置。例如，CRS326-24G-2S+ 的内置串口会拒绝 `flow-control=hardware`（`port does not support hardware flow control`），而 `latency-timer` 仅在 FTDI USB 串口适配器的端口上有效。
+
+## 远程访问串行设备 {#access-a-serial-device-remotely}
+
+远程访问功能可将连接到路由器串口的串行设备与网络中的客户端连接起来。使用 RFC 2217（默认协议）时，RouterOS 通过 TCP 连接与串行设备之间传输数据。
+
+在此示例中，交换机的 console 线连接到 `serial0`。路由器从自身的 console 释放该端口，设置交换机的 console 速率，并仅接受来自管理网络 192.168.99.0/24 的、发往 TCP 端口 9999 的连接：
+
+```ros
+/system/console/disable [find port=serial0]
+/port/set serial0 baud-rate=9600
+/port/remote-access/add port=serial0 ip-port=9999 \
+    remote-addresses=192.168.99.0/24
+```
+
+使用 RFC 2217 客户端连接到路由器地址的 TCP 端口 9999。`protocol` 属性用于选择其他模式，其中包括：
+
+- `tcp-server` - 路由器在 `ip-port` 上接受 TCP 连接，与 `rfc2217` 相同。
+- `tcp-client` - 路由器连接到 `remote-addresses` 中的地址和端口（例如 `remote-addresses=192.168.99.10@7777`），并在对端拒绝连接时持续重试。
+
+客户端连接期间，远程访问条目带有 `A`（活动）标志，`active-peer` 和 `active-peer-port` 显示客户端的地址和端口。`/port/print` 在 `USED-BY` 列中显示 `remote-access(#0)`。
+
+### 检查并排查远程访问 {#check-and-troubleshoot-remote-access}
+
+远程访问日志使用 `sertcp` 主题。路由器会在开始监听（`listening on :::9999 for port serial0`）、每次接受连接（`connection to serial remote-access`）、每次来自 `remote-addresses` 之外地址的连接（`connection from forbidden IP`），以及在 `tcp-client` 模式下每次连接失败时记录日志。
+
+要保留数据记录，请将 `log-file` 设置为文件名。写入文件期间，该条目带有 `L`（logging-active）标志。
+
+默认情况下，该服务监听路由器的所有地址。使用 `remote-addresses` 限制客户端，并像保护其他服务一样使用防火墙保护端口。
+
+所有端口和远程访问属性均在 CLI 参考中说明：[`/port`](/docs/hardware/docs/cli-reference/port) 和 [`/port/remote-access`](../cli-reference/port/remote-access.md)。

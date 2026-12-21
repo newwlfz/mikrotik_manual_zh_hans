@@ -6,20 +6,16 @@ description: "通用路由封装（GRE）是一种隧道协议，在 RouterOS �
 tags:
   - 'gre'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/gre
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Generic Routing Encapsulation（GRE）是一种隧道协议，最初由 Cisco 开发，用于在 IP 网络上封装多种网络层协议。它在隧道端点之间创建虚拟点对点链路，使不同协议的流量能够跨路由基础设施传输。
 
-在 RouterOS 中，GRE 以虚拟接口的形式实现，位于 [`/interface/gre`](/docs/virtual-private-networks/gre)（基于 IPv4）和 [`/interface/gre6`](/docs/cli-reference/interface/gre6)（基于 IPv6）菜单中。这些接口是路由式（三层）隧道：GRE 隧道在两个端点之间仅传输 IP 和 IPv6 数据包。如需在 IP 网络上实现二层连接（桥接以太网帧），请改用 [EoIP](/docs/virtual-private-networks/eoip)。
+在 RouterOS 中，GRE 以虚拟接口的形式实现，位于 [`/interface/gre`](./gre.md)（基于 IPv4）和 [`/interface/gre6`](../cli-reference/interface/gre6.md)（基于 IPv6）菜单中。这些接口是路由式（三层）隧道：GRE 隧道在两个端点之间仅传输 IP 和 IPv6 数据包。如需在 IP 网络上实现二层连接（桥接以太网帧），请改用 [EoIP](./eoip.md)。
 
 ## 隧道工作原理 {#how-the-tunnel-works}
 
-GRE 是无状态隧道，其行为与 [IPIP](/docs/virtual-private-networks/ipip) 和 EoIP 类似。端点之间不维护会话状态：即使远端变得不可达，路由器仍会继续向远端转发数据包，而隧道流量会被丢弃，直到连接恢复或隧道被重新配置。
+GRE 是无状态隧道，其行为与 [IPIP](./ipip.md) 和 EoIP 类似。端点之间不维护会话状态：即使远端变得不可达，路由器仍会继续向远端转发数据包，而隧道流量会被丢弃，直到连接恢复或隧道被重新配置。
 
 当远端至少响应一次后，路由器即认为该隧道处于 **running** 状态（`R` 标志）。此后由 keepalive 监视远端：路由器每隔一个 keepalive 间隔向 remote-address 发送 GRE echo 探测包，并在隧道处于运行状态期间应答远端的探测包。keepalive 默认启用（`10s,10`，即间隔 10 秒、重试 10 次），该间隔最短可设为 1 秒以实现更快检测（设为 0 秒会被拒绝）。如果远端不再应答探测包，路由器会在配置的时间与重试次数之后移除 running 标志——使用默认值时约为 100 秒，缩短间隔则更快——在远端再次应答之前，隧道流量会被丢弃。若未启用 keepalive（未设置），则没有任何机制会移除 running 标志，因此指向不可达远端的隧道会一直保持 running 状态。如果自动故障切换需要响应失效的隧道，请监视 running 标志（其移除遵循 keepalive 超时）或直接探测远端。
 
@@ -27,7 +23,7 @@ GRE 是无状态隧道，其行为与 [IPIP](/docs/virtual-private-networks/ipip
 GRE 隧道会带来每个数据包的开销：在 IPv4 上为 24 字节（4 字节 GRE 头部 + 20 字节 IP 头部），在 IPv6 上为 44 字节（4 字节 GRE 头部 + 40 字节 IPv6 头部）。使用默认的 `mtu=auto` 时，路由器会自动相应地设置隧道 MTU —— 在 1500 字节的接口上，GRE over IPv4 的 `actual-mtu` 为 1476，GRE over IPv6 为 1456。该隧道仅承载 IP 和 IPv6 数据包（EtherType 0x0800 和 0x86DD）。当 GRE 隧道用作路由网关时，不要使用“Check gateway”选项 `arp`。
 :::
 
-所有 GRE 属性均在 [`/interface/gre`](/docs/virtual-private-networks/gre) 和 [`/interface/gre6`](/docs/cli-reference/interface/gre6) CLI 参考中介绍。
+所有 GRE 属性均在 [`/interface/gre`](./gre.md) 和 [`/interface/gre6`](../cli-reference/interface/gre6.md) CLI 参考中介绍。
 
 ## 示例：连接两个站点 {#example-connect-two-sites}
 
@@ -144,4 +140,4 @@ Flags: R - RUNNING
 - **通过隧道的流量丢失。** GRE 是无状态的：当远端不可达时，路由器会继续将隧道流量发送到隧道中，这些流量会被丢弃。检查 `remote-address` 的可达性，并将隧道的 `actual-mtu` 与站点之间的路径 MTU 进行比较（MTU 不匹配会丢弃过大的数据包）。
 - **隧道已建立，但站点之间没有流量通过。** 站点之间的 WAN 防火墙必须允许两个隧道端点之间的 GRE（IP 协议 47）——如果隧道配置了 `ipsec-secret`，还必须允许 IPsec 端口——并且隧道流量不得经过 NAT。
 - **远端地址已更改。** 更新另一端的 `remote-address`，或将其设置为跟随该地址的 DNS 名称。路由器会解析该名称，并在 `current-remote-address` 中显示该地址。
-- **非 IP 流量无法通过。** GRE 是路由隧道，仅承载 IP 和 IPv6 数据包。要通过 IP 网络桥接以太网帧，请使用 [EoIP](/docs/virtual-private-networks/eoip)。
+- **非 IP 流量无法通过。** GRE 是路由隧道，仅承载 IP 和 IPv6 数据包。要通过 IP 网络桥接以太网帧，请使用 [EoIP](./eoip.md)。

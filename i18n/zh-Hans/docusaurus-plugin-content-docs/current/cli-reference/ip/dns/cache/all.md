@@ -3,7 +3,10 @@ sidebar_key: "cli-reference/ip/dns/cache/all"
 sidebar_position: 1
 title: "all"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dns/cache/all
-captured_at: '2026-12-18T09:09:40.362Z'
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
@@ -11,7 +14,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 ## ip/dns/cache/all 
 **类型：** 目录
 
-DNS 缓存中的所有记录，包括路由器为静态条目创建的 PTR 记录，以及解析器内部保留的记录。概述请参阅 [DNS](/docs/network-management)。
+DNS 缓存中的所有记录，包括路由器为静态条目创建的 PTR 记录，以及解析器内部保留的记录。概述请参阅 [DNS](../../../../network-management.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="S" typ="static">The record comes from a static entry in [`/ip/dns/static`](../static.md), for example the PTR record made for a static `A` or `AAAA` entry.</ArgTableRow>

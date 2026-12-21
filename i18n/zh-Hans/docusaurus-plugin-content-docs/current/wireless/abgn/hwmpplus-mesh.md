@@ -7,27 +7,23 @@ tags:
   - 'mesh'
   - 'hwmpplus'
 source: https://manual.mikrotik.com/docs/wireless/abgn/hwmpplus-mesh
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T16:05:19.696Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "HWMP+ 网状网络"
 ---
 
 **软件包：** `wireless`
 
-**Sub-menu:** `/interface/mesh`
+**子菜单：** `/interface/mesh`
 
 HWMP+ 是 MikroTik 用于无线 mesh 网络的二层路由协议。它基于 IEEE 802.11s 草案标准中的 Hybrid Wireless Mesh Protocol（HWMP），但与该协议不兼容。在 mesh 部署中，请使用它代替（Rapid）Spanning Tree，以实现无环的最优路由。
 
 mesh 无需无线分布系统（WDS）。HWMP+ 同时支持将 WDS 接口和以太网接口作为 mesh 端口，因此分布系统可采用以太网、WDS，或两者兼用。
 
 :::warning
-HWMP+ 无法在 [`/interface/wifi`](/docs/wireless/wifi) 接口上运行。它适用于 `wireless` 软件包的接口。
+HWMP+ 无法在 [`/interface/wifi`](../wifi.md) 接口上运行。它适用于 `wireless` 软件包的接口。
 :::
 
-一个 mesh 接口（`/interface/mesh`）拥有端口（`/interface/mesh/port`），这一点与网桥相同。转发数据库（`/interface/mesh/fdb`）显示 mesh 已知的 MAC 地址以及到达这些地址的方式，`/interface/mesh/traceroute` 则显示到达某个 MAC 地址的路径。相关设置与字段请参阅 CLI 参考：[`mesh`](/docs/cli-reference/interface/mesh)、[`port`](/docs/cli-reference/interface/mesh/port)、[`fdb`](/docs/cli-reference/interface/mesh/fdb) 和 [`traceroute`](/docs/cli-reference/interface/mesh/traceroute)。
+一个 mesh 接口（`/interface/mesh`）拥有端口（`/interface/mesh/port`），这一点与网桥相同。转发数据库（`/interface/mesh/fdb`）显示 mesh 已知的 MAC 地址以及到达这些地址的方式，`/interface/mesh/traceroute` 则显示到达某个 MAC 地址的路径。相关设置与字段请参阅 CLI 参考：[`mesh`](../../cli-reference/interface/mesh.md)、[`port`](../../cli-reference/interface/mesh/port.md)、[`fdb`](../../cli-reference/interface/mesh/fdb.md) 和 [`traceroute`](../../cli-reference/interface/mesh/traceroute.md)。
 
 ## 示例 {#example}
 
@@ -273,7 +269,7 @@ HWMP+ 使用 Path Error（PERR）消息通知链路已消失。该消息会传�
 A. WDS 网络通常采用桥接，而不是路由。自配置能力对网状网络很重要，而且路由通常比桥接需要多得多的配置。当然，始终可以在桥接网络上运行任何 L3 路由协议，但在网状网络中这通常意义不大。
 
 :::warning
-由于 mesh 协议不包含优化的二层组播转发，最好避免在 mesh 网络上转发任何组播流量（包括 OSPF）。如果需要使用 OSPF，则必须改为配置使用单播模式的 [OSPF NBMA](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship#discovery-on-nbma-subnets) 邻居。
+由于 mesh 协议不包含优化的二层组播转发，最好避免在 mesh 网络上转发任何组播流量（包括 OSPF）。如果需要使用 OSPF，则必须改为配置使用单播模式的 [OSPF NBMA](../../user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md#discovery-on-nbma-subnets) 邻居。
 :::
 
 **问：性能/CPU 需求如何？**

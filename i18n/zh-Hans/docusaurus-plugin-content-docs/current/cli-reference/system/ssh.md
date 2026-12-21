@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/ssh"
 sidebar_position: 32
 title: "ssh"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ssh
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T22:19:59.584Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## system/ssh 
 **类型：** 命令
 
-[SSH 客户端](/docs/cli-reference/system/ssh#ssh-client) 用于连接远程主机。
+[SSH 客户端](./ssh.md#ssh-client) 用于连接远程主机。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="alt { ip: ipAddr

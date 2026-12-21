@@ -3,11 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/ifttt-app-notifications-b
 sidebar_position: 4
 title: "当 BLE 标签出现在 KNOT 范围内时发送 IFTTT 应用通知"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "当 BLE 标签出现在 KNOT 范围内时发送 IFTTT 应用通知"
 ---
 
@@ -17,7 +13,7 @@ sidebar_label: "当 BLE 标签出现在 KNOT 范围内时发送 IFTTT 应用通�
 
 本指南将展示的场景是：一旦标签进入 KNOT 的 Bluetooth 范围，以及一旦标签离开 Bluetooth 工作范围，就在手机上收到通知。
 
-该场景可借助 [IFTTT](https://ifttt.com/explore) 服务实现。IFTTT 将为你生成一个 URL。然后，你可以从 RouterOS 使用 [/tool fetch](/docs/system-information-and-utilities/fetch) 向 IFTTT 生成的 URL 发送 HTTP/Web 请求，这将触发手机上的应用通知。
+该场景可借助 [IFTTT](https://ifttt.com/explore) 服务实现。IFTTT 将为你生成一个 URL。然后，你可以从 RouterOS 使用 [/tool fetch](../../../system-information-and-utilities/fetch.md) 向 IFTTT 生成的 URL 发送 HTTP/Web 请求，这将触发手机上的应用通知。
 
 一旦 IFTTT 服务设置完成且 KNOT 已相应配置，你可以将 Bluetooth 标签（[TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) 或 [OUT](https://mikrotik.com/product/tg_bt5_out) 型号）附加到任何你希望追踪的设备上。
 
@@ -68,7 +64,7 @@ KNOT 会按计划运行脚本（间隔由你选择）。脚本根据在其中配
 
 ## 蓝牙标签配置 {#bluetooth-tag-configuration}
 
-有关标签配置指南（iOS 和 Android），请参阅 [MikroTik Beacon Manager](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager)。
+有关标签配置指南（iOS 和 Android），请参阅 [MikroTik Beacon Manager](../mikrotik-beacon-manager.md)。
 
 在此特定用例中，KNOT 将检查所接收 Bluetooth 载荷的时间，因此标签配置为哪种数据包类型并不重要。
 
@@ -196,7 +192,7 @@ KNOT 会按计划运行脚本（间隔由你选择）。脚本根据在其中配
 
 “counter” 参数可确保调度器每次运行脚本时不会重复发送通知，并确保标签进入范围时只收到 1 条通知，标签离开范围时也只收到 1 条通知。
 
-### 计划任务 {#scheduler}
+### 调度器 {#scheduler}
 
 转到 **System>Scheduler**，并在其中添加新的调度任务。
 

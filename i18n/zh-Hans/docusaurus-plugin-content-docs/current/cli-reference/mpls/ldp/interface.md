@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/mpls/ldp/interface"
 sidebar_position: 3
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/ldp/interface
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T14:18:08.401Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-LDP 发送 Hello 报文并发现邻居的接口。在连接到其他 LDP 路由器的链路上启用 LDP，不要在连接到客户网络的链路上启用。请参阅 [LDP](/docs/user-guides/routing-and-networking-protocols)。
+LDP 发送 Hello 报文并发现邻居的接口。在连接到其他 LDP 路由器的链路上启用 LDP，不要在连接到客户网络的链路上启用。请参阅 [LDP](../../../user-guides/routing-and-networking-protocols.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

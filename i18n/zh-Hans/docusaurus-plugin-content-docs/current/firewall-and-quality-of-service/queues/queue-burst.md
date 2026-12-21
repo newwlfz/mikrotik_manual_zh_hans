@@ -8,11 +8,7 @@ tags:
   - 'qos'
   - 'traffic-management'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-burst
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "队列突发"
 ---
 
@@ -26,7 +22,7 @@ burst 机制很简单：如果允许 burst，则 **max-limit** 值会被 **burst
 - `burst-time`：用于计算平均数据速率的时间段，单位为秒。这不是实际突发的持续时间。
 - `burst-threshold`：突发开启/关闭的切换阈值。
 
-[简单队列](/docs/firewall-and-quality-of-service/queues/simple-queue)和[队列树](/docs/firewall-and-quality-of-service/queues/queue-tree)具有这些属性。队列的[桶大小](/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket#bucket-size-in-action)也允许流量在短时间内超过 `max-limit`。本页的示例还使用了两个并非队列属性的值：
+[简单队列](./simple-queue.md)和[队列树](./queue-tree.md)具有这些属性。队列的[桶大小](./htb-hierarchical-token-bucket.md#bucket-size-in-action)也允许流量在短时间内超过 `max-limit`。本页的示例还使用了两个并非队列属性的值：
 
 - 平均速率 - 每隔 **burst-time** 的 1/16，路由器计算每个类别在过去 **burst-time** 秒内的平均数据速率。队列统计信息不显示该值。
 - 实际速率 - 队列的实际流量传输速率。队列统计信息将其显示为 `rate`。
@@ -44,13 +40,13 @@ add name=burst target=192.168.88.101/32 limit-at=1M/1M \
     burst-threshold=1500k/1500k burst-time=16s/16s
 ```
 
-简单队列不会限制被 FastTracked 的连接，并且队列只匹配尚未被更早的队列匹配的流量。两者均请参阅 [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue)。
+简单队列不会限制被 FastTracked 的连接，并且队列只匹配尚未被更早的队列匹配的流量。两者均请参阅 [简单队列](./simple-queue.md)。
 
 客户端将尝试下载两个 4MB（32Mb）的数据块，第一次下载从第 0 秒开始，第二次下载从第 17 秒开始。上一分钟内没有流量。
 
 ### Burst-time=16s
 
-图表根据下表中的值绘制。
+图表根据下表中的数值绘制。
 
 ![Actual rate and average rate of both downloads with burst-time=16s: 4 Mbit/s until second 6 and 2 Mbit/s until second 10, then 2 Mbit/s from second 17, 4 Mbit/s from second 19 to 22 and 2 Mbit/s until second 28. The average rate rises to 2 Mbit/s and falls below the 1500 kbit/s threshold at second 19.](/img/edb840ee7ca7a029.svg)
 

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/bfd/configuration"
 sidebar_position: 2
 title: "configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bfd/configuration
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T15:46:33.646Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## routing/bfd/configuration
 **类型：** 目录
 
-用于允许或禁止 BFD 会话并设置其计时器的条目。由 BGP、OSPF、RIP 或静态路由发起的会话，仅在某个条目允许时才会运行。条目按顺序检查，由第一个匹配的条目决定。没有任何条目匹配的会话处于非活动状态。请参阅 [BFD](/docs/user-guides/routing-and-networking-protocols/unicast)。
+用于允许或禁止 BFD 会话并设置其计时器的条目。由 BGP、OSPF、RIP 或静态路由发起的会话，仅在某个条目允许时才会运行。条目按顺序检查，由第一个匹配的条目决定。没有任何条目匹配的会话处于非活动状态。请参阅 [BFD](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/hotspot/walled-garden"
 title: "walled-garden"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/walled-garden
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## ip/hotspot/walled-garden 
 **类型：** 目录
 
-`/ip/hotspot/walled-garden` 菜单列出设备在登录前可以发出的 HTTP 请求。`/ip/hotspot/walled-garden/ip` 的规则在此处显示为动态条目。请参阅 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 指南。
+`/ip/hotspot/walled-garden` 菜单列出设备在登录前可以发出的 HTTP 请求。`/ip/hotspot/walled-garden/ip` 的规则在此处显示为动态条目。请参阅 [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The rule is disabled.</ArgTableRow>

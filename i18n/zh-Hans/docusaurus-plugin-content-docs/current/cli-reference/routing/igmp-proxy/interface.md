@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/routing/igmp-proxy/interface"
 sidebar_position: 1
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/igmp-proxy/interface
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T16:45:06.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## routing/igmp-proxy/interface
 **类型：** 目录
 
-在路由器上配置哪些接口将作为 IGMP Proxy 接口参与。如果某个接口未配置为 IGMP Proxy 接口，则在该接口上收到的所有 IGMP 流量都将被忽略。上游接口发送 IGMPv3 成员报告（当上游存在 IGMPv2 查询器时，发送 IGMPv2 报告）。下游接口是 IGMP 查询器，并发送 IGMPv2 查询。请参阅 [IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast) 页面。
+在路由器上配置哪些接口将作为 IGMP Proxy 接口参与。如果某个接口未配置为 IGMP Proxy 接口，则在该接口上收到的所有 IGMP 流量都将被忽略。上游接口发送 IGMPv3 成员报告（当上游存在 IGMPv2 查询器时，发送 IGMPv2 报告）。下游接口是 IGMP 查询器，并发送 IGMPv2 查询。请参阅 [IGMP Proxy](../../../user-guides/routing-and-networking-protocols/multicast.md) 页面。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

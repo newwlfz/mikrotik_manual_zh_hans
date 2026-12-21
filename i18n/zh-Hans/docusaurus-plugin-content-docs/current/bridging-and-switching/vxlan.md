@@ -6,15 +6,12 @@ description: "配置 VXLAN 接口和静态 VTEP，在 IPv4 或 IPv6 上桥接二
 tags:
   - 'vxlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/vxlan
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 VXLAN（Virtual eXtensible Local Area Network）通过路由式 IP 网络承载二层帧。它使用 UDP 和 24 位 VXLAN Network Identifier（VNI）来区分覆盖网络。更大的标识符空间解决了 IEEE 802.1Q 的 4096 个 VLAN 限制。[RFC 7348](https://www.rfc-editor.org/rfc/rfc7348) 定义了该协议。
 
-VXLAN Tunnel Endpoint（VTEP）负责封装和解封装帧。一个 VXLAN 接口可以有多个远程 VTEP，因此它形成的是一对多覆盖网络，而不是点对点链路。在 `/interface/vxlan/vteps` 中配置静态远程 VTEP，或使用 [EVPN](/docs/user-guides/routing-and-networking-protocols/unicast/evpn) 发现 VTEP 并通过 BGP 分发 MAC 可达性。
+VXLAN Tunnel Endpoint（VTEP）负责封装和解封装帧。一个 VXLAN 接口可以有多个远程 VTEP，因此它形成的是一对多覆盖网络，而不是点对点链路。在 `/interface/vxlan/vteps` 中配置静态远程 VTEP，或使用 [EVPN](../user-guides/routing-and-networking-protocols/unicast/evpn.md) 发现 VTEP 并通过 BGP 分发 MAC 可达性。
 
 RouterOS 支持 IPv4 和 IPv6 底层网络。一个 VXLAN 接口使用一个底层地址族，而不是双栈 VTEP 列表。底层路由表选择出接口，并在未设置 `local-address` 时选择其源地址。设置 `vtep-vrf` 可使用另一个 VRF 中的底层网络；覆盖网桥可保留在 `main` 中。
 
@@ -209,7 +206,7 @@ VXLAN 接口不会为每个远程 VTEP 维护单独的组播数据库。当启�
 
 - 使用独立的路由式以太网底层网络。不支持 ECMP，也不支持 bond、bridge 或 VLAN 底层接口。
 - 不支持组播底层网络和 IPv6 VTEP 卸载。
-- 在运行 [switch-marvell 软件包](/docs/getting-started/installation-and-upgrade/packages#extra-packages) 的交换机上支持 VXLAN-VRF 卸载。在其他交换芯片上，除非设备支持矩阵明确列出 VXLAN-VRF 支持，否则请将底层网络保留在 `main` 中。软件 `vtep-vrf` 属性并不表示硬件支持。
+- 在运行 [switch-marvell 软件包](../getting-started/installation-and-upgrade/packages.md#extra-packages) 的交换机上支持 VXLAN-VRF 卸载。在其他交换芯片上，除非设备支持矩阵明确列出 VXLAN-VRF 支持，否则请将底层网络保留在 `main` 中。软件 `vtep-vrf` 属性并不表示硬件支持。
 
 对于覆盖网络，硬件在 VLAN 过滤网桥内支持静态的一对一、无标记 VLAN 到 VNI 映射，以及带标记的 VLAN 感知映射。存在以下限制：
 

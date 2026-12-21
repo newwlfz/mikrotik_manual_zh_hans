@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/backup/load"
 sidebar_position: 2
 title: "load"
 source: https://manual.mikrotik.com/docs/cli-reference/system/backup/load
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T19:20:21.960Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## system/backup/load
 **类型：** 命令
 
-从 [备份文件](/docs/getting-started/configuration-management) 加载由 `/system/backup/save` 保存的配置，确认后重启路由器。
+从 [备份文件](../../../getting-started/configuration-management.md) 加载由 `/system/backup/save` 保存的配置，确认后重启路由器。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="file">Name of the backup file, as given to `save` (without the `.backup` extension).</ArgTableRow>

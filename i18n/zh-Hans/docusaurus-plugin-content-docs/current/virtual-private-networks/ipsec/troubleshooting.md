@@ -7,11 +7,7 @@ tags:
   - 'ipsec'
   - 'troubleshooting'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/troubleshooting
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "故障排除"
 ---
 
@@ -84,9 +80,9 @@ sidebar_label: "故障排除"
 双方无法交换 IKE 数据包。可能原因：
 
 - 对端地址错误。
-- 防火墙丢弃 UDP 端口 500 或 4500：请参阅 [IPsec 的防火墙和路由](/docs/virtual-private-networks/ipsec/firewall-and-routing)。
+- 防火墙丢弃 UDP 端口 500 或 4500：请参阅 [IPsec 的防火墙和路由](./firewall-and-routing.md)。
 - 双方之间的 NAT 无法正确传递 IKE 数据包。
-- 对端的 `local-address` 与数据包发出所经的链路不匹配：请参阅 [IPsec 的防火墙和路由](/docs/virtual-private-networks/ipsec/firewall-and-routing)。
+- 对端的 `local-address` 与数据包发出所经的链路不匹配：请参阅 [IPsec 的防火墙和路由](./firewall-and-routing.md)。
 
 ### 如何使用 IKEv2 {#how-to-use-ikev2}
 
@@ -100,7 +96,7 @@ RouterOS 不支持 IKEv2 重新认证（RFC 4478）。请在 strongSwan 中禁�
 
 ### 完全没有流量 {#no-traffic-at-all}
 
-检查 NAT 不会在 IPsec 看到数据包之前对其进行更改。如果存在 masquerade 规则且没有 bypass 规则，对端状态为 `established`，但数据包与策略不匹配：请参阅 [Site-to-site tunnel](/docs/virtual-private-networks/ipsec/site-to-site)。
+检查 NAT 不会在 IPsec 看到数据包之前对其进行更改。如果存在 masquerade 规则且没有 bypass 规则，对端状态为 `established`，但数据包与策略不匹配：请参阅 [站点到站点隧道](./site-to-site.md)。
 
 从路由器本身进行测试时，请从本地网络的地址（`src-address`）执行 Ping。从路由器的公网地址执行 Ping 不会匹配两个本地网络之间的策略。
 
@@ -110,11 +106,11 @@ RouterOS 不支持 IKEv2 重新认证（RFC 4478）。请在 strongSwan 中禁�
 
 ### 数据包丢失或连接非常缓慢，而抓包工具或 Torch 会让问题消失 {#packets-are-lost-or-connections-are-very-slow-and-the-packet-sniffer-or-torch-makes-the-problem-go-away}
 
-FastTrack 或 FastPath 会在数据包加密之前对其进行处理，因此它们不会经过 IPsec 策略。将隧道的流量排除在 FastTrack 之外：参见[站点到站点隧道](/docs/virtual-private-networks/ipsec/site-to-site)。
+FastTrack 或 FastPath 会在数据包加密之前对其进行处理，因此它们不会经过 IPsec 策略。将隧道的流量排除在 FastTrack 之外：参见[站点到站点隧道](./site-to-site.md)。
 
 ### 仅接受加密流量 {#only-encrypted-traffic-must-be-accepted}
 
-参见[IPsec 的防火墙和路由](/docs/virtual-private-networks/ipsec/firewall-and-routing)。
+参见[IPsec 的防火墙和路由](./firewall-and-routing.md)。
 
 ## XFRM 接口 {#xfrm-interfaces}
 
@@ -132,7 +128,7 @@ FastTrack 或 FastPath 会在数据包加密之前对其进行处理，因此它
 
 ## 阅读更多 {#read-more}
 
-- [IPsec](/docs/virtual-private-networks/ipsec)：IKE 的工作原理、菜单和算法
-- [站点到站点隧道](/docs/virtual-private-networks/ipsec/site-to-site)
-- [IPsec 的防火墙与路由](/docs/virtual-private-networks/ipsec/firewall-and-routing)
-- [使用 XFRM 的基于路由的 IPsec](/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm)
+- [IPsec](../ipsec.md)：IKE 的工作原理、菜单和算法
+- [站点到站点隧道](./site-to-site.md)
+- [IPsec 的防火墙与路由](./firewall-and-routing.md)
+- [使用 XFRM 的基于路由的 IPsec](./route-based-ipsec-xfrm.md)

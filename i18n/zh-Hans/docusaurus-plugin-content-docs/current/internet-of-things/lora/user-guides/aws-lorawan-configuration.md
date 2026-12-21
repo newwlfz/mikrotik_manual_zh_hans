@@ -8,11 +8,7 @@ tags:
   - 'iot'
   - 'lora'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/aws-lorawan-configuration
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "AWS LoRaWAN 配置"
 ---
 
@@ -65,10 +61,10 @@ sidebar_label: "AWS LoRaWAN 配置"
 ### 上传和导入证书 {#uploading-and-importing-certificates}
 
 :::info
-默认情况下，**lora** 服务在[证书 **trust-store**](/docs/authentication-authorization-accounting/certificates)中受信任，并且内置存储已包含所需的 AWS Root 证书。
+默认情况下，**lora** 服务在[证书 **trust-store**](../../../authentication-authorization-accounting/certificates.md)中受信任，并且内置存储已包含所需的 AWS Root 证书。
 以下步骤介绍在需要手动操作时如何获取并安装 Root AWS 证书。
 
-如果 **lora** 服务已在[证书 **trust-store**](/docs/authentication-authorization-accounting/certificates)中启用，则跳过导入 AWS Root CA。
+如果 **lora** 服务已在[证书 **trust-store**](../../../authentication-authorization-accounting/certificates.md)中启用，则跳过导入 AWS Root CA。
 仍需导入各设备独有的证书。
 :::
 

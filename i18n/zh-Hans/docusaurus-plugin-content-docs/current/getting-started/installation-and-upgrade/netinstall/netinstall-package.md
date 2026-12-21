@@ -6,21 +6,17 @@ description: "netinstall 软件包可将 RouterOS 路由器变为其他设备的
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "Netinstall 软件包"
 ---
 
-`netinstall` 软件包是一个额外的 RouterOS 软件包，用于将路由器变为 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) 服务器：路由器会在同一 Layer 2 网络中的其他设备上重新安装 RouterOS。除 SMIPS 外，所有架构均提供该软件包。
+`netinstall` 软件包是一个额外的 RouterOS 软件包，用于将路由器变为 [Netinstall](../netinstall.md) 服务器：路由器会在同一 Layer 2 网络中的其他设备上重新安装 RouterOS。除 SMIPS 外，所有架构均提供该软件包。
 
 与 Windows 和 Linux 版本不同，netinstall 软件包会从 MikroTik 下载服务器下载其安装的软件包，因此路由器需要具备 Internet 访问能力。
 
 ## 前提条件 {#prerequisites}
 
-- 路由器上已安装 `netinstall` 软件包（请参阅 [Packages](/docs/getting-started/installation-and-upgrade/packages)）。
+- 路由器上已安装 `netinstall` 软件包（请参阅 [软件包](../packages.md)）。
 - 路由器可访问互联网，且 DNS 正常工作，以便下载软件包。
 - 待安装设备通过直连或交换机连接到路由器的某个接口。
 
@@ -34,7 +30,7 @@ sidebar_label: "Netinstall 软件包"
        ip-range=192.168.99.10-192.168.99.20 install-once=yes
    ```
 
-2. 以 Etherboot 模式启动设备（请参阅 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)）。
+2. 以 Etherboot 模式启动设备（请参阅 [Netinstall](../netinstall.md)）。
 3. Netinstall 会将设备架构所需的软件包下载到其缓存中，安装这些软件包并重启设备。
 
 在未指定 `version` 的情况下，Netinstall 会安装 Netinstall 路由器上所选的更新通道（`/system/package/update`）中最新的 RouterOS 版本。Netinstall 始终安装 `routeros` 包；其他包可通过 `extra-packages` 添加。
@@ -66,7 +62,7 @@ Columns: MAC-ADDRESS, INTERFACE, STATE, LAST-STATE-UPDATE, VERSION, ARCH
 | 参数 | 说明 |
 | :-- | :-- |
 | **allow-etherboot** (yes / no; Default: **yes**) | 在该接口上响应处于 Etherboot 模式的设备的 BOOTP 请求。设为 `no` 时，Netinstall 忽略这些请求。 |
-| **allow-flashfig** (yes / no; Default: **yes**) | 在该接口上启用 [FlashFig](/docs/management-tools/flashfig) 功能。 |
+| **allow-flashfig** (yes / no; Default: **yes**) | 在该接口上启用 [FlashFig](../../../management-tools/flashfig.md) 功能。 |
 | **apply-default-configuration** (yes / no; Default: **no**) | 安装后应用默认配置脚本。参见 `/system/default-configuration/script/print`。 |
 | **auto-reboot** (none / reboot / shutdown; Default: **reboot**) | 安装成功后设备执行的操作。 |
 | **branding-and-custom-packages** (file) | Netinstall 路由器上要安装到设备上的文件，例如 branding 软件包。 |
@@ -127,7 +123,7 @@ Columns: PATH
 
 ## 使用 Preboot Etherboot 进行远程恢复 {#remote-recovery-with-preboot-etherboot}
 
-装有 netinstall 软件包的路由器可作为恢复服务器，为其他支持 [Preboot Etherboot](/docs/hardware/routerboard#preboot-etherboot) 的设备提供服务。在设备上，将 `preboot-etherboot-server` 设置为 Netinstall 路由器的 IP 地址。当设备出现问题时，在服务器上启用 Netinstall 条目并重启设备，以远程重新安装 RouterOS。在 Netinstall 服务器上为这些 Etherboot 请求配置 `ip-range`。
+装有 netinstall 软件包的路由器可作为恢复服务器，为其他支持 [Preboot Etherboot](../../../hardware/routerboard.md#preboot-etherboot) 的设备提供服务。在设备上，将 `preboot-etherboot-server` 设置为 Netinstall 路由器的 IP 地址。当设备出现问题时，在服务器上启用 Netinstall 条目并重启设备，以远程重新安装 RouterOS。在 Netinstall 服务器上为这些 Etherboot 请求配置 `ip-range`。
 
 :::danger
 恢复完成后，禁用 Netinstall 条目，或使用 `mac-address` 和 `install-once` 对其进行限制。否则，设备每次重启时都会重新安装。
@@ -135,7 +131,7 @@ Columns: PATH
 
 ## 使用 netinstall 软件包中的 FlashFig {#flashfig-with-the-netinstall-package}
 
-netinstall 软件包包含 [FlashFig](/docs/management-tools/flashfig) 功能，可简化多台设备的配置。常见配置使用带桥接端口的 PoE 交换机：
+netinstall 软件包包含 [FlashFig](../../../management-tools/flashfig.md) 功能，可简化多台设备的配置。常见配置使用带桥接端口的 PoE 交换机：
 
 - 将 Netinstall 路由器（例如其 `ether2`）连接到 PoE 交换机的某个端口。
 - 将目标设备连接到同一交换机的另一个端口。
@@ -155,5 +151,5 @@ Columns: MAC-ADDRESS, INTERFACE, STATE, LAST-STATE-UPDATE, MODEL, AUTO-REBOOT
 ```
 
 :::tip
-如需其他安装方法，请参阅 [Netinstall for Windows](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows) 或 [Netinstall for Linux](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux)。
+如需其他安装方法，请参阅 [Windows 版 Netinstall](./netinstall-windows.md) 或 [Netinstall Linux 版](./netinstall-linux.md)。
 :::

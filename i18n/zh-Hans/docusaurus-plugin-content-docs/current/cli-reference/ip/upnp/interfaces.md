@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/ip/upnp/interfaces"
 sidebar_position: 1
 title: "interfaces"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/upnp/interfaces
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T12:18:36.753Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## ip/upnp/interfaces
 **类型：** 目录
 
-UPnP 服务的接口分配：连接 Internet 的接口（`external`）和本地 UPnP 客户端连接的接口（`internal`）。每个外部接口都各有一个 WANConnectionDevice 服务，因此可同时启用多个外部接口。详情请参阅 [UPnP 指南页面](/docs/firewall-and-quality-of-service)。
+UPnP 服务的接口分配：连接 Internet 的接口（`external`）和本地 UPnP 客户端连接的接口（`internal`）。每个外部接口都各有一个 WANConnectionDevice 服务，因此可同时启用多个外部接口。详情请参阅 [UPnP 指南页面](../../../firewall-and-quality-of-service.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled. The interface is not used by UPnP. New entries are created enabled.</ArgTableRow>

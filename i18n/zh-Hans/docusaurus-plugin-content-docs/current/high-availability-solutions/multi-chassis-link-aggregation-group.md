@@ -8,8 +8,8 @@ tags:
   - 'bridge-configuration'
   - 'stp'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/multi-chassis-link-aggregation-group
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:16:23.503Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -22,16 +22,16 @@ RouterOS 中的 MLAG（Multi-chassis Link Aggregation Group，多机箱链路聚
 
 两个对等端建立 MLAG 接口，并使用 ICCP（Inter Chassis Control Protocol，机箱间控制协议）通过 `mlag-peer-port` 更新网桥主机表。RouterOS 的 ICCP 不需要 IP 配置；它发送未打标签的二层数据包，EtherType 为 0x88B5，目的 MAC 地址为 01:80:C2:00:00:0E。ICCP 数据包属于链路本地（link-local），即它们总是由 MLAG 设备自身接收和处理，绝不会转发到网络的其他部分。每台 MLAG 设备上的 peer 端口必须相互直连。另外建议将 peer 端口使用的未打标签 VLAN 与网络的其他部分隔离：可以分配一个专用的未打标签 VLAN（使用 `pvid`），也可以将 peer 端口设置为仅允许带 VLAN 标签的帧（使用 `frame-types=admit-only-vlan-tagged`）。peer 端口可以配置为单个以太网接口，也可以配置为聚合接口。不过建议使用聚合接口，因为这样有助于避免单个接口故障影响连通性，尤其是在两个 MLAG 节点都仍在正常运行的情况下。
 
-当 mlag-peer-port 运行且 ICCP 建立后，就会进行主设备选举并选定 system-id。优先级最低的对等端将作为主设备。如果优先级相同，则网桥 MAC 地址最低的对等端成为主设备。该 system-id 用于 STP BPDU 的网桥标识符和 LACP 系统 ID。MLAG 支持 STP、RSTP 或 MSTP 协议。在两个节点上双连接的网桥端口上，使用相同的 STP 优先级和相同的 STP 配置。当 MLAG 网桥被选举为 STP 根桥时，在网桥监控下两台设备都会显示为根网桥。
+当 `mlag-peer-port` 正在运行且 ICCP 已建立时，对等节点选举主设备。`mlag-priority` 较低的对等节点成为主设备。如果优先级相同，则网桥 MAC 地址较低的对等节点成为主设备。随后，两个对等节点在各自的 STP BPDU 中使用主设备的网桥标识符，并为其双连接 bond 使用主设备的 LACP system ID。更改 `mlag-priority` 会重启 MLAG 会话，对等节点会重新选举主设备。MLAG 支持 STP、RSTP 或 MSTP 协议。在两个节点的双连接网桥端口上使用相同的 STP 优先级和相同的 STP 配置。当 MLAG 网桥被选举为 STP 根时，在 bridge monitor 下两台设备都将显示为根网桥。
 
 :::info
 MLAG 按网桥接口进行配置。任何 RouterOS 设备（包括虚拟 CHR 实例）均可用作 MLAG 节点。
 
-网桥硬件卸载的 MLAG 仅在[配备 Marvell Prestera 交换芯片的 MikroTik 设备](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)上可用。其他所有设备仅在软件中支持 MLAG。
+网桥硬件卸载的 MLAG 仅在[配备 Marvell Prestera 交换芯片的 MikroTik 设备](../bridging-and-switching/marvell-prestera-switch-chip-features.md)上可用。其他所有设备仅在软件中支持 MLAG。
 :::
 
 :::info
-MLAG 与 [L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading) 不兼容。使用 MLAG 时，必须在整个交换机上禁用 L3 硬件卸载（`/interface/ethernet/switch/set 0 l3-hw-offloading=no`）。仅在单个交换机端口上设置 `l3-hw-offloading=no` 是不够的。
+MLAG 与 [L3 硬件卸载](../bridging-and-switching/l3-hardware-offloading.md) 不兼容。使用 MLAG 时，必须在整个交换机上禁用 L3 硬件卸载（`/interface/ethernet/switch/set 0 l3-hw-offloading=no`）。仅在单个交换机端口上设置 `l3-hw-offloading=no` 是不够的。
 :::
 
 :::danger
@@ -48,7 +48,7 @@ BUM（广播、未知单播、组播）数据包转发分两个阶段进行。
 
 #### 阶段 1 - 本地转发 {#stage-1---local-forwarding}
 
-当节点收到 BUM 流量时，它会在本地将数据包泛洪到同一 VLAN 的所有成员端口 - 这与传统（非 MLAG）环境中的行为相同。此外，它还会通过 peer-port 将流量转发到另一个 MLAG 节点。
+当节点收到 BUM 流量时，会像传统（非 MLAG）设置中一样，在本地将数据包泛洪到同一 VLAN 的所有成员端口。此外，它还会通过 peer-port 将流量转发到另一个 MLAG 节点。
 
 :::info
 仅当 peer-port 也是该 VLAN 的成员时，才会通过 peer-port 进行转发。因此，文档强调应将 peer-port 包含在跨两个 MLAG 节点的所有 VLAN 中。
@@ -56,12 +56,12 @@ BUM（广播、未知单播、组播）数据包转发分两个阶段进行。
 
 #### 阶段 2 - 由对端远程转发 {#stage-2---remote-forwarding-by-peer}
 
-当对端节点通过 peer-port 收到 BUM 流量时，会将该流量泛洪到属于同一 VLAN 的所有常规网桥端口。这些端口未指定 `mlag-id`（即独立的以太网或 bond 接口）。对于 `mlag-id` bond 接口，对端节点会根据链路状态做出决定：
+当对等节点通过 peer-port 收到 BUM 流量时，会将该流量泛洪到同一 VLAN 的所有常规网桥端口。这些端口未指定 `mlag-id`（独立的 Ethernet 或 bond 接口）。对于 `mlag-id` bond 接口，对等节点根据链路状态做出决策：
 
 - 如果两条链路（本地和远端）均处于活动状态，则不会将流量泛洪到自身的 MLAG bond 端口——这样可以避免发送重复数据包，因为第一个节点已处理该流量。
 - 如果远端对等节点的链路处于非活动状态，而本地链路处于活动状态，则对端节点会将流量泛洪到 MLAG bond，以确保送达。
 
-单播流量的行为类似，但在比较常规 LAG 与 MLAG 时有一个关键区别。在常规 LAG 设置中，发出的数据包会根据发送哈希策略在所有活动链路上进行负载均衡。在两条链路均处于活动状态的 MLAG 设置中，流量不会在两台交换机之间的 peer-port 上进行负载均衡。相反，流量仅通过 MLAG 的本地成员链路转发——始终走最短路径。仅当本地 MLAG 链路发生故障时才使用 peer-port。在这种情况下，流量会通过 peer-port 转发到另一节点以到达目的地。发生这种情况时，主机表还会更新在 MLAG bond 上学习到的 MAC 地址表项，以指示目的地现在可通过 peer-port 到达。在 MLAG bond 由 2 + 2 条活动链路（每个节点 2 条链路）组成的设置中，发送哈希仅在两条本地链路之间执行，而不是在全部四条链路之间执行。当 MLAG 对用于多个双连接 bond，且传入流量已分布在两个对上时，可实现负载均衡。
+单播流量的行为类似，但与常规 LAG 相比有一个关键区别。在常规 LAG 设置中，出站数据包会根据发送哈希策略在所有活动链路上进行负载均衡。在两条链路均处于活动状态的 MLAG 设置中，流量不会在两台交换机之间的 peer-port 上进行负载均衡。相反，流量仅通过 MLAG 的本地成员链路转发，始终走最短路径。仅当本地 MLAG 链路发生故障时，才会使用 peer-port。在这种情况下，流量会通过 peer-port 转发到另一个节点以到达目的地。发生这种情况时，主机表还会更新在 MLAG bond 上学习到的 MAC 地址条目，以表明现在可以通过 peer-port 到达该目的地。在 MLAG bond 由 2 + 2 条活动链路（每个节点 2 条链路）组成的设置中，发送哈希仅在两条本地链路之间执行，而不是在全部四条链路之间执行。当 MLAG 对用于多个双连接 bond，且入站流量已经分布在两个对等节点上时，可以实现负载均衡。
 
 ## 快速设置 {#quick-setup}
 
@@ -74,49 +74,55 @@ BUM（广播、未知单播、组播）数据包转发分两个阶段进行。
 ```ros
 # Peer1
 /interface/bonding
-add mlag-id=10 mode=802.3ad name=client-bond slaves=sfp-sfpplus2 lacp-rate=1sec
+add mlag-id=10 mode=802.3ad name=client-bond slaves=sfp-sfpplus2 \
+    lacp-rate=1sec
 
 # Peer2
 /interface/bonding
-add mlag-id=10 mode=802.3ad name=client-bond slaves=sfp-sfpplus2 lacp-rate=1sec
+add mlag-id=10 mode=802.3ad name=client-bond slaves=sfp-sfpplus2 \
+    lacp-rate=1sec
 ```
 
-在启用 `vlan-filtering` 的情况下配置网桥接口。指定 `mlag-peer-port` 以启用 MLAG。要控制哪台设备成为主 MLAG 节点，请在首选设备上设置更低的 `mlag-priority` 值。在本示例中，我们希望 Peer1 成为主节点，因此将其设置为 `priority=50`。Peer2 保持默认优先级 128，从而成为次节点。
+启用 `vlan-filtering` 配置网桥接口。指定 `mlag-peer-port` 以启用 MLAG。要控制哪台设备成为主 MLAG 节点，请在首选设备上设置较低的 `mlag-priority` 值。在本示例中，Peer1 是主节点，因此为其设置 `mlag-priority=50`。Peer2 保留默认的 `mlag-priority` 值 128，成为从节点。
 
-在本示例中，我们希望两个 MLAG 节点都充当根网桥，因此使用 `priority=0x1000` 分配更优（更低）的网桥优先级。请确保两个 MLAG 节点使用相同的优先级值。
+在本示例中，两个 MLAG 节点都充当根网桥，因此都通过 `priority=0x1000` 获得更优（更低）的网桥优先级。确保两个 MLAG 节点使用相同的优先级值。
 
 此外，还可以在网桥接口上设置 `frame-types=admit-only-vlan-tagged`，以禁用默认的未标记 VLAN 1（`pvid=1`）。
 
 ```ros
 # Peer1
 /interface/bridge
-add name=bridge1 vlan-filtering=yes mlag-peer-port=sfp-sfpplus1 mlag-priority=50 priority=0x1000 frame-types=admit-only-vlan-tagged
+add name=bridge1 vlan-filtering=yes mlag-peer-port=sfp-sfpplus1 \
+    mlag-priority=50 priority=0x1000 frame-types=admit-only-vlan-tagged
 
 # Peer2
 /interface/bridge
-add name=bridge1 vlan-filtering=yes mlag-peer-port=sfp-sfpplus1 priority=0x1000 frame-types=admit-only-vlan-tagged
+add name=bridge1 vlan-filtering=yes mlag-peer-port=sfp-sfpplus1 \
+    priority=0x1000 frame-types=admit-only-vlan-tagged
 ```
 
 接下来，将所需的接口添加到网桥。在本示例中，只需添加对等端口（sfp-sfpplus1）和 client-bond 接口。
 
-对于对端端口，将其配置为仅接受带 VLAN 标签的流量（`frame-types=admit-only-vlan-tagged`），从而禁用默认的未标记 VLAN 1（`pvid=1`）。
+对等端口仅接受带 VLAN 标签的流量（`frame-types=admit-only-vlan-tagged`），这会禁用其上的默认无标签 VLAN 1（`pvid=1`）。
 
-对于 client-bond 接口，需要让未标记流量归属于 VLAN 10，因此在该接口上设置 `pvid=10`。
+在客户端绑定接口上，无标签流量属于 VLAN 10（`pvid=10`）。
 
 ```ros
 # Peer1
 /interface/bridge/port
-add bridge=bridge1 interface=sfp-sfpplus1 frame-types=admit-only-vlan-tagged
+add bridge=bridge1 interface=sfp-sfpplus1 \
+    frame-types=admit-only-vlan-tagged
 add bridge=bridge1 interface=client-bond pvid=10
 
 # Peer2
 /interface/bridge/port
-add bridge=bridge1 interface=sfp-sfpplus1 frame-types=admit-only-vlan-tagged
+add bridge=bridge1 interface=sfp-sfpplus1 \
+    frame-types=admit-only-vlan-tagged
 add bridge=bridge1 interface=client-bond pvid=10
 ```
 
 :::danger
-MLAG 支持 STP、RSTP 或 MSTP 协议。在两个节点上双连接的网桥端口上，请使用相同的 STP 优先级和相同的 STP 配置（例如 path-cost、priority、edge）。
+MLAG 支持 STP、RSTP 或 MSTP 协议。在两端节点上双连接的网桥端口使用相同的 STP 优先级和相同的 STP 配置（例如 `path-cost`、`priority`、`edge`）。
 :::
 
 :::info
@@ -125,7 +131,7 @@ MLAG 支持 STP、RSTP 或 MSTP 协议。在两个节点上双连接的网桥端
 该设置可使 bond 端口快速进入转发状态，有助于在 MLAG 一侧重新可用时减少数据包丢失。
 :::
 
-在本示例中，client-bond 接口使用 VLAN 10 承载未标记流量（通过 `pvid=10` 设置），同时还需要允许带标记的 VLAN 20。为确保两个 VLAN 的流量都能在 MLAG 设备之间传输，需要在两个 MLAG 节点上将 peer 端口添加为 VLAN 10 和 VLAN 20 的带标记成员。务必将 peer 端口包含在其他网桥端口所使用的所有 VLAN 中，包括未标记和带标记的 VLAN。以下是两个对等设备的配置命令：
+在本示例中，client-bond 接口使用 VLAN 10 传输不带标签的流量（通过 `pvid=10` 设置），同时允许带标签的 VLAN 20。要允许这两个 VLAN 的流量在 MLAG 设备之间通过，请在两个 MLAG 节点上将对等端口添加为 VLAN 10 和 VLAN 20 的带标签成员。请务必将对等端口包含在其他网桥端口所使用的所有 VLAN 中，包括不带标签和带标签的 VLAN。两个对等设备的配置命令如下：
 
 ```ros
 # Peer1
@@ -149,79 +155,95 @@ add bridge=bridge1 tagged=sfp-sfpplus1,client-bond vlan-ids=20
 # Peer1
 [admin@Peer1] > /interface/bridge/monitor [find name=bridge1]
                   state: enabled                 
-    current-mac-address: B8:69:F4:1B:B0:7C       
-              bridge-id: 0x1000.B8:69:F4:1B:B0:7C
+    current-mac-address: 64:D1:54:D8:DB:1C       
+              bridge-id: 0x1000.64:D1:54:D8:DB:1C
             root-bridge: yes                     
-         root-bridge-id: 0x1000.B8:69:F4:1B:B0:7C
+         root-bridge-id: 0x1000.64:D1:54:D8:DB:1C
          root-path-cost: 0                       
               root-port: none                    
              port-count: 2                       
   designated-port-count: 2                       
+       topology-changes: 1                       
+   last-topology-change: 51s                     
+                max-age: 20s                     
+             hello-time: 2s                      
+          forward-delay: 15s                     
            fast-forward: no                      
              mlag-state: connected               
-       mlag-active-role: primary  
+       mlag-active-role: primary                 
 
 # Peer2
 [admin@Peer2] > /interface/bridge/monitor [find name=bridge1]
                   state: enabled                 
-    current-mac-address: B8:69:F4:1B:B0:7C       
-              bridge-id: 0x1000.B8:69:F4:1B:B0:7C
+    current-mac-address: 64:D1:54:D8:DB:1C       
+              bridge-id: 0x1000.64:D1:54:D8:DB:1C
             root-bridge: yes                     
-         root-bridge-id: 0x1000.B8:69:F4:1B:B0:7C
+         root-bridge-id: 0x1000.64:D1:54:D8:DB:1C
          root-path-cost: 0                       
               root-port: none                    
              port-count: 2                       
-  designated-port-count: 1                       
+  designated-port-count: 2                       
+       topology-changes: 5                       
+   last-topology-change: 50s                     
+                max-age: 20s                     
+             hello-time: 2s                      
+          forward-delay: 15s                     
            fast-forward: no                      
              mlag-state: connected               
-       mlag-active-role: secondary    
+       mlag-active-role: secondary               
 
 # Client
-[admin@Client] > /interface/bonding/monitor bond1 
-                    mode: 802.3ad
-            active-ports: sfp-sfpplus1,sfp-sfpplus2
-          inactive-ports: 
-          lacp-system-id: 74:4D:28:7B:7F:96
-    lacp-system-priority: 65535
-  lacp-partner-system-id: B8:69:F4:1B:B0:7C
-
+[admin@Client] > /interface/bonding/monitor bond1
+                    mode: 802.3ad          
+            active-ports: sfp-sfpplus1     
+                          sfp-sfpplus2     
+          inactive-ports:                  
+          lacp-system-id: CC:2D:E0:9E:9C:84
+    lacp-system-priority: 65535            
+  lacp-partner-system-id: 64:D1:54:D8:DB:1C
 ```
 
-如果 **客户端**设备运行 RouterOS，以下是创建常规 [LACP bonding](/docs/high-availability-solutions/bonding) 的配置命令。为加快 LACP 链路建立，请使用 1 秒的 LACPDU 发送速率：
+如果 **客户端**设备运行 RouterOS，以下是创建常规 [绑定](./bonding.md) 的配置命令。为加快 LACP 链路建立，请使用 1 秒的 LACPDU 发送速率：
 
 ```ros
 /interface/bonding
-add mode=802.3ad name=bond1 slaves=sfp-sfpplus1,sfp-sfpplus2 lacp-rate=1sec 
+add mode=802.3ad name=bond1 slaves=sfp-sfpplus1,sfp-sfpplus2 \
+    lacp-rate=1sec
 ```
 
 ## MLAG 设置与监控 {#mlag-settings-and-monitoring}
 
-MLAG 相关的设置和监控选项有多个：来自 `interface/bridge` 菜单的 [`mlag-heartbeat`](/docs/cli-reference/interface/bridge#mlag-heartbeat)、[`mlag-init-delay`](/docs/cli-reference/interface/bridge#mlag-init-delay)、[`mlag-lacp-fallback`](/docs/cli-reference/interface/bridge#mlag-lacp-fallback)、[`mlag-peer-port`](/docs/cli-reference/interface/bridge#mlag-peer-port)、[`mlag-priority`](/docs/cli-reference/interface/bridge#mlag-priority)，以及来自 `interface/bonding` 菜单的 [`mlag-id`](/docs/high-availability-solutions/bonding#mlag-id)。
+MLAG 相关的设置和监控选项有多个：来自 `interface/bridge` 菜单的 [`mlag-heartbeat`](../cli-reference/interface/bridge.md#mlag-heartbeat)、[`mlag-init-delay`](../cli-reference/interface/bridge.md#mlag-init-delay)、[`mlag-lacp-fallback`](../cli-reference/interface/bridge.md#mlag-lacp-fallback)、[`mlag-peer-port`](../cli-reference/interface/bridge.md#mlag-peer-port)、[`mlag-priority`](../cli-reference/interface/bridge.md#mlag-priority)，以及来自 `interface/bonding` 菜单的 [`mlag-id`](./bonding.md#mlag-id)。
 
-默认情况下，MLAG 使用选出的主节点的系统 ID 作为共享系统 ID，同时用于 RSTP 网桥 ID 和双连接 bond 的 LACP 系统 ID。如果主节点重启，剩余的主节点会保留共享的 MLAG 系统 ID，因此 LACP 对端无需重新协商 bond。将 [`mlag-lacp-fallback`](/docs/cli-reference/interface/bridge#mlag-lacp-fallback) 设置为 `yes`，可让主节点将其 bond 恢复为自身 LACP 系统 ID，从而使 LACP 对端重新协商 bond。主节点必须重新加入集群以恢复共享系统 ID。
+默认情况下，MLAG 使用当选主节点的 ID 作为共享 ID：RSTP 使用其网桥 ID，双连接 bond 使用其 LACP 系统 ID。如果主节点重启，剩余从节点会保留共享的 MLAG 系统 ID，因此 LACP 对端无需重新协商 bond。将 [`mlag-lacp-fallback`](../cli-reference/interface/bridge.md#mlag-lacp-fallback) 设置为 `yes`，可让从节点将其 bond 恢复为自身的 LACP 系统 ID，从而使 LACP 对端重新协商 bond。主节点必须重新加入集群才能恢复共享系统 ID。同一设置还决定 MLAG 会话中断时从节点为 STP 使用哪个网桥 ID：设置为 `yes` 时使用自身网桥 ID，设置为 `no` 时使用共享网桥 ID。
 
 在默认的 `mlag-lacp-fallback=no` 下，peer-link 故障会让主机继续向主节点发送流量，尽管该节点已无法通过 peer 访问网络的其余部分。`mlag-lacp-fallback=yes` 可避免这种情况，代价是 LACP 需要重新协商。
 
-当节点加入或重新加入集群时，其双连接的 bond 从属接口不会加入 802.3ad bond，直到 MLAG 系统 ID 与对端同步。[`mlag-init-delay`](/docs/cli-reference/interface/bridge#mlag-init-delay) 控制重启后从属接口保持排除状态的时长，从而避免 bond 以本地系统 ID 短暂激活。
+当节点加入或重新加入集群时，其双连接的 bond 从属接口不会加入 802.3ad bond，直到 MLAG 系统 ID 与对端同步。[`mlag-init-delay`](../cli-reference/interface/bridge.md#mlag-init-delay) 控制重启后从属接口保持排除状态的时长，从而避免 bond 以本地系统 ID 短暂激活。
 
 使用 `/interface/bridge/monitor` 命令查看当前 MLAG 状态和活动角色。ICCP 建立后，`mlag-state` 字段显示 `connected`；对等端正在建立或重新建立连接时显示 `connecting`；配置的对等端口不可用时，显示错误（如 `peer port not running`）。
 
 当对端即将重启、关机或升级时，会在其接口断开之前通过 ICCP 宣告这一情况。接收节点会立即结束 MLAG 会话，而不是等待 `mlag-heartbeat` 超时，并记录 `"bridge1" peer disconnected - reboot`。断电时无法发送该宣告：此时对端端口会断开，从而结束会话，并将 `mlag-state` 设置为 `peer port not running`。
 
 ```ros
- [admin@Peer1] > /interface/bridge/monitor [find name=bridge1]
+[admin@Peer1] > /interface/bridge/monitor [find name=bridge1]
                   state: enabled                 
-    current-mac-address: B8:69:F4:1B:B0:7C       
-              bridge-id: 0x1000.B8:69:F4:1B:B0:7C
+    current-mac-address: 64:D1:54:D8:DB:1C       
+              bridge-id: 0x1000.64:D1:54:D8:DB:1C
             root-bridge: yes                     
-         root-bridge-id: 0x1000.B8:69:F4:1B:B0:7C
+         root-bridge-id: 0x1000.64:D1:54:D8:DB:1C
          root-path-cost: 0                       
               root-port: none                    
              port-count: 2                       
   designated-port-count: 2                       
+       topology-changes: 1                       
+   last-topology-change: 51s                     
+                max-age: 20s                     
+             hello-time: 2s                      
+          forward-delay: 15s                     
            fast-forward: no                      
              mlag-state: connected               
-       mlag-active-role: primary   
+       mlag-active-role: primary                 
 ```
 
-可以使用 `monitor` 和 `monitor-slaves` 命令监控 LACP bonding 接口和 bonding 从端口。详情请参阅 [Bonding monitoring](/docs/high-availability-solutions/bonding)。
+可以使用 `monitor` 和 `monitor-slaves` 命令监控 LACP bonding 接口和 bonding 从端口。详情请参阅 [绑定](./bonding.md)。

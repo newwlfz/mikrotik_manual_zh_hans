@@ -8,17 +8,13 @@ tags:
   - 'http'
   - 'scripting'
 source: https://manual.mikrotik.com/docs/internet-of-things/mqtt/kaa-iot-setup
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "Kaa IoT 设置"
 ---
 
-[MQTT](/docs/internet-of-things/mqtt/docs/internet-of-things/mqtt) 和 [HTTP](/docs/system-information-and-utilities/fetch) 是用于传输各类数据的最流行协议之一。这两种协议在不同 IoT 部署中均被广泛使用，并且都受 [RouterOS](/docs/getting-started/software-specifications) 支持。
+[MQTT](/docs/internet-of-things/mqtt/docs/internet-of-things/mqtt) 和 [HTTP](../../system-information-and-utilities/fetch.md) 是用于传输各类数据的最流行协议之一。这两种协议在不同 IoT 部署中均被广泛使用，并且都受 [RouterOS](../../getting-started/software-specifications.md) 支持。
 
-你可能会问：是什么类型的数据？几乎任何数据……RouterOS 的[脚本](/docs/developer-guides/scripting)是非常强大的工具，借助[调度](/docs/system-information-and-utilities/scheduler)可以帮助你实现设备自动化。
+你可能会问：是什么类型的数据？几乎任何数据……RouterOS 的[脚本](../../developer-guides/scripting.md)是非常强大的工具，借助[调度](../../system-information-and-utilities/scheduler.md)可以帮助你实现设备自动化。
 
 例如，你可以使用命令 `/system/resource/print` 查看系统资源信息：
 
@@ -44,9 +40,9 @@ sidebar_label: "Kaa IoT 设置"
                  platform: MikroTik
 ```
 
-该命令会显示 CPU 使用率、RAM 内存占用率、设备运行时间及固件版本等有用信息。另一条命令会输出 [GPS](/docs/mobile-networking/gps) 坐标（如果设备内置 GPS 芯片），依此类推……
+该命令会显示 CPU 使用率、RAM 内存占用率、设备运行时间及固件版本等有用信息。另一条命令会输出 [GPS](../../mobile-networking/gps.md) 坐标（如果设备内置 GPS 芯片），依此类推……
 
-本质上，这意味着任何能够“打印输出”到 RouterOS [终端](/docs/management-tools/console)的内容，都可以通过脚本组织成 JSON 格式的消息，并按配置的时间间隔发送出去。本指南稍后将展示一个更详细的示例。
+本质上，这意味着任何能够“打印输出”到 RouterOS [终端](../../management-tools/console.md)的内容，都可以通过脚本组织成 JSON 格式的消息，并按配置的时间间隔发送出去。本指南稍后将展示一个更详细的示例。
 
 换言之，你可以将 MikroTik 中的数据发送到你选择的任意 MQTT 或 HTTP 服务器。[Kaa IoT](https://www.kaaiot.com/) 就是这样一个服务器。
 
@@ -72,9 +68,9 @@ b) 在“**Home>Device management>Devices**”下，单击“**Add device**”�
 
 ## RouterOS 配置 {#routeros-configuration}
 
-首先，设备应能访问互联网。请参阅[首次配置](/docs/getting-started/first-time-configuration)指南。
+首先，设备应能访问互联网。请参阅[首次配置](../../getting-started/first-time-configuration.md)指南。
 
-互联网连接正常后，如果计划使用 [MQTT](/docs/internet-of-things/mqtt/docs/internet-of-things/mqtt) 协议，请确保已安装 **iot** 软件包。可从[下载页面](https://mikrotik.com/download)的“Extra packages”文件中下载（请选择设备对应的架构）。解压“Extra packages”文件，并将 **iot** 软件包上传到“[Files](/docs/system-information-and-utilities/files)”（之后重启设备）。如果只打算使用 [HTTP 提交](/docs/system-information-and-utilities/fetch)，则无需安装 iot 软件包。
+互联网连接正常后，如果计划使用 [MQTT](/docs/internet-of-things/mqtt/docs/internet-of-things/mqtt) 协议，请确保已安装 **iot** 软件包。可从[下载页面](https://mikrotik.com/download)的“Extra packages”文件中下载（请选择设备对应的架构）。解压“Extra packages”文件，并将 **iot** 软件包上传到“[文件](../../system-information-and-utilities/files.md)”（之后重启设备）。如果只打算使用 [HTTP 提交](../../system-information-and-utilities/fetch.md)，则无需安装 iot 软件包。
 
 在继续之前，请先阅读 Kaa IoT 的 [MQTT](https://www.kaaiot.com/docs/device-connectivity/mqtt-device-api) 和 [HTTP](https://www.kaaiot.com/docs/device-connectivity/http-device-api) 设备 API 指南。
 
@@ -260,4 +256,4 @@ JSON 消息将如下所示：
 
 ![Kaa IoT Home dashboard with an Endpoint metadata widget](/img/cdb90037e971b282.webp)
 
-因此，你可以创建自己的脚本，改为收集对你重要的信息，然后只需应用 [scheduler](/docs/system-information-and-utilities/scheduler) 来按你选择的间隔运行脚本。也许你想从 [LTAP](https://mikrotik.com/product/ltap#fndtn-specifications) 收集 GPS 坐标，并使用“map”小组件将其可视化？这完全由你决定！
+因此，你可以创建自己的脚本，改为收集对你重要的信息，然后只需应用 [scheduler](../../system-information-and-utilities/scheduler.md) 来按你选择的间隔运行脚本。也许你想从 [LTAP](https://mikrotik.com/product/ltap#fndtn-specifications) 收集 GPS 坐标，并使用“map”小组件将其可视化？这完全由你决定！

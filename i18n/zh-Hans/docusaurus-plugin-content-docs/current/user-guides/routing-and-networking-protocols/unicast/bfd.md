@@ -7,25 +7,21 @@ tags:
   - 'routing'
   - 'bfd'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bfd
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 双向转发检测（BFD）用于检查通往邻居路由器的路径是否双向转发数据包。两台路由器以较短的间隔互相发送 BFD 控制数据包。如果在检测时间内没有收到数据包，会话就会中断，使用该会话的路由协议会立即做出反应，而无需等待其自身的保持计时器或失效计时器。
 
 BFD 不交换路由。在 RouterOS 中，BFD 会话由其用户启动：
 
-- 带有 [`use-bfd`](/docs/cli-reference/routing/bgp/connection#use-bfd) 的 BGP 连接。
-- 带有 [`use-bfd`](/docs/cli-reference/routing/ospf/interface-template#use-bfd) 的 OSPF 接口模板。
-- 带有 [`check-gateway=bfd`](/docs/cli-reference/ip/route#check-gateway) 的静态路由。
-- 带有 [`use-bfd`](/docs/cli-reference/routing/rip/interface-template#use-bfd) 的 RIP 接口模板。
+- 带有 [`use-bfd`](../../../cli-reference/routing/bgp/connection.md#use-bfd) 的 BGP 连接。
+- 带有 [`use-bfd`](../../../cli-reference/routing/ospf/interface-template.md#use-bfd) 的 OSPF 接口模板。
+- 带有 [`check-gateway=bfd`](../../../cli-reference/ip/route.md#check-gateway) 的静态路由。
+- 带有 [`use-bfd`](../../../cli-reference/routing/rip/interface-template.md#use-bfd) 的 RIP 接口模板。
 
 每个用户运行各自的会话：BGP 和 OSPF 到同一邻居会建立两个 BFD 会话。会话可在 IPv4 和 IPv6 上运行。
 
-会话仅在 [`/routing/bfd/configuration`](/docs/cli-reference/routing/bfd/configuration) 中的条目允许时才会运行。没有匹配的条目时，会话将保持非活动状态。
+会话仅在 [`/routing/bfd/configuration`](../../../cli-reference/routing/bfd/configuration.md) 中的条目允许时才会运行。没有匹配的条目时，会话将保持非活动状态。
 
 Standards:
 
@@ -64,7 +60,7 @@ add name=to-r1 instance=bgp1 remote.address=10.0.12.1 \
 
 带有 `use-bfd=yes` 的 BGP 连接只有在 BFD 会话建立后才会建立其会话。在此之前，`route,bgp,info` 日志会显示 `Cannot make BGP session. BFD session was not established`。当 BFD 会话断开时，BGP 会话也随之断开；当 BFD 恢复后，BGP 会再次建立会话。
 
-在使用默认防火墙的路由器上，还需在 BFD 接口上接受 BFD 控制数据包（UDP 端口 3784），请参阅 [允许路由协议](/docs/firewall-and-quality-of-service/firewall/filter#allow-routing-protocols)。
+在使用默认防火墙的路由器上，还需在 BFD 接口上接受 BFD 控制数据包（UDP 端口 3784），请参阅 [允许路由协议](../../../firewall-and-quality-of-service/firewall/filter.md#allow-routing-protocols)。
 
 ### 在多跳 BGP 中使用 BFD {#use-bfd-with-multihop-bgp}
 
@@ -112,7 +108,7 @@ add name=to-r1 instance=bgp1 remote.address=10.255.0.1 \
     local.address=10.255.0.3 local.role=ebgp multihop=yes use-bfd=yes
 ```
 
-多跳控制数据包使用 UDP 端口 4784。在采用默认防火墙的路由器上，还需允许来自邻居地址的此端口，请参阅[允许路由协议](/docs/firewall-and-quality-of-service/firewall/filter#allow-routing-protocols)。
+多跳控制数据包使用 UDP 端口 4784。在采用默认防火墙的路由器上，还需允许来自邻居地址的此端口，请参阅[允许路由协议](../../../firewall-and-quality-of-service/firewall/filter.md#allow-routing-protocols)。
 
 在 R1 上检查两个会话：
 
@@ -134,15 +130,15 @@ Flags: U - UP
 
 ## 将 BFD 与 OSPF 配合使用 {#use-bfd-with-ospf}
 
-在 OSPF 接口模板上设置 [`use-bfd`](/docs/cli-reference/routing/ospf/interface-template#use-bfd)，并在两个邻居的 `/routing/bfd/configuration` 中允许该接口。当 BFD 会话断开时，OSPF 会立即断开邻居并记录 `bfd down`。与 BGP 不同，OSPF 不会等待 BFD：如果没有任何配置条目允许该会话，OSPF 邻居仍会达到 `Full`，而 BFD 会话会保持未激活状态。[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) 页面提供了完整示例。
+在 OSPF 接口模板上设置 [`use-bfd`](../../../cli-reference/routing/ospf/interface-template.md#use-bfd)，并在两个邻居的 `/routing/bfd/configuration` 中允许该接口。当 BFD 会话断开时，OSPF 会立即断开邻居并记录 `bfd down`。与 BGP 不同，OSPF 不会等待 BFD：如果没有任何配置条目允许该会话，OSPF 邻居仍会达到 `Full`，而 BFD 会话会保持未激活状态。[OSPF](./ospf.md) 页面提供了完整示例。
 
 ## 将 BFD 与 RIP 配合使用 {#use-bfd-with-rip}
 
-在 RIP 接口模板上设置 [`use-bfd`](/docs/cli-reference/routing/rip/interface-template#use-bfd)，并在两个邻居的 `/routing/bfd/configuration` 中允许该接口。[`/routing/rip/interface`](/docs/cli-reference/routing/rip/interface) 随后会显示 `bfd=yes`。当 BFD 会话断开时，路由器会删除从该邻居学到的路由，而无需等待 `route-timeout`。请参阅 [RIP](/docs/user-guides/routing-and-networking-protocols/unicast/rip)。
+在 RIP 接口模板上设置 [`use-bfd`](../../../cli-reference/routing/rip/interface-template.md#use-bfd)，并在两个邻居的 `/routing/bfd/configuration` 中允许该接口。[`/routing/rip/interface`](../../../cli-reference/routing/rip/interface.md) 随后会显示 `bfd=yes`。当 BFD 会话断开时，路由器会删除从该邻居学到的路由，而无需等待 `route-timeout`。请参阅 [RIP](./rip.md)。
 
 ## 使用 BFD 处理静态路由 {#use-bfd-for-a-static-route}
 
-使用 [`check-gateway=bfd`](/docs/cli-reference/ip/route#check-gateway)，路由器通过 BFD 会话检查静态路由的网关。当会话断开时，该路由处于非活动状态。允许网关地址：
+使用 [`check-gateway=bfd`](../../../cli-reference/ip/route.md#check-gateway)，路由器通过 BFD 会话检查静态路由的网关。当会话断开时，该路由处于非活动状态。允许网关地址：
 
 ```ros
 /routing/bfd/configuration
@@ -160,7 +156,7 @@ add addresses=10.0.12.1/32
 add dst-address=198.51.100.0/24 gateway=10.0.12.1 check-gateway=bfd
 ```
 
-`check-gateway` 会话是多跳会话，使用 UDP 端口 4784。在启用默认防火墙的路由器上，允许来自网关地址的该端口，详情请参阅 [允许路由协议](/docs/firewall-and-quality-of-service/firewall/filter#allow-routing-protocols)。
+`check-gateway` 会话是多跳会话，使用 UDP 端口 4784。在启用默认防火墙的路由器上，允许来自网关地址的该端口，详情请参阅 [允许路由协议](../../../firewall-and-quality-of-service/firewall/filter.md#allow-routing-protocols)。
 
 ## 允许和禁止会话 {#allow-and-forbid-sessions}
 
@@ -224,7 +220,7 @@ R1 每隔 500 ms 发送一次，发送间隔取自身的 `min-tx` 和 R2 的 `mi
 
 ## 检查会话 {#check-sessions}
 
-[`/routing/bfd/session`](/docs/cli-reference/routing/bfd/session) 列出 BGP、OSPF、RIP 和静态路由已启动的会话。`state` 字段显示 BFD 状态：
+[`/routing/bfd/session`](../../../cli-reference/routing/bfd/session.md) 列出 BGP、OSPF、RIP 和静态路由已启动的会话。`state` 字段显示 BFD 状态：
 
 - `up`：两台路由器都能收到对方的数据包。
 - `init`：本路由器能收到数据包，但邻居收不到本路由器发出的数据包。
@@ -262,5 +258,5 @@ Flags: I - INACTIVE
 - 检测时间（`hold-time`）为邻居的 multiplier 乘以本地 `min-rx` 与邻居期望的发送间隔（其 `min-tx`）中的较大值。
 
 所有属性均已在 CLI 参考中说明：
-[`/routing/bfd/configuration`](/docs/cli-reference/routing/bfd/configuration) 和
-[`/routing/bfd/session`](/docs/cli-reference/routing/bfd/session)。
+[`/routing/bfd/configuration`](../../../cli-reference/routing/bfd/configuration.md) 和
+[`/routing/bfd/session`](../../../cli-reference/routing/bfd/session.md)。

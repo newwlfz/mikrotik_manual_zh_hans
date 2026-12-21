@@ -9,15 +9,11 @@ tags:
   - 'ppsk'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-ppsk
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T14:08:08.082Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "单个 SSID 上的每设备密码短语和 VLAN"
 ---
 
-**Package:** `wifi-qcom`
+**软件包：** `wifi-qcom`
 
 整个 Wi-Fi 网络只用一个口令时，更改口令意味着要在每台笔记本电脑、打印机和传感器上输入新口令。借助每设备口令（PPSK，RouterOS 中的 `multi-passphrase`），一个 SSID 可以接受多个口令。一个口令可以属于单个设备，也可以属于一组设备；接入点会根据客户端所使用的口令来区别对待它：可以将其放入某个 VLAN、将其与其他客户端隔离，或在指定日期停止接受该口令。
 
@@ -32,9 +28,9 @@ sidebar_label: "单个 SSID 上的每设备密码短语和 VLAN"
 ## 开始之前 {#before-you-begin}
 
 - CAPsMAN 路由器有 LAN 网桥 `bridge`，其地址为 `192.168.99.1`，并且它是该 LAN 的路由器。
-- 每个接入点的 LAN 端口都位于名为 `bridge` 的网桥中，并具有一个 LAN 地址。在本指南中，接入点成为 CAPsMAN 路由器的 CAP。关于 CAPsMAN 的通用信息，请参阅 [CAPsMAN](/docs/wireless/wifi/capsman)。
-- 接入点使用 `wifi-qcom` 软件包。它们从 CAPsMAN 获取口令的 VLAN，无需自行配置 VLAN。使用 `wifi-qcom-ac` 软件包的接入点不接受带有 VLAN 的口令的客户端；请参阅 [multi-passphrase CLI 参考](/docs/cli-reference/interface/wifi/security/multi-passphrase)中的 `vlan-id`。
-- 路由器与接入点的网桥上均关闭了 VLAN 过滤，它们之间的交换机透传带标签的帧。若开启 VLAN 过滤，请按 [使用 CAPsMAN 的办公室 Wi-Fi](/docs/wireless/wifi/capsman/office-network) 中的方法将 VLAN 添加到网桥 VLAN 表。
+- 每个接入点的 LAN 端口都位于名为 `bridge` 的网桥中，并具有一个 LAN 地址。在本指南中，接入点成为 CAPsMAN 路由器的 CAP。关于 CAPsMAN 的通用信息，请参阅 [CAPsMAN](./capsman.md)。
+- 接入点使用 `wifi-qcom` 软件包。它们从 CAPsMAN 获取口令的 VLAN，无需自行配置 VLAN。使用 `wifi-qcom-ac` 软件包的接入点不接受带有 VLAN 的口令的客户端；请参阅 [multi-passphrase CLI 参考](../../cli-reference/interface/wifi/security/multi-passphrase.md)中的 `vlan-id`。
+- 路由器与接入点的网桥上均关闭了 VLAN 过滤，它们之间的交换机透传带标签的帧。若开启 VLAN 过滤，请按 [使用 CAPsMAN 的办公室 Wi-Fi](./capsman/office-network.md) 中的方法将 VLAN 添加到网桥 VLAN 表。
 
 ## 创建 SSID 和口令 {#create-the-ssid-and-the-passphrases}
 
@@ -74,11 +70,11 @@ set enabled=yes caps-man-addresses=192.168.99.1 \
 set [find] configuration.manager=capsman datapath=capdp
 ```
 
-各项设置的作用：
+这些设置的作用：
 
 - `office-keys` 组中的每个条目都是该 SSID 接受的口令。注释用于注明使用该口令的设备或设备组。
 - `expires` 按 CAPsMAN 路由器的时钟设置日期和时间，超过该时间后，接入点会断开使用该口令的客户端，并不再接受该口令。请保持路由器时钟准确，例如通过 NTP 同步。
-- `authentication-types=wpa2-psk`：组中的口令适用于 WPA2-PSK，不适用于 WPA3-PSK；详情请参阅 [multi-passphrase CLI 参考](/docs/cli-reference/interface/wifi/security/multi-passphrase)。仅允许 WPA3-PSK 的客户端无法连接。
+- `authentication-types=wpa2-psk`：组中的口令适用于 WPA2-PSK，不适用于 WPA3-PSK；详情请参阅 [multi-passphrase CLI 参考](../../cli-reference/interface/wifi/security/multi-passphrase.md)。仅允许 WPA3-PSK 的客户端无法连接。
 - `country` 设置射频的监管规则。请将其设置为接入点所在的国家或地区。
 - 当已有客户端的 SSID 更改为 PPSK 时，请将其原口令用作员工条目，以便员工笔记本电脑继续正常工作。
 
@@ -214,4 +210,4 @@ set [find comment=guest] passphrase="change-this-new-guest-passphrase" \
     expires="2027-01-31 18:00:00" disabled=no
 ```
 
-密码短语、10000 个密码短语的限制以及访问列表中密码短语组的使用，详见 [multi-passphrase CLI 参考](/docs/cli-reference/interface/wifi/security/multi-passphrase)。
+密码短语、10000 个密码短语的限制以及访问列表中密码短语组的使用，详见 [multi-passphrase CLI 参考](../../cli-reference/interface/wifi/security/multi-passphrase.md)。

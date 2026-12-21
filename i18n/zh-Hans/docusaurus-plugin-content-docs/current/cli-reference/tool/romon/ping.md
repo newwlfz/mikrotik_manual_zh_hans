@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/tool/romon/ping"
 sidebar_position: 2
 title: "ping"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/romon/ping
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:22:55.830Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## tool/romon/ping 
 **类型：** 命令
 
-通过 RoMON ID 在 [RoMON](/docs/management-tools) 网络上 Ping 路由器，无需任何 IP 连通性。
+通过 RoMON ID 在 [RoMON](../../../management-tools.md) 网络上 Ping 路由器，无需任何 IP 连通性。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="id" typ="macAddr">RoMON ID (MAC address) of the router to ping</ArgTableRow>

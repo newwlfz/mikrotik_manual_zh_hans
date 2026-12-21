@@ -3,10 +3,11 @@ sidebar_key: "cli-reference/interface/ethernet/cable-test"
 sidebar_position: 2
 title: "cable-test"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/cable-test
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-21T10:28:49.196Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -14,11 +15,13 @@ translation_model: "subq-savant-1.4-free"
 ## interface/ethernet/cable-test 
 **类型：** 命令
 
+检测断线和短路的线对，以及到故障点的距离。仅部分设备支持，请参阅[检测网线问题](../../../wired-connections.md#detect-cable-problems)。
+
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string"></ArgTableRow>
+<ArgTableRow arg="name" typ="string">Name of the interface.</ArgTableRow>
 <ArgTableRow arg="status" typ="enum (unknown | link-ok | no-link | initializing | auto-init-failed)"></ArgTableRow>
 <ArgTableRow arg="cable-pairs" typ="multi { array-id, array-id, mac-mask: composite { status: enum (normal | shorted | open | unknown | line-driver | mismatch)
 , cable-length: enum (?) { ?:0xffffffff }
  }
- }"></ArgTableRow>
+ }">State of each cable pair and the distance to the problem in meters, for example `open:4`. When the other end is unplugged, the distance is the cable length.</ArgTableRow>
 </ArgTable>

@@ -2,10 +2,7 @@
 sidebar_key: "cli-reference/interface/pptp-server"
 title: "pptp-server"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pptp-server
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -13,7 +10,7 @@ translation_model: "subq-savant-1.4-free"
 ## interface/pptp-server 
 **类型：** 目录
 
-每个已连接或已配置的客户端都对应一个 [PPTP](/docs/virtual-private-networks/pptp) 服务器接口。动态条目（`D`）为已连接的用户创建；静态条目则保留名称，供防火墙规则使用。
+每个已连接或已配置的客户端都对应一个 [PPTP](../../virtual-private-networks/pptp.md) 服务器接口。动态条目（`D`）为已连接的用户创建；静态条目则保留名称，供防火墙规则使用。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

@@ -8,36 +8,32 @@ tags:
   - 'access-point'
   - 'ssid'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-standalone-access-point
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T14:08:08.082Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "配置独立接入点"
 ---
 
 **Packages:** `wifi-qcom`, `wifi-qcom-be`
 
-Wi-Fi 路由器是大多数家庭拥有的设备，用于将家庭网络连接到互联网。它有一个用于互联网连接的 WAN 端口，为家庭设备提供 LAN 端口和 Wi-Fi，还有防火墙，以及为家庭设备分配 IP 地址的 [DHCP server](/docs/network-management/dhcp/server)。
+Wi-Fi 路由器是大多数家庭拥有的设备，用于将家庭网络连接到互联网。它有一个用于互联网连接的 WAN 端口，为家庭设备提供 LAN 端口和 Wi-Fi，还有防火墙，以及为家庭设备分配 IP 地址的 [DHCP server](../../network-management/dhcp/server.md)。
 
 接入点（AP）只为现有网络增加 Wi-Fi。它通过以太网线连接到主路由器的 LAN 端口，其以太网端口和 Wi-Fi 接口处于网桥中，并且不运行 DHCP Server：其 Wi-Fi 客户端从主路由器获取地址，就像它们插在路由器的交换机上一样。换言之，Wi-Fi 路由器就是具备更多功能的接入点。
 
 一个接入点并非总能覆盖整个住宅。5 GHz 提供更高的吞吐量和更小的覆盖范围，2.4 GHz 提供更大的覆盖范围和更低的吞吐量。室内接入点配有全向天线，以“甜甜圈”形状向四周发送信号。在无干扰的开阔空间中，其覆盖距离最远约 100 米，而在建筑物内部则短得多：墙壁、管道、金属和水会吸收、反射和散射信号。如果某处信号较弱，请在该位置附近添加一个接入点。
 
-本指南将采用[默认配置](/docs/getting-started/first-time-configuration)的 MikroTik Wi-Fi 路由器转换为这样的接入点。当主路由器来自其他厂商、是 MikroTik Wi-Fi 5 路由器，或是不带 Wi-Fi 的路由器时，请使用本指南。
+本指南将采用[默认配置](../../getting-started/first-time-configuration.md)的 MikroTik Wi-Fi 路由器转换为这样的接入点。当主路由器来自其他厂商、是 MikroTik Wi-Fi 5 路由器，或是不带 Wi-Fi 的路由器时，请使用本指南。
 
 :::note[独立接入点之间的漫游]
-如果接入点使用与主路由器相同的网络名称、安全设置和密码短语，客户端会看到同一个网络，并可在两者之间移动。何时移动完全由客户端自行决定。有些客户端切换顺畅，有些则会停留在信号较差的远端接入点上。有助于客户端移动的标准（802.11r、k 和 v）需要由统一管理的接入点支持：对于多个使用 `wifi-qcom` 的 MikroTik 接入点，请改用 [CAPsMAN](/docs/wireless/wifi/capsman)。
+如果接入点使用与主路由器相同的网络名称、安全设置和密码短语，客户端会看到同一个网络，并可在两者之间移动。何时移动完全由客户端自行决定。有些客户端切换顺畅，有些则会停留在信号较差的远端接入点上。有助于客户端移动的标准（802.11r、k 和 v）需要由统一管理的接入点支持：对于多个使用 `wifi-qcom` 的 MikroTik 接入点，请改用 [CAPsMAN](./capsman.md)。
 :::
 
 ## 开始之前 {#before-you-begin}
 
 - 设备处于默认配置：`ether1` 是互联网端口（`WAN` 列表），其他端口和 Wi-Fi 接口位于网桥 `bridge` 中（`LAN` 列表），该网桥使用地址 `192.168.88.1/24`，并运行 DHCP Server。
 - 将接入点的一个 LAN 端口（`ether2` 及以上）连接到主路由器的 LAN 端口。`ether1` 保持未使用。
-- 将计算机连接到接入点的另一个 LAN 端口，然后使用 [WinBox](/docs/management-tools/winbox) 从 **Neighbors** 选项卡通过其 MAC 地址登录。最后一步会移除接入点上的地址 `192.168.88.1`，并且当地址更改时，MAC 连接仍可正常工作。
+- 将计算机连接到接入点的另一个 LAN 端口，然后使用 [WinBox](../../management-tools/winbox.md) 从 **Neighbors** 选项卡通过其 MAC 地址登录。最后一步会移除接入点上的地址 `192.168.88.1`，并且当地址更改时，MAC 连接仍可正常工作。
 - 记下主路由器 Wi-Fi 的网络名称（SSID）和密码短语。
 
-对于默认配置使用 `/interface/wifi/network` 菜单的设备（例如 hAP be³ Media），请在该菜单中设置网络名称、密码短语和任何额外网络，而不是在接口上设置，详情请参阅[使用 hAP be³ Media 的初始步骤](/docs/wireless/wifi/first-steps-hap-be3-media)。
+对于默认配置使用 `/interface/wifi/network` 菜单的设备（例如 hAP be³ Media），请在该菜单中设置网络名称、密码短语和任何额外网络，而不是在接口上设置，详情请参阅[使用 hAP be³ Media 的初始步骤](./first-steps-hap-be3-media.md)。
 
 ## 设置 Wi-Fi {#set-up-the-wi-fi}
 

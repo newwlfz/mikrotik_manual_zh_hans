@@ -3,10 +3,7 @@ sidebar_key: "cli-reference/import"
 sidebar_position: 14
 title: "import"
 source: https://manual.mikrotik.com/docs/cli-reference/import
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +11,7 @@ translation_model: "subq-savant-1.4-free"
 ## import 
 **类型：** 命令
 
-逐行运行脚本文件（`.rsc`），例如用 `export` 生成的配置。import 会把内容加入现有配置，并在第一条失败的行处停止；该行之前的行仍保持生效。请参阅[配置管理](/docs/getting-started/configuration-management#import-a-configuration)。
+逐行运行脚本文件（`.rsc`），例如用 `export` 生成的配置。import 会把内容加入现有配置，并在第一条失败的行处停止；该行之前的行仍保持生效。请参阅[配置管理](../getting-started/configuration-management.md#import-a-configuration)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="file-name" typ="file">Script file to run.</ArgTableRow>

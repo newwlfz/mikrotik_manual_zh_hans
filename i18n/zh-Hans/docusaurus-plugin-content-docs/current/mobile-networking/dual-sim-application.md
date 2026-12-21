@@ -7,11 +7,7 @@ tags:
   - 'ltm'
   - 'scripting'
 source: https://manual.mikrotik.com/docs/mobile-networking/dual-sim-application
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "双 SIM 应用"
 ---
 
@@ -25,7 +21,7 @@ sidebar_label: "双 SIM 应用"
 
 ## 初始设置 {#initial-settings}
 
-首先，请确保已为每张 SIM 卡正确设置 LTE 网络参数（由移动网络运营商提供）。可以使用默认 APN 配置文件，也可以创建两个单独的配置文件，请参阅此链接 - [LTE/5G#Quicksetupexample](/docs/mobile-networking/lte-5g#quick-setup-example)。本示例使用默认 APN 配置文件。
+首先，请确保已为每张 SIM 卡正确设置 LTE 网络参数（由移动网络运营商提供）。可以使用默认 APN 配置文件，也可以创建两个单独的配置文件，请参阅此链接 - [LTE/5G#Quicksetupexample](./lte-5g.md#quick-setup-example)。本示例使用默认 APN 配置文件。
 
 之后，使用以下命令启用数据漫游，以便连接到其他国家的数据提供商。这样可以跟踪漫游状态。
 

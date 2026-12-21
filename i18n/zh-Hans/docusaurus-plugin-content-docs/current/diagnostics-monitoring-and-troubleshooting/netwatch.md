@@ -8,11 +8,7 @@ tags:
   - 'icmp'
   - 'scripting'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 Netwatch 监控网络中主机的状态，并在主机状态发生变化时运行脚本。每个探测项监控一台主机，具有状态（在首次测试完成前为 `unknown`，之后为 `up` 或 `down`）、测试统计信息以及自身的 interval 和 timeout。
@@ -86,7 +82,7 @@ WinBox 中的同一探测（**Tools > Netwatch**）。脚本位于探测的 **Up
 
 即使不设置任何阈值，阈值也有默认值（例如 `thr-avg=100ms`），因此一条缓慢但仍可用的链路在使用普通 `type=icmp` 探测时也可能报告 `down`；请提高阈值，或查看 `print stats` 以确认是哪一项阈值被触发。
 
-在 WinBox 中的同一探测：
+WinBox 中的相同探测：
 
 ![Host tab of the ICMP Netwatch probe for 8.8.8.8 in WinBox with Thr. Avg set to 10 ms](/img/ca43c6aed7653b44.webp)
 
@@ -108,7 +104,7 @@ WinBox 中的同一探测（**Tools > Netwatch**）。脚本位于探测的 **Up
  2026-10-09 09:57:10 script,info TCP handshake to 8.8.8.8:53 successful
 ```
 
-在 WinBox 中执行相同的探测：
+WinBox 中的相同探测：
 
 ![TCP Netwatch probe for port 53 in WinBox](/img/79980d58ff16c187.webp)
 
@@ -132,15 +128,15 @@ WinBox 中的同一探测（**Tools > Netwatch**）。脚本位于探测的 **Up
  2026-10-09 09:59:01 script,info Probe down, code 302
 ```
 
-WinBox 中的同一探测：
+WinBox 中的相同探测：
 
 ![Up tab of the HTTP-GET Netwatch probe for 159.148.172.205 in WinBox with the up script](/img/2275424d6895aca8.webp)
 
 ## HTTPS-GET 探测 {#https-get-probe}
 
-`https-get` 探测类型与 `http-get` 相同，但使用 HTTPS 而非 HTTP，并增加 `check-certificate` 和 `certificate` 参数，用于 [TLS 证书](/docs/authentication-authorization-accounting/certificates) 校验。
+`https-get` 探测类型与 `http-get` 相同，但使用 HTTPS 而非 HTTP，并增加 `check-certificate` 和 `certificate` 参数，用于 [TLS 证书](../authentication-authorization-accounting/certificates.md) 校验。
 
-监控路由器自身的 `www-ssl` 服务，该服务通过 [WebFig](/docs/management-tools/webfig) 提供 HTTPS 访问：
+监控路由器自身的 `www-ssl` 服务，该服务通过 [WebFig](../management-tools/webfig.md) 提供 HTTPS 访问：
 
 ```ros
 /tool/netwatch/add host=127.0.0.1 type=https-get \
@@ -156,15 +152,15 @@ WinBox 中的同一探测：
  2026-10-09 09:57:10 script,info HTTPS WebFig is enabled
 ```
 
-WinBox 中的同一探测：
+WinBox 中的相同探测：
 
 ![HTTPS-GET Netwatch probe for 127.0.0.1 in WinBox](/img/1e6b20cef194e69a.webp)
 
 ## DNS 探测 {#dns-probe}
 
-`dns` 探测类型会解析 `host` 名称，并检查是否返回所请求的 `record-type`（A、AAAA、MX 或 NS）。通过 `dns-server` 可选择要查询的服务器；否则使用 [`/ip/dns`](/docs/network-management/dns) 中配置的服务器。结果存储在只读的 `ip`、`ip6`、`mail-servers` 和 `name-servers` 值中。
+`dns` 探测类型会解析 `host` 名称，并检查是否返回所请求的 `record-type`（A、AAAA、MX 或 NS）。通过 `dns-server` 可选择要查询的服务器；否则使用 [`/ip/dns`](../network-management/dns.md) 中配置的服务器。结果存储在只读的 `ip`、`ip6`、`mail-servers` 和 `name-servers` 值中。
 
-`dns-server` 接受纯 IPv4 或 IPv6 地址，不接受 `8.8.8.8@vrf1` 这样的 VRF 后缀。在 `host` 名称上添加 VRF 后缀同样无济于事：查询的 VRF 来自上游服务器，而不是 `host` 或 `dns-server`。要查询 VRF 内的服务器，请将带 VRF 限定的地址添加到 [`/ip/dns`](/docs/network-management/dns#vrf) 的上游服务器中，并将 `dns-server` 保持未设置。探测随后会使用路由器的解析器及这些上游服务器。这会更改路由器所有 DNS 查询的上游服务器，而不仅是此探测。设置 `dns-server` 后，查询将遵循主路由表。
+`dns-server` 接受纯 IPv4 或 IPv6 地址，不接受 `8.8.8.8@vrf1` 这样的 VRF 后缀。在 `host` 名称上添加 VRF 后缀同样无济于事：查询的 VRF 来自上游服务器，而不是 `host` 或 `dns-server`。要查询 VRF 内的服务器，请将带 VRF 限定的地址添加到 [`/ip/dns`](../network-management/dns.md#vrf) 的上游服务器中，并将 `dns-server` 保持未设置。探测随后会使用路由器的解析器及这些上游服务器。这会更改路由器所有 DNS 查询的上游服务器，而不仅是此探测。设置 `dns-server` 后，查询将遵循主路由表。
 
 使用 Google 的公共 DNS 服务器解析 mikrotik.com 并记录该地址：
 
@@ -187,7 +183,7 @@ WinBox 中的相同探测：
 
 ## Scripts
 
-Netwatch 在探测状态发生变化时运行脚本，因此 RouterOS 可以自动做出响应：切换到备用路由、重启隧道、发送[电子邮件](/docs/system-information-and-utilities/e-mail)或写入日志条目（请参阅[脚本编写文档](/docs/developer-guides/scripting)）：
+Netwatch 在探测状态发生变化时运行脚本，因此 RouterOS 可以自动做出响应：切换到备用路由、重启隧道、发送[电子邮件](../system-information-and-utilities/e-mail.md)或写入日志条目（请参阅[脚本编写文档](../developer-guides/scripting.md)）：
 
 - `up-script` 在状态从 `down` 或 `unknown` 变为 `up` 时运行（除非 `ignore-initial-up=yes` 抑制首次状态转换，例如重启后）；
 - `down-script` 在状态从 `up` 或 `unknown` 变为 `down` 时运行（除非 `ignore-initial-down=yes`）；
@@ -195,15 +191,15 @@ Netwatch 在探测状态发生变化时运行脚本，因此 RouterOS 可以自�
 
 在脚本内部，探测项的值以变量形式提供，例如 `host`、`type`、`status`（已是新状态）和 `done-tests`。包含 `-` 的名称必须使用 `$"..."` 加引号，例如 `$"rtt-avg"`；往返时间值以微秒为单位报告。
 
-脚本以内部 `*sys` 用户身份在其独立环境中运行，与其他用户、[scheduler](/docs/system-information-and-utilities/scheduler) 及其他探测项相互隔离：在 Netwatch 脚本中设置的全局变量在其他任何位置均不可见。
+脚本以内部 `*sys` 用户身份在其独立环境中运行，与其他用户、[scheduler](../system-information-and-utilities/scheduler.md) 及其他探测项相互隔离：在 Netwatch 脚本中设置的全局变量在其他任何位置均不可见。
 
 :::warning
-Netwatch 脚本仅限使用 `read`、`write`、`test` 和 `reboot` 策略。详情请参阅[脚本权限](/docs/developer-guides/scripting#script-permissions)。
+Netwatch 脚本仅限使用 `read`、`write`、`test` 和 `reboot` 策略。详情请参阅[脚本权限](../developer-guides/scripting.md#script-permissions)。
 :::
 
-如果仍要运行此类命令，请将其放入 `/system/script` 下的脚本中，为该脚本配置独立的 `policy` 和 `dont-require-permissions=yes`，并在 Netwatch 脚本中通过 `/system/script/run <name>` 调用：这样它就会按该脚本自身的策略运行，而不是按 Netwatch 的策略运行。这会关闭该脚本的权限检查，因此请保持脚本简短，并仅授予其所需的策略（参见 [dont-require-permissions](/docs/developer-guides/scripting/scripting-tips-and-tricks#be-careful-when-using-dont-require-permissions)）。
+如果仍要运行此类命令，请将其放入 `/system/script` 下的脚本中，为该脚本配置独立的 `policy` 和 `dont-require-permissions=yes`，并在 Netwatch 脚本中通过 `/system/script/run <name>` 调用：这样它就会按该脚本自身的策略运行，而不是按 Netwatch 的策略运行。这会关闭该脚本的权限检查，因此请保持脚本简短，并仅授予其所需的策略（参见 [dont-require-permissions](../developer-guides/scripting/scripting-tips-and-tricks.md#be-careful-when-using-dont-require-permissions)）。
 
-状态变化以 `netwatch,info` 主题记录日志。带 `name` 的探测会记录该名称（`event up [ my-probe ]`），未命名的探测则记录其类型和主机（`event up [ type: icmp, host: 198.51.100.1 ]`）。如需查看每项测试的详细信息，请添加使用 `netwatch,debug` 主题的日志规则（参见 [logging](/docs/diagnostics-monitoring-and-troubleshooting/log)）。
+状态变化以 `netwatch,info` 主题记录日志。带 `name` 的探测会记录该名称（`event up [ my-probe ]`），未命名的探测则记录其类型和主机（`event up [ type: icmp, host: 198.51.100.1 ]`）。如需查看每项测试的详细信息，请添加使用 `netwatch,debug` 主题的日志规则（参见 [logging](./log.md)）。
 
 ## 检查与故障排除 {#check-and-troubleshoot}
 
@@ -228,6 +224,6 @@ Netwatch 脚本仅限使用 `read`、`write`、`test` 和 `reboot` 策略。详�
 - 日志行中探测类型使用下划线拼写：`tcp-conn` 探测记录 `type: tcp_conn`，`http-get` 探测记录 `http_get`。
 - 使用 `src-address` 时，探测从指定的路由器地址发出；当该地址不再位于路由器上（例如 PPP 链路已断开）时，探测会报告 `down`，脚本可据此针对可用的上行链路而不是仅可达的主机做出响应。
 - 当 ICMP 数据包串无法容纳在探测的时间安排内（`interval < (packet-count - 1) * packet-interval + timeout`）时，RouterOS 会记录“packet train not fitting in interval”警告，并在内部延长所使用的间隔。
-- Simple、ICMP、TCP-conn 和 HTTP/HTTPS-GET 探测在发送时均设置“don't fragment”标志。因此，增大 `packet-size` 的 `icmp` 探测只有在整条路径都能承载该大小的数据包时才会得到应答，这有助于排查 [path MTU 问题](/docs/hardware/mtu-in-routeros)。
+- Simple、ICMP、TCP-conn 和 HTTP/HTTPS-GET 探测在发送时均设置“don't fragment”标志。因此，增大 `packet-size` 的 `icmp` 探测只有在整条路径都能承载该大小的数据包时才会得到应答，这有助于排查 [path MTU 问题](../hardware/mtu-in-routeros.md)。
 
-有关所有属性、只读值及其默认值，请参阅 CLI 参考中的 [`/tool/netwatch`](/docs/diagnostics-monitoring-and-troubleshooting/netwatch)。
+有关所有属性、只读值及其默认值，请参阅 CLI 参考中的 [`/tool/netwatch`](./netwatch.md)。
