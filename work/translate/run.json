@@ -1,30 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T23:01:29.952Z",
- "finished_at": "2026-12-20T23:15:24.479Z",
+ "started_at": "2026-12-21T00:32:18.385Z",
+ "finished_at": "2026-12-21T00:42:27.940Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 2,
- "translated_blocks": 2,
+ "translated": 0,
+ "translated_blocks": 0,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 2,
+ "llm_translated": 0,
  "tm_reused": 0,
- "pages": 9,
+ "pages": 8,
  "block_errors": [
-  {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
-  },
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "echo",
-   "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
-  },
   {
    "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
    "reason": "echo",
@@ -32,8 +22,8 @@
   },
   {
    "file": "hub-docs/CONTRACT.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| # | 步骤 | 命令 / 操作 | 验证命令 | | --- | --- | --- | --- | | 1 | 脚手架 + 注册 | 运行 `npm r"
+   "reason": "echo",
+   "sample": "| # | 步骤 | 命令 / 操作 | 验证命令 | | --- | --- | --- | --- | | 1 | 脚手架搭建 + 注册 | 运行 `npm"
   }
  ],
  "policy_bilingual": {},
@@ -297,9 +287,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 69251,
-  "completion": 49502,
-  "calls": 22
+  "prompt": 50885,
+  "completion": 53892,
+  "calls": 16
  },
  "model": "deepseek-v4.1-flash",
  "error": null

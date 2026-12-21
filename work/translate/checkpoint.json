@@ -1,28 +1,27 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T230129Z-0163f3",
- "started_at": "2026-12-20T23:01:29.952Z",
- "started_ms": 1797807689952,
+ "run_id": "20261221T003218Z-e996ff",
+ "started_at": "2026-12-21T00:32:18.385Z",
+ "started_ms": 1797813138385,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797809489952,
- "deadline": "2026-12-20T23:31:29.952Z",
+ "deadline_ms": 1797814938385,
+ "deadline": "2026-12-21T01:02:18.385Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T23:14:41.593Z",
- "stopped_ms": 1797808481593,
- "elapsed_ms": 791641,
- "headroom_ms": 1008359,
+ "finished_at": "2026-12-21T00:41:15.411Z",
+ "stopped_ms": 1797813675411,
+ "elapsed_ms": 537026,
+ "headroom_ms": 1262974,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "CONTRACT.md",
-  "page_index": 9
+  "page_index": 8
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/dot1x.md",
   "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/authentication-authorization-accounting/dot1x.md",
   "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
@@ -30,7 +29,7 @@
   "docs/firewall-and-quality-of-service/firewall/raw.md",
   "hub-docs/CONTRACT.md"
  ],
- "completed_pages": 9,
+ "completed_pages": 8,
  "pending": {
   "blocks": 9,
   "titles": 0,
@@ -147,21 +146,21 @@
   "merged_entries": 53222
  },
  "counts": {
-  "translated": 2,
-  "llm_translated": 2,
+  "translated": 0,
+  "llm_translated": 0,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T220110Z-64fa9d",
+  "run_id": "20261220T230129Z-0163f3",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T22:01:10.712Z",
-  "finished_at": "2026-12-20T22:08:24.703Z",
+  "started_at": "2026-12-20T23:01:29.952Z",
+  "finished_at": "2026-12-20T23:14:41.593Z",
   "stopped": "done",
   "limit": null,
   "translated": 2,
-  "tm_merged_entries": 53220
+  "tm_merged_entries": 53222
  }
 }
