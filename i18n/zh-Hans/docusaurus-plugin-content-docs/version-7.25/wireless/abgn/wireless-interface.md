@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T05:11:11.725Z"
+translated_at: "2026-12-21T05:33:45.680Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -58,7 +58,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **disconnect-timeout** (*time [0s..15s]*; Default: **3s**) | 该时间间隔从最低数据速率上第三次发送失败开始计算。此时，最低数据速率上已有 3 \* (**hw-retries** + 1) 次帧发送失败。在 **disconnect-timeout** 期间，数据包将按 **on-fail-retry-time** 间隔重试发送。如果在 **disconnect-timeout** 期间仍无法成功发送任何帧，则连接关闭，并将此事件记录为“extensive data loss”。帧成功发送会重置该计时器。 |
 | **distance** (*integer \| dynamic \| indoors*; Default: **dynamic**) | 在判定发送失败之前等待单播帧确认（<strong>ACK</strong>）的时长，即 <strong>ACK-Timeout</strong>。distance 值有以下行为：<ul><li><em>Dynamic</em> - 使 AP 检测并使用对所有已连接客户端都有效的最小超时值。</li><li><em>Indoor</em> - 使用硬件芯片制造商设置的默认 ACK 超时值。</li><li><em>Number</em> - 使用输入值按公式计算：ACK-timeout = ((<strong>distance</strong> * 1000) + 299) / 300 us；</li></ul>Nstreme/Nv2 协议不使用确认机制。 |
 | **frame-lifetime** (*integer [0..4294967295]*; Default: **0**) | 丢弃排队等待发送时间超过 **frame-lifetime** 的帧。默认情况下，当该属性值为 *0* 时，帧仅在连接关闭后才被丢弃。 |
-| **frequency** (*integer [0..4294967295]*; Default: ) | Channel frequency value in MHz on which AP will operate. Allowed values depend on the selected band, and are restricted by <strong>country</strong> setting and wireless card capabilities. This setting has <strong>no effect</strong> if interface is in any of <strong>station</strong> modes, or in <em>wds-slave</em> mode, or if DFS is active. <br/><em>Note</em>: If using mode "superchannel", any frequency supported by the card will be accepted, but on the RouterOS client, any non-standard frequency must be configured in the <a href="/docs/wireless/abgn/wireless-interface#scan-list">scan-list</a>, otherwise it will not be scanning in non-standard range. In WinBox, scanlist frequencies are in <em>bold</em>, any other frequency means the clients will need scan-list configured. |
+| **frequency** (*integer [0..4294967295]*; Default: ) | AP 将工作的信道频率值，单位为 MHz。允许值取决于所选频段，并受以下条件限制： <strong>country</strong> 设置和无线网卡功能。该设置具有 <strong>no effect</strong> 如果接口处于以下任意一项中 <strong>station</strong> 模式，或在 <em>wds-slave</em> 模式，或在 DFS 处于活动状态时。 <br/><em>Note</em>: 如果使用模式“superchannel”，则网卡支持的任何频率都将被接受，但在 RouterOS 客户端上，任何非标准频率必须在 <a href="/docs/wireless/abgn/wireless-interface#scan-list">scan-list</a>，否则不会在非标准范围内扫描。在 WinBox 中，scanlist 频率位于 <em>bold</em>，其他任何频率都意味着客户端需要配置 scan-list。 |
 | **frequency-mode** (*manual-txpower \| regulatory-domain \| superchannel*; Default: **regulatory\_domain**) | 提供三种频率模式：<ul><li><em>regulatory-domain</em> - 根据 <strong>country</strong> 的值限制可用信道及每个信道的最大发射功率</li><li><em>manual-txpower</em> - 同上，但不限制最大发射功率。</li><li><em>superchannel</em> - 合规性测试模式。允许使用网卡支持的所有信道。</li></ul>每个频段的可用信道列表可在 <strong>/interface/wireless/info/allowed-channels</strong> 中查看。该模式允许测试默认 scan-list 和/或法规域之外的无线信道。该模式只应在受控环境中使用，或在你所在地区拥有特殊使用许可时使用。 |
 | **frequency-offset** (*integer [-2147483648..2147483647]*; Default: **0**) | 当所使用无线网卡的工作频率与 RouterOS 显示的频率不同（例如网卡使用了变频器）时，可指定偏移量。因此，如果网卡工作在 4000MHz 但 RouterOS 显示 5000MHz，将偏移量设置为 1000MHz，即可正确显示。该值单位为 MHz，可为正数或负数。 |
 | **guard-interval** (*any \| long*; Default: **any**) | 是否允许使用短保护间隔（关于其对吞吐量的影响，请参阅 802.11n MCS 规范）。“any”将根据数据速率使用短或长保护间隔，“long”将使用长保护间隔。 |

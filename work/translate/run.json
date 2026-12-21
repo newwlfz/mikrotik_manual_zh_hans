@@ -1,30 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T05:11:13.194Z",
- "finished_at": "2026-12-21T05:20:53.749Z",
+ "started_at": "2026-12-21T05:33:47.098Z",
+ "finished_at": "2026-12-21T05:38:57.658Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 1,
- "translated_blocks": 1,
+ "translated": 2,
+ "translated_blocks": 2,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 1,
+ "llm_translated": 2,
  "tm_reused": 0,
  "pages": 3,
  "block_errors": [
-  {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
-  },
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "echo",
-   "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
-  },
   {
    "file": "hub-docs/CONTRACT.md",
    "reason": "echo",
@@ -150,25 +140,13 @@
   ]
  },
  "pending": {
-  "blocks": 3,
+  "blocks": 1,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 3,
-  "units": 3,
+  "pages": 1,
+  "units": 1,
   "bySection": {
-   "docs-7.25": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.24": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
    "hub-docs": {
     "blocks": 1,
     "titles": 0,
@@ -177,22 +155,6 @@
    }
   },
   "pageList": [
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
    {
     "section": "hub-docs",
     "path": "CONTRACT.md",
@@ -238,9 +200,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 64371,
-  "completion": 47233,
-  "calls": 17
+  "prompt": 59899,
+  "completion": 27534,
+  "calls": 32
  },
  "model": "deepseek-v4.1-flash",
  "error": null

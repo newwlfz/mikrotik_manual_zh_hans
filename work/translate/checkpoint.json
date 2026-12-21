@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261221T051113Z-9749e1",
- "started_at": "2026-12-21T05:11:13.194Z",
- "started_ms": 1797829873194,
+ "run_id": "20261221T053347Z-f7c047",
+ "started_at": "2026-12-21T05:33:47.098Z",
+ "started_ms": 1797831227098,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797831673194,
- "deadline": "2026-12-21T05:41:13.194Z",
+ "deadline_ms": 1797833027098,
+ "deadline": "2026-12-21T06:03:47.098Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-21T05:20:00.586Z",
- "stopped_ms": 1797830400586,
- "elapsed_ms": 527392,
- "headroom_ms": 1272608,
+ "finished_at": "2026-12-21T05:38:06.890Z",
+ "stopped_ms": 1797831486890,
+ "elapsed_ms": 259792,
+ "headroom_ms": 1540208,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "CONTRACT.md",
@@ -26,25 +26,13 @@
  ],
  "completed_pages": 3,
  "pending": {
-  "blocks": 3,
+  "blocks": 1,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 3,
-  "units": 3,
+  "pages": 1,
+  "units": 1,
   "bySection": {
-   "docs-7.25": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.24": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
    "hub-docs": {
     "blocks": 1,
     "titles": 0,
@@ -53,22 +41,6 @@
    }
   },
   "pageList": [
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
    {
     "section": "hub-docs",
     "path": "CONTRACT.md",
@@ -82,26 +54,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1794,
-  "shard_entries": 54357,
-  "merged_entries": 53308
+  "shard_files": 1796,
+  "shard_entries": 54359,
+  "merged_entries": 53310
  },
  "counts": {
-  "translated": 1,
-  "llm_translated": 1,
+  "translated": 2,
+  "llm_translated": 2,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261221T050130Z-bd0947",
+  "run_id": "20261221T051113Z-9749e1",
   "locale": "zh-Hans",
-  "started_at": "2026-12-21T05:01:30.249Z",
-  "finished_at": "2026-12-21T05:08:20.694Z",
+  "started_at": "2026-12-21T05:11:13.194Z",
+  "finished_at": "2026-12-21T05:20:00.586Z",
   "stopped": "done",
   "limit": null,
-  "translated": 2,
-  "tm_merged_entries": 53307
+  "translated": 1,
+  "tm_merged_entries": 53308
  }
 }
