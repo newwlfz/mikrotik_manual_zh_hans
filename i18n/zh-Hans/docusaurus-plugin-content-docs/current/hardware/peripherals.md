@@ -9,7 +9,7 @@ tags:
   - 'usb'
 source: https://manual.mikrotik.com/docs/hardware/peripherals
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:45:29.777Z"
+translated_at: "2026-12-21T11:13:19.686Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -38,7 +38,7 @@ RouterOS 支持以下蜂窝调制解调器：
 
 ## 支持的调制解调器 {#supported-modems}
 
-| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 |
+| 型号 | vendor-id | device-id | 已测试的 RouterOS 版本 | 备注 | 格式 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Alcatel IK40 |  |  | v6.41RC11 | LTE 接口，只能通过调制解调器的配置 WEB 页面进行配置。 | USB |
 | Alcatel IK41 |  |  | v6.48 | 无需配置的 LTE 接口 | USB |
@@ -56,7 +56,7 @@ RouterOS 支持以下蜂窝调制解调器：
 | Ericsson F5521gw |  |  | v6.x 及更高版本 |  | MiniPCI-e |
 | Fibocom FM150-AE/FM150-NA | 0x2cb7 | 0x0111 | v7.1beta5 | MBIM 驱动。版本：89603.1000.00.01.01.03 | M.2 |
 | Fibocom NL-952-EAU |  |  | v7.1beta5 | MBIM 驱动。版本：19600.7000.00.04.01.05 | M.2 |
-| Marvell PXA1802 based modems | 0x1286 | 0x4e31 | v7.2.2 |  | mini-PCIe |
+| 基于 Marvell PXA1802 的调制解调器 | 0x1286 | 0x4e31 | v7.2.2 |  | mini-PCIe |
 | Huawei E153 |  |  | v6.31 及更高版本 |  | USB |
 | Huawei E171 |  |  | v6.xx | 可用！ppp 接口，vendorid=0x12d1 deviceid=0x140c | USB |
 | Huawei e3131 |  |  | v6.xx 及更高版本 | ppp 接口 | USB |

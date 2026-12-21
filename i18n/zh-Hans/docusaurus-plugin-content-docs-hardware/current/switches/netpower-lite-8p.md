@@ -3,7 +3,7 @@ title: "netPower Lite 8P"
 slug: /netpower-lite-8p
 source: https://manual.mikrotik.com/hardware/netpower-lite-8p
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:45:29.777Z"
+translated_at: "2026-12-21T11:13:19.686Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -94,7 +94,7 @@ CSS610-8P-2S+OUT 的 PoE-Out 输出功率限制为 120W。同时，充电子系�
 
 在浮充阶段，充电电流限制为 EoC 电流 + 20mA。充电器可设置为 **disabled**，也可设置为三种会影响浮充行为的充电模式之一：
 
-| 待机 | 2 · **Capacity (Ah)** 小时，并保持启用状态，直到被阻止或重置 | 很少循环使用、且必须始终保持满电以备 UPS 应用的铅酸电池。其充电电压通常较低 |
+| 待机 | 2 · **容量 (Ah)** 小时，并保持启用状态，直到被阻止或重置 | 很少循环使用、且必须始终保持满电以备 UPS 应用的铅酸电池。其充电电压通常较低 |
 | --- | --- | --- |
 | 循环 | 2 · **Capacity (Ah)** 小时，并保持禁用状态，直到达到自放电截止值 | 经常循环使用但供电不稳定的铅酸电池，例如太阳能应用。由于没有足够时间让电池充分浮充，其充电电压会略微提高 |
 | 无浮充 | 保持禁用状态，直到达到自放电截止值。 | 锂电池或其他不适合浮充的化学体系电池。 |

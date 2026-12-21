@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261221T104531Z-0d209f",
- "started_at": "2026-12-21T10:45:31.809Z",
- "started_ms": 1797849931809,
+ "run_id": "20261221T111321Z-7ed20a",
+ "started_at": "2026-12-21T11:13:21.948Z",
+ "started_ms": 1797851601948,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797851731809,
- "deadline": "2026-12-21T11:15:31.809Z",
+ "deadline_ms": 1797853401948,
+ "deadline": "2026-12-21T11:43:21.948Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-21T10:52:00.681Z",
- "stopped_ms": 1797850320681,
- "elapsed_ms": 388872,
- "headroom_ms": 1411128,
+ "finished_at": "2026-12-21T11:18:11.277Z",
+ "stopped_ms": 1797851891277,
+ "elapsed_ms": 289329,
+ "headroom_ms": 1510671,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "FANOUT.md",
@@ -38,31 +38,31 @@
   "docs-7.25/bridging-and-switching/switch-chip-features.md",
   "docs-7.25/cli-reference/iot/mqtt/brokers.md",
   "docs-7.25/getting-started/networking-fundamentals.md",
+  "docs-7.25/hardware/peripherals.md",
   "docs-7.25/internet-of-things/lora/user-guides.md",
+  "docs-7.25/system-information-and-utilities/device-mode.md",
   "docs-7.25/virtual-private-networks/ipsec.md",
   "docs-7.25/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
   "docs-7.25/wireless/abgn/capsman.md",
   "docs-7.25/authentication-authorization-accounting/certificates.md",
   "docs-7.25/bridging-and-switching.md",
-  "docs-7.25/system-information-and-utilities/device-mode.md",
-  "docs-7.25/hardware/peripherals.md",
   "docs/authentication-authorization-accounting/user-manager.md",
   "docs/bridging-and-switching.md",
-  "docs/cli-reference/iot/mqtt/brokers.md",
   "docs/containers/user-guides/container-rke2-kubernetes.md",
-  "docs/hardware/routerboard.md",
-  "docs/firewall-and-quality-of-service/firewall/raw.md",
+  "docs/cli-reference/iot/mqtt/brokers.md",
   "docs/getting-started/networking-fundamentals.md",
-  "docs/developer-guides/scripting/console-inspect.md",
+  "docs/hardware/routerboard.md",
   "docs/internet-of-things/bluetooth.md",
   "docs/internet-of-things/lora/user-guides.md",
+  "docs/system-information-and-utilities/device-mode.md",
   "docs/system-information-and-utilities/precision-time-protocol.md",
   "docs/virtual-private-networks/ipsec.md",
-  "docs/system-information-and-utilities/device-mode.md",
+  "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
   "docs/authentication-authorization-accounting/certificates.md",
   "docs/getting-started/installation-and-upgrade/packages.md",
+  "docs/firewall-and-quality-of-service/firewall/raw.md",
   "docs/bridging-and-switching/quality-of-service.md",
-  "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
+  "docs/developer-guides/scripting/console-inspect.md",
   "docs/bridging-and-switching/switch-chip-features.md",
   "docs/hardware/peripherals.md",
   "hardware/accessories/mqs.md",
@@ -82,15 +82,15 @@
  ],
  "completed_pages": 59,
  "pending": {
-  "blocks": 73,
+  "blocks": 70,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 59,
-  "units": 73,
+  "pages": 58,
+  "units": 70,
   "bySection": {
    "docs": {
-    "blocks": 22,
+    "blocks": 20,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -102,7 +102,7 @@
     "descriptions": 0
    },
    "docs-7.24": {
-    "blocks": 19,
+    "blocks": 18,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -148,7 +148,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/switch-chip-features.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -188,14 +188,6 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/raw.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/packages.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -396,7 +388,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 4,
+    "blocks": 3,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -597,27 +589,27 @@
   "pageListTruncated": false
  },
  "tm": {
-  "baseline_entries": 55350,
-  "shard_files": 1823,
-  "shard_entries": 56411,
-  "merged_entries": 55351
+  "baseline_entries": 55351,
+  "shard_files": 1825,
+  "shard_entries": 56419,
+  "merged_entries": 55359
  },
  "counts": {
-  "translated": 2,
-  "llm_translated": 2,
+  "translated": 9,
+  "llm_translated": 9,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261221T102850Z-800c95",
+  "run_id": "20261221T104531Z-0d209f",
   "locale": "zh-Hans",
-  "started_at": "2026-12-21T10:28:50.853Z",
-  "finished_at": "2026-12-21T10:42:25.915Z",
+  "started_at": "2026-12-21T10:45:31.809Z",
+  "finished_at": "2026-12-21T10:52:00.681Z",
   "stopped": "done",
   "limit": null,
-  "translated": 1530,
-  "tm_merged_entries": 55350
+  "translated": 2,
+  "tm_merged_entries": 55351
  }
 }

@@ -1,25 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T10:45:31.809Z",
- "finished_at": "2026-12-21T10:53:00.726Z",
+ "started_at": "2026-12-21T11:13:21.948Z",
+ "finished_at": "2026-12-21T11:19:26.078Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 2,
- "translated_blocks": 2,
+ "translated": 9,
+ "translated_blocks": 9,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 2,
+ "llm_translated": 9,
  "tm_reused": 0,
  "pages": 59,
  "block_errors": [
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "echo",
-   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN 过滤¹ | ✓ "
-  },
   {
    "file": "docs-7.24/system-information-and-utilities/device-mode.md",
    "reason": "echo",
@@ -27,28 +22,13 @@
   },
   {
    "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "echo",
-   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | IGMP Snooping¹ | ✓ | | DHC"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | DHCP Snooping¹ | ✓ | | MST"
   },
   {
    "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✗ | | VLAN 过滤 | ✗ |"
-  },
-  {
-   "file": "docs-7.25/system-information-and-utilities/device-mode.md",
-   "reason": "not_translated",
-   "sample": "| 功能/属性 | 操作/不可用的菜单 | Home | Basic | Advanced | ROSE | | :-- | :-- | :-- | :-- |"
-  },
-  {
-   "file": "docs-7.25/hardware/peripherals.md",
-   "reason": "not_translated",
-   "sample": "| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | :"
   },
   {
    "file": "docs/cli-reference/iot/mqtt/brokers.md",
@@ -57,17 +37,12 @@
   },
   {
    "file": "docs/hardware/routerboard.md",
-   "reason": "model-kept-english-after-retry",
+   "reason": "not_translated",
    "sample": "- RBcAP-2nD (cAP) - RBcAPGi-5acD2nD (cAP ac) - RBwsAP5Hac2nD (wsAP ac lite) - RB"
   },
   {
-   "file": "docs/developer-guides/scripting/console-inspect.md",
-   "reason": "echo",
-   "sample": "| 类型 | 符号 | 符号类型 | 嵌套 | Nonorm | 文本 | | :-- | :-- | :-- | :-- | :-- | :-- | | sy"
-  },
-  {
    "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| | Filter | RAW | | :-- | :-- | :-- | | 内置链 | input、forward、output | prerouting"
   },
   {
@@ -76,43 +51,23 @@
    "sample": "| 类型 | 符号 | 符号类型 | 嵌套 | Nonorm | 文本 | | :-- | :-- | :-- | :-- | :-- | :-- | | sy"
   },
   {
-   "file": "docs/system-information-and-utilities/device-mode.md",
-   "reason": "echo",
-   "sample": "| 功能 / 属性 | 相关操作 / 不可用菜单 | Home | Basic | Advanced | ROSE | | :-- | :-- | :-- | "
-  },
-  {
-   "file": "docs/getting-started/installation-and-upgrade/packages.md",
-   "reason": "echo",
-   "sample": "| 软件包列表 | 使用“Check for updates”加载列表后 | 启用软件包 | 选择“Apply Changes” | | :--- | :---"
-  },
-  {
-   "file": "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-   "reason": "echo",
-   "sample": "| PPK 来源 | 描述 | | :-- | :-- | | Static | 持久化、手动配置的密钥。 | | PSK | 一次性动态生成的预共享密钥。可选"
-  },
-  {
    "file": "docs/bridging-and-switching/switch-chip-features.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| 交换芯片 | 端口交换 | 端口镜像 | TX 限制¹ | RX 限制¹ | 主机表 | VLAN 表² | 规则表 | | :-- | :--: | :-"
   },
   {
-   "file": "docs/bridging-and-switching/switch-chip-features.md",
-   "reason": "length_ratio",
-   "sample": "Specify the interfaces from which the device can be accessed:"
-  },
-  {
    "file": "docs/hardware/peripherals.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | :"
   },
   {
    "file": "hardware/switches/netpower-lite-8p.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| Standby | 2 · **Capacity (Ah)** 小时，并保持启用状态，直到被阻止或重置 | 很少循环使用、且必须始终保持满电以备 UPS 应"
+   "sample": "| 待机 | 2 · **Capacity (Ah)** 小时，并保持启用状态，直到被阻止或重置 | 很少循环使用、且必须始终保持满电以备 UPS 应用的铅酸电"
   },
   {
    "file": "hub-docs/FANOUT.md",
-   "reason": "table-rows-untranslated:1",
+   "reason": "not_translated",
    "sample": "| Hub 变更 | 必须推送的内容 | 必须重新构建的仓库 | 原因 | | --- | --- | --- | --- | | `locales.json`"
   }
  ],
@@ -293,15 +248,15 @@
   ]
  },
  "pending": {
-  "blocks": 73,
+  "blocks": 70,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 59,
-  "units": 73,
+  "pages": 58,
+  "units": 70,
   "bySection": {
    "docs": {
-    "blocks": 22,
+    "blocks": 20,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -313,7 +268,7 @@
     "descriptions": 0
    },
    "docs-7.24": {
-    "blocks": 19,
+    "blocks": 18,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -359,7 +314,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/switch-chip-features.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -399,14 +354,6 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/raw.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/packages.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -607,7 +554,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 4,
+    "blocks": 3,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -841,9 +788,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 66213,
-  "completion": 45878,
-  "calls": 34
+  "prompt": 57124,
+  "completion": 22605,
+  "calls": 35
  },
  "model": "deepseek-v4.1-flash",
  "error": null

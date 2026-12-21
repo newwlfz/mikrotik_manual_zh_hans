@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T10:45:29.777Z"
+translated_at: "2026-12-21T11:13:19.686Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -803,7 +803,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：CRS105、CRS106、CRS109、CRS112、CRS125、CRS210、CRS212、CRS226。请参阅 [CRS1xx/2xx 系列交换机](/docs/bridging-and-switching/crs1xx-and-2xx-series-switches)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | IGMP Snooping¹ | ✓ |
@@ -822,7 +822,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：RB3011、RB1100AHx2、RB850Gx2、cAP ac、wAP ac、Audience、mANTBox、CCR1009。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载（HW Offload） |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | DHCP Snooping¹ | ✓ |
@@ -841,7 +841,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：hAP lite、hEX lite、PowerBox、wsAP ac lite、RBmAP2nD。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载（HW Offload） |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✗ |

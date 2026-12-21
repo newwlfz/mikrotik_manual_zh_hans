@@ -8,7 +8,7 @@ tags:
   - 'system-packages'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:45:29.777Z"
+translated_at: "2026-12-21T11:13:19.686Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -97,7 +97,7 @@ Columns: NAME, VERSION, BUILD-TIME, SIZE
 
 在 WinBox 中，相同的步骤位于 **System → Packages**：**Check for Updates**，选择软件包，**Enable**，**Apply Changes**。
 
-| 软件包列表 | 使用“Check for updates”加载列表后 | 启用软件包 | 选择“Apply Changes” |
+| 软件包列表 | 使用“检查更新”加载列表后 | 启用软件包 | 选择“应用更改” |
 | :--- | :--- | :--- | :--- |
 | [![仅安装了 routeros 软件包的 WinBox Packages 窗口](/img/b95da4ed5d88ccd8.webp)](/img/b95da4ed5d88ccd8.webp) | [![列出可用软件包并带有 X 和 A 标记的 WinBox Packages 窗口](/img/4db09ef87bfae2e4.webp)](/img/4db09ef87bfae2e4.webp) | [![已将 iot 软件包计划安装的 WinBox Packages 窗口](/img/bb2e978c2e27f7aa.webp)](/img/bb2e978c2e27f7aa.webp) | [![WinBox 询问是否应用计划更改并重启设备？](/img/ef164cb468901d5e.webp)](/img/ef164cb468901d5e.webp) |
 

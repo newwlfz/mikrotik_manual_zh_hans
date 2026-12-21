@@ -8,7 +8,7 @@ tags:
   - 'raw'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:45:29.777Z"
+translated_at: "2026-12-21T11:13:19.686Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -236,7 +236,7 @@ RAW 规则是数据包遇到的第一批 IP 防火墙规则。完整示意图请
 
 ### 与 filter 的区别 {#differences-from-filter}
 
-| | Filter | RAW |
+| | 过滤 | RAW |
 | :-- | :-- | :-- |
 | 内置链 | input、forward、output | prerouting、output |
 | 位置 | 连接跟踪之后 | 连接跟踪之前 |
