@@ -1,28 +1,22 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261221T061325Z-73a2ce",
- "started_at": "2026-12-21T06:13:25.229Z",
- "started_ms": 1797833605229,
+ "run_id": "20261221T063324Z-859eea",
+ "started_at": "2026-12-21T06:33:24.231Z",
+ "started_ms": 1797834804231,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797835405229,
- "deadline": "2026-12-21T06:43:25.229Z",
+ "deadline_ms": 1797836604231,
+ "deadline": "2026-12-21T07:03:24.231Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-21T06:15:49.884Z",
- "stopped_ms": 1797833749884,
- "elapsed_ms": 144655,
- "headroom_ms": 1655345,
- "cursor": {
-  "section": "hub-docs",
-  "file_rel": "CONTRACT.md",
-  "page_index": 1
- },
- "completed": [
-  "hub-docs/CONTRACT.md"
- ],
- "completed_pages": 1,
+ "finished_at": "2026-12-21T06:35:49.893Z",
+ "stopped_ms": 1797834949893,
+ "elapsed_ms": 145662,
+ "headroom_ms": 1654338,
+ "cursor": null,
+ "completed": [],
+ "completed_pages": 0,
  "pending": {
   "blocks": 0,
   "titles": 0,
@@ -41,21 +35,21 @@
   "merged_entries": 53311
  },
  "counts": {
-  "translated": 1,
-  "llm_translated": 1,
+  "translated": 0,
+  "llm_translated": 0,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261221T055702Z-27cb0f",
+  "run_id": "20261221T061325Z-73a2ce",
   "locale": "zh-Hans",
-  "started_at": "2026-12-21T05:57:02.102Z",
-  "finished_at": "2026-12-21T05:59:22.957Z",
+  "started_at": "2026-12-21T06:13:25.229Z",
+  "finished_at": "2026-12-21T06:15:49.884Z",
   "stopped": "done",
   "limit": null,
-  "translated": 0,
-  "tm_merged_entries": 53310
+  "translated": 1,
+  "tm_merged_entries": 53311
  }
 }
