@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "包含敏感参数的菜单列表"
-translated_at: "2026-12-20T20:54:53.434Z"
+translated_at: "2026-12-21T03:02:28.119Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -33,7 +33,7 @@ translation_source: "llm"
 | `/ppp/secret` | password | [PPP AAA#UserDatabase](/docs/authentication-authorization-accounting/ppp-aaa) |
 | `/ppp/l2tp-secret` | secret | 正在编写中 |
 | <code>/ip/ssh/export-host-key</code><br/><code>/ip/ssh/import-host-key</code> | passphrase | [SSH](/docs/management-tools/ssh#server-host-key) |
-| `/ip/ipsec` | auth-key, enc-key, ppk-secret, secret, password, passphrase, key | auth-key, enc-key - <a href="/docs/cli-reference/ip/ipsec/installed-sa">IPsec InstalledSA</a><br/> secret, password - <a href="/docs/cli-reference/ip/ipsec/identity">IPsec 身份</a><br/> ppk-secret - 正在编写中 <a href="/docs/cli-reference/ip/ipsec/peer">IPsec 对等体</a><br/> key, passphrase - 正在编写中 IPsec 密钥 |
+| `/ip/ipsec` |auth-key、enc-key、ppk-secret、secret、password、passphrase、key| auth-key, enc-key - <a href="/docs/cli-reference/ip/ipsec/installed-sa">IPsec 已安装 SA</a><br/> secret, password - <a href="/docs/cli-reference/ip/ipsec/identity">IPsec 身份</a><br/> ppk-secret - 正在编写中 <a href="/docs/cli-reference/ip/ipsec/peer">IPsec 对等体</a><br/> key, passphrase - 正在编写中 IPsec 密钥 |
 | `/system/ssh-exec` | password | [SSH](/docs/management-tools/ssh#run-remote-commands-from-scripts) |
 | `/user` | password, passphrase | [用户](/docs/authentication-authorization-accounting/user) |
 | `/disk` | nvme-tcp-server-password, nvme-tcp-password, smb-server-password, smb-password, self-encryption-password, encryption-key, sshfs-password | nvme-tcp-server-password, nvme-tcp-password - <a href="/docs/storage/nvme-over-tcp">NVMe over TCP</a><br/> sshfs-password - 正在编写中 <br/> smb-server-password, smb-password - <a href="/docs/storage/smb">SMB</a><br/> self-encryption-password, encryption-key - <a href="/docs/storage/self-encrypting-drives">自加密驱动器</a> |
@@ -58,7 +58,7 @@ translation_source: "llm"
 | `/tool/sms` | sim-pin, secret | [SMS#Receiving](/docs/mobile-networking/sms) |
 | `/tool/email` | password | [电子邮件](/docs/system-information-and-utilities/e-mail) |
 | `/tr069-client` | connection-request-password, password | [TR-069#ConfigurationSettings](/docs/management-tools/tr-069) |
-| `/user-manager` | web-private-password, paypal-password, shared-secret, password, otp-secret | shared-secret - <a href="/docs/authentication-authorization-accounting/user-manager#routers">User Manager#Routers</a><br/> paypal-password, web-private-password - <a href="/docs/authentication-authorization-accounting/user-manager#advanced">User Manager#Advanced</a><br/> password, otp-secret - <a href="/docs/authentication-authorization-accounting/user-manager#users">User Manager#Users</a> |
+| `/user-manager` | web-private-password, paypal-password, shared-secret, password, otp-secret | shared-secret - <a href="/docs/authentication-authorization-accounting/user-manager#routers">用户管理器#Routers</a><br/> paypal-password, web-private-password - <a href="/docs/authentication-authorization-accounting/user-manager#advanced">用户管理器#Advanced</a><br/> password, otp-secret - <a href="/docs/authentication-authorization-accounting/user-manager#users">用户管理器#Users</a> |
 | `/interface/wifi` | passphrase, eap-password | [WiFi#SecurityProperties](/docs/wireless/wifi) |
 | `/caps-man` | private-passphrase, passphrase | private-passphrase - <a href="/docs/wireless/abgn/capsman#capsman-access-list">CAPsMAN#CAPsMANAccess-list</a><br/> passphrase - <a href="/docs/wireless/abgn/capsman#capsman-configuration">CAPsMAN#CAPsMANconfiguration</a> |
 | `/interface/wireless` | static-key-0, static-key-1, static-key-2, static-key-3, static-sta-private-key, management-protection-key, nv2-preshared-key, private-key, private-pre-shared-key, wpa-pre-shared-key, wpa2-pre-shared-key, mschapv2-password | static-key-0, static-key-1, static-key-2, static-key-3, static-sta-private-key - <a href="/docs/wireless">无线接口#WEPproperties</a><br/> management-protection-key, private-key, private-pre-shared-key - <a href="/docs/wireless">无线接口#Properties</a><br/> wpa-pre-shared-key, wpa2-pre-shared-key - <a href="/docs/wireless">无线接口#WPAproperties</a><br/> mschapv2-password - <a href="/docs/wireless">无线接口#WPAEAPproperties</a><br/> nv2-preshared-key - <a href="/docs/wireless">无线接口#Generalinterfaceproperties</a> |

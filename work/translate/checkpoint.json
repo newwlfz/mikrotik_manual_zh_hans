@@ -1,42 +1,43 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261221T003218Z-e996ff",
- "started_at": "2026-12-21T00:32:18.385Z",
- "started_ms": 1797813138385,
+ "run_id": "20261221T030229Z-463136",
+ "started_at": "2026-12-21T03:02:29.877Z",
+ "started_ms": 1797822149877,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797814938385,
- "deadline": "2026-12-21T01:02:18.385Z",
+ "deadline_ms": 1797823949877,
+ "deadline": "2026-12-21T03:32:29.877Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-21T00:41:15.411Z",
- "stopped_ms": 1797813675411,
- "elapsed_ms": 537026,
- "headroom_ms": 1262974,
+ "finished_at": "2026-12-21T03:08:46.033Z",
+ "stopped_ms": 1797822526033,
+ "elapsed_ms": 376156,
+ "headroom_ms": 1423844,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "CONTRACT.md",
-  "page_index": 8
+  "page_index": 9
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/dot1x.md",
   "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+  "docs-7.24/wireless/abgn/wireless-interface.md",
+  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs-7.25/authentication-authorization-accounting/dot1x.md",
   "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/getting-started/configuration-management.md",
   "docs/firewall-and-quality-of-service/firewall/raw.md",
   "hub-docs/CONTRACT.md"
  ],
- "completed_pages": 8,
+ "completed_pages": 9,
  "pending": {
-  "blocks": 9,
+  "blocks": 8,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 9,
-  "units": 9,
+  "pages": 8,
+  "units": 8,
   "bySection": {
    "docs": {
     "blocks": 2,
@@ -45,7 +46,7 @@
     "descriptions": 0
    },
    "docs-7.25": {
-    "blocks": 3,
+    "blocks": 2,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -83,14 +84,6 @@
    {
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/dot1x.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -141,26 +134,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1785,
-  "shard_entries": 54269,
-  "merged_entries": 53222
+  "shard_files": 1787,
+  "shard_entries": 54272,
+  "merged_entries": 53224
  },
  "counts": {
-  "translated": 0,
-  "llm_translated": 0,
+  "translated": 3,
+  "llm_translated": 3,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T230129Z-0163f3",
+  "run_id": "20261221T003218Z-e996ff",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T23:01:29.952Z",
-  "finished_at": "2026-12-20T23:14:41.593Z",
+  "started_at": "2026-12-21T00:32:18.385Z",
+  "finished_at": "2026-12-21T00:41:15.411Z",
   "stopped": "done",
   "limit": null,
-  "translated": 2,
+  "translated": 0,
   "tm_merged_entries": 53222
  }
 }
