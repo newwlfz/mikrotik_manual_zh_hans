@@ -3,9 +3,6 @@ title: "Intercell"
 slug: /intercell
 source: https://manual.mikrotik.com/hardware/intercell
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 ![Intercell 10 B38+B39 outdoor LTE base station.](/img/16dc8e4c820a14bb.jpg)
@@ -232,19 +229,19 @@ SFP 模块兼容性请参阅 [MikroTik 有线接口兼容性表](./docs/wired-co
 
 ## 升级示例 {#upgrade-example}
 
-[下载固件升级示例（PDF）](./img/intercell-upgrade-example.pdf)，其中包含检查固件版本、选择镜像以及验证升级的截图。
+[下载固件升级示例（PDF）](/hardware/img/intercell-upgrade-example.pdf)，其中包含检查固件版本、选择镜像以及验证升级的截图。
 
 ## B38 配置示例 {#b38-configuration-example}
 
-[下载 B38 配置示例（PDF）](./img/intercell-b38-cfg-example.pdf)，其中包含用于将小区配置适配到频段 38 并重启设备的截图。
+[下载 B38 配置示例（PDF）](/hardware/img/intercell-b38-cfg-example.pdf)，其中包含用于将小区配置适配到频段 38 并重启设备的截图。
 
 ## Intercell built-in EPC 
 
-[下载内置 EPC 配置文档（PDF）](./img/intercell-built-in-epc.pdf)，内容涵盖网络拓扑、演进分组核心网（EPC）参数和用户配置。
+[下载内置 EPC 配置文档（PDF）](/hardware/img/intercell-built-in-epc.pdf)，内容涵盖网络拓扑、演进分组核心网（EPC）参数和用户配置。
 
 ## 通过串口控制台重置配置 {#reset-configuration-through-the-serial-console}
 
-[下载串口控制台重置说明（PDF）](./img/intercell-reset-serial-console.pdf)，其中包括机箱访问、串口连接和配置文件移除。
+[下载串口控制台重置说明（PDF）](/hardware/img/intercell-reset-serial-console.pdf)，其中包括机箱访问、串口连接和配置文件移除。
 
 :::warning
 串口控制台操作会移除配置文件，并在重启后恢复默认配置。
@@ -252,15 +249,15 @@ SFP 模块兼容性请参阅 [MikroTik 有线接口兼容性表](./docs/wired-co
 
 ## 配置导入 {#configuration-import}
 
-[下载配置导入示例（PDF）](./img/intercell-cfg-import.pdf)，涵盖数据模型版本匹配，以及 Device 和 Cndata 配置文件的导入。
+[下载配置导入示例（PDF）](/hardware/img/intercell-cfg-import.pdf)，涵盖数据模型版本匹配，以及 Device 和 Cndata 配置文件的导入。
 
 ## 监控 {#monitoring}
 
-[下载协议栈日志查看器文档（PDF）](./img/intercell-monitoring.pdf)，内容涵盖监控工具和日志分析。
+[下载协议栈日志查看器文档（PDF）](/hardware/img/intercell-monitoring.pdf)，内容涵盖监控工具和日志分析。
 
 ## 完整的双载波配置 {#full-dual-carrier-configuration}
 
-[下载完整的双载波配置文档（PDF）](./img/intercell-dual-carrier-configuration.pdf)，内容涵盖初始设置、网络和无线电配置以及维护。
+[下载完整的双载波配置文档（PDF）](/hardware/img/intercell-dual-carrier-configuration.pdf)，内容涵盖初始设置、网络和无线电配置以及维护。
 
 ## 操作系统支持 {#operating-system-support}
 
