@@ -4,7 +4,7 @@ sidebar_position: 1
 title: "brokers"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/brokers
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T14:43:48.353Z"
+translated_at: "2026-12-21T14:49:38.548Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

@@ -1,31 +1,28 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261221T144350Z-1ff43d",
- "started_at": "2026-12-21T14:43:50.118Z",
- "started_ms": 1797864230118,
+ "run_id": "20261221T144941Z-6826a6",
+ "started_at": "2026-12-21T14:49:41.001Z",
+ "started_ms": 1797864581001,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797866030118,
- "deadline": "2026-12-21T15:13:50.118Z",
+ "deadline_ms": 1797866381001,
+ "deadline": "2026-12-21T15:19:41.001Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-21T14:46:11.752Z",
- "stopped_ms": 1797864371752,
- "elapsed_ms": 141634,
- "headroom_ms": 1658366,
+ "finished_at": "2026-12-21T14:52:47.191Z",
+ "stopped_ms": 1797864767191,
+ "elapsed_ms": 186190,
+ "headroom_ms": 1613810,
  "cursor": {
   "section": "docs",
   "file_rel": "cli-reference/iot/mqtt/brokers.md",
-  "page_index": 4
+  "page_index": 1
  },
  "completed": [
-  "docs-7.24/cli-reference/iot/mqtt/brokers.md",
-  "docs-7.25/cli-reference/iot/mqtt/brokers.md",
-  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/iot/mqtt/brokers.md"
  ],
- "completed_pages": 4,
+ "completed_pages": 1,
  "pending": {
   "blocks": 1,
   "titles": 0,
@@ -54,27 +51,27 @@
   "pageListTruncated": false
  },
  "tm": {
-  "baseline_entries": 55415,
+  "baseline_entries": 55419,
   "shard_files": 1842,
   "shard_entries": 56483,
   "merged_entries": 55419
  },
  "counts": {
-  "translated": 4,
-  "llm_translated": 4,
+  "translated": 0,
+  "llm_translated": 0,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261221T140514Z-19b7d8",
+  "run_id": "20261221T144350Z-1ff43d",
   "locale": "zh-Hans",
-  "started_at": "2026-12-21T14:05:14.464Z",
-  "finished_at": "2026-12-21T14:08:11.072Z",
+  "started_at": "2026-12-21T14:43:50.118Z",
+  "finished_at": "2026-12-21T14:46:11.752Z",
   "stopped": "done",
   "limit": null,
-  "translated": 1,
-  "tm_merged_entries": 55415
+  "translated": 4,
+  "tm_merged_entries": 55419
  }
 }
