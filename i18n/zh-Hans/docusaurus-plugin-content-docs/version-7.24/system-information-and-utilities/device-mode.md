@@ -5,7 +5,7 @@ tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/device-mode
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T10:01:56.280Z"
+translated_at: "2026-12-21T10:14:42.937Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -101,8 +101,8 @@ translation_source: "llm"
 | **L2TP**（/interface/l2tp） | 是 | 是 | 是 | 是 |
 | **分区**（/`partitions`） | 否 | 否 | 否 | 否 |
 | **PPTP**（/interface/pptp） | 是 | 是 | 是 | 是 |
-| **Proxy**（/ip/proxy） | 否 | 否 | 是 | 是 |
-| **RoMon**（/tool/romon） | 否 | 是 | 是 | 是 |
+| **代理**（/ip/proxy） | 否 | 否 | 是 | 是 |
+| **RoMON**（/tool/romon） | 否 | 是 | 是 | 是 |
 | **RouterBOARD 设置**（/system/routerboard） | 否 | 否 | 否 | 否 |
 | **计划任务**（`scheduler`） | 否 | 是 | 是 | 是 |
 | **SMB**（/ip/smb） | 是 | 是 | 是 | 是 |

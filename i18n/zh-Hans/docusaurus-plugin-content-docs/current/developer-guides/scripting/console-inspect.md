@@ -10,7 +10,7 @@ tags:
   - 'api'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/console-inspect
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T10:01:56.280Z"
+translated_at: "2026-12-21T10:14:42.937Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -98,11 +98,11 @@ child  without-paging  arg
 
 | 类型 | 符号 | 符号类型 | 嵌套 | Nonorm | 文本 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| syntax | `Address` | definition | 0 | false | Address[/Netmask] |
-| syntax | `Address` | definition | 1 | false | A.B.C.D（IP 地址） |
-| syntax | `Netmask` | definition | 1 | false | IpNetmask \| Num |
-| syntax | `IpNetmask` | definition | 2 | false | A.B.C.D |
-| syntax | `Num` | definition | 2 | false | 0..32（整数） |
+| syntax | `Address` | 定义 | 0 | false | Address[/Netmask] |
+| syntax | `Address` | 定义 | 1 | false | A.B.C.D（IP 地址） |
+| syntax | `Netmask` | 定义 | 1 | false | IpNetmask \| Num |
+| syntax | `IpNetmask` | 定义 | 2 | false | A.B.C.D |
+| syntax | `Num` | 定义 | 2 | false | 0..32（整数） |
 
 上表是类型树，而非命令条目列表。它表明 `address` 需要 `Address[/Netmask]`。`Address` 是 IP 地址，而 `Netmask` 可以是 `IpNetmask`（`A.B.C.D`）或 `0` 到 `32` 的 `Num`。`nested` 列表示树中的深度：`0` 表示参数类型，`1` 表示其备选项，`2` 表示备选项的组成部分。
 
