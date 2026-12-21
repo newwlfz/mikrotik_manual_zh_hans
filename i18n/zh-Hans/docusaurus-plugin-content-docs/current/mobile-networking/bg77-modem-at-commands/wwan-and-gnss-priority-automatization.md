@@ -7,7 +7,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:45:14.631Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "WWAN 和 GNSS 优先级自动化"
 ---
 
@@ -142,7 +142,7 @@ delay 1000ms
 ]" url="https://change-this-URL-accordingly"}\
 ```
 
-To MQTT:
+改为 MQTT：
 
 ```ros
 /iot mqtt publish broker="AWS" topic="my/test/topic" message="{\

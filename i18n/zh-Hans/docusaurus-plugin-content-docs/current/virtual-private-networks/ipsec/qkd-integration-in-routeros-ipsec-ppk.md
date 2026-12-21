@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T12:11:35.278Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "RouterOS IPsec 中的 QKD 集成（PPK）"
 ---
 
@@ -84,7 +84,7 @@ set [ find default=yes ] auth-algorithms=sha256 enc-algorithms=aes-256-gcm
 
 ### 5.1 Certificates
 
-QKD requires:
+QKD 需要：
 
 - CA 证书（用于验证服务器）。
 - SAE 客户端证书（用于向 QKD 服务器进行身份验证）。

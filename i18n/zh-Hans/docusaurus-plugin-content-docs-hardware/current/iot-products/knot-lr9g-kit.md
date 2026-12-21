@@ -3,7 +3,7 @@ title: "KNOT LR9G kit"
 slug: /knot-lr9g-kit
 source: https://manual.mikrotik.com/hardware/knot-lr9g-kit
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -121,7 +121,7 @@ translation_source: "llm"
 
 **KNOT LR9G kit:**
 
-- LR9G card.
+- LR9G 卡。
 
 ## Modbus
 

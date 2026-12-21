@@ -10,7 +10,7 @@ tags:
   - 'fragmentation'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -62,7 +62,7 @@ RFC 将序列号的生成和处理设为可选。RouterOS 会为伪线的数据�
 add interface=ether3 mpls-mtu=1500
 ```
 
-On R4:
+在 R4 上：
 
 ```ros
 /mpls/interface
@@ -87,7 +87,7 @@ add interface=ether2 mpls-mtu=1500
 /interface/vpls/set a-r2 pw-control-word=disabled
 ```
 
-On R2:
+在 R2 上：
 
 ```ros
 /interface/vpls/set a-r4 pw-control-word=disabled

@@ -3,7 +3,7 @@ title: "FTC11XG"
 slug: /ftc11xg
 source: https://manual.mikrotik.com/hardware/ftc11xg
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -91,7 +91,7 @@ translation_source: "llm"
 
 ![Device lid sliding off with arrows showing the direction](/img/16159d1c69366aa4.webp)
 
-- Reassemble.
+- 重新组装。
 
 ![Reassembled device with arrows showing the lid position](/img/aa8ae0a3e8783c19.webp)
 

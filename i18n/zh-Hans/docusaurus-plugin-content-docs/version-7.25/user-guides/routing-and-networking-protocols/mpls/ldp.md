@@ -6,10 +6,10 @@ tags:
   - 'ldp'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/mpls/ldp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:14:55.594Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 MikroTik RouterOS 针对 IPv4 和 IPv6 地址族实现 Label Distribution Protocol（RFC 3036、RFC 5036 和 RFC 7552）。LDP 是一种协议，负责执行一系列过程并交换消息；标签交换路由器（LSR）将网络层路由信息直接映射到数据链路层交换路径，从而通过这些过程在网络中建立标签交换路径（LSP）。
@@ -177,7 +177,7 @@ add interface=ether3
 
 ```
 
-On R3:
+在 R3 上：
 
 ```ros
 /mpls/ldp
@@ -188,7 +188,7 @@ add interface=ether3
 
 ```
 
-On R4:
+在 R4 上：
 
 ```ros
 /mpls/ldp

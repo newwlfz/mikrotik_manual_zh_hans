@@ -3,7 +3,7 @@ title: "KNOT LR8 kit"
 slug: /knot-lr8-kit
 source: https://manual.mikrotik.com/hardware/knot-lr8-kit
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -111,7 +111,7 @@ translation_source: "llm"
 
 **KNOT LR8 kit:**
 
-- LR8 card.
+- LR8 卡。
 
 ## Modbus
 

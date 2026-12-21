@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T23:01:28.749Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -115,7 +115,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **vht-basic-mcs** (*none \| MCS 0-7 \| MCS 0-8 \| MCS 0-9*; Default: **MCS 0-7**) | 每个连接客户端都必须支持的<a href="https://en.wikipedia.org/wiki/IEEE_802.11ac#Data_rates_and_speed" target="_blank" rel="noopener noreferrer">调制与编码方案</a>。MCS 规范请参阅 802.11ac。可为每个空间流设置 MCS 区间 <br/><ul><li><em>none</em> - 不使用所选空间流</li><li><em>MCS 0-7</em> - 客户端必须支持 MCS-0 至 MCS-7</li><li><em>MCS 0-8</em> - 客户端必须支持 MCS-0 至 MCS-8</li><li><em>MCS 0-9</em> - 客户端必须支持 MCS-0 至 MCS-9</li></ul> |
 | **vht-supported-mcs** (*none \| MCS 0-7 \| MCS 0-8 \| MCS 0-9*; Default: **MCS 0-9**) | 该设备通告为支持的<a href="https://en.wikipedia.org/wiki/IEEE_802.11ac#Data_rates_and_speed" target="_blank" rel="noopener noreferrer">调制与编码方案</a>。MCS 规范请参阅 802.11ac。可为每个空间流设置 MCS 区间 <br/><ul><li><em>none</em> - 不使用所选空间流</li><li><em>MCS 0-7</em> - 设备通告支持 MCS-0 至 MCS-7</li><li><em>MCS 0-8</em> - 设备通告支持 MCS-0 至 MCS-8</li><li><em>MCS 0-9</em> - 设备通告支持 MCS-0 至 MCS-9</li></ul> |
 | **wds-cost-range** (*start [-end] integer[1..200000000]*; Default: **50-150**) | WDS 链路的网桥端口开销会根据测得的链路吞吐量自动调整。如果开销变化超过 10%，或距上次调整已超过 20 秒，则每 5 秒重新计算并调整端口开销。将该属性设置为 <em>0</em> 会禁用自动开销调整。<br/>自动调整对已手动配置为网桥端口的 WDS 链路不起作用。 |
-| **wds-default-bridge** (*string \| none*; Default: **none**) | 当 WDS 链路建立且 wds 接口状态变为 *running* 时，该接口将作为网桥端口添加到该属性指定的网桥接口。当 WDS 链路丢失时，wds 接口会从网桥中移除。如果 WDS 链路激活时 wds 接口已包含在某个网桥配置中，则不会将其添加到指定的网桥，并且将（需要编辑） |
+| **wds-default-bridge** (*string \| none*; Default: **none**) | 当 WDS 链路建立且 wds 接口状态变为 *running* 时，该接口将作为网桥端口添加到该属性指定的网桥接口。当 WDS 链路丢失时，wds 接口会从网桥中移除。如果 WDS 链路激活时 wds 接口已包含在某个网桥配置中，则不会将其添加到指定的网桥，需要手动编辑该接口。 |
 | **wds-default-cost** (*integer [1..200000000]*; Default: **100**) | WDS 链路的初始网桥端口开销。 |
 | **wds-ignore-ssid** (*yes \| no*; Default: **no**) | 默认情况下，两个 AP 之间只有在工作于同一频率且具有相同的 SSID 值时才能创建 WDS 链路。如果该属性设置为 *yes*，则不检查远端 AP 的 SSID。该属性对来自 *station-wds* 模式客户端的连接没有影响。如果 **wds-mode** 为 *static-mesh* 或 *dynamic-mesh*，它也不起作用。 |
 | **wds-mode** (*disabled \| dynamic \| dynamic-mesh \| static \| static-mesh*; Default: **disabled**) | 控制如何与其他设备（AP 和处于 <em>station-wds</em> 模式的客户端）建立 WDS 链路。<ul><li><em>disabled</em> 不允许 WDS 链路。</li><li><em>static</em> 仅允许在 WDS 中手动配置的 WDS 链路</li><li><em>dynamic</em> 还允许与未在 WDS 中配置的设备建立 WDS 链路，并动态创建所需条目。此类动态 WDS 条目在与另一 AP 的连接丢失后会自动移除。</li></ul> -mesh 模式使用不同（更好）的方法在 AP 之间建立链路，与处于非 mesh 模式的 AP 不兼容。该方法可避免仅由两个 AP 之一创建的单向 WDS 链路，此类链路无法传递任何数据。当 AP 或 station 与另一 AP 建立 WDS 连接时，它会使用 connect-list 检查该连接是否被允许。如果处于 station-wds 模式的 station 正与 AP 建立连接，则 AP 使用 access-list 检查该连接是否被允许。如果模式为 station-wds，则该属性不起作用。 |

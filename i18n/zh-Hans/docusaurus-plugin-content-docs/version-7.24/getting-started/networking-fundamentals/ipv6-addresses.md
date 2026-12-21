@@ -7,9 +7,9 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals/ipv6-addresses
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T11:39:08.886Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "IPv6 地址"
 ---
@@ -236,14 +236,14 @@ Flags: X - disabled, I - invalid, D - dynamic, G - global, L - link-local
 
 本示例展示如何在两台路由器之间使用全局 IPv6 地址进行简单的地址配置。
 
-R1 configuration:
+R1 配置：
 
 ```ros
 /ipv6 address
 add address=2001:DB8::1/64 interface=ether1 advertise=no
 ```
 
-R2 configuration:
+R2 配置：
 
 ```ros
 /ipv6 address

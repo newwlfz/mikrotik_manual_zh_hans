@@ -3,10 +3,11 @@ title: "wAP LR9G 套件"
 slug: /wap-lr9g-kit
 source: https://manual.mikrotik.com/hardware/wap-lr9g-kit
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "wAP LR9G 套件"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/wap-lr9g-kit-46c68ee366bf7ad6c33e4d51b7f68887.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -149,7 +150,7 @@ wAP 是一款小型防风雨设备，集成 LR9 卡，用于将 UDP 数据包转
 
 ![wAP LR8G kit with the bottom lid sliding off](/img/d57e2bacdcc55d28.webp)
 
-- Reassemble.
+- 重新组装。
 
 ## 配置 {#configuration}
 
@@ -223,7 +224,7 @@ Down port：（通常为 1700）
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开按钮以开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。

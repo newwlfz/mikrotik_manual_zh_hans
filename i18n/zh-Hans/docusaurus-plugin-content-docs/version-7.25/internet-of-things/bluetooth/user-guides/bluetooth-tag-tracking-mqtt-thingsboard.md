@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T06:11:13.460Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "使用 MQTT 和 ThingsBoard 进行蓝牙标签追踪"
 ---
 
@@ -142,7 +142,7 @@ ThingsBoard 既有云解决方案，也提供多种本地安装选项（适用�
 
 在每个 KNOT 上配置一个 MQTT 消息代理。
 
-For KNOT A:
+对于 KNOT A：
 
 ```ros
 /iot/mqtt/brokers/add name=tb address=x.x.x.x port=1883 username=knot-A_access_token
@@ -464,7 +464,7 @@ KNOT 标识符行。每个唯一的 KNOT 都需要修改该行。例如，将第
 
 在每台 KNOT 上设置 MQTT 代理。
 
-For KNOT\_1:
+对于 KNOT\_1：
 
 ```ros
 /iot/mqtt/brokers/add name=tb address=x.x.x.x port=1883 username=knot-1_access_token

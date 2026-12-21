@@ -3,7 +3,7 @@ title: "wAP ax"
 slug: /wap-ax
 source: https://manual.mikrotik.com/hardware/wap-ax
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -108,7 +108,7 @@ wAP ax 为您的乡村度假屋或任何其他严苛环境（例如乡村加油�
 
 ![wAP ac with a red arrow showing the bottom lid sliding off the case](/img/23a475b4789e443e.webp)
 
-- Reassemble.
+重新组装。
 
 ## 供电 {#powering}
 

@@ -8,7 +8,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T07:12:59.075Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本节介绍 GPS 跟踪示例。通过这些示例，可将 RouterOS 的 GPS 数据发送到 HTTP 端点、MQTT 代理和 IoT 平台。
@@ -95,7 +95,7 @@ Flags: I - inactive
  0   name="usb1" used-by="" channels=1 baud-rate=4800 data-bits=8 parity=odd stop-bits=1 flow-control=none
 ```
 
-Enable GPS:
+启用 GPS：
 
 ```ros
 [admin@MikroTik] /system/gps> set enabled=yes port=usb1

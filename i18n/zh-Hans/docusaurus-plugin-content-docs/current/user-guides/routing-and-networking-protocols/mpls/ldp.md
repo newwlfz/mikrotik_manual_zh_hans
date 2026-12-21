@@ -8,7 +8,7 @@ tags:
   - 'ldp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/ldp
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -292,7 +292,7 @@ set [find] tcp-md5-key=Ex4mple-ldp-key
 add transport=10.255.255.2 tcp-md5-key=Ex4mple-peer-key
 ```
 
-On R2:
+在 R2 上：
 
 ```ros
 /mpls/ldp/neighbor

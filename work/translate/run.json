@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T04:02:58.116Z",
- "finished_at": "2026-12-21T04:10:35.404Z",
+ "started_at": "2026-12-21T04:52:42.457Z",
+ "finished_at": "2026-12-21T04:59:42.937Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 1,
- "translated_blocks": 1,
+ "translated": 115,
+ "translated_blocks": 98,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 1,
- "tm_reused": 0,
- "pages": 8,
+ "llm_translated": 98,
+ "tm_reused": 17,
+ "pages": 70,
  "block_errors": [
   {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
@@ -21,14 +21,19 @@
    "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
   },
   {
-   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
-   "reason": "echo",
-   "sample": "| | 过滤 | RAW | | :-- | :-- | :-- | | 内置链 | input、forward、output | prerouting、out"
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
   },
   {
-   "file": "docs/getting-started/configuration-management.md",
-   "reason": "echo",
-   "sample": "| 菜单 | 默认条目 | | :-- | :-- | | `/interface/wireless/security-profiles` | default "
+   "file": "hardware/routerboard/rbm33g.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- K-25 set."
+  },
+  {
+   "file": "hub-docs/CONTRACT.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| # | 步骤 | 命令 / 操作 | 验证命令 | | --- | --- | --- | --- | | 1 | 脚手架搭建 + 注册 | 运行 `npm"
   }
  ],
  "policy_bilingual": {},
@@ -150,27 +155,27 @@
   ]
  },
  "pending": {
-  "blocks": 8,
+  "blocks": 4,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 8,
-  "units": 8,
+  "pages": 4,
+  "units": 4,
   "bySection": {
-   "docs": {
-    "blocks": 2,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
    "docs-7.25": {
-    "blocks": 2,
+    "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
    "docs-7.24": {
-    "blocks": 3,
+    "blocks": 1,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "hardware": {
+    "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -184,30 +189,6 @@
   },
   "pageList": [
    {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/raw.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "authentication-authorization-accounting/dot1x.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
     "section": "docs-7.25",
     "path": "wireless/abgn/wireless-interface.md",
     "blocks": 1,
@@ -217,23 +198,15 @@
    },
    {
     "section": "docs-7.24",
-    "path": "authentication-authorization-accounting/dot1x.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "routerboard/rbm33g.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -284,9 +257,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 52749,
-  "completion": 53205,
-  "calls": 18
+  "prompt": 124895,
+  "completion": 60855,
+  "calls": 84
  },
  "model": "deepseek-v4.1-flash",
  "error": null

@@ -3,7 +3,7 @@ title: "wAP kit-series"
 slug: /wap-kit-series
 source: https://manual.mikrotik.com/hardware/wap-kit-series
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -144,7 +144,7 @@ DC 插孔（外径 5.5 mm、内径 2 mm，母头，插针正极）支持 9-30 V 
 
 ![Bottom lid sliding off the device, arrow shows the removal direction](/img/0430222d528f3356.webp)
 
-- Reassemble.
+- 重组。
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 

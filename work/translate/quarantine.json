@@ -1,212 +1,41 @@
 {
  "schema": 1,
- "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:7",
- "updated_at": "2026-12-21T04:09:14.440Z",
+ "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:8",
+ "updated_at": "2026-12-21T04:58:45.381Z",
  "entries": {
-  "docs-7.24/authentication-authorization-accounting/dot1x.md:62889227d412e5b7": {
-   "file": "docs-7.24/authentication-authorization-accounting/dot1x.md",
-   "block_hash": "62889227d412e5b7",
-   "failures": 4,
-   "first_failure_at": "2026-12-20T20:11:17.693Z",
-   "last_failure_at": "2026-12-21T03:03:54.234Z",
-   "reason": "not_translated",
-   "until": 1797843834234
-  },
-  "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md:77b5921e9d42a670": {
-   "file": "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-   "block_hash": "77b5921e9d42a670",
-   "failures": 4,
-   "first_failure_at": "2026-12-20T20:12:24.197Z",
-   "last_failure_at": "2026-12-21T03:04:26.075Z",
-   "reason": "echo",
-   "until": 1797843866075
-  },
-  "docs-7.24/wireless/abgn/wireless-interface.md:90afb9752ea818b8": {
+  "docs-7.24/wireless/abgn/wireless-interface.md:589f877517b7c197": {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "block_hash": "90afb9752ea818b8",
+   "block_hash": "589f877517b7c197",
    "failures": 1,
-   "first_failure_at": "2026-12-20T20:16:25.683Z",
-   "last_failure_at": "2026-12-20T20:16:25.683Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs-7.25/authentication-authorization-accounting/dot1x.md:62889227d412e5b7": {
-   "file": "docs-7.25/authentication-authorization-accounting/dot1x.md",
-   "block_hash": "62889227d412e5b7",
-   "failures": 4,
-   "first_failure_at": "2026-12-20T20:16:50.427Z",
-   "last_failure_at": "2026-12-21T03:06:34.484Z",
-   "reason": "echo",
-   "until": 1797843994484
-  },
-  "docs-7.25/containers/apps.md:b0e7d7e80ca0bff3": {
-   "file": "docs-7.25/containers/apps.md",
-   "block_hash": "b0e7d7e80ca0bff3",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T20:17:23.939Z",
-   "last_failure_at": "2026-12-20T20:17:23.939Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs-7.25/wireless/abgn/wireless-interface.md:27275f77a23a5d90": {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "block_hash": "27275f77a23a5d90",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T20:49:05.830Z",
-   "last_failure_at": "2026-12-20T20:49:05.830Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs/getting-started/configuration-management.md:9b081934370af444": {
-   "file": "docs/getting-started/configuration-management.md",
-   "block_hash": "9b081934370af444",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T20:49:39.047Z",
-   "last_failure_at": "2026-12-20T20:49:39.047Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs-7.25/wireless/abgn/wireless-interface.md:05d68c50004c22e4": {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "block_hash": "05d68c50004c22e4",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T21:04:10.118Z",
-   "last_failure_at": "2026-12-20T21:04:10.118Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs/firewall-and-quality-of-service/firewall/raw.md:67b5cb38e3e63903": {
-   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
-   "block_hash": "67b5cb38e3e63903",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T21:04:28.129Z",
-   "last_failure_at": "2026-12-20T21:04:28.129Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs/getting-started/configuration-management.md:9997e7b765253484": {
-   "file": "docs/getting-started/configuration-management.md",
-   "block_hash": "9997e7b765253484",
-   "failures": 4,
-   "first_failure_at": "2026-12-20T21:04:33.145Z",
-   "last_failure_at": "2026-12-21T04:09:14.377Z",
-   "reason": "echo",
-   "until": 1797847754377
-  },
-  "hub-docs/CONTRACT.md:12178d907b660fe5": {
-   "file": "hub-docs/CONTRACT.md",
-   "block_hash": "12178d907b660fe5",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T21:04:59.330Z",
-   "last_failure_at": "2026-12-20T21:04:59.330Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs-7.24/wireless/abgn/wireless-interface.md:2baac58f706a935d": {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "block_hash": "2baac58f706a935d",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T21:22:47.667Z",
-   "last_failure_at": "2026-12-20T21:22:47.667Z",
+   "first_failure_at": "2026-12-21T04:55:45.968Z",
+   "last_failure_at": "2026-12-21T04:55:45.968Z",
    "reason": "table-rows-untranslated:1",
    "until": 0
   },
   "docs-7.25/wireless/abgn/wireless-interface.md:0a458f945bf96b61": {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
    "block_hash": "0a458f945bf96b61",
-   "failures": 3,
-   "first_failure_at": "2026-12-20T21:26:05.582Z",
-   "last_failure_at": "2026-12-20T23:13:20.369Z",
-   "reason": "echo",
-   "until": 1797830000369
-  },
-  "hub-docs/CONTRACT.md:baa5031213e964a9": {
-   "file": "hub-docs/CONTRACT.md",
-   "block_hash": "baa5031213e964a9",
    "failures": 1,
-   "first_failure_at": "2026-12-20T21:27:28.550Z",
-   "last_failure_at": "2026-12-20T21:27:28.550Z",
+   "first_failure_at": "2026-12-21T04:57:10.484Z",
+   "last_failure_at": "2026-12-21T04:57:10.484Z",
    "reason": "table-rows-untranslated:1",
    "until": 0
   },
-  "docs/firewall-and-quality-of-service/firewall/raw.md:fa76a76936e3a870": {
-   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
-   "block_hash": "fa76a76936e3a870",
+  "hardware/routerboard/rbm33g.md:466c7c3f80aa7563": {
+   "file": "hardware/routerboard/rbm33g.md",
+   "block_hash": "466c7c3f80aa7563",
    "failures": 1,
-   "first_failure_at": "2026-12-20T22:07:38.783Z",
-   "last_failure_at": "2026-12-20T22:07:38.783Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "hub-docs/CONTRACT.md:044853051ee7ba97": {
-   "file": "hub-docs/CONTRACT.md",
-   "block_hash": "044853051ee7ba97",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T22:08:04.212Z",
-   "last_failure_at": "2026-12-20T22:08:04.212Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs-7.24/wireless/abgn/wireless-interface.md:e64e3700dfe33fcd": {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "block_hash": "e64e3700dfe33fcd",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T23:09:52.957Z",
-   "last_failure_at": "2026-12-20T23:09:52.957Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "hub-docs/CONTRACT.md:03d86075c6e7ba5c": {
-   "file": "hub-docs/CONTRACT.md",
-   "block_hash": "03d86075c6e7ba5c",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T23:14:19.217Z",
-   "last_failure_at": "2026-12-20T23:14:19.217Z",
-   "reason": "table-rows-untranslated:1",
+   "first_failure_at": "2026-12-21T04:58:08.513Z",
+   "last_failure_at": "2026-12-21T04:58:08.513Z",
+   "reason": "model-kept-english-after-retry",
    "until": 0
   },
   "hub-docs/CONTRACT.md:636ea00fd2c41cf0": {
    "file": "hub-docs/CONTRACT.md",
    "block_hash": "636ea00fd2c41cf0",
-   "failures": 3,
-   "first_failure_at": "2026-12-21T00:40:37.815Z",
-   "last_failure_at": "2026-12-21T03:18:19.342Z",
-   "reason": "echo",
-   "until": 1797844699342
-  },
-  "docs-7.24/wireless/abgn/wireless-interface.md:7f04b50ba184e861": {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "block_hash": "7f04b50ba184e861",
    "failures": 1,
-   "first_failure_at": "2026-12-21T03:06:11.517Z",
-   "last_failure_at": "2026-12-21T03:06:11.517Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs/firewall-and-quality-of-service/firewall/raw.md:796229a80969ed02": {
-   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
-   "block_hash": "796229a80969ed02",
-   "failures": 1,
-   "first_failure_at": "2026-12-21T03:07:38.297Z",
-   "last_failure_at": "2026-12-21T03:07:38.297Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs/firewall-and-quality-of-service/firewall/raw.md:27457bfe1cbdd770": {
-   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
-   "block_hash": "27457bfe1cbdd770",
-   "failures": 3,
-   "first_failure_at": "2026-12-21T03:17:32.419Z",
-   "last_failure_at": "2026-12-21T04:09:10.631Z",
-   "reason": "echo",
-   "until": 1797847750631
-  },
-  "docs-7.24/wireless/abgn/wireless-interface.md:26ba8e971ebfd070": {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "block_hash": "26ba8e971ebfd070",
-   "failures": 1,
-   "first_failure_at": "2026-12-21T04:08:42.203Z",
-   "last_failure_at": "2026-12-21T04:08:42.203Z",
+   "first_failure_at": "2026-12-21T04:58:45.280Z",
+   "last_failure_at": "2026-12-21T04:58:45.280Z",
    "reason": "table-rows-untranslated:1",
    "until": 0
   }

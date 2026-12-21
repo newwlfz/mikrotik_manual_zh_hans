@@ -8,7 +8,7 @@ tags:
   - 'bfd'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bfd
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -84,7 +84,7 @@ add name=to-r3 instance=bgp1 remote.address=10.255.0.3 \
     local.address=10.255.0.1 local.role=ebgp multihop=yes use-bfd=yes
 ```
 
-On R2:
+在 R2 上：
 
 ```ros
 /ip/route

@@ -3,7 +3,7 @@ title: "RBFTC11"
 slug: /rbftc11
 source: https://manual.mikrotik.com/hardware/rbftc11
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -101,7 +101,7 @@ translation_source: "llm"
 
 ![Device with its lid open showing the SFP cage and Ethernet port](/img/d0e7ef380e30a578.webp)
 
-- Reassemble.
+- 重新组装。
 
 ## 供电 {#powering}
 

@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T10:51:50.529Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
+translation_source: "tm"
 ---
 
 Nv2 是 MikroTik 开发的专有无线协议，用于 Atheros 802.11 无线芯片。它基于 TDMA（时分多址）媒体访问技术，与普通 802.11 设备所用的 CSMA（载波侦听多路访问）技术不同。TDMA 解决了隐藏节点问题并提升媒体利用率，从而带来更好的吞吐量和时延——在 PtMP 网络中尤为明显。
@@ -147,13 +147,13 @@ Nv2 与 Nstreme 的主要区别：
 
 ### 配置示例 {#configuration-example}
 
-Master AP:
+主 AP：
 
 ```
  /interface/wireless/set wlan1 mode=ap-bridge ssid=Sector1 frequency=5220 nv2-mode=sync-master nv2-preshared-key=clients1 nv2-sync-secret=Tower1
 ```
 
-Slave AP:
+从 AP：
 
 ```
  /interface/wireless/set wlan1 mode=ap-bridge ssid=Sector2 frequency=5220 nv2-mode=sync-slave nv2-preshared-key=clients2 nv2-sync-secret=Tower1

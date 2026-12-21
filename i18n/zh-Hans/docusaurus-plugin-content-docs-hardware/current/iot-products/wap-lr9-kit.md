@@ -3,7 +3,7 @@ title: "wAP LR9 kit"
 slug: /wap-lr9-kit
 source: https://manual.mikrotik.com/hardware/wap-lr9-kit
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -147,7 +147,7 @@ wAP 是一款小型防风雨设备，集成 LR9 卡，用于将 UDP 数据包转
 
 ![wAP LR8G kit with the bottom lid sliding off](/img/d57e2bacdcc55d28.webp)
 
-- Reassemble.
+- 重组。
 
 ## 配置 {#configuration}
 
@@ -212,7 +212,7 @@ Down port：（通常为 1700）
 
 ![R11e-LR9 card with the antenna cable and SMA connector, with the connector circled](/img/a9ac9728a5604913.webp)
 
-- Reassembly.
+- 重组。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 

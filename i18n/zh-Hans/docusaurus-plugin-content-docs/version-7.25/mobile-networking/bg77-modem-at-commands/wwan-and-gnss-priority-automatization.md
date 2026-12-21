@@ -6,7 +6,7 @@ sidebar_label: "WWAN 和 GNSS 优先级自动化"
 translated_at: "2026-12-17T07:12:59.075Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 # 概述 {#overview}
@@ -140,7 +140,7 @@ delay 1000ms
 ]" url="https://change-this-URL-accordingly"}\
 ```
 
-To MQTT:
+改为 MQTT：
 
 ```
 /iot mqtt publish broker="AWS" topic="my/test/topic" message="{\

@@ -9,7 +9,7 @@ tags:
   - 'explicit-route'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -73,7 +73,7 @@ add area=backbone interfaces=ether3 type=ptp
 add interface=ether3
 ```
 
-On R4:
+在 R4 上：
 
 ```ros
 /ip/address

@@ -9,7 +9,7 @@ tags:
   - 'eap'
 source: https://manual.mikrotik.com/docs/wireless/user-guides/enterprise-wireless-security-user
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -131,7 +131,7 @@ add name=normie@example.net group=default \
 
 ### 使用 wireless 软件包的接入点 {#access-point-with-the-wireless-package}
 
-On ap1:
+在 ap1 上：
 
 ```ros
 # 配置 RADIUS 客户端
@@ -161,7 +161,7 @@ set [find] security-profile=radius
 
 ### 使用 wifi-qcom 软件包的接入点 {#access-point-with-the-wifi-qcom-package}
 
-On ap2:
+在 ap2 上：
 
 ```ros
 # 配置 RADIUS 客户端

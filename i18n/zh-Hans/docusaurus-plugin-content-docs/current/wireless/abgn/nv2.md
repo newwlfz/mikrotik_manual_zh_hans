@@ -9,7 +9,7 @@ tags:
   - 'qos'
 source: https://manual.mikrotik.com/docs/wireless/abgn/nv2
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -31,7 +31,7 @@ Nv2 为每个客户端单独选择数据速率，并使用 ARQ 进行数据传�
 
 Nv2 接口最多可接受 511 个客户端。
 
-Nv2 supports:
+Nv2 支持：
 
 - TDMA 介质访问。
 - WDS。

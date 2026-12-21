@@ -10,9 +10,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals
 captured_at: '2026-12-12T06:36:03.410Z'
 pagination_prev: null
-translated_at: "2026-12-13T15:30:57.057Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "网络基础"
 ---
@@ -156,14 +156,14 @@ IPv4 使用 4 字节地址，这些地址被划分为四个 8 位字段，称为
 
 考虑这样一种部署：两台路由器通过线缆直连，且不希望浪费地址空间：
 
-Router 1:
+路由器 1：
 
 ```ros
 /ip address
 add address=10.1.1.1/32 interface=ether1 network=172.16.1.1
 ```
 
-Router 2:
+路由器 2：
 
 ```ros
 /ip address
@@ -190,13 +190,13 @@ add address=172.16.1.1/32 interface=ether1 network=10.1.1.1
 /ip address add address=10.155.101.225/24 interface=ether1
 ```
 
-**Host B**:
+**Host B**：
 
 ```ros
 /ip address add address=10.155.101.221/24 interface=ether1
 ```
 
-**Host C**:
+**Host C**：
 
 ```ros
 /ip address add address=10.155.101.217/24 interface=ether1
@@ -247,7 +247,7 @@ Columns: ADDRESS, MAC-ADDRESS, INTERFACE, VRF, STATUS
   /ip arp add mac-address=08:00:27:3C:79:3A address=10.155.101.217 interface=ether1
   ```
 
-  Host B:
+  主机 B：
 
   ```ros
   /ip arp add mac-address=08:00:27:85:69:B5 address=10.155.101.225 interface=ether1

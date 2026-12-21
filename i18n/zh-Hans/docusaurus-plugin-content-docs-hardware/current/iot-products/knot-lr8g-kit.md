@@ -3,7 +3,7 @@ title: "KNOT LR8G 套件"
 slug: /knot-lr8g-kit
 source: https://manual.mikrotik.com/hardware/knot-lr8g-kit
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "KNOT LR8G 套件"
@@ -122,7 +122,7 @@ translation_source: "llm"
 
 **KNOT LR8G kit:**
 
-- LR8G card.
+- LR8G 卡。
 
 ## Modbus
 

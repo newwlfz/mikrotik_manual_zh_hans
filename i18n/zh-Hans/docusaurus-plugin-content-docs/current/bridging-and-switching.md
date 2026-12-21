@@ -7,10 +7,11 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "桥接与交换"
+translation_source: "llm"
 ---
 
 ---
@@ -1332,7 +1333,7 @@ DHCP Snooping 和 DHCP Option 82 由网桥支持。DHCP Snooping 是一种二层
 
 创建启用 VLAN 过滤的网桥并分配接口。
 
-On SW1:
+在 SW1 上：
 
 - ether1 是供 DHCP 客户端使用的未标记接入端口。
 - ether2 是通往 SW2 的受信任带标签上行链路。
@@ -1347,7 +1348,7 @@ add bridge=bridge interface=ether2 trusted=yes
 add bridge=bridge tagged=ether2 vlan-ids=10
 ```
 
-On SW2:
+在 SW2 上：
 
 - ether1 是来自 SW1 的可信带标签上行链路。
 - ether2 是连接到 DHCP 服务器的可信带标签端口。

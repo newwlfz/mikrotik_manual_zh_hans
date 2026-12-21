@@ -6,9 +6,9 @@ tags:
   - 'ldp'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/mpls/ldp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T00:15:52.874Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -177,7 +177,7 @@ add interface=ether3
 
 ```
 
-On R3:
+在 R3 上：
 
 ```ros
 /mpls/ldp
@@ -188,7 +188,7 @@ add interface=ether3
 
 ```
 
-On R4:
+在 R4 上：
 
 ```ros
 /mpls/ldp

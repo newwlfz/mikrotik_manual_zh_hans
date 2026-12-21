@@ -9,7 +9,7 @@ tags:
   - 'arp-monitoring'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/bonding
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:16:23.503Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -31,7 +31,7 @@ bond 中的接口不能拥有自己的 IP 地址。添加一个 bonding 接口�
 /ip/address/add address=172.16.0.1/24 interface=bond1
 ```
 
-On Router2:
+在 Router2 上：
 
 ```ros
 /interface/bonding/add name=bond1 slaves=ether1,ether2
@@ -63,7 +63,7 @@ MII 监控无法判断链路是否真正传输流量。如果链路保持 up 而
     arp-ip-targets=172.16.0.2
 ```
 
-On Router2:
+在 Router2 上：
 
 ```ros
 /interface/bonding/set [find name=bond1] link-monitoring=arp \

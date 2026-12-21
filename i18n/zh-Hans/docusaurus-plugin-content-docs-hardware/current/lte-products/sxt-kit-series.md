@@ -3,7 +3,7 @@ title: "SXT kit-series"
 slug: /sxt-kit-series
 source: https://manual.mikrotik.com/hardware/sxt-kit-series
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -99,7 +99,7 @@ SXT 设计用于安装在杆上，包装内含安装支架和钢制卡箍。
 
 *WAN 端口受防火墙保护，并已启用 DHCP Client。
 
-LAN Configuration:
+LAN 配置：
 
 IP Address 192.168.88.1/24 设置于网桥（LAN 端口）上
 
@@ -107,7 +107,7 @@ IP Address 192.168.88.1/24 设置于网桥（LAN 端口）上
 
 DHCP Server 已启用；
 
-DNS: enabled.
+DNS：已启用。
 
 WAN（网关）配置：
 
@@ -115,7 +115,7 @@ gateway: lte1;
 
 ip4 firewall：已启用；
 
-NAT: enabled.
+NAT：已启用。
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 

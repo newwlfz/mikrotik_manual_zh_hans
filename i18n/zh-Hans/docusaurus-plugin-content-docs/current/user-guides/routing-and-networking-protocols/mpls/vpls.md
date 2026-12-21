@@ -8,7 +8,7 @@ tags:
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/vpls
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -156,7 +156,7 @@ add address=192.168.10.3/24 interface=customer-a
 add address=192.168.10.4/24 interface=customer-a
 ```
 
-From R2:
+从 R2 起：
 
 ```text
 [admin@MikroTik] > /ping 192.168.10.4 count=3

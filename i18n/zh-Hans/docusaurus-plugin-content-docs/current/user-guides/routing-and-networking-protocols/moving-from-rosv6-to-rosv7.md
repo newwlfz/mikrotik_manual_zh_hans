@@ -10,7 +10,7 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -237,7 +237,7 @@ v7 中没有 `network` 菜单。将要通告的网络放入地址列表，并在
 /ip route add dst-address=192.168.0.0/24 type=blackhole
 ```
 
-In v7:
+在 v7 中：
 
 ```ros
 /ip/firewall/address-list

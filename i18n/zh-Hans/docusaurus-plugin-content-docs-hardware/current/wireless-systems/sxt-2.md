@@ -3,9 +3,10 @@ title: "SXT 2"
 slug: /sxt-2
 source: https://manual.mikrotik.com/hardware/sxt-2
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![SXT 2](/img/5147acf74348922a.webp)
@@ -94,7 +95,7 @@ routerBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后
 
 千兆 PoE 注入器。
 
-Adapter 24 V 0.38A.
+适配器 24 V 0.38A。
 
 ## 操作系统支持 {#operating-system-support}
 

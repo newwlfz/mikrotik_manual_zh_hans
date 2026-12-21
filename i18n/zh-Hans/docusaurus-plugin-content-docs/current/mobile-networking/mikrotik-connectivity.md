@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T09:16:11.342Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "MikroTik 连接"
 ---
 
@@ -65,7 +65,7 @@ Columns: INTERFACE, NAME, SPN, ICCID
 1   lte1       Profile 4  MikroTik  89358152000001349465
 ```
 
-In WinBox:
+在 WinBox 中：
 
  转到 Interfaces > LTE > Modem，选择 esim SIM 卡槽：
 

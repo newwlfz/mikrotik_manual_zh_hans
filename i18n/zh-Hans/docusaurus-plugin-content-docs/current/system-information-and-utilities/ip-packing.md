@@ -8,7 +8,7 @@ tags:
   - 'packet-aggregation'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/ip-packing
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -38,13 +38,13 @@ IP Packing 会将接口的出站数据包收集为更大的数据包（聚合）
 
 Router-A 与 Router-B 通过网线相连，分别接在 Router-A 的 `ether1` 和 Router-B 的 `ether3` 上。本示例聚合 Router-A 发送的数据包，而 Router-B 发出的数据包保持不变。
 
-On Router-A:
+在 Router-A 上：
 
 ```ros
 /ip/packing/add interface=ether1 packing=simple unpacking=none
 ```
 
-On Router-B:
+在 Router-B 上：
 
 ```ros
 /ip/packing/add interface=ether3 packing=none unpacking=simple

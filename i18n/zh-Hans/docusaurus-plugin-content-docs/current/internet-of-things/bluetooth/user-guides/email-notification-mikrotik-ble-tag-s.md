@@ -4,7 +4,7 @@ sidebar_position: 2
 title: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -397,10 +397,10 @@ $messageS
 
 2) 手动运行脚本或将调度器应用到脚本后，电子邮件通知应能发送成功，如下所示：
 
-     Script **(a)**:
+     脚本 **(a)**：
 
 ![Gmail inbox with one RouterOS report email about a free fall trigger from the tag](/img/50b59795a8f27586.webp)
 
-     Script **(b)**:
+     脚本 **(b)**：
 
 ![Gmail inbox with two RouterOS report emails about the free fall trigger](/img/9e3705cb3b496f35.webp)

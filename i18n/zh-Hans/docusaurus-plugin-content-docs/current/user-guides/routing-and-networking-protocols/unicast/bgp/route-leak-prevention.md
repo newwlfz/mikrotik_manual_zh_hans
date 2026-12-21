@@ -9,7 +9,7 @@ tags:
   - 'rfc-9234'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -200,7 +200,7 @@ DAb 192.0.2.0/24  10.0.12.2  main                 20
     remote.address=10.0.41.1 local.role=ebgp-rs templates=rs-clients
 ```
 
-A client (AS 64601):
+客户端（AS 64601）：
 
 ```ros
 /ip/address/add address=10.0.12.2/30 interface=ether2

@@ -9,7 +9,7 @@ tags:
   - 'boot-priority'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/x86-installation
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -66,7 +66,7 @@ Press ENTER to reboot
 
 1. 连接 USB 驱动器并找到其设备名称，例如 Linux 上的 `/dev/sdb` 或 macOS 上的 `/dev/disk4`。
 
-   On macOS:
+   在 macOS 上：
 
    ```bash
    diskutil list
@@ -86,7 +86,7 @@ Press ENTER to reboot
    sudo dd if=mikrotik-<version>.iso of=/dev/sdb bs=1M status=progress
    ```
 
-   On macOS:
+   在 macOS 上：
 
    ```bash
    sudo dd if=mikrotik-<version>.iso of=/dev/disk4 bs=1m status=progress

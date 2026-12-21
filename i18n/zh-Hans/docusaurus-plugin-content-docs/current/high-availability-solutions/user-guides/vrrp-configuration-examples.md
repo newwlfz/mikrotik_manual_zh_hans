@@ -7,7 +7,7 @@ tags:
   - 'vrrp'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:16:23.503Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -48,7 +48,7 @@ graph LR
 
 ### 检查结果 {#check-the-result}
 
-On R1:
+在 R1 上：
 
 ```ros
 /interface/vrrp/print detail
@@ -60,7 +60,7 @@ Flags: R - RUNNING; M - MASTER
      sync-connection-tracking=no connection-tracking-mode=passive-active
 ```
 
-On R2:
+在 R2 上：
 
 ```ros
 /interface/vrrp/print detail
@@ -76,7 +76,7 @@ Flags: B - BACKUP
 
 要测试故障切换，请在 R1 上禁用 VRRP 接口（`/interface/vrrp/disable [find name=vrrp1]`），或断开其所在接口。被禁用的 master 会发送优先级为 0 的通告，因此 R2 会立即接管；而在接口断开后，R2 会在 master-down 定时器到期时成为 master：
 
-On R2:
+在 R2 上：
 
 ```ros
 /interface/vrrp/print
@@ -121,7 +121,7 @@ Columns: NAME, INTERFACE, MAC-ADDRESS, VRID, PRIORITY, INTERVAL, VERSION,
 
 ### 检查结果 {#check-the-result-1}
 
-On R1:
+在 R1 上：
 
 ```ros
 /interface/vrrp/print
@@ -133,7 +133,7 @@ Columns: NAME, INTERFACE, MAC-ADDRESS, VRID, PRIORITY, INTERVAL, VERSION,
 1  B vrrp2  ether5     00:00:5E:00:01:4D    77       100  1s  3  ipv4  no
 ```
 
-On R2:
+在 R2 上：
 
 ```ros
 /interface/vrrp/print
@@ -159,7 +159,7 @@ Columns: NAME, INTERFACE, MAC-ADDRESS, VRID, PRIORITY, INTERVAL, VERSION,
 
 完成基本设置后，R1 以 master 身份启动，R2 为 backup。禁用 R1 上的 VRRP 接口（`/interface/vrrp/disable [find name=vrrp1]`），R2 将成为 master。再次启用该接口（`/interface/vrrp/enable [find name=vrrp1]`），R1 会回到 backup 身份，而即使 R1 的优先级更高，R2 仍保持 master 角色：
 
-On R1:
+在 R1 上：
 
 ```ros
 /interface/vrrp/print
@@ -170,7 +170,7 @@ Columns: NAME, INTERFACE, MAC-ADDRESS, VRID, PRIORITY, INTERVAL, VERSION,
 0 B vrrp1  ether5     00:00:5E:00:01:31    49       254  1s  3  ipv4  no
 ```
 
-On R2:
+在 R2 上：
 
 ```ros
 /interface/vrrp/print

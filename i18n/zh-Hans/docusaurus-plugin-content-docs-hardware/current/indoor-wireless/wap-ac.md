@@ -3,7 +3,7 @@ title: "wAP ac"
 slug: /wap-ac
 source: https://manual.mikrotik.com/hardware/wap-ac
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -110,7 +110,7 @@ wAP ac 是一款小型双频防风雨无线接入点，可安装在立杆、墙�
 
 ![wAP ac with a red arrow showing the bottom lid sliding off the case](/img/23a475b4789e443e.webp)
 
-- Reassemble.
+请提供需要翻译的英文原文；当前消息中没有包含待翻译的文档内容。
 
 ## 供电 {#powering}
 

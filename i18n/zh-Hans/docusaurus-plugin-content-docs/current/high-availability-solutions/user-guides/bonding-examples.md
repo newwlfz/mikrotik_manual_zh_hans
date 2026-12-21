@@ -8,7 +8,7 @@ tags:
   - 'eoip'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/bonding-examples
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:16:23.503Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -42,7 +42,7 @@ graph LR
     tunnel-id=2
 ```
 
-On R2:
+在 R2 上：
 
 ```ros
 /interface/eoip/add name=eoip-tunnel1 remote-address=10.0.1.2 \
@@ -59,7 +59,7 @@ On R2:
 /ip/address/add address=192.168.0.1/24 interface=bond1
 ```
 
-On R2:
+在 R2 上：
 
 ```ros
 /interface/bonding/add name=bond1 mode=balance-rr \
@@ -76,7 +76,7 @@ On R2:
     arp-ip-targets=192.168.0.2
 ```
 
-On R2:
+在 R2 上：
 
 ```ros
 /interface/bonding/set [find name=bond1] link-monitoring=arp \

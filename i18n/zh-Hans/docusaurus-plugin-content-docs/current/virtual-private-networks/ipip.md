@@ -8,7 +8,7 @@ tags:
   - 'tunnel'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipip
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -45,7 +45,7 @@ RouterOS 不会协商隧道：必须配置两端，每台路由器的 `local-add
 
 在使用默认防火墙的路由器上，需先允许来自对端的协议 4，隧道才能建立（请参阅下文的防火墙部分）。
 
-On R1:
+在 R1 上：
 
 ```ros
 /interface/ipip/add name=ipip1 local-address=192.0.2.1 \
@@ -54,7 +54,7 @@ On R1:
 /ip/route/add dst-address=192.168.20.0/24 gateway=10.10.10.2
 ```
 
-On R2:
+在 R2 上：
 
 ```ros
 /interface/ipip/add name=ipip1 local-address=192.0.2.2 \
@@ -178,7 +178,7 @@ IPsec 会为外层数据包增加自身的开销，因此 `actual-mtu` 会变小
 
 `/interface/ipipv6` 通过 IPv6 路径承载 IPv4，例如跨越仅提供 IPv6 的运营商建立 IPv4 站点到站点链路。请使用两个端点的 IPv6 地址；内部配置为 IPv4。本示例将端点置于具有全局地址的直接链路上；实际使用时请使用运营商分配的地址。
 
-On R1:
+在 R1 上：
 
 ```ros
 /interface/ipipv6/add name=ipipv6-1 local-address=2001:db8:0:5::1 \

@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 CAKE（Common Applications Kept Enhanced）是一种具有整形能力的队列规则，结合了 COBALT 主动队列管理、缺额模式整形器、DRR++ 流隔离、简化的 DiffServ 处理和链路层开销补偿。
@@ -23,7 +23,7 @@ CAKE 旨在保持公平性，并通过实用的默认设置和极少调优来减
 
 在共享瓶颈链路中使用 CAKE，当批量传输导致延迟增加，或单个主机占用大部分可用带宽时。典型应用包括多个客户端共享 Internet 连接、低速上行链路或非对称连接。
 
-CAKE can:
+CAKE 可以：
 
 - 在链路繁忙时保持低延迟。
 - 在主机之间以及各主机的独立连接之间共享容量。

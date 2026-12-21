@@ -2,9 +2,9 @@
 title: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 ---
@@ -395,10 +395,10 @@ $messageS
 
 2) 手动运行脚本或将调度器应用到脚本后，电子邮件通知应能发送成功，如下所示：
 
-     Script **(a)**:
+     脚本 **(a)**：
 
 ![](/img/50b59795a8f27586.webp)
 
-     Script **(b)**:
+     脚本 **(b)**：
 
 ![](/img/9e3705cb3b496f35.webp)

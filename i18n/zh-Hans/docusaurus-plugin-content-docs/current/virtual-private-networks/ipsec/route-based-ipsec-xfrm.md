@@ -9,7 +9,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -136,7 +136,7 @@ Flags: A - ACTIVE
 
 OSPF 可以在 XFRM 接口上运行，其路由会替代第一个示例中的静态路由。此时策略也必须匹配 OSPF 数据包，包括组播 hello 数据包，因此请将 LAN 到 LAN 的策略替换为针对 XFRM 组中所有地址的策略。该策略仅适用于被路由到该接口的流量。
 
-On R1:
+在 R1 上：
 
 ```ros
 /ip/route/remove [find gateway=xfrm1]

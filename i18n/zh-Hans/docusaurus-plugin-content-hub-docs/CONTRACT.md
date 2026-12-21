@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-21T03:12:38.958Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -320,7 +320,7 @@ node tools/ci/release-gate.mjs --json           # only release=pass counts as de
 | 3 | `available` 切换 | 编辑 hub 的 `locales.json`：`ru-RU.available: false → true`（发布前保持 `false`；字段缺失等同于 `true`，因此“计划中”必须显式写为 `false`）。将该切换视为全局事件 | `npm run locales:check`；`npm run content:publish:dry` |
 | 4 | fan-out（分发：推送内容 + 注册表） | 使用令牌时：`node tools/content/publish.mjs --only=ru-RU`（若为全局更改，省略 `--only` 并推送全部内容）；无令牌预演：`node tools/content/publish.mjs --only=ru-RU --local`。按照 FANOUT.md §3 向**所有**仓库（包括 hub）分发 `content-fanout`，并将 `locales.json` 包含在 `changed` 中 | `node tools/content/fanout-check.mjs --check`（identity/presence 应已消除；重建前 build meta 出现 FAIL 属于预期情况） |
 | 5 | push hub changes | manually `git push` the hub's registry/structure/content commits; confirm the `publish-content` job completed; the schedule (`sync.yml`, 03:00 UTC) is the backstop | Actions log + the `需重建` list from `node tools/content/fanout-check.mjs --json` |
-| 6 | 翻译轮次 | 反复运行新仓库 `pages.yml` 的 `schedule`（参照 zh-Hant 的 `17 */2 * * *`）或 `workflow_dispatch`（`budget-minutes=90`，调试时用 `max-blocks`）；每批提交 `i18n/`、`work/translate/`、`state/`，并带 `[skip ci]` | `node tools/translate/index.mjs pending --json` → `pending=0`；`npm run translate:verify` → 退出码 0；`node tools/verify/checkpoint.mjs`（存在时）→ 退出码 0 |
+| 6 | 翻译轮次 | 反复运行新仓库 `pages.yml` 的 `schedule`（参照 zh-Hant 的 `17 */2 * * *`）或 `workflow_dispatch`（`budget-minutes=90`，调试时使用 `max-blocks`）；每批提交 `i18n/`、`work/translate/`、`state/`，并带 `[skip ci]` | `node tools/translate/index.mjs pending --json` → `pending=0`；`npm run translate:verify` → 退出码 0；`node tools/verify/checkpoint.mjs`（存在时）→ 退出码 0 |
 | 7 | 发布门禁 | 翻译完成后进行本地验收，或等待 CI 门禁 | `node tools/ci/release-gate.mjs --json` → `release=pass` / 退出码 0；`untranslatedBlocks=0` |
 | 8 | 构建 + 部署 | `npm run build` → `npm run verify:deploy` → `deploy` 任务（仅在构建成功时部署）；重建后，由注册表派生的 `availableLocales` 写入构建元数据 | `node tools/content/fanout-check.mjs --check`（全部通过，`需重建 (0)`）；线上站点的下拉菜单 / hreflang 包含新语言 |
 

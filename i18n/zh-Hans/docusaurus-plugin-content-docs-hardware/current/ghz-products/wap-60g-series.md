@@ -3,7 +3,7 @@ title: "wAP 60G 系列"
 slug: /wap-60g-series
 source: https://manual.mikrotik.com/hardware/wap-60g-series
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "wAP 60G 系列"
@@ -127,7 +127,7 @@ wAP60G 设备工作在 60GHz 无线频谱，工作温度为 -40°C 至 +70°C。
 
 ![Bottom lid sliding off the device, arrow shows the removal direction](/img/0430222d528f3356.webp)
 
-- Reassemble.
+- 重新组装。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 

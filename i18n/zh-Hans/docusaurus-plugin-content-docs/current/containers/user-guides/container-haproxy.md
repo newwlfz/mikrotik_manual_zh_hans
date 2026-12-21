@@ -9,7 +9,7 @@ tags:
   - 'https'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-haproxy
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -267,7 +267,7 @@ Certbot 从 `/etc/letsencrypt/cli.ini` 读取其选项。使用该文件中的�
 
    首次运行时，HAProxy 尚未运行，因此 hook 无法访问运行时 API，Certbot 会记录 `Hook 'deploy-hook' reported error code 1`。证书已经在 `certs` 文件夹中，HAProxy 启动时会加载它。
 
-6. Start HAProxy:
+6. 启动 HAProxy：
 
    ```routeros
    /container/start [find where name=haproxy]

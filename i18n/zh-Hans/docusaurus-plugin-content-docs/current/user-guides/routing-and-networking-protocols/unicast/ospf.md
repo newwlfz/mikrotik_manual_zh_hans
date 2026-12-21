@@ -7,7 +7,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -336,7 +336,7 @@ OSPF 选择总开销最低的路径。接口的 [`cost`](/docs/cli-reference/rou
 set [find interfaces=ether3] cost=100
 ```
 
-On R3:
+在 R3 上：
 
 ```ros
 /routing/ospf/interface-template
@@ -358,7 +358,7 @@ OSPF 路由的 metric 位于 `ospf.metric` 字段中：
 set [find interfaces=ether4] auth=sha256 auth-key=Ex4mple-key auth-id=1
 ```
 
-On R2:
+在 R2 上：
 
 ```ros
 /routing/ospf/interface-template
@@ -385,7 +385,7 @@ add chain=input protocol=udp dst-port=3784 action=accept \
     place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
 
-On R3:
+在 R3 上：
 
 ```ros
 /routing/bfd/configuration

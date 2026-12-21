@@ -11,7 +11,7 @@ tags:
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals
 captured_at: '2026-12-18T09:09:40.362Z'
 pagination_prev: null
-translated_at: "2026-12-19T06:16:33.278Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -156,14 +156,14 @@ IPv4 地址有四个字节，分为四个 8 位字段，称为八位组。每个
 
 使用 `/32` 方法时，两台直连的路由器可以使用不相关网段的地址，而无需为链路消耗整个子网。每台路由器在 `network` 中设置对端的地址：
 
-Router 1:
+路由器 1：
 
 ```ros
 /ip/address
 add address=10.1.1.1/32 interface=ether2 network=172.16.1.1
 ```
 
-Router 2:
+路由器 2：
 
 ```ros
 /ip/address
@@ -211,19 +211,19 @@ sequenceDiagram
 
 要在路由器上查看该过程，请通过各自 `ether2` 端口将三台 RouterOS 设备连接到同一以太网，并为每台设备添加一个地址。
 
-**Host A**:
+**Host A**：
 
 ```ros
 /ip/address/add address=192.168.99.1/24 interface=ether2
 ```
 
-**Host B**:
+**Host B**：
 
 ```ros
 /ip/address/add address=192.168.99.2/24 interface=ether2
 ```
 
-**Host C**:
+**Host C**：
 
 ```ros
 /ip/address/add address=192.168.99.3/24 interface=ether2
@@ -276,7 +276,7 @@ Columns: ADDRESS, MAC-ADDRESS, INTERFACE, VRF, STATUS
 - **enabled**：路由器自动解析地址，并向 ARP 表添加动态条目。这是默认设置。
 - **disabled**：路由器不发送 ARP 请求，也不响应其他主机的请求。此时双方都需要静态 ARP 条目，否则无法互相通信。例如，**Host A** 上禁用 ARP 且仅能访问 **Host C** 时：
 
-  Host A:
+  主机 A：
 
   ```ros
   /interface/ethernet/set ether2 arp=disabled
@@ -284,7 +284,7 @@ Columns: ADDRESS, MAC-ADDRESS, INTERFACE, VRF, STATUS
       interface=ether2
   ```
 
-  Host C:
+  主机 C：
 
   ```ros
   /ip/arp/add mac-address=2E:F6:6D:87:B6:4C address=192.168.99.1 \

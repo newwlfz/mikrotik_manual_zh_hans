@@ -3,7 +3,7 @@ title: "wAP LR2 kit"
 slug: /wap-lr2-kit
 source: https://manual.mikrotik.com/hardware/wap-lr2-kit
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -143,7 +143,7 @@ wAP 是一款小巧的防风雨设备，内置 LR2 卡。
 
 ![wAP LR2 kit with the bottom lid sliding off, arrow showing direction](/img/be3a042d3ac48e4c.webp)
 
-- Reassemble.
+请提供需要翻译的原文内容。
 
 ## 配置 {#configuration}
 
