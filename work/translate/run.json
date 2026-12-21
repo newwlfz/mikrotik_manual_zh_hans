@@ -1,23 +1,23 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T04:52:42.457Z",
- "finished_at": "2026-12-21T04:59:42.937Z",
+ "started_at": "2026-12-21T05:01:30.249Z",
+ "finished_at": "2026-12-21T05:09:04.079Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 115,
- "translated_blocks": 98,
+ "translated": 2,
+ "translated_blocks": 2,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 98,
- "tm_reused": 17,
- "pages": 70,
+ "llm_translated": 2,
+ "tm_reused": 0,
+ "pages": 4,
  "block_errors": [
   {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "table-rows-untranslated:1",
+   "reason": "echo",
    "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
   },
   {
@@ -26,13 +26,8 @@
    "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
   },
   {
-   "file": "hardware/routerboard/rbm33g.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- K-25 set."
-  },
-  {
    "file": "hub-docs/CONTRACT.md",
-   "reason": "table-rows-untranslated:1",
+   "reason": "echo",
    "sample": "| # | 步骤 | 命令 / 操作 | 验证命令 | | --- | --- | --- | --- | | 1 | 脚手架搭建 + 注册 | 运行 `npm"
   }
  ],
@@ -155,12 +150,12 @@
   ]
  },
  "pending": {
-  "blocks": 4,
+  "blocks": 3,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 4,
-  "units": 4,
+  "pages": 3,
+  "units": 3,
   "bySection": {
    "docs-7.25": {
     "blocks": 1,
@@ -169,12 +164,6 @@
     "descriptions": 0
    },
    "docs-7.24": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "hardware": {
     "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
@@ -199,14 +188,6 @@
    {
     "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rbm33g.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -257,9 +238,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 124895,
-  "completion": 60855,
-  "calls": 84
+  "prompt": 65395,
+  "completion": 62623,
+  "calls": 18
  },
  "model": "deepseek-v4.1-flash",
  "error": null

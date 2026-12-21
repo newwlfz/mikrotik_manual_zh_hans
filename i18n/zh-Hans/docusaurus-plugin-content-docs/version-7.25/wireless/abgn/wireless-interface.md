@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T05:01:29.044Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -104,7 +104,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **ssid** (*string (0..32 chars)*; Default: **[/system/identity](/docs/system-information-and-utilities/identity) 的值**) | SSID（服务集标识符）是用于标识无线网络的名称。 |
 | **skip-dfs-channels** (*string \| 10min-cac \| all \| disabled*; Default: **disabled**) | 这些值用于跳过所有 DFS 信道，或专门跳过 5600-5650MHz 范围内检测可能需要长达 10min 的 DFS CAC 信道。 |
 | **station-bridge-clone-mac** (*MAC*; Default: ) | 该属性仅在 <em>station-pseudobridge-clone</em> 模式下有效。连接到 AP 时使用该 MAC 地址。如果该值为 <em>00:00:00:00:00:00</em>，station 最初将使用无线接口的 MAC 地址。<br/>一旦需要发送带有另一设备 MAC 地址的数据包，station 将使用该地址重新连接到 AP。 |
-| **station-roaming** (*disabled \| enabled*; Default: **disabled**) | Station Roaming 功能仅适用于 802.11 无线协议，且仅适用于 station 模式。[Station Roaming](/docs/wireless/abgn/wireless-interface#station-roaming) |
+| **station-roaming** (*disabled \| enabled*; Default: **disabled**) | Station 漫游功能仅适用于 802.11 无线协议，且仅在 station 模式下适用。[Station 漫游](/docs/wireless/abgn/wireless-interface#station-roaming) |
 | **supported-rates-a/g** (*list of rates [12Mbps \| 18Mbps \| 24Mbps \| 36Mbps \| 48Mbps \| 54Mbps \| 6Mbps \| 9Mbps]*; Default: **6Mbps; 9Mbps; 12Mbps; 18Mbps; 24Mbps; 36Mbps; 48Mbps; 54Mbps**) | 支持的速率列表，用于除 *2ghz-b* 之外的所有频段。 |
 | **supported-rates-b** (*list of rates [11Mbps \| 1Mbps \| 2Mbps \| 5.5Mbps]*; Default: **1Mbps; 2Mbps; 5.5Mbps; 11Mbps**) | 支持的速率列表，用于 *2ghz-b*、*2ghz-b/g* 和 *2ghz-b/g/n* 频段。两个设备仅使用双方都支持的速率进行通信。该属性仅在 **rate-set** 的值为 *configured* 时生效。 |
 | **tdma-period-size** (*integer [1..10]*; Default: **2**) | 指定 TDMA 周期，单位为毫秒。它可能对较远距离的链路有帮助，可略微提高带宽，但同时也会增加延迟。 |

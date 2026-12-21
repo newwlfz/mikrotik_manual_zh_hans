@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:8",
- "updated_at": "2026-12-21T04:58:45.381Z",
+ "updated_at": "2026-12-21T05:07:58.788Z",
  "entries": {
   "docs-7.24/wireless/abgn/wireless-interface.md:589f877517b7c197": {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
@@ -21,15 +21,6 @@
    "reason": "table-rows-untranslated:1",
    "until": 0
   },
-  "hardware/routerboard/rbm33g.md:466c7c3f80aa7563": {
-   "file": "hardware/routerboard/rbm33g.md",
-   "block_hash": "466c7c3f80aa7563",
-   "failures": 1,
-   "first_failure_at": "2026-12-21T04:58:08.513Z",
-   "last_failure_at": "2026-12-21T04:58:08.513Z",
-   "reason": "model-kept-english-after-retry",
-   "until": 0
-  },
   "hub-docs/CONTRACT.md:636ea00fd2c41cf0": {
    "file": "hub-docs/CONTRACT.md",
    "block_hash": "636ea00fd2c41cf0",
@@ -37,6 +28,33 @@
    "first_failure_at": "2026-12-21T04:58:45.280Z",
    "last_failure_at": "2026-12-21T04:58:45.280Z",
    "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "docs-7.24/wireless/abgn/wireless-interface.md:e1dfb3cb4b1378e1": {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "block_hash": "e1dfb3cb4b1378e1",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T05:04:52.817Z",
+   "last_failure_at": "2026-12-21T05:04:52.817Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs-7.25/wireless/abgn/wireless-interface.md:59422dad8cba388c": {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "block_hash": "59422dad8cba388c",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T05:07:18.299Z",
+   "last_failure_at": "2026-12-21T05:07:18.299Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "hub-docs/CONTRACT.md:1389e9f2aabe6d0e": {
+   "file": "hub-docs/CONTRACT.md",
+   "block_hash": "1389e9f2aabe6d0e",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T05:07:58.687Z",
+   "last_failure_at": "2026-12-21T05:07:58.687Z",
+   "reason": "echo",
    "until": 0
   }
  }

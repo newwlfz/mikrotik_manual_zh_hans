@@ -3,7 +3,7 @@ title: "RBM33G"
 slug: /rbm33g
 source: https://manual.mikrotik.com/hardware/rbm33g
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T05:01:29.044Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -173,7 +173,7 @@ M33 的引脚定义如下：
 
 包装包含随设备附带的以下配件：
 
-- K-25 set.
+- K-25 套装
 
 ## 操作系统支持 {#operating-system-support}
 
