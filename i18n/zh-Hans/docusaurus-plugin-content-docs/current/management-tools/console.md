@@ -345,30 +345,30 @@ RouterOS 控制台内置内部聊天系统，可用于远程位置的管理员�
 
 | 按键 | 说明 |
 | :-- | :-- |
-| <kbd>F1\</kbd\> | 显示上下文相关帮助 |
-| <kbd>F3\</kbd\> or <kbd>Control\</kbd\>+<kbd>R\</kbd\> | 搜索命令历史记录 |
-| <kbd>F4\</kbd\> or <kbd>Control\</kbd\>+<kbd>X\</kbd\> | 切换安全模式 |
-| <kbd>F5\</kbd\> or <kbd>Control\</kbd\>+<kbd>L\</kbd\> | 重置终端并重绘屏幕 |
-| <kbd>F7\</kbd\> | 切换热锁模式 |
-| <kbd>F8\</kbd\> | 打印完整的多行输入 |
-| <kbd>Tab\</kbd\> | 执行行补全。再次按下时，显示可能的补全项。 |
-| <kbd>Control\</kbd\>+<kbd>C\</kbd\> | 中断当前操作 |
-| <kbd>Control\</kbd\>+<kbd>D\</kbd\> | 终止会话（在空提示符下） |
-| <kbd>Control\</kbd\>+<kbd>K\</kbd\> | 删除到行尾 |
-| <kbd>Control\</kbd\>+<kbd>U\</kbd\> | 删除到行首 |
-| <kbd>Control\</kbd\>+<kbd>T\</kbd\> | 切换到后台任务 |
-| <kbd>Control\</kbd\>+<kbd>\\</kbd> | 在光标处拆分行。在光标位置插入换行符。 |
-| <kbd>Control\</kbd\>+<kbd>B\</kbd\> or <kbd>←\</kbd\> | 光标向后移动一个字符 |
-| <kbd>Control\</kbd\>+<kbd>F\</kbd\> or <kbd>→\</kbd\> | 光标向前移动一个字符 |
-| <kbd>Control\</kbd\>+<kbd>P\</kbd\> or <kbd>↑\</kbd\> | 转到上一行。如果这是输入的第一行，则从历史记录中调出上一条输入。 |
-| <kbd>Control\</kbd\>+<kbd>N\</kbd\> or <kbd>↓\</kbd\> | 转到下一行。如果这是输入的最后一行，则从历史记录中调出下一条输入。 |
-| <kbd>Control\</kbd\>+<kbd>A\</kbd\> or <kbd>Home\</kbd\> | 将光标移到行首。如果光标已在行首，则转到当前输入第一行的开头。 |
-| <kbd>Control\</kbd\>+<kbd>E\</kbd\> or <kbd>End\</kbd\> | 将光标移到行尾。如果光标已在行尾，则将其移到当前输入最后一行的末尾。 |
-| <kbd>Delete\</kbd\> | 删除光标处的字符 |
-| <kbd>Control\</kbd\>+<kbd>H\</kbd\> or <kbd>Backspace\</kbd\> | 删除光标前的字符并将光标后退一个位置 |
-| <kbd>#\</kbd\> | 向内部聊天系统发送消息 |
+| <kbd>F1</kbd> | 显示上下文相关帮助 |
+| <kbd>F3</kbd> or <kbd>Control</kbd>+<kbd>R</kbd> | 搜索命令历史记录 |
+| <kbd>F4</kbd> or <kbd>Control</kbd>+<kbd>X</kbd> | 切换安全模式 |
+| <kbd>F5</kbd> or <kbd>Control</kbd>+<kbd>L</kbd> | 重置终端并重绘屏幕 |
+| <kbd>F7</kbd> | 切换热锁模式 |
+| <kbd>F8</kbd> | 打印完整的多行输入 |
+| <kbd>Tab</kbd> | 执行行补全。再次按下时，显示可能的补全项。 |
+| <kbd>Control</kbd>+<kbd>C</kbd> | 中断当前操作 |
+| <kbd>Control</kbd>+<kbd>D</kbd> | 终止会话（在空提示符下） |
+| <kbd>Control</kbd>+<kbd>K</kbd> | 删除到行尾 |
+| <kbd>Control</kbd>+<kbd>U</kbd> | 删除到行首 |
+| <kbd>Control</kbd>+<kbd>T</kbd> | 切换到后台任务 |
+| <kbd>Control</kbd>+<kbd>\\</kbd> | 在光标处拆分行。在光标位置插入换行符。 |
+| <kbd>Control</kbd>+<kbd>B</kbd> or <kbd>←</kbd> | 光标向后移动一个字符 |
+| <kbd>Control</kbd>+<kbd>F</kbd> or <kbd>→</kbd> | 光标向前移动一个字符 |
+| <kbd>Control</kbd>+<kbd>P</kbd> or <kbd>↑</kbd> | 转到上一行。如果这是输入的第一行，则从历史记录中调出上一条输入。 |
+| <kbd>Control</kbd>+<kbd>N</kbd> or <kbd>↓</kbd> | 转到下一行。如果这是输入的最后一行，则从历史记录中调出下一条输入。 |
+| <kbd>Control</kbd>+<kbd>A</kbd> or <kbd>Home</kbd> | 将光标移到行首。如果光标已在行首，则转到当前输入第一行的开头。 |
+| <kbd>Control</kbd>+<kbd>E</kbd> or <kbd>End</kbd> | 将光标移到行尾。如果光标已在行尾，则将其移到当前输入最后一行的末尾。 |
+| <kbd>Delete</kbd> | 删除光标处的字符 |
+| <kbd>Control</kbd>+<kbd>H</kbd> or <kbd>Backspace</kbd> | 删除光标前的字符并将光标后退一个位置 |
+| <kbd>#</kbd> | 向内部聊天系统发送消息 |
 | **/** | 上移到基础层级 |
 | **..** | 上移一级 |
-| **/command** | 在基础层级使用命令 |</kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd></kbd>
+| **/command** | 在基础层级使用命令 |
 
 <kbd>Up</kbd>, <kbd>Down</kbd> and split keys leave the cursor at the end of the line.
