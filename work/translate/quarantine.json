@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:9",
- "updated_at": "2026-12-21T11:17:30.667Z",
+ "updated_at": "2026-12-21T11:26:00.872Z",
  "entries": {
   "docs-7.24/cli-reference/iot/mqtt/brokers.md:6f87a1e53be2409c": {
    "file": "docs-7.24/cli-reference/iot/mqtt/brokers.md",
@@ -1014,10 +1014,64 @@
   "hub-docs/FANOUT.md:f82af0af168c100f": {
    "file": "hub-docs/FANOUT.md",
    "block_hash": "f82af0af168c100f",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-21T11:17:30.575Z",
-   "last_failure_at": "2026-12-21T11:17:30.575Z",
+   "last_failure_at": "2026-12-21T11:26:00.752Z",
    "reason": "not_translated",
+   "until": 0
+  },
+  "docs-7.24/bridging-and-switching.md:8854aabb1748411d": {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "block_hash": "8854aabb1748411d",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T11:23:43.822Z",
+   "last_failure_at": "2026-12-21T11:23:43.822Z",
+   "reason": "not_translated",
+   "until": 0
+  },
+  "docs-7.24/bridging-and-switching.md:d0cde674146aafe4": {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "block_hash": "d0cde674146aafe4",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T11:23:48.690Z",
+   "last_failure_at": "2026-12-21T11:23:48.690Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs/firewall-and-quality-of-service/firewall/raw.md:fa76a76936e3a870": {
+   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
+   "block_hash": "fa76a76936e3a870",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T11:24:47.088Z",
+   "last_failure_at": "2026-12-21T11:24:47.088Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs/bridging-and-switching/switch-chip-features.md:3db6c4d5e476a69c": {
+   "file": "docs/bridging-and-switching/switch-chip-features.md",
+   "block_hash": "3db6c4d5e476a69c",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T11:24:59.214Z",
+   "last_failure_at": "2026-12-21T11:24:59.214Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs/hardware/peripherals.md:a7f38e83d0589bd4": {
+   "file": "docs/hardware/peripherals.md",
+   "block_hash": "a7f38e83d0589bd4",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T11:25:13.986Z",
+   "last_failure_at": "2026-12-21T11:25:13.986Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "hardware/switches/netpower-lite-8p.md:332d9874aaa73b97": {
+   "file": "hardware/switches/netpower-lite-8p.md",
+   "block_hash": "332d9874aaa73b97",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T11:25:47.127Z",
+   "last_failure_at": "2026-12-21T11:25:47.127Z",
+   "reason": "table-rows-untranslated:1",
    "until": 0
   }
  }

@@ -9,7 +9,7 @@ tags:
   - 'usb'
 source: https://manual.mikrotik.com/docs/hardware/peripherals
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T11:13:19.686Z"
+translated_at: "2026-12-21T11:22:13.358Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -48,7 +48,7 @@ RouterOS 支持以下蜂窝调制解调器：
 | BandRich C501 |  |  | v5.25 和 v6.0 |  | USB |
 | Cinterion LTE Modem | 0x1e2d | 0x0061 | v7.14 及更高版本 | LTE 接口，部分设置会被忽略。短信功能不完整。 | MiniPCI-e |
 | D-link DWM-157 | 0x2001 | 0x7d02 | v6.xx | 可用！Data Channel: 2，Info Channel: 3，Modem Init: AT+CFUN=1，vendor-id="0x2001" device-id="0x7d02"。来自调制解调器的部分信息：> H/W Ver.: B1, F/W Ver.: 2.0.1eu, revision: +CGMR: MOLY.WR8.W1231.DC.WG.MP.V3, 2013/04/09 02:08。不同的硬件版本可能无法与 RouterOS 配合工作 | USB |
-| D-link DWM-222 |  |  | 参见备注 <br/> | 存在多个营销名称相同但版本不同的调制解调器：<br/><ul><li>H/W ver: A1 - 从 RoS v6.38 起作为无需配置的 LTE 接口受支持<br/>调制解调器固件版本从“2.1.4EU”开始。</li><li>H/W ver: A3 - 使用调制解调器固件提供的 RNDIS 接口作为无需配置的 LTE 工作（仅 RouterOS v7）</li></ul> | USB |
+| D-link DWM-222 |  |  | 参见备注 <br/> | 存在多个销售名称相同但版本不同的调制解调器：<br/><ul><li>H/W ver: A1 - 从 RoS v6.38 起作为无需配置的 LTE 接口受支持<br/>调制解调器固件版本从“2.1.4EU”开始。</li><li>H/W ver: A3 - 使用调制解调器固件提供的 RNDIS 接口作为无需配置的 LTE 工作（仅 RouterOS v7）</li></ul> | USB |
 | Dell DW5821e |  |  | v7.4beta4 及更高版本 | MBIM 驱动。版本：T77W968.F1.0.0.5.2.VZ.013 044 | M.2 |
 | Dell DW5821e-eSIM | 0x413c | 0x81e0 | 7.11 及更高版本 | MBIM 驱动。固件：T77W968.F1.0.0.5.2.GC.013。新增“at-chat”支持 | M.2 |
 | DELL T99W175 | 0x05c6 | 0x90d5 | 7.16 及更高版本 | MBIM 驱动。固件：T99W175.F0.1.0.0.9.GC.004。新增“at-chat”支持 | M.2 |
@@ -96,7 +96,7 @@ RouterOS 支持以下蜂窝调制解调器：
 | R11e-4G | 0x2cd2 | 0x0003 | v6.42 | LTE 接口。支持多 APN 透传。 | MiniPCI-e |
 | R11e-LTE6 | 0x2cd2 | 0x0004 | v6.39.2 | LTE 接口。支持多 APN 透传。 | MiniPCI-e |
 | R11e-LTE | 0x2cd2 | 0x0001 | v6.39.2 | LTE 接口。支持多 APN 透传。 | MiniPCI-e |
-| Sierra Netgear AirCard 320U |  |  | 6.41 | 用户已使用固件 03.05.23 测试该调制解调器 | USB |
+| Sierra Netgear AirCard 320U |  |  | 6.41 | 有用户已使用固件 03.05.23 测试过该调制解调器 | USB |
 | Sierra wireless MC73xx |  |  | v6.xx(ppp) v7.xx (LTE) | 可用！PPP 接口。从 v7.xx 起，当调制解调器切换为暴露 MBIM 接口时，将支持 LTE 接口。MC7304 已使用固件 SWI9X15C\_05.05.67.00 测试 | MiniPCI-e |
 | Sierra Wireless MC7430 |  |  | v6.xx 及更高版本 | Data channel 2，Info channel 2，Modem init: AT+CGATT=0，拨号命令：AT+CGATT=1;D\*99#，另外需要隔离 3.0 引脚（PINS:23,25,27,31,33） | MiniPCI-e |
 | Sierra Wireless MC74xx |  |  | v7.1 | 为具有 MBIM 接口/USB 组合的调制解调器提供基本功能支持 | mini-PCIe |
@@ -111,8 +111,8 @@ RouterOS 支持以下蜂窝调制解调器：
 | Telit FN980m |  |  | v7.5 | AT#USBCFG=2 | m.2 |
 | Telit LE910 | 0x1bc7 | 0x1201 | v6.xx | ppp 接口 | MiniPCI-e |
 | Telit LE910C1 |  |  | v6.46 | 无法从 RouterOS 配置 | MiniPCI-e |
-| Telit LM940 |  |  | v6.44 | LTE 接口在某些情况下需要隔离 3.0 引脚（PINS:23,25,27,29,31,33） | MiniPCI-e |
-| Telit LM960 |  |  | v6.46 | LTE 接口在某些情况下需要隔离 3.0 引脚（PINS:23,25,27,29,31,33） | MiniPCI-e |
+| Telit LM940 |  |  | v6.44 | LTE 接口在某些情况下需要隔离 3.0 引脚（PINS:23,25,29,31,33） | MiniPCI-e |
+| Telit LM960 |  |  | v6.46 | LTE 接口在某些情况下需要隔离 3.0 引脚（PINS:23,25,29,31,33） | MiniPCI-e |
 | TPS (Turning Point Solution) GCT450 |  |  | v6.48 | 无需配置的 LTE 接口 | MiniPCI-e |
 | Vodafone (Huawei) K4203 |  |  | v7.xx | ROS v6 不支持，但该调制解调器支持 MBIM 驱动，因此在 ROS v7 中可以支持。 | USB |
 | Vodafone K4201-Z |  |  | v6.8 | 部分设置会被忽略。LTE 接口。 | USB |

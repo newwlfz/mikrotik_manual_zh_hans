@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261221T111321Z-7ed20a",
- "started_at": "2026-12-21T11:13:21.948Z",
- "started_ms": 1797851601948,
+ "run_id": "20261221T112215Z-c614eb",
+ "started_at": "2026-12-21T11:22:15.258Z",
+ "started_ms": 1797852135258,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797853401948,
- "deadline": "2026-12-21T11:43:21.948Z",
+ "deadline_ms": 1797853935258,
+ "deadline": "2026-12-21T11:52:15.258Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-21T11:18:11.277Z",
- "stopped_ms": 1797851891277,
- "elapsed_ms": 289329,
- "headroom_ms": 1510671,
+ "finished_at": "2026-12-21T11:26:32.113Z",
+ "stopped_ms": 1797852392113,
+ "elapsed_ms": 256855,
+ "headroom_ms": 1543145,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "FANOUT.md",
-  "page_index": 59
+  "page_index": 58
  },
  "completed": [
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
@@ -27,12 +27,12 @@
   "docs-7.24/hardware/peripherals.md",
   "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
   "docs-7.24/internet-of-things/lora/user-guides.md",
+  "docs-7.24/system-information-and-utilities/device-mode.md",
   "docs-7.24/virtual-private-networks/ipsec.md",
   "docs-7.24/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
   "docs-7.24/wireless/abgn/capsman.md",
   "docs-7.24/authentication-authorization-accounting/certificates.md",
   "docs-7.24/bridging-and-switching/quality-of-service.md",
-  "docs-7.24/system-information-and-utilities/device-mode.md",
   "docs-7.24/bridging-and-switching.md",
   "docs-7.25/bridging-and-switching/quality-of-service.md",
   "docs-7.25/bridging-and-switching/switch-chip-features.md",
@@ -48,8 +48,8 @@
   "docs-7.25/bridging-and-switching.md",
   "docs/authentication-authorization-accounting/user-manager.md",
   "docs/bridging-and-switching.md",
-  "docs/containers/user-guides/container-rke2-kubernetes.md",
   "docs/cli-reference/iot/mqtt/brokers.md",
+  "docs/containers/user-guides/container-rke2-kubernetes.md",
   "docs/getting-started/networking-fundamentals.md",
   "docs/hardware/routerboard.md",
   "docs/internet-of-things/bluetooth.md",
@@ -59,10 +59,9 @@
   "docs/virtual-private-networks/ipsec.md",
   "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
   "docs/authentication-authorization-accounting/certificates.md",
-  "docs/getting-started/installation-and-upgrade/packages.md",
-  "docs/firewall-and-quality-of-service/firewall/raw.md",
-  "docs/bridging-and-switching/quality-of-service.md",
   "docs/developer-guides/scripting/console-inspect.md",
+  "docs/bridging-and-switching/quality-of-service.md",
+  "docs/firewall-and-quality-of-service/firewall/raw.md",
   "docs/bridging-and-switching/switch-chip-features.md",
   "docs/hardware/peripherals.md",
   "hardware/accessories/mqs.md",
@@ -80,7 +79,7 @@
   "hardware/switches/netpower-lite-8p.md",
   "hub-docs/FANOUT.md"
  ],
- "completed_pages": 59,
+ "completed_pages": 58,
  "pending": {
   "blocks": 70,
   "titles": 0,
@@ -589,27 +588,27 @@
   "pageListTruncated": false
  },
  "tm": {
-  "baseline_entries": 55351,
-  "shard_files": 1825,
-  "shard_entries": 56419,
-  "merged_entries": 55359
+  "baseline_entries": 55359,
+  "shard_files": 1826,
+  "shard_entries": 56421,
+  "merged_entries": 55361
  },
  "counts": {
-  "translated": 9,
-  "llm_translated": 9,
+  "translated": 2,
+  "llm_translated": 2,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261221T104531Z-0d209f",
+  "run_id": "20261221T111321Z-7ed20a",
   "locale": "zh-Hans",
-  "started_at": "2026-12-21T10:45:31.809Z",
-  "finished_at": "2026-12-21T10:52:00.681Z",
+  "started_at": "2026-12-21T11:13:21.948Z",
+  "finished_at": "2026-12-21T11:18:11.277Z",
   "stopped": "done",
   "limit": null,
-  "translated": 2,
-  "tm_merged_entries": 55351
+  "translated": 9,
+  "tm_merged_entries": 55359
  }
 }

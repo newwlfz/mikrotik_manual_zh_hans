@@ -1,69 +1,49 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T11:13:21.948Z",
- "finished_at": "2026-12-21T11:19:26.078Z",
+ "started_at": "2026-12-21T11:22:15.258Z",
+ "finished_at": "2026-12-21T11:27:30.366Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 9,
- "translated_blocks": 9,
+ "translated": 2,
+ "translated_blocks": 2,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 9,
+ "llm_translated": 2,
  "tm_reused": 0,
- "pages": 59,
+ "pages": 58,
  "block_errors": [
   {
-   "file": "docs-7.24/system-information-and-utilities/device-mode.md",
-   "reason": "echo",
-   "sample": "| **功能 / 属性** | **Home** | **Basic** | **Advanced** | **ROSE** | | :-- | :-- | :"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | DHCP Snooping¹ | ✓ | | MST"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✗ | | VLAN 过滤 | ✗ |"
-  },
-  {
-   "file": "docs/cli-reference/iot/mqtt/brokers.md",
-   "reason": "structure",
-   "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\">The broker entry has a last will"
-  },
-  {
-   "file": "docs/hardware/routerboard.md",
    "reason": "not_translated",
-   "sample": "- RBcAP-2nD (cAP) - RBcAPGi-5acD2nD (cAP ac) - RBwsAP5Hac2nD (wsAP ac lite) - RB"
+   "sample": "| 功能 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✓ | | DHCP Snooping¹ | ✓ |"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✗ | | VLAN 过滤"
   },
   {
    "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| | Filter | RAW | | :-- | :-- | :-- | | 内置链 | input、forward、output | prerouting"
-  },
-  {
-   "file": "docs/developer-guides/scripting/console-inspect.md",
    "reason": "echo",
-   "sample": "| 类型 | 符号 | 符号类型 | 嵌套 | Nonorm | 文本 | | :-- | :-- | :-- | :-- | :-- | :-- | | sy"
+   "sample": "| | 过滤 | RAW | | :-- | :-- | :-- | | 内置链 | input、forward、output | prerouting、out"
   },
   {
    "file": "docs/bridging-and-switching/switch-chip-features.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 交换芯片 | 端口交换 | 端口镜像 | TX 限制¹ | RX 限制¹ | 主机表 | VLAN 表² | 规则表 | | :-- | :--: | :-"
+   "reason": "echo",
+   "sample": "| 交换芯片 | 端口交换 | 端口镜像 | TX（发送）限制¹ | RX（接收）限制¹ | 主机表 | VLAN 表² | 规则表 | | :-- | :--"
   },
   {
    "file": "docs/hardware/peripherals.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | :"
+   "sample": "| 型号 | vendor-id | device-id | 已测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | "
   },
   {
    "file": "hardware/switches/netpower-lite-8p.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| 待机 | 2 · **Capacity (Ah)** 小时，并保持启用状态，直到被阻止或重置 | 很少循环使用、且必须始终保持满电以备 UPS 应用的铅酸电"
+   "sample": "| 待机 | 2 · **容量 (Ah)** 小时，并保持启用状态，直到被阻止或重置 | 很少循环使用、且必须始终保持满电以备 UPS 应用的铅酸电池。其充电电"
   },
   {
    "file": "hub-docs/FANOUT.md",
@@ -788,9 +768,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 57124,
-  "completion": 22605,
-  "calls": 35
+  "prompt": 28919,
+  "completion": 20033,
+  "calls": 18
  },
  "model": "deepseek-v4.1-flash",
  "error": null

@@ -9,7 +9,7 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T11:13:19.686Z"
+translated_at: "2026-12-21T11:22:13.358Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
