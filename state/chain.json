@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "next_attempt": 1797865566790,
+  "next_attempt": 1797867258908,
   "pending": 1,
   "halted": false,
   "consecutive_429": 0,
-  "consecutive_stalls": 1,
+  "consecutive_stalls": 2,
   "last_dispatch": 0,
-  "updated_at": "2026-12-21T14:56:06.790Z",
+  "updated_at": "2026-12-21T15:24:18.908Z",
   "state_recovered": false,
   "llm_error": null,
   "last_outcome": "no_progress",
@@ -24,14 +24,6 @@
     "timeout_ms": 120000
   },
   "history": [
-    {
-      "at": "2026-12-21T09:07:26.674Z",
-      "pending": 0,
-      "llm_error": null,
-      "next_attempt": 0,
-      "preflight_failure": null,
-      "outcome": "pass"
-    },
     {
       "at": "2026-12-21T09:51:11.305Z",
       "pending": 90,
@@ -181,6 +173,14 @@
       "pending": 1,
       "llm_error": null,
       "next_attempt": 1797865566790,
+      "preflight_failure": null,
+      "outcome": "no_progress"
+    },
+    {
+      "at": "2026-12-21T15:24:18.908Z",
+      "pending": 1,
+      "llm_error": null,
+      "next_attempt": 1797867258908,
       "preflight_failure": null,
       "outcome": "no_progress"
     }
