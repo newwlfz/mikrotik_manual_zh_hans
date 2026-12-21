@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T13:35:09.080Z",
- "finished_at": "2026-12-21T13:39:18.752Z",
+ "started_at": "2026-12-21T14:05:14.464Z",
+ "finished_at": "2026-12-21T14:09:24.948Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -18,7 +18,7 @@
   {
    "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| Dante 优先级 | 用途 | DSCP 标记 | DSCP 数值 | | :-- | :-- | :-- | --: | | 高 | 时间关键型 PTP"
+   "sample": "| Dante 优先级 | 使用场景 | DSCP 标记 | DSCP 数值 | | :-- | :-- | :-- | --: | | 高 | 时间关键型 P"
   },
   {
    "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
@@ -415,8 +415,8 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 5039,
-  "completion": 838,
+  "prompt": 5042,
+  "completion": 1214,
   "calls": 4
  },
  "model": "deepseek-v4.1-flash",
