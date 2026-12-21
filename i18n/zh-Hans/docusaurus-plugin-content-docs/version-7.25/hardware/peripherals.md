@@ -7,7 +7,7 @@ tags:
   - 'usb'
 source: https://manual.mikrotik.com/docs/7.25/hardware/peripherals
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:52:09.035Z"
+translated_at: "2026-12-21T10:01:56.280Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -38,15 +38,15 @@ RouterOS v7 支持以下蜂窝调制解调器：
 
 | 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| Alcatel IK40 |  |  | v6.41RC11 | LTE 接口，调制解调器只能通过其配置网页进行配置。 | USB |
+| Alcatel IK40 |  |  | v6.41RC11 | LTE 接口，只能通过调制解调器自身的配置网页进行配置。 | USB |
 | Alcatel IK41 |  |  | v6.48 | 免配置 LTE 接口 | USB |
 | Android USB 共享网络接口 |  |  | v6.7 | 部分设置会被忽略。 | USB |
-| AnyData ADU-E630WH |  |  | v6 | （又称 “USB Wireless HSDPA/UMTS 2.1GHz GSM/GPRS/EGPRS 900/17000MHz/CDMA 1x EVDO Rev.A”） | USB |
+| AnyData ADU-E630WH |  |  | v6 | （又称“USB Wireless HSDPA/UMTS 2.1GHz GSM/GPRS/EGPRS 900/17000MHz/CDMA 1x EVDO Rev.A”） | USB |
 | Anteniti 3372h-153 |  |  | 7.12 |  | USB |
 | BandRich C501 |  |  | v5.25 和 v6.0 |  | USB |
 | Cinterion LTE Modem | 0x1e2d | 0x0061 | v7.14 及更高版本 | LTE 接口，部分设置会被忽略。不支持完整的短信功能。 | MiniPCI-e |
 | D-link DWM-157 | 0x2001 | 0x7d02 | v6.xx | 可用！数据通道：2，信息通道：3，调制解调器初始化：AT+CFUN=1，vendor-id="0x2001" device-id="0x7d02" 调制解调器的一些信息：> H/W Ver.: B1, F/W Ver.: 2.0.1eu, revision: +CGMR: MOLY.WR8.W1231.DC.WG.MP.V3, 2013/04/09 02:08 不同的硬件版本可能无法与 RouterOS 配合使用 | USB |
-| D-link DWM-222 |  |  | 参见备注 <br/> | 存在多个硬件版本不同但销售名称相同的调制解调器：<br/><ul><li>H/W ver: A1 - 自 RoS v6.38 起作为免配置 LTE 接口受支持<br/>调制解调器固件版本从 “2.1.4EU” 起。</li><li>H/W ver: A3 - 使用调制解调器固件提供的 RNDIS 接口作为免配置 LTE 工作（仅限 RouterOS v7）</li></ul> | USB |
+| D-link DWM-222 |  |  | 参见备注 <br/> | 存在多个硬件版本不同但销售名称相同的调制解调器：<br/><ul><li>H/W ver: A1 - 自 RoS v6.38 起作为免配置 LTE 接口受支持<br/>调制解调器固件版本从 “2.1.4EU” 起。</li><li>H/W ver: A3 - 使用调制解调器固件提供的 RNDIS 接口作为免配置 LTE 接口工作（仅限 RouterOS v7）</li></ul> | USB |
 | Dell DW5821e |  |  | v7.4beta4 及更高版本 | MBIM 驱动。版本：T77W968.F1.0.0.5.2.VZ.013 044 | M.2 |
 | Dell DW5821e-eSIM | 0x413c | 0x81e0 | 7.11 及更高版本 | MBIM 驱动。固件：T77W968.F1.0.0.5.2.GC.013。新增 “at-chat” 支持 | M.2 |
 | DELL T99W175 | 0x05c6 | 0x90d5 | 7.16 及更高版本 | MBIM 驱动。固件：T99W175.F0.1.0.0.9.GC.004。新增 “at-chat” 支持 | M.2 |
@@ -94,13 +94,13 @@ RouterOS v7 支持以下蜂窝调制解调器：
 | R11e-4G | 0x2cd2 | 0x0003 | v6.42 | LTE 接口。支持多个 APN 透传。 | MiniPCI-e |
 | R11e-LTE6 | 0x2cd2 | 0x0004 | v6.39.2 | LTE 接口。支持多个 APN 透传。 | MiniPCI-e |
 | R11e-LTE | 0x2cd2 | 0x0001 | v6.39.2 | LTE 接口。支持多个 APN 透传。 | MiniPCI-e |
-| Sierra Netgear AirCard 320U |  |  | 6.41 | 客户使用固件 03.05.23 测试了该调制解调器 | USB |
+| Sierra Netgear AirCard 320U |  |  | 6.41 | 客户使用固件 03.05.23 对该调制解调器进行了测试 | USB |
 | Sierra wireless MC73xx |  |  | v6.xx(ppp) v7.xx (LTE) | 可用！PPP 接口。从 v7.xx 起，在调制解调器切换为向外提供 MBIM 接口后，将支持 LTE 接口。MC7304 已使用固件 SWI9X15C\_05.05.67.00 测试 | MiniPCI-e |
 | Sierra Wireless MC7430 |  |  | v6.xx 及更高版本 | 数据通道 2，信息通道 2，调制解调器初始化：AT+CGATT=0，拨号命令：AT+CGATT=1;D\*99#，还需要隔离 3.0 引脚（PINS:23,25,27,31,33） | MiniPCI-e |
 | Sierra Wireless MC74xx |  |  | v7.1 | 对具有 MBIM 接口/USB 组合的调制解调器提供基本功能支持 | mini-PCIe |
 | Sierra Wireless MC7455 |  |  | v7.3beta37 | MBIM 模式，并扩展支持以下 USB 组合： <br/><ul><li>1009 - diag,modem,mbim</li><li>100D - diag,nmea,modem,mbim</li></ul> | mini-PCIe |
 | Sierra Wireless MC7710/MC7700/MC7750 |  |  | v5.25、v6.0 和 6.40RC43 | 如果调制解调器使用固件 3.5，应升级到 3.5.23.2 固件版本，以便再次在 RouterOS 中正常工作。 | MiniPCI-e |
-| SIMcom SIM5360 |  |  | v6.xx | 可用！使用 PPP 接口，vendor-id="0x05c6" device-id="0x9000" | MiniPCI-e / USB 配转换器 |
+| SIMcom SIM5360 |  |  | v6.6.x | 可用！使用 PPP 接口，vendor-id="0x05c6" device-id="0x9000" | MiniPCI-e / USB 配转换器 |
 | SIMcom SIM7100 | 0x1e0e | 0x9001 | v6.xx(ppp) v7.xx (LTE) | 可用！PPP 接口。从 v7.xx 起将支持 LTE 接口。 | MiniPCI-e / USB 配转换器 |
 | SIMCom SIM8202G-M.2 |  |  | v7.11 | 支持 MBIM 驱动：AT+CUSBCFG=usbid,1e0e,901e | m.2 |
 | SXT LTE |  |  | v6 | LTE 接口。旧版 SXT LTE | 内置 |

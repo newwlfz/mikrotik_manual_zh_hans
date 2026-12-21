@@ -9,7 +9,7 @@ tags:
   - 'rke2'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-rke2-kubernetes
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:52:09.035Z"
+translated_at: "2026-12-21T10:01:56.280Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

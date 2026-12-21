@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-21T09:52:09.035Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "互通配置文件"
 ---
 
@@ -24,7 +24,7 @@ sidebar_label: "互通配置文件"
 
 为获得更好的无线网络体验，接入点与无线客户端设备之间必须交换网络信息。基本无线信标和探测请求中包含的信息有限。因此，制定了 IEEE 802.11u™-2011（与外部网络互通）标准，规定设备之间应如何交换信息。互通服务可增强网络发现和接入点选择过程。无线客户端设备可以有更多条件来选择要关联的网络。
 
-## Hotspot 2.0
+## 热点 2.0 {#hotspot-20}
 
 Hotspot 2.0 是 Wi-Fi Alliance 的规范。它使连接 Wi-Fi 网络更像连接蜂窝网络。Hotspot 2.0 接入点要求 WPA2 认证。Hotspot 2.0 依赖互通，并添加其自身的属性和流程。
 

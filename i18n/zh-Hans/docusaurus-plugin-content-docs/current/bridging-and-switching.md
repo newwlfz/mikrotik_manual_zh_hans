@@ -7,7 +7,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:52:09.035Z"
+translated_at: "2026-12-21T10:01:56.280Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "桥接与交换"
@@ -584,14 +584,14 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |
-| VLAN Filtering¹ | ✓ |
-| IGMP Snooping² | ✓ |
-| DHCP Snooping² | ✓ |
-| ARP Inspection | ✗ |
-| IP Source Guard | ✗ |
+| VLAN 过滤¹ | ✓ |
+| IGMP 侦听² | ✓ |
+| DHCP 侦听² | ✓ |
+| ARP 检测 | ✗ |
+| IP 源防护 | ✗ |
 | Bonding³ | ✓ |
-| DHCPv6 Snooping | ✗ |
-| RA Guard | ✗ |
+| DHCPv6 侦听 | ✗ |
+| RA 防护 | ✗ |
 | MLAG | ✗ |
 | Horizon | ✗ |
 
@@ -607,7 +607,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |
-| VLAN Filtering¹ | ✓ |
+| VLAN 过滤¹ | ✓ |
 | IGMP Snooping | ✗ |
 | DHCP Snooping | ✗ |
 | ARP Inspection | ✗ |
@@ -645,18 +645,18 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：RB3011、RB1100AHx2、RB850Gx2、cAP ac、wAP ac、Audience、mANTBox、CCR1009。请参阅 [交换机芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✓ |
-| DHCP Snooping¹ | ✓ |
-| ARP Inspection | ✗ |
-| IP Source Guard | ✗ |
+| DHCP 监听¹ | ✓ |
+| ARP 检查 | ✗ |
+| IP 源防护 | ✗ |
 | MSTP | ✗ |
-| VLAN Filtering | ✗ |
-| IGMP Snooping | ✗ |
-| DHCPv6 Snooping | ✗ |
-| RA Guard | ✗ |
-| Bonding | ✗ |
+| VLAN 过滤 | ✗ |
+| IGMP 监听 | ✗ |
+| DHCPv6 监听 | ✗ |
+| RA 防护 | ✗ |
+| 绑定 | ✗ |
 | MLAG | ✗ |
 | Horizon | ✗ |
 

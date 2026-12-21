@@ -7,7 +7,7 @@ tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:52:09.035Z"
+translated_at: "2026-12-21T10:01:56.280Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -188,7 +188,7 @@ Netinstall 和 FlashFig 在配置设备时可以设置 **device-mode**、**prote
 
 共有四种模式可用（`advanced` 为默认模式），每种模式都会禁用一部分功能。没有任何模式会启用全部功能——即使在 `advanced` 模式下，某些功能也必须显式启用。`rose` 与 `advanced` 类似，面向 RDS 及类似设备，适用于大量使用磁盘且出厂即支持 Container 的场景。下表列出各功能所控制的内容。除非显式启用，否则 **traffic-gen**、**container**、**partitions** 和 **routerboard** 在所有模式下均处于禁用状态。
 
-| 功能 / 属性 | 相关操作 / 不可用菜单 | Home | Basic | Advanced | ROSE |
+| 功能 / 属性 | 相关操作 / 不可用的菜单 | Home | Basic | Advanced | ROSE |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | [**带宽测试**](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test) | `/tool/bandwidth-test`, `/tool/bandwidth-server`, `/tool/speed-test` | 否 | 否 | 是 | 是 |
 | [**容器**](/docs/containers) | 所有容器功能。 | 否 | 否 | 否 | 是 |

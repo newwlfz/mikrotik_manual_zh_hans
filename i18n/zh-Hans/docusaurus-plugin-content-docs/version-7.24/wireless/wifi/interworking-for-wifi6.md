@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 translated_at: "2026-12-21T09:52:09.035Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "WiFi6 互通"
 ---
 
@@ -18,7 +18,7 @@ sidebar_label: "WiFi6 互通"
 
 互通指两个或多个事物协同工作。为获得更佳的无线网络体验，接入点与无线客户端设备之间必须交换网络信息。基本无线信标与探测请求中可携带的信息十分有限。为此，制定了 IEEE 802.11u™-2011（与外部网络互通）标准，规定设备之间应如何交换信息。互通服务可增强网络发现与接入点选择过程。无线客户端设备可依据更多条件来选择要关联的网络。
 
-## Hotspot 2.0
+## 热点 2.0 {#hotspot-20}
 
 Hotspot 2.0 是由 Wi-Fi Alliance 制定并拥有的规范，旨在让连接 Wi-Fi 网络时获得更接近蜂窝网络的体验。为提高无线网络安全性，Hotspot 2.0 接入点使用强制性的 WPA2 认证。Hotspot 2.0 依赖互通，并加入了自身的一些属性和流程。
 

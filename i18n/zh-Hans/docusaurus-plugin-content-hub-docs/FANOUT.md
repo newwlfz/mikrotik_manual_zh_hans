@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-21T09:52:09.035Z"
+translated_at: "2026-12-21T10:01:56.280Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -32,10 +32,10 @@ hub（`newwlfz/mikrotik_manual_i18n`）是唯一的可信源。两次事故均�
 
 | Hub 变更 | 必须推送的内容 | 必须重新构建的仓库 | 原因 |
 | --- | --- | --- | --- |
-| `locales.json` 中任何 `available` 状态变化，或地址／标签变更 | 每个非默认语言仓库中的 `locales.json`（外加内容根目录） | **全部**（hub + 每个语言仓库，`pages.yml`） | 每个站点都从自身的注册表派生 `i18n.locales`、语言下拉列表、hreflang 和首次访问重定向 |
+| `locales.json` 中任何 `available` 状态变化，或地址／标签变更 | 每个非默认语言仓库中的 `locales.json`（另加内容根目录） | **全部**（hub + 每个语言仓库，`pages.yml`） | 每个站点都从自身的注册表派生 `i18n.locales`、语言下拉列表、hreflang 和首次访问重定向 |
 | 对 `sidebars-hardware.ts` / `sidebars.ts` / `versions.json` / `versioned_sidebars/` 的结构性变更 | 每个语言仓库中对应的文件 | **全部** | 每个站点构建自己的导航；漏掉一个会导致 12/13 个分类的偏移 |
 | 内容根目录变更，例如 `docs/` | 目标语言仓库中对应的根目录 | 被推送的语言仓库（hub 本身已由其自身的推送触发） | 仅影响该站点的内容 |
-| 注册表／结构与内容同时变更 | 全部 | **全部** | 取并集；多构建一次更稳妥 |
+| 注册表／结构与内容同时变更 | 全部 | **全部** | 两者取并集；多构建一次更稳妥 |
 
 **切勿用“等待语言仓库推送自行触发”代替 dispatch**：当 `publish.mjs` 使用 `CROSS_REPO_TOKEN` 提交时，GitHub 的 `GITHUB_TOKEN` 递归规则意味着该推送不会触发其他工作流（`sync.yml` 同样适用该规则）。推送完成后，必须为每个受影响的仓库显式 dispatch `pages.yml`。
 

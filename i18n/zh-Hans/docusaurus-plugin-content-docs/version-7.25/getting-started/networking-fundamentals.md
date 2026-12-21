@@ -11,7 +11,7 @@ source: https://manual.mikrotik.com/docs/7.25/getting-started/networking-fundame
 captured_at: '2026-12-12T06:33:11.813Z'
 pagination_prev: null
 sidebar_label: "网络基础"
-translated_at: "2026-12-21T09:52:09.035Z"
+translated_at: "2026-12-21T10:01:56.280Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

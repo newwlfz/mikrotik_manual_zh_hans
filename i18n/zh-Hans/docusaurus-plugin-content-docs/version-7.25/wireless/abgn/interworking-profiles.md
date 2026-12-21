@@ -11,14 +11,14 @@ sidebar_label: "互通配置模板"
 translated_at: "2026-12-21T09:52:09.035Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ## Interworking
 
 互通是指两个或多个事物协同工作。为了获得更好的无线网络体验，接入点与无线客户端设备之间必须交换网络信息。基本无线信标和探测请求中可获取的信息有限。为此，制定了 IEEE 802.11u™-2011（与外部网络互通）标准，规定设备之间应如何交换信息。通过互通服务，可以增强网络发现和接入点选择过程。无线客户端设备可以依据更多条件选择要关联的网络。
 
-## Hotspot 2.0
+## 热点 2.0 {#hotspot-20}
 
 Hotspot 2.0 是由 Wi-Fi Alliance 制定并拥有的规范。其设计旨在让连接 Wi-Fi 网络时获得更接近蜂窝网络的体验。为了提高无线网络安全性，Hotspot 2.0 接入点使用强制性的 WPA2 认证。Hotspot 2.0 依赖互通，并增加了自身的一些特性和流程。
 
