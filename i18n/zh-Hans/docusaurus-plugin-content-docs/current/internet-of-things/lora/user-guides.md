@@ -8,7 +8,7 @@ tags:
   - 'iot'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:58:38.568Z"
+translated_at: "2026-12-21T13:09:23.493Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "用户指南"
