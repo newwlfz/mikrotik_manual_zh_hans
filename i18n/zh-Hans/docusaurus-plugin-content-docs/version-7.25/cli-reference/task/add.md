@@ -2,9 +2,9 @@
 title: "add"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/task/add
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T10:09:47.736Z"
+translated_at: "2026-12-22T14:40:43.544Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
 ---
 

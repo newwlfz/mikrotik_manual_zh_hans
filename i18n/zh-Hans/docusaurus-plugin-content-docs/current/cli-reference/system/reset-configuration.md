@@ -4,9 +4,9 @@ sidebar_position: 23
 title: "reset-configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T10:09:47.736Z"
+translated_at: "2026-12-22T14:40:43.544Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
 ---
 
@@ -20,7 +20,7 @@ translation_source: "llm"
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="keep-users" typ="bool">保留用户及其密码。</ArgTableRow>
 <ArgTableRow arg="keep-apps" typ="bool"></ArgTableRow>
-<ArgTableRow arg="no-defaults" typ="bool">Does not apply the default configuration after the reset.</ArgTableRow>
+<ArgTableRow arg="no-defaults" typ="bool">复位后不会应用默认配置。</ArgTableRow>
 <ArgTableRow arg="caps-mode" typ="bool">重置后运行 CAPs 模式脚本（`/system/default-configuration/caps-mode-script`）。</ArgTableRow>
 <ArgTableRow arg="wps-sync-mode" typ="bool" syscap="wpssync"></ArgTableRow>
 <ArgTableRow arg="skip-backup" typ="bool">重置前不保存备份。若不使用该参数，路由器会将配置保存到 `auto-before-reset.backup`。</ArgTableRow>

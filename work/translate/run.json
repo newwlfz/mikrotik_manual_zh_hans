@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "started_at": "2026-12-22T10:09:49.613Z",
- "finished_at": "2026-12-22T10:18:00.842Z",
+ "started_at": "2026-12-22T14:40:46.188Z",
+ "finished_at": "2026-12-22T14:52:26.210Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 7936,
- "translated_blocks": 3,
+ "translated": 7938,
+ "translated_blocks": 5,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 3,
+ "llm_translated": 5,
  "tm_reused": 7933,
  "pages": 360,
  "block_errors": [
@@ -26,11 +26,6 @@
    "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
   },
   {
-   "file": "docs-7.24/cli-reference/app/settings.md",
-   "reason": "length_ratio",
-   "sample": "Manually specifies the bridge interface that represents the local area network"
-  },
-  {
    "file": "docs-7.25/cli-reference/task/add.md",
    "reason": "length_ratio",
    "sample": "command that should be executed in the background"
@@ -42,23 +37,18 @@
   },
   {
    "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "model-kept-english-after-retry",
+   "reason": "structure",
    "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
-  },
-  {
-   "file": "docs/cli-reference/system/reset-configuration.md",
-   "reason": "length_ratio",
-   "sample": "Does not apply the default configuration after the reset."
-  },
-  {
-   "file": "docs/cli-reference/task/add.md",
-   "reason": "length_ratio",
-   "sample": "command that should be executed in the background"
   },
   {
    "file": "docs/cli-reference/interface/ethernet/monitor.md",
    "reason": "length_ratio",
    "sample": "Whether data is transmitted in both directions at the same time."
+  },
+  {
+   "file": "docs/cli-reference/task/add.md",
+   "reason": "length_ratio",
+   "sample": "command that should be executed in the background"
   },
   {
    "file": "docs/cli-reference/interface/ethernet.md",
@@ -124,15 +114,15 @@
   ]
  },
  "pending": {
-  "blocks": 8308,
+  "blocks": 8306,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 360,
-  "units": 8308,
+  "pages": 358,
+  "units": 8306,
   "bySection": {
    "docs": {
-    "blocks": 5111,
+    "blocks": 5110,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -144,7 +134,7 @@
     "descriptions": 0
    },
    "docs-7.24": {
-    "blocks": 761,
+    "blocks": 760,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -1673,14 +1663,6 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/system/reset-configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/system/routerboard/settings.md",
     "blocks": 29,
     "title": false,
@@ -2817,14 +2799,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/app/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/ip/firewall/calea.md",
     "blocks": 59,
     "title": false,
@@ -3068,10 +3042,10 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 38322,
-  "completion": 4015,
-  "calls": 30
+  "prompt": 35782,
+  "completion": 10870,
+  "calls": 28
  },
- "model": "deepseek-v4.1-flash",
+ "model": "subq-savant-1.4-free",
  "error": null
 }
