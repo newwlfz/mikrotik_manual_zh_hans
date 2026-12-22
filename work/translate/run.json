@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-22T04:38:35.695Z",
- "finished_at": "2026-12-22T04:49:02.255Z",
+ "started_at": "2026-12-22T05:08:26.729Z",
+ "finished_at": "2026-12-22T05:17:00.591Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -3008,7 +3008,7 @@
  },
  "tokens": {
   "prompt": 10688,
-  "completion": 3209,
+  "completion": 2273,
   "calls": 8
  },
  "model": "deepseek-v4.1-flash",
