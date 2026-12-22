@@ -1,22 +1,22 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261222T184203Z-764753",
- "started_at": "2026-12-22T18:42:03.188Z",
- "started_ms": 1797964923188,
+ "run_id": "20261222T211232Z-40023a",
+ "started_at": "2026-12-22T21:12:32.503Z",
+ "started_ms": 1797973952503,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797966723188,
- "deadline": "2026-12-22T19:12:03.188Z",
+ "deadline_ms": 1797975752503,
+ "deadline": "2026-12-22T21:42:32.503Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-22T18:50:17.994Z",
- "stopped_ms": 1797965417994,
- "elapsed_ms": 494806,
- "headroom_ms": 1305194,
+ "finished_at": "2026-12-22T21:21:00.214Z",
+ "stopped_ms": 1797974460214,
+ "elapsed_ms": 507711,
+ "headroom_ms": 1292289,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/interface/bridge/port.md",
+  "file_rel": "cli-reference/ip/dhcp-server.md",
   "page_index": 357
  },
  "completed": [
@@ -375,8 +375,8 @@
   "docs/cli-reference/task/add.md",
   "docs/cli-reference/interface/ethernet/monitor.md",
   "docs/cli-reference/interface/ethernet.md",
-  "docs/cli-reference/ip/dhcp-server.md",
-  "docs/cli-reference/interface/bridge/port.md"
+  "docs/cli-reference/interface/bridge/port.md",
+  "docs/cli-reference/ip/dhcp-server.md"
  ],
  "completed_pages": 357,
  "pending": {
@@ -3268,23 +3268,23 @@
  },
  "tm": {
   "baseline_entries": 67678,
-  "shard_files": 1914,
-  "shard_entries": 69885,
-  "merged_entries": 67678
+  "shard_files": 1915,
+  "shard_entries": 69889,
+  "merged_entries": 67679
  },
  "counts": {
-  "translated": 7936,
-  "llm_translated": 3,
+  "translated": 7937,
+  "llm_translated": 4,
   "tm_reused": 7933,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261222T171146Z-47f7dc",
+  "run_id": "20261222T184203Z-764753",
   "locale": "zh-Hans",
-  "started_at": "2026-12-22T17:11:46.351Z",
-  "finished_at": "2026-12-22T17:21:30.791Z",
+  "started_at": "2026-12-22T18:42:03.188Z",
+  "finished_at": "2026-12-22T18:50:17.994Z",
   "stopped": "done",
   "limit": null,
   "translated": 7936,

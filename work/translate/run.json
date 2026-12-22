@@ -1,20 +1,61 @@
 {
  "schema": 1,
- "started_at": "2026-12-22T18:42:03.188Z",
- "finished_at": "2026-12-22T18:51:08.142Z",
+ "started_at": "2026-12-22T21:12:32.503Z",
+ "finished_at": "2026-12-22T21:21:57.237Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 7936,
- "translated_blocks": 3,
+ "translated": 7937,
+ "translated_blocks": 4,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 3,
+ "llm_translated": 4,
  "tm_reused": 7933,
  "pages": 357,
- "block_errors": [],
+ "block_errors": [
+  {
+   "file": "docs-7.24/cli-reference/task/add.md",
+   "reason": "length_ratio",
+   "sample": "command that should be executed in the background"
+  },
+  {
+   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
+  },
+  {
+   "file": "docs-7.25/cli-reference/task/add.md",
+   "reason": "length_ratio",
+   "sample": "command that should be executed in the background"
+  },
+  {
+   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
+  },
+  {
+   "file": "docs/cli-reference/task/add.md",
+   "reason": "length_ratio",
+   "sample": "command that should be executed in the background"
+  },
+  {
+   "file": "docs/cli-reference/interface/ethernet/monitor.md",
+   "reason": "length_ratio",
+   "sample": "Whether data is transmitted in both directions at the same time."
+  },
+  {
+   "file": "docs/cli-reference/interface/ethernet.md",
+   "reason": "length_ratio",
+   "sample": "Total count of transmitted frames that made more than one collision and were the"
+  },
+  {
+   "file": "docs/cli-reference/interface/ethernet.md",
+   "reason": "length_ratio",
+   "sample": "Total count of transmitted frames that were deferred for an excessive period of "
+  }
+ ],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -2983,9 +3024,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 10688,
-  "completion": 12883,
-  "calls": 8
+  "prompt": 30835,
+  "completion": 9263,
+  "calls": 24
  },
  "model": "subq-savant-1.4-free",
  "error": null

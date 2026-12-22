@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/install/chr-installation
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "CHR：安装"
-translated_at: "2026-12-22T15:08:19.071Z"
+translated_at: "2026-12-22T21:12:30.230Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
