@@ -4,18 +4,15 @@ sidebar_position: 1
 title: "esi"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/evpn/esi
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## routing/bgp/evpn/esi
-**条件：** !smips
-**类型：** 目录
+## routing/bgp/evpn/esi 
+**Conditions:** !smips
+**类型：** Directory
 
-已设置 `esi` 的 bonding 接口的以太网段，用于 EVPN 多归属（只读）。请参阅 [EVPN](../../../../user-guides/routing-and-networking-protocols/unicast.md) 页面。
+Ethernet segments of the bonding interfaces that have `esi` set, for EVPN multihoming (read-only). See the [EVPN](/docs/user-guides/routing-and-networking-protocols/unicast) page.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="inactive">The Ethernet segment entry is inactive.</ArgTableRow>

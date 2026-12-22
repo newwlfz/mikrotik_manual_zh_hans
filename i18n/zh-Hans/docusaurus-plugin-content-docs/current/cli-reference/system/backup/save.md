@@ -4,17 +4,14 @@ sidebar_position: 3
 title: "save"
 source: https://manual.mikrotik.com/docs/cli-reference/system/backup/save
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## system/backup/save 
-**类型：** 命令
+**类型：** Command
 
-以二进制[备份文件](../../../getting-started/configuration-management.md)的形式保存整个路由器配置。备份文件会出现在 `/file` 菜单中，可从路由器复制出来。
+Saves the whole router configuration in a binary [backup file](/docs/getting-started/configuration-management). The backup file appears in the `/file` menu and can be copied off the router.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="file">Name of the backup file. The file is saved as `<name>.backup` and appears in the `/file` menu.</ArgTableRow>

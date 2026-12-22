@@ -7,9 +7,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## ipv6/nd 
-**类型：** 目录
+**类型：** Directory
 
-IPv6 邻居发现（ND）协议已配置。
+IPv6 Neighbor Discovery (ND) protocol is configured.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

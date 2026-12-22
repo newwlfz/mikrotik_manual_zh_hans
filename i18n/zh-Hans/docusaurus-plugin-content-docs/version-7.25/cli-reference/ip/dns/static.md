@@ -7,9 +7,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## ip/dns/static 
-**类型：** 目录
+**类型：** Directory
 
-静态 DNS 条目。路由器自行应答对这些名称的查询，无需向上游服务器查询，也将这些条目应用于上游 CNAME 应答的目标。对于已有静态条目的名称，其他记录类型的查询会发送至上游服务器，路由器转发该应答；当上游服务器无此记录时，路由器以 NOERROR 应答且不包含任何记录。每个名称和记录类型仅创建一个匹配条目：当多个条目匹配时，列表顺序不决定由哪个条目应答。示例请参阅 [DNS](../../../network-management/dns.md)。
+Static DNS entries. The router answers queries for these names itself, without asking an upstream server, and applies them also to the targets of CNAME answers from upstream. For a name with a static entry, queries for other record types go to the upstream server, and the router passes the answer on; when the upstream server has no such record, the router answers NOERROR with no records. Create only one entry that matches a given name and record type: when several entries match, the list order does not decide which one answers. For examples, see [DNS](/docs/network-management/dns).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The entry was added by another service, not by a user.</ArgTableRow>
@@ -35,7 +35,7 @@ Type of the entry.
 , ip: ipAddr
 , ipv6: ip6Addr
 , host: string
- }">Where the router forwards queries of a `FWD` entry: an IPv4 or IPv6 address or a DNS name of a server, or the name of a forwarder in [`/ip/dns/forwarders`](./forwarders.md). Without `forward-to`, the query goes to the normal servers (`servers`, `dynamic-servers` or the DoH server), and the name is exempt from adlists. When the server does not answer within `query-total-timeout`, the client gets a SERVFAIL answer.</ArgTableRow>
+ }">Where the router forwards queries of a `FWD` entry: an IPv4 or IPv6 address or a DNS name of a server, or the name of a forwarder in [`/ip/dns/forwarders`](/docs/7.25/cli-reference/ip/dns/forwarders). Without `forward-to`, the query goes to the normal servers (`servers`, `dynamic-servers` or the DoH server), and the name is exempt from adlists. When the server does not answer within `query-total-timeout`, the client gets a SERVFAIL answer.</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { ip: ipAddr
 , ipv6: ip6Addr
  }">IPv4 address of an `A` entry or IPv6 address of an `AAAA` entry. For entries with `name`, the router also answers reverse (PTR) queries for the address.</ArgTableRow>

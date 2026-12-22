@@ -2,6 +2,10 @@
 title: "protocol-based-vlan"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/protocol-based-vlan
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -18,15 +22,15 @@ Protocol Based VLAN 表用于按端口为相关协议数据包分配 VID 和 QoS
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="frame-type" typ="enum (ethernet | rfc-1042 | llc) { ethernet:0, rfc-1042:1, llc:2 }">Encapsulation type of the matching frames.</ArgTableRow>
+<ArgTableRow arg="frame-type" typ="enum (ethernet | rfc-1042 | llc) { ethernet:0, rfc-1042:1, llc:2 }">匹配帧的封装类型。</ArgTableRow>
 <ArgTableRow arg="protocol" typ="alt { protocol: enum ()
 , protocol-number: num [ .. 65535]
- }">Matching protocol for Protocol-based VLAN rule.</ArgTableRow>
-<ArgTableRow arg="ports" typ="multi { array-id }" mandatory="1">Matching switch ports for Protocol-based VLAN rule.</ArgTableRow>
-<ArgTableRow arg="set-service-vid-for" typ="enum (none | untagged-or-priority-tagged | tagged | all) { none:0, untagged-or-priority-tagged:1, tagged:2, all:3 }">Service VLAN ID assignment command for different packet types.</ArgTableRow>
-<ArgTableRow arg="new-service-vid" typ="num">The new service VLAN ID replaces the original service VLAN ID for the specified protocol.</ArgTableRow>
-<ArgTableRow arg="set-customer-vid-for" typ="enum (none | untagged-or-priority-tagged | tagged | all) { none:0, untagged-or-priority-tagged:1, tagged:2, all:3 }">Customer VLAN ID assignment command for different packet types.</ArgTableRow>
-<ArgTableRow arg="new-customer-vid" typ="num">The new customer VLAN ID replaces the original customer VLAN ID for the specified protocol. If set to 4095, then traffic is dropped.</ArgTableRow>
-<ArgTableRow arg="set-qos-for" typ="enum (none | untagged-or-priority-tagged | tagged | all) { none:0, untagged-or-priority-tagged:1, tagged:2, all:3 }">Frame type for which QoS assignment command applies.</ArgTableRow>
-<ArgTableRow arg="qos-group" typ="enum (none) { none:0xffffffff }">Defined QoS group from the QoS group menu.</ArgTableRow>
+ }">Protocol-based VLAN 规则的匹配协议。</ArgTableRow>
+<ArgTableRow arg="ports" typ="multi { array-id }" mandatory="1">Protocol-based VLAN 规则的匹配交换机端口。</ArgTableRow>
+<ArgTableRow arg="set-service-vid-for" typ="enum (none | untagged-or-priority-tagged | tagged | all) { none:0, untagged-or-priority-tagged:1, tagged:2, all:3 }">针对不同数据包类型的 Service VLAN ID 分配命令。</ArgTableRow>
+<ArgTableRow arg="new-service-vid" typ="num">新的服务 VLAN ID 会替换指定协议的原有服务 VLAN ID。</ArgTableRow>
+<ArgTableRow arg="set-customer-vid-for" typ="enum (none | untagged-or-priority-tagged | tagged | all) { none:0, untagged-or-priority-tagged:1, tagged:2, all:3 }">用于不同数据包类型的客户 VLAN ID 分配命令。</ArgTableRow>
+<ArgTableRow arg="new-customer-vid" typ="num">新的客户 VLAN ID 会替换指定协议的原有客户 VLAN ID。如果设置为 4095，则流量将被丢弃。</ArgTableRow>
+<ArgTableRow arg="set-qos-for" typ="enum (none | untagged-or-priority-tagged | tagged | all) { none:0, untagged-or-priority-tagged:1, tagged:2, all:3 }">QoS 分配命令适用的帧类型。</ArgTableRow>
+<ArgTableRow arg="qos-group" typ="enum (none) { none:0xffffffff }">在 QoS group 菜单中定义的 QoS group。</ArgTableRow>
 </ArgTable>

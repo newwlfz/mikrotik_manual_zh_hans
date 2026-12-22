@@ -8,10 +8,10 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## ip/hotspot/ip-binding
-**类型：** 目录
+## ip/hotspot/ip-binding 
+**类型：** Directory
 
-`/ip/hotspot/ip-binding` 菜单用于设置 HotSpot 如何处理单个设备：允许其免登录通过、阻止其访问，或转换其地址。请参阅 [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
+The `/ip/hotspot/ip-binding` menu sets how the HotSpot treats single devices: let them through without login, block them, or translate their address. See the [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The binding is disabled.</ArgTableRow>

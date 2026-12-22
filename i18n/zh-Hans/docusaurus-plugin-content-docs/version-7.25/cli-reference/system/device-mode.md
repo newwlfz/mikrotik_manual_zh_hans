@@ -2,6 +2,10 @@
 title: "device-mode"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/system/device-mode
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -10,28 +14,28 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **类型：** 设置目录
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="mode" typ="enum">Current device mode: basic, home, advanced, or ros.</ArgTableRow>
-<ArgTableRow arg="allowed-versions" typ="string">List of RouterOS versions considered secure. Used to prevent downgrade to vulnerable releases.</ArgTableRow>
-<ArgTableRow arg="flagged" typ="bool">Whether the device is in flagged state. Set to yes when suspicious configuration is detected.</ArgTableRow>
-<ArgTableRow arg="flagging-enabled" typ="bool">Whether configuration analysis for suspicious code is enabled. Default: yes.</ArgTableRow>
-<ArgTableRow arg="scheduler" typ="bool">Whether `/system/scheduler` is allowed.</ArgTableRow>
-<ArgTableRow arg="socks" typ="bool">Whether `/ip/socks` is allowed.</ArgTableRow>
-<ArgTableRow arg="fetch" typ="bool">Whether `/tool/fetch` is allowed.</ArgTableRow>
-<ArgTableRow arg="pptp" typ="bool">Whether PPTP client and server interfaces are allowed.</ArgTableRow>
-<ArgTableRow arg="l2tp" typ="bool">Whether L2TP client and server interfaces are allowed.</ArgTableRow>
-<ArgTableRow arg="bandwidth-test" typ="bool">Whether `/tool/bandwidth-test` and `/tool/bandwidth-server` are allowed.</ArgTableRow>
-<ArgTableRow arg="traffic-gen" typ="bool">Whether `/tool/traffic-generator`, `/tool/flood-ping`, and `/tool/ping-speed` are allowed.</ArgTableRow>
-<ArgTableRow arg="sniffer" typ="bool">Whether `/tool/sniffer` is allowed.</ArgTableRow>
-<ArgTableRow arg="ipsec" typ="bool">Whether `/ip/ipsec` is allowed.</ArgTableRow>
-<ArgTableRow arg="romon" typ="bool">Whether `/tool/romon` is allowed.</ArgTableRow>
-<ArgTableRow arg="proxy" typ="bool">Whether `/ip/proxy` is allowed.</ArgTableRow>
-<ArgTableRow arg="hotspot" typ="bool">Whether `/ip/hotspot` is allowed.</ArgTableRow>
-<ArgTableRow arg="smb" typ="bool">Whether `/ip/smb` is allowed.</ArgTableRow>
-<ArgTableRow arg="email" typ="bool">Whether `/tool/e-mail` is allowed.</ArgTableRow>
-<ArgTableRow arg="zerotier" typ="bool">Whether `/zerotier` is allowed.</ArgTableRow>
-<ArgTableRow arg="container" typ="bool">Whether container functionality is allowed.</ArgTableRow>
-<ArgTableRow arg="install-any-version" typ="bool">Whether downgrading to RouterOS versions outside the allowed-versions list is permitted.</ArgTableRow>
-<ArgTableRow arg="partitions" typ="bool">Whether changing partition count is allowed.</ArgTableRow>
-<ArgTableRow arg="routerboard" typ="bool">Whether `/system/routerboard/settings` (except auto-upgrade) is allowed, and SwOS/RouterOS transition on dual-boot devices.</ArgTableRow>
-<ArgTableRow arg="attempt-count" typ="num">Number of unsuccessful device-mode change attempts.</ArgTableRow>
+<ArgTableRow arg="mode" typ="enum">当前设备模式：basic、home、advanced 或 ros。</ArgTableRow>
+<ArgTableRow arg="allowed-versions" typ="string">被视为安全的 RouterOS 版本列表。用于防止降级到存在漏洞的版本。</ArgTableRow>
+<ArgTableRow arg="flagged" typ="bool">设备是否处于 flagged 状态。检测到可疑配置时设为 yes。</ArgTableRow>
+<ArgTableRow arg="flagging-enabled" typ="bool">是否启用针对可疑代码的配置分析。默认值：yes。</ArgTableRow>
+<ArgTableRow arg="scheduler" typ="bool">是否允许 `/system/scheduler`。</ArgTableRow>
+<ArgTableRow arg="socks" typ="bool">是否允许 `/ip/socks`。</ArgTableRow>
+<ArgTableRow arg="fetch" typ="bool">是否允许 `/tool/fetch`。</ArgTableRow>
+<ArgTableRow arg="pptp" typ="bool">是否允许 PPTP 客户端和服务器接口。</ArgTableRow>
+<ArgTableRow arg="l2tp" typ="bool">是否允许 L2TP 客户端和服务器接口。</ArgTableRow>
+<ArgTableRow arg="bandwidth-test" typ="bool">是否允许 `/tool/bandwidth-test` 和 `/tool/bandwidth-server`。</ArgTableRow>
+<ArgTableRow arg="traffic-gen" typ="bool">是否允许 `/tool/traffic-generator`、`/tool/flood-ping` 和 `/tool/ping-speed`。</ArgTableRow>
+<ArgTableRow arg="sniffer" typ="bool">是否允许 `/tool/sniffer`。</ArgTableRow>
+<ArgTableRow arg="ipsec" typ="bool">是否允许使用 `/ip/ipsec`。</ArgTableRow>
+<ArgTableRow arg="romon" typ="bool">是否允许使用 `/tool/romon`。</ArgTableRow>
+<ArgTableRow arg="proxy" typ="bool">是否允许使用 `/ip/proxy`。</ArgTableRow>
+<ArgTableRow arg="hotspot" typ="bool">是否允许使用 `/ip/hotspot`。</ArgTableRow>
+<ArgTableRow arg="smb" typ="bool">是否允许 `/ip/smb`。</ArgTableRow>
+<ArgTableRow arg="email" typ="bool">是否允许 `/tool/e-mail`。</ArgTableRow>
+<ArgTableRow arg="zerotier" typ="bool">是否允许 `/zerotier`。</ArgTableRow>
+<ArgTableRow arg="container" typ="bool">是否允许 Container 功能。</ArgTableRow>
+<ArgTableRow arg="install-any-version" typ="bool">是否允许降级到 allowed-versions 列表之外的 RouterOS 版本。</ArgTableRow>
+<ArgTableRow arg="partitions" typ="bool">是否允许更改分区数量。</ArgTableRow>
+<ArgTableRow arg="routerboard" typ="bool">是否允许 `/system/routerboard/settings`（auto-upgrade 除外），以及双启动设备上的 SwOS/RouterOS 切换。</ArgTableRow>
+<ArgTableRow arg="attempt-count" typ="num">Device-mode 更改失败的尝试次数。</ArgTableRow>
 </ArgTable>

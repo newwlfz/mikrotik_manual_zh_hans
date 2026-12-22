@@ -8,11 +8,11 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## interface/ethernet/switch/multicast-fdb
+## interface/ethernet/switch/multicast-fdb 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
-CRS125 交换芯片在 MFDB 中最多支持 1024 个条目，用于组播转发。对于每个组播数据包，会在 MFDB 中执行目标 MAC 或目标 IP 查找。MFDB 条目不会自动学习，只能手动配置。
+CRS125 switch-chip supports up to 1024 entries in the MFDB for multicast forwarding. For each multicast packet, destination MAC or destination IP lookup is performed in the MFDB. MFDB entries are not automatically learned and can only be configured.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

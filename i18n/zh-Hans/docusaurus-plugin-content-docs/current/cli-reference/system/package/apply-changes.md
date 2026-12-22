@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,5 +18,5 @@ translation_model: "deepseek-v4.1-flash"
 应用已计划的更改并重启设备。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="ignore-missing" typ="bool" unset="1">Upgrade only the RouterOS main package, omitting packages that are missing or not uploaded.</ArgTableRow>
+<ArgTableRow arg="ignore-missing" typ="bool" unset="1">仅升级 RouterOS 主软件包，跳过缺失或未上传的软件包。</ArgTableRow>
 </ArgTable>

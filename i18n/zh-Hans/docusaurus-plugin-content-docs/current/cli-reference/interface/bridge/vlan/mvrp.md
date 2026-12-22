@@ -4,15 +4,12 @@ sidebar_position: 1
 title: "mvrp"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan/mvrp
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/bridge/vlan/mvrp 
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="bridge" typ="iface_enum">The bridge interface the MVRP attribute belongs to.</ArgTableRow>

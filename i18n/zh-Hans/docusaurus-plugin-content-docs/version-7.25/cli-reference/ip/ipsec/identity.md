@@ -6,10 +6,10 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## ip/ipsec/identity
-**类型：** 目录
+## ip/ipsec/identity 
+**类型：** Directory
 
-identity 是特定于远程对端的配置参数。identity 的主要用途是处理认证并验证对端的完整性。
+Identities are configuration parameters that are specific to the remote peer. The main purpose of identity is to handle authentication and verify the peer's integrity.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">Whether the item was created dynamically.</ArgTableRow>

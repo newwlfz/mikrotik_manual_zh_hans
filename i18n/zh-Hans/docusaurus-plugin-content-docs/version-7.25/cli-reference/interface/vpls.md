@@ -2,6 +2,10 @@
 title: "vpls"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/vpls
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -21,27 +25,27 @@ captured_at: '2026-12-12T06:33:11.813Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Name of the interface.</ArgTableRow>
-<ArgTableRow arg="mtu" typ="num">Layer 3 Maximum Transmission Unit.</ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr">Static MAC address of the interface. Automatically generated when not set.</ArgTableRow>
-<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp)">Address Resolution Protocol.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">接口的名称。</ArgTableRow>
+<ArgTableRow arg="mtu" typ="num">三层最大传输单元。</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">接口的静态 MAC 地址。未设置时自动生成。</ArgTableRow>
+<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp)">地址解析协议。</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
- }">Time until an ARP entry expires. Set to `auto` to use the interface-type default value.</ArgTableRow>
-<ArgTableRow arg="disable-running-check" typ="bool">Specifies whether to detect if an interface is running. If set to `no`, the interface will always have the `running` flag.</ArgTableRow>
-<ArgTableRow arg="peer" typ="address (flags=46v)" mandatory="1">The IP address of the remote peer (RFC 4762 Section 3.1).</ArgTableRow>
-<ArgTableRow arg="vpls-id" typ="address (flags=R)" unset="1">A unique number that identifies the VPLS tunnel. Encoding is a 2byte+4byte or 4byte+2byte number (RFC 4762 Section 3.2).</ArgTableRow>
-<ArgTableRow arg="cisco-static-id" typ="num" unset="1">Cisco-style VPLS tunnel ID (RFC 4447 FEC type 0x80).</ArgTableRow>
-<ArgTableRow arg="pw-type" typ="enum (tagged-ethernet | raw-ethernet | vpls)" unset="1">Pseudowire type (RFC 4447 Section 5.2). By default, `raw-ethernet` is used.</ArgTableRow>
-<ArgTableRow arg="pw-l2mtu" typ="num" unset="1">L2MTU value advertised to a remote peer (RFC 4447 Section 5.2).</ArgTableRow>
-<ArgTableRow arg="pw-control-word" typ="enum (default | enabled | disabled)" unset="1">Enables or disables Control Word usage (RFC 4623 Section 4). Default values for regular and Cisco-style VPLS tunnels differ. Cisco-style by default has Control Word usage disabled. Read more in the [VPLS Control Word](../../user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md) article.</ArgTableRow>
-<ArgTableRow arg="bridge" typ="iface_enum" unset="1">Bridge the VPLS interface belongs to.</ArgTableRow>
-<ArgTableRow arg="bridge-cost" typ="num" unset="1">Cost of the bridge port.</ArgTableRow>
-<ArgTableRow arg="bridge-horizon" typ="num" unset="1">When set to `none`, bridge `horizon` is not used.</ArgTableRow>
-<ArgTableRow arg="bridge-pvid" typ="num" unset="1">Port VLAN ID (pvid) assigned to a dynamically bridged interface. Applies only when bridge `vlan-filtering` is set to `yes`.</ArgTableRow>
+ }">ARP 条目的过期时间。设置为 `auto` 以使用接口类型的默认值。</ArgTableRow>
+<ArgTableRow arg="disable-running-check" typ="bool">指定是否检测接口是否处于运行状态。如果设置为 `no`，接口将始终带有 `running` 标志。</ArgTableRow>
+<ArgTableRow arg="peer" typ="address (flags=46v)" mandatory="1">远程对端的 IP 地址（RFC 4762 第 3.1 节）。</ArgTableRow>
+<ArgTableRow arg="vpls-id" typ="address (flags=R)" unset="1">标识 VPLS 隧道的唯一编号。编码为 2 字节 + 4 字节或 4 字节 + 2 字节的数字（RFC 4762 第 3.2 节）。</ArgTableRow>
+<ArgTableRow arg="cisco-static-id" typ="num" unset="1">Cisco 风格的 VPLS 隧道 ID（RFC 4447 FEC 类型 0x80）。</ArgTableRow>
+<ArgTableRow arg="pw-type" typ="enum (tagged-ethernet | raw-ethernet | vpls)" unset="1">伪线类型（RFC 4447 第 5.2 节）。默认使用 `raw-ethernet`。</ArgTableRow>
+<ArgTableRow arg="pw-l2mtu" typ="num" unset="1">向远端对等体通告的 L2MTU 值（RFC 4447 第 5.2 节）。</ArgTableRow>
+<ArgTableRow arg="pw-control-word" typ="enum (default | enabled | disabled)" unset="1">启用或禁用 Control Word 的使用（RFC 4623 第 4 节）。常规 VPLS 隧道与 Cisco 风格 VPLS 隧道的默认值不同。Cisco 风格默认禁用 Control Word。详情请参阅 [VPLS Control Word](../../user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md) 一文。</ArgTableRow>
+<ArgTableRow arg="bridge" typ="iface_enum" unset="1">VPLS 接口所属的网桥。</ArgTableRow>
+<ArgTableRow arg="bridge-cost" typ="num" unset="1">网桥端口的开销。</ArgTableRow>
+<ArgTableRow arg="bridge-horizon" typ="num" unset="1">设置为 `none` 时，不使用网桥 `horizon`。</ArgTableRow>
+<ArgTableRow arg="bridge-pvid" typ="num" unset="1">分配给动态网桥接口的端口 VLAN ID（pvid）。仅当网桥的 `vlan-filtering` 设置为 `yes` 时生效。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="bgp-vpls" typ="enum">Name of the [BGP VPLS](/docs/7.25/routing/bgp/vpls) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
-<ArgTableRow arg="bgp-vpls-prfx" typ="string">Prefix of the [BGP VPLS](/docs/7.25/routing/bgp/vpls) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
+<ArgTableRow arg="bgp-vpls" typ="enum">用于创建动态 VPLS 接口的 [BGP VPLS](/docs/routing/bgp/vpls) 实例的名称（RFC 4761 第 3.2 节）。</ArgTableRow>
+<ArgTableRow arg="bgp-vpls-prfx" typ="string">用于创建动态 VPLS 接口的 [BGP VPLS](/docs/routing/bgp/vpls) 实例的前缀（RFC 4761 第 3.2 节）。</ArgTableRow>
 </ArgTable>

@@ -4,9 +4,10 @@ sidebar_position: 7
 title: "rule"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/rule
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -22,6 +23,6 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="chain" typ="enum" mandatory="1">Name of the chain the rule belongs to. The rules of a chain run in order. A route that reaches the end of the chain without `accept` is rejected.</ArgTableRow>
-<ArgTableRow arg="rule" typ="remote">The rule in the routing filter syntax, for example `if (dst-len > 24) { reject }`. A rule with a syntax error is not added: the command prints the error.</ArgTableRow>
+<ArgTableRow arg="chain" typ="enum" mandatory="1">规则所属的链的名称。链中的规则按顺序执行。到达链末尾仍未 `accept` 的路由将被拒绝。</ArgTableRow>
+<ArgTableRow arg="rule" typ="remote">路由过滤语法中的规则，例如 `if (dst-len > 24) { reject }`。存在语法错误的规则不会被添加：命令会打印错误。</ArgTableRow>
 </ArgTable>

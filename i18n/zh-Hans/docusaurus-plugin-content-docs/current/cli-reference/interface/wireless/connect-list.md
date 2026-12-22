@@ -4,18 +4,15 @@ sidebar_position: 5
 title: "connect-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/connect-list
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/wireless/connect-list 
 **软件包：** wireless-rep
-**类型：** 目录
+**类型：** Directory
 
-站点选择接入点时检查的规则，以及接入点建立 WDS 链路前检查的规则。参见 [Connect list](../../../wireless/abgn/wireless-interface.md)。
+Rules that a station checks when it chooses an access point, and that an access point checks before it sets up a WDS link. See [Connect list](/docs/wireless/abgn/wireless-interface).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

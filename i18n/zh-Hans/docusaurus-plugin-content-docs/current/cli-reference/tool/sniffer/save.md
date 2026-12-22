@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -16,5 +17,5 @@ translation_model: "deepseek-v4.1-flash"
 将内存中的数据包写入文件。自 RouterOS 7.20 起，该文件始终为 pcapng 格式，即使扩展名为 `.pcap`；其中包含每个数据包的接口名称、方向和纳秒时间戳。参阅 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="file-name" typ="file">Name of the file to write, for example `capture.pcap`.</ArgTableRow>
+<ArgTableRow arg="file-name" typ="file">要写入的文件名，例如 `capture.pcap`。</ArgTableRow>
 </ArgTable>

@@ -7,12 +7,12 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## tool/ping 
-**类型：** 命令
+**类型：** Command
 
-向主机发送 ICMP 回显请求（IPv4）或 ICMPv6 回显请求（IPv6），并显示每次回复的往返时间、TTL 和状态，然后显示摘要。`/ping` 是 `/tool/ping` 的简写形式。使用 `arp-ping` 或 `nd-ping` 时，路由器改为发送 ARP 请求或 IPv6 邻居请求；将 MAC 地址指定为 `address` 时，发送 MAC Ping。在脚本中，该命令返回回复数量。完整文档请参阅 [Ping](../../diagnostics-monitoring-and-troubleshooting/ping.md)。
+Sends ICMP echo requests (IPv4) or ICMPv6 echo requests (IPv6) to a host and shows each reply with its round-trip time, TTL and status, then a summary. `/ping` is the short form of `/tool/ping`. With `arp-ping` or `nd-ping`, the router sends ARP requests or IPv6 Neighbor Solicitations instead; with a MAC address as `address`, it sends MAC pings. In a script, the command returns the number of replies. See [Ping](/docs/diagnostics-monitoring-and-troubleshooting/ping) for the full documentation.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="address" typ="address (flags=46v%Dm)">Host to ping: an IPv4 or IPv6 address, a DNS name, or a MAC address for MAC ping. The router resolves a name with its own DNS settings. An IPv6 link-local address and a MAC address take the interface as a suffix, for example `fe80::1%ether1` or `00:11:22:33:44:55%ether1`; a MAC ping without the suffix goes out of every interface. See [address flags](./ping.md#address-flags).</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46v%Dm)">Host to ping: an IPv4 or IPv6 address, a DNS name, or a MAC address for MAC ping. The router resolves a name with its own DNS settings. An IPv6 link-local address and a MAC address take the interface as a suffix, for example `fe80::1%ether1` or `00:11:22:33:44:55%ether1`; a MAC ping without the suffix goes out of every interface. See [address flags](/docs/7.25/cli-reference/tool/ping#address-flags).</ArgTableRow>
 <ArgTableRow arg="interval" typ="time">Time between two requests, `00:00:00.010..00:00:05` (10 ms to 5 s). A reply that arrives later than the interval counts as a timeout. Default: 1s.</ArgTableRow>
 <ArgTableRow arg="size" typ="num">Size of each request in bytes, as the whole IP packet including the IP header, `28..65535` for IPv4 and `48..65535` for IPv6. `size=1500` is a full-size packet on an Ethernet link. A request larger than the MTU of the outgoing interface is fragmented, unless `do-not-fragment` is set. Default: 56.</ArgTableRow>
 <ArgTableRow arg="ttl" typ="num">TTL of IPv4 requests and hop limit of IPv6 requests, `1..255`. Default: 255 for IPv4, 64 for IPv6.</ArgTableRow>

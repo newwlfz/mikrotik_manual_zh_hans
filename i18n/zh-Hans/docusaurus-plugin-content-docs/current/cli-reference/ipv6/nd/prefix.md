@@ -6,6 +6,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -25,18 +26,18 @@ translation_model: "deepseek-v4.1-flash"
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="prefix" typ="alt { none: enum (none) { none:0 }
 , prefix: ip6Prefix
- }">Prefix used for stateless address autoconfiguration. If the option "none" is selected, RouterOS advertises only options and does not include a specific prefix.</ArgTableRow>
-<ArgTableRow arg="6to4-interface" typ="iface_enum { none:0xffffffff }">If set, RouterOS combines this prefix with the interface IPv4 address to produce a valid 6to4 prefix. RouterOS replaces the first 16 bits with 2002 and the next 32 bits with the interface's configured IPv4 address. It advertises the remaining 80 bits, including the SLA ID, as configured.</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">Interface on which stateless autoconfiguration runs.</ArgTableRow>
-<ArgTableRow arg="on-link" typ="bool">When set, indicates that RouterOS can treat this prefix as on-link. When not set, RA messages do not make any statement about the prefix's on-link or off-link status. The prefix might still be used for address configuration while some addresses in the prefix remain off-link.</ArgTableRow>
-<ArgTableRow arg="autonomous" typ="bool">When set, indicates that RouterOS can use this prefix for autonomous address configuration. Otherwise, RouterOS ignores the prefix information.</ArgTableRow>
-<ArgTableRow arg="dhcp6-pd-preferred" typ="bool">Indicates that clients should use DHCPv6 Prefix Delegation according to [RFC 9762](https://datatracker.ietf.org/doc/rfc9762/).</ArgTableRow>
+ }">用于无状态地址自动配置的前缀。如果选择 “none” 选项，RouterOS 仅通告选项，不包含具体前缀。</ArgTableRow>
+<ArgTableRow arg="6to4-interface" typ="iface_enum { none:0xffffffff }">如果设置该选项，RouterOS 会将此前缀与接口的 IPv4 地址组合，生成有效的 6to4 前缀。RouterOS 将前 16 位替换为 2002，接下来的 32 位替换为接口上配置的 IPv4 地址。其余 80 位（包括 SLA ID）按配置通告。</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">运行无状态自动配置的接口。</ArgTableRow>
+<ArgTableRow arg="on-link" typ="bool">设置后，表示 RouterOS 可将此前缀视为 on-link。未设置时，RA 消息不会对前缀的 on-link 或 off-link 状态作出任何说明。即使该前缀中的某些地址仍为 off-link，该前缀仍可用于地址配置。</ArgTableRow>
+<ArgTableRow arg="autonomous" typ="bool">启用后，表示 RouterOS 可以使用该前缀进行自主地址配置，否则 RouterOS 会忽略该前缀信息。</ArgTableRow>
+<ArgTableRow arg="dhcp6-pd-preferred" typ="bool">表示客户端应按照 [RFC 9762](https://datatracker.ietf.org/doc/rfc9762/) 使用 DHCPv6 Prefix Delegation。</ArgTableRow>
 <ArgTableRow arg="valid-lifetime" typ="alt { special: enum (infinity) { infinity:0xffffffff }
 , value: time
 , ticking: time
- }">Length of time after the packet is sent that an address remains valid. The valid lifetime must be greater than or equal to the preferred lifetime. [`Read more >>`](../../../getting-started/networking-fundamentals/ipv6-neighbor-discovery.md#address-states)</ArgTableRow>
+ }">数据包发送后地址保持有效的时间长度。有效生存期必须大于或等于首选生存期。[`Read more >>`](../../../getting-started/networking-fundamentals/ipv6-neighbor-discovery.md#address-states)</ArgTableRow>
 <ArgTableRow arg="preferred-lifetime" typ="alt { special: enum (infinity) { infinity:0xffffffff }
 , value: time
 , ticking: time
- }">Time after the packet is sent when the generated address becomes deprecated. A deprecated address is used only for existing connections and remains usable until the valid lifetime expires. [`Read more >>`](../../../getting-started/networking-fundamentals/ipv6-neighbor-discovery.md#address-states)</ArgTableRow>
+ }">数据包发送后，生成的地址变为已弃用状态所经过的时间。已弃用地址仅用于现有连接，并在有效生存期到期前保持可用。[`Read more >>`](../../../getting-started/networking-fundamentals/ipv6-neighbor-discovery.md#address-states)</ArgTableRow>
 </ArgTable>

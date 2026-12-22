@@ -6,10 +6,10 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## ip/proxy/access
-**类型：** 目录
+## ip/proxy/access 
+**类型：** Directory
 
-允许、拒绝、重定向或更改代理客户端请求的规则，适用于 HTTP 和 HTTPS（`CONNECT`）请求。代理按从上到下的顺序检查规则，第一条匹配的规则决定处理结果。未匹配任何规则的请求将被允许。未设置匹配条件的规则匹配所有请求。在匹配器值前加上 `!` 前缀可对其取反，例如 `src-address=!192.168.88.0/24`。示例请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
+Rules that allow, deny, redirect or change the requests of proxy clients, HTTP and HTTPS (`CONNECT`) requests alike. The proxy checks the rules from top to bottom, and the first matching rule decides. A request that matches no rule is allowed. A rule without matchers matches every request. Prefix a matcher value with `!` to negate it, for example `src-address=!192.168.88.0/24`. For examples, see [Web Proxy](/docs/network-management/proxy/web-proxy).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled. The rule is not used. New rules are created enabled.</ArgTableRow>

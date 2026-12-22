@@ -3,9 +3,10 @@ sidebar_key: "cli-reference/certificate/crl"
 title: "crl"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/crl
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -20,16 +21,16 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="url" typ="string" mandatory="1">URL of the revocation list.</ArgTableRow>
+<ArgTableRow arg="url" typ="string" mandatory="1">撤销列表的 URL。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="cert" typ="enum (none)">Certificate the list was added from.</ArgTableRow>
+<ArgTableRow arg="cert" typ="enum (none)">添加该列表时所使用的证书。</ArgTableRow>
 <ArgTableRow arg="trust-store" typ="alt { all: enum (all)
 , component: ubit (ipsec, wpa-eap, capsman, fetch, sstp, ovpn, mqtt, email, netwatch, radius, container, userman, lora, wiliot, openflow, tr069, dot1x, dns, www, api, reverse-proxy, logging)
  }"></ArgTableRow>
 <ArgTableRow arg="num" typ="num"></ArgTableRow>
-<ArgTableRow arg="revoked" typ="num">Number of revoked certificates in the list.</ArgTableRow>
+<ArgTableRow arg="revoked" typ="num">列表中已撤销证书的数量。</ArgTableRow>
 <ArgTableRow arg="next-update" typ="date"></ArgTableRow>
 <ArgTableRow arg="last-update" typ="date"></ArgTableRow>
 <ArgTableRow arg="akid" typ="string"></ArgTableRow>

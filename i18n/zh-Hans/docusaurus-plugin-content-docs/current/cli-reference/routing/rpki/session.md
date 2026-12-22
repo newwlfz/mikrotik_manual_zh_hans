@@ -4,17 +4,14 @@ sidebar_position: 3
 title: "session"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rpki/session
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## routing/rpki/session
-**类型：** 目录
+## routing/rpki/session 
+**类型：** Directory
 
-RPKI 组的 RTR 会话状态：每个已启用的 `/routing/rpki` 条目各占一行。请参阅 [RPKI](../../../user-guides/routing-and-networking-protocols/unicast.md)。
+State of the RTR sessions of the RPKI groups: one line for each `/routing/rpki` entry that is enabled. See [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="group" typ="enum">RPKI group of the session.</ArgTableRow>

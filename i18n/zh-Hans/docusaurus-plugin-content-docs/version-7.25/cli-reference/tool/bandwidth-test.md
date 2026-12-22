@@ -7,9 +7,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## tool/bandwidth-test 
-**类型：** 命令
+**类型：** Command
 
-对另一台 RouterOS 设备的带宽测试服务器运行带宽测试（[`/tool/bandwidth-server`](./bandwidth-server.md)），每秒打印一次结果，直到 `duration` 结束或手动停止。该测试在单向或双向发送 TCP 或 UDP 流量；服务器必须已启用，且可通过 TCP 端口 2000 和从其 `allocate-udp-ports-from` 开始的 UDP 端口访问，并必须开启 `bandwidth-test` Device mode（参见 [设备模式](../../system-information-and-utilities/device-mode.md)）。服务器在 [`/tool/bandwidth-server/session`](./bandwidth-server/session.md) 中列出正在运行的测试。如需在一次运行中测量延迟和 TCP 与 UDP 的两个方向，请使用 [`/tool/speed-test`](./speed-test.md)。参见 [带宽测试](../../diagnostics-monitoring-and-troubleshooting/bandwidth-test.md)。
+Runs a bandwidth test against the bandwidth test server of another RouterOS device ([`/tool/bandwidth-server`](/docs/7.25/cli-reference/tool/bandwidth-server)) and prints the results every second until `duration` ends or you stop it. The test sends TCP or UDP traffic in one or both directions; the server must be enabled, reachable on TCP port 2000 and UDP ports from its `allocate-udp-ports-from`, and the `bandwidth-test` device mode must be on (see [Device mode](/docs/system-information-and-utilities/device-mode)). The server lists running tests in [`/tool/bandwidth-server/session`](/docs/7.25/cli-reference/tool/bandwidth-server/session). To measure latency and both directions of TCP and UDP in one run, use [`/tool/speed-test`](/docs/7.25/cli-reference/tool/speed-test). See [Bandwidth test](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="address (flags=46viD)">IPv4 or IPv6 address of the server. A link-local IPv6 address needs the interface, for example `fe80::1%ether1`.</ArgTableRow>

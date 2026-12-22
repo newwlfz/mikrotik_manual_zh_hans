@@ -4,16 +4,13 @@ sidebar_position: 12
 title: "nstreme"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/nstreme
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/wireless/nstreme 
 **软件包：** wireless-rep
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enable-nstreme" typ="bool">Whether to switch the card into the nstreme mode. Default: `no`.</ArgTableRow>

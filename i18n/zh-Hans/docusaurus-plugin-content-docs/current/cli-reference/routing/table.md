@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -22,6 +23,6 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Name of the routing table.</ArgTableRow>
-<ArgTableRow arg="fib" typ="switch" unset="1">Flag indicating whether routes in this table will be installed in the [FIB](../../user-guides/routing-and-networking-protocols/routing-decision.md#forwarding-information-base).</ArgTableRow>
+<ArgTableRow arg="name" typ="string">路由表的名称。</ArgTableRow>
+<ArgTableRow arg="fib" typ="switch" unset="1">指示该表中的路由是否会安装到 [FIB](../../user-guides/routing-and-networking-protocols/routing-decision.md#forwarding-information-base) 中的标志。</ArgTableRow>
 </ArgTable>

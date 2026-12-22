@@ -2,6 +2,10 @@
 title: "lldp"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/neighbor/lldp
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -35,21 +39,21 @@ Columns: INTERFACE, ADDRESS4, ADDRESS6, MAC-ADDRESS, LLDP-CHASSIS-ID, LLDP-PORT-
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="multi { interface: iface_enum
- }">Interface on which the LLDP neighbor was discovered.</ArgTableRow>
+ }">发现 LLDP 邻居的接口。</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { address4: ipAddr
 , address6: ip6Addr
- }">IPv4 or IPv6 address of the LLDP neighbor.</ArgTableRow>
-<ArgTableRow arg="address4" typ="ipAddr">IPv4 address of the LLDP neighbor.</ArgTableRow>
-<ArgTableRow arg="address6" typ="ip6Addr">IPv6 address of the LLDP neighbor.</ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr">MAC address of the LLDP neighbor.</ArgTableRow>
-<ArgTableRow arg="lldp-chassis-id-subtype" typ="enum (chassis-component | interface-alias | port-component | mac-address | network-address | interface-name | local) { chassis-component:1, interface-alias:2, port-component:3, mac-address:4, network-address:5, interface-name:6, local:7 }">Subtype of the LLDP chassis ID.</ArgTableRow>
-<ArgTableRow arg="lldp-chassis-id" typ="string">LLDP chassis ID of the neighbor.</ArgTableRow>
-<ArgTableRow arg="lldp-port-id-subtype" typ="enum (interface-alias | port-component | mac-address | network-address | interface-name | agent-circuit-id | local) { interface-alias:1, port-component:2, mac-address:3, network-address:4, interface-name:5, agent-circuit-id:6, local:7 }">Subtype of the LLDP port ID.</ArgTableRow>
-<ArgTableRow arg="lldp-port-id" typ="string">LLDP port ID of the neighbor.</ArgTableRow>
-<ArgTableRow arg="lldp-port-description" typ="string">LLDP port description of the neighbor.</ArgTableRow>
-<ArgTableRow arg="lldp-system-name" typ="string">LLDP system name of the neighbor (system identity).</ArgTableRow>
-<ArgTableRow arg="lldp-system-description" typ="string">LLDP system description of the neighbor.</ArgTableRow>
-<ArgTableRow arg="lldp-ttl" typ="time">LLDP time-to-live value for the neighbor entry.</ArgTableRow>
-<ArgTableRow arg="lldp-system-caps" typ="ubit (other, repeater, bridge, wlan-ap, router, telephone, docsis-cable-device, station-only)">LLDP system capabilities of the neighbor.</ArgTableRow>
-<ArgTableRow arg="lldp-system-caps-enabled" typ="ubit (other, repeater, bridge, wlan-ap, router, telephone, docsis-cable-device, station-only)">LLDP enabled system capabilities of the neighbor.</ArgTableRow>
+ }">LLDP 邻居的 IPv4 或 IPv6 地址。</ArgTableRow>
+<ArgTableRow arg="address4" typ="ipAddr">LLDP 邻居的 IPv4 地址。</ArgTableRow>
+<ArgTableRow arg="address6" typ="ip6Addr">LLDP 邻居的 IPv6 地址。</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">LLDP 邻居的 MAC 地址。</ArgTableRow>
+<ArgTableRow arg="lldp-chassis-id-subtype" typ="enum (chassis-component | interface-alias | port-component | mac-address | network-address | interface-name | local) { chassis-component:1, interface-alias:2, port-component:3, mac-address:4, network-address:5, interface-name:6, local:7 }">LLDP 机箱 ID 的子类型。</ArgTableRow>
+<ArgTableRow arg="lldp-chassis-id" typ="string">邻居的 LLDP 机箱 ID。</ArgTableRow>
+<ArgTableRow arg="lldp-port-id-subtype" typ="enum (interface-alias | port-component | mac-address | network-address | interface-name | agent-circuit-id | local) { interface-alias:1, port-component:2, mac-address:3, network-address:4, interface-name:5, agent-circuit-id:6, local:7 }">LLDP 端口 ID 的子类型。</ArgTableRow>
+<ArgTableRow arg="lldp-port-id" typ="string">邻居的 LLDP 端口 ID。</ArgTableRow>
+<ArgTableRow arg="lldp-port-description" typ="string">邻居的 LLDP 端口描述。</ArgTableRow>
+<ArgTableRow arg="lldp-system-name" typ="string">邻居的 LLDP 系统名称（系统标识）。</ArgTableRow>
+<ArgTableRow arg="lldp-system-description" typ="string">邻居的 LLDP 系统描述。</ArgTableRow>
+<ArgTableRow arg="lldp-ttl" typ="time">邻居条目的 LLDP time-to-live 值。</ArgTableRow>
+<ArgTableRow arg="lldp-system-caps" typ="ubit (other, repeater, bridge, wlan-ap, router, telephone, docsis-cable-device, station-only)">邻居的 LLDP 系统能力。</ArgTableRow>
+<ArgTableRow arg="lldp-system-caps-enabled" typ="ubit (other, repeater, bridge, wlan-ap, router, telephone, docsis-cable-device, station-only)">邻居已启用的 LLDP 系统能力。</ArgTableRow>
 </ArgTable>

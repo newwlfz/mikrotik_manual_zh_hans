@@ -4,18 +4,15 @@ sidebar_position: 1
 title: "aaa"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/aaa
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## caps-man/aaa 
 **软件包：** wireless-rep
-**类型：** 设置目录
+**类型：** Settings Directory
 
-CAPsMAN 的 RADIUS 设置，用于 MAC 认证和计费。
+RADIUS settings of CAPsMAN for MAC authentication and accounting.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="mac-format" typ="string">How the MAC address of a client is written in the User-Name of MAC authentication and MAC accounting requests. Default: XX:XX:XX:XX:XX:XX.</ArgTableRow>

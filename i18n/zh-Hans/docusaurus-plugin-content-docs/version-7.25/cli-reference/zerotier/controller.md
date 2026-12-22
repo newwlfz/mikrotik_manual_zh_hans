@@ -2,6 +2,10 @@
 title: "controller"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/zerotier/controller
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -13,29 +17,29 @@ captured_at: '2026-12-12T06:33:11.813Z'
 ZeroTier 配置控制器。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>
-<ArgTableRow arg="I" typ="inactive">Whether the controller is inactive.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
+<ArgTableRow arg="I" typ="inactive">控制器是否处于非活动状态。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="disabled" typ="bool">Whether an item is disabled.</ArgTableRow>
-<ArgTableRow arg="instance" typ="enum" mandatory="1">ZeroTier instance name.</ArgTableRow>
-<ArgTableRow arg="name" typ="string" mandatory="1">Short name for this controller.</ArgTableRow>
-<ArgTableRow arg="network" typ="string">16-digit network ID.</ArgTableRow>
-<ArgTableRow arg="private" typ="bool">Enables access control.</ArgTableRow>
-<ArgTableRow arg="broadcast" typ="bool">Allows receiving broadcast (FF:FF:FF:FF:FF:FF) packets.</ArgTableRow>
-<ArgTableRow arg="mtu" typ="num">Network MTU.</ArgTableRow>
-<ArgTableRow arg="multicast-limit" typ="num">Maximum recipients for a multicast packet.</ArgTableRow>
+<ArgTableRow arg="disabled" typ="bool">项目是否已禁用。</ArgTableRow>
+<ArgTableRow arg="instance" typ="enum" mandatory="1">ZeroTier 实例名称。</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">此控制器的短名称。</ArgTableRow>
+<ArgTableRow arg="network" typ="string">16 位网络 ID。</ArgTableRow>
+<ArgTableRow arg="private" typ="bool">启用访问控制。</ArgTableRow>
+<ArgTableRow arg="broadcast" typ="bool">允许接收广播（FF:FF:FF:FF:FF:FF）数据包。</ArgTableRow>
+<ArgTableRow arg="mtu" typ="num">网络 MTU。</ArgTableRow>
+<ArgTableRow arg="multicast-limit" typ="num">组播数据包的最大接收方数量。</ArgTableRow>
 <ArgTableRow arg="ip-range" typ="super { first: address (flags=4)
 , [last] [ -address (flags=4)]
- }">IP range, for example, 172.16.16.1-172.16.16.254.</ArgTableRow>
+ }">IP 范围，例如 172.16.16.1-172.16.16.254。</ArgTableRow>
 <ArgTableRow arg="ip6-range" typ="super { first: address (flags=6)
 , [last] [ -address (flags=6)]
- }">IPv6 range, for example, `fd00:feed:feed:beef::-fd00:feed:feed:beef:ffff:ffff:ffff:ffff`.</ArgTableRow>
-<ArgTableRow arg="ip6-rfc4193" typ="bool">The rfc4193 mode gives every member a /128 on a /88 network.</ArgTableRow>
-<ArgTableRow arg="ip6-6plane" typ="bool">Gives every member a /80 within a /40 network and uses NDP emulation to route all IPs under that /80 to its owner.</ArgTableRow>
+ }">IPv6 范围，例如 `fd00:feed:feed:beef::-fd00:feed:feed:beef:ffff:ffff:ffff:ffff`。</ArgTableRow>
+<ArgTableRow arg="ip6-rfc4193" typ="bool">rfc4193 模式在 /88 网络上为每个成员分配一个 /128。</ArgTableRow>
+<ArgTableRow arg="ip6-6plane" typ="bool">在 /40 网络内为每个成员分配一个 /80，并使用 NDP 仿真，将该 /80 下的所有 IP 路由到其所有者。</ArgTableRow>
 <ArgTableRow arg="routes" typ="object { route: super { dst: address (flags=46/)
 , [gw] [ @address (flags=46)]
  }
- }">Push routes in the following format: `Routes ::= Route[,Routes] Route ::= Dst[@Gw]`.</ArgTableRow>
+ }">使用以下格式推送路由：`Routes ::= Route[,Routes] Route ::= Dst[@Gw]`。</ArgTableRow>
 </ArgTable>

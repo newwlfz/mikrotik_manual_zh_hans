@@ -2,6 +2,10 @@
 title: "monitor"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -47,38 +51,38 @@ captured_at: '2026-12-12T06:33:11.813Z'
 ```
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="error-code" typ="num">Error code when L3HW driver is in a failure state.</ArgTableRow>
-<ArgTableRow arg="state" typ="enum (ok | stopping | starting | fib-failure | net-failure | switch-failure | fasttrack-failure | out-of-memory) { ok:0, stopping:1, starting:2, fib-failure:3, net-failure:4, switch-failure:5, fasttrack-failure:6, out-of-memory:0xFFFFFFF4 }">Current state of the L3HW driver.</ArgTableRow>
-<ArgTableRow arg="ipv4-routes-total" typ="num">The total number of IPv4 routes handled by the switch driver.</ArgTableRow>
-<ArgTableRow arg="ipv4-routes-hw" typ="num">The number of hardware-offloaded IPv4 routes (a.k.a. hardware routes).</ArgTableRow>
-<ArgTableRow arg="ipv4-routes-cpu" typ="num">The number of IPv4 routes redirected to the CPU (a.k.a. software routes).</ArgTableRow>
-<ArgTableRow arg="ipv4-shortest-hw-prefix" typ="num">**Shortest Hardware Prefix (SHWP)** for IPv4. If the entire IPv4 routing table does not fit into the hardware memory, **partial offloading** is applied, where the longest prefixes are hw-offloaded while the shorter ones are redirected to the CPU. This field shows the shortest route prefix (/x) that is offloaded to the hardware memory. All prefixes shorter than this are processed by the CPU. `ipv4-shortest-hw-prefix=0` means the entire IPv4 routing table is offloaded to the hardware memory.</ArgTableRow>
-<ArgTableRow arg="ipv4-hosts" typ="num">The number of hardware-offloaded IPv4 hosts (/32 routes).</ArgTableRow>
-<ArgTableRow arg="ipv6-routes-total" typ="num">The total number of IPv6 routes handled by the switch driver.</ArgTableRow>
-<ArgTableRow arg="ipv6-routes-hw" typ="num">The number of hardware-offloaded IPv6 routes (a.k.a. hardware routes). Shown only when IPv6 hardware routing is enabled (`ipv6-hw=yes`).</ArgTableRow>
-<ArgTableRow arg="ipv6-routes-cpu" typ="num">The number of IPv6 routes redirected to the CPU (a.k.a. software routes). Shown only when IPv6 hardware routing is enabled (`ipv6-hw=yes`).</ArgTableRow>
-<ArgTableRow arg="ipv6-shortest-hw-prefix" typ="num">**Shortest Hardware Prefix (SHWP)** for IPv6. If the entire IPv6 routing table does not fit into the hardware memory, **partial offloading** is applied, where the longest prefixes are hw-offloaded while the shorter ones are redirected to the CPU. This field shows the shortest route prefix (/x) that is offloaded to the hardware memory. All prefixes shorter than this are processed by the CPU. `ipv6-shortest-hw-prefix=0` means the entire IPv6 routing table is offloaded to the hardware memory. Shown only when IPv6 hardware routing is enabled (`ipv6-hw=yes`).</ArgTableRow>
-<ArgTableRow arg="ipv6-hosts" typ="num">The number of hardware-offloaded IPv6 hosts (/128 routes). Shown only when IPv6 hardware routing is enabled (`ipv6-hw=yes`).</ArgTableRow>
-<ArgTableRow arg="route-queue-size" typ="num" syscap="!prestera-cpss">The number of routes in the queue for processing by the switch chip driver. Under normal working conditions, this field is 0, meaning that all routes are processed by the driver.</ArgTableRow>
-<ArgTableRow arg="route-queue-rate" typ="num" syscap="!prestera-cpss">The rate at which routes are added to the queue for processing by the switch driver (growth rate of `route-queue-size` routes per second).</ArgTableRow>
-<ArgTableRow arg="route-process-rate" typ="num" syscap="!prestera-cpss">The rate at which previously queued routes are processed by the switch driver (shrink rate of `route-queue-size` routes per second)..</ArgTableRow>
-<ArgTableRow arg="nexthop-cap" typ="num">The nexthop capacity.</ArgTableRow>
-<ArgTableRow arg="nexthop-usage" typ="num">The number of currently used nexthops.</ArgTableRow>
-<ArgTableRow arg="vxlan-mtu-packet-drop" typ="num" syscap="prestera-bc2">The number of dropped VXLAN packets due to exceeded interface MTU settings.</ArgTableRow>
-<ArgTableRow arg="fasttrack-ipv4-conns" typ="num" syscap="prestera-bc2">The number of hardware-offloaded FastTrack connections. Parammeter appear only when hardware offloading of FastTrack connections is enabled.</ArgTableRow>
-<ArgTableRow arg="fasttrack-queue-size" typ="num" syscap="prestera-bc2">The number of FastTrack connections in the queue for processing by the switch chip driver.</ArgTableRow>
-<ArgTableRow arg="fasttrack-queue-rate" typ="num" syscap="prestera-bc2">The rate at which FastTrack connections are added to the queue for processing by the switch driver (growth rate of `fasttrack-queue-size` connections per second).</ArgTableRow>
-<ArgTableRow arg="fasttrack-process-rate" typ="num" syscap="prestera-bc2">The rate at which previously queued FastTrack connections are processed by the switch driver (shrink rate of `fasttrack-queue-size` connections per second).</ArgTableRow>
-<ArgTableRow arg="fasttrack-hw-min-speed" typ="num" syscap="prestera-bc2">When the hardware memory for storing FastTrack is full, this field shows the minimum speed (in bytes per second) of a hw-offloaded FastTrack connection. Parammeter appear only when hardware offloading of FastTrack connections is enabled.</ArgTableRow>
-<ArgTableRow arg="fasttrack-hw-offloaded" typ="num" syscap="prestera-bc2">The number of FastTrack connections offloaded to the hardware. The counter resets every second.</ArgTableRow>
-<ArgTableRow arg="fasttrack-hw-unloaded" typ="num" syscap="prestera-bc2">The number of FastTrack connections unloaded from the hardware (redirected to software routing). The counter resets every second.</ArgTableRow>
-<ArgTableRow arg="lpm-cap" typ="num" syscap="!prestera-ac3">The size of the LPM hardware table (LPM = Longest Prefix Match). LPM stores route indexes for hardware routing. Not every switch chip model uses LPM. Others use TCAM.</ArgTableRow>
-<ArgTableRow arg="lpm-usage" typ="num" syscap="!prestera-ac3">The number of used LPM blocks.</ArgTableRow>
-<ArgTableRow arg="lpm-bank-cap" typ="num" syscap="!prestera-ac3">LPM memory is organized in banks. This value shows the size of a single bank (in LPM blocks). The bank size depends on the switch chip model. lpm-cap / lpm-bank-cap = the number of banks.</ArgTableRow>
+<ArgTableRow arg="error-code" typ="num">L3HW 驱动处于故障状态时的错误代码。</ArgTableRow>
+<ArgTableRow arg="state" typ="enum (ok | stopping | starting | fib-failure | net-failure | switch-failure | fasttrack-failure | out-of-memory) { ok:0, stopping:1, starting:2, fib-failure:3, net-failure:4, switch-failure:5, fasttrack-failure:6, out-of-memory:0xFFFFFFF4 }">L3HW 驱动的当前状态。</ArgTableRow>
+<ArgTableRow arg="ipv4-routes-total" typ="num">由交换机驱动处理的 IPv4 路由总数。</ArgTableRow>
+<ArgTableRow arg="ipv4-routes-hw" typ="num">硬件卸载的 IPv4 路由数量（又称硬件路由）。</ArgTableRow>
+<ArgTableRow arg="ipv4-routes-cpu" typ="num">重定向到 CPU 的 IPv4 路由数量（也称为软件路由）。</ArgTableRow>
+<ArgTableRow arg="ipv4-shortest-hw-prefix" typ="num">IPv4 的**最短硬件前缀（SHWP）**。如果整个 IPv4 路由表无法装入硬件内存，则采用**部分卸载**：前缀较长的路由被卸载到硬件，而前缀较短的路由被重定向到 CPU。该字段显示卸载到硬件内存的最短路由前缀（/x）。所有比该前缀更短的前缀均由 CPU 处理。`ipv4-shortest-hw-prefix=0` 表示整个 IPv4 路由表均已卸载到硬件内存。</ArgTableRow>
+<ArgTableRow arg="ipv4-hosts" typ="num">硬件卸载的 IPv4 主机（/32 路由）数量。</ArgTableRow>
+<ArgTableRow arg="ipv6-routes-total" typ="num">由交换机驱动程序处理的 IPv6 路由总数。</ArgTableRow>
+<ArgTableRow arg="ipv6-routes-hw" typ="num">硬件卸载的 IPv6 路由数量（也称为硬件路由）。仅在启用 IPv6 硬件路由（`ipv6-hw=yes`）时显示。</ArgTableRow>
+<ArgTableRow arg="ipv6-routes-cpu" typ="num">重定向到 CPU 的 IPv6 路由数量（也称为软件路由）。仅在启用 IPv6 硬件路由（`ipv6-hw=yes`）时显示。</ArgTableRow>
+<ArgTableRow arg="ipv6-shortest-hw-prefix" typ="num">IPv6 的**最短硬件前缀（SHWP）**。如果整个 IPv6 路由表无法全部容纳到硬件内存中，则启用**部分卸载**：最长前缀卸载到硬件，较短前缀重定向到 CPU。此字段显示卸载到硬件内存的最短路由前缀（/x）。所有比此前缀更短的前缀均由 CPU 处理。`ipv6-shortest-hw-prefix=0` 表示整个 IPv6 路由表均卸载到硬件内存。仅在启用 IPv6 硬件路由（`ipv6-hw=yes`）时显示。</ArgTableRow>
+<ArgTableRow arg="ipv6-hosts" typ="num">硬件卸载的 IPv6 主机数量（/128 路由）。仅在启用 IPv6 硬件路由（`ipv6-hw=yes`）时显示。</ArgTableRow>
+<ArgTableRow arg="route-queue-size" typ="num" syscap="!prestera-cpss">用于由交换机芯片驱动程序处理的队列中的路由数量。正常工作状态下，该字段为 0，表示所有路由均由驱动程序处理。</ArgTableRow>
+<ArgTableRow arg="route-queue-rate" typ="num" syscap="!prestera-cpss">路由被添加到队列中以供交换机驱动程序处理的速率（即 `route-queue-size` 每秒的增长速率）。</ArgTableRow>
+<ArgTableRow arg="route-process-rate" typ="num" syscap="!prestera-cpss">交换机驱动程序处理此前已入队路由的速率（即 `route-queue-size` 每秒的缩减速率）。</ArgTableRow>
+<ArgTableRow arg="nexthop-cap" typ="num">下一跳容量。</ArgTableRow>
+<ArgTableRow arg="nexthop-usage" typ="num">当前使用的 nexthop 数量。</ArgTableRow>
+<ArgTableRow arg="vxlan-mtu-packet-drop" typ="num" syscap="prestera-bc2">由于超出接口 MTU 设置而丢弃的 VXLAN 数据包数量。</ArgTableRow>
+<ArgTableRow arg="fasttrack-ipv4-conns" typ="num" syscap="prestera-bc2">硬件卸载的 FastTrack 连接数量。仅当启用 FastTrack 连接的硬件卸载时才会显示该参数。</ArgTableRow>
+<ArgTableRow arg="fasttrack-queue-size" typ="num" syscap="prestera-bc2">等待交换机芯片驱动程序处理的 FastTrack 连接队列中的连接数量。</ArgTableRow>
+<ArgTableRow arg="fasttrack-queue-rate" typ="num" syscap="prestera-bc2">FastTrack 连接被添加到队列中、由交换机驱动处理的速率（即每秒 `fasttrack-queue-size` 连接数的增长率）。</ArgTableRow>
+<ArgTableRow arg="fasttrack-process-rate" typ="num" syscap="prestera-bc2">交换机驱动处理此前已排队的 FastTrack 连接的速率（即每秒 `fasttrack-queue-size` 连接数的缩减率）。</ArgTableRow>
+<ArgTableRow arg="fasttrack-hw-min-speed" typ="num" syscap="prestera-bc2">当用于存储 FastTrack 的硬件内存已满时，该字段显示硬件卸载的 FastTrack 连接的最低速度（以字节/秒为单位）。该参数仅在启用 FastTrack 连接的硬件卸载时显示。</ArgTableRow>
+<ArgTableRow arg="fasttrack-hw-offloaded" typ="num" syscap="prestera-bc2">卸载到硬件的 FastTrack 连接数。该计数器每秒重置一次。</ArgTableRow>
+<ArgTableRow arg="fasttrack-hw-unloaded" typ="num" syscap="prestera-bc2">从硬件上卸载（重定向到软件路由）的 FastTrack 连接数。计数器每秒重置。</ArgTableRow>
+<ArgTableRow arg="lpm-cap" typ="num" syscap="!prestera-ac3">LPM 硬件表的大小（LPM = Longest Prefix Match）。LPM 存储用于硬件路由的路由索引。并非所有交换机芯片型号都使用 LPM，其他型号使用 TCAM。</ArgTableRow>
+<ArgTableRow arg="lpm-usage" typ="num" syscap="!prestera-ac3">已使用的 LPM 块数量。</ArgTableRow>
+<ArgTableRow arg="lpm-bank-cap" typ="num" syscap="!prestera-ac3">LPM 内存按 bank 组织。此值表示单个 bank 的大小（以 LPM 块为单位）。bank 大小取决于交换机芯片型号。lpm-cap / lpm-bank-cap = bank 数量。</ArgTableRow>
 <ArgTableRow arg="lpm-bank-usage" typ="multi { array-id, lpm-bank: num
- }" syscap="!prestera-ac3">Per-bank LPM usage (in LPM blocks).</ArgTableRow>
-<ArgTableRow arg="pbr-cap" typ="num" syscap="prestera-bc2">The size of the Policy-Based Routing (PBR) hardware table. PBR is used for NAT offloading of FastTrack connections.</ArgTableRow>
-<ArgTableRow arg="pbr-usage" typ="num" syscap="prestera-bc2">The number of used PBR entries.</ArgTableRow>
-<ArgTableRow arg="pbr-lpm-bank" typ="num" syscap="prestera-bc2">PBR shares LPM memory banks with routing tables. This value shows the LPM bank index shared with PBR (0 = the first bank).</ArgTableRow>
-<ArgTableRow arg="nat-usage" typ="num" syscap="prestera-bc2">The number of used NAT hardware entries (for FastTrack connections).</ArgTableRow>
+ }" syscap="!prestera-ac3">每个存储体的 LPM 使用量（以 LPM 块为单位）。</ArgTableRow>
+<ArgTableRow arg="pbr-cap" typ="num" syscap="prestera-bc2">基于策略的路由（PBR）硬件表的大小。PBR 用于对 FastTrack 连接进行 NAT 卸载。</ArgTableRow>
+<ArgTableRow arg="pbr-usage" typ="num" syscap="prestera-bc2">已使用的 PBR 条目数。</ArgTableRow>
+<ArgTableRow arg="pbr-lpm-bank" typ="num" syscap="prestera-bc2">PBR 与路由表共享 LPM 内存存储体。该值显示与 PBR 共享的 LPM 存储体索引（0 = 第一个存储体）。</ArgTableRow>
+<ArgTableRow arg="nat-usage" typ="num" syscap="prestera-bc2">已使用的 NAT 硬件条目数（用于 FastTrack 连接）。</ArgTableRow>
 </ArgTable>

@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,7 +18,7 @@ translation_model: "deepseek-v4.1-flash"
 **类型：** 命令
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="device-to-remove" typ="enum">Disk slot of the device to replace in the Btrfs file system.</ArgTableRow>
-<ArgTableRow arg="device-to-remove-id" typ="num">Numeric device ID of the device to replace; use this instead of `device-to-remove` when the device is missing from the system (the `I - MISSING-DEVS` flag), as the slot is then no longer available.</ArgTableRow>
-<ArgTableRow arg="device-to-add" typ="enum">Disk slot of the new device that takes over the data of the removed device.</ArgTableRow>
+<ArgTableRow arg="device-to-remove" typ="enum">要替换的 Btrfs 文件系统中的设备磁盘槽位。</ArgTableRow>
+<ArgTableRow arg="device-to-remove-id" typ="num">要替换的设备的数字设备 ID；当设备从系统中缺失时（出现 `I - MISSING-DEVS` 标志），请使用该参数代替 `device-to-remove`，因为此时槽位已不可用。</ArgTableRow>
+<ArgTableRow arg="device-to-add" typ="enum">接管被移除设备数据的新设备磁盘槽位。</ArgTableRow>
 </ArgTable>

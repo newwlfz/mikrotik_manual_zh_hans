@@ -7,27 +7,28 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## ipv6/settings 
-**类型：** 设置目录
+**类型：** Settings Directory
 
-该菜单用于配置各种与 IPv6 相关的内核参数和系统级网络参数。这些设置控制操作系统如何处理 IP 流量和网络通信。
+This menu allows you to configure various IPv6-related kernel and system-wide network parameters. These settings control how the operating system handles IP traffic and network communications.
 
 :::note
-更改 IPv6 设置不会动态删除现有的 SLAAC 配置，需要重启路由器。
+Changing IPv6 settings does not dynamically remove an existing SLAAC configuration, a router reboot is required.
+
 :::
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="disable-ipv6" typ="bool">Disable or enable IPv6 system-wide. When disabled, prevents link-local address generation.</ArgTableRow>
 <ArgTableRow arg="forward" typ="bool">Enable or disable packet forwarding between interfaces.</ArgTableRow>
 <ArgTableRow arg="multipath-hash-policy" typ="enum (l3 | l4 | l3-inner) { l3:0, l4:1, l3-inner:2 }">
-Specify the IPv6 hash policy for [ECMP](../../user-guides/routing-and-networking-protocols/routing-decision.md#multipath-ecmp-routes) routing:
+Specify the IPv6 hash policy for [ECMP](/docs/7.25/user-guides/routing-and-networking-protocols/routing-decision#multipath-ecmp-routes) routing:
 - l3 - Layer-3 hashing of source IP, destination IP, flow label, and IP protocol.
 - l3-inner - Layer-3 hashing or inner layer-3 hashing if available.
 - l4 - Layer-4 hashing of source IP, destination IP, IP protocol, source port, and destination port.
 
-With [L3 硬件卸载](../../bridging-and-switching/l3-hardware-offloading.md) enabled, hardware-forwarded ECMP uses the switch chip's own hash mask, which includes L4 ports for TCP/UDP; the configured policy is ignored. FastTrack-offloaded connections follow the kernel FIB lookup and may select a different nexthop. [FastPath](../../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path) caches routes by L3.
+With [L3 hardware offloading](/docs/7.25/bridging-and-switching/l3-hardware-offloading) enabled, hardware-forwarded ECMP uses the switch chip's own hash mask, which includes L4 ports for TCP/UDP; the configured policy is ignored. FastTrack-offloaded connections follow the kernel FIB lookup and may select a different nexthop. [FastPath](/docs/7.25/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) caches routes by L3.
 </ArgTableRow>
 <ArgTableRow arg="accept-redirects" typ="bool">Accept or reject ICMP redirect messages. Enable on hosts and disable on routers.</ArgTableRow>
-<ArgTableRow arg="accept-router-advertisements" typ="enum (no | yes-if-forwarding-disabled | yes) { no:0, yes-if-forwarding-disabled:1, yes:2 }">Control acceptance of router advertisement (RA) messages. When enabled, the router obtains addresses using [stateless address configuration](../../system-information-and-utilities/neighbor-discovery.md).</ArgTableRow>
+<ArgTableRow arg="accept-router-advertisements" typ="enum (no | yes-if-forwarding-disabled | yes) { no:0, yes-if-forwarding-disabled:1, yes:2 }">Control acceptance of router advertisement (RA) messages. When enabled, the router obtains addresses using [stateless address configuration](/docs/7.25/system-information-and-utilities/neighbor-discovery).</ArgTableRow>
 <ArgTableRow arg="accept-router-advertisements-on" typ="enum">Specify which interfaces to listen for incoming router advertisements (RAs).</ArgTableRow>
 <ArgTableRow arg="disable-link-local-address" typ="bool">Disable automatic link-local address generation for non-VPN interfaces. Use this when you need manually configured link-local addresses.</ArgTableRow>
 <ArgTableRow arg="stale-neighbor-detect-interval" typ="num">Set the interval at which the system checks stale IPv6 neighbor entries and probes them to verify reachability.</ArgTableRow>
@@ -44,7 +45,7 @@ Set the maximum number of IPv6 neighbor entries. As of RouterOS version 7.1, the
 
 Setting a value higher than the default increases the risk of out-of-memory conditions.
 </ArgTableRow>
-<ArgTableRow arg="allow-fast-path" typ="bool">Enable [Fast Path](../../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path) for IPv6 traffic.</ArgTableRow>
+<ArgTableRow arg="allow-fast-path" typ="bool">Enable [Fast Path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) for IPv6 traffic.</ArgTableRow>
 </ArgTable>
 Fasttrack and fastpath values are cumulative since the feature was last enabled or since the system restarted.
 

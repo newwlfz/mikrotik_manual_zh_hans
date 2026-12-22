@@ -6,13 +6,13 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## user
-**类型：** 目录
+## user 
+**类型：** Directory
 
-路由器管理用户账号。每个用户恰好属于一个 [组](/docs/7.25/cli-reference/group)，该组授予用户拥有的权限（策略）。完整说明请参阅 [用户](../authentication-authorization-accounting/user.md)。
+Router administration user accounts. Each user belongs to exactly one [group](/docs/7.25/cli-reference/group) that grants the rights (policies) the user has. See [User](/docs/authentication-authorization-accounting/user) for the full guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="E" typ="expired">Password expired with [`/user/expire-password`](./user/expire-password.md). At the next interactive login the user is asked to set a new password; setting a new password clears the flag.</ArgTableRow>
+<ArgTableRow arg="E" typ="expired">Password expired with [`/user/expire-password`](/docs/7.25/cli-reference/user/expire-password). At the next interactive login the user is asked to set a new password; setting a new password clears the flag.</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">User account is disabled and cannot log in.</ArgTableRow>
 </ArgTable>
 

@@ -9,9 +9,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 ## interface/ethernet/switch/unicast-fdb 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
-单播转发表最多支持 16K 条 MAC 表项。
+The unicast forwarding database supports up to 16K MAC entries.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

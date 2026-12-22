@@ -4,15 +4,12 @@ sidebar_position: 10
 title: "export-certificate"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/export-certificate
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## certificate/export-certificate 
-**类型：** 命令
+**类型：** Command
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="export-passphrase" typ="string">Passphrase that encrypts the exported private key. Without it, only the certificate is exported.</ArgTableRow>

@@ -4,6 +4,10 @@ sidebar_position: 4
 title: "egress-vlan-tag"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/egress-vlan-tag
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -27,6 +31,6 @@ Egress VLAN Tag 表包含 4096 个条目，用于 VLAN 标记选择。
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="vlan-id" typ="num" mandatory="1">VLAN ID which is tagged in egress.</ArgTableRow>
-<ArgTableRow arg="tagged-ports" typ="multi { array-id }">Ports that are tagged in egress.</ArgTableRow>
+<ArgTableRow arg="vlan-id" typ="num" mandatory="1">在出方向打上标签的 VLAN ID。</ArgTableRow>
+<ArgTableRow arg="tagged-ports" typ="multi { array-id }">在出方向打上标签的端口。</ArgTableRow>
 </ArgTable>

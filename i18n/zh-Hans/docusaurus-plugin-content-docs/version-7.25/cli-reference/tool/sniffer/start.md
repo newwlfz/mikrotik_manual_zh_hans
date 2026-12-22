@@ -7,9 +7,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## tool/sniffer/start 
-**类型：** 命令
+**类型：** Command
 
-使用 [`/tool/sniffer`](/docs/7.25/cli-reference/tool) 中的设置启动嗅探器。过滤器参数使用去掉 `filter-` 前缀的 `filter-*` 设置（`interface`、`ip-address`、`port`、`ip-protocol`），`vlan-id` 对应 `filter-vlan`。传入过滤器参数时，本次运行仅使用给定的过滤器；已保存的过滤器不适用，也不会更改。嗅探器运行期间，路由器会关闭 IPv4 快速路径，FastTrack 也随之关闭。执行 [`stop`](./stop.md) 后，捕获的数据包供 [`packet`](./packet.md)、[`protocol`](./protocol.md)、[`host`](./host.md) 和 [`connection`](./connection.md) 使用，在内存中保留 10 分钟或直至下次启动。详情请参阅[数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
+Starts the sniffer with the settings in [`/tool/sniffer`](/docs/7.25/cli-reference/tool). The filter arguments are the `filter-*` settings without the `filter-` prefix (`interface`, `ip-address`, `port`, `ip-protocol`), and `vlan-id` for `filter-vlan`. With filter arguments, the run uses only the filters given; the saved filters do not apply and do not change. While the sniffer runs, the router turns off IPv4 fast path, and with it FastTrack. The captured packets stay in memory after [`stop`](/docs/7.25/cli-reference/tool/sniffer/stop), for [`packet`](/docs/7.25/cli-reference/tool/sniffer/packet), [`protocol`](/docs/7.25/cli-reference/tool/sniffer/protocol), [`host`](/docs/7.25/cli-reference/tool/sniffer/host) and [`connection`](/docs/7.25/cli-reference/tool/sniffer/connection), for 10 minutes or until the next start. See [Packet sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="object { interface: iface_enum

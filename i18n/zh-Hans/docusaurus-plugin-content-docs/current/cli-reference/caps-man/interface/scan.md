@@ -4,9 +4,10 @@ sidebar_position: 4
 title: "scan"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/interface/scan
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -33,8 +34,8 @@ translation_model: "deepseek-v4.1-flash"
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="macAddr"></ArgTableRow>
-<ArgTableRow arg="ssid" typ="string">SSID (service set identifier) is a name broadcast in the beacons that identifies wireless network.</ArgTableRow>
-<ArgTableRow arg="channel" typ="string">User defined list taken from Channel names (`/caps-man/channels`)</ArgTableRow>
+<ArgTableRow arg="ssid" typ="string">SSID（服务集标识符）是在信标中广播的无线网络名称。</ArgTableRow>
+<ArgTableRow arg="channel" typ="string">取自 Channel 名称的用户自定义列表（`/caps-man/channels`）</ArgTableRow>
 <ArgTableRow arg="sig" typ="num"></ArgTableRow>
 <ArgTableRow arg="nf" typ="num"></ArgTableRow>
 <ArgTableRow arg="snr" typ="num"></ArgTableRow>

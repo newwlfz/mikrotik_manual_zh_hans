@@ -3,17 +3,14 @@ sidebar_key: "cli-reference/mpls/mangle"
 title: "mangle"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/mangle
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## mpls/mangle
-**类型：** 目录
+## mpls/mangle 
+**类型：** Directory
 
-按 EXP 位匹配 MPLS 数据包的规则，会为队列树添加数据包标记并修改 EXP 位。对于给定的 EXP 值和链，所有匹配规则都会同时生效，依据数据包到达时所带的 EXP 值，并且每个动作只能由一条规则设置。请参阅 [EXP 位与 MPLS 队列](../../user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing.md)。
+Rules that match MPLS packets by their EXP bits, add a packet mark for a queue tree and change the EXP bits. For an EXP value and chain, all matching rules apply at once, based on the EXP value the packet arrived with, and each action can be set by one rule only. See [EXP bit and MPLS queuing](/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

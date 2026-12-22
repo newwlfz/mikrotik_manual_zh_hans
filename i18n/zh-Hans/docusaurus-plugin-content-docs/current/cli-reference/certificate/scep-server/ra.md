@@ -6,6 +6,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -27,7 +28,7 @@ translation_model: "deepseek-v4.1-flash"
 <ArgTableRow arg="fingerprint-algorithm" typ="enum (sha256 | sha1 | md5)"></ArgTableRow>
 <ArgTableRow arg="ra-path" typ="string"></ArgTableRow>
 <ArgTableRow arg="ra-transaction-lifetime" typ="time"></ArgTableRow>
-<ArgTableRow arg="on-smart-card" typ="bool">stores private key on smart card</ArgTableRow>
+<ArgTableRow arg="on-smart-card" typ="bool">将私钥存储在智能卡上</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

@@ -2,6 +2,10 @@
 title: "server"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/sstp-server/server
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -10,17 +14,17 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **类型：** 设置目录
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="enabled" typ="bool">Enables or disables the SSTP server.</ArgTableRow>
-<ArgTableRow arg="port" typ="num">Listening port for the SSTP server.</ArgTableRow>
-<ArgTableRow arg="max-mtu" typ="num">Maximum Transmission Unit.</ArgTableRow>
-<ArgTableRow arg="max-mru" typ="num">Maximum Receive Unit.</ArgTableRow>
-<ArgTableRow arg="mrru" typ="num">Maximum packet size that can be received on the link. If a packet is bigger than tunnel MTU, it is split into multiple packets, allowing full-size IP or Ethernet packets to be sent over the tunnel.</ArgTableRow>
-<ArgTableRow arg="keepalive-timeout" typ="enum (disabled) { disabled:0 }">Keepalive timeout in seconds.</ArgTableRow>
-<ArgTableRow arg="default-profile" typ="enum">Specifies which PPP profile configuration is used when establishing the tunnel.</ArgTableRow>
-<ArgTableRow arg="authentication" typ="ubit (pap, chap, mschap1, mschap2)">Allowed authentication methods. By default all methods are allowed.</ArgTableRow>
-<ArgTableRow arg="certificate" typ="enum (none) { none:0 }">Server certificate from the certificate store.</ArgTableRow>
-<ArgTableRow arg="verify-client-certificate" typ="bool">Verifies the client certificate against the router's certificate store.</ArgTableRow>
-<ArgTableRow arg="pfs" typ="enum (no | yes | required) { no:0, yes:1, required:2 }">Specifies which TLS authentication to use. `yes` - TLS uses ECDHE-RSA and DHE-RSA. `required` - uses only ECDHE.</ArgTableRow>
-<ArgTableRow arg="tls-version" typ="enum (any | only-1.2) { any:0, only-1.2:2 }">Specifies which TLS version to allow.</ArgTableRow>
-<ArgTableRow arg="ciphers" typ="ubit (aes256-sha, aes256-gcm-sha384)">Allowed ciphers.</ArgTableRow>
+<ArgTableRow arg="enabled" typ="bool">启用或禁用 SSTP 服务器。</ArgTableRow>
+<ArgTableRow arg="port" typ="num">SSTP 服务器的监听端口。</ArgTableRow>
+<ArgTableRow arg="max-mtu" typ="num">最大传输单元。</ArgTableRow>
+<ArgTableRow arg="max-mru" typ="num">最大接收单元。</ArgTableRow>
+<ArgTableRow arg="mrru" typ="num">链路上可接收的最大数据包大小。如果数据包大于隧道 MTU，则会拆分为多个数据包，从而允许通过隧道发送全尺寸 IP 或以太网数据包。</ArgTableRow>
+<ArgTableRow arg="keepalive-timeout" typ="enum (disabled) { disabled:0 }">Keepalive 超时时间，单位为秒。</ArgTableRow>
+<ArgTableRow arg="default-profile" typ="enum">指定建立隧道时使用哪个 PPP profile 配置。</ArgTableRow>
+<ArgTableRow arg="authentication" typ="ubit (pap, chap, mschap1, mschap2)">允许的认证方法。默认允许所有方法。</ArgTableRow>
+<ArgTableRow arg="certificate" typ="enum (none) { none:0 }">来自证书存储的服务器证书。</ArgTableRow>
+<ArgTableRow arg="verify-client-certificate" typ="bool">根据路由器的证书存储验证客户端证书。</ArgTableRow>
+<ArgTableRow arg="pfs" typ="enum (no | yes | required) { no:0, yes:1, required:2 }">指定要使用的 TLS 认证方式。`yes` - TLS 使用 ECDHE-RSA 和 DHE-RSA。`required` - 仅使用 ECDHE。</ArgTableRow>
+<ArgTableRow arg="tls-version" typ="enum (any | only-1.2) { any:0, only-1.2:2 }">指定允许的 TLS 版本。</ArgTableRow>
+<ArgTableRow arg="ciphers" typ="ubit (aes256-sha, aes256-gcm-sha384)">允许的加密算法。</ArgTableRow>
 </ArgTable>

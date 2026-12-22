@@ -2,6 +2,10 @@
 title: "policer-qos-map"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/policer-qos-map
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -15,12 +19,12 @@ captured_at: '2026-12-12T06:33:11.813Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="dscp-for-yellow" typ="num">Policer DSCP remapping value for yellow packets.</ArgTableRow>
-<ArgTableRow arg="pcp-for-yellow" typ="num">Policer PCP remapping value for yellow packets.</ArgTableRow>
-<ArgTableRow arg="dei-for-yellow" typ="num">Policer DEI remapping value for yellow packets.</ArgTableRow>
-<ArgTableRow arg="dscp-for-red" typ="num">Policer DSCP remapping value for red packets.</ArgTableRow>
-<ArgTableRow arg="pcp-for-red" typ="num">Policer PCP remapping value for red packets.</ArgTableRow>
-<ArgTableRow arg="dei-for-red" typ="num">Policer DEI remapping value for red packets.</ArgTableRow>
+<ArgTableRow arg="dscp-for-yellow" typ="num">用于黄色数据包的 Policer DSCP 重映射值。</ArgTableRow>
+<ArgTableRow arg="pcp-for-yellow" typ="num">用于黄色数据包的 Policer PCP 重映射值。</ArgTableRow>
+<ArgTableRow arg="dei-for-yellow" typ="num">用于黄色数据包的 Policer DEI 重映射值。</ArgTableRow>
+<ArgTableRow arg="dscp-for-red" typ="num">用于红色数据包的 Policer DSCP 重映射值。</ArgTableRow>
+<ArgTableRow arg="pcp-for-red" typ="num">用于红色数据包的 Policer PCP 重映射值。</ArgTableRow>
+<ArgTableRow arg="dei-for-red" typ="num">用于红色数据包的 Policer DEI 重映射值。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

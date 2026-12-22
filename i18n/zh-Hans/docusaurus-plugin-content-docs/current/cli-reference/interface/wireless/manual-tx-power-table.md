@@ -4,9 +4,10 @@ sidebar_position: 9
 title: "manual-tx-power-table"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/manual-tx-power-table
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -23,5 +24,5 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Name of the wireless interface to which tx powers will be applied.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">要应用 tx 功率的无线接口名称。</ArgTableRow>
 </ArgTable>

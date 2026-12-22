@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,8 +18,8 @@ translation_model: "deepseek-v4.1-flash"
 手动 GMT 偏移与夏令时设置，在 [`/system/clock`](/docs/cli-reference/system/clock/docs/cli-reference/system/clock) 中 `time-zone-name` 为 `manual` 时生效。参阅 [时钟](../../../system-information-and-utilities.md) 指南。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="time-zone" typ="timezone">GMT offset while daylight saving time is not active. Has an effect only when `time-zone-name` is `manual`. Default: +00:00.</ArgTableRow>
-<ArgTableRow arg="dst-delta" typ="timezone">Offset added to `time-zone` while daylight saving time is active. Negative values are accepted, for time zones where the winter time is the daylight saving period. Default: +00:00.</ArgTableRow>
-<ArgTableRow arg="dst-start" typ="date">Local date and time when the daylight saving period starts. Daylight saving time is active from `dst-start` until `dst-end` exactly as configured: the period is a single date range and does not repeat in the following years. If `dst-start` is later than `dst-end`, daylight saving time is never active. Format: YYYY-MM-DD HH:MM:SS. An omitted date or time part is reset, the date to 1970-01-01 or the time to 00:00:00 (for example `dst-start=05:00:00` gives `1970-01-01 05:00:00`), so always give both parts. Default: 1970-01-01 00:00:00.</ArgTableRow>
-<ArgTableRow arg="dst-end" typ="date">Local date and time when the daylight saving period ends. See `dst-start` for how the period is applied. Format: YYYY-MM-DD HH:MM:SS. An omitted date or time part is reset, the date to 1970-01-01 or the time to 00:00:00, so always give both parts. Default: 1970-01-01 00:00:00.</ArgTableRow>
+<ArgTableRow arg="time-zone" typ="timezone">夏令时未生效时的 GMT 偏移量。仅当 `time-zone-name` 为 `manual` 时生效。默认值：+00:00。</ArgTableRow>
+<ArgTableRow arg="dst-delta" typ="timezone">夏令时生效时添加到 `time-zone` 的偏移量。对于冬季时间为夏令时段的时区，接受负值。默认值：+00:00。</ArgTableRow>
+<ArgTableRow arg="dst-start" typ="date">夏令时时段开始的本地日期和时间。夏令时严格按配置从 `dst-start` 生效到 `dst-end`：该时段为单个日期范围，不会在后续年份重复。如果 `dst-start` 晚于 `dst-end`，则夏令时永不生效。格式：YYYY-MM-DD HH:MM:SS。若省略日期或时间部分，该部分会被重置：日期为 1970-01-01，时间为 00:00:00（例如 `dst-start=05:00:00` 会得到 `1970-01-01 05:00:00`），因此请始终同时提供两部分。默认值：1970-01-01 00:00:00。</ArgTableRow>
+<ArgTableRow arg="dst-end" typ="date">夏令时时段结束的本地日期和时间。时段的应用方式请参阅 `dst-start`。格式：YYYY-MM-DD HH:MM:SS。若省略日期或时间部分，该部分会被重置：日期为 1970-01-01，时间为 00:00:00，因此请始终同时提供两部分。默认值：1970-01-01 00:00:00。</ArgTableRow>
 </ArgTable>

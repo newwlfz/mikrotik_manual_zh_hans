@@ -7,7 +7,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## ipv6/firewall/filter 
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="chain" typ="enum" mandatory="1">Specifies to which chain the rule will be added. If the input does not match the name of an already defined chain, a new chain will be created.</ArgTableRow>

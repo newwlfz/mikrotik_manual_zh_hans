@@ -4,9 +4,10 @@ sidebar_position: 1
 title: "chain"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/chain
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -22,5 +23,5 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Name of a chain that filter rules use.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">过滤规则所使用的链的名称。</ArgTableRow>
 </ArgTable>

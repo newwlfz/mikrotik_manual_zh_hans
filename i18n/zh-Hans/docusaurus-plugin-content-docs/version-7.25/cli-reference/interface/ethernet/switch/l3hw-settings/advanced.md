@@ -6,13 +6,13 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## interface/ethernet/switch/l3hw-settings/advanced
-**系统能力：** rbswitch 和 crs_prestera
-**类型：** 设置目录
+## interface/ethernet/switch/l3hw-settings/advanced 
+**系统能力：** rbswitch and crs_prestera
+**类型：** Settings Directory
 
-该菜单用于针对特定使用场景调整 l3hw 设置。
+This menu allows tweaking l3hw settings for specific use cases.
 
-未经 MikroTik 技术支持或 MikroTik 认证路由工程师指示，不建议更改高级 L3HW 设置。应用不正确的设置可能导致 L3HW 无法正常工作。
+It is NOT recommended to change the advanced L3HW settings unless instructed by MikroTik Support or a MikroTik Certified Routing Engineer. Applying incorrect settings may break the L3HW operation.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="route-queue-limit-high" typ="num" syscap="!prestera-cpss">The switch driver stops route indexing when [`route-queue-size`](/docs/7.25/cli-reference/interface/ethernet/switch/monitor#route-queue-size) exceeds this value. Lowering this value leads to faster route processing but increases the lag between a route's appearance in RouterOS and hardware memory. Setting **0** disables route indexing when there are any routes in the processing queue - the most efficient CPU usage but the longest delay before hardware offloading. Useful when there are static routes only. Not recommended together with routing protocols (such as BGP or OSPF) when there are frequent routing table changes.</ArgTableRow>
@@ -21,7 +21,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 Reset the Shortest HW Prefix (SHWP) and try the full route table offloading after this number of changes in the routing table.  
 At a partial offload, when the entire routing table does not fit into the hardware memory and shorter prefixes are redirected to the CPU, there is no need to try offloading route prefixes shorter than SHWP since those will get redirected to the CPU anyway, theoretically. However, significant changes to the routing table may lead to a different index layout and, therefore, a different number of routes that can be hw-offloaded. That's why it is recommended to do the full table re-indexing occasionally.
 Lowering this value may allow more routes to be hw-offloaded but increases CPU usage and vice-versa. Setting `shwp-reset-counter=0` always does full re-indexing after each routing table change.
-This setting is used only during Partial Offloading and has no effect when [`ipv4-shortest-hw-prefix`](./monitor.md#ipv4-shortest-hw-prefix)=0 (and ipv6, respectively).
+This setting is used only during Partial Offloading and has no effect when [`ipv4-shortest-hw-prefix`](/docs/7.25/cli-reference/interface/ethernet/switch/l3hw-settings/monitor#ipv4-shortest-hw-prefix)=0 (and ipv6, respectively).
 </ArgTableRow>
 <ArgTableRow arg="partial-offload-chunk" typ="num" syscap="prestera-bc2">
 The minimum number of routes for incremental adding in Partial Offloading.  

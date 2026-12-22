@@ -9,9 +9,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 -----------
 
 ## ip/dhcp-client/option 
-**类型：** 目录
+**类型：** Directory
 
-DHCP Client 可向 DHCP Server 发送的选项。客户端发送其 `dhcp-options` 属性中列出的选项。详情请参阅 [DHCP Client](/docs/cli-reference/ip/dhcp-client/docs/network-management/dhcp/client)。
+Options the DHCP client can send to the DHCP server. A client sends the options listed in its `dhcp-options` property. For details, see [DHCP Client](/docs/cli-reference/ip/dhcp-client/docs/network-management/dhcp/client).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">Predefined option.</ArgTableRow>

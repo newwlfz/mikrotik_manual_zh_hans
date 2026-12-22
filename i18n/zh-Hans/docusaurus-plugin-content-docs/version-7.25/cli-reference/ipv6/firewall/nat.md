@@ -6,8 +6,8 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## ipv6/firewall/nat
-**类型：** 目录
+## ipv6/firewall/nat 
+**类型：** Directory
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="static" typ="switch"></ArgTableRow>

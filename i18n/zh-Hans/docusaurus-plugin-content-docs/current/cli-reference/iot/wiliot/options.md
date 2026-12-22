@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -16,6 +17,6 @@ translation_model: "deepseek-v4.1-flash"
 **类型：** 设置目录
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="token-refresh-handicap" typ="num">handicap for refreshing token</ArgTableRow>
-<ArgTableRow arg="pckt-limit" typ="num">mqtt log packet limit</ArgTableRow>
+<ArgTableRow arg="token-refresh-handicap" typ="num">刷新令牌的限制</ArgTableRow>
+<ArgTableRow arg="pckt-limit" typ="num">mqtt 日志数据包限制</ArgTableRow>
 </ArgTable>

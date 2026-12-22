@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,14 +18,14 @@ translation_model: "deepseek-v4.1-flash"
 上次捕获的流量中涉及的地址，以及各地址的速率和字节数。参阅 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="address" typ="ipAddr">Address seen in the captured packets.</ArgTableRow>
+<ArgTableRow arg="address" typ="ipAddr">在捕获的数据包中看到的地址。</ArgTableRow>
 <ArgTableRow arg="rate" typ="composite { in: num
 , out: num
- }">Rate of the address's captured traffic, in bits per second, as two values: in (to the address) and out (from the address). The rates are calculated when the capture stops; while the sniffer runs, they show 0.</ArgTableRow>
+ }">该地址捕获流量的速率，单位为比特每秒，以两个值表示：入（到该地址）和出（从该地址）。速率在捕获停止时计算；在嗅探器运行期间，它们显示为 0。</ArgTableRow>
 <ArgTableRow arg="peak-rate" typ="composite { in: num
 , out: num
- }">Highest rate of the address's captured traffic during the capture, in bits per second (in/out), calculated when the capture stops.</ArgTableRow>
+ }">捕获期间该地址捕获流量的最高速率，单位为比特每秒（入/出），在捕获停止时计算。</ArgTableRow>
 <ArgTableRow arg="total" typ="composite { in: num
 , out: num
- }">Captured bytes of the address's traffic: in (to the address) and out (from the address).</ArgTableRow>
+ }">该地址流量的捕获字节数：入（到该地址）和出（从该地址）。</ArgTableRow>
 </ArgTable>

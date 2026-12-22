@@ -4,17 +4,14 @@ sidebar_position: 2
 title: "send-trap"
 source: https://manual.mikrotik.com/docs/cli-reference/snmp/send-trap
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## snmp/send-trap 
-**类型：** 命令
+**类型：** Command
 
-`send-trap` 命令会立即向配置的 Trap 目标发送一个 SNMP Trap，适用于测试 Trap 能否到达采集器。该 Trap 使用 SNMP 服务的 `trap-target`、`trap-community` 和 `trap-version` 设置（当 `trap-version=1` 时为经典的 v1 企业级 Trap；否则会在 MikroTik Trap OID `1.3.6.1.4.1.14988.1.1.9.0.1` 下携带 OID 和值）。有关 Trap 配置，请参阅 [SNMP 指南](../../diagnostics-monitoring-and-troubleshooting.md)。
+The `send-trap` command sends one SNMP trap to the configured trap target immediately, which is useful for testing that traps reach the collector. The trap uses the `trap-target`, `trap-community`, and `trap-version` settings of the SNMP service (with `trap-version=1` it is a classic v1 enterprise trap; otherwise it carries the OID and value under the MikroTik trap OID `1.3.6.1.4.1.14988.1.1.9.0.1`). See the [SNMP guide](/docs/diagnostics-monitoring-and-troubleshooting) for the trap configuration.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="oid" typ="string">OID of the object the trap reports.</ArgTableRow>

@@ -4,9 +4,10 @@ sidebar_position: 29
 title: "wps-client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/wps-client
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -17,8 +18,8 @@ translation_model: "deepseek-v4.1-flash"
 从启用了 WPS 的 AP 获取认证信息并连接到该 AP。第一个参数为 interface，`duration`（未找到 AP 时的超时时间，默认不限制）和 `interval`（输出更新间隔，默认 1 秒）。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="ssid" typ="string">Connect only to APs with this SSID. Default: none.</ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr">Connect only to the AP with this MAC address (BSSID). Default: none.</ArgTableRow>
+<ArgTableRow arg="ssid" typ="string">仅连接具有此 SSID 的 AP。默认值：none。</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">仅连接具有此 MAC 地址（BSSID）的 AP。默认值：none。</ArgTableRow>
 <ArgTableRow arg="create-profile" typ="string"></ArgTableRow>
 <ArgTableRow arg="dpp-uri" typ="string"></ArgTableRow>
 </ArgTable>

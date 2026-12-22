@@ -8,7 +8,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 ## interface/ethernet/switch/port 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
@@ -354,9 +354,9 @@ Enables or disables PCP propagation for initial PCP assignment on ingress.
  }"></ArgTableRow>
 </ArgTable>
 
-## interface/ethernet/switch/port
+## interface/ethernet/switch/port 
 **系统能力：** rbswitch
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="R" typ="running"></ArgTableRow>

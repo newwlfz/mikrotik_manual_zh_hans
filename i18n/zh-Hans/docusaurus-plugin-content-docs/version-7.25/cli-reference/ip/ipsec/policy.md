@@ -6,13 +6,13 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## ip/ipsec/policy
-**类型：** 目录
+## ip/ipsec/policy 
+**类型：** Directory
 
 :::info
-策略顺序很重要。其工作方式类似于防火墙过滤器：策略从上到下执行（priority 参数已被移除）。
+Policy order is important. It works similarly to firewall filters where policies are executed from top to bottom (priority parameter is removed).
 
-在隧道模式下，所有数据包都会进行 IPIP 封装，其新的 IP 头中的 src-address 和 dst-address 会被设置为该策略的 sa-src-address 和 sa-dst-address 值。如果不使用隧道模式（即使用传输模式），则只有源地址和目的地址分别与 sa-src-address 和 sa-dst-address 相同的数据包才能由该策略处理。传输模式只能处理由 IPsec 对等体（即建立了安全关联的主机）发起并以其为目的地的数据包。要加密网络之间（或网络与主机之间）的流量，必须使用隧道模式。
+All packets are IPIP encapsulated in tunnel mode, and their new IP header's src-address and dst-address are set to sa-src-address and sa-dst-address values of this policy. If you do not use tunnel mode (i.e., you use transport mode), then only packets whose source and destination addresses are the same as sa-src-address and sa-dst-address can be processed by this policy. Transport mode can only work with packets that originate at and are destined for IPsec peers (hosts that established security associations). To encrypt traffic between networks (or a network and a host) you have to use tunnel mode.
 :::
 
 <ArgTable c1="Flag" c2="Name" c3="Description">

@@ -4,17 +4,14 @@ sidebar_position: 6
 title: "gmp"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/gmp
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## routing/gmp
-**类型：** 目录
+## routing/gmp 
+**类型：** Directory
 
-多播接收者（组管理协议）。每个条目都会让其接口像主机一样加入多播组：IGMP 用于 IPv4 组，MLD 用于 IPv6 组。可用它来测试多播路由和 IGMP/MLD 侦听。详情请参阅 [组管理协议](../../user-guides/routing-and-networking-protocols/multicast/group-management-protocol.md) 页面。
+Multicast receivers (Group Management Protocol). Each entry makes its interfaces join the multicast groups, as a host does: IGMP for IPv4 groups, MLD for IPv6 groups. Use it to test multicast routing and IGMP/MLD snooping. See the [Group Management Protocol](/docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol) page.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The entry is disabled. Disabling an entry makes its interfaces leave its groups.</ArgTableRow>

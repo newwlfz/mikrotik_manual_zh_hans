@@ -6,10 +6,10 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## ipv6/dhcp-server/binding
-**类型：** 目录
+## ipv6/dhcp-server/binding 
+**类型：** Directory
 
-DHCPv6 Server 的绑定：分配给客户端的前缀和地址。动态绑定从服务器的地址池中创建；静态绑定为通过 DUID 和 IAID 标识的客户端分配固定前缀或地址。详情请参阅 [DHCPv6 Server](../../../network-management/dhcp/dhcpv6-server.md)。
+Bindings of the DHCPv6 servers: the prefixes and addresses given to clients. Dynamic bindings are created from the server's pools; static bindings give a client, identified by its DUID and IAID, a fixed prefix or address. For details, see [DHCPv6 Server](/docs/network-management/dhcp/dhcpv6-server).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid">The binding is invalid.</ArgTableRow>

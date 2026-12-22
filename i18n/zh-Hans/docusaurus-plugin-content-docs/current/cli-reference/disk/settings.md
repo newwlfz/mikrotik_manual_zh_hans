@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -16,9 +17,9 @@ translation_model: "deepseek-v4.1-flash"
 **类型：** 设置目录
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="default-mount-point-template" typ="string">Mount point template that new disks and partitions get in place of their own `mount-point-template` when they are added. The template variables are the same as on a disk item (`[slot]`, `[model]`, `[serial]`, `[fw-version]`, `[fs-label]`, `[fs-uuid]`, `[fs]`). Default: [slot].</ArgTableRow>
-<ArgTableRow arg="auto-smb-sharing" typ="bool">Whether a new disk or partition automatically gets an SMB share (see the SMB page). New items created by a later format get the share as well, and so do new `tmpfs` folders. The default configuration of some routers, for example the hAP ax², sets it to `yes`, so new disks and folders are shared on the LAN. Default: no.</ArgTableRow>
-<ArgTableRow arg="auto-smb-user" typ="enum">Default user of the automatic SMB share created by `auto-smb-sharing=yes`. Default: guest.</ArgTableRow>
-<ArgTableRow arg="auto-media-sharing" typ="bool">Whether a new disk or partition, including a new `tmpfs` folder, is automatically added to the DLNA media server (`/ip/media`). The default configuration of some routers, for example the hAP ax², sets it to `yes`. Default: no.</ArgTableRow>
-<ArgTableRow arg="auto-media-interface" typ="iface_enum { none }">Interface used in the dynamic `/ip/media` entry created for a new disk when `auto-media-sharing=yes`. The default configuration of some routers, for example the hAP ax², sets it to `bridge`. Default: none.</ArgTableRow>
+<ArgTableRow arg="default-mount-point-template" typ="string">新增磁盘和分区在添加时使用的挂载点模板，用于替代其自身的 `mount-point-template`。模板变量与磁盘项上的变量相同（`[slot]`、`[model]`、`[serial]`、`[fw-version]`、`[fs-label]`、`[fs-uuid]`、`[fs]`）。默认：[slot]。</ArgTableRow>
+<ArgTableRow arg="auto-smb-sharing" typ="bool">新增磁盘或分区是否自动获得 SMB 共享（请参阅 SMB 页面）。后续格式化创建的新项也会获得该共享，新增的 `tmpfs` 文件夹同样如此。某些路由器（例如 hAP ax²）的默认配置将其设置为 `yes`，因此新磁盘和文件夹会在 LAN 上共享。默认：no。</ArgTableRow>
+<ArgTableRow arg="auto-smb-user" typ="enum">由 `auto-smb-sharing=yes` 创建的自动 SMB 共享的默认用户。默认：guest。</ArgTableRow>
+<ArgTableRow arg="auto-media-sharing" typ="bool">新增磁盘或分区（包括新增的 `tmpfs` 文件夹）是否自动添加到 DLNA 媒体服务器（`/ip/media`）。某些路由器（例如 hAP ax²）的默认配置将其设置为 `yes`。默认：no。</ArgTableRow>
+<ArgTableRow arg="auto-media-interface" typ="iface_enum { none }">当 `auto-media-sharing=yes` 时，为新磁盘创建的动态 `/ip/media` 条目所使用的接口。某些路由器（例如 hAP ax²）的默认配置将其设置为 `bridge`。默认值：无。</ArgTableRow>
 </ArgTable>

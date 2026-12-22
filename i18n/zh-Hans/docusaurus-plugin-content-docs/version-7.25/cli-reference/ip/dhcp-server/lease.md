@@ -6,10 +6,10 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## ip/dhcp-server/lease
-**类型：** 目录
+## ip/dhcp-server/lease 
+**类型：** Directory
 
-DHCP Server 的租约。客户端从地址池获取地址时创建动态租约；静态租约可为特定客户端指定固定地址、地址池或专属设置。详情请参阅 [DHCP Server](../../../network-management/dhcp/server.md)。
+Leases of the DHCP servers. Dynamic leases are created when clients get an address from a pool; static leases give a specific client a fixed address, a pool, or its own settings. For details, see [DHCP Server](/docs/network-management/dhcp/server).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The lease is disabled.</ArgTableRow>

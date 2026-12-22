@@ -8,26 +8,26 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 ## interface/ethernet/switch/port-isolation 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
-CRS 交换机支持灵活的多级隔离功能，可用于用户访问控制、流量工程以及高级安全和网络管理。这些隔离功能提供有序的交换架构，使用户能够按端口、MAC 地址、VLAN、协议、流和帧类型轻松配置并控制访问。支持以下隔离和泄漏功能：
+The CRS switches support flexible multi-level isolation features, which can be used for user access control, traffic engineering and advanced security and network management. The isolation features provide an organized fabric structure allowing the user to easily program and control the access by port, MAC address, VLAN, protocol, flow, and frame type. The following isolation and leakage features are supported:
 
-- 端口级隔离
-- MAC 级隔离
-- VLAN 级隔离
-- 协议级隔离
-- 流级隔离
-- 上述功能的自由组合
+- Port-level isolation
+- MAC-level isolation
+- VLAN-level isolation
+- Protocol-level isolation
+- Flow-level isolation
+- Free combination of the above
 
-端口级隔离支持在源端口和目标端口上使用不同的控制方案。每个条目均可配置为对源端口或目标端口进行访问控制。
+Port-level isolation supports different control schemes on the source port and destination port. Each entry can be programmed with access control for either the source port or the destination port.
 
-- 当条目配置为源端口访问控制时，该条目为。
+- When the entry is programmed with source port access control, the entry is.
 
-应用于入站数据包。
+applied to the ingress packets.
 
-- 当条目配置了目的端口访问控制时，该条目
+- When the entry is programmed with destination port access control, the entry
 
-将应用于出站数据包。
+is applied to the egress packets.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
@@ -54,7 +54,7 @@ Lookup type of the isolation/leakage entry:
 
 ## interface/ethernet/switch/port-isolation 
 **系统能力：** rbswitch
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>

@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,7 +18,7 @@ translation_model: "deepseek-v4.1-flash"
 从文件导入密钥。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="file-name" typ="file">Name of the file to import the key from.</ArgTableRow>
-<ArgTableRow arg="name" typ="string">Name for the imported key.</ArgTableRow>
-<ArgTableRow arg="passphrase" typ="string">Passphrase for the key file.</ArgTableRow>
+<ArgTableRow arg="file-name" typ="file">导入密钥所用的文件名称。</ArgTableRow>
+<ArgTableRow arg="name" typ="string">为导入的密钥指定的名称。</ArgTableRow>
+<ArgTableRow arg="passphrase" typ="string">密钥文件的密码短语。</ArgTableRow>
 </ArgTable>

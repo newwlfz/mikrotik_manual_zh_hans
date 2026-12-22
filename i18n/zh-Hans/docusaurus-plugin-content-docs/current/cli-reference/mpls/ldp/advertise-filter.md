@@ -4,9 +4,10 @@ sidebar_position: 2
 title: "advertise-filter"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/ldp/advertise-filter
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -23,7 +24,7 @@ translation_model: "deepseek-v4.1-flash"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="vrf" typ="enum (any) { any:0xffffffff }" unset="1"></ArgTableRow>
-<ArgTableRow arg="prefix" typ="address (flags=46/)" unset="1">Prefix to match. A rule matches a binding whose prefix it includes.</ArgTableRow>
-<ArgTableRow arg="neighbor" typ="address (flags=46/)" unset="1">Neighbor to which this filter applies.</ArgTableRow>
-<ArgTableRow arg="advertise" typ="bool" unset="1">Whether to advertise label bindings to the neighbors for the specified prefix. If parameter is unset then matching prefix is not advertised.</ArgTableRow>
+<ArgTableRow arg="prefix" typ="address (flags=46/)" unset="1">要匹配的前缀。规则会匹配包含该前缀的绑定。</ArgTableRow>
+<ArgTableRow arg="neighbor" typ="address (flags=46/)" unset="1">该过滤器适用的邻居。</ArgTableRow>
+<ArgTableRow arg="advertise" typ="bool" unset="1">是否向指定前缀的邻居通告标签绑定。若参数未设置，则不匹配的前缀不会被通告。</ArgTableRow>
 </ArgTable>

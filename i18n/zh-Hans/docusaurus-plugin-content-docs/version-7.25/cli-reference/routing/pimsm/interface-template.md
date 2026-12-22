@@ -2,6 +2,10 @@
 title: "interface-template"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/pimsm/interface-template
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -18,16 +22,16 @@ captured_at: '2026-12-12T06:33:11.813Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="instance" typ="enum" mandatory="1">Name of the PIM instance this interface template belongs to.</ArgTableRow>
+<ArgTableRow arg="instance" typ="enum" mandatory="1">此接口模板所属的 PIM 实例名称。</ArgTableRow>
 <ArgTableRow arg="interfaces" typ="object { interface: iface_enum
- }" unset="1">List of interfaces that will participate in PIM.</ArgTableRow>
-<ArgTableRow arg="hello-period" typ="time">Periodic interval for Hello messages.</ArgTableRow>
-<ArgTableRow arg="hello-delay" typ="time">Randomized interval for the initial Hello message on interface startup or detecting a new neighbor.</ArgTableRow>
-<ArgTableRow arg="priority" typ="num">The Designated Router (DR) priority. A single Designated Router is elected on each network. The priority is used only if all neighbors have advertised a priority option. The numerically largest priority is preferred. In case of a tie or if priority is not used - the numerically largest IP address is preferred.</ArgTableRow>
+ }" unset="1">将参与 PIM 的接口列表。</ArgTableRow>
+<ArgTableRow arg="hello-period" typ="time">Hello 消息的周期性发送间隔。</ArgTableRow>
+<ArgTableRow arg="hello-delay" typ="time">接口启动或检测到新邻居时，初始 Hello 消息的随机化间隔。</ArgTableRow>
+<ArgTableRow arg="priority" typ="num">指定路由器（DR）优先级。每个网络选举一个指定路由器。仅当所有邻居都通告了优先级选项时，才使用该优先级。数值最大的优先级优先。若出现平局或未使用优先级，则优先选择数值最大的 IP 地址。</ArgTableRow>
 <ArgTableRow arg="join-prune-period" typ="time"></ArgTableRow>
-<ArgTableRow arg="propagation-delay" typ="time">Sets the value for a prune pending timer. It is used by upstream routers to figure out how long they should wait for a Join override message before pruning an interface that has join suppression enabled.</ArgTableRow>
-<ArgTableRow arg="override-interval" typ="time">Sets the maximum time period over which to randomize when scheduling a delayed override Join message on a network that has join suppression enabled.</ArgTableRow>
-<ArgTableRow arg="join-tracking-support" typ="bool">Sets the value of a Tracking (T) bit in the LAN Prune Delay option in the Hello message. When enabled, a router advertises its willingness to disable Join suppression. It is possible for upstream routers to explicitly track the join membership of individual downstream routers if Join suppression is disabled. Unless all PIM routers on a link negotiate this capability, explicit tracking and the disabling of the Join suppression mechanism are not possible.</ArgTableRow>
+<ArgTableRow arg="propagation-delay" typ="time">设置 prune pending 定时器的值。上游路由器用它来确定：在修剪启用了 join suppression 的接口之前，应等待 Join override 消息多久。</ArgTableRow>
+<ArgTableRow arg="override-interval" typ="time">设置启用 join suppression 的网络在调度延迟 Join override 消息时用于随机化的最大时间范围。</ArgTableRow>
+<ArgTableRow arg="join-tracking-support" typ="bool">设置 Hello 消息中 LAN Prune Delay 选项内 Tracking (T) 位的值。启用后，路由器会通告其愿意禁用 Join suppression。如果禁用了 Join suppression，上游路由器可以显式跟踪各个下游路由器的加入成员关系。除非链路上的所有 PIM 路由器都协商此能力，否则无法进行显式跟踪，也无法禁用 Join suppression 机制。</ArgTableRow>
 <ArgTableRow arg="source-addresses" typ="object { address: address (flags=46)
  }" unset="1"></ArgTableRow>
 </ArgTable>

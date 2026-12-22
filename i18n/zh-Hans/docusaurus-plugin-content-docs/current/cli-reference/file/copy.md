@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,5 +18,5 @@ translation_model: "deepseek-v4.1-flash"
 复制文件或目录。目录将连同全部内容递归复制。详情请参阅 [文件](../../system-information-and-utilities/files.md#copy-a-file-or-directory) 指南。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="file">Destination name of the copy. Can include a path, to copy into a different directory.</ArgTableRow>
+<ArgTableRow arg="name" typ="file">复制操作的目标名称。可包含路径，以便复制到其他目录。</ArgTableRow>
 </ArgTable>

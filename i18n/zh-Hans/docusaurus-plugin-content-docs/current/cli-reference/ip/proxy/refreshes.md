@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,11 +18,11 @@ translation_model: "deepseek-v4.1-flash"
 统计代理在应答客户端之前向服务器重新验证的缓存对象。重新验证对象时，代理发送带 `If-Modified-Since` 或 `If-None-Match` 的条件请求。每个计数器统计一种原因。有关缓存的概述，请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="url-requests" typ="num">Objects whose URL has a query string. The proxy revalidates them on every request.</ArgTableRow>
+<ArgTableRow arg="url-requests" typ="num">URL 带有查询字符串的对象。代理会在每次请求时重新验证这些对象。</ArgTableRow>
 <ArgTableRow arg="request-max-age" typ="num"></ArgTableRow>
 <ArgTableRow arg="expired" typ="num"></ArgTableRow>
 <ArgTableRow arg="response-max-age" typ="num"></ArgTableRow>
 <ArgTableRow arg="config-max-fresh" typ="num"></ArgTableRow>
 <ArgTableRow arg="heuristic" typ="num"></ArgTableRow>
-<ArgTableRow arg="other" typ="num">Other reasons, for example an object that has an `ETag` header but no `Last-Modified` header.</ArgTableRow>
+<ArgTableRow arg="other" typ="num">其他原因，例如对象带有 `ETag` 标头但没有 `Last-Modified` 标头。</ArgTableRow>
 </ArgTable>

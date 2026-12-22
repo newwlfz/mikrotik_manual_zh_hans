@@ -3,17 +3,14 @@ sidebar_key: "cli-reference/ip/socks"
 title: "socks"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/socks
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## ip/socks
-**类型：** 设置目录
+## ip/socks 
+**类型：** Settings Directory
 
-SOCKS 代理服务器在其 TCP 端口接受 SOCKS 客户端连接，并将其转发至所请求的目标，同时应用 [`access`](./socks/access.md) 规则和可选的 [`users`](./socks/users.md) 身份验证。有关详细信息，请参阅 [SOCKS](./socks.md)。
+The SOCKS proxy server accepts SOCKS client connections on its TCP port and relays them to the requested destinations, applying the [`access`](/docs/cli-reference/ip/socks/access) rules and, optionally, [`users`](/docs/cli-reference/ip/socks/users) authentication. For more information, see [SOCKS](/docs/cli-reference/ip/socks).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Whether the SOCKS proxy server runs. Default: `no`.</ArgTableRow>
@@ -24,11 +21,11 @@ SOCKS 代理服务器在其 TCP 端口接受 SOCKS 客户端连接，并将其�
 <ArgTableRow arg="version" typ="enum (4 | 5)">
 SOCKS protocol version the server accepts.
 - `4` (default) - Accept only SOCKS4 clients.
-- `5` - Accept only SOCKS5 clients. Required for password authentication and for the [`socksify`](./socksify.md) service, which always speaks SOCKS5.
+- `5` - Accept only SOCKS5 clients. Required for password authentication and for the [`socksify`](/docs/cli-reference/ip/socksify) service, which always speaks SOCKS5.
 </ArgTableRow>
 <ArgTableRow arg="auth-method" typ="enum (none | password)">
 Authentication the server requires from clients.
 - `none` (default) - No authentication.
-- `password` - Clients must authenticate with a username and password from [`users`](./socks/users.md). If no users exist, every connection is rejected.
+- `password` - Clients must authenticate with a username and password from [`users`](/docs/cli-reference/ip/socks/users). If no users exist, every connection is rejected.
 </ArgTableRow>
 </ArgTable>

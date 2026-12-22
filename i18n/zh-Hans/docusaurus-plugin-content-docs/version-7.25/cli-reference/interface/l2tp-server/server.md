@@ -2,6 +2,10 @@
 title: "server"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/l2tp-server/server
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -10,23 +14,23 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **类型：** 设置目录
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="enabled" typ="bool">Enables or disables the L2TP server.</ArgTableRow>
-<ArgTableRow arg="max-mtu" typ="num">Maximum Transmission Unit. Maximum packet size that the L2TP interface can send without packet fragmentation.</ArgTableRow>
-<ArgTableRow arg="max-mru" typ="num">Maximum Receive Unit. Maximum packet size that the L2TP interface can receive without packet fragmentation.</ArgTableRow>
-<ArgTableRow arg="mrru" typ="num">Maximum packet size that can be received on the link. If a packet is bigger than tunnel MTU, it is split into multiple packets, allowing full-size IP or Ethernet packets to be sent over the tunnel.</ArgTableRow>
-<ArgTableRow arg="authentication" typ="ubit (pap, chap, mschap1, mschap2)">Allowed authentication methods.</ArgTableRow>
-<ArgTableRow arg="keepalive-timeout" typ="enum (disabled) { disabled:0 }">Keepalive timeout in seconds.</ArgTableRow>
-<ArgTableRow arg="max-sessions" typ="num">Maximum number of concurrent L2TP sessions.</ArgTableRow>
-<ArgTableRow arg="default-profile" typ="enum">Specifies which PPP profile configuration is used when establishing the tunnel.</ArgTableRow>
-<ArgTableRow arg="use-ipsec" typ="enum (no | yes | required) { no:0, yes:1, required:2 }">Whether to use IPsec encryption. `required` forces all clients to use IPsec.</ArgTableRow>
-<ArgTableRow arg="ipsec-secret" typ="string">IPsec pre-shared key.</ArgTableRow>
-<ArgTableRow arg="caller-id-type" typ="enum (ip-address | number) { ip-address:0, number:1 }">Caller ID type reported to the client.</ArgTableRow>
-<ArgTableRow arg="one-session-per-host" typ="bool">Whether to allow only one session per host.</ArgTableRow>
-<ArgTableRow arg="allow-fast-path" typ="bool">Whether to allow FastPath processing.</ArgTableRow>
-<ArgTableRow arg="l2tpv3-circuit-id" typ="string">L2TPv3 circuit identifier.</ArgTableRow>
-<ArgTableRow arg="l2tpv3-cookie-length" typ="enum (0 | 4-bytes | 8-bytes) { 0:0, 4-bytes:4, 8-bytes:8 }">L2TPv3 cookie length.</ArgTableRow>
-<ArgTableRow arg="l2tpv3-digest-hash" typ="enum (none | md5 | sha1) { none:99, md5:0, sha1:1 }">L2TPv3 digest hash algorithm.</ArgTableRow>
-<ArgTableRow arg="l2tpv3-ether-interface-list" typ="enum">Interface list for L2TPv3 Ethernet pseudowire endpoints.</ArgTableRow>
-<ArgTableRow arg="accept-pseudowire-type" typ="enum (all | ether | ppp) { all:0, ether:5, ppp:7 }">Accepted pseudowire types.</ArgTableRow>
-<ArgTableRow arg="accept-proto-version" typ="enum (all | l2tpv2 | l2tpv3) { all:0, l2tpv2:2, l2tpv3:3 }">Accepted L2TP protocol versions.</ArgTableRow>
+<ArgTableRow arg="enabled" typ="bool">启用或禁用 L2TP 服务器。</ArgTableRow>
+<ArgTableRow arg="max-mtu" typ="num">最大传输单元。L2TP 接口在不分片的情况下可发送的最大数据包大小。</ArgTableRow>
+<ArgTableRow arg="max-mru" typ="num">最大接收单元。L2TP 接口在不分片的情况下可接收的最大数据包大小。</ArgTableRow>
+<ArgTableRow arg="mrru" typ="num">链路上可接收的最大数据包大小。如果数据包大于隧道 MTU，则会将其拆分为多个数据包，从而允许通过隧道发送完整大小的 IP 或以太网数据包。</ArgTableRow>
+<ArgTableRow arg="authentication" typ="ubit (pap, chap, mschap1, mschap2)">允许的身份验证方法。</ArgTableRow>
+<ArgTableRow arg="keepalive-timeout" typ="enum (disabled) { disabled:0 }">Keepalive 超时时间，单位为秒。</ArgTableRow>
+<ArgTableRow arg="max-sessions" typ="num">并发 L2TP 会话的最大数量。</ArgTableRow>
+<ArgTableRow arg="default-profile" typ="enum">指定建立隧道时使用的 PPP 配置文件配置。</ArgTableRow>
+<ArgTableRow arg="use-ipsec" typ="enum (no | yes | required) { no:0, yes:1, required:2 }">是否使用 IPsec 加密。`required` 强制所有客户端使用 IPsec。</ArgTableRow>
+<ArgTableRow arg="ipsec-secret" typ="string">IPsec 预共享密钥。</ArgTableRow>
+<ArgTableRow arg="caller-id-type" typ="enum (ip-address | number) { ip-address:0, number:1 }">向客户端报告的 Caller ID 类型。</ArgTableRow>
+<ArgTableRow arg="one-session-per-host" typ="bool">是否仅允许每台主机使用一个会话。</ArgTableRow>
+<ArgTableRow arg="allow-fast-path" typ="bool">是否允许 FastPath 处理。</ArgTableRow>
+<ArgTableRow arg="l2tpv3-circuit-id" typ="string">L2TPv3 电路标识符。</ArgTableRow>
+<ArgTableRow arg="l2tpv3-cookie-length" typ="enum (0 | 4-bytes | 8-bytes) { 0:0, 4-bytes:4, 8-bytes:8 }">L2TPv3 cookie 长度。</ArgTableRow>
+<ArgTableRow arg="l2tpv3-digest-hash" typ="enum (none | md5 | sha1) { none:99, md5:0, sha1:1 }">L2TPv3 摘要哈希算法。</ArgTableRow>
+<ArgTableRow arg="l2tpv3-ether-interface-list" typ="enum">用于 L2TPv3 以太网伪线端点的接口列表。</ArgTableRow>
+<ArgTableRow arg="accept-pseudowire-type" typ="enum (all | ether | ppp) { all:0, ether:5, ppp:7 }">接受的伪线类型。</ArgTableRow>
+<ArgTableRow arg="accept-proto-version" typ="enum (all | l2tpv2 | l2tpv3) { all:0, l2tpv2:2, l2tpv3:3 }">接受的 L2TP 协议版本。</ArgTableRow>
 </ArgTable>

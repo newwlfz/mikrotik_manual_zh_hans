@@ -8,10 +8,10 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## ip/dhcp-server/matcher
-**类型：** 目录
+## ip/dhcp-server/matcher 
+**类型：** Directory
 
-将特定 IP 地址池中的地址分配给请求中包含匹配 DHCP 选项的客户端，例如厂商类标识符或主机名。具有静态租约的客户端即使被匹配器匹配，也仍保留其静态租约。示例请参阅 [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server)。
+Assigns addresses from a specific IP pool to clients whose request contains a matching DHCP option, for example a vendor class identifier or host name. Clients with a static lease keep their static lease even when a matcher matches them. For examples, see [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The matcher is disabled.</ArgTableRow>

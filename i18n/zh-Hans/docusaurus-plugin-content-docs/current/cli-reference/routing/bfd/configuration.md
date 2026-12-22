@@ -4,9 +4,10 @@ sidebar_position: 2
 title: "configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bfd/configuration
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -22,17 +23,17 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="vrf" typ="enum" unset="1">VRF of the sessions the entry matches. An entry without `vrf` matches sessions in every VRF.</ArgTableRow>
+<ArgTableRow arg="vrf" typ="enum" unset="1">该条目所匹配会话的 VRF。不带 `vrf` 的条目会匹配所有 VRF 中的会话。</ArgTableRow>
 <ArgTableRow arg="interfaces" typ="object { interface: iface_enum
- }" unset="1">Interfaces or interface lists of the single-hop sessions the entry matches, for example `ether2` or the built-in `static` list. Multihop sessions have no interface and do not match.</ArgTableRow>
+ }" unset="1">该条目所匹配的单跳会话的接口或接口列表，例如 `ether2` 或内置的 `static` 列表。多跳会话没有接口，因此不会匹配。</ArgTableRow>
 <ArgTableRow arg="addresses" typ="object { address: alt { ipv6: ip6Prefix
 , ip: ipPrefix
  }
- }" unset="1">Neighbor addresses or prefixes of the sessions the entry matches. Matches single-hop and multihop sessions.</ArgTableRow>
-<ArgTableRow arg="address-list" typ="enum" unset="1">Firewall address list with the neighbor addresses of the sessions the entry matches. Matches single-hop and multihop sessions.</ArgTableRow>
-<ArgTableRow arg="min-tx" typ="time" unset="1">Desired transmit interval: how often this router wants to send control packets. The interval used is the larger of this value and the neighbor's `min-rx`. Up to 4294 seconds. Default: 200ms.</ArgTableRow>
-<ArgTableRow arg="min-rx" typ="time" unset="1">Required minimum receive interval: the shortest interval at which this router accepts control packets from the neighbor. The neighbor sends no faster than this. Up to 4294 seconds. Default: 200ms.</ArgTableRow>
-<ArgTableRow arg="multiplier" typ="num" unset="1">Detection multiplier sent to the neighbor. The neighbor declares the session down when it receives no packet for `multiplier` times its receive interval (its `hold-time`). This router's own detection time uses the neighbor's multiplier. 1 to 255. Default: 5.</ArgTableRow>
-<ArgTableRow arg="forbid-bfd" typ="bool" unset="1">With `yes`, the sessions the entry matches are forbidden: they stay inactive with the comment `BFD forbidden for interface` or `BFD forbidden for destination address`. Default: no.</ArgTableRow>
+ }" unset="1">该条目所匹配会话的邻居地址或前缀。可匹配单跳和多跳会话。</ArgTableRow>
+<ArgTableRow arg="address-list" typ="enum" unset="1">包含该条目所匹配会话的邻居地址的防火墙地址列表。可匹配单跳和多跳会话。</ArgTableRow>
+<ArgTableRow arg="min-tx" typ="time" unset="1">期望的发送间隔：此路由器希望发送控制数据包的频率。实际使用的间隔取该值与邻居的 `min-rx` 中的较大值。最大为 4294 秒。默认：200ms。</ArgTableRow>
+<ArgTableRow arg="min-rx" typ="time" unset="1">要求的最小接收间隔：此路由器接受邻居控制数据包的最短间隔。邻居的发送速度不会快于该间隔。最大为 4294 秒。默认：200ms。</ArgTableRow>
+<ArgTableRow arg="multiplier" typ="num" unset="1">发送给邻居的检测倍数。当邻居在 `multiplier` 倍其接收间隔（即其 `hold-time`）内未收到数据包时，会宣告会话失效。此路由器自身的检测时间使用邻居的倍数。1 到 255。默认：5。</ArgTableRow>
+<ArgTableRow arg="forbid-bfd" typ="bool" unset="1">设为 `yes` 时，该条目匹配的会话将被禁止：这些会话保持非活动状态，并带有注释 `BFD forbidden for interface` 或 `BFD forbidden for destination address`。默认：no。</ArgTableRow>
 <ArgTableRow arg="keyring" typ="enum" mandatory="1"></ArgTableRow>
 </ArgTable>

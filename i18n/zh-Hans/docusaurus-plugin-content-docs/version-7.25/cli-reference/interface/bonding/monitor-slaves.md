@@ -6,10 +6,10 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## interface/bonding/monitor-slaves
-**类型：** 命令
+## interface/bonding/monitor-slaves 
+**类型：** Command
 
-命令用于监控各个 bonding 端口。
+Command is used to monitor individual bonding ports.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="active">active</ArgTableRow>

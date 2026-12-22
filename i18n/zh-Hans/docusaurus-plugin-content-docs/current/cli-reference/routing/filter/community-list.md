@@ -4,15 +4,12 @@ sidebar_position: 4
 title: "community-list"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/community-list
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## routing/filter/community-list
-**类型：** 目录
+## routing/filter/community-list 
+**类型：** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

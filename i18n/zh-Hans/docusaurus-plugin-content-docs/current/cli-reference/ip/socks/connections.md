@@ -4,17 +4,14 @@ sidebar_position: 2
 title: "connections"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/socks/connections
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## ip/socks/connections 
-**类型：** 目录
+**类型：** Directory
 
-活动代理连接的只读列表。代理连接打开期间，条目持续存在。详情请参阅 [SOCKS](../../../network-management.md)。
+Read-only list of active proxied connections. An entry exists while a proxied connection is open. For more information, see [SOCKS](/docs/network-management).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="src-address" typ="composite { address: alt { addr-ipv4: ipAddr
@@ -39,5 +36,5 @@ Type of the connection.
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="user" typ="enum">Username from [`users`](./users.md) the client authenticated with. Empty when `auth-method=none`.</ArgTableRow>
+<ArgTableRow arg="user" typ="enum">Username from [`users`](/docs/cli-reference/ip/socks/users) the client authenticated with. Empty when `auth-method=none`.</ArgTableRow>
 </ArgTable>

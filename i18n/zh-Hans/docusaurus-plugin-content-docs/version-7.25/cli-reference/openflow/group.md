@@ -2,6 +2,10 @@
 title: "group"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/openflow/group
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -15,14 +19,14 @@ captured_at: '2026-12-12T06:33:11.813Z'
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="switch" typ="enum">Controller name that installed the group.</ArgTableRow>
-<ArgTableRow arg="id" typ="num">Identifier of the group.</ArgTableRow>
-<ArgTableRow arg="type" typ="enum (all | select | indirect | ff)">Group type that determines how the action buckets are processed: all, select, indirect, or fast failover.</ArgTableRow>
-<ArgTableRow arg="bucket-count" typ="num">Number of action buckets in the group.</ArgTableRow>
-<ArgTableRow arg="flow-count" typ="num">Number of flow entries that reference the group.</ArgTableRow>
-<ArgTableRow arg="buckets" typ="string">List of action buckets in the group.</ArgTableRow>
-<ArgTableRow arg="bytes" typ="num">Number of bytes processed by the group.</ArgTableRow>
-<ArgTableRow arg="packets" typ="num">Number of packets processed by the group.</ArgTableRow>
-<ArgTableRow arg="duration" typ="time">Time since the group was installed.</ArgTableRow>
-<ArgTableRow arg="bucket-stats" typ="string">Per-bucket packet and byte statistics.</ArgTableRow>
+<ArgTableRow arg="switch" typ="enum">安装该组的控制器名称。</ArgTableRow>
+<ArgTableRow arg="id" typ="num">组的标识符。</ArgTableRow>
+<ArgTableRow arg="type" typ="enum (all | select | indirect | ff)">决定动作桶处理方式的组类型：all、select、indirect 或 fast failover。</ArgTableRow>
+<ArgTableRow arg="bucket-count" typ="num">组中动作桶的数量。</ArgTableRow>
+<ArgTableRow arg="flow-count" typ="num">引用该组的流条目数。</ArgTableRow>
+<ArgTableRow arg="buckets" typ="string">组中的操作桶列表。</ArgTableRow>
+<ArgTableRow arg="bytes" typ="num">该组已处理的字节数。</ArgTableRow>
+<ArgTableRow arg="packets" typ="num">该组已处理的数据包数。</ArgTableRow>
+<ArgTableRow arg="duration" typ="time">自该组安装以来的时间。</ArgTableRow>
+<ArgTableRow arg="bucket-stats" typ="string">每个桶的数据包和数据字节统计。</ArgTableRow>
 </ArgTable>

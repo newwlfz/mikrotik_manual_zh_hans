@@ -4,17 +4,14 @@ sidebar_position: 11
 title: "flat-snoop"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/flat-snoop
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/wifi/flat-snoop 
-**类型：** 命令
+**类型：** Command
 
-扫描 AP 和站点：监控频率使用情况，并显示哪些设备使用各频率。相比 `scan`，它提供更详细的邻近 AP 信息，以及按频率统计的站点和 AP 数量概览。以接口作为第一个参数，并接受 `duration` 和 `freeze-frame-interval`（默认 1s）。请参阅 [WiFi](../wireless.md)。
+Surveys APs and stations: monitors frequency usage and shows which devices use each frequency. It gives more detail about nearby APs than `scan`, and an overview of station and AP counts per frequency. Takes the interface as the first argument, and `duration` and `freeze-frame-interval` (default 1s). See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="M" typ="mikrotik-oui"></ArgTableRow>

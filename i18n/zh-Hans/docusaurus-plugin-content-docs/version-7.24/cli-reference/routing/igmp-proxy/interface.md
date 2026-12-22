@@ -2,7 +2,7 @@
 title: "interface"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/igmp-proxy/interface
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -49,6 +49,6 @@ Flags: X - disabled, I - inactive, D - dynamic; U - upstream
 <ArgTableRow arg="source-ip-address" typ="ipAddr">接口检测到的源 IP。</ArgTableRow>
 <ArgTableRow arg="rx-bytes" typ="num">接口上接收到的组播流量总量。</ArgTableRow>
 <ArgTableRow arg="rx-packets" typ="num">接口上接收到的组播数据包总量。</ArgTableRow>
-<ArgTableRow arg="tx-bytes" typ="num">The total amount of transmitted multicast traffic on the interface.</ArgTableRow>
+<ArgTableRow arg="tx-bytes" typ="num">接口上已传输的多播流量总量。</ArgTableRow>
 <ArgTableRow arg="tx-packets" typ="num">接口上发送的多播数据包总量。</ArgTableRow>
 </ArgTable>

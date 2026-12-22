@@ -3,9 +3,10 @@ sidebar_key: "cli-reference/routing/stats/process"
 title: "process"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/stats/process
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -21,15 +22,15 @@ translation_model: "deepseek-v4.1-flash"
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="tasks" typ="multi { task: string
- }">Routing tasks that run in the process, for example `fib`, `ospf` or `bgp-IP-192.0.2.1`.</ArgTableRow>
-<ArgTableRow arg="private-mem-blocks" typ="num">Private memory, which only the task that allocated it can use.</ArgTableRow>
-<ArgTableRow arg="shared-mem-blocks" typ="num">Shared memory of the process, which all routing tasks can use.</ArgTableRow>
+ }">在该进程中运行的路由任务，例如 `fib`、`ospf` 或 `bgp-IP-192.0.2.1`。</ArgTableRow>
+<ArgTableRow arg="private-mem-blocks" typ="num">私有内存只能由分配它的任务使用。</ArgTableRow>
+<ArgTableRow arg="shared-mem-blocks" typ="num">进程的共享内存可供所有路由任务使用。</ArgTableRow>
 <ArgTableRow arg="pss" typ="num"></ArgTableRow>
 <ArgTableRow arg="rss" typ="num"></ArgTableRow>
 <ArgTableRow arg="vms" typ="num"></ArgTableRow>
 <ArgTableRow arg="retired" typ="num"></ArgTableRow>
-<ArgTableRow arg="id" typ="enum ()">Name of the process: `main`, `fib`, `policy`, `static`, `bfd`, `ospf`, `pim`, `mpls`, `rip`, `bgp`, `fantasy`, `bgp-remote-<n>` for BGP session processes, or a number. [`/routing/bgp/session`](../bgp/session.md) shows the process of each session as a number in `input.procid` and `output.procid` (1 is the main process).</ArgTableRow>
-<ArgTableRow arg="pid" typ="num">Operating system process ID.</ArgTableRow>
+<ArgTableRow arg="id" typ="enum ()">进程名称：`main`、`fib`、`policy`、`static`、`bfd`、`ospf`、`pim`、`mpls`、`rip`、`bgp`、`fantasy`，以及用于 BGP 会话进程的 `bgp-remote-<n>`，也可以是一个数字。[`/routing/bgp/session`](../bgp/session.md) 会在 `input.procid` 和 `output.procid` 中以数字显示每个会话的进程（其中 1 是主进程）。</ArgTableRow>
+<ArgTableRow arg="pid" typ="num">操作系统进程 ID。</ArgTableRow>
 <ArgTableRow arg="rpid" typ="num"></ArgTableRow>
 <ArgTableRow arg="task-count" typ="num"></ArgTableRow>
 <ArgTableRow arg="process-time" typ="time"></ArgTableRow>

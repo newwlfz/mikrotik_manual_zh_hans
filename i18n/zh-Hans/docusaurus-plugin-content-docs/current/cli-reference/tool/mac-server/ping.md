@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,5 +18,5 @@ translation_model: "deepseek-v4.1-flash"
 MAC Ping 服务器设置。启用该服务器后，路由器会响应发送到其 MAC 地址的 Ping 请求（`/ping <MAC address>`）。示例请参阅 [MAC server](../../../management-tools.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="enabled" typ="bool">Whether the router answers MAC pings. It is also needed for the router's own MAC pings: with the server disabled, they fail with the status `unknown interface`. ARP ping does not depend on this setting. Default: yes.</ArgTableRow>
+<ArgTableRow arg="enabled" typ="bool">路由器是否响应 MAC Ping。路由器自身发起的 MAC Ping 也需要此设置：禁用服务器后，这些 Ping 会失败，状态为 `unknown interface`。ARP Ping 不依赖此设置。默认值：yes。</ArgTableRow>
 </ArgTable>

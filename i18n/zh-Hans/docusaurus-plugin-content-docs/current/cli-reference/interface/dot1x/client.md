@@ -4,18 +4,15 @@ sidebar_position: 1
 title: "client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/dot1x/client
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/dot1x/client
-**条件：** !smips
-**类型：** 目录
+## interface/dot1x/client 
+**Conditions:** !smips
+**类型：** Directory
 
-路由器作为 802.1X 请求方并向网络进行身份验证的端口。
+Ports where the router is an 802.1X supplicant and authenticates to the network.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>

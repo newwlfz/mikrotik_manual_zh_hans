@@ -2,6 +2,10 @@
 title: "shares"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/smb/shares
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -11,20 +15,20 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **类型：** 目录
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="D" typ="dynamic">The entry is created automatically.</ArgTableRow>
-<ArgTableRow arg="X" typ="disabled">The share is disabled and not accessible to clients.</ArgTableRow>
-<ArgTableRow arg="*" typ="default">The entry is a default entry created by the system.</ArgTableRow>
-<ArgTableRow arg="r" typ="read-only">The share only allows clients to read; write access is denied.</ArgTableRow>
-<ArgTableRow arg="c" typ="require-encryption">The share accepts only encrypted connections.</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">该条目会自动创建。</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">该共享已禁用，客户端无法访问。</ArgTableRow>
+<ArgTableRow arg="*" typ="default">该条目是由系统创建的默认条目。</ArgTableRow>
+<ArgTableRow arg="r" typ="read-only">该共享仅允许客户端读取，写入访问被拒绝。</ArgTableRow>
+<ArgTableRow arg="c" typ="require-encryption">该共享仅接受加密连接。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string" mandatory="1">Name of the SMB share that clients connect to.</ArgTableRow>
-<ArgTableRow arg="directory" typ="file">Directory on the router that the share points to. When it is not set, the value of `name` from the root directory is used. The directory is created automatically if it does not exist.</ArgTableRow>
-<ArgTableRow arg="read-only" typ="bool">Whether clients can only read the share. Access can also be restricted per user with `read-only` in [`users`](./users.md). Default: no.</ArgTableRow>
-<ArgTableRow arg="require-encryption" typ="bool">Whether only encrypted connections can access the share; recommended for macOS clients. Default: no.</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">客户端连接所使用的 SMB 共享名称。</ArgTableRow>
+<ArgTableRow arg="directory" typ="file">路由器上该共享指向的目录。未设置时，使用根目录中 `name` 的值。如果该目录不存在，则会自动创建。</ArgTableRow>
+<ArgTableRow arg="read-only" typ="bool">客户端是否只能读取该共享。也可以通过 [`users`](./users.md) 中的 `read-only` 按用户限制访问权限。默认：否。</ArgTableRow>
+<ArgTableRow arg="require-encryption" typ="bool">是否仅允许加密连接访问该共享；建议用于 macOS 客户端。默认：否。</ArgTableRow>
 <ArgTableRow arg="valid-users" typ="multi { array-id, user: enum
- }">List of SMB users allowed to access the share. When the list is empty, all users can access it.</ArgTableRow>
+ }">允许访问该共享的 SMB 用户列表。列表为空时，所有用户均可访问。</ArgTableRow>
 <ArgTableRow arg="invalid-users" typ="multi { array-id, user: enum
- }">List of SMB users explicitly denied access to the share.</ArgTableRow>
+ }">被明确拒绝访问该共享的 SMB 用户列表。</ArgTableRow>
 </ArgTable>

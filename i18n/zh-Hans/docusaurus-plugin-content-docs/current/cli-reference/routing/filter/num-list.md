@@ -4,9 +4,10 @@ sidebar_position: 6
 title: "num-list"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/num-list
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -21,6 +22,6 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="list" typ="enum" mandatory="1">Name of the list. Entries with the same name form one list.</ArgTableRow>
-<ArgTableRow arg="range" typ="range">Number or range of numbers, for example `100-1500`.</ArgTableRow>
+<ArgTableRow arg="list" typ="enum" mandatory="1">列表的名称。名称相同的条目组成一个列表。</ArgTableRow>
+<ArgTableRow arg="range" typ="range">数字或数字范围，例如 `100-1500`。</ArgTableRow>
 </ArgTable>

@@ -4,18 +4,15 @@ sidebar_position: 9
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/profile
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## user-manager/profile 
-**包：** userman-5
-**类型：** 目录
+**软件包：** userman-5
+**类型：** Directory
 
-为用户规划。在 `/user-manager` 中配合 `use-profiles=yes` 使用。在 `/user-manager/user-profile` 中为用户分配配置文件。
+Plans for users. Used with `use-profiles=yes` in `/user-manager`. A profile is given to a user in `/user-manager/user-profile`.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" mandatory="1">Name of the profile.</ArgTableRow>

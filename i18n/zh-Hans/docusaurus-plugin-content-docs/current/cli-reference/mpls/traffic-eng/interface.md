@@ -4,9 +4,10 @@ sidebar_position: 2
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/interface
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -23,14 +24,14 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">Interface the entry applies to.</ArgTableRow>
-<ArgTableRow arg="bandwidth" typ="num" unset="1">Bandwidth that TE tunnels can reserve on the interface, in bits per second.</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">条目适用的接口。</ArgTableRow>
+<ArgTableRow arg="bandwidth" typ="num" unset="1">接口上 TE 隧道可预留的带宽，单位为比特/秒。</ArgTableRow>
 <ArgTableRow arg="k-factor" typ="num" unset="1"></ArgTableRow>
 <ArgTableRow arg="resource-class" typ="num" unset="1"></ArgTableRow>
 <ArgTableRow arg="refresh-time" typ="time" unset="1"></ArgTableRow>
 <ArgTableRow arg="use-udp" typ="bool" unset="1"></ArgTableRow>
 <ArgTableRow arg="blockade-k-factor" typ="num" unset="1"></ArgTableRow>
-<ArgTableRow arg="te-metric" typ="num" unset="1">TE metric of the link in the direction of this router, flooded by OSPF and used by CSPF. If not set, the link has TE metric 1, also when its OSPF cost is higher.</ArgTableRow>
+<ArgTableRow arg="te-metric" typ="num" unset="1">朝向本路由器方向的链路的 TE 度量值，由 OSPF 泛洪并由 CSPF 使用。若未设置，链路 TE 度量值为 1，即使其 OSPF 开销更高也是如此。</ArgTableRow>
 <ArgTableRow arg="igp-flood-period" typ="time" unset="1"></ArgTableRow>
 <ArgTableRow arg="up-flood-thresholds" typ="multi { array-id, up-flood-threshold: num [0 .. 100]
  }" unset="1"></ArgTableRow>
@@ -39,7 +40,7 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="remaining-bw" typ="num">Bandwidth that is not reserved by tunnels.</ArgTableRow>
+<ArgTableRow arg="remaining-bw" typ="num">未被隧道预留的带宽。</ArgTableRow>
 <ArgTableRow arg="remaining-bw-prios" typ="multi { array-id, remaining-bw-prio: num
  }"></ArgTableRow>
 <ArgTableRow arg="lih" typ="num"></ArgTableRow>

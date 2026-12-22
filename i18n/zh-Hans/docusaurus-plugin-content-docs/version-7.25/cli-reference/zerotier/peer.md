@@ -2,6 +2,10 @@
 title: "peer"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/zerotier/peer
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -24,15 +28,15 @@ Columns: INSTANCE, ZT-ADDRESS, LATENCY, ROLE, PATH
 ```
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="B" typ="bonded">Whether the peer is bonded.</ArgTableRow>
+<ArgTableRow arg="B" typ="bonded">对端是否已绑定。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="instance" typ="enum">ZeroTier instance name.</ArgTableRow>
-<ArgTableRow arg="zt-address" typ="string">ZeroTier address of the peer.</ArgTableRow>
-<ArgTableRow arg="bonded" typ="bool">Whether the peer is bonded.</ArgTableRow>
-<ArgTableRow arg="latency" typ="time">Latency to the peer.</ArgTableRow>
-<ArgTableRow arg="role" typ="string">Role of the peer (PLANET, MOON, or LEAF).</ArgTableRow>
+<ArgTableRow arg="instance" typ="enum">ZeroTier 实例名称。</ArgTableRow>
+<ArgTableRow arg="zt-address" typ="string">对等端的 ZeroTier 地址。</ArgTableRow>
+<ArgTableRow arg="bonded" typ="bool">对等端是否已绑定。</ArgTableRow>
+<ArgTableRow arg="latency" typ="time">到对等端的延迟。</ArgTableRow>
+<ArgTableRow arg="role" typ="string">对等端的角色（PLANET、MOON 或 LEAF）。</ArgTableRow>
 <ArgTableRow arg="path" typ="multi { array-id, path: string
- }">Active path to the peer.</ArgTableRow>
+ }">到对端的活跃路径。</ArgTableRow>
 </ArgTable>

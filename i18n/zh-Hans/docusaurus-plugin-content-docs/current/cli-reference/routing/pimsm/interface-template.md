@@ -4,9 +4,10 @@ sidebar_position: 4
 title: "interface-template"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/interface-template
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -23,16 +24,16 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="instance" typ="enum" mandatory="1">Name of the PIM instance this interface template belongs to.</ArgTableRow>
+<ArgTableRow arg="instance" typ="enum" mandatory="1">此接口模板所属的 PIM 实例名称。</ArgTableRow>
 <ArgTableRow arg="interfaces" typ="object { interface: iface_enum
- }" unset="1">List of interfaces that will participate in PIM.</ArgTableRow>
-<ArgTableRow arg="hello-period" typ="time">Periodic interval for Hello messages. RFC 7761 sets the default hold time of a Hello to 3.5 times the hello period. Default: 30s.</ArgTableRow>
-<ArgTableRow arg="hello-delay" typ="time">Randomized interval for the initial Hello message on interface startup or detecting a new neighbor.</ArgTableRow>
-<ArgTableRow arg="priority" typ="num">The Designated Router (DR) priority. A single Designated Router is elected on each network. The priority is used only if all neighbors have advertised a priority option. The numerically largest priority is preferred. In case of a tie or if priority is not used - the numerically largest IP address is preferred. Default: 1.</ArgTableRow>
+ }" unset="1">将参与 PIM 的接口列表。</ArgTableRow>
+<ArgTableRow arg="hello-period" typ="time">Hello 消息的周期性间隔。RFC 7761 将 Hello 的默认保持时间设置为 hello 周期的 3.5 倍。默认值：30s。</ArgTableRow>
+<ArgTableRow arg="hello-delay" typ="time">接口启动或检测到新邻居时，初始 Hello 消息的随机化间隔。</ArgTableRow>
+<ArgTableRow arg="priority" typ="num">指定路由器（DR）优先级。每个网络选举一个指定路由器。仅当所有邻居都通告了优先级选项时才使用该优先级。优先选择数值最大的优先级。若优先级相同或未使用优先级，则优先选择数值最大的 IP 地址。默认值：1。</ArgTableRow>
 <ArgTableRow arg="join-prune-period" typ="time"></ArgTableRow>
-<ArgTableRow arg="propagation-delay" typ="time">The propagation delay that the router advertises in the LAN Prune Delay option of its Hello messages (RFC 7761). With the override interval, it sets how long an upstream router on the network waits for a Join that overrides a Prune before it prunes the interface. Default: 500ms.</ArgTableRow>
-<ArgTableRow arg="override-interval" typ="time">The override interval that the router advertises in the LAN Prune Delay option of its Hello messages (RFC 7761): the longest random delay before a router sends a Join to override a Prune of another router on the network. Default: 2s500ms.</ArgTableRow>
-<ArgTableRow arg="join-tracking-support" typ="bool">Sets the value of a Tracking (T) bit in the LAN Prune Delay option in the Hello message. When enabled, a router advertises its willingness to disable Join suppression. It is possible for upstream routers to explicitly track the join membership of individual downstream routers if Join suppression is disabled. Unless all PIM routers on a link negotiate this capability, explicit tracking and the disabling of the Join suppression mechanism are not possible.</ArgTableRow>
+<ArgTableRow arg="propagation-delay" typ="time">路由器在其 Hello 消息的 LAN Prune Delay 选项中通告的传播延迟（RFC 7761）。与覆盖间隔一起，它决定了网络上的上游路由器在修剪接口之前等待覆盖 Prune 的 Join 的时间。默认值：500ms。</ArgTableRow>
+<ArgTableRow arg="override-interval" typ="time">路由器在其 Hello 消息的 LAN Prune Delay 选项中通告的覆盖间隔（RFC 7761）：路由器发送 Join 以覆盖网络上其他路由器的 Prune 之前的最长随机延迟。默认值：2s500ms。</ArgTableRow>
+<ArgTableRow arg="join-tracking-support" typ="bool">设置 Hello 消息中 LAN Prune Delay 选项内 Tracking (T) 位的值。启用后，路由器会通告其愿意禁用 Join suppression。如果禁用了 Join suppression，上游路由器可以显式跟踪各个下游路由器的加入成员关系。除非链路上的所有 PIM 路由器都协商此能力，否则无法进行显式跟踪，也无法禁用 Join suppression 机制。</ArgTableRow>
 <ArgTableRow arg="source-addresses" typ="object { address: address (flags=46)
  }" unset="1"></ArgTableRow>
 </ArgTable>

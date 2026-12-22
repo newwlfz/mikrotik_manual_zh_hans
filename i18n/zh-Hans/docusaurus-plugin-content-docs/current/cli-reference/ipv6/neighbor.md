@@ -4,19 +4,16 @@ sidebar_position: 7
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## ipv6/neighbor 
-**类型：** 目录
+**类型：** Directory
 
-列出通过 IPv6 [Neighbor Discovery](https://tools.ietf.org/html/rfc4861) 协议发现的所有节点，或通过配置手动添加的节点。
+List of all discovered nodes by the IPv6 [Neighbor Discovery](https://tools.ietf.org/html/rfc4861) protocol, or nodes added manually by configuration.
 
-邻居条目的默认最大数量取决于已安装的 RAM。可使用 `/ipv6/settings/set max-neighbor-entries=x` 调整。详情请参阅 [IPv6 设置](/docs/cli-reference/ipv6/docs/cli-reference/ipv6/settings)。
+The default maximum number of neighbor entries depends on installed RAM. Adjust it with `/ipv6/settings/set max-neighbor-entries=x`. See [IPv6 Settings](/docs/cli-reference/ipv6/docs/cli-reference/ipv6/settings) for details.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

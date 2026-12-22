@@ -7,9 +7,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## tool/e-mail 
-**类型：** 设置目录
+**类型：** Settings Directory
 
-路由器通过 SMTP 服务器发送电子邮件时使用的设置，包括服务器和端口、TLS 模式、证书验证、发件人地址和登录用户名。除非命令中覆盖了这些设置，否则 `/tool/e-mail/send` 会在每封邮件中使用这些设置。参阅 [电子邮件](../../system-information-and-utilities/e-mail.md)。
+Settings of the SMTP server the router sends email through: the server and port, the TLS mode, certificate verification, the sender and the login. `/tool/e-mail/send` uses them for every message unless the command overrides them. See [Email](/docs/system-information-and-utilities/e-mail).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="server" typ="alt { ipv6: ip6Addr

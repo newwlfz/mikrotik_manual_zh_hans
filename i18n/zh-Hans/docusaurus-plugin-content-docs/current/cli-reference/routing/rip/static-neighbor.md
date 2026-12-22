@@ -4,9 +4,10 @@ sidebar_position: 6
 title: "static-neighbor"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rip/static-neighbor
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -21,6 +22,6 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="instance" typ="enum">RIP instance that sends the updates.</ArgTableRow>
-<ArgTableRow arg="address" typ="address (flags=46i)">Address of the neighbor.</ArgTableRow>
+<ArgTableRow arg="instance" typ="enum">发送更新的 RIP 实例。</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46i)">邻居的地址。</ArgTableRow>
 </ArgTable>

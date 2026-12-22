@@ -6,10 +6,10 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## routing/ospf/neighbor
-**类型：** 目录
+## routing/ospf/neighbor 
+**类型：** Directory
 
-当前活动的 OSPF 邻居列表。
+List of currently active OSPF neighbors.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="V" typ="virtual">virtual</ArgTableRow>

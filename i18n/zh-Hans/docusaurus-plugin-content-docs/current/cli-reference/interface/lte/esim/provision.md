@@ -4,9 +4,10 @@ sidebar_position: 5
 title: "provision"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/esim/provision
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -17,13 +18,13 @@ translation_model: "deepseek-v4.1-flash"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="iface_enum"></ArgTableRow>
-<ArgTableRow arg="activation-code" typ="string">Profile activation code. Example: LPA:1$server.example.io$ABCD10EFGHI5KL6M</ArgTableRow>
-<ArgTableRow arg="activate" typ="bool">Activate newly created profile after it is provisioned (default: yes)</ArgTableRow>
-<ArgTableRow arg="sm-dp-plus" typ="string">SM-DP+ server hostname. Example: sm-dp-plus=server.example.io</ArgTableRow>
-<ArgTableRow arg="matching-id" typ="string">An activation code token. Example: matching-id=ABCD10EFGHI5KL6M</ArgTableRow>
-<ArgTableRow arg="confirmation-code" typ="string">An optional code supplied by the operator</ArgTableRow>
-<ArgTableRow arg="sm-dp-plus-oid" typ="string">An optional SM-DP+ supplied by the operator</ArgTableRow>
-<ArgTableRow arg="force-confirmation" typ="bool">Do not wait for user confirmation and automatically accept the profile provision (default: no)</ArgTableRow>
+<ArgTableRow arg="activation-code" typ="string">配置文件激活码。示例：LPA:1$server.example.io$ABCD10EFGHI5KL6M</ArgTableRow>
+<ArgTableRow arg="activate" typ="bool">在新建配置文件完成开通后激活该配置文件（默认：yes）</ArgTableRow>
+<ArgTableRow arg="sm-dp-plus" typ="string">SM-DP+ 服务器主机名。示例：sm-dp-plus=server.example.io</ArgTableRow>
+<ArgTableRow arg="matching-id" typ="string">激活码令牌。示例：matching-id=ABCD10EFGHI5KL6M</ArgTableRow>
+<ArgTableRow arg="confirmation-code" typ="string">由运营商提供的可选代码</ArgTableRow>
+<ArgTableRow arg="sm-dp-plus-oid" typ="string">由运营商提供的可选 SM-DP+</ArgTableRow>
+<ArgTableRow arg="force-confirmation" typ="bool">不等待用户确认并自动接受 profile provision（默认：否）</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

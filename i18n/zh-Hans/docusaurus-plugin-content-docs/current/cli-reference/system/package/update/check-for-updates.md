@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,9 +18,9 @@ translation_model: "deepseek-v4.1-flash"
 在所选发布通道中检查 MikroTik 下载服务器是否有更新的 RouterOS 版本。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="fetch-changelog" typ="switch">Whether to fetch the changelog along with the update check.</ArgTableRow>
+<ArgTableRow arg="fetch-changelog" typ="switch">是否在检查更新时同时获取更新日志。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="changelog" typ="string">Changelog text for the latest available version.</ArgTableRow>
+<ArgTableRow arg="changelog" typ="string">最新可用版本的更新日志文本。</ArgTableRow>
 </ArgTable>

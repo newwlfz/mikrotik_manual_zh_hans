@@ -2,6 +2,10 @@
 title: "interface"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/igmp-proxy/interface
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -18,26 +22,26 @@ captured_at: '2026-12-12T06:33:11.813Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="interface" typ="iface_enum { all:0 }">Name of the interface.</ArgTableRow>
-<ArgTableRow arg="upstream" typ="bool">The interface is called "upstream" if it's in the direction of the root of the multicast tree. An IGMP forwarding router must have exactly one upstream interface configured. The upstream interface is used to send out IGMP membership requests.</ArgTableRow>
-<ArgTableRow arg="threshold" typ="num">Minimal TTL. Packets received with a lower TTL value are ignored</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum { all:0 }">接口的名称。</ArgTableRow>
+<ArgTableRow arg="upstream" typ="bool">如果接口朝向组播树的根，则称为“上游”接口。IGMP 转发路由器必须恰好配置一个上游接口。上游接口用于发送 IGMP 成员关系请求。</ArgTableRow>
+<ArgTableRow arg="threshold" typ="num">最小 TTL。接收到的 TTL 值低于此值的数据包将被忽略</ArgTableRow>
 <ArgTableRow arg="alternative-subnets" typ="multi { numbers: super { as: ipAddr
 , [netmask] /num
  }
- }">By default, only packets from directly attached subnets are accepted. This parameter can be used to specify a list of alternative valid packet source subnets, both for data and IGMP packets. Has an effect only on the upstream interface. Should be used when the source of multicast data often is in a different IP network.</ArgTableRow>
-<ArgTableRow arg="robustness" typ="num">The robustness value for this interface. Overrides the global robustness setting in the `/routing/igmp-proxy` menu.</ArgTableRow>
-<ArgTableRow arg="query-interval" typ="time">How often to send out IGMP Query messages over this interface. Overrides the global query-interval setting in the `/routing/igmp-proxy` menu.</ArgTableRow>
-<ArgTableRow arg="query-response-interval" typ="time">How long to wait for responses to an IGMP Query message on this interface. Overrides the global query-response-interval setting in the `/routing/igmp-proxy` menu.</ArgTableRow>
-<ArgTableRow arg="last-member-query-interval" typ="time">The timeout for group-specific queries on this interface. Overrides the global last-member-query-interval setting in the `/routing/igmp-proxy` menu.</ArgTableRow>
+ }">默认情况下，仅接受来自直连子网的数据包。该参数可用于指定其他有效的数据包源子网列表，同时适用于数据和 IGMP 数据包。仅对上联接口生效。当组播数据源经常位于不同的 IP 网络时，应使用该参数。</ArgTableRow>
+<ArgTableRow arg="robustness" typ="num">该接口的健壮性值。覆盖 `/routing/igmp-proxy` 菜单中的全局健壮性设置。</ArgTableRow>
+<ArgTableRow arg="query-interval" typ="time">通过该接口发送 IGMP Query 消息的频率。覆盖 `/routing/igmp-proxy` 菜单中的全局 query-interval 设置。</ArgTableRow>
+<ArgTableRow arg="query-response-interval" typ="time">在该接口上等待 IGMP Query 消息响应的时长。覆盖 `/routing/igmp-proxy` 菜单中的全局 query-response-interval 设置。</ArgTableRow>
+<ArgTableRow arg="last-member-query-interval" typ="time">该接口上组特定查询的超时时间。覆盖 `/routing/igmp-proxy` 菜单中的全局 last-member-query-interval 设置。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="state.querier" typ="bool">Whether this interface is currently the elected IGMP querier.</ArgTableRow>
-<ArgTableRow arg="state.source-ip-address" typ="ipAddr">The source IP address used by this interface for IGMP messages.</ArgTableRow>
-<ArgTableRow arg="state.rx-bytes" typ="num">The total amount of received multicast traffic on the interface, in bytes.</ArgTableRow>
-<ArgTableRow arg="state.rx-packets" typ="num">The total amount of received multicast traffic on the interface, in packets.</ArgTableRow>
-<ArgTableRow arg="state.tx-bytes" typ="num">The total amount of transmitted multicast traffic on the interface, in bytes.</ArgTableRow>
-<ArgTableRow arg="state.tx-packets" typ="num">The total amount of transmitted multicast traffic on the interface, in packets.</ArgTableRow>
-<ArgTableRow arg="state.robustness" typ="num">The effective robustness value in use on the interface. When this interface is not the elected querier, it adopts the robustness value announced by the elected querier in its IGMP queries.</ArgTableRow>
-<ArgTableRow arg="state.query-interval" typ="time">The effective query interval in use on the interface. When this interface is not the elected querier, it adopts the query interval announced by the elected querier in its IGMP queries.</ArgTableRow>
+<ArgTableRow arg="state.querier" typ="bool">该接口当前是否为选出的 IGMP 查询器。</ArgTableRow>
+<ArgTableRow arg="state.source-ip-address" typ="ipAddr">该接口用于发送 IGMP 报文的源 IP 地址。</ArgTableRow>
+<ArgTableRow arg="state.rx-bytes" typ="num">该接口接收的多播流量总量，单位为字节。</ArgTableRow>
+<ArgTableRow arg="state.rx-packets" typ="num">该接口接收的多播流量总量，单位为数据包。</ArgTableRow>
+<ArgTableRow arg="state.tx-bytes" typ="num">接口上发送的多播流量总量，单位为字节。</ArgTableRow>
+<ArgTableRow arg="state.tx-packets" typ="num">接口上发送的多播流量总量，单位为数据包。</ArgTableRow>
+<ArgTableRow arg="state.robustness" typ="num">接口上当前使用的有效健壮性值。当该接口不是选出的查询器时，它采用选出的查询器在其 IGMP 查询中通告的健壮性值。</ArgTableRow>
+<ArgTableRow arg="state.query-interval" typ="time">接口上当前使用的有效查询间隔。当该接口不是选出的查询器时，它采用选出的查询器在其 IGMP 查询中通告的查询间隔。</ArgTableRow>
 </ArgTable>

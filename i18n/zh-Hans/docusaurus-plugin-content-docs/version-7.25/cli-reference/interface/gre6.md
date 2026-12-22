@@ -7,9 +7,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## interface/gre6 
-**类型：** 目录
+**类型：** Directory
 
-[Generic Routing Encapsulation (GRE)](../../virtual-private-networks/gre.md) 是由 Cisco 开发的一种隧道协议，用于在 IP 网络上封装多种网络层协议。
+[Generic Routing Encapsulation (GRE)](/docs/7.25/virtual-private-networks/gre) is a tunneling protocol originally developed by Cisco to encapsulate a wide variety of network layer protocols over an IP network.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

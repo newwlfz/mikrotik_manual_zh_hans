@@ -5,7 +5,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 -----------
@@ -23,6 +23,6 @@ translation_source: "llm"
 <ArgTableRow arg="instance" typ="enum">创建该组播组所在的 PIM 实例名称。</ArgTableRow>
 <ArgTableRow arg="group" typ="address (flags=46i)">该组播组的地址。</ArgTableRow>
 <ArgTableRow arg="source" typ="address (flags=46i)">该组播组的源 IP 地址。</ArgTableRow>
-<ArgTableRow arg="rpf" typ="address (flags=46i)">The Reverse Path Forwarding (RPF) indicates the router address and outgoing interface that a Join message for that group is directed to.</ArgTableRow>
+<ArgTableRow arg="rpf" typ="address (flags=46i)">反向路径转发（RPF）指示该组的 Join 报文所指向的路由器地址和出接口。</ArgTableRow>
 <ArgTableRow arg="register" typ="enum (join | join-pending | prune)"></ArgTableRow>
 </ArgTable>

@@ -7,9 +7,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## ip/proxy/monitor 
-**类型：** 命令
+**类型：** Command
 
-显示 Web Proxy 的状态和计数器。添加 `once` 进行单次读取，例如 `/ip/proxy/monitor once`。概述请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
+Shows the state and the counters of the web proxy. Add `once` for a single reading, for example `/ip/proxy/monitor once`. For an overview, see [Web Proxy](/docs/network-management/proxy/web-proxy).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="status" typ="enum (stopped | running | invalid-address | building-cache | passthrough) { stopped:0, running:1, invalid-address:4, building-cache:5 }">

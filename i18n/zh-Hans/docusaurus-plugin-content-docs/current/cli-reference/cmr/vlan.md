@@ -4,18 +4,15 @@ sidebar_position: 7
 title: "vlan"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/vlan
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## cmr/vlan
+## cmr/vlan 
 **软件包：** cmr
-**类型：** 目录
+**类型：** Directory
 
-`/cmr/vlan` 菜单用于在选定的 CMR 客户端上创建网桥和 VLAN 配置。每条规则通过 `labels` 选择设备，通过 `port-labels` 选择端口（与设备的接口名称以及 `/cmr/device` 中分配的端口标签进行匹配），列出 `vlan-ids`，并为每个端口分配 `role`。在选定的设备上，规则会将选定的端口及其 VLAN 条目添加到该设备已启用的网桥中。如果设备没有已启用的网桥，规则会创建一个名为 `cmr-bridge` 的网桥，并启用 VLAN 过滤。删除规则会移除该规则添加的端口和 VLAN 条目。请参阅 CMR 指南的 [VLAN 配置](../../management-tools.md#vlan-provisioning) 一节。
+The `/cmr/vlan` menu creates bridge and VLAN configuration on the selected CMR clients. Each rule selects the devices with `labels` and the ports with `port-labels` (matched against the interface names of a device and against the port labels assigned in `/cmr/device`), lists the `vlan-ids`, and assigns each port a `role`. On a selected device the rule adds the selected ports and their VLAN entries to the enabled bridge of the device. If the device has no enabled bridge, the rule creates a bridge named `cmr-bridge` with VLAN filtering enabled. Removing a rule removes the ports and VLAN entries that it added. See the [VLAN provisioning](/docs/management-tools#vlan-provisioning) section of the CMR guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">VLAN provisioning rule is disabled.</ArgTableRow>

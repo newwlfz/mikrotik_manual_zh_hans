@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -23,7 +24,7 @@ Cloud Router Switch 中的 Trunking 提供静态链路聚合组，并具备硬�
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Name of the Trunk group.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">Trunk 组的名称。</ArgTableRow>
 <ArgTableRow arg="member-ports" typ="multi { array-id, port: enum
- }" mandatory="1">Member ports of the Trunk group.</ArgTableRow>
+ }" mandatory="1">Trunk 组的成员端口。</ArgTableRow>
 </ArgTable>

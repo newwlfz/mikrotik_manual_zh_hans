@@ -6,10 +6,10 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## ip/proxy/connections {#ipproxyconnections}
-**类型：** 目录
+## ip/proxy/connections 
+**类型：** Directory
 
-Web Proxy 已打开的连接。每个来自客户端的连接和每个到服务器的连接各占一行。代理在响应后保持到服务器的连接打开，并将其用于后续请求。概述请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
+Open connections of the web proxy. Each connection from a client and each connection to a server is a row. The proxy keeps connections to servers open after a response and uses them for later requests. For an overview, see [Web Proxy](/docs/network-management/proxy/web-proxy).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="S" typ="server">server. A connection from the proxy to a server.</ArgTableRow>

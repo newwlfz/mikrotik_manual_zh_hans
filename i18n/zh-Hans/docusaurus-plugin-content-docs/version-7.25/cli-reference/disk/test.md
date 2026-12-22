@@ -6,9 +6,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## disk/test
-**条件：** !smips
-**类型：** 命令
+## disk/test 
+**Conditions:** !smips
+**类型：** Command
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="N" typ="initializing">The test is initializing (preparing, clearing the caches) and has not started reading or writing yet.</ArgTableRow>

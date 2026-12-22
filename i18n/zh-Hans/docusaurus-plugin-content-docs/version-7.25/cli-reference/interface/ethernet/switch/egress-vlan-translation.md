@@ -6,9 +6,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## interface/ethernet/switch/egress-vlan-translation
+## interface/ethernet/switch/egress-vlan-translation 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

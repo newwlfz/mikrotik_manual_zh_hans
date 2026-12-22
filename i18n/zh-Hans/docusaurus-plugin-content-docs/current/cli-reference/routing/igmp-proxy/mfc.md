@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -26,17 +27,17 @@ RouterOS 支持 IGMP Proxy 的静态组播转发规则。如果添加了静态�
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="group" typ="ipAddr" mandatory="1">The multicast group address this rule applies to.</ArgTableRow>
-<ArgTableRow arg="source" typ="ipAddr" mandatory="1">The multicast data originator address.</ArgTableRow>
-<ArgTableRow arg="upstream-interface" typ="iface_enum" mandatory="1">The interface that is receiving stream data.</ArgTableRow>
+<ArgTableRow arg="group" typ="ipAddr" mandatory="1">该规则适用的组播组地址。</ArgTableRow>
+<ArgTableRow arg="source" typ="ipAddr" mandatory="1">组播数据源地址。</ArgTableRow>
+<ArgTableRow arg="upstream-interface" typ="iface_enum" mandatory="1">接收流数据的接口。</ArgTableRow>
 <ArgTableRow arg="downstream-interfaces" typ="multi { interface: iface_enum
- }">The received stream will be sent out to the listed interfaces only.</ArgTableRow>
+ }">接收到的流将仅发送到列出的接口。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="active-downstream-interfaces" typ="multi { interface: iface_enum
- }">The packet stream is going out of the router through this interface.</ArgTableRow>
-<ArgTableRow arg="bytes" typ="num">The total amount of received multicast traffic.</ArgTableRow>
-<ArgTableRow arg="packets" typ="num">The total amount of received multicast packets.</ArgTableRow>
-<ArgTableRow arg="wrong-packets" typ="num">The total amount of received multicast packets that arrived on a wrong interface, for example, a multicast stream that is received on a downstream interface instead of an upstream interface.</ArgTableRow>
+ }">数据包流通过该接口从路由器发出。</ArgTableRow>
+<ArgTableRow arg="bytes" typ="num">接收到的组播流量总量。</ArgTableRow>
+<ArgTableRow arg="packets" typ="num">接收到的组播数据包总量。</ArgTableRow>
+<ArgTableRow arg="wrong-packets" typ="num">接收到的组播数据包中到达错误接口的总量，例如，组播流从下游接口而非上游接口接收。</ArgTableRow>
 </ArgTable>

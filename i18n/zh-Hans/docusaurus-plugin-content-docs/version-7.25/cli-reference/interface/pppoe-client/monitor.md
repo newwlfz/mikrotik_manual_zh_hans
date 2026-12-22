@@ -6,10 +6,10 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## interface/pppoe-client/monitor
-**类型：** 命令
+## interface/pppoe-client/monitor 
+**类型：** Command
 
-该命令将显示当前 PPPoE 状态。
+Command will display current PPPoE status.
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="status" typ="string">

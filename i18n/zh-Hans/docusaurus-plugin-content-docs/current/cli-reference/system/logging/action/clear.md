@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,5 +18,5 @@ translation_model: "deepseek-v4.1-flash"
 清空 memory 操作的缓冲区，例如执行 `/system/logging/action/clear action=memory` 清空默认缓冲区。启用 `memory-stop-on-full=yes` 的缓冲区在清空后可再次接受新条目。disk 操作会返回 `cleanup not supported on this target` 并拒绝执行。参阅 [`/system/logging/action`](../action.md) 和 [日志](/docs/cli-reference/system/logging/action/docs/diagnostics-monitoring-and-troubleshooting/log)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="action" typ="enum">Name of the memory action whose buffer to empty.</ArgTableRow>
+<ArgTableRow arg="action" typ="enum">要清空其缓冲区的内存操作名称。</ArgTableRow>
 </ArgTable>

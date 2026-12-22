@@ -3,6 +3,10 @@ sidebar_key: "cli-reference/certificate/scep-server"
 title: "scep-server"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -15,9 +19,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="ca-cert" typ="enum" mandatory="1">Authority certificate that signs the requests.</ArgTableRow>
+<ArgTableRow arg="ca-cert" typ="enum" mandatory="1">用于对请求进行签名的权威证书。</ArgTableRow>
 <ArgTableRow arg="next-ca-cert" typ="enum (none) { none:0 }"></ArgTableRow>
-<ArgTableRow arg="path" typ="string" mandatory="1">Path of the server in the URL, for example `/scep/example`.</ArgTableRow>
+<ArgTableRow arg="path" typ="string" mandatory="1">URL 中服务器的路径，例如 `/scep/example`。</ArgTableRow>
 <ArgTableRow arg="days-valid" typ="num"></ArgTableRow>
 <ArgTableRow arg="request-lifetime" typ="time"></ArgTableRow>
 </ArgTable>

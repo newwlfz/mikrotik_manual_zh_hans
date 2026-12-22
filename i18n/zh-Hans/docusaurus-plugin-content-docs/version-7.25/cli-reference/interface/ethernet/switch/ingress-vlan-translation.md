@@ -6,11 +6,11 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## interface/ethernet/switch/ingress-vlan-translation
+## interface/ethernet/switch/ingress-vlan-translation 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
-入方向 VLAN 转换表最多支持每个端口 15 个条目。可以从数据包头部选择一个或多个字段，用于在入方向 VLAN 转换表中查找。第一个匹配条目中配置的 S-VLAN 或 C-VLAN（或两者）将分配给该数据包。
+The Ingress VLAN Translation table allows for up to 15 entries for each port. One or multiple fields can be selected from the packet header for lookup in the Ingress VLAN Translation table. The S-VLAN or C-VLAN or both configured in the first matched entry are assigned to the packet.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
@@ -47,7 +47,7 @@ Enables or disables PCP propagation.
 </ArgTable>
 Below is a table of traffic that triggers a rule that has a certain VLAN format set; note that traffic that is tagged with VLAN ID 0 is a special case that is also taken into account.
 
-| 属性 | 说明 |
+| Property | Description |
 | :-- | :-- |
 | **any** | Accepts:Untagged trafficTagged trafficTagged traffic with priority setVLAN 0 trafficVLAN 0 traffic with priority set |
 | **priority-tagged-or-tagged** | Accepts:Tagged trafficTagged traffic with priority setVLAN 0 trafficVLAN 0 traffic with priority set |
@@ -55,5 +55,5 @@ Below is a table of traffic that triggers a rule that has a certain VLAN format 
 | **untagged-or-tagged** | Accepts:Untagged trafficTagged trafficTagged traffic with priority set |
 
 :::danger
-如果将 `VLAN-format` 设置为 `any`，那么将 `customer-vid``/``service-vid` 设置为 `0` 会以 VLAN 0 流量触发交换规则。此时，交换规则会查找未标记流量或带有 VLAN 0 标记的流量，并且只有 `untagged-or-tagged` 会过滤掉 VLAN 0 流量。
+If `VLAN-format` is set to `any`, then `customer-vid``/``service-vid` set to `0` will trigger the switch rule with VLAN 0 traffic. In this case, the switch rule will be looking for untagged traffic or traffic with a VLAN 0 tag, and only `untagged-or-tagged` will filter out VLAN 0 traffic.
 :::

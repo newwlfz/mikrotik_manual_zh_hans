@@ -4,9 +4,10 @@ sidebar_position: 1
 title: "candidate"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr/candidate
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -18,19 +19,19 @@ translation_model: "deepseek-v4.1-flash"
 候选自举路由器（BSR）设置。优先级最高的候选者将成为 BSR，并将 RP 集合分发给所有 PIM 路由器。请参阅 [PIM-SM](../../../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">The candidate is disabled.</ArgTableRow>
-<ArgTableRow arg="I" typ="inactive">The candidate is inactive.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">候选已被禁用。</ArgTableRow>
+<ArgTableRow arg="I" typ="inactive">候选处于非活动状态。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="instance" typ="enum">The PIM instance.</ArgTableRow>
-<ArgTableRow arg="address" typ="address (flags=46i)">Address of the candidate BSR, with its interface, for example `10.0.0.1%lo`. The address must name the interface: without it, `add` fails with `address interface must be specified`.</ArgTableRow>
-<ArgTableRow arg="scope4" typ="address (flags=4/)" unset="1">The IPv4 multicast range the candidate serves as BSR. Default: `224.0.0.0/4`.</ArgTableRow>
+<ArgTableRow arg="instance" typ="enum">PIM 实例。</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46i)">候选 BSR 的地址及其接口，例如 `10.0.0.1%lo`。该地址必须指定接口：否则，`add` 会失败并提示 `address interface must be specified`。</ArgTableRow>
+<ArgTableRow arg="scope4" typ="address (flags=4/)" unset="1">候选者作为 BSR 提供服务的 IPv4 组播范围。默认值：`224.0.0.0/4`。</ArgTableRow>
 <ArgTableRow arg="scope6" typ="num" unset="1"></ArgTableRow>
-<ArgTableRow arg="priority" typ="num">BSR priority. The candidate with the highest priority becomes the BSR. Default: 64.</ArgTableRow>
-<ArgTableRow arg="hash-mask-length" typ="num">The hash mask length that the BSR distributes with the RP set. Default: 30.</ArgTableRow>
+<ArgTableRow arg="priority" typ="num">BSR 优先级。优先级最高的候选者成为 BSR。默认值：64。</ArgTableRow>
+<ArgTableRow arg="hash-mask-length" typ="num">BSR 随 RP 集分发的哈希掩码长度。默认值：30。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="state" typ="enum (candidate | pending | elected)">State of the candidate in the candidate BSR state machine of RFC 5059: `elected` (the BSR), `candidate` or `pending`.</ArgTableRow>
+<ArgTableRow arg="state" typ="enum (candidate | pending | elected)">候选者在 RFC 5059 定义的候选 BSR 状态机中的状态：`elected`（即 BSR）、`candidate` 或 `pending`。</ArgTableRow>
 </ArgTable>

@@ -2,6 +2,10 @@
 title: "flood-ping"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/flood-ping
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -15,16 +19,16 @@ captured_at: '2026-12-12T06:33:11.813Z'
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
- }">IPv4 or IPv6 address of the host to ping.</ArgTableRow>
-<ArgTableRow arg="count" typ="num">Number of requests to send, `0..1000`.</ArgTableRow>
-<ArgTableRow arg="size" typ="num">Size of each request, `10..1500`.</ArgTableRow>
-<ArgTableRow arg="timeout" typ="time">How long to wait for each reply, `00:00:00.010..00:00:05` (10 ms to 5 s).</ArgTableRow>
+ }">要 Ping 的主机的 IPv4 或 IPv6 地址。</ArgTableRow>
+<ArgTableRow arg="count" typ="num">发送的请求数，`0..1000`。</ArgTableRow>
+<ArgTableRow arg="size" typ="num">每个请求的大小，`10..1500`。</ArgTableRow>
+<ArgTableRow arg="timeout" typ="time">等待每个回复的时间，`00:00:00.010..00:00:05`（10 ms 至 5 s）。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="sent" typ="num">Number of requests sent.</ArgTableRow>
-<ArgTableRow arg="received" typ="num">Number of replies received. The difference from `sent` is the packet loss.</ArgTableRow>
-<ArgTableRow arg="min-rtt" typ="time">Shortest round-trip time of the run.</ArgTableRow>
-<ArgTableRow arg="avg-rtt" typ="time">Average round-trip time of the run.</ArgTableRow>
-<ArgTableRow arg="max-rtt" typ="time">Longest round-trip time of the run.</ArgTableRow>
+<ArgTableRow arg="sent" typ="num">发送的请求数。</ArgTableRow>
+<ArgTableRow arg="received" typ="num">收到的应答数。与 `sent` 的差值即为丢包数。</ArgTableRow>
+<ArgTableRow arg="min-rtt" typ="time">本次运行的最短往返时间。</ArgTableRow>
+<ArgTableRow arg="avg-rtt" typ="time">本次运行的平均往返时间。</ArgTableRow>
+<ArgTableRow arg="max-rtt" typ="time">本次运行中的最长往返时间。</ArgTableRow>
 </ArgTable>

@@ -4,9 +4,10 @@ sidebar_position: 2
 title: "rp-candidate"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/bsr/rp-candidate
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -18,14 +19,14 @@ translation_model: "deepseek-v4.1-flash"
 候选 rendezvous point（RP）设置。候选 RP 会向 bootstrap router（BSR）通告自身，BSR 将其加入 RP 集合，并发送给所有 PIM 路由器。请参阅 [PIM-SM](../../../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">The candidate is disabled.</ArgTableRow>
-<ArgTableRow arg="I" typ="inactive">The candidate is inactive.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">该候选者已禁用。</ArgTableRow>
+<ArgTableRow arg="I" typ="inactive">该候选者处于非活动状态。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="instance" typ="enum">The PIM instance.</ArgTableRow>
-<ArgTableRow arg="group" typ="address (flags=46/)">The multicast group range the candidate serves as RP. Default: `224.0.0.0/4`.</ArgTableRow>
-<ArgTableRow arg="address" typ="address (flags=46i)">Address of the candidate RP, with its interface, for example `10.0.0.1%lo`. The address must name the interface.</ArgTableRow>
-<ArgTableRow arg="priority" typ="num">RP priority. For the same group range, the routers use the candidate with the lowest priority value. Default: 192.</ArgTableRow>
-<ArgTableRow arg="holdtime" typ="num">How long the BSR keeps the candidate in the RP set without a new announcement, in seconds. The `rp.timeout` in [`rp-set`](./rp-set.md) counts it down. Range: 150..65535.</ArgTableRow>
+<ArgTableRow arg="instance" typ="enum">PIM 实例。</ArgTableRow>
+<ArgTableRow arg="group" typ="address (flags=46/)">该候选者作为 RP 服务的组播组范围。默认值：`224.0.0.0/4`。</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46i)">候选 RP 的地址及其接口，例如 `10.0.0.1%lo`。地址必须指明接口。</ArgTableRow>
+<ArgTableRow arg="priority" typ="num">RP 优先级。对于相同的组范围，路由器使用优先级值最低的候选 RP。默认：192。</ArgTableRow>
+<ArgTableRow arg="holdtime" typ="num">BSR 在没有新通告的情况下将候选 RP 保留在 RP 集合中的时长，以秒为单位。[`rp-set`](./rp-set.md) 中的 `rp.timeout` 负责该倒计时。范围：150..65535。</ArgTableRow>
 </ArgTable>

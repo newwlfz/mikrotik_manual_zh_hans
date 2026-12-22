@@ -9,9 +9,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 -----------
 
 ## routing/rip/interface-template 
-**类型：** 目录
+**类型：** Directory
 
-接口模板用于选择 RIP 实例运行的接口，并设置 RIP 如何使用这些接口。`/routing/rip/interface` 列出匹配的接口。详情请参阅 [RIP](../../../user-guides/routing-and-networking-protocols/unicast.md)。
+Interface templates select the interfaces a RIP instance runs on and set how RIP uses them. `/routing/rip/interface` lists the interfaces that match. See [RIP](/docs/user-guides/routing-and-networking-protocols/unicast).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

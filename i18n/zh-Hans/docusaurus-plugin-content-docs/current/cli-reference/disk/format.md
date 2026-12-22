@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -28,10 +29,10 @@ What filesystem to format the disk.
 - `wipe` - Overwrite all data on the disk so it cannot be recovered.
 - `wipe-quick` - Remove the file system without overwriting the data; fast, but data can be recovered with tools.
 </ArgTableRow>
-<ArgTableRow arg="label" typ="string">File system label. Default: `<slot>-fs`.</ArgTableRow>
-<ArgTableRow arg="mbr-partition-table" typ="bool">Write an MBR partition table to the disk as part of the format. Without it the disk receives no partition table; use `add type=partition` afterwards to create partitions, which are stored in a GUID partition table. Default: no.</ArgTableRow>
+<ArgTableRow arg="label" typ="string">文件系统标签。默认：`<slot>-fs`。</ArgTableRow>
+<ArgTableRow arg="mbr-partition-table" typ="bool">在格式化过程中将 MBR 分区表写入磁盘。若不启用，磁盘将没有分区表；之后可使用 `add type=partition` 创建分区，这些分区存储在 GUID 分区表中。默认：no。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="output" typ="string">Progress of the format: the `mkfs` command line and its output, a progress percentage or byte counter, and a final `format done` line.</ArgTableRow>
+<ArgTableRow arg="output" typ="string">格式化进度：`mkfs` 命令行及其输出、进度百分比或字节计数器，以及最后的 `format done` 行。</ArgTableRow>
 </ArgTable>

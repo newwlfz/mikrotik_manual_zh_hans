@@ -3,9 +3,10 @@ sidebar_key: "cli-reference/ipv6/pool"
 title: "pool"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/pool
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -21,12 +22,12 @@ IP 地址池用于定义可供各种 RouterOS 工具使用的 IPv6 前缀，例�
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string" mandatory="1">Name of the pool.</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">地址池名称。</ArgTableRow>
 <ArgTableRow arg="prefix" typ="ip6Prefix"></ArgTableRow>
-<ArgTableRow arg="from-pool" typ="enum">Name of another pool from which to acquire prefix dynamically.</ArgTableRow>
-<ArgTableRow arg="prefix-length" typ="num" mandatory="1">The option represents the prefix size that will be given out to the client.</ArgTableRow>
+<ArgTableRow arg="from-pool" typ="enum">用于动态获取前缀的另一个地址池的名称。</ArgTableRow>
+<ArgTableRow arg="prefix-length" typ="num" mandatory="1">该选项表示将分配给客户端的前缀大小。</ArgTableRow>
 <ArgTableRow arg="address-lists" typ="multi { array-id, address-list: string
- }">Address lists to which the pool prefix will be added (if from-pool is set, prefix will be added only when pool is acquired)</ArgTableRow>
+ }">将向其中添加地址池前缀的地址列表（如果设置了 from-pool，则仅在获取到地址池时才添加前缀）</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

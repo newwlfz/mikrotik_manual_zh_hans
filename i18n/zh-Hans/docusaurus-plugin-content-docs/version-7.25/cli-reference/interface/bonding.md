@@ -6,10 +6,10 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## interface/bonding
-**类型：** 目录
+## interface/bonding 
+**类型：** Directory
 
-[链路聚合](../../high-availability-solutions/bonding.md) 用于高可用性解决方案中。
+[Bonding](/docs/high-availability-solutions/bonding) is used in High Availability Solutions.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled.</ArgTableRow>
@@ -19,8 +19,8 @@ captured_at: '2026-12-12T06:33:11.813Z'
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Name of the bonding interface.</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">Maximum Transmit Unit in bytes. Must be smaller or equal to the smallest L2MTU value of a bonding slave.</ArgTableRow>
-<ArgTableRow arg="forced-mac-address" typ="macAddr">By default, the bonding interface will use the MAC address of the first selected slave interface. This property allows to configure static MAC address for the bond interface (all zeros, broadcast or multicast addresses will not apply). RouterOS will automatically change the MAC address for slave interfaces and it will be visible in [`/interface/ethernet`](./ethernet.md) configuration export</ArgTableRow>
-<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[Address Resolution Protocol](../../getting-started/networking-fundamentals.md#arp-and-tying-it-all-together) mode.</ArgTableRow>
+<ArgTableRow arg="forced-mac-address" typ="macAddr">By default, the bonding interface will use the MAC address of the first selected slave interface. This property allows to configure static MAC address for the bond interface (all zeros, broadcast or multicast addresses will not apply). RouterOS will automatically change the MAC address for slave interfaces and it will be visible in [`/interface/ethernet`](/docs/7.25/cli-reference/interface/ethernet) configuration export</ArgTableRow>
+<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[Address Resolution Protocol](/docs/getting-started/networking-fundamentals#arp-and-tying-it-all-together) mode.</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }">How long the ARP record is kept in the ARP table after no packets are received from IP. Value auto equals the value of arp-timeout in IP/Settings, default is 30s.</ArgTableRow>
@@ -62,7 +62,7 @@ Selects the transmit hash policy for slave selection in balance-xor and 802.3ad 
 - `encap-3-and-4` - This policy works like the layer-3-and-4 method for distributing traffic, but uses a process to also analyze the encapsulated packet headers. If an encapsulation protocol (like tunneling) is used, it may select the inner headers instead of the outer ones. RouterOS can use this feature when tunnels like 6to4, GRE, GRE6, IPIP, IPIP6, PPPoE, or PPTP are run over a bonding interface.
 </ArgTableRow>
 <ArgTableRow arg="min-links" typ="num">How many active slave links needed for bonding to become active.</ArgTableRow>
-<ArgTableRow arg="mlag-id" typ="num">Changes [MLAG](../../high-availability-solutions/multi-chassis-link-aggregation-group.md) ID for bonding interface. The same MLAG ID should be used on both peer devices to successfully create a single MLAG.  The [`mlag-peer-port`](./bridge.md#mlag-peer-port) should not be configured with the MLAG ID.</ArgTableRow>
+<ArgTableRow arg="mlag-id" typ="num">Changes [MLAG](/docs/high-availability-solutions/multi-chassis-link-aggregation-group) ID for bonding interface. The same MLAG ID should be used on both peer devices to successfully create a single MLAG.  The [`mlag-peer-port`](/docs/7.25/cli-reference/interface/bridge#mlag-peer-port) should not be configured with the MLAG ID.</ArgTableRow>
 <ArgTableRow arg="lacp-user-key" typ="num">Specifies the upper 10 bits of the port key. The lower 6 bits are automatically assigned based on individual port link speed and duplex.</ArgTableRow>
 <ArgTableRow arg="lacp-mode" typ="enum (passive | active) { passive:0, active:1 }">
 Specifies whether ports actively or passively participates in the LACP.

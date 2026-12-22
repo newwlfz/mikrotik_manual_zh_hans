@@ -8,9 +8,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 -----------
 
 ## ip/dhcp-server/option 
-**类型：** 目录
+**类型：** Directory
 
-DHCP Server 可发送的附加选项。使用 `dhcp-option` 将其分配给网络、服务器或租约，或将其分组为选项集。当同一选项在多个级别设置时，租约优先于服务器，服务器优先于网络。示例请参阅 [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server)。
+Additional options the DHCP server can send. Assign them with `dhcp-option` to a network, a server or a lease, or group them in option sets. When the same option is set on several levels, the lease takes precedence over the server, and the server over the network. For examples, see [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" mandatory="1">Name of the option, used where options are assigned.</ArgTableRow>

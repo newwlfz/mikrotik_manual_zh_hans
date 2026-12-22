@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -16,10 +17,10 @@ translation_model: "deepseek-v4.1-flash"
 **类型：** 命令
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="file" typ="file">Name of the file to save the client configuration to.</ArgTableRow>
+<ArgTableRow arg="file" typ="file">用于保存客户端配置的文件名。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="conf" typ="string">The client configuration text.</ArgTableRow>
-<ArgTableRow arg="qr" typ="pic">QR code generated from the client configuration for easier peer setup on a mobile device.</ArgTableRow>
+<ArgTableRow arg="conf" typ="string">客户端配置文本。</ArgTableRow>
+<ArgTableRow arg="qr" typ="pic">根据客户端配置生成的二维码，便于在移动设备上设置对等端。</ArgTableRow>
 </ArgTable>

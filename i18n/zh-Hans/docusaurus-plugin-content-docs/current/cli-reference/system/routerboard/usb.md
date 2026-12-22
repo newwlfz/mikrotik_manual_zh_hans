@@ -8,10 +8,10 @@ captured_at: '2026-12-21T10:04:37.938Z'
 -----------
 
 ## system/routerboard/usb 
-**条件：** !i386, !i386, !powerpc
-**类型：** 设置目录
+**Conditions:** !i386, !i386, !powerpc
+**类型：** Settings Directory
 
-RouterBOARD 设备的 USB 设置。这些设置仅出现在具备相应硬件的板卡上（可切换的 USB 路由、micro USB 端口）；在其他板卡上，`print` 不显示任何内容。详情请参阅 [USB 功能](../../../hardware/usb-features.md)。
+USB settings of RouterBOARD devices. The settings appear only on boards with the matching hardware (switchable USB routing, a micro USB port); on other boards `print` shows nothing. See [USB features](/docs/hardware/usb-features).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="type" typ="enum (USB-type-A | mini-PCIe | auto)">

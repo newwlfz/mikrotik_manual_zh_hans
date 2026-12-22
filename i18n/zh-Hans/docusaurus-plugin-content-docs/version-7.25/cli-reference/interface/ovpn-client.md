@@ -2,6 +2,10 @@
 title: "ovpn-client"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ovpn-client
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -10,31 +14,31 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **类型：** 目录
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>
-<ArgTableRow arg="R" typ="running">Whether the interface is running.</ArgTableRow>
-<ArgTableRow arg="H" typ="hw-crypto">Whether hardware encryption is active.</ArgTableRow>
-<ArgTableRow arg="Ta" typ="tls-auth">Whether TLS authentication (tls-auth) is active.</ArgTableRow>
-<ArgTableRow arg="Tc" typ="tls-crypt">Whether tls-crypt authentication is active.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
+<ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
+<ArgTableRow arg="H" typ="hw-crypto">硬件加密是否已启用。</ArgTableRow>
+<ArgTableRow arg="Ta" typ="tls-auth">TLS 认证（tls-auth）是否已启用。</ArgTableRow>
+<ArgTableRow arg="Tc" typ="tls-crypt">tls-crypt 认证是否已启用。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Descriptive name of the interface.</ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr">MAC address of the OVPN interface. Automatically generated if not specified.</ArgTableRow>
-<ArgTableRow arg="max-mtu" typ="num">Maximum Transmission Unit. Maximum packet size that the OVPN interface can send without packet fragmentation.</ArgTableRow>
-<ArgTableRow arg="connect-to" typ="address (flags=D46v)" mandatory="1">Remote address of the OVPN server.</ArgTableRow>
-<ArgTableRow arg="port" typ="num">Port to connect to.</ArgTableRow>
-<ArgTableRow arg="mode" typ="enum (ip | ethernet) { ip:0, ethernet:1 }">Layer3 or Layer2 tunnel mode (alternatively tun, tap).</ArgTableRow>
-<ArgTableRow arg="protocol" typ="enum (tcp | udp)">Transport protocol to use when connecting to the remote endpoint.</ArgTableRow>
-<ArgTableRow arg="user" typ="string" mandatory="1">User name used for authentication.</ArgTableRow>
-<ArgTableRow arg="password" typ="string">Password used for authentication. Must not be longer than 1000 characters.</ArgTableRow>
-<ArgTableRow arg="profile" typ="enum">Specifies which PPP profile configuration is used when establishing the tunnel.</ArgTableRow>
-<ArgTableRow arg="certificate" typ="enum (none) { none:0 }">Client certificate from the certificate store.</ArgTableRow>
-<ArgTableRow arg="verify-server-certificate" typ="bool">Checks the server certificate's CN or SAN against the connect-to parameter and enables trust-chain validation against the router's certificate store. The IP or hostname must be present in the server's certificate.</ArgTableRow>
-<ArgTableRow arg="tls-version" typ="enum (any | only-1.2) { any:0, only-1.2:2 }">Specifies which TLS versions to allow.</ArgTableRow>
-<ArgTableRow arg="auth" typ="enum (sha1 | md5 | sha256 | sha384 | sha512 | null) { sha1:1, md5:2, sha256:8, sha384:32, sha512:16, null:4 }">Allowed authentication methods.</ArgTableRow>
-<ArgTableRow arg="cipher" typ="enum (blowfish128 | aes128-cbc | aes192-cbc | aes256-cbc | aes128-gcm | aes192-gcm | aes256-gcm | null) { blowfish128:1, aes128-cbc:2, aes192-cbc:4, aes256-cbc:8, aes128-gcm:16, aes192-gcm:32, aes256-gcm:64, null:128 }">Allowed ciphers. To use GCM ciphers, set auth to null, because the GCM cipher also handles authentication.</ArgTableRow>
-<ArgTableRow arg="use-peer-dns" typ="enum (no | yes | exclusively) { no:0, yes:1, exclusively:2 }">Whether to add DNS servers provided by the OVPN server to IP/DNS configuration.</ArgTableRow>
-<ArgTableRow arg="add-default-route" typ="bool">Whether to add the OVPN remote address as a default route.</ArgTableRow>
-<ArgTableRow arg="route-nopull" typ="bool">If enabled, the client does not use routes pushed by the server (including def1).</ArgTableRow>
-<ArgTableRow arg="disconnect-notify" typ="bool">Sends explicit disconnect notification in UDP mode.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">接口的描述性名称。</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">OVPN 接口的 MAC 地址。未指定时自动生成。</ArgTableRow>
+<ArgTableRow arg="max-mtu" typ="num">最大传输单元。OVPN 接口在不发生数据包分片的情况下能够发送的最大数据包大小。</ArgTableRow>
+<ArgTableRow arg="connect-to" typ="address (flags=D46v)" mandatory="1">OVPN 服务器的远程地址。</ArgTableRow>
+<ArgTableRow arg="port" typ="num">要连接的端口。</ArgTableRow>
+<ArgTableRow arg="mode" typ="enum (ip | ethernet) { ip:0, ethernet:1 }">Layer3 或 Layer2 隧道模式（也可为 tun、tap）。</ArgTableRow>
+<ArgTableRow arg="protocol" typ="enum (tcp | udp)">连接远程端点时使用的传输协议。</ArgTableRow>
+<ArgTableRow arg="user" typ="string" mandatory="1">用于认证的用户名。</ArgTableRow>
+<ArgTableRow arg="password" typ="string">用于身份验证的密码。长度不得超过 1000 个字符。</ArgTableRow>
+<ArgTableRow arg="profile" typ="enum">指定建立隧道时使用的 PPP 配置文件。</ArgTableRow>
+<ArgTableRow arg="certificate" typ="enum (none) { none:0 }">来自证书存储的客户端证书。</ArgTableRow>
+<ArgTableRow arg="verify-server-certificate" typ="bool">根据 connect-to 参数检查服务器证书的 CN 或 SAN，并启用针对路由器证书存储的信任链验证。IP 或主机名必须存在于服务器证书中。</ArgTableRow>
+<ArgTableRow arg="tls-version" typ="enum (any | only-1.2) { any:0, only-1.2:2 }">指定允许的 TLS 版本。</ArgTableRow>
+<ArgTableRow arg="auth" typ="enum (sha1 | md5 | sha256 | sha384 | sha512 | null) { sha1:1, md5:2, sha256:8, sha384:32, sha512:16, null:4 }">允许的身份验证方法。</ArgTableRow>
+<ArgTableRow arg="cipher" typ="enum (blowfish128 | aes128-cbc | aes192-cbc | aes256-cbc | aes128-gcm | aes192-gcm | aes256-gcm | null) { blowfish128:1, aes128-cbc:2, aes192-cbc:4, aes256-cbc:8, aes128-gcm:16, aes192-gcm:32, aes256-gcm:64, null:128 }">允许的加密套件。要使用 GCM 加密套件，请将 auth 设置为 null，因为 GCM 加密套件也负责身份验证。</ArgTableRow>
+<ArgTableRow arg="use-peer-dns" typ="enum (no | yes | exclusively) { no:0, yes:1, exclusively:2 }">是否将由 OVPN 服务器提供的 DNS 服务器添加到 IP/DNS 配置中。</ArgTableRow>
+<ArgTableRow arg="add-default-route" typ="bool">是否将 OVPN 远端地址添加为默认路由。</ArgTableRow>
+<ArgTableRow arg="route-nopull" typ="bool">如果启用，客户端不使用服务器推送的路由（包括 def1）。</ArgTableRow>
+<ArgTableRow arg="disconnect-notify" typ="bool">在 UDP 模式下发送显式断开连接通知。</ArgTableRow>
 </ArgTable>

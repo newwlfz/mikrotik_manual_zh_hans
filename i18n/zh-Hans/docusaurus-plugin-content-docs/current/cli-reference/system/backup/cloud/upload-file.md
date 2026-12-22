@@ -4,17 +4,14 @@ sidebar_position: 3
 title: "upload-file"
 source: https://manual.mikrotik.com/docs/cli-reference/system/backup/cloud/upload-file
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## system/backup/cloud/upload-file
-**类型：** 命令
+## system/backup/cloud/upload-file 
+**类型：** Command
 
-将 AES 加密备份上传到云服务器中此设备的槽位。当该槽位已被占用时，上传失败并返回 `Server error: All slots used. Delete file to free up space.`，除非 `replace` 指定了已存储的备份。
+Uploads an AES-encrypted backup to this device's slot on the cloud server. When the slot is used, the upload fails with `Server error: All slots used. Delete file to free up space.`, unless `replace` names the stored backup.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="action" typ="enum (upload | create-and-upload)">

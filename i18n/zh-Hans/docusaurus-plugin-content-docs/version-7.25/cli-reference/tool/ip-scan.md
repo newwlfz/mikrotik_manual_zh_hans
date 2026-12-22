@@ -2,6 +2,10 @@
 title: "ip-scan"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/ip-scan
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -17,15 +21,15 @@ captured_at: '2026-12-12T06:33:11.813Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="interface" typ="iface_enum">Interface to listen on. Without `address-range`, the router sends no probes to the hosts and lists the addresses it sees in the traffic on this interface, including addresses from other subnets.</ArgTableRow>
-<ArgTableRow arg="address-range" typ="ipRange">Addresses to scan: a prefix such as `192.168.88.0/24`, a range such as `192.168.88.1-192.168.88.254`, or a single address. On a directly connected subnet, the router finds hosts with ARP requests; on other networks, with ICMP echo requests. When `interface` is also given, the router scans the range.</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum">用于监听流量的接口。未指定 `address-range` 时，路由器不会向主机发送探测，而是列出在该接口流量中看到的地址，包括来自其他子网的地址。</ArgTableRow>
+<ArgTableRow arg="address-range" typ="ipRange">要扫描的地址：可以是前缀（如 `192.168.88.0/24`）、范围（如 `192.168.88.1-192.168.88.254`），或单个地址。在直连子网上，路由器通过 ARP 请求发现主机；在其他网络上，则通过 ICMP 回显请求发现主机。同时指定 `interface` 时，路由器会扫描该范围。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="address" typ="ipAddr">Address of the host. The router's own address in the range is listed too.</ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr">MAC address of the host, from its ARP reply. Only for hosts on a directly connected subnet.</ArgTableRow>
-<ArgTableRow arg="time" typ="num">Response time to an ICMP echo request. Empty when the host does not answer ping.</ArgTableRow>
-<ArgTableRow arg="dns" typ="string">Name from a reverse DNS lookup of the address through the router's DNS resolver.</ArgTableRow>
-<ArgTableRow arg="snmp" typ="string">System name (`sysName`) of the host, when it answers an SNMPv1 request with the community `public`.</ArgTableRow>
-<ArgTableRow arg="netbios" typ="string">NetBIOS name of the host, when it answers a NetBIOS name query on UDP port 137.</ArgTableRow>
+<ArgTableRow arg="address" typ="ipAddr">主机的地址。该范围内的路由器自身地址也会列出。</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">主机的 MAC 地址，来自其 ARP 应答。仅适用于直连子网上的主机。</ArgTableRow>
+<ArgTableRow arg="time" typ="num">对 ICMP 回显请求的响应时间。主机不响应 Ping 时为空。</ArgTableRow>
+<ArgTableRow arg="dns" typ="string">通过路由器的 DNS 解析器对该地址执行反向 DNS 查询得到的名称。</ArgTableRow>
+<ArgTableRow arg="snmp" typ="string">主机使用团体字符串 `public` 应答 SNMPv1 请求时的系统名称（`sysName`）。</ArgTableRow>
+<ArgTableRow arg="netbios" typ="string">主机响应 UDP 端口 137 上的 NetBIOS 名称查询时的 NetBIOS 名称。</ArgTableRow>
 </ArgTable>

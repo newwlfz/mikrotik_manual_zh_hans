@@ -6,10 +6,10 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## ip/ipsec/installed-sa
-**类型：** 目录
+## ip/ipsec/installed-sa 
+**类型：** Directory
 
-该菜单提供已安装的安全关联的信息，包括密钥。
+This menu provides information about installed security associations including the keys.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="S" typ="seen-traffic">Whether traffic has passed through the SA.</ArgTableRow>

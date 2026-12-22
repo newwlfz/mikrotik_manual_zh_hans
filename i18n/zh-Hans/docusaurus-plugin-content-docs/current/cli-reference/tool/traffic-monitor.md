@@ -4,9 +4,10 @@ sidebar_position: 27
 title: "traffic-monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-monitor
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -22,11 +23,11 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Name of the traffic monitor entry</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">Interface whose rate is watched</ArgTableRow>
-<ArgTableRow arg="traffic" typ="enum (transmitted | received) { transmitted:1, received:2 }">Direction to watch: `transmitted` or `received`</ArgTableRow>
-<ArgTableRow arg="trigger" typ="enum (above | below | always) { above:1, below:2, always:3 }">When `on-event` runs: when the rate crosses `above` the threshold, crosses `below` it, or `always` (on every poll).</ArgTableRow>
-<ArgTableRow arg="threshold" typ="num">Traffic rate in bits per second that the trigger compares against</ArgTableRow>
+<ArgTableRow arg="name" typ="string">流量监控条目的名称</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">监视其速率的接口</ArgTableRow>
+<ArgTableRow arg="traffic" typ="enum (transmitted | received) { transmitted:1, received:2 }">监视方向：`transmitted` 或 `received`</ArgTableRow>
+<ArgTableRow arg="trigger" typ="enum (above | below | always) { above:1, below:2, always:3 }">`on-event` 的运行时机：当速率越过 `above` 阈值、越过 `below` 阈值时，或设为 `always`（每次轮询时）。</ArgTableRow>
+<ArgTableRow arg="threshold" typ="num">触发条件比对的流量速率，单位为比特每秒</ArgTableRow>
 <ArgTableRow arg="on-event" typ="alt { script: string
- }">Script run when the trigger condition is met</ArgTableRow>
+ }">满足触发条件时运行的脚本</ArgTableRow>
 </ArgTable>

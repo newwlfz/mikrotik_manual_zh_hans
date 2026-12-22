@@ -4,17 +4,14 @@ sidebar_position: 2
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/mesh/port
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/mesh/port
-**类型：** 目录
+## interface/mesh/port 
+**类型：** Directory
 
-属于 mesh 接口的接口。请参阅 [HWMP+ 网状网络](../../../wireless/abgn/hwmpplus-mesh.md)。
+Interfaces that belong to a mesh interface. See [HWMP+ mesh](/docs/wireless/abgn/hwmpplus-mesh).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

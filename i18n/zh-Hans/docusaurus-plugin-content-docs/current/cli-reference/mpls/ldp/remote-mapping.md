@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -19,17 +20,17 @@ translation_model: "deepseek-v4.1-flash"
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
-<ArgTableRow arg="I" typ="inactive">Whether binding is active and can be selected as a candidate for forwarding.</ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic">Whether entry was dynamically added.</ArgTableRow>
+<ArgTableRow arg="I" typ="inactive">绑定是否处于活动状态，以及能否将其选为转发候选。</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">条目是否为动态添加。</ArgTableRow>
 <ArgTableRow arg="V" typ="vpls">vpls</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="vrf" typ="enum" unset="1">Name of the VRF table this mapping belongs to.</ArgTableRow>
-<ArgTableRow arg="dst-address" typ="address (flags=46/)" mandatory="1">Destination prefix the label is assigned to.</ArgTableRow>
+<ArgTableRow arg="vrf" typ="enum" unset="1">此映射所属的 VRF 表名称。</ArgTableRow>
+<ArgTableRow arg="dst-address" typ="address (flags=46/)" mandatory="1">标签分配到的目标前缀。</ArgTableRow>
 <ArgTableRow arg="label" typ="alt { label-enum: enum (expl-null | alert | expl-null6 | impl-null) { expl-null:0, alert:1, expl-null6:2, impl-null:3 }
 , label-num: num [16 .. 1048576]
- }" mandatory="1">Label number assigned to destination.</ArgTableRow>
+ }" mandatory="1">分配给目标的标签编号。</ArgTableRow>
 <ArgTableRow arg="nexthop" typ="address (flags=46i)" mandatory="1"></ArgTableRow>
 </ArgTable>
 

@@ -4,17 +4,14 @@ sidebar_position: 1
 title: "rpki-check"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rpki/rpki-check
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## routing/rpki/rpki-check
-**类型：** 命令
+## routing/rpki/rpki-check 
+**类型：** Command
 
-检查前缀和源 AS 是否符合 RPKI 组的 ROA 数据（前缀源验证），并输出状态。请参阅 [RPKI](../../../user-guides/routing-and-networking-protocols/unicast.md)。
+Checks a prefix and an origin AS against the ROA data of an RPKI group (prefix origin validation) and prints the state. See [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="prefix" typ="address (flags=46/)">IPv4 or IPv6 prefix to check.</ArgTableRow>

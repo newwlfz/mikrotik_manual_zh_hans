@@ -2,6 +2,10 @@
 title: "vpls"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/bgp/vpls
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -26,22 +30,22 @@ Cisco VPLS 基于 BGP 的自动发现（draft-ietf-l2vpn-signaling-08）。
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" unset="1"></ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum" unset="1"></ArgTableRow>
-<ArgTableRow arg="rd" typ="address (flags=R)" unset="1">Specifies the value that gets attached to VPLS NLRI so that receiving routers can distinguish advertisements that may otherwise look the same. This implies that a unique route-distinguisher for every VPLS must be used. It is not necessary to use the same route distinguisher for some VPLS on all routers forming that VPLS as distinguisher is not used for determining if some BGP NLRI is related to a particular VPLS (Route Target attribute is used for this), but it is mandatory to have different distinguishers for different VPLSes. Accepts 3 types of formats. [Read more>>](../../../user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target.md)</ArgTableRow>
-<ArgTableRow arg="site-id" typ="num" unset="1">Unique site identifier. Each site must have a unique site-id. A parameter must be set for&nbsp;RFC 4761 style VPLS signaling.</ArgTableRow>
-<ArgTableRow arg="cisco-id" typ="address" unset="1">Unique identifier. A parameter must be set for cisco-style VPLS signaling. In most cases this should not be used, any modern software supports RFC 4761 style signaling (see site-id parameter). Parameter is a merge of l2-router-id and RD, for example: 10.155.155.1&amp;6550:123</ArgTableRow>
+<ArgTableRow arg="rd" typ="address (flags=R)" unset="1">指定附加到 VPLS NLRI 的值，以便接收路由器能够区分否则可能看起来相同的通告。这意味着每个 VPLS 都必须使用唯一的 route-distinguisher。对于构成某个 VPLS 的所有路由器，不必为该 VPLS 使用相同的 route distinguisher，因为 distinguisher 不用于判断某个 BGP NLRI 是否与特定 VPLS 相关（此用途使用 Route Target 属性），但不同 VPLS 必须具有不同的 distinguisher。接受 3 种格式。[阅读更多>>](../../../user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target.md)</ArgTableRow>
+<ArgTableRow arg="site-id" typ="num" unset="1">唯一的站点标识符。每个站点都必须具有唯一的 site-id。RFC 4761 风格的 VPLS 信令必须设置该参数。</ArgTableRow>
+<ArgTableRow arg="cisco-id" typ="address" unset="1">唯一标识符。cisco 风格的 VPLS 信令必须设置该参数。大多数情况下不应使用该参数，任何现代软件都支持 RFC 4761 风格的信令（参见 site-id 参数）。该参数由 l2-router-id 和 RD 合并而成，例如：10.155.155.1&amp;6550:123</ArgTableRow>
 <ArgTableRow arg="import-route-targets" typ="multi { array-id, rt: address (flags=R)
- }" unset="1">The setting is used to determine if BGP NLRI is related to a particular VPLS, by comparing route targets received from BGP NLRI.</ArgTableRow>
+ }" unset="1">该设置通过比较从 BGP NLRI 接收到的 route target，来确定 BGP NLRI 是否与特定 VPLS 相关。</ArgTableRow>
 <ArgTableRow arg="export-route-targets" typ="multi { array-id, rt: address (flags=R)
- }" unset="1">The setting is used to tag BGP NLRI with one or more route targets which on the remote side is used by `import-route-targets`.</ArgTableRow>
+ }" unset="1">该设置用于为一个或多个 route target 标记 BGP NLRI，远端使用 `import-route-targets` 时会用到这些 route target。</ArgTableRow>
 <ArgTableRow arg="local-pref" typ="num" unset="1"></ArgTableRow>
 <ArgTableRow arg="interface-list" typ="enum" unset="1"></ArgTableRow>
-<ArgTableRow arg="pw-type" typ="enum (tagged-ethernet | raw-ethernet | vpls)" unset="1">Pseudowire type (RFC 4447 Section 5.2). By default, `raw-ethernet` is used.</ArgTableRow>
-<ArgTableRow arg="pw-l2mtu" typ="num" unset="1">L2MTU value advertised to a remote peer (RFC 4447 Section 5.2).</ArgTableRow>
-<ArgTableRow arg="pw-control-word" typ="enum (default | enabled | disabled)" unset="1">Enables or disables Control Word usage (RFC 4623 Section 4). Default values for regular and Cisco-style VPLS tunnels differ. Cisco-style by default has Control Word usage disabled. Read more in the [VPLS Control Word](../../../user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md) article.</ArgTableRow>
-<ArgTableRow arg="bridge" typ="iface_enum" unset="1">Bridge the VPLS interface belongs to.</ArgTableRow>
-<ArgTableRow arg="bridge-cost" typ="num" unset="1">Cost of the bridge port.</ArgTableRow>
-<ArgTableRow arg="bridge-horizon" typ="num" unset="1">When set to `none`, bridge `horizon` is not used.</ArgTableRow>
-<ArgTableRow arg="bridge-pvid" typ="num" unset="1">Port VLAN ID (pvid) assigned to a dynamically bridged interface. Applies only when bridge `vlan-filtering` is set to `yes`.</ArgTableRow>
+<ArgTableRow arg="pw-type" typ="enum (tagged-ethernet | raw-ethernet | vpls)" unset="1">伪线类型（RFC 4447 第 5.2 节）。默认使用 `raw-ethernet`。</ArgTableRow>
+<ArgTableRow arg="pw-l2mtu" typ="num" unset="1">向远端对等体通告的 L2MTU 值（RFC 4447 第 5.2 节）。</ArgTableRow>
+<ArgTableRow arg="pw-control-word" typ="enum (default | enabled | disabled)" unset="1">启用或禁用 Control Word 的使用（RFC 4623 第 4 节）。常规 VPLS 隧道与 Cisco 风格 VPLS 隧道的默认值不同。Cisco 风格默认禁用 Control Word。详情请参阅 [VPLS Control Word](../../../user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md) 一文。</ArgTableRow>
+<ArgTableRow arg="bridge" typ="iface_enum" unset="1">VPLS 接口所属的网桥。</ArgTableRow>
+<ArgTableRow arg="bridge-cost" typ="num" unset="1">网桥端口的开销。</ArgTableRow>
+<ArgTableRow arg="bridge-horizon" typ="num" unset="1">设置为 `none` 时，不使用网桥 `horizon`。</ArgTableRow>
+<ArgTableRow arg="bridge-pvid" typ="num" unset="1">分配给动态网桥接口的端口 VLAN ID（pvid）。仅当网桥的 `vlan-filtering` 设置为 `yes` 时生效。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

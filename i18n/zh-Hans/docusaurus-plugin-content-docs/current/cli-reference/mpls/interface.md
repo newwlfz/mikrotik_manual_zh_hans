@@ -4,9 +4,10 @@ sidebar_position: 2
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/interface
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -23,7 +24,7 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="interface" typ="enum ()" mandatory="1">Interface or interface list the entry applies to.</ArgTableRow>
-<ArgTableRow arg="mpls-mtu" typ="num" unset="1">Largest MPLS packet, labels included, that the router sends on the interface. VPLS frames that do not fit are fragmented when the pseudowire uses the control word, and dropped when it does not.</ArgTableRow>
+<ArgTableRow arg="interface" typ="enum ()" mandatory="1">条目适用的接口或接口列表。</ArgTableRow>
+<ArgTableRow arg="mpls-mtu" typ="num" unset="1">路由器在接口上发送的最大 MPLS 数据包大小（包含标签）。无法容纳的 VPLS 帧在伪线路使用 Control Word 时会被分片，不使用 Control Word 时则被丢弃。</ArgTableRow>
 <ArgTableRow arg="input" typ="bool" unset="1"></ArgTableRow>
 </ArgTable>

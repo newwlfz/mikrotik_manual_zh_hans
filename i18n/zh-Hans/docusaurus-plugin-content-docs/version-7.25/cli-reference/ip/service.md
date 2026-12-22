@@ -7,9 +7,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## ip/service 
-**类型：** 目录
+**类型：** Directory
 
-路由器的管理和服务监听器包括 WinBox、SSH、Telnet、FTP、Web 服务器（HTTP 使用 `www`，HTTPS 使用 `www-ssl`）、API（`api`、`api-ssl`）和反向代理。每个条目设置服务接受客户端连接的端口、地址和 VRF，以及 TLS 服务的证书。不能添加服务，只能更改和禁用现有服务。该列表还显示动态条目：包括其他功能和 Container 正在监听的端口，以及与该服务已建立的连接。Web 服务器的组成部分（WebFig、REST API 和图表）见 [`/ip/service/webserver`](./service/webserver.md)。概述和 RouterOS 使用的端口列表见 [服务](../../system-information-and-utilities/services.md)。
+The management and service listeners of the router: WinBox, SSH, Telnet, FTP, the web server (`www` for HTTP, `www-ssl` for HTTPS), the API (`api`, `api-ssl`) and the reverse proxy. Each entry sets the port, the addresses and VRF a service accepts clients from, and the certificate of the TLS services. You cannot add services, only change and disable the existing ones. The list also shows dynamic entries: ports other features and containers listen on, and established connections to the services. For the web server parts (WebFig, REST API, graphs), see [`/ip/service/webserver`](/docs/7.25/cli-reference/ip/service/webserver). For an overview and the list of ports RouterOS uses, see [Services](/docs/system-information-and-utilities/services).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">Dynamic entry created by RouterOS: a port that another feature or a container listens on (for example `btest`, `discover`, `resolver`, `dhcp`, `upnp`), or, together with the `c` flag, an established connection to a service.</ArgTableRow>
@@ -28,7 +28,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 , address: ip6Prefix
  }
  }">IPv4 and IPv6 prefixes of the clients allowed to use the service. A client from another address can still open the TCP connection, and the router then closes it without serving the client, so the port stays visible. To hide a service from untrusted networks, drop the traffic in the firewall input chain as well. Empty means any address. Default: empty.</ArgTableRow>
-<ArgTableRow arg="certificate" typ="enum (none) { none:0 }">Certificate the service presents to TLS clients. Applies to `www-ssl`, `api-ssl` and `reverse-proxy`. With `none`, `www-ssl` and `api-ssl` accept only anonymous Diffie-Hellman ciphers: the connection is encrypted, but the router does not prove its identity, and browsers and tools such as cURL cannot connect. Set a certificate for HTTPS. For `reverse-proxy`, the certificate is used by the rules that have none of their own (see [`/ip/reverse-proxy`](./reverse-proxy.md)). Default: none.</ArgTableRow>
+<ArgTableRow arg="certificate" typ="enum (none) { none:0 }">Certificate the service presents to TLS clients. Applies to `www-ssl`, `api-ssl` and `reverse-proxy`. With `none`, `www-ssl` and `api-ssl` accept only anonymous Diffie-Hellman ciphers: the connection is encrypted, but the router does not prove its identity, and browsers and tools such as cURL cannot connect. Set a certificate for HTTPS. For `reverse-proxy`, the certificate is used by the rules that have none of their own (see [`/ip/reverse-proxy`](/docs/7.25/cli-reference/ip/reverse-proxy)). Default: none.</ArgTableRow>
 <ArgTableRow arg="tls-version" typ="enum (any | only-1.2) { any:0, only-1.2:2 }">
 TLS versions the service accepts. Applies to the TLS services.
 - `any` (default) - TLS 1.0, 1.1 and 1.2.

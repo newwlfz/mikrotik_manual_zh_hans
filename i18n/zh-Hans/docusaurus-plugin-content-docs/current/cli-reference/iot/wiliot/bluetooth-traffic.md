@@ -6,6 +6,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -16,7 +17,7 @@ translation_model: "deepseek-v4.1-flash"
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="time" typ="date"></ArgTableRow>
-<ArgTableRow arg="address" typ="macAddr">Advertiser Bluetooth address</ArgTableRow>
-<ArgTableRow arg="rssi" typ="num">Signal strength</ArgTableRow>
+<ArgTableRow arg="address" typ="macAddr">广播方蓝牙地址</ArgTableRow>
+<ArgTableRow arg="rssi" typ="num">信号强度</ArgTableRow>
 <ArgTableRow arg="payload" typ="string">Payload</ArgTableRow>
 </ArgTable>

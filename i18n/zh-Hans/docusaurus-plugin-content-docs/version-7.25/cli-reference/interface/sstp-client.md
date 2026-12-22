@@ -2,6 +2,10 @@
 title: "sstp-client"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/sstp-client
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -10,36 +14,36 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **类型：** 目录
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>
-<ArgTableRow arg="R" typ="running">Whether the interface is running.</ArgTableRow>
-<ArgTableRow arg="H" typ="hw-crypto">Whether hardware encryption is active.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
+<ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
+<ArgTableRow arg="H" typ="hw-crypto">硬件加密是否已启用。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Descriptive name of the interface.</ArgTableRow>
-<ArgTableRow arg="max-mtu" typ="num">Maximum Transmission Unit.</ArgTableRow>
-<ArgTableRow arg="max-mru" typ="num">Maximum Receive Unit.</ArgTableRow>
-<ArgTableRow arg="mrru" typ="num">Maximum packet size that can be received on the link. If a packet is bigger than tunnel MTU, it is split into multiple packets, allowing full-size IP or Ethernet packets to be sent over the tunnel.</ArgTableRow>
-<ArgTableRow arg="connect-to" typ="address (flags=D46v)" mandatory="1">Remote address of the SSTP server.</ArgTableRow>
-<ArgTableRow arg="port" typ="num">Port to connect to.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">接口的描述性名称。</ArgTableRow>
+<ArgTableRow arg="max-mtu" typ="num">最大传输单元。</ArgTableRow>
+<ArgTableRow arg="max-mru" typ="num">最大接收单元。</ArgTableRow>
+<ArgTableRow arg="mrru" typ="num">链路上可接收的最大数据包大小。如果数据包大于隧道 MTU，则会将其拆分为多个数据包，从而支持通过隧道发送全尺寸 IP 或以太网数据包。</ArgTableRow>
+<ArgTableRow arg="connect-to" typ="address (flags=D46v)" mandatory="1">SSTP 服务器的远程地址。</ArgTableRow>
+<ArgTableRow arg="port" typ="num">要连接的端口。</ArgTableRow>
 <ArgTableRow arg="http-proxy" typ="alt { address: ipAddr
 , ipv6-address: ip6Addr
 , name: string
- }">Proxy address.</ArgTableRow>
-<ArgTableRow arg="proxy-port" typ="num">Proxy port.</ArgTableRow>
-<ArgTableRow arg="certificate" typ="enum (none) { none:0 }">Client certificate from the certificate store.</ArgTableRow>
-<ArgTableRow arg="verify-server-certificate" typ="bool">Verifies the server certificate against the router's certificate store.</ArgTableRow>
-<ArgTableRow arg="verify-server-address-from-certificate" typ="bool">Verifies the server address from the certificate.</ArgTableRow>
-<ArgTableRow arg="user" typ="string" mandatory="1">User name used for authentication.</ArgTableRow>
-<ArgTableRow arg="password" typ="string">Password used for authentication.</ArgTableRow>
-<ArgTableRow arg="profile" typ="enum">Specifies which PPP profile configuration is used when establishing the tunnel.</ArgTableRow>
-<ArgTableRow arg="keepalive-timeout" typ="enum (disabled) { disabled:0 }">Keepalive timeout in seconds.</ArgTableRow>
-<ArgTableRow arg="add-default-route" typ="bool">Whether to add the SSTP remote address as a default route.</ArgTableRow>
-<ArgTableRow arg="default-route-distance" typ="num">Distance value applied to the auto-created default route when add-default-route is enabled.</ArgTableRow>
-<ArgTableRow arg="dial-on-demand" typ="bool">Connects only when outbound traffic is generated. If enabled, a route with a gateway address from 10.112.112.0/24 network is added while the connection is not established.</ArgTableRow>
-<ArgTableRow arg="authentication" typ="ubit (pap, chap, mschap1, mschap2)">Allowed authentication methods. By default all methods are allowed.</ArgTableRow>
-<ArgTableRow arg="pfs" typ="enum (no | yes | required) { no:0, yes:1, required:2 }">Specifies which TLS authentication to use. `yes` - TLS uses ECDHE-RSA and DHE-RSA. `required` - uses only ECDHE.</ArgTableRow>
-<ArgTableRow arg="tls-version" typ="enum (any | only-1.2) { any:0, only-1.2:2 }">Specifies which TLS version to allow.</ArgTableRow>
-<ArgTableRow arg="ciphers" typ="ubit (aes256-sha, aes256-gcm-sha384)">Allowed ciphers.</ArgTableRow>
-<ArgTableRow arg="add-sni" typ="bool">Adds TLS SNI extension to client hello packets. Available from RouterOS version 7.15.</ArgTableRow>
+ }">代理地址。</ArgTableRow>
+<ArgTableRow arg="proxy-port" typ="num">代理端口。</ArgTableRow>
+<ArgTableRow arg="certificate" typ="enum (none) { none:0 }">证书存储区中的客户端证书。</ArgTableRow>
+<ArgTableRow arg="verify-server-certificate" typ="bool">根据路由器的证书存储区验证服务器证书。</ArgTableRow>
+<ArgTableRow arg="verify-server-address-from-certificate" typ="bool">从证书验证服务器地址。</ArgTableRow>
+<ArgTableRow arg="user" typ="string" mandatory="1">用于认证的用户名。</ArgTableRow>
+<ArgTableRow arg="password" typ="string">用于认证的密码。</ArgTableRow>
+<ArgTableRow arg="profile" typ="enum">指定建立隧道时使用的 PPP 配置文件。</ArgTableRow>
+<ArgTableRow arg="keepalive-timeout" typ="enum (disabled) { disabled:0 }">Keepalive 超时时间，单位为秒。</ArgTableRow>
+<ArgTableRow arg="add-default-route" typ="bool">是否将 SSTP 远端地址添加为默认路由。</ArgTableRow>
+<ArgTableRow arg="default-route-distance" typ="num">启用 add-default-route 时应用于自动创建的默认路由的 distance 值。</ArgTableRow>
+<ArgTableRow arg="dial-on-demand" typ="bool">仅在产生出站流量时连接。如果启用，则在连接未建立期间添加一条网关地址来自 10.112.112.0/24 网络的路由。</ArgTableRow>
+<ArgTableRow arg="authentication" typ="ubit (pap, chap, mschap1, mschap2)">允许的身份验证方法。默认允许所有方法。</ArgTableRow>
+<ArgTableRow arg="pfs" typ="enum (no | yes | required) { no:0, yes:1, required:2 }">指定要使用的 TLS 身份验证。`yes` - TLS 使用 ECDHE-RSA 和 DHE-RSA。`required` - 仅使用 ECDHE。</ArgTableRow>
+<ArgTableRow arg="tls-version" typ="enum (any | only-1.2) { any:0, only-1.2:2 }">指定允许的 TLS 版本。</ArgTableRow>
+<ArgTableRow arg="ciphers" typ="ubit (aes256-sha, aes256-gcm-sha384)">允许的加密套件。</ArgTableRow>
+<ArgTableRow arg="add-sni" typ="bool">向 client hello 数据包添加 TLS SNI 扩展。从 RouterOS 7.15 版本起可用。</ArgTableRow>
 </ArgTable>

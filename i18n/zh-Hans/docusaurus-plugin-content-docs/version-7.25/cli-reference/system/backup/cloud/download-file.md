@@ -7,9 +7,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## system/backup/cloud/download-file 
-**类型：** 命令
+**类型：** Command
 
-从云服务器下载备份：按列表中的编号下载本设备的备份（`number=0`），或按 `secret-download-key` 下载任意备份。
+Downloads a backup from the cloud server: this device's backup by its number in the list (`number=0`), or any backup by its `secret-download-key`.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="secret-download-key" typ="string">Key of the backup to download, shown as `secret-download-key` on the router that uploaded it. Use it to download the backup to another router.</ArgTableRow>

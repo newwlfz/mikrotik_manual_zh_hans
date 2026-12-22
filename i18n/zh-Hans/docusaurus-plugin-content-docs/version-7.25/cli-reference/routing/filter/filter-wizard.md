@@ -2,6 +2,10 @@
 title: "filter-wizard"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/filter/filter-wizard
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -26,31 +30,31 @@ captured_at: '2026-12-12T06:33:11.813Z'
  }" unset="1"></ArgTableRow>
 <ArgTableRow arg="match-chain" typ="super { !
 , chain: enum
- }" unset="1">returns true if provided chain did not reject</ArgTableRow>
+ }" unset="1">如果提供的链未拒绝，则返回 true</ArgTableRow>
 <ArgTableRow arg="routing-table" typ="super { !
 , table: enum
- }" unset="1">name of the routing table the route was imported from</ArgTableRow>
+ }" unset="1">路由导入来源的路由表名称</ArgTableRow>
 <ArgTableRow arg="afi" typ="super { !
 , afi: ubit (ip, ipv6, l2vpn, vpnv4, vpnv6, l2vpn-cisco)
- }" unset="1">address family of the route</ArgTableRow>
+ }" unset="1">路由的地址族</ArgTableRow>
 <ArgTableRow arg="protocol" typ="super { !
 , protocol: ubit (connected, static, rip, ospf, isis, bgp, vpn, dhcp, fantasy, modem, slaac, bgp-mpls-vpn)
- }" unset="1">protocol type from which the route was imported</ArgTableRow>
+ }" unset="1">路由导入所使用的协议类型</ArgTableRow>
 <ArgTableRow arg="bgp-atomic-aggregate" typ="bool"></ArgTableRow>
-<ArgTableRow arg="bgp-local-origin" typ="bool">returns true if prefix is locally originated, e.g BGP network</ArgTableRow>
+<ArgTableRow arg="bgp-local-origin" typ="bool">如果前缀为本地始发（例如 BGP network），则返回 true</ArgTableRow>
 <ArgTableRow arg="suppress-hw-offload" typ="bool" syscap="crs_prestera"></ArgTableRow>
 <ArgTableRow arg="use-te-nexthop" typ="bool"></ArgTableRow>
-<ArgTableRow arg="blackhole" typ="bool">matches blackhole routes</ArgTableRow>
+<ArgTableRow arg="blackhole" typ="bool">匹配黑洞路由</ArgTableRow>
 <ArgTableRow arg="ospf-type" typ="super { !
 , ospf-type: enum (intra | inter | ext1 | ext2 | nssa1 | nssa2) { intra:0, inter:1, ext1:2, ext2:3, nssa1:7, nssa2:8 }
  }" unset="1"></ArgTableRow>
 <ArgTableRow arg="rpki" typ="super { !
 , rpki-type: enum (unknown | valid | invalid)
- }" unset="1">RPKI validation status of the prefix</ArgTableRow>
+ }" unset="1">前缀的 RPKI 验证状态</ArgTableRow>
 <ArgTableRow arg="bgp-origin" typ="super { !
 , bgp-origin: ubit (igp, egp, incomplete)
- }" unset="1">matches BGP Origin attribute</ArgTableRow>
-<ArgTableRow arg="bgp-as-path" typ="string">regexp that matches BGP AS-Path attribute, see documentation for more details</ArgTableRow>
+ }" unset="1">匹配 BGP Origin 属性</ArgTableRow>
+<ArgTableRow arg="bgp-as-path" typ="string">匹配 BGP AS-Path 属性的正则表达式，详情请参阅文档</ArgTableRow>
 <ArgTableRow arg="bgp-communities-match" typ="super { !
 , match: enum (any | any-list | equal | equal-list | includes | includes-list | subset | subset-list)
  }" unset="1"></ArgTableRow>
@@ -140,7 +144,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 , value: composite { inc: enum ( | add | sub)
 , val: num
  }
- }">set a value of the BGP Local-Pref attribute</ArgTableRow>
+ }">设置 BGP Local-Pref 属性的值</ArgTableRow>
 <ArgTableRow arg="set-bgp-med" typ="alt { num-props: enum (distance | scope | target-scope | dst-len | bgp-weight | bgp-med | bgp-out-med | bgp-local-pref | bgp-path-len | bgp-path-prepend | bgp-path-peer-prepend | bgp-input-local-as | bgp-input-remote-as | bgp-output-local-as | bgp-output-remote-as | ospf-metric | ospf-tag | ospf-ext-metric | ospf-ext-tag | rip-metric | rip-tag | rip-ext-metric | rip-ext-tag)
 , val: num
 , value: composite { inc: enum ( | add | sub)
@@ -156,16 +160,16 @@ captured_at: '2026-12-12T06:33:11.813Z'
 <ArgTableRow arg="set-suppress-hw-offload" typ="bool" syscap="crs_prestera"></ArgTableRow>
 <ArgTableRow arg="set-use-te-nexthop" typ="bool"></ArgTableRow>
 <ArgTableRow arg="set-blackhole" typ="bool"></ArgTableRow>
-<ArgTableRow arg="set-gw-check" typ="enum (none | arp | ping | bfd)">set gateway check</ArgTableRow>
+<ArgTableRow arg="set-gw-check" typ="enum (none | arp | ping | bfd)">设置网关检查</ArgTableRow>
 <ArgTableRow arg="set-gateway" typ="address (flags=46)"></ArgTableRow>
 <ArgTableRow arg="set-comment" typ="string"></ArgTableRow>
-<ArgTableRow arg="set-bgp-communities" typ="object">set a value of the BGP Communities attribute</ArgTableRow>
+<ArgTableRow arg="set-bgp-communities" typ="object">设置 BGP Communities 属性的值</ArgTableRow>
 <ArgTableRow arg="set-bgp-communities-list" typ="enum" unset="1"></ArgTableRow>
 <ArgTableRow arg="set-bgp-ext-communities" typ="object"></ArgTableRow>
 <ArgTableRow arg="set-bgp-large-communities" typ="object"></ArgTableRow>
 <ArgTableRow arg="action" typ="enum (accept | reject | jump | return)" unset="1"></ArgTableRow>
 <ArgTableRow arg="jump-target-chain" typ="enum" unset="1"></ArgTableRow>
-<ArgTableRow arg="rpki-verify" typ="enum" unset="1">Enable RPKI verification in the current chain from specified RPKI group</ArgTableRow>
+<ArgTableRow arg="rpki-verify" typ="enum" unset="1">在当前链中启用来自指定 RPKI 组的 RPKI 验证</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

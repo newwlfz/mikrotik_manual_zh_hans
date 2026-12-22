@@ -6,10 +6,10 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 -----------
 
-## tool/speed-test
-**类型：** 命令
+## tool/speed-test 
+**类型：** Command
 
-一次运行即可测量到另一台 MikroTik 路由器的链路：Ping 往返时间、抖动和丢包，随后通过远程路由器的带宽测试服务器（`/tool/bandwidth-server`）测量 TCP 和 UDP 双向吞吐量。测试分五个部分执行，每部分时长为 `test-duration`，各部分之间间隔约一秒，并在吞吐量结果旁显示路由器的 CPU 负载。远程路由器须启用该服务器、包含一个属于具有 `test` 和 `winbox` 策略的用户组的用户，并配置允许 TCP 端口 2000 和该服务器 UDP 端口的防火墙。须启用 Device-mode 功能 `bandwidth-test`。示例请参阅 [速度测试](../../diagnostics-monitoring-and-troubleshooting/speed-test.md)。
+Measures the link to another MikroTik router in one run: ping round-trip time, jitter and loss, then TCP and UDP throughput in both directions, through the bandwidth test server of the remote router (`/tool/bandwidth-server`). The test runs five parts of `test-duration` each, with a pause of about a second between them, and shows the CPU load of the routers next to the throughput results. The remote router needs the server enabled, a user in a group with the `test` and `winbox` policies, and a firewall that accepts TCP port 2000 and the server's UDP ports. Needs the `bandwidth-test` device-mode feature. For examples, see [Speed Test](/docs/diagnostics-monitoring-and-troubleshooting/speed-test).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="address (flags=46viD)">IPv4 or IPv6 address of the remote router, which runs the bandwidth test server. Use its address on the path you want to measure, for example its tunnel address to test a VPN.</ArgTableRow>

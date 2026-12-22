@@ -10,9 +10,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 ## iot/mqtt/publish 
 **软件包：** iot
-**类型：** 命令
+**类型：** Command
 
-向代理上的主题发布消息。示例请参阅 [MQTT](../../../internet-of-things.md)。
+Publish a message to a topic on a broker. See [MQTT](/docs/internet-of-things) for examples.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="broker" typ="enum ()">Name of the broker entry to publish to.</ArgTableRow>

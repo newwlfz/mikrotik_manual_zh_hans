@@ -2,6 +2,10 @@
 title: "route"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/route
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -73,75 +77,75 @@ c - connect, s - static, r - rip, b - bgp, o - ospf, d - dhcp, v - vpn, m - mode
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
-<ArgTableRow arg="F" typ="filtered">A flag indicates whether the route was filtered by routing filters and excluded from being used as the best route.</ArgTableRow>
-<ArgTableRow arg="U" typ="unreachable">A flag indicates whether the route next-hop is unreachable.</ArgTableRow>
-<ArgTableRow arg="A" typ="active">A flag indicates whether the route is elected as Active and eligible to be added to the FIB.</ArgTableRow>
+<ArgTableRow arg="F" typ="filtered">A 标志表示该路由是否已被路由过滤器过滤，并被排除在最佳路由之外。</ArgTableRow>
+<ArgTableRow arg="U" typ="unreachable">A 标志表示该路由的下一跳是否不可达。</ArgTableRow>
+<ArgTableRow arg="A" typ="active">A 标志表示该路由是否被选为 Active，并有资格添加到 FIB。</ArgTableRow>
 <ArgTableRow arg="c" typ="connect">connect</ArgTableRow>
 <ArgTableRow arg="s" typ="static">static</ArgTableRow>
 <ArgTableRow arg="r" typ="rip">rip</ArgTableRow>
-<ArgTableRow arg="b" typ="bgp">A flag indicates whether this route was added by the [BGP](../../user-guides/routing-and-networking-protocols/unicast/bgp.md) protocol.</ArgTableRow>
+<ArgTableRow arg="b" typ="bgp">A 标志表示该路由是否由 [BGP](../../user-guides/routing-and-networking-protocols/unicast/bgp.md) 协议添加。</ArgTableRow>
 <ArgTableRow arg="n" typ="bgp-net">bgp-net</ArgTableRow>
 <ArgTableRow arg="o" typ="ospf">ospf</ArgTableRow>
 <ArgTableRow arg="i" typ="isis">isis</ArgTableRow>
-<ArgTableRow arg="d" typ="dhcp">A flag indicates whether the route was added by the DHCP service.</ArgTableRow>
-<ArgTableRow arg="v" typ="vpn">A flag indicates whether the route was added by one of the VPN protocols (PPPoE, L2TP, SSTP, etc.)</ArgTableRow>
-<ArgTableRow arg="m" typ="modem">A flag indicates whether the route is added by the LTE or 3g modems.</ArgTableRow>
-<ArgTableRow arg="a" typ="ldp-address">A flag indicates whether the route entry is an LDP address.</ArgTableRow>
-<ArgTableRow arg="l" typ="ldp-mapping">A flag indicates whether the route entry is the LDP mapping.</ArgTableRow>
+<ArgTableRow arg="d" typ="dhcp">标志表示该路由是否由 DHCP 服务添加。</ArgTableRow>
+<ArgTableRow arg="v" typ="vpn">标志表示该路由是否由某一 VPN 协议（PPPoE、L2TP、SSTP 等）添加。</ArgTableRow>
+<ArgTableRow arg="m" typ="modem">标志表示该路由是否由 LTE 或 3g 调制解调器添加。</ArgTableRow>
+<ArgTableRow arg="a" typ="ldp-address">标志表示该路由条目是否为 LDP 地址。</ArgTableRow>
+<ArgTableRow arg="l" typ="ldp-mapping">该标志表示该路由条目是否为 LDP 映射。</ArgTableRow>
 <ArgTableRow arg="g" typ="slaac">slaac</ArgTableRow>
-<ArgTableRow arg="y" typ="bgp-mpls-vpn">A flag indicates a copy of the route to be redistributed as the L3VPN route. VPNv4/6 related attributes are attached to this route.</ArgTableRow>
+<ArgTableRow arg="y" typ="bgp-mpls-vpn">该标志表示该路由的副本是否作为 L3VPN 路由重分发。VPNv4/6 相关属性会附加到该路由上。</ArgTableRow>
 <ArgTableRow arg="e" typ="evpn">evpn</ArgTableRow>
-<ArgTableRow arg="H" typ="hw-offloaded">Indicates whether the route is eligible to be hardware offloaded on supported hardware.</ArgTableRow>
-<ArgTableRow arg="+" typ="ecmp">A flag indicates whether the route is added as an [Equal-Cost Multi-Path](../../user-guides/routing-and-networking-protocols/routing-decision.md#multipath-ecmp-routes) route in the FIB</ArgTableRow>
-<ArgTableRow arg="B" typ="blackhole">A flag indicates whether it is a blackhole route.</ArgTableRow>
+<ArgTableRow arg="H" typ="hw-offloaded">表示该路由是否有资格在受支持的硬件上进行硬件卸载。</ArgTableRow>
+<ArgTableRow arg="+" typ="ecmp">该标志表示该路由是否作为[等价多路径](../../user-guides/routing-and-networking-protocols/routing-decision.md#multipath-ecmp-routes)路由添加到 FIB 中。</ArgTableRow>
+<ArgTableRow arg="B" typ="blackhole">该标志指示是否为 blackhole 路由。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="afi" typ="enum (bad | ip | ipv6 | l2vpn | vpnv4 | vpnv6 | l2vpn-cisco | mip4 | mip6 | link | l2vpn-link | evpn)" unset="1">Address family this route belongs to.</ArgTableRow>
-<ArgTableRow arg="contribution" typ="enum (filtered | unreachable | candidate | best-candidate | active)">Shows the route status contributing to the election process, e.g "filtered, active, candidate"</ArgTableRow>
+<ArgTableRow arg="afi" typ="enum (bad | ip | ipv6 | l2vpn | vpnv4 | vpnv6 | l2vpn-cisco | mip4 | mip6 | link | l2vpn-link | evpn)" unset="1">该路由所属的地址族。</ArgTableRow>
+<ArgTableRow arg="contribution" typ="enum (filtered | unreachable | candidate | best-candidate | active)">显示参与选举过程的路由状态，例如“filtered, active, candidate”。</ArgTableRow>
 <ArgTableRow arg="dst-address" typ="address (flags=46i/SR)"></ArgTableRow>
-<ArgTableRow arg="routing-table" typ="enum">Routing table this route belongs to.</ArgTableRow>
+<ArgTableRow arg="routing-table" typ="enum">该路由所属的路由表。</ArgTableRow>
 <ArgTableRow arg="ve-id" typ="num"></ArgTableRow>
 <ArgTableRow arg="ve-block-offset" typ="num"></ArgTableRow>
 <ArgTableRow arg="ve-block-size" typ="num"></ArgTableRow>
 <ArgTableRow arg="label" typ="num"></ArgTableRow>
 <ArgTableRow arg="pref-src" typ="address (flags=46)" unset="1"></ArgTableRow>
-<ArgTableRow arg="gateway" typ="address (flags=46ivL)">Configured gateway, for the actually resolved gateway, see `immediate-gw` parameter.</ArgTableRow>
+<ArgTableRow arg="gateway" typ="address (flags=46ivL)">已配置的网关；实际解析出的网关请参阅 `immediate-gw` 参数。</ArgTableRow>
 <ArgTableRow arg="nexthop-id" typ="num" unset="1"></ArgTableRow>
 <ArgTableRow arg="immediate-gw" typ="multi { gw: address (flags=46i)
- }">Shows actual (resolved) gateway and interface that will be used for packet forwarding. Displayed in format `[ip%interface]`.</ArgTableRow>
-<ArgTableRow arg="check-gateway" typ="enum (none | arp | ping | bfd)" unset="1">Currently used check-gateway option.</ArgTableRow>
+ }">显示将用于数据包转发的实际（已解析）网关和接口。显示格式为 `[ip%interface]`。</ArgTableRow>
+<ArgTableRow arg="check-gateway" typ="enum (none | arp | ping | bfd)" unset="1">当前使用的 check-gateway 选项。</ArgTableRow>
 <ArgTableRow arg="distance" typ="num" unset="1"></ArgTableRow>
-<ArgTableRow arg="scope" typ="num" unset="1">Scope used in the next-hop lookup process. [Read more>>](../../user-guides/routing-and-networking-protocols/routing-decision.md#nexthop-lookup)</ArgTableRow>
-<ArgTableRow arg="target-scope" typ="num" unset="1">Target scope used in next-hop lookup process. [Read more>>](../../user-guides/routing-and-networking-protocols/routing-decision.md#nexthop-lookup).</ArgTableRow>
-<ArgTableRow arg="vrf-interface" typ="iface_enum" unset="1">Internal use only parameter which allows identifying to which VRF route should be added. Used by services that add routes dynamically, for example, DHCP client. Shown for debugging purposes.</ArgTableRow>
-<ArgTableRow arg="belongs-to" typ="string">Descriptive info showing from where the route was received.</ArgTableRow>
-<ArgTableRow arg="local-address" typ="address (flags=46iv)">Local IP address of the connected network.</ArgTableRow>
+<ArgTableRow arg="scope" typ="num" unset="1">下一跳查找过程中使用的范围。[详情>>](../../user-guides/routing-and-networking-protocols/routing-decision.md#nexthop-lookup)</ArgTableRow>
+<ArgTableRow arg="target-scope" typ="num" unset="1">下一跳查找过程中使用的目标范围。[了解更多>>](../../user-guides/routing-and-networking-protocols/routing-decision.md#nexthop-lookup)。</ArgTableRow>
+<ArgTableRow arg="vrf-interface" typ="iface_enum" unset="1">仅供内部使用的参数，用于标识路由应添加到哪个 VRF。由动态添加路由的服务使用，例如 DHCP client。仅为调试目的显示。</ArgTableRow>
+<ArgTableRow arg="belongs-to" typ="string">描述性信息，显示路由的接收来源。</ArgTableRow>
+<ArgTableRow arg="local-address" typ="address (flags=46iv)">所连接网络的本地 IP 地址。</ArgTableRow>
 <ArgTableRow arg="route-cost" typ="num"></ArgTableRow>
 <ArgTableRow arg="total-cost" typ="num"></ArgTableRow>
-<ArgTableRow arg="rpki" typ="enum (unknown | valid | invalid)" unset="1">Current status of the prefix from the [RPKI](../../user-guides/routing-and-networking-protocols/unicast/rpki.md) validation process.</ArgTableRow>
-<ArgTableRow arg="bgp.session" typ="enum">[BGP](../../user-guides/routing-and-networking-protocols/unicast/bgp.md) session that installed the route. See `/routing/bgp/session` menu.</ArgTableRow>
+<ArgTableRow arg="rpki" typ="enum (unknown | valid | invalid)" unset="1">前缀在 [RPKI](../../user-guides/routing-and-networking-protocols/unicast/rpki.md) 验证过程中的当前状态。</ArgTableRow>
+<ArgTableRow arg="bgp.session" typ="enum">安装该路由的 [BGP](../../user-guides/routing-and-networking-protocols/unicast/bgp.md) 会话。参阅 `/routing/bgp/session` 菜单。</ArgTableRow>
 <ArgTableRow arg="bgp.aggregator" typ="string"></ArgTableRow>
-<ArgTableRow arg="bgp.as-path" typ="string">Value of the **`AS_PATH`** BGP attribute.</ArgTableRow>
+<ArgTableRow arg="bgp.as-path" typ="string">**`AS_PATH`** BGP 属性的值。</ArgTableRow>
 <ArgTableRow arg="bgp.cluster-list" typ="string"></ArgTableRow>
 <ArgTableRow arg="bgp.communities" typ="multi { value: string
- }">Value of the **`COMMUNITIES`** BGP attribute.</ArgTableRow>
+ }">**`COMMUNITIES`** BGP 属性的值。</ArgTableRow>
 <ArgTableRow arg="bgp.ext-communities" typ="multi { value: string
- }">Value of the **`EXTENDED_COMMUNITIES`** BGP attribute.</ArgTableRow>
+ }">**`EXTENDED_COMMUNITIES`** BGP 属性的值。</ArgTableRow>
 <ArgTableRow arg="bgp.large-communities" typ="multi { value: string
- }">Value of the **`LARGE_COMMUNITIES`** BGP attribute.</ArgTableRow>
+ }">**`LARGE_COMMUNITIES`** BGP 属性的值。</ArgTableRow>
 <ArgTableRow arg="bgp.unknown" typ="multi { value: string
- }">Hex blob of unknown [BGP](../../user-guides/routing-and-networking-protocols/unicast/bgp.md) attributes.</ArgTableRow>
+ }">未知 [BGP](../../user-guides/routing-and-networking-protocols/unicast/bgp.md) 属性的十六进制数据块。</ArgTableRow>
 <ArgTableRow arg="bgp.originator-id" typ="address (flags=4)"></ArgTableRow>
 <ArgTableRow arg="bgp.nexthop" typ="multi { gw: address (flags=4)
  }"></ArgTableRow>
 <ArgTableRow arg="bgp.out-nexthop" typ="multi { gw: address (flags=4iv)
  }"></ArgTableRow>
 <ArgTableRow arg="bgp.weight" typ="num"></ArgTableRow>
-<ArgTableRow arg="bgp.local-pref" typ="num">Value of the **`LOCAL_PREF`** BGP attribute.</ArgTableRow>
-<ArgTableRow arg="bgp.igp-metric" typ="num">Value of the **`IGP_METRIC`** BGP attribute</ArgTableRow>
+<ArgTableRow arg="bgp.local-pref" typ="num">**`LOCAL_PREF`** BGP 属性的值。</ArgTableRow>
+<ArgTableRow arg="bgp.igp-metric" typ="num">**`IGP_METRIC`** BGP 属性的值</ArgTableRow>
 <ArgTableRow arg="bgp.pmsi" typ="string"></ArgTableRow>
-<ArgTableRow arg="bgp.med" typ="num">Value of the **`MED`** BGP attribute.</ArgTableRow>
+<ArgTableRow arg="bgp.med" typ="num">**`MED`** BGP 属性的值。</ArgTableRow>
 <ArgTableRow arg="bgp.atomic-aggregate" typ="bool"></ArgTableRow>
 <ArgTableRow arg="bgp.origin" typ="enum (igp | egp | incomplete) { igp:0, egp:1, incomplete:2 }"></ArgTableRow>
 <ArgTableRow arg="bgp.esi" typ="string"></ArgTableRow>
@@ -156,10 +160,10 @@ c - connect, s - static, r - rip, b - bgp, o - ospf, d - dhcp, v - vpn, m - mode
 <ArgTableRow arg="isis.metric" typ="num"></ArgTableRow>
 <ArgTableRow arg="mpls.labels" typ="multi { label: num
  }"></ArgTableRow>
-<ArgTableRow arg="mpls.in-label" typ="num">Mapped MPLS ingress label.</ArgTableRow>
-<ArgTableRow arg="mpls.out-label" typ="num">Mapped MPLS egress label.</ArgTableRow>
+<ArgTableRow arg="mpls.in-label" typ="num">映射的 MPLS 入标签。</ArgTableRow>
+<ArgTableRow arg="mpls.out-label" typ="num">映射的 MPLS 出标签。</ArgTableRow>
 <ArgTableRow arg="ldp.peer-id" typ="num"></ArgTableRow>
-<ArgTableRow arg="ldp.label" typ="num">LDP mapped MPLS label.</ArgTableRow>
+<ArgTableRow arg="ldp.label" typ="num">LDP 映射的 MPLS 标签。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num"></ArgTableRow>
 <ArgTableRow arg="hoplimit" typ="num"></ArgTableRow>
 <ArgTableRow arg="debug.fwp-ptr" typ="num"></ArgTableRow>

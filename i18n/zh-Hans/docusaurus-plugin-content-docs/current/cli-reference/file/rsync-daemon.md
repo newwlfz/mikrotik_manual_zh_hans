@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -16,5 +17,5 @@ translation_model: "deepseek-v4.1-flash"
 **类型：** 设置目录
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="enabled" typ="bool">Whether the router runs the rsync daemon that accepts [`sync`](./sync.md) transfers from other routers; required on the receiving device. Default: no.</ArgTableRow>
+<ArgTableRow arg="enabled" typ="bool">路由器是否运行 rsync 守护进程以接受来自其他路由器的 [`sync`](./sync.md) 传输；接收端设备必须启用。默认：否。</ArgTableRow>
 </ArgTable>

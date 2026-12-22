@@ -3,18 +3,15 @@ sidebar_key: "cli-reference/user-manager/user-profile"
 title: "user-profile"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/user-profile
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## user-manager/user-profile
+## user-manager/user-profile 
 **软件包：** userman-5
-**类型：** 目录
+**类型：** Directory
 
-用户配置文件。一个用户可以有多个配置文件，但一次只使用其中一个。
+Profiles of users. A user can have several profiles and uses one at a time.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="user" typ="enum" mandatory="1">Name of the user.</ArgTableRow>

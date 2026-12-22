@@ -7,9 +7,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## tool/e-mail/send 
-**类型：** 命令
+**类型：** Command
 
-通过 [`/tool/e-mail`](/docs/7.25/cli-reference/tool) 中的 SMTP 服务器发送一封电子邮件消息。命令参数会覆盖此邮件的服务器设置。结果显示在 `/tool/e-mail` 的 `last-status` 中。参阅 [电子邮件](../../../system-information-and-utilities/e-mail.md)。
+Sends one email message through the SMTP server in [`/tool/e-mail`](/docs/7.25/cli-reference/tool). Parameters given to the command override the server settings for this message. The result shows in `last-status` of `/tool/e-mail`. See [Email](/docs/system-information-and-utilities/e-mail).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="server" typ="alt { ipv6: ip6Addr

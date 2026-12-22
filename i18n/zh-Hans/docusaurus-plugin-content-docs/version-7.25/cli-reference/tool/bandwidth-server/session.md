@@ -7,9 +7,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## tool/bandwidth-server/session 
-**类型：** 目录
+**类型：** Directory
 
-在本路由器的带宽测试服务器（[`/tool/bandwidth-server`](/docs/7.25/cli-reference/tool)）上运行的测试，从服务器角度看：`send` 表示服务器发送。测试结束时，会话即消失。详见 [带宽测试](../../../diagnostics-monitoring-and-troubleshooting/bandwidth-test.md)。
+Tests that are running on this router's bandwidth test server ([`/tool/bandwidth-server`](/docs/7.25/cli-reference/tool)), from the server's point of view: `send` means that the server sends. A session disappears when its test ends. See [Bandwidth test](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="client" typ="alt { ip: ipAddr

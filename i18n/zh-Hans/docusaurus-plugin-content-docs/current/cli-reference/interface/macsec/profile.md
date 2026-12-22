@@ -4,18 +4,15 @@ sidebar_position: 2
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/macsec/profile
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/macsec/profile
-**条件：** !smips
-**类型：** 目录
+## interface/macsec/profile 
+**Conditions:** !smips
+**类型：** Directory
 
-使用有序加密套件列表和密钥服务器选举优先级配置 MACsec 配置文件，然后将该配置文件分配给 MACsec 接口。有关密钥配置、加密算法选择和选举行为，请参阅 [MACsec](../../../bridging-and-switching.md)。
+Configure MACsec profiles with an ordered cipher-suite list and a key-server election priority, then assign a profile to a MACsec interface. See [MACsec](/docs/bridging-and-switching) for key provisioning, cipher selection, and election behavior.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">Marks the built-in default MACsec profile.</ArgTableRow>

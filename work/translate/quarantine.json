@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:12",
- "updated_at": "2026-12-22T02:11:11.231Z",
+ "updated_at": "2026-12-22T02:45:39.140Z",
  "entries": {
   "docs-7.24/wireless/abgn/capsman.md:3dac7872486c64ac": {
    "file": "docs-7.24/wireless/abgn/capsman.md",
@@ -33,63 +33,117 @@
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md:76a5580801d62234": {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
    "block_hash": "76a5580801d62234",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T01:49:21.004Z",
-   "last_failure_at": "2026-12-22T01:49:21.004Z",
+   "last_failure_at": "2026-12-22T02:18:52.412Z",
    "reason": "model-kept-english-after-retry",
-   "until": 0
-  },
-  "docs-7.24/cli-reference/routing/gmp.md:eb91ede766715d02": {
-   "file": "docs-7.24/cli-reference/routing/gmp.md",
-   "block_hash": "eb91ede766715d02",
-   "failures": 1,
-   "first_failure_at": "2026-12-22T01:50:24.136Z",
-   "last_failure_at": "2026-12-22T01:50:24.136Z",
-   "reason": "length_ratio",
    "until": 0
   },
   "docs-7.24/cli-reference/task/add.md:6a4b28cbb9dc3a58": {
    "file": "docs-7.24/cli-reference/task/add.md",
    "block_hash": "6a4b28cbb9dc3a58",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T01:52:14.372Z",
-   "last_failure_at": "2026-12-22T01:52:14.372Z",
-   "reason": "length_ratio",
-   "until": 0
-  },
-  "docs-7.24/cli-reference/routing/igmp-proxy/interface.md:fd3ae86b821cb0a0": {
-   "file": "docs-7.24/cli-reference/routing/igmp-proxy/interface.md",
-   "block_hash": "fd3ae86b821cb0a0",
-   "failures": 1,
-   "first_failure_at": "2026-12-22T01:52:33.149Z",
-   "last_failure_at": "2026-12-22T01:52:33.149Z",
+   "last_failure_at": "2026-12-22T02:18:49.689Z",
    "reason": "length_ratio",
    "until": 0
   },
   "docs-7.24/cli-reference/app/settings.md:f28d31bfc5f62d91": {
    "file": "docs-7.24/cli-reference/app/settings.md",
    "block_hash": "f28d31bfc5f62d91",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T01:52:53.454Z",
-   "last_failure_at": "2026-12-22T01:52:53.454Z",
+   "last_failure_at": "2026-12-22T02:18:46.183Z",
    "reason": "length_ratio",
    "until": 0
   },
   "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md:76a5580801d62234": {
    "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
    "block_hash": "76a5580801d62234",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T02:09:15.505Z",
-   "last_failure_at": "2026-12-22T02:09:15.505Z",
+   "last_failure_at": "2026-12-22T02:34:55.626Z",
    "reason": "model-kept-english-after-retry",
    "until": 0
   },
-  "docs-7.25/cli-reference/tool/graphing/interface.md:824b5a3af0d99f9f": {
-   "file": "docs-7.25/cli-reference/tool/graphing/interface.md",
-   "block_hash": "824b5a3af0d99f9f",
+  "docs-7.25/cli-reference/ip/socks/access.md:59b5c88cb5c2d08e": {
+   "file": "docs-7.25/cli-reference/ip/socks/access.md",
+   "block_hash": "59b5c88cb5c2d08e",
    "failures": 1,
-   "first_failure_at": "2026-12-22T02:11:11.210Z",
-   "last_failure_at": "2026-12-22T02:11:11.210Z",
+   "first_failure_at": "2026-12-22T02:19:48.520Z",
+   "last_failure_at": "2026-12-22T02:19:48.520Z",
+   "reason": "page-mdx-invalid",
+   "until": 0
+  },
+  "docs-7.25/cli-reference/ip/media.md:9cccd7b47988d011": {
+   "file": "docs-7.25/cli-reference/ip/media.md",
+   "block_hash": "9cccd7b47988d011",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T02:21:39.596Z",
+   "last_failure_at": "2026-12-22T02:21:39.596Z",
+   "reason": "page-mdx-invalid",
+   "until": 0
+  },
+  "docs-7.25/cli-reference/task/add.md:6a4b28cbb9dc3a58": {
+   "file": "docs-7.25/cli-reference/task/add.md",
+   "block_hash": "6a4b28cbb9dc3a58",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T02:22:21.548Z",
+   "last_failure_at": "2026-12-22T02:22:21.548Z",
+   "reason": "length_ratio",
+   "until": 0
+  },
+  "docs-7.25/cli-reference/app/settings.md:f28d31bfc5f62d91": {
+   "file": "docs-7.25/cli-reference/app/settings.md",
+   "block_hash": "f28d31bfc5f62d91",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T02:24:27.156Z",
+   "last_failure_at": "2026-12-22T02:24:27.156Z",
+   "reason": "length_ratio",
+   "until": 0
+  },
+  "docs-7.25/cli-reference/interface/ipip.md:b055b9f588219beb": {
+   "file": "docs-7.25/cli-reference/interface/ipip.md",
+   "block_hash": "b055b9f588219beb",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T02:25:58.668Z",
+   "last_failure_at": "2026-12-22T02:25:58.668Z",
+   "reason": "page-mdx-invalid",
+   "until": 0
+  },
+  "docs-7.25/cli-reference/interface/ipip.md:87beba5f6b991132": {
+   "file": "docs-7.25/cli-reference/interface/ipip.md",
+   "block_hash": "87beba5f6b991132",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T02:25:58.668Z",
+   "last_failure_at": "2026-12-22T02:25:58.668Z",
+   "reason": "page-mdx-invalid",
+   "until": 0
+  },
+  "docs-7.25/cli-reference/ip/dns/static.md:85ee6438c6e563b0": {
+   "file": "docs-7.25/cli-reference/ip/dns/static.md",
+   "block_hash": "85ee6438c6e563b0",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T02:27:33.765Z",
+   "last_failure_at": "2026-12-22T02:27:33.765Z",
+   "reason": "structure",
+   "until": 0
+  },
+  "docs/cli-reference/system/reset-configuration.md:311a355c0b74d379": {
+   "file": "docs/cli-reference/system/reset-configuration.md",
+   "block_hash": "311a355c0b74d379",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T02:42:40.054Z",
+   "last_failure_at": "2026-12-22T02:42:40.054Z",
+   "reason": "length_ratio",
+   "until": 0
+  },
+  "docs/cli-reference/ip/media.md:9cccd7b47988d011": {
+   "file": "docs/cli-reference/ip/media.md",
+   "block_hash": "9cccd7b47988d011",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T02:45:39.112Z",
+   "last_failure_at": "2026-12-22T02:45:39.112Z",
    "reason": "page-mdx-invalid",
    "until": 0
   }

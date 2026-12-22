@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,6 +18,6 @@ translation_model: "deepseek-v4.1-flash"
 用于 NTP 身份验证的对称密钥，通过密钥 ID 在 [`/system/ntp/client/servers`](./client/servers.md) 和 [`/system/ntp/server`](./server.md) 中选中。密钥值属于敏感信息：不会在 `print` 输出中显示，也不会保存在 `export` 输出中。详情请参阅 [NTP](../../../system-information-and-utilities.md) 指南。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="key-id" typ="num" mandatory="1">Key identifier, referenced by `auth-key` in the client and server configuration.</ArgTableRow>
-<ArgTableRow arg="key-val" typ="string" mandatory="1">The shared secret. Not included in `export` output.</ArgTableRow>
+<ArgTableRow arg="key-id" typ="num" mandatory="1">密钥标识符，在客户端和服务器配置中由 `auth-key` 引用。</ArgTableRow>
+<ArgTableRow arg="key-val" typ="string" mandatory="1">共享密钥。不会包含在 `export` 输出中。</ArgTableRow>
 </ArgTable>

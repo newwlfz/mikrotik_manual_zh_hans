@@ -3,17 +3,14 @@ sidebar_key: "cli-reference/tool/graphing"
 title: "graphing"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/graphing
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## tool/graphing 
-**类型：** 设置目录
+**类型：** Settings Directory
 
-通用绘图设置：收集的数据写入系统存储的频率，以及图表网页的刷新频率。绘制哪些内容、哪些用户可以查看，由 [`interface`](./graphing/interface.md)、[`queue`](./graphing/queue.md) 和 [`resource`](./graphing/resource.md) 中的规则决定；路由器默认没有配置任何规则。详情请参阅 [绘图](./graphing.md)。
+General graphing settings: how often the collected data is written to the system storage and how often the graph web pages reload. What is graphed, and who can see it, is set by the rules in [`interface`](/docs/cli-reference/tool/graphing/interface), [`queue`](/docs/cli-reference/tool/graphing/queue) and [`resource`](/docs/cli-reference/tool/graphing/resource); the router has no rules by default. See [Graphing](/docs/cli-reference/tool/graphing).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="store-every" typ="enum (5min | hour | 24hours) { 5min:1, hour:2, 24hours:3 }">

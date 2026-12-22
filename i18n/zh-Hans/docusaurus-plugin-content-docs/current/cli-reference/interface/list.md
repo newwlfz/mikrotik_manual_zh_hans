@@ -3,9 +3,10 @@ sidebar_key: "cli-reference/interface/list"
 title: "list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/list
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:17:05.621Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -28,18 +29,18 @@ translation_model: "deepseek-v4.1-flash"
 3. 将静态配置的成员添加到列表。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="*" typ="builtin">Built-in system list.</ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic">Dynamically created list.</ArgTableRow>
+<ArgTableRow arg="*" typ="builtin">内置系统列表。</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">动态创建的列表。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string" mandatory="1">Name of the interface list. Predefined lists include "all", "none", "dynamic", and "static".</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">接口列表名称。预定义列表包括 “all”、“none”、“dynamic” 和 “static”。</ArgTableRow>
 <ArgTableRow arg="include" typ="multi { include-list: enum
- }">Interface list whose members are included in this list. Multiple lists can be specified, separated by commas.</ArgTableRow>
+ }">成员包含在此列表中的接口列表。可以指定多个列表，用逗号分隔。</ArgTableRow>
 <ArgTableRow arg="exclude" typ="multi { exclude-list: enum
- }">Interface list whose members are excluded from this list. Multiple lists can be specified, separated by commas.</ArgTableRow>
+ }">成员被排除在此列表之外的接口列表。可指定多个列表，用逗号分隔。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="dynamic" typ="bool">Whether the interface list was created dynamically.</ArgTableRow>
+<ArgTableRow arg="dynamic" typ="bool">接口列表是否为动态创建。</ArgTableRow>
 </ArgTable>

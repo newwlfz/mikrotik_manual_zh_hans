@@ -2,6 +2,10 @@
 title: "all"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dns/cache/all
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -12,13 +16,13 @@ captured_at: '2026-12-12T06:33:11.813Z'
 DNS 缓存中的所有记录，包括路由器为静态条目创建的 PTR 记录，以及解析器内部保留的记录。概述请参阅 [DNS](../../../../network-management/dns.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="S" typ="static">The record comes from a static entry in [`/ip/dns/static`](../static.md), for example the PTR record made for a static `A` or `AAAA` entry.</ArgTableRow>
-<ArgTableRow arg="N" typ="negative">A cached negative answer: the name or the record type does not exist.</ArgTableRow>
+<ArgTableRow arg="S" typ="static">该记录来自 [`/ip/dns/static`](../static.md) 中的静态条目，例如为静态 `A` 或 `AAAA` 条目创建的 PTR 记录。</ArgTableRow>
+<ArgTableRow arg="N" typ="negative">缓存的否定应答：名称或记录类型不存在。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Domain name of the record.</ArgTableRow>
-<ArgTableRow arg="type" typ="enum (A | NS | MD | MF | CNAME | SOA | MB | MG | MR | NULL | WKS | PTR | HINFO | MINFO | MX | TXT | AAAA | SRV) { A:1, NS:2, MD:3, MF:4, CNAME:5, SOA:6, MB:7, MG:8, MR:9, NULL:10, WKS:11, PTR:12, HINFO:13, MINFO:14, MX:15, TXT:16, AAAA:28, SRV:33 }">Record type.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">记录的域名。</ArgTableRow>
+<ArgTableRow arg="type" typ="enum (A | NS | MD | MF | CNAME | SOA | MB | MG | MR | NULL | WKS | PTR | HINFO | MINFO | MX | TXT | AAAA | SRV) { A:1, NS:2, MD:3, MF:4, CNAME:5, SOA:6, MB:7, MG:8, MR:9, NULL:10, WKS:11, PTR:12, HINFO:13, MINFO:14, MX:15, TXT:16, AAAA:28, SRV:33 }">记录类型。</ArgTableRow>
 <ArgTableRow arg="data" typ="alt { address: ipAddr
 , name: string
 , info: composite { rmail: string
@@ -32,12 +36,12 @@ DNS 缓存中的所有记录，包括路由器为静态条目创建的 PTR 记�
  }
 , soa-mname: string
 , address6: ip6Addr
- }">Data of the record, for example the address of an `A` record or the target name of a `PTR` record.</ArgTableRow>
-<ArgTableRow arg="ttl" typ="time">Remaining time before the record expires from the cache.</ArgTableRow>
-<ArgTableRow arg="responsible" typ="string">Email address of the zone administrator, from an `SOA` record.</ArgTableRow>
-<ArgTableRow arg="serial" typ="num">Serial number of the zone, from an `SOA` record.</ArgTableRow>
-<ArgTableRow arg="refresh" typ="num">Refresh interval of the zone, in seconds, from an `SOA` record.</ArgTableRow>
-<ArgTableRow arg="retry" typ="num">Retry interval of the zone, in seconds, from an `SOA` record.</ArgTableRow>
-<ArgTableRow arg="expire" typ="num">Expire time of the zone, in seconds, from an `SOA` record.</ArgTableRow>
-<ArgTableRow arg="minimum" typ="num">Minimum TTL of the zone, in seconds, from an `SOA` record.</ArgTableRow>
+ }">记录的地址数据，例如 `A` 记录的地址或 `PTR` 记录的目标名称。</ArgTableRow>
+<ArgTableRow arg="ttl" typ="time">缓存中记录到期前的剩余时间。</ArgTableRow>
+<ArgTableRow arg="responsible" typ="string">区域管理员的电子邮件地址，来自 `SOA` 记录。</ArgTableRow>
+<ArgTableRow arg="serial" typ="num">区域的序列号，来自 `SOA` 记录。</ArgTableRow>
+<ArgTableRow arg="refresh" typ="num">区域的刷新间隔，单位为秒，取自 `SOA` 记录。</ArgTableRow>
+<ArgTableRow arg="retry" typ="num">区域的重试间隔，单位为秒，取自 `SOA` 记录。</ArgTableRow>
+<ArgTableRow arg="expire" typ="num">区域的过期时间，单位为秒，取自 `SOA` 记录。</ArgTableRow>
+<ArgTableRow arg="minimum" typ="num">区域的最小 TTL，单位为秒，取自 `SOA` 记录。</ArgTableRow>
 </ArgTable>

@@ -7,9 +7,9 @@ captured_at: '2026-12-12T06:33:11.813Z'
 -----------
 
 ## system/ntp/client 
-**类型：** 设置目录
+**类型：** Settings Directory
 
-网络时间协议（NTP）客户端设置。客户端将路由器的时钟与一个或多个 NTP 服务器同步。静态服务器在 `servers` 中设置，或在 [servers](./client/servers.md) 列表中设置；当 `use-peer-ntp` 启用时，DHCP Client 会动态添加服务器。参阅 [NTP](../../../system-information-and-utilities/ntp.md) 指南。
+Network Time Protocol (NTP) client settings. The client synchronizes the router's clock with one or more NTP servers. Static servers are set in `servers` or in the [servers](/docs/7.25/cli-reference/system/ntp/client/servers) list; the DHCP client adds servers dynamically when its `use-peer-ntp` is enabled. See the [NTP](/docs/system-information-and-utilities/ntp) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Enable the NTP client. When disabled, `status` is `stopped`. Default: no.</ArgTableRow>
@@ -21,18 +21,18 @@ How the client gets time from servers:
 - `manycast` - Discover servers by sending manycast queries to the local network.
 </ArgTableRow>
 <ArgTableRow arg="servers" typ="multi { server-list: address (flags=46D)
- }">Space-separated list of NTP servers. Accepts IPv4 and IPv6 addresses (with `@vrf` or `%interface` suffixes where needed) and domain names, which are resolved with `/ip/dns`. Servers from this list also appear in the [servers](./client/servers.md) list alongside dynamic entries.</ArgTableRow>
+ }">Space-separated list of NTP servers. Accepts IPv4 and IPv6 addresses (with `@vrf` or `%interface` suffixes where needed) and domain names, which are resolved with `/ip/dns`. Servers from this list also appear in the [servers](/docs/7.25/cli-reference/system/ntp/client/servers) list alongside dynamic entries.</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum">VRF used for communication with the servers. Default: main.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="freq-drift" typ="num">Estimated frequency drift of the local clock, in PPM. Reset with [`reset-freq-drift`](./client/reset-freq-drift.md).</ArgTableRow>
+<ArgTableRow arg="freq-drift" typ="num">Estimated frequency drift of the local clock, in PPM. Reset with [`reset-freq-drift`](/docs/7.25/cli-reference/system/ntp/client/reset-freq-drift).</ArgTableRow>
 <ArgTableRow arg="status" typ="enum (stopped | waiting | synchronized | using-local-clock)">
 Current client state:
 - `stopped` - The client is disabled.
 - `waiting` - No server is usable yet (no answer, or all peers rejected).
 - `synchronized` - The clock is synchronized to `synced-server`.
-- `using-local-clock` - The local clock is used as the reference (requires `use-local-clock=yes` in [`/system/ntp/server`](./server.md)).
+- `using-local-clock` - The local clock is used as the reference (requires `use-local-clock=yes` in [`/system/ntp/server`](/docs/7.25/cli-reference/system/ntp/server)).
 </ArgTableRow>
 <ArgTableRow arg="synced-server" typ="address (flags=46D)">Address of the server the clock is synchronized to. `127.127.1.0` when the local clock is the reference.</ArgTableRow>
 <ArgTableRow arg="synced-stratum" typ="num">Stratum of the synchronized source. Primary servers are stratum 1; each synchronization step adds one.</ArgTableRow>

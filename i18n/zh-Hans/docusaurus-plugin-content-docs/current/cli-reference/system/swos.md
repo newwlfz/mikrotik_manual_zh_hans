@@ -7,12 +7,12 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## system/swos
-**条件：** !i386, !mmips, !powerpc, !tile, !smips
+## system/swos 
+**Conditions:** !i386, !mmips, !powerpc, !tile, !smips
 **系统能力：** swos
-**类型：** 设置目录
+**类型：** Settings Directory
 
-双启动交换机由 RouterOS 管理的 SwOS 设置：SwOS 在下次启动进入 SwOS 后所使用的地址、身份和访问设置。请参阅 [Marvell Prestera 交换芯片功能](../../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
+SwOS settings of a dual-boot switch, managed from RouterOS: the address, identity and access settings that SwOS uses after the next boot into SwOS. See [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address-acquisition-mode" typ="enum (dhcp-with-fallback | static | dhcp-only) { dhcp-with-fallback:0, static:1, dhcp-only:2 }">

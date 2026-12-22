@@ -2,6 +2,10 @@
 title: "dhcp-relay"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ipv6/dhcp-relay
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -12,24 +16,24 @@ captured_at: '2026-12-12T06:33:11.813Z'
 DHCPv6 relay 将其接口上客户端的 DHCPv6 消息封装为 Relay-Forward 消息并转发至 DHCPv6 服务器，并将服务器的 Relay-Reply 消息回送至客户端。概览请参阅 [DHCP Relay](../../network-management/dhcp/relay.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">The relay is disabled.</ArgTableRow>
-<ArgTableRow arg="I" typ="invalid">The relay configuration is invalid.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">中继已禁用。</ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">中继配置无效。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string" mandatory="1">Name of the relay.</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">Interface on which the relay listens for messages from clients.</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">中继名称。</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">中继用于监听来自客户端消息的接口。</ArgTableRow>
 <ArgTableRow arg="dhcp-server" typ="object { server: alt { interface-address: composite { address6: ip6Addr
 , interface: iface_enum
  }
 , address6: ip6Addr
  }
- }" mandatory="1">DHCPv6 servers to forward Relay-Forward messages to. A link-local address is given with its interface, for example `fe80::1%ether1`.</ArgTableRow>
+ }" mandatory="1">用于转发 Relay-Forward 消息的 DHCPv6 服务器。链路本地地址需连同其接口一起指定，例如 `fe80::1%ether1`。</ArgTableRow>
 <ArgTableRow arg="dhcp-options" typ="multi { array-id, option: enum
- }">Options (`/ipv6/dhcp-relay/option`) added to Relay-Forward messages. The Interface-ID option (18) is always added. Default: client_mac, the client link-layer address (option 79).</ArgTableRow>
-<ArgTableRow arg="link-address" typ="ip6Addr">Address sent in the link-address field of Relay-Forward messages, which a server can use to identify the client's link. With `::`, no address is sent. Default: ::.</ArgTableRow>
+ }">添加到 Relay-Forward 消息中的选项（`/ipv6/dhcp-relay/option`）。始终添加 Interface-ID 选项 (18)。默认值：client_mac，即客户端链路层地址（选项 79）。</ArgTableRow>
+<ArgTableRow arg="link-address" typ="ip6Addr">在 Relay-Forward 消息的 link-address 字段中发送的地址，服务器可用其识别客户端所在的链路。使用 `::` 时不发送地址。默认值：`::`。</ArgTableRow>
 <ArgTableRow arg="delay-threshold" typ="alt { const: enum (none) { none:0 }
 , time: time
- }">Minimum value of the elapsed-time field a message must have to be forwarded. With `none`, all messages are forwarded. Default: none.</ArgTableRow>
-<ArgTableRow arg="store-relayed-bindings" typ="bool">Whether to keep the bindings found in the servers' replies and add routes to them through the client, so traffic to delegated prefixes behind the relay is routed. The bindings are listed in `/ipv6/dhcp-relay/routes`. Default: no.</ArgTableRow>
+ }">消息要被转发时，其 elapsed-time 字段必须达到的最小值。使用 `none` 时转发所有消息。默认值：none。</ArgTableRow>
+<ArgTableRow arg="store-relayed-bindings" typ="bool">是否保留服务器回复中的绑定，并通过客户端为其添加路由，以便将发往中继后委派前缀的流量正确路由。绑定列于 `/ipv6/dhcp-relay/routes`。默认：否。</ArgTableRow>
 </ArgTable>

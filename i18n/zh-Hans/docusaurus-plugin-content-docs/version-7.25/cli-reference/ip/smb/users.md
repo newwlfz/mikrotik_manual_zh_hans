@@ -2,6 +2,10 @@
 title: "users"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/smb/users
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -11,14 +15,14 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **类型：** 目录
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="D" typ="dynamic">The entry is created automatically.</ArgTableRow>
-<ArgTableRow arg="X" typ="disabled">The user is disabled and cannot log in.</ArgTableRow>
-<ArgTableRow arg="*" typ="default">The entry is a default entry created by the system.</ArgTableRow>
-<ArgTableRow arg="r" typ="read-only">The user has read-only access to the shares.</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">该条目会自动创建。</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">该用户已被禁用，无法登录。</ArgTableRow>
+<ArgTableRow arg="*" typ="default">该条目是系统创建的默认条目。</ArgTableRow>
+<ArgTableRow arg="r" typ="read-only">该用户对这些共享具有只读访问权限。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string" mandatory="1">Login name of the SMB service user.</ArgTableRow>
-<ArgTableRow arg="password" typ="string">Password of the SMB user.</ArgTableRow>
-<ArgTableRow arg="read-only" typ="bool">Whether the user has read-only access to the shares. Default: yes.</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">SMB 服务用户的登录名。</ArgTableRow>
+<ArgTableRow arg="password" typ="string">SMB 用户的密码。</ArgTableRow>
+<ArgTableRow arg="read-only" typ="bool">用户是否对共享具有只读访问权限。默认值：是。</ArgTableRow>
 </ArgTable>

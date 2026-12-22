@@ -2,6 +2,10 @@
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/neighbor
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -26,27 +30,27 @@ captured_at: '2026-12-12T06:33:11.813Z'
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="multi { interface: iface_enum
- }">Interface name to which the discovered device is connected. Shows both the master interface and the actual slave interface.</ArgTableRow>
+ }">发现的设备所连接的接口名称。同时显示主接口和实际从接口。</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { address4: ipAddr
 , address6: ip6Addr
- }">The highest IP address configured on a discovered device.</ArgTableRow>
-<ArgTableRow arg="address4" typ="ipAddr">IPv4 address configured on a discovered device.</ArgTableRow>
-<ArgTableRow arg="address6" typ="ip6Addr">IPv6 address configured on a discovered device.</ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr">MAC address of the remote device. Can be used to connect with mac-telnet.</ArgTableRow>
-<ArgTableRow arg="identity" typ="string">Configured system identity of the discovered device.</ArgTableRow>
-<ArgTableRow arg="platform" typ="string">Name of the platform, e.g. "MikroTik", "cisco".</ArgTableRow>
-<ArgTableRow arg="version" typ="string">Version number of installed software on the remote device.</ArgTableRow>
+ }">发现的设备上配置的最高 IP 地址。</ArgTableRow>
+<ArgTableRow arg="address4" typ="ipAddr">发现的设备上配置的 IPv4 地址。</ArgTableRow>
+<ArgTableRow arg="address6" typ="ip6Addr">发现的设备上配置的 IPv6 地址。</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">远程设备的 MAC 地址。可用于通过 mac-telnet 进行连接。</ArgTableRow>
+<ArgTableRow arg="identity" typ="string">已发现设备的系统标识（已配置）。</ArgTableRow>
+<ArgTableRow arg="platform" typ="string">平台名称，例如“MikroTik”、“cisco”。</ArgTableRow>
+<ArgTableRow arg="version" typ="string">远程设备上已安装软件的版本号。</ArgTableRow>
 <ArgTableRow arg="unpack" typ="enum (none | simple | uncompress-headers | uncompress-all) { none:0x00, simple:0x01, uncompress-headers:0x03, uncompress-all:0x07 }">The [IP 打包](../../system-information-and-utilities/ip-packing.md) unpacking setting that the neighbor announces. A router packs toward the neighbor only when it announces unpacking. `simple`, `uncompress-headers` and `uncompress-all` correspond to the `unpacking` values `simple`, `compress-headers` and `compress-all`.</ArgTableRow>
-<ArgTableRow arg="age" typ="time">Time interval since the last discovery packet was received.</ArgTableRow>
-<ArgTableRow arg="uptime" typ="time">Uptime of the remote device. Shown only for devices with RouterOS installed.</ArgTableRow>
-<ArgTableRow arg="software-id" typ="string">RouterOS software ID on the remote device. Applies only to devices with RouterOS installed.</ArgTableRow>
-<ArgTableRow arg="board" typ="string">RouterBoard model. Displayed only for devices with RouterOS installed.</ArgTableRow>
-<ArgTableRow arg="ipv6" typ="bool">Whether the device has IPv6 enabled.</ArgTableRow>
-<ArgTableRow arg="interface-name" typ="string">Interface name on the neighbor device connected to the L2 broadcast domain. Applies to CDP.</ArgTableRow>
-<ArgTableRow arg="system-description" typ="string">System description reported by the Link Layer Discovery Protocol (LLDP).</ArgTableRow>
-<ArgTableRow arg="system-caps" typ="ubit (other, repeater, bridge, wlan-ap, router, telephone, docsis-cable-device, station-only)">System capabilities reported by LLDP.</ArgTableRow>
-<ArgTableRow arg="system-caps-enabled" typ="ubit (other, repeater, bridge, wlan-ap, router, telephone, docsis-cable-device, station-only)">Enabled system capabilities reported by LLDP.</ArgTableRow>
-<ArgTableRow arg="discovered-by" typ="ubit (cdp, lldp, mndp)">Discovery protocols through which the neighbor was discovered.</ArgTableRow>
+<ArgTableRow arg="age" typ="time">自接收到上一个发现数据包起经过的时间间隔。</ArgTableRow>
+<ArgTableRow arg="uptime" typ="time">远程设备的运行时间。仅对安装了 RouterOS 的设备显示。</ArgTableRow>
+<ArgTableRow arg="software-id" typ="string">远程设备上的 RouterOS 软件 ID。仅适用于安装了 RouterOS 的设备。</ArgTableRow>
+<ArgTableRow arg="board" typ="string">RouterBoard 型号。仅对安装了 RouterOS 的设备显示。</ArgTableRow>
+<ArgTableRow arg="ipv6" typ="bool">设备是否启用了 IPv6。</ArgTableRow>
+<ArgTableRow arg="interface-name" typ="string">连接到二层广播域的邻居设备上的接口名称。适用于 CDP。</ArgTableRow>
+<ArgTableRow arg="system-description" typ="string">由链路层发现协议（LLDP）报告的系统描述。</ArgTableRow>
+<ArgTableRow arg="system-caps" typ="ubit (other, repeater, bridge, wlan-ap, router, telephone, docsis-cable-device, station-only)">由 LLDP 报告的系统功能。</ArgTableRow>
+<ArgTableRow arg="system-caps-enabled" typ="ubit (other, repeater, bridge, wlan-ap, router, telephone, docsis-cable-device, station-only)">LLDP 报告的已启用系统功能。</ArgTableRow>
+<ArgTableRow arg="discovered-by" typ="ubit (cdp, lldp, mndp)">用于发现该邻居的发现协议。</ArgTableRow>
 <ArgTableRow arg="running" typ="multi { array-id, cap: string
- }" unset="1">List of features running on the neighbor device. Currently lists only the CAPsMAN feature.</ArgTableRow>
+ }" unset="1">邻居设备上运行的功能列表。目前仅列出 CAPsMAN 功能。</ArgTableRow>
 </ArgTable>

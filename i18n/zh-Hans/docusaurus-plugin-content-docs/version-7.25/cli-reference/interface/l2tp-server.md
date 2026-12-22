@@ -2,6 +2,10 @@
 title: "l2tp-server"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/l2tp-server
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -16,20 +20,20 @@ captured_at: '2026-12-12T06:33:11.813Z'
 用户在连接时会创建动态接口，断开连接后接口随即消失，因此无法在路由器配置（例如防火墙）中引用为该用户创建的隧道。如果需要为该用户保留持久规则，请为其创建静态条目。否则，使用动态配置是安全的。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic">Whether the server interface was created dynamically.</ArgTableRow>
-<ArgTableRow arg="R" typ="running">Whether the interface is running.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">服务器接口是否为动态创建。</ArgTableRow>
+<ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Interface name.</ArgTableRow>
-<ArgTableRow arg="user" typ="string" mandatory="1">User name used for authentication.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
+<ArgTableRow arg="user" typ="string" mandatory="1">用于身份验证的用户名。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="mtu" typ="num">Current MTU of the connection.</ArgTableRow>
-<ArgTableRow arg="mru" typ="num">Current MRU of the connection.</ArgTableRow>
-<ArgTableRow arg="client-address" typ="string">IP address of the connected client.</ArgTableRow>
-<ArgTableRow arg="uptime" typ="time">Connection uptime.</ArgTableRow>
-<ArgTableRow arg="encoding" typ="string">Encryption encoding used.</ArgTableRow>
+<ArgTableRow arg="mtu" typ="num">连接的当前 MTU。</ArgTableRow>
+<ArgTableRow arg="mru" typ="num">连接的当前 MRU。</ArgTableRow>
+<ArgTableRow arg="client-address" typ="string">已连接客户端的 IP 地址。</ArgTableRow>
+<ArgTableRow arg="uptime" typ="time">连接运行时间。</ArgTableRow>
+<ArgTableRow arg="encoding" typ="string">使用的加密编码。</ArgTableRow>
 </ArgTable>

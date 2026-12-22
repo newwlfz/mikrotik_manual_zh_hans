@@ -2,6 +2,10 @@
 title: "member"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/zerotier/controller/member
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-22T02:17:05.621Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -11,24 +15,24 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **类型：** 目录
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>
-<ArgTableRow arg="I" typ="inactive">Whether the member is inactive.</ArgTableRow>
-<ArgTableRow arg="A" typ="authorized">Whether the member is authorized.</ArgTableRow>
-<ArgTableRow arg="B" typ="bridge">Whether the member acts as a bridge.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
+<ArgTableRow arg="I" typ="inactive">成员是否处于非活动状态。</ArgTableRow>
+<ArgTableRow arg="A" typ="authorized">成员是否已获得授权。</ArgTableRow>
+<ArgTableRow arg="B" typ="bridge">成员是否充当网桥。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="disabled" typ="bool">Whether an item is disabled.</ArgTableRow>
-<ArgTableRow arg="name" typ="string">Name of the member.</ArgTableRow>
-<ArgTableRow arg="network" typ="enum" mandatory="1">Network the member belongs to.</ArgTableRow>
-<ArgTableRow arg="zt-address" typ="string" mandatory="1">ZeroTier address of the member.</ArgTableRow>
-<ArgTableRow arg="authorized" typ="bool">Whether the member is authorized to join the network.</ArgTableRow>
-<ArgTableRow arg="bridge" typ="bool">Whether the member acts as a bridge.</ArgTableRow>
+<ArgTableRow arg="disabled" typ="bool">项目是否已禁用。</ArgTableRow>
+<ArgTableRow arg="name" typ="string">成员的名称。</ArgTableRow>
+<ArgTableRow arg="network" typ="enum" mandatory="1">成员所属的网络。</ArgTableRow>
+<ArgTableRow arg="zt-address" typ="string" mandatory="1">成员的 ZeroTier 地址。</ArgTableRow>
+<ArgTableRow arg="authorized" typ="bool">成员是否已授权加入网络。</ArgTableRow>
+<ArgTableRow arg="bridge" typ="bool">成员是否充当网桥。</ArgTableRow>
 <ArgTableRow arg="ip-address" typ="multi { array-id, addr: address (flags=46)
- }">IP address assigned to the member.</ArgTableRow>
+ }">分配给成员的 IP 地址。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="lost" typ="bool">Whether the connection to the member is lost.</ArgTableRow>
-<ArgTableRow arg="last-seen" typ="time">Time since the member was last seen.</ArgTableRow>
+<ArgTableRow arg="lost" typ="bool">与成员的连接是否丢失。</ArgTableRow>
+<ArgTableRow arg="last-seen" typ="time">距上次看到成员的时间。</ArgTableRow>
 </ArgTable>

@@ -4,18 +4,15 @@ sidebar_position: 9
 title: "uib-sg"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/uib-sg
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## routing/pimsm/uib-sg {#routingpimsmuib-sg}
-**条件：** !smips
-**类型：** 目录
+## routing/pimsm/uib-sg 
+**Conditions:** !smips
+**类型：** Directory
 
-源特定 (S,G) 条目：向组发送数据的源，以及 IGMPv3/MLDv2 接收者的 (S,G) 加入。只读。请参阅 [PIM-SM](../../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面。
+Source-specific (S,G) entries: the sources that send to a group, and the (S,G) joins of IGMPv3/MLDv2 receivers. Read-only. See the [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) page.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="K" typ="keepalive">keepalive</ArgTableRow>
