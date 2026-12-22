@@ -9,7 +9,7 @@ tags:
 source: https://manual.mikrotik.com/docs/bridging-and-switching
 captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "桥接与交换"
-translated_at: "2026-12-22T03:26:24.076Z"
+translated_at: "2026-12-22T03:39:23.614Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -542,7 +542,7 @@ Columns: MAC-ADDRESS, ON-INTERFACE, BRIDGE
 
 例如：hEX S、hAP ax lite、hEX Refresh、RBM33G、RB4011、RB1100AHx4。请参阅 [交换芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |

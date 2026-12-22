@@ -1,35 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-22T03:26:25.865Z",
- "finished_at": "2026-12-22T03:36:45.811Z",
+ "started_at": "2026-12-22T03:39:26.300Z",
+ "finished_at": "2026-12-22T03:50:12.855Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 8108,
- "translated_blocks": 294,
+ "translated": 7937,
+ "translated_blocks": 7,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 294,
- "tm_reused": 7814,
- "pages": 363,
+ "llm_translated": 7,
+ "tm_reused": 7930,
+ "pages": 361,
  "block_errors": [
-  {
-   "file": "docs-7.25/cli-reference/task/add.md",
-   "reason": "length_ratio",
-   "sample": "command that should be executed in the background"
-  },
-  {
-   "file": "docs-7.25/cli-reference/app/settings.md",
-   "reason": "length_ratio",
-   "sample": "Manually specifies the bridge interface that represents the local area network"
-  },
-  {
-   "file": "docs/bridging-and-switching.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN Filterin"
-  },
   {
    "file": "docs/cli-reference/task/add.md",
    "reason": "length_ratio",
@@ -39,11 +24,6 @@
    "file": "docs/cli-reference/interface/ethernet/monitor.md",
    "reason": "length_ratio",
    "sample": "Whether data is transmitted in both directions at the same time."
-  },
-  {
-   "file": "docs/cli-reference/system/reset-configuration.md",
-   "reason": "length_ratio",
-   "sample": "Does not apply the default configuration after the reset."
   },
   {
    "file": "docs/cli-reference/interface/ethernet.md",
@@ -71,18 +51,18 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4911,
-  "unchanged": 4752,
+  "unchanged": 4753,
   "baselined": 0,
   "created": 136,
   "preserved": 0,
-  "stale": 23,
-  "rechecked": 21,
-  "rebuilt": 1,
+  "stale": 22,
+  "rechecked": 20,
+  "rebuilt": 0,
   "blocked": 22,
   "dirty": true,
-  "tmHits": 2,
-  "reusedOverlay": 17,
-  "pendingBlocks": 1,
+  "tmHits": 0,
+  "reusedOverlay": 0,
+  "pendingBlocks": 0,
   "blocked_pages": [
    "versioned_docs/version-7.24/authentication-authorization-accounting/user-manager.md",
    "versioned_docs/version-7.24/getting-started/routeros-licensing/chr/chr-licensing.md",
@@ -109,15 +89,15 @@
   ]
  },
  "pending": {
-  "blocks": 8309,
+  "blocks": 8308,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 361,
-  "units": 8309,
+  "pages": 360,
+  "units": 8308,
   "bySection": {
    "docs": {
-    "blocks": 5112,
+    "blocks": 5111,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -136,14 +116,6 @@
    }
   },
   "pageList": [
-   {
-    "section": "docs",
-    "path": "bridging-and-switching.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
    {
     "section": "docs",
     "path": "cli-reference/caps-man/aaa.md",
@@ -3061,9 +3033,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 184761,
-  "completion": 48172,
-  "calls": 142
+  "prompt": 40202,
+  "completion": 10655,
+  "calls": 30
  },
  "model": "deepseek-v4.1-flash",
  "error": null

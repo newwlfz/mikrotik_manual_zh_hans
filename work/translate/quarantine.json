@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:12",
- "updated_at": "2026-12-22T03:33:16.907Z",
+ "updated_at": "2026-12-22T03:48:01.010Z",
  "entries": {
   "docs-7.24/wireless/abgn/capsman.md:3dac7872486c64ac": {
    "file": "docs-7.24/wireless/abgn/capsman.md",
@@ -96,47 +96,47 @@
   "docs/cli-reference/task/add.md:6a4b28cbb9dc3a58": {
    "file": "docs/cli-reference/task/add.md",
    "block_hash": "6a4b28cbb9dc3a58",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-22T02:58:21.075Z",
-   "last_failure_at": "2026-12-22T03:33:03.865Z",
+   "last_failure_at": "2026-12-22T03:47:50.908Z",
    "reason": "length_ratio",
-   "until": 0
+   "until": 1797932870908
   },
   "docs/cli-reference/interface/ethernet/monitor.md:70ad2ad5b67e1128": {
    "file": "docs/cli-reference/interface/ethernet/monitor.md",
    "block_hash": "70ad2ad5b67e1128",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-22T03:10:26.313Z",
-   "last_failure_at": "2026-12-22T03:33:08.117Z",
+   "last_failure_at": "2026-12-22T03:47:54.036Z",
    "reason": "length_ratio",
-   "until": 0
+   "until": 1797932874036
   },
   "docs/cli-reference/interface/ethernet.md:9fa941833421b68c": {
    "file": "docs/cli-reference/interface/ethernet.md",
    "block_hash": "9fa941833421b68c",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-22T03:18:25.687Z",
-   "last_failure_at": "2026-12-22T03:33:13.164Z",
+   "last_failure_at": "2026-12-22T03:47:56.557Z",
    "reason": "length_ratio",
-   "until": 0
+   "until": 1797932876557
   },
   "docs/cli-reference/interface/ethernet.md:378ce4201cf4ea59": {
    "file": "docs/cli-reference/interface/ethernet.md",
    "block_hash": "378ce4201cf4ea59",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-22T03:18:27.779Z",
-   "last_failure_at": "2026-12-22T03:33:14.585Z",
+   "last_failure_at": "2026-12-22T03:47:58.652Z",
    "reason": "length_ratio",
-   "until": 0
+   "until": 1797932878652
   },
   "docs/cli-reference/interface/ethernet.md:a9479139ee068039": {
    "file": "docs/cli-reference/interface/ethernet.md",
    "block_hash": "a9479139ee068039",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-22T03:18:32.305Z",
-   "last_failure_at": "2026-12-22T03:33:16.809Z",
+   "last_failure_at": "2026-12-22T03:48:00.891Z",
    "reason": "length_ratio",
-   "until": 0
+   "until": 1797932880891
   },
   "docs/bridging-and-switching.md:50764511e3fadf43": {
    "file": "docs/bridging-and-switching.md",
