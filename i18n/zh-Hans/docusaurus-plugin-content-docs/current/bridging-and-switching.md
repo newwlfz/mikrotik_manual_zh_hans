@@ -9,7 +9,7 @@ tags:
 source: https://manual.mikrotik.com/docs/bridging-and-switching
 captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "桥接与交换"
-translated_at: "2026-12-22T02:51:25.099Z"
+translated_at: "2026-12-22T03:26:24.076Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -534,9 +534,9 @@ Columns: MAC-ADDRESS, ON-INTERFACE, BRIDGE
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ Does not support `ether-type=0x88a8` or `ether-type=0x9100` (only the default `ether-type=0x8100` is supported), and does not support `tag-stacking=yes`. Using these settings disables hardware offloading.  
-² No QinQ support: only the first VLAN tag is parsed. Double-tagged DHCP or IGMP packets can be processed incorrectly.  
-³ Only `mode=802.3ad` (LACP), `mode=balance-xor` (static LAG) and `mode=active-backup` bonding interfaces are hardware offloaded. Other modes do not support hardware offloading. Limited to the Layer2 transmit hash, and changing the transmit hash policy has no effect.
+¹ 不支持 `ether-type=0x88a8` 或 `ether-type=0x9100`（仅支持默认的 `ether-type=0x8100`），也不支持 `tag-stacking=yes`。使用这些设置会禁用硬件卸载。  
+² 不支持 QinQ：仅解析第一个 VLAN 标签。带双重标签的 DHCP 或 IGMP 数据包可能被错误处理。  
+³ 仅 `mode=802.3ad`（LACP）、`mode=balance-xor`（静态 LAG）和 `mode=active-backup` 绑定接口支持硬件卸载。其他模式不支持硬件卸载。仅限于二层发送哈希，更改发送哈希策略不会产生效果。
 
 ### MT7621, MT7531, EN7523, RTL8367
 
@@ -546,7 +546,7 @@ Columns: MAC-ADDRESS, ON-INTERFACE, BRIDGE
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |
-| VLAN Filtering¹ | ✓ |
+| VLAN 过滤¹ | ✓ |
 | IGMP Snooping | ✗ |
 | DHCP Snooping | ✗ |
 | ARP Inspection | ✗ |
@@ -557,13 +557,13 @@ Columns: MAC-ADDRESS, ON-INTERFACE, BRIDGE
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ Does not support `ether-type=0x88a8` or `ether-type=0x9100` (only the default `ether-type=0x8100` is supported), and does not support `tag-stacking=yes`. Using these settings disables hardware offloading.
+¹ 不支持 `ether-type=0x88a8` 或 `ether-type=0x9100`（仅支持默认的 `ether-type=0x8100`），也不支持 `tag-stacking=yes`。使用这些设置会禁用硬件卸载。
 
 ### CRS1xx/CRS2xx series
 
 例如：CRS105、CRS106、CRS109、CRS112、CRS125、CRS210、CRS212、CRS226。请参阅 [CRS1xx/2xx 系列交换机](./bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | IGMP Snooping¹ | ✓ |
@@ -578,28 +578,28 @@ Columns: MAC-ADDRESS, ON-INTERFACE, BRIDGE
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ The feature does not work properly in VLAN switching setups.
+¹ 该功能在 VLAN 交换设置中无法正常工作。
 
 ### QCA8337, Atheros8327, Atheros8316
 
 例如：RB3011、RB1100AHx2、RB850Gx2、cAP ac、wAP ac、Audience、mANTBox、CCR1009。请参阅 [交换机芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✓ |
-| DHCP Snooping¹ | ✓ |
-| ARP Inspection | ✗ |
-| IP Source Guard | ✗ |
+| DHCP 监听¹ | ✓ |
+| ARP 检查 | ✗ |
+| IP 源防护 | ✗ |
 | MSTP | ✗ |
-| VLAN Filtering | ✗ |
-| IGMP Snooping | ✗ |
-| DHCPv6 Snooping | ✗ |
-| RA Guard | ✗ |
-| Bonding | ✗ |
+| VLAN 过滤 | ✗ |
+| IGMP 监听 | ✗ |
+| DHCPv6 监听 | ✗ |
+| RA 防护 | ✗ |
+| 绑定 | ✗ |
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ The feature does not work properly in VLAN switching setups.
+¹ 该功能在 VLAN 交换设置中无法正常工作。
 
 ### Atheros8227, Atheros7240
 
@@ -624,7 +624,7 @@ Columns: MAC-ADDRESS, ON-INTERFACE, BRIDGE
 
 例如：hAP ax 系列、cAP ax、Chateau ax 系列、CCR2004-1G-12S+2XS。请参阅[交换芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载（HW Offload） |
 | :-- | :--: |
 | STP/RSTP | ✗ |
 | MSTP | ✗ |
@@ -640,8 +640,8 @@ Columns: MAC-ADDRESS, ON-INTERFACE, BRIDGE
 | Horizon | ✗ |
 
 :::danger
-On **IPQ-PPE**, `protocol-mode=none` enables a hardware offloaded bridge and can cause issues.  
-Use a bridge without hardware offloading: keep the default `protocol-mode=rstp`, or set `hw=no` in `/interface/bridge/port`.
+在 **IPQ-PPE** 上，`protocol-mode=none` 会启用硬件卸载网桥，并可能导致问题。  
+请使用不带硬件卸载的网桥：保留默认的 `protocol-mode=rstp`，或在 `/interface/bridge/port` 中设置 `hw=no`。
 :::
 
 ### QCA8386
@@ -663,11 +663,11 @@ Use a bridge without hardware offloading: keep the default `protocol-mode=rstp`,
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ Only `mode=802.3ad` (LACP), `mode=balance-xor` (static LAG) and `mode=active-backup` bonding interfaces are hardware offloaded. `mode=balance-rr` disables hardware offloading.
+¹ 仅 `mode=802.3ad`（LACP）、`mode=balance-xor`（静态 LAG）和 `mode=active-backup` 绑定接口支持硬件卸载。`mode=balance-rr` 会禁用硬件卸载。
 
-### Switch ports with hardware offloading
+### 支持硬件卸载的交换机端口 {#switch-ports-with-hardware-offloading}
 
-Create a bridge and add the Ethernet ports. Bridge ports use `hw=yes` by default, so the switch chip forwards the traffic between them:
+创建网桥并添加以太网端口。网桥端口默认使用 `hw=yes`，因此交换机芯片会在这些端口之间转发流量：
 
 ```ros
 /interface/bridge
@@ -679,7 +679,7 @@ add bridge=bridge1 interface=ether4
 add bridge=bridge1 interface=ether5
 ```
 
-The `H` flag in the bridge port table shows that hardware offloading is active:
+网桥端口表中的 `H` 标志表示硬件卸载已启用：
 
 ```ros
 [admin@MikroTik] /interface/bridge/port/print
@@ -692,47 +692,47 @@ Columns: INTERFACE, BRIDGE, HW, HORIZON, TRUSTED, TRUSTED-RA, TRUSTED-DHCPV6, FA
 3 H ether5     bridge1  yes  none     no       no          no              no          no          auto  auto               1  admit-all
 ```
 
-## Bridge VLAN filtering
+## 网桥 VLAN 过滤 {#bridge-vlan-filtering}
 
-Bridge VLAN filtering makes Layer 2 forwarding VLAN-aware and lets the bridge change VLAN tags. The bridge then works more like a traditional Ethernet switch, and it avoids the spanning tree compatibility problems of bridged VLAN interfaces. Bridge VLAN filtering is highly recommended for compliance with STP (IEEE 802.1D) and RSTP (IEEE 802.1W), and it is required for MSTP (IEEE 802.1s) in RouterOS.
+网桥 VLAN 过滤使二层转发能够识别 VLAN，并允许网桥更改 VLAN 标签。此时网桥的工作方式更接近传统以太网交换机，同时避免了网桥 VLAN 接口在生成树方面的兼容性问题。为符合 STP（IEEE 802.1D）和 RSTP（IEEE 802.1W）的要求，强烈建议启用网桥 VLAN 过滤；在 RouterOS 中，MSTP（IEEE 802.1s）也要求启用该功能。
 
-The main VLAN setting is [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering), which turns VLAN awareness and VLAN tag processing on or off for the whole bridge. With `vlan-filtering=no`, the bridge ignores VLAN tags, works in shared VLAN learning (SVL) mode and cannot change the VLAN tags of packets. With `vlan-filtering=yes`, all bridge VLAN functions are active and the bridge works in independent VLAN learning (IVL) mode. Besides joining ports for Layer 2 forwarding, the bridge is an interface itself, so it also has a port VLAN ID ([`pvid`](./cli-reference/interface/bridge.md#pvid)).
+主要的 VLAN 设置是 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering)，它在整个网桥上开启或关闭 VLAN 识别和 VLAN 标签处理。当 `vlan-filtering=no` 时，网桥忽略 VLAN 标签，以共享 VLAN 学习（SVL）模式工作，并且无法更改数据包的 VLAN 标签。当 `vlan-filtering=yes` 时，所有网桥 VLAN 功能均生效，网桥以独立 VLAN 学习（IVL）模式工作。除了将端口加入二层转发外，网桥本身也是一个接口，因此它同样具有端口 VLAN ID（[`pvid`](./cli-reference/interface/bridge.md#pvid)）。
 
 :::warning
-MikroTik devices with a Marvell Prestera switch and the RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531, EN7523 and QCA8386 switch chips can use bridge VLAN filtering and hardware offloading at the same time. Other devices cannot use the built-in switch chip when bridge VLAN filtering is enabled. Configure these devices by the method described on the [基础 VLAN 交换](./bridging-and-switching/user-guides/basic-vlan-switching.md) page. A wrong configuration method can cause throughput problems in your network.
+带有 Marvell Prestera 交换芯片以及 RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531、EN7523 和 QCA8386 交换芯片的 MikroTik 设备可以同时使用网桥 VLAN 过滤和硬件卸载。其他设备在启用网桥 VLAN 过滤时无法使用内置交换芯片。请按照[基础 VLAN 交换](./bridging-and-switching/user-guides/basic-vlan-switching.md)页面所述的方法配置这些设备。错误的配置方法可能导致网络出现吞吐量问题。
 :::
 
-### Bridge VLAN table
+### 网桥 VLAN 表 {#bridge-vlan-table}
 
-The bridge VLAN table sets the port membership of each VLAN and the VLAN tag action for egress traffic. Ports listed as [`tagged`](./cli-reference/interface/bridge/vlan.md#tagged) send frames with the VLAN tag, ports listed as [`untagged`](./cli-reference/interface/bridge/vlan.md#untagged) remove the VLAN tag before sending. The bridge adds ports with [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types) set to `admit-all` or `admit-only-untagged-and-priority-tagged` as untagged ports of their `pvid` VLAN on its own.
+网桥 VLAN 表设置每个 VLAN 的端口成员关系以及出站流量的 VLAN 标签操作。列为 [`tagged`](./cli-reference/interface/bridge/vlan.md#tagged) 的端口发送带 VLAN 标签的帧，列为 [`untagged`](./cli-reference/interface/bridge/vlan.md#untagged) 的端口在发送前移除 VLAN 标签。网桥会自动将 [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types) 设置为 `admit-all` 或 `admit-only-untagged-and-priority-tagged` 的端口作为其 `pvid` VLAN 的未标记端口添加。
 
 :::danger
-The [`vlan-ids`](./cli-reference/interface/bridge/vlan.md#vlan-ids) parameter can hold a set or range of VLANs, but use that only for tagged ports. When an entry for access ports lists several VLANs, tagged packets can leave through the wrong access port as untagged packets, whatever the PVID value.
+[`vlan-ids`](./cli-reference/interface/bridge/vlan.md#vlan-ids) 参数可以包含一组或一段 VLAN，但请仅对标记端口使用该参数。当接入端口的条目列出多个 VLAN 时，无论 PVID 值为何，带标签的数据包都可能作为未标记数据包从错误的接入端口发出。
 :::
 
 :::warning
-With bridge VLAN filtering, add all required interfaces to the bridge VLAN table.
+使用网桥 VLAN 过滤时，将所有需要的接口添加到网桥 VLAN 表。
 
-For routing functions on the same device to work through ports with bridge VLAN filtering, allow access to the bridge interface (this includes the switch CPU port when the VLAN filtering is hardware offloaded). Do this manually by adding the bridge interface itself to the VLAN table as a tagged port. When you add a VLAN interface on a bridge with VLAN filtering, RouterOS does this on its own: a dynamic entry with the comment "added by vlan on bridge" appears in `/interface/bridge/vlan`. The inter-VLAN routing and management access sections have more examples.
+若要让同一设备上的路由功能通过启用了网桥 VLAN 过滤的端口正常工作，需允许访问网桥接口（当 VLAN 过滤由硬件卸载时，这包括交换芯片 CPU 端口）。具体做法是手动将网桥接口本身作为 tagged 端口添加到 VLAN 表。在启用了 VLAN 过滤的网桥上添加 VLAN 接口时，RouterOS 会自动完成此操作：`/interface/bridge/vlan` 中会出现一条注释为“added by vlan on bridge”的动态条目。VLAN 间路由和管理访问章节中有更多示例。
 
-A dynamic tagged entry with the comment "added by switch-cpu" is added when the same VLAN ID spans several switch chips or is used on both hardware and software ports.
+当同一 VLAN ID 跨越多个交换芯片，或同时用于硬件端口和软件端口时，会添加一条注释为“added by switch-cpu”的动态 tagged 条目。
 :::
 
 :::danger
-Allowing access to the CPU permits access from a specific port to the router or switch itself, which is not always desirable. When you allow CPU access from a VLAN ID and port, secure the device with firewall filter rules that allow access only to the required services.
+允许访问 CPU 即允许从特定端口访问路由器或交换机本身，这并不总是可取的。当允许从某个 VLAN ID 和端口访问 CPU 时，应使用防火墙过滤规则保护设备，仅允许访问所需的服务。
 :::
 
 :::warning
-A badly configured bridge VLAN filtering can cause security issues. Make sure you understand how the [网桥 VLAN 表](./bridging-and-switching/user-guides/bridge-vlan-table.md) works before you put the device into a production network.
+配置不当的网桥 VLAN 过滤可能引发安全问题。在将设备投入生产网络之前，确保已了解 [网桥 VLAN 表](./bridging-and-switching/user-guides/bridge-vlan-table.md) 的工作方式。
 :::
 
-### Bridge port settings
+### 网桥端口设置 {#bridge-port-settings}
 
-Each bridge port has VLAN settings that control the untagged VLAN membership, tagging and untagging, and filtering by the presence of a VLAN tag: [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types), [`ingress-filtering`](./cli-reference/interface/bridge/port.md#ingress-filtering), [`pvid`](./cli-reference/interface/bridge/port.md#pvid) and [`tag-stacking`](./cli-reference/interface/bridge/port.md#tag-stacking). The [bridge port CLI reference](./cli-reference/interface/bridge/port.md) describes them.
+每个网桥端口都有 VLAN 设置，用于控制未标记 VLAN 的成员关系、添加和移除标记，以及根据是否存在 VLAN 标记进行过滤：[`frame-types`](./cli-reference/interface/bridge/port.md#frame-types)、[`ingress-filtering`](./cli-reference/interface/bridge/port.md#ingress-filtering)、[`pvid`](./cli-reference/interface/bridge/port.md#pvid) 和 [`tag-stacking`](./cli-reference/interface/bridge/port.md#tag-stacking)。[网桥端口 CLI 参考](./cli-reference/interface/bridge/port.md)中对这些设置进行了说明。
 
 ### 网桥主机表 {#bridge-host-table}
 
-With VLAN filtering enabled, the bridge host table also shows the VLAN ID of each learned MAC address, because the bridge learns addresses per VLAN (independent VLAN learning). In this output, ether3 has `pvid=300` and ether4 has `pvid=400`:
+启用 VLAN 过滤后，网桥主机表中还会显示每个已学习 MAC 地址的 VLAN ID，因为网桥按 VLAN 学习地址（独立 VLAN 学习）。在此输出中，ether3 的 `pvid=300`，ether4 的 `pvid=400`：
 
 ```ros
 [admin@MikroTik] > /interface/bridge/host/print where !local
@@ -743,24 +743,24 @@ Columns: MAC-ADDRESS, VID, ON-INTERFACE, BRIDGE
 1 D EE:CD:8B:07:B3:EE  400  ether4        bridge1
 ```
 
-### VLAN example: trunk and access ports
+### VLAN 示例：trunk 端口和 access 端口 {#vlan-example-trunk-and-access-ports}
 
-This example sets up one trunk port and three access ports. The trunk port (ether2) carries tagged VLAN traffic to another switch or a router. The access ports (ether6, ether7 and ether8) connect end devices and carry untagged traffic.
+此示例设置一个 trunk 端口和三个 access 端口。trunk 端口（ether2）向另一台交换机或路由器传输带标记的 VLAN 流量。access 端口（ether6、ether7 和 ether8）连接终端设备并传输未标记的流量。
 
 ![Switch with trunk port ether2 carrying VLAN 200, 300 and 400 tagged, and access ports ether6, ether7 and ether8 untagged in VLAN 200, 300 and 400](/img/dcbdce357964f958.webp)
 
-#### Step 1: Create the bridge interface
+#### 步骤 1：创建网桥接口 {#step-1-create-the-bridge-interface}
 
-Create a bridge with [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering) disabled. VLAN filtering restricts traffic as soon as it is enabled, so enabling it before the configuration is complete can lock you out of the device. The Management access configuration section shows how to keep access to the device.
+创建网桥时保持 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering) 禁用。VLAN 过滤一经启用就会限制流量，因此在配置完成前启用可能导致无法访问设备。Management access configuration 一节说明了如何保持对设备的访问。
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no
 ```
 
-#### Step 2: Add bridge ports and configure PVID
+#### 步骤 2：添加网桥端口并配置 PVID {#step-2-add-bridge-ports-and-configure-pvid}
 
-Add the interfaces to the bridge and set the port VLAN ID (`pvid`) on the access ports. The `pvid` is the VLAN that untagged traffic entering the port is assigned to. The [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types) setting controls which traffic each port accepts: tagged only, untagged only, or both.
+将接口添加到网桥，并在接入端口上设置端口 VLAN ID（`pvid`）。`pvid` 是进入该端口的无标记流量所归属的 VLAN。[`frame-types`](./cli-reference/interface/bridge/port.md#frame-types) 设置控制各端口接受的流量类型：仅标记、仅无标记或两者兼有。
 
 ```ros
 /interface/bridge/port
@@ -773,9 +773,9 @@ add bridge=bridge1 interface=ether8 pvid=400 \
     frame-types=admit-only-untagged-and-priority-tagged
 ```
 
-#### Step 3: Create bridge VLAN table entries
+#### 步骤 3：创建网桥 VLAN 表条目 {#step-3-create-bridge-vlan-table-entries}
 
-Create the bridge VLAN table entries. The trunk port (ether2) is a tagged member, so it sends and receives frames with VLAN tags. The bridge adds the access ports as untagged members of their `pvid` VLAN on its own, so each entry lists only the tagged port.
+创建网桥 VLAN 表条目。trunk 端口（ether2）是 tagged 成员，因此它会发送和接收带有 VLAN 标签的帧。网桥会自动将 access 端口添加为其 `pvid` VLAN 的 untagged 成员，因此每个条目只需列出 tagged 端口。
 
 ```ros
 /interface/bridge/vlan
@@ -784,34 +784,34 @@ add bridge=bridge1 tagged=ether2 vlan-ids=300
 add bridge=bridge1 tagged=ether2 vlan-ids=400
 ```
 
-#### Step 4: Enable VLAN filtering
+#### 步骤 4：启用 VLAN 过滤 {#step-4-enable-vlan-filtering}
 
-When all VLAN settings are in place, enable VLAN filtering on the bridge:
+所有 VLAN 设置就绪后，在网桥上启用 VLAN 过滤：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
-#### Step 5: (Optional) Reject untagged traffic
+#### 步骤 5：（可选）拒绝未标记流量 {#step-5-optional-reject-untagged-traffic}
 
-Optionally, set the bridge interface to accept only tagged traffic. This stops the default untagged VLAN 1 (`pvid=1`) of the bridge interface from being used.
+可选操作：将网桥接口设置为仅接受带标记的流量。这样可阻止使用网桥接口默认的未标记 VLAN 1（`pvid=1`）。
 
 ```ros
 /interface/bridge/set bridge1 frame-types=admit-only-vlan-tagged
 ```
 
-### VLAN example - trunk and hybrid ports
+### VLAN 示例 - trunk 端口和 hybrid 端口 {#vlan-example---trunk-and-hybrid-ports}
 
 ![Switch with trunk port ether2 carrying VLAN 200, 300 and 400 tagged, and hybrid ports ether6, ether7 and ether8, each untagged in one VLAN and tagged in the other two](/img/90b987271e134d95.webp)
 
-Create a bridge with [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering) disabled, so you do not lose access to the router before the VLANs are configured. For management access to the bridge, see the Management access configuration section.
+创建一个禁用 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering) 的网桥，以免在配置 VLAN 之前失去对路由器的访问。有关对网桥的管理访问，请参阅“管理访问配置”章节。
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no
 ```
 
-Add the bridge ports. Set `pvid` on the hybrid ports to assign their untagged traffic to the intended VLAN, and set [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types) so that ether2 accepts only tagged packets:
+添加网桥端口。在混合端口上设置 `pvid`，将其未标记流量分配到目标 VLAN，并设置 [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types)，使 ether2 仅接受带标记的数据包：
 
 ```ros
 /interface/bridge/port
@@ -821,7 +821,7 @@ add bridge=bridge1 interface=ether7 pvid=300
 add bridge=bridge1 interface=ether8 pvid=400
 ```
 
-Add the bridge VLAN entries with their tagged ports. ether6, ether7 and ether8 also tag the egress traffic of the other two VLANs, which makes them hybrid ports. The bridge adds ports with `frame-types=admit-all` as untagged ports of their `pvid` VLAN on its own.
+添加网桥 VLAN 条目及其带标记端口。ether6、ether7 和 ether8 还会为另外两个 VLAN 的出向流量添加标记，因此它们属于混合端口。网桥会自动将使用 `frame-types=admit-all` 添加的端口作为其 `pvid` VLAN 的未标记端口。
 
 ```ros
 /interface/bridge/vlan
@@ -830,34 +830,34 @@ add bridge=bridge1 tagged=ether2,ether6,ether8 vlan-ids=300
 add bridge=bridge1 tagged=ether2,ether6,ether7 vlan-ids=400
 ```
 
-When the VLAN configuration is complete, enable bridge VLAN filtering:
+VLAN 配置完成后，启用网桥 VLAN 过滤：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
-Optionally, set `frame-types=admit-only-vlan-tagged` on the bridge interface to disable its default untagged VLAN 1 (`pvid=1`):
+（可选）在网桥接口上设置 `frame-types=admit-only-vlan-tagged`，以禁用其默认的未标记 VLAN 1（`pvid=1`）：
 
 ```ros
 /interface/bridge/set bridge1 frame-types=admit-only-vlan-tagged
 ```
 
 :::danger
-You do not have to add the access ports as untagged ports: the bridge adds them as untagged ports of their `pvid` VLAN on its own, so you can list only the trunk port as a tagged port. All ports with the same `pvid` are added as untagged ports in a single entry. The bridge itself is a port and has a `pvid` too, so the bridge interface is also added as an untagged port for the ports with the same `pvid`. To avoid this, set a different `pvid` on all ports (the trunk port and the bridge itself included), or set `frame-types=admit-only-vlan-tagged`.
+不必将接入端口添加为未标记端口：网桥会自动将它们添加为其 `pvid` VLAN 的未标记端口，因此只需将 Trunk 端口列为标记端口。所有具有相同 `pvid` 的端口会在单个条目中作为未标记端口添加。网桥本身也是一个端口，并且也有 `pvid`，因此对于具有相同 `pvid` 的端口，网桥接口也会作为未标记端口添加。为避免这种情况，请为所有端口（包括 Trunk 端口和网桥本身）设置不同的 `pvid`，或设置 `frame-types=admit-only-vlan-tagged`。
 :::
 
-### VLAN example - InterVLAN routing by bridge
+### VLAN 示例 - 通过网桥实现 InterVLAN 路由 {#vlan-example---intervlan-routing-by-bridge}
 
 ![Switch with access ports ether6, ether7 and ether8 untagged in VLAN 200, 300 and 400, and bridge1 tagged in all three VLANs with the addresses 20.0.0.1/24, 30.0.0.1/24 and 40.0.0.1/24](/img/f659d62947a98802.webp)
 
-Create a bridge with [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering) disabled, so you do not lose access to the router before the VLANs are configured. For management access to the bridge, see the Management access configuration section.
+创建网桥时禁用 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering)，这样在配置 VLAN 之前不会失去对路由器的访问。有关网桥的管理访问，请参阅“管理访问配置”一节。
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no
 ```
 
-Add the bridge ports and set `pvid` on the access ports to assign their untagged traffic to the intended VLAN. Set [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types) so that they accept only untagged packets:
+添加网桥端口，并在接入端口上设置 `pvid`，将其未标记流量分配到目标 VLAN。设置 [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types)，使其仅接受未标记数据包：
 
 ```ros
 /interface/bridge/port
@@ -869,7 +869,7 @@ add bridge=bridge1 interface=ether8 pvid=400 \
     frame-types=admit-only-untagged-and-priority-tagged
 ```
 
-Add the bridge VLAN entries with their tagged ports. Here the bridge1 interface is the VLAN trunk that passes the traffic on for routing between the VLANs. The bridge adds ports with `frame-types=admit-only-untagged-and-priority-tagged` as untagged ports of their `pvid` VLAN on its own.
+添加网桥 VLAN 条目及其 tagged 端口。此处 bridge1 接口是承载流量的 VLAN 干道，用于在 VLAN 之间进行路由。网桥会自动将配置了 `frame-types=admit-only-untagged-and-priority-tagged` 的端口作为其 `pvid` VLAN 的 untagged 端口添加。
 
 ```ros
 /interface/bridge/vlan
@@ -878,7 +878,7 @@ add bridge=bridge1 tagged=bridge1 vlan-ids=300
 add bridge=bridge1 tagged=bridge1 vlan-ids=400
 ```
 
-Create VLAN interfaces on bridge1 to handle the tagged VLAN traffic at the routing level, and give them IP addresses to route between the VLANs:
+在 bridge1 上创建 VLAN 接口，在路由层面处理 tagged VLAN 流量，并为其分配 IP 地址，以便在 VLAN 之间路由：
 
 ```ros
 /interface/vlan
@@ -891,60 +891,45 @@ add address=30.0.0.1/24 interface=VLAN300
 add address=40.0.0.1/24 interface=VLAN400
 ```
 
-When the VLAN configuration is complete, enable bridge VLAN filtering:
+VLAN 配置完成后，启用网桥 VLAN 过滤：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
-Optionally, set `frame-types=admit-only-vlan-tagged` on the bridge interface to disable its default untagged VLAN 1 (`pvid=1`):
+可选：在网桥接口上设置 `frame-types=admit-only-vlan-tagged`，禁用其默认的 untagged VLAN 1（`pvid=1`）：
 
 ```ros
 /interface/bridge/set bridge1 frame-types=admit-only-vlan-tagged
 ```
 
-Certain devices can route this traffic with Layer 3 hardware offloading. See [L3 硬件卸载](./bridging-and-switching/l3-hardware-offloading.md).
+某些设备可以通过三层硬件卸载来路由此流量。请参阅 [L3 硬件卸载](./bridging-and-switching/l3-hardware-offloading.md)。
 
 ### 管理访问配置 {#management-access-configuration}
 
-You can set up management access on a device with bridge VLAN filtering in several ways. The following sections show the most common ones. Start with a bridge without VLAN filtering:
+可以通过多种方式在启用了网桥 VLAN 过滤的设备上设置管理访问。以下各节介绍最常见的方式。先从一个未启用 VLAN 过滤的网桥开始：
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no
 ```
 
-#### Untagged access without VLAN filtering
+#### 未启用 VLAN 过滤时的无标记访问 {#untagged-access-without-vlan-filtering}
 
-When VLAN filtering is disabled on the bridge and you need management access with untagged traffic, add an IP address to the bridge interface itself. The bridge does not handle VLAN tags, so untagged traffic from any bridge port reaches the IP address of the bridge interface without other configuration.
+当网桥上的 VLAN 过滤已禁用，且需要通过无标记流量进行管理访问时，为网桥接口本身添加 IP 地址。网桥不处理 VLAN 标记，因此来自任意网桥端口的无标记流量无需其他配置即可到达网桥接口的 IP 地址。
 
 ```ros
 /ip/address
 add address=192.168.99.1/24 interface=bridge1
 ```
 
-This is the simplest way to reach the router or switch when VLAN filtering is not part of the network design.
+当网络设计中不包含 VLAN 过滤时，这是访问路由器或交换机的最简单方式。
 
-#### Tagged access without VLAN filtering
+#### 不使用 VLAN 过滤的带标签访问 {#tagged-access-without-vlan-filtering}
 
-Use this method to manage the router or switch through tagged VLAN traffic without enabling bridge VLAN filtering. A VLAN interface on top of the bridge handles the tagged management traffic, so you reach the device through a specific VLAN ID and keep the bridge configuration simple.
+使用此方法，无需启用网桥 VLAN 过滤即可通过带标签的 VLAN 流量管理路由器或交换机。网桥之上的 VLAN 接口负责处理带标签的管理流量，因此可通过特定的 VLAN ID 访问设备，同时保持网桥配置简单。
 
-Create a VLAN interface on the bridge with the management VLAN ID and give it an IP address. The router is then reachable through the tagged VLAN, and the bridge keeps its default state, without VLAN filtering. The VLAN interface is a logical sub-interface and takes the MAC address of the bridge interface.
-
-```ros
-/interface/vlan
-add interface=bridge1 name=MGMT vlan-id=99
-/ip/address
-add address=192.168.99.1/24 interface=MGMT
-```
-
-The device is now reachable at 192.168.99.1 through any bridge port that carries VLAN 99 tagged traffic.
-
-#### Tagged access with VLAN filtering
-
-When VLAN filtering is enabled on the bridge and you need management access with tagged traffic, a few more steps are needed. This method reaches the router or switch with a specific VLAN ID (VLAN 99 in this example) as tagged traffic on selected ports.
-
-First, create a VLAN interface on top of the bridge and give it an IP address. The VLAN interface handles the tagged management traffic:
+在网桥上创建带有管理 VLAN ID 的 VLAN 接口，并为其分配 IP 地址。随后即可通过带标签的 VLAN 访问路由器，网桥保持默认状态，不启用 VLAN 过滤。VLAN 接口是逻辑子接口，使用网桥接口的 MAC 地址。
 
 ```ros
 /interface/vlan
@@ -953,26 +938,41 @@ add interface=bridge1 name=MGMT vlan-id=99
 add address=192.168.99.1/24 interface=MGMT
 ```
 
-Then add an entry to the bridge VLAN table that allows the tagged traffic on the ports used for management. For access from ether3, ether4 and sfp-sfpplus1 with VLAN 99 tagged traffic, list the bridge1 interface itself as a tagged port too. The bridge interface must be tagged, so that the VLAN interface can communicate with the switch CPU:
+现在可以通过任何承载带 VLAN 99 标签流量的网桥端口，使用 192.168.99.1 访问设备。
+
+#### VLAN 过滤下的带标签访问 {#tagged-access-with-vlan-filtering}
+
+当网桥上启用了 VLAN 过滤，并且需要通过带标签流量进行管理访问时，还需执行几个额外步骤。该方法通过在选定端口上使用特定 VLAN ID（本示例中为 VLAN 99）的带标签流量访问路由器或交换机。
+
+首先，在网桥之上创建 VLAN 接口并为其分配 IP 地址。该 VLAN 接口负责处理带标签的管理流量：
+
+```ros
+/interface/vlan
+add interface=bridge1 name=MGMT vlan-id=99
+/ip/address
+add address=192.168.99.1/24 interface=MGMT
+```
+
+然后向网桥 VLAN 表中添加一条表项，允许管理所用端口上的 tagged 流量。若要从 ether3、ether4 和 sfp-sfpplus1 通过 VLAN 99 tagged 流量访问，还需将 bridge1 接口本身也列为 tagged 端口。网桥接口必须为 tagged，这样 VLAN 接口才能与交换机 CPU 通信：
 
 ```ros
 /interface/bridge/vlan
 add bridge=bridge1 tagged=bridge1,ether3,ether4,sfp-sfpplus1 vlan-ids=99
 ```
 
-When the VLAN table is configured, enable VLAN filtering on the bridge:
+VLAN 表配置完成后，在网桥上启用 VLAN filtering：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
-The device is now reachable with tagged VLAN 99 traffic, and VLAN filtering still protects the other VLANs. The bridge interface is a tagged member of VLAN 99, so the VLAN interface and the switch CPU can communicate for routing and management.
+现在可以通过 tagged VLAN 99 流量访问该设备，同时 VLAN filtering 仍保护其他 VLAN。网桥接口是 VLAN 99 的 tagged 成员，因此 VLAN 接口与交换机 CPU 可进行路由和管理通信。
 
-#### Untagged access with VLAN filtering
+#### 使用 VLAN filtering 的 untagged 访问 {#untagged-access-with-vlan-filtering}
 
-When bridge VLAN filtering is enabled and you need to reach the device with untagged traffic, the management VLAN interface must use the same VLAN ID as the `pvid` of the untagged ports. Untagged traffic from these access ports then reaches the management interface of the router.
+启用网桥 VLAN 过滤后，如果需要通过不带标签的流量访问设备，管理 VLAN 接口必须使用与未标记端口的 `pvid` 相同的 VLAN ID。来自这些接入端口的不带标签流量随后会到达路由器的管理接口。
 
-First, create a VLAN interface on the bridge and give it an IP address, as in the previous example. The VLAN interface handles the management traffic:
+首先，在网桥上创建 VLAN 接口并为其分配 IP 地址，如前面的示例所示。该 VLAN 接口负责处理管理流量：
 
 ```ros
 /interface/vlan
@@ -981,7 +981,7 @@ add interface=bridge1 name=MGMT vlan-id=99
 add address=192.168.99.1/24 interface=MGMT
 ```
 
-For untagged ports ether2 and ether3 to reach the VLAN 99 management interface, set their `pvid` to the management VLAN ID. Also add the bridge interface itself as a tagged member of the VLAN, so the router can handle the tagged management traffic. You can add more tagged ports for your topology, as in the previous examples:
+要使不带标签的端口 ether2 和 ether3 能够访问 VLAN 99 管理接口，请将其 `pvid` 设置为管理 VLAN ID。同时将网桥接口本身添加为该 VLAN 的带标签成员，以便路由器处理带标签的管理流量。可以根据拓扑添加更多带标签端口，如前面的示例所示：
 
 ```ros
 /interface/bridge/port
@@ -991,24 +991,24 @@ set [find interface=ether3] pvid=99
 add bridge=bridge1 tagged=bridge1 untagged=ether2,ether3 vlan-ids=99
 ```
 
-When the VLAN table is configured, enable VLAN filtering on the bridge. All VLAN functions become active and the bridge starts to filter traffic by your VLAN settings:
+配置完 VLAN 表后，在网桥上启用 VLAN 过滤。所有 VLAN 功能随即生效，网桥开始按照 VLAN 设置过滤流量：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
-#### Change the untagged VLAN of the bridge interface
+#### 更改网桥接口的未标记 VLAN {#change-the-untagged-vlan-of-the-bridge-interface}
 
-With VLAN filtering, the `pvid` setting of the bridge changes the untagged VLAN ID of the bridge interface. Routable VLAN interfaces with tagged traffic on the bridge are a more flexible option, and the recommended one.
+启用 VLAN filtering 后，网桥的 `pvid` 设置会更改网桥接口的未标记 VLAN ID。在网桥上使用带标记流量的可路由 VLAN 接口是更灵活的选择，也是推荐的做法。
 
-First, add an IP address to the bridge interface:
+首先，为网桥接口添加 IP 地址：
 
 ```ros
 /ip/address
 add address=192.168.99.1/24 interface=bridge1
 ```
 
-In this example, untagged bridge1 traffic must reach the untagged ports ether2 and ether3 and the tagged port sfp-sfpplus1 in VLAN 99. Set the same `pvid` on bridge1, ether2 and ether3, and add sfp-sfpplus1 as a tagged member:
+在此示例中，未标记的 bridge1 流量必须到达 VLAN 99 中的未标记端口 ether2 和 ether3 以及标记端口 sfp-sfpplus1。在 bridge1、ether2 和 ether3 上设置相同的 `pvid`，并将 sfp-sfpplus1 添加为标记成员：
 
 ```ros
 /interface/bridge
@@ -1021,30 +1021,30 @@ add bridge=bridge1 tagged=sfp-sfpplus1 untagged=bridge1,ether2,ether3 \
     vlan-ids=99
 ```
 
-Then enable VLAN filtering:
+然后启用 VLAN 过滤：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
 :::warning
-If you do not need to reach the router or switch through an IP address, skip the IP address steps: Layer 2 access, such as MAC Telnet, works either way.
+如果不需要通过 IP 地址访问路由器或交换机，可跳过 IP 地址相关步骤：二层访问（例如 MAC Telnet）在两种情况下均可正常工作。
 :::
 
-### VLAN tunneling (QinQ)
+### VLAN 隧道（QinQ） {#vlan-tunneling-qinq}
 
-The RouterOS bridge complies with IEEE 802.1ad and can filter VLAN IDs by the Service VLAN ID (EtherType 0x88a8) instead of the Customer VLAN ID (EtherType 0x8100). The same principles and setup examples as for IEEE 802.1Q VLAN filtering apply. The following topology is a typical **provider bridge**:
+RouterOS 网桥符合 IEEE 802.1ad 标准，可按服务 VLAN ID（EtherType 0x88a8）而非客户 VLAN ID（EtherType 0x8100）过滤 VLAN ID。其原理和配置示例与 IEEE 802.1Q VLAN 过滤相同。以下拓扑是典型的**运营商网桥**：
 
 ![SW1 and SW2 connected on ether3 with SVID 200 and SVID 300, R1 and R3 on ether1 in SVID 200, R2 and R4 on ether2 in SVID 300](/img/0285416b3135c6c9.webp)
 
-R1, R2, R3 and R4 can send any 802.1Q (CVID) tagged traffic, but SW1 and SW2 must isolate the routers from each other: R1 communicates only with R3, and R2 only with R4. To do so, tag all ingress traffic with an SVID and allow these VLANs only on certain ports. Start by enabling the 802.1ad service tag 0x88a8 on the bridge. Use these commands on SW1 and SW2:
+R1、R2、R3 和 R4 可以发送任意带 802.1Q（CVID）标记的流量，但 SW1 和 SW2 必须将各路由器彼此隔离：R1 仅与 R3 通信，R2 仅与 R4 通信。为此，请为所有入站流量添加 SVID 标记，并仅允许这些 VLAN 通过特定端口。首先在网桥上启用 802.1ad 服务标签 0x88a8。在 SW1 和 SW2 上执行以下命令：
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no ether-type=0x88a8
 ```
 
-In this setup, ether1 and ether2 are access (untagged) ports. Use the `pvid` parameter to tag all ingress traffic on each port. Use these commands on SW1 and SW2:
+在此设置中，ether1 和 ether2 为接入（无标记）端口。使用 `pvid` 参数为每个端口上的所有入站流量添加标记。在 SW1 和 SW2 上执行以下命令：
 
 ```ros
 /interface/bridge/port
@@ -1053,7 +1053,7 @@ add interface=ether2 bridge=bridge1 pvid=300
 add interface=ether3 bridge=bridge1
 ```
 
-Specify the tagged and untagged ports in the bridge VLAN table. Use these commands on SW1 and SW2:
+在网桥 VLAN 表中指定带标记端口和无标记端口。在 SW1 和 SW2 上执行以下命令：
 
 ```ros
 /interface/bridge/vlan
@@ -1061,42 +1061,42 @@ add bridge=bridge1 tagged=ether3 untagged=ether1 vlan-ids=200
 add bridge=bridge1 tagged=ether3 untagged=ether2 vlan-ids=300
 ```
 
-When the bridge VLAN table is configured, enable bridge VLAN filtering. Use this command on SW1 and SW2:
+配置好网桥 VLAN 表后，启用网桥 VLAN 过滤。在 SW1 和 SW2 上执行以下命令：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
 :::danger
-With VLAN filtering enabled, the bridge filters out traffic destined to the CPU. Set up a management port before you enable VLAN filtering.
+启用 VLAN 过滤后，网桥会过滤掉发往 CPU 的流量。在启用 VLAN 过滤之前，先设置管理端口。
 
-If you use EtherType 0x88a8 (service tag) and also need a VLAN interface for the service VLAN, set the `use-service-tag` parameter on the VLAN interface as well.
+如果使用 EtherType 0x88a8（服务标签），并且还需要为服务 VLAN 使用 VLAN 接口，请在 VLAN 接口上同时设置 `use-service-tag` 参数。
 :::
 
 :::danger
-With `ether-type=0x8100`, the bridge checks whether the outer VLAN tag of a packet uses EtherType `0x8100`. A packet whose outer tag has a different EtherType is treated as untagged. RouterOS checks only the outer tag of a packet, so it cannot filter 802.1Q packets when the 802.1ad protocol is used.
+使用 `ether-type=0x8100` 时，网桥会检查数据包的外层 VLAN 标签是否使用 EtherType `0x8100`。外层标签使用其他 EtherType 的数据包会被视为未打标签。RouterOS 只检查数据包的外层标签，因此在使用 802.1ad 协议时无法过滤 802.1Q 数据包。
 :::
 
 :::danger
-Only MikroTik devices with a Marvell Prestera switch can offload VLAN filtering with the service tag (EtherType `0x88a8`) to hardware.
+只有配备 Marvell Prestera 交换芯片的 MikroTik 设备才能将带服务标签（EtherType `0x88a8`）的 VLAN 过滤卸载到硬件。
 
-Devices with the Marvell-98DX3257 switch chip (for example the CRS354 series) do not support VLAN filtering on 1 Gbps Ethernet interfaces for the other VLAN types (`0x88a8` and `0x9100`).
+配备 Marvell-98DX3257 交换芯片的设备（例如 CRS354 系列）不支持在 1 Gbps 以太网接口上对其他 VLAN 类型（`0x88a8` 和 `0x9100`）进行 VLAN 过滤。
 :::
 
 ### 标签堆叠 {#tag-stacking}
 
-The bridge can add a new VLAN tag in front of any VLAN tags a packet already has. Use this for CVID stacking, where a CVID (0x8100) tag is added in front of an existing CVID tag. The setup is very similar to the provider bridge setup, and it uses the same topology, but with several CVID tags:
+网桥可以在数据包已有的任何 VLAN 标签前面添加新的 VLAN 标签。用于 CVID 堆叠，即在现有 CVID 标签前面添加一个 CVID（0x8100）标签。该设置与提供商网桥设置非常相似，使用相同的拓扑，但包含多个 CVID 标签：
 
 ![SW1 and SW2 connected on ether3 with CVID 200 and CVID 300, R1 and R3 on ether1 in CVID 200, R2 and R4 on ether2 in CVID 300](/img/ed256f307c0776d1.webp)
 
-R1, R2, R3 and R4 can send any VLAN tagged traffic, 802.1ad, 802.1Q or any other type, but SW1 and SW2 must isolate the routers from each other: R1 communicates only with R3, and R2 only with R4. To do so, tag all ingress traffic with a new CVID tag and allow these VLANs only on certain ports. Start by selecting the EtherType. Use these commands on SW1 and SW2:
+R1、R2、R3 和 R4 可以发送任意带 VLAN 标记的流量，包括 802.1ad、802.1Q 或任何其他类型，但 SW1 和 SW2 必须将这些路由器彼此隔离：R1 只与 R3 通信，R2 只与 R4 通信。为此，需为所有入站流量添加新的 CVID 标记，并仅允许这些 VLAN 通过特定端口。首先选择 EtherType。在 SW1 和 SW2 上使用以下命令：
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no ether-type=0x8100
 ```
 
-In this setup, ether1 and ether2 ignore the VLAN tags a packet already has and add a new VLAN tag. Use the `pvid` parameter to tag all ingress traffic on each port, and enable `tag-stacking` on these ports. Use these commands on SW1 and SW2:
+在此配置中，ether1 和 ether2 会忽略数据包已有的 VLAN 标记，并添加新的 VLAN 标记。使用 `pvid` 参数为每个端口上的所有入站流量添加标记，并在这些端口上启用 `tag-stacking`。在 SW1 和 SW2 上使用以下命令：
 
 ```ros
 /interface/bridge/port
@@ -1105,7 +1105,7 @@ add interface=ether2 bridge=bridge1 pvid=300 tag-stacking=yes
 add interface=ether3 bridge=bridge1
 ```
 
-Specify the tagged and untagged ports in the bridge VLAN table. Only the VLAN ID of the outer tag is needed. Use these commands on SW1 and SW2:
+在网桥 VLAN 表中指定带标记端口和不带标记端口。只需外层标记的 VLAN ID。在 SW1 和 SW2 上使用以下命令：
 
 ```ros
 /interface/bridge/vlan
@@ -1113,44 +1113,44 @@ add bridge=bridge1 tagged=ether3 untagged=ether1 vlan-ids=200
 add bridge=bridge1 tagged=ether3 untagged=ether2 vlan-ids=300
 ```
 
-When the bridge VLAN table is configured, enable bridge VLAN filtering. The `pvid` parameter has an effect only with VLAN filtering enabled. Use this command on SW1 and SW2:
+配置好网桥 VLAN 表后，启用网桥 VLAN 过滤。`pvid` 参数仅在启用 VLAN 过滤后才生效。在 SW1 和 SW2 上使用以下命令：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
 :::danger
-With VLAN filtering enabled, the bridge filters out traffic destined to the CPU. Set up a management port before you enable VLAN filtering.
+启用 VLAN 过滤后，网桥会过滤掉发往 CPU 的流量。请在启用 VLAN 过滤之前配置管理端口。
 :::
 
 ### MVRP
 
-The Multiple VLAN Registration Protocol (MVRP) is based on the Multiple Registration Protocol (MRP). It registers attributes, VLAN IDs in the case of MVRP, with the other members of a bridged LAN.
+Multiple VLAN Registration Protocol（MVRP）基于 Multiple Registration Protocol（MRP）。它向桥接局域网中的其他成员注册属性；对于 MVRP 而言，注册的属性为 VLAN ID。
 
-An MRP application makes or withdraws declarations of attributes, and these declarations register or deregister the attributes with the other MRP participants.
+MRP 应用会声明或撤销属性声明，这些声明会向其他 MRP 参与者注册或注销相应属性。
 
-MRP has two parts:
+MRP 分为两部分：
 
-- Applicant: Sends declarations and withdrawals. Configure it per port with [`mvrp-applicant-state`](./cli-reference/interface/bridge/port.md#mvrp-applicant-state) and per VLAN with [`mvrp-forbidden`](./cli-reference/interface/bridge/vlan.md#mvrp-forbidden).
-- Registrar: Registers incoming declarations. Configure it per port with [`mvrp-registrar-state`](./cli-reference/interface/bridge/port.md#mvrp-registrar-state) and per VLAN with [`mvrp-forbidden`](./cli-reference/interface/bridge/vlan.md#mvrp-forbidden).
+- Applicant：发送声明和撤回。通过 [`mvrp-applicant-state`](./cli-reference/interface/bridge/port.md#mvrp-applicant-state) 按端口配置，通过 [`mvrp-forbidden`](./cli-reference/interface/bridge/vlan.md#mvrp-forbidden) 按 VLAN 配置。
+- Registrar：注册收到的声明。通过 [`mvrp-registrar-state`](./cli-reference/interface/bridge/port.md#mvrp-registrar-state) 按端口配置，通过 [`mvrp-forbidden`](./cli-reference/interface/bridge/vlan.md#mvrp-forbidden) 按 VLAN 配置。
 
-**Registration propagation:** A registration received on a bridge port makes that port a dynamic tagged member of the VLAN. The bridge also declares the registered attributes on all its active (forwarding) ports.
+**注册传播：** 网桥端口收到的注册会使该端口成为该 VLAN 的动态 tagged 成员。网桥还会在其所有活动（转发）端口上声明已注册的属性。
 
-**Declaration:** With MVRP, the configured VLANs are declared on each port, but a port becomes a member of those VLANs only when it receives a declaration from the LAN (the registrar registers the VLAN). Seen from an end station, a single declaration is registered on each upstream port across the whole LAN. When another end station declares the same attribute, a path of registrations is made between the two (or more) end stations, as the following picture shows.
+**声明：** 使用 MVRP 时，配置的 VLAN 会在每个端口上声明，但端口只有在收到来自 LAN 的声明（registrar 注册该 VLAN）后才会成为这些 VLAN 的成员。从终端站的角度看，单个声明会在整个 LAN 的每个上游端口上被注册。当另一个终端站声明同一属性时，两个（或多个）终端站之间会建立一条注册路径，如下图所示。
 
-MVRP propagates VLAN information through the bridged network and configures VLANs only on the ports that need them. This avoids unnecessary flooding.
+MVRP 通过网桥网络传播 VLAN 信息，并且仅在需要 VLAN 的端口上配置 VLAN。这样可避免不必要的泛洪。
 
-MVRP is active only on forwarding ports. With MSTP, declarations and registrations are made only when the port is forwarding in the MSTI that the VLAN is mapped to.
+MVRP 仅在转发端口上生效。使用 MSTP 时，只有当端口在 VLAN 所映射到的 MSTI 中处于转发状态时，才会进行声明和注册。
 
-Point-to-point ports speed up registration and withdrawal. Setting `point-to-point=yes` by hand can help on non-Ethernet interfaces.
+点对点端口可加快注册和注销。在非以太网接口上，手动设置 `point-to-point=yes` 可能会有所帮助。
 
 ![MVRP declarations (D) and registrations (R) between endpoints A to D and bridges X and Y](/img/33d81c5bbb103a21.webp)
 
-#### Property reference
+#### 属性参考 {#property-reference}
 
-Enable MVRP with the bridge [`mvrp`](./cli-reference/interface/bridge.md#mvrp) setting. The [`mvrp-applicant-state`](./cli-reference/interface/bridge/port.md#mvrp-applicant-state) and [`mvrp-registrar-state`](./cli-reference/interface/bridge/port.md#mvrp-registrar-state) port properties control the applicant and registrar of each port. The [bridge port monitor CLI reference](./cli-reference/interface/bridge/port/monitor.md) describes the MVRP monitoring values, and the [`/interface/bridge/vlan/mvrp`](./cli-reference/interface/bridge/vlan/mvrp.md) menu shows the MVRP state of each port and VLAN.
+通过网桥的 [`mvrp`](./cli-reference/interface/bridge.md#mvrp) 设置启用 MVRP。[`mvrp-applicant-state`](./cli-reference/interface/bridge/port.md#mvrp-applicant-state) 和 [`mvrp-registrar-state`](./cli-reference/interface/bridge/port.md#mvrp-registrar-state) 端口属性控制每个端口的申请者和注册者。[网桥端口监视器 CLI 参考](./cli-reference/interface/bridge/port/monitor.md)介绍了 MVRP 监视值，[`/interface/bridge/vlan/mvrp`](./cli-reference/interface/bridge/vlan/mvrp.md) 菜单显示每个端口和 VLAN 的 MVRP 状态。
 
-In this example, two switches are connected through sfp-sfpplus1. The first switch has VLANs 10, 20 and 21 configured on the link:
+在本示例中，两台交换机通过 sfp-sfpplus1 连接。第一台交换机在该链路上配置了 VLAN 10、20 和 21：
 
 ```ros
 /interface/bridge
@@ -1161,7 +1161,7 @@ add bridge=bridge1 interface=sfp-sfpplus1
 add bridge=bridge1 tagged=sfp-sfpplus1 vlan-ids=10,20-21
 ```
 
-The second switch has the same configuration with VLANs 10 and 30-33. On the first switch, the `monitor` command shows the declared and registered VLAN IDs of the port:
+第二台交换机采用相同配置，配置了 VLAN 10 和 30-33。在第一台交换机上，`monitor` 命令显示该端口已声明和已注册的 VLAN ID：
 
 ```ros
 [admin@MikroTik] > /interface/bridge/port/monitor [find interface=sfp-sfpplus1] once
@@ -1199,11 +1199,11 @@ The second switch has the same configuration with VLANs 10 and 30-33. On the fir
                           30-33
 ```
 
-All ports that are members of static VLANs, or of dynamic untagged VLANs created by the port `pvid` setting, are "fixed": the registrar ignores all MRP messages and stays registered (IN) for those VLANs. In this output, VLAN 1 (the `pvid`), 10 and 20-21 are fixed.
+所有属于静态 VLAN 或由端口 `pvid` 设置创建的动态未标记 VLAN 的端口均为“固定”端口：注册器会忽略所有 MRP 消息，并为这些 VLAN 保持注册（IN）状态。在此输出中，VLAN 1（即 `pvid`）、10 和 20-21 为固定端口。
 
-When a VLAN is neither configured nor created by the port `pvid` setting, a registration received on a bridge port makes that port a dynamic tagged member of the VLAN. In this example, the bridge adds sfp-sfpplus1 as a tagged member of VLANs 30-33, which only the second switch has configured. The [`mvrp-forbidden`](./cli-reference/interface/bridge/vlan.md#mvrp-forbidden) setting lists the ports that must not register a VLAN ID.
+当某个 VLAN 既未配置，也未由端口 `pvid` 设置创建时，在网桥端口上收到的注册会使该端口成为该 VLAN 的动态标记成员。在本示例中，网桥将 sfp-sfpplus1 添加为 VLAN 30-33 的标记成员，而这些 VLAN 仅由第二台交换机配置。[`mvrp-forbidden`](./cli-reference/interface/bridge/vlan.md#mvrp-forbidden) 设置会列出不得注册 VLAN ID 的端口。
 
-The applicants declare static and dynamic VLANs, unless the port `mvrp-applicant-state` or the VLAN `mvrp-forbidden` setting stops it.
+申请者声明静态 VLAN 和动态 VLAN，除非端口的 `mvrp-applicant-state` 或 VLAN 的 `mvrp-forbidden` 设置将其阻止。
 
 ```ros
 [admin@MikroTik] > /interface/bridge/vlan/mvrp/print where vlan-id=10
@@ -1226,35 +1226,35 @@ Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
 
 ## 快速转发 {#fast-forward}
 
-Fast Forward forwards packets faster under special conditions. With Fast Forward enabled, the bridge skips several bridge checks, MAC learning included. Fast Forward is active only when all of these conditions are met:
+Fast Forward 在特定条件下可更快地转发数据包。启用 Fast Forward 后，网桥会跳过若干网桥检查，其中包括 MAC 学习。仅当满足以下全部条件时，Fast Forward 才会生效：
 
-- The bridge has `fast-forward` set to `yes`.
-- The bridge has only two running ports.
-- Both bridge ports support [Fast Path](./firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path), and Fast Path is active on the ports and globally on the bridge.
-- Bridge hardware offloading is disabled.
-- Bridge VLAN filtering is disabled.
-- Bridge DHCP snooping is disabled.
-- `unknown-multicast-flood` is set to `yes`.
-- `unknown-unicast-flood` is set to `yes`.
-- `broadcast-flood` is set to `yes`.
-- The MAC address of the bridge is the MAC address of one of the bridge ports.
-- `horizon` is set to `none` on both ports.
+- 网桥的 `fast-forward` 设置为 `yes`。
+- 网桥仅有两个处于运行状态的端口。
+- 两个网桥端口均支持 [Fast Path](./firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path)，并且 Fast Path 已在端口上和网桥全局启用。
+- 网桥硬件卸载已禁用。
+- 网桥 VLAN 过滤已禁用。
+- 网桥 DHCP 侦听已禁用。
+- `unknown-multicast-flood` 设置为 `yes`。
+- `unknown-unicast-flood` 设置为 `yes`。
+- `broadcast-flood` 设置为 `yes`。
+- 网桥的 MAC 地址是其中一个网桥端口的 MAC 地址。
+- 两个端口的 `horizon` 均设置为 `none`。
 
 :::warning
-Fast Forward disables MAC learning by design, to forward packets faster. MAC learning keeps traffic from flooding several interfaces, but it is not needed when a packet can leave through only one interface.
+Fast Forward 按设计会禁用 MAC 学习，以便更快地转发数据包。MAC 学习可防止流量在多个接口上泛洪，但当数据包只能从一个接口发出时，则不需要 MAC 学习。
 :::
 
 :::danger
-Fast Forward is disabled when hardware offloading is enabled. Active hardware offloading uses the built-in switch chip, if the device has one, and reaches full wire speed. Fast Forward forwards packets with the CPU. Compared by throughput: hardware offloading > Fast Forward > Fast Path > slow path.
+启用硬件卸载后，Fast Forward 将被禁用。如果设备配备内置交换芯片，已激活的硬件卸载会使用该芯片，并达到线速。Fast Forward 则通过 CPU 转发数据包。按吞吐量比较：硬件卸载 > Fast Forward > Fast Path > 慢速路径。
 :::
 
-The `bridge-fast-forward-packets` and `bridge-fast-forward-bytes` counters in `/interface/bridge/settings/print` show how many packets and bytes Fast Forward processed.
+`/interface/bridge/settings/print` 中的 `bridge-fast-forward-packets` 和 `bridge-fast-forward-bytes` 计数器显示 Fast Forward 处理的数据包数和字节数。
 
 :::warning
-When Fast Path processes the packets, Fast Forward is not active. The packet counters show whether Fast Forward is active.
+当 Fast Path 处理数据包时，Fast Forward 不会处于活动状态。数据包计数器可显示 Fast Forward 是否处于活动状态。
 :::
 
-The `fast-forward` value of the bridge `monitor` command shows whether Fast Forward is active:
+网桥 `monitor` 命令的 `fast-forward` 值显示 Fast Forward 是否处于活动状态：
 
 ```ros
 [admin@MikroTik] > /interface/bridge/monitor bridge1 once
@@ -1275,24 +1275,24 @@ The `fast-forward` value of the bridge `monitor` command shows whether Fast Forw
 ```
 
 :::danger
-Enabling or disabling `fast-forward` temporarily disables all bridge ports for the setting to take effect. Take this into account whenever you change this property in production environments, because all packets can be dropped for a short time.
+启用或禁用 `fast-forward` 会临时禁用所有网桥端口，以使设置生效。在生产环境中更改此属性时请考虑这一点，因为所有数据包可能会在短时间内被丢弃。
 :::
 
 ## IGMP/MLD Snooping
 
-The bridge supports IGMP/MLD snooping. Snooping controls multicast streams and stops them from flooding ports that do not need them. The settings are in the bridge menu, and snooping works independently on each bridge interface. The software implementation works on all RouterOS devices. MikroTik devices with a Marvell Prestera switch and the 88E6393X, 88E6191X and 88E6190 switch chips also support IGMP/MLD snooping with hardware offloading. See the [IGMP/MLD snooping](./bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md) page.
+网桥支持 IGMP/MLD snooping。Snooping 控制组播流，阻止其泛洪到不需要它们的端口。相关设置位于 bridge 菜单中，snooping 在每个网桥接口上独立工作。该软件实现适用于所有 RouterOS 设备。配备 Marvell Prestera 交换芯片以及 88E6393X、88E6191X 和 88E6190 交换芯片的 MikroTik 设备还支持带硬件卸载的 IGMP/MLD snooping。详情请参阅 [IGMP/MLD snooping](./bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md) 页面。
 
 ## DHCP 侦听和 DHCP option 82 {#dhcp-snooping-and-dhcp-option-82}
 
-The bridge supports DHCP snooping and DHCP option 82. DHCP snooping is a Layer 2 security feature that stops unauthorized DHCP servers from giving malicious information to users. You mark which bridge ports are trusted (a known DHCP server is behind them, and DHCP messages are forwarded) and which are untrusted (usually access ports, where received DHCP server messages are dropped). Option 82 is additional information (the agent circuit ID and the agent remote ID) that a device with DHCP snooping adds, so the DHCP server can identify the device itself and the DHCP clients.
+网桥支持 DHCP snooping 和 DHCP option 82。DHCP snooping 是一项二层安全特性，可阻止未授权的 DHCP 服务器向用户提供恶意信息。需要标记哪些网桥端口是可信的（其后是已知的 DHCP 服务器，DHCP 报文会被转发），哪些是不可信的（通常是接入端口，其上收到的 DHCP 服务器报文会被丢弃）。Option 82 是启用 DHCP snooping 的设备所添加的附加信息（agent circuit ID 和 agent remote ID），使 DHCP 服务器能够识别该设备本身以及 DHCP 客户端。
 
-By default, DHCP snooping applies to all VLANs of the bridge. When [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering) is enabled, the [`dhcp-snooping-vlan-ids`](./cli-reference/interface/bridge.md#dhcp-snooping-vlan-ids) property limits it to the listed VLAN IDs. DHCP messages in other VLANs are forwarded without snooping, including DHCP server messages received on untrusted ports.
+默认情况下，DHCP snooping 应用于网桥的所有 VLAN。启用 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering) 后，[`dhcp-snooping-vlan-ids`](./cli-reference/interface/bridge.md#dhcp-snooping-vlan-ids) 属性会将其限制为所列出的 VLAN ID。其他 VLAN 中的 DHCP 报文将在不进行 snooping 的情况下转发，包括在不可信端口上收到的 DHCP 服务器报文。
 
 ![DHCP snooping: SW1 and SW2 add option 82 and forward the DHCP Offer from the server on trusted ports, SW2 drops the Offer of a rogue DHCP server on untrusted ether3](/img/1e3b5abc626baf0c.webp)
 
-In this example, SW1 and SW2 are switches with DHCP snooping and option 82. Both carry the client traffic in VLAN 10.
+在此示例中，SW1 和 SW2 是启用了 DHCP snooping 和 option 82 的交换机。两者都在 VLAN 10 中承载客户端流量。
 
-Create a bridge with VLAN filtering and add the interfaces.
+创建启用 VLAN filtering 的网桥，并添加接口。
 
 在 SW1 上：
 
@@ -1311,9 +1311,9 @@ add bridge=bridge tagged=ether2 vlan-ids=10
 
 在 SW2 上：
 
-- ether1 is the trusted tagged uplink from SW1.
-- ether2 is the trusted tagged port to the DHCP server.
-- ether3 is an untagged access port with an unauthorized (rogue) DHCP server. Leave it untrusted.
+- ether1 是来自 SW1 的可信带标签上行链路。
+- ether2 是通往 DHCP Server 的可信带标签端口。
+- ether3 是未带标签的接入端口，连接着未授权的（恶意）DHCP Server。将其保持为不可信。
 
 ```ros
 /interface/bridge
@@ -1327,10 +1327,10 @@ add bridge=bridge tagged=ether1,ether2 vlan-ids=10
 ```
 
 :::info
-The [`dhcp-snooping-option82-policy`](./cli-reference/interface/bridge.md#dhcp-snooping-option82-policy) setting decides what happens to DHCP messages that already contain option 82. On untrusted ports, the default `drop` policy discards them, `keep` forwards them with the original option, and `replace` overwrites the option with the values of `dhcp-agent-circuit-id` and `dhcp-agent-remote-id`. Messages received on trusted ports are always forwarded unchanged.
+[`dhcp-snooping-option82-policy`](./cli-reference/interface/bridge.md#dhcp-snooping-option82-policy) 设置决定如何处理已包含 option 82 的 DHCP 消息。在不可信端口上，默认的 `drop` 策略会丢弃这些消息，`keep` 会保留原始 option 并转发，`replace` 则会用 `dhcp-agent-circuit-id` 和 `dhcp-agent-remote-id` 的值覆盖该 option。在可信端口上收到的消息始终原样转发。
 :::
 
-Then enable DHCP snooping. By default it applies to all VLANs, and in this example `dhcp-snooping-vlan-ids` limits it to VLAN 10. The option 82 values in [`dhcp-agent-circuit-id`](./cli-reference/interface/bridge.md#dhcp-agent-circuit-id) and [`dhcp-agent-remote-id`](./cli-reference/interface/bridge.md#dhcp-agent-remote-id) can use the variables `BRIDGEMAC`, `HOSTNAME`, `INTERFACE` and `VID`. If your DHCP server does not support option 82, you can leave these two settings out. Use this command on SW1 and SW2:
+然后启用 DHCP snooping。默认情况下，它应用于所有 VLAN；在本示例中，`dhcp-snooping-vlan-ids` 将其限制为 VLAN 10。[`dhcp-agent-circuit-id`](./cli-reference/interface/bridge.md#dhcp-agent-circuit-id) 和 [`dhcp-agent-remote-id`](./cli-reference/interface/bridge.md#dhcp-agent-remote-id) 中的 option 82 值可以使用变量 `BRIDGEMAC`、`HOSTNAME`、`INTERFACE` 和 `VID`。如果 DHCP 服务器不支持 option 82，可以不配置这两项设置。在 SW1 和 SW2 上执行以下命令：
 
 ```ros
 /interface/bridge
@@ -1340,33 +1340,33 @@ set [find where name="bridge"] dhcp-snooping=yes \
     dhcp-agent-remote-id="ip: 192.168.88.1, identity: \$(HOSTNAME), mac: \$(BRIDGEMAC)"
 ```
 
-Both devices now inspect the DHCP messages received on bridge ports. SW1 adds and removes DHCP option 82. SW2 keeps the discovery messages away from rogue DHCP servers and drops the malicious DHCP server messages from ether3.
+现在两台设备都会检查在网桥端口上收到的 DHCP 报文。SW1 添加并移除 DHCP option 82。SW2 阻止发现报文到达非法 DHCP 服务器，并丢弃来自 ether3 的恶意 DHCP 服务器报文。
 
 :::info
 在 bonding 接口上，DHCP snooping 支持硬件卸载。
 :::
 
-### DHCP snooping binding table
+### DHCP snooping 绑定表 {#dhcp-snooping-binding-table}
 
-The DHCP snooping binding table is a runtime table of the bridge. It stores the DHCP leases that DHCP servers on trusted ports give out. Each entry holds the client MAC address, the assigned IP address, the lease expiration time, the VLAN ID and the port where the client was seen. The bridge uses this table for security. When a frame arrives on an untrusted port, the bridge checks that its source MAC and IP address pair matches a stored binding before forwarding the packet. This blocks traffic from rogue DHCP servers and spoofed hosts, prevents address theft, and is the base for IP Source Guard and ARP inspection.
+DHCP snooping 绑定表是网桥的运行时表。它存储可信端口上的 DHCP 服务器所分配的 DHCP 租约。每个条目包含客户端 MAC 地址、分配的 IP 地址、租约到期时间、VLAN ID 以及发现该客户端的端口。网桥将该表用于安全目的。当帧到达非可信端口时，网桥会先检查其源 MAC 与 IP 地址对是否与已存储的绑定匹配，然后再转发数据包。这可阻止来自非法 DHCP 服务器和伪造主机的流量，防止地址盗用，并且是 IP Source Guard 和 ARP inspection 的基础。
 
-The DHCPv4 snooping binding table is built into the `/interface/bridge/host` table, and the bridge takes the DHCP information from the DHCP messages that pass it. The bridge keeps the binding table only when `arp-inspection` or `ip-source-guard` is enabled. With `dhcp-snooping` alone, the bridge still drops DHCP server messages received on untrusted ports, but it creates no `dhcpv4-*` entries.
+DHCPv4 snooping 绑定表内置于 `/interface/bridge/host` 表中，网桥从经过它的 DHCP 消息中获取 DHCP 信息。仅当启用 `arp-inspection` 或 `ip-source-guard` 时，网桥才会保留绑定表。仅启用 `dhcp-snooping` 时，网桥仍会丢弃从非信任端口收到的 DHCP 服务器消息，但不会创建任何 `dhcpv4-*` 条目。
 
 :::danger
-The bridge clears the DHCP snooping binding table whenever the bridge interface configuration changes, including when you enable `arp-inspection` or `ip-source-guard`. IPv4 and ARP traffic on untrusted ports is then interrupted until the clients get or renew their DHCP leases. To fill the binding table faster, disable and enable the untrusted Ethernet interfaces, or reboot the switch.
+只要网桥接口配置发生变化（包括启用 `arp-inspection` 或 `ip-source-guard`），网桥就会清空 DHCP snooping 绑定表。此时，非信任端口上的 IPv4 和 ARP 流量会中断，直到客户端获取或续订 DHCP 租约。要更快地填充绑定表，可禁用再启用非信任的以太网接口，或重启交换机。
 :::
 
-The [`dhcpv4-status`](./cli-reference/interface/bridge/host.md#dhcpv4-status) column shows the state of the DHCP client: `searching`, `requesting`, `bound`, `renewing`, `rebinding`, `expired` or `relay-agent`. The `relay-agent` state appears only when a DHCP request comes from a DHCP client behind a relay agent.
+[`dhcpv4-status`](./cli-reference/interface/bridge/host.md#dhcpv4-status) 列显示 DHCP 客户端的状态：`searching`、`requesting`、`bound`、`renewing`、`rebinding`、`expired` 或 `relay-agent`。仅当 DHCP 请求来自中继代理后方的 DHCP 客户端时，才会出现 `relay-agent` 状态。
 
-The `dhcpv4-ip` column shows the IP address the DHCP server assigned, and `dhcpv4-server-id` shows the server ID. `dhcpv4-expires-after` shows the time left until the current lease from the DHCP server ends.
+`dhcpv4-ip` 列显示 DHCP 服务器分配的 IP 地址，`dhcpv4-server-id` 显示服务器 ID。`dhcpv4-expires-after` 显示当前 DHCP 服务器租约到期前的剩余时间。
 
-With VLAN filtering enabled on the bridge, a host is identified by the pair of its MAC address and VLAN ID, not by its MAC address alone.
+在网桥上启用 VLAN filtering 后，主机的标识依据是其 MAC 地址和 VLAN ID 的组合，而非仅凭 MAC 地址。
 
-The active DHCP binding table entries in WinBox:
+WinBox 中的活动 DHCP 绑定表条目：
 
 ![FDB with DHCP binding table in Winbox](/img/a51a51d564206202.png)
 
-The same entries in the console:
+控制台中的相同条目：
 
 ```ros
 [admin@MikroTik] > /interface/bridge/host/print where dhcpv4-status
@@ -1376,18 +1376,18 @@ Columns: MAC-ADDRESS, ON-INTERFACE, BRIDGE, DHCPV4-IP, DHCPV4-SERVER-ID, DHCPV4-
 0 D 92:30:51:D4:54:EC  ether2        bridge1  192.168.99.110  192.168.99.3      bound          9m35s
 ```
 
-### ARP inspection and IP Source Guard
+### ARP 检测和 IP Source Guard {#arp-inspection-and-ip-source-guard}
 
-ARP inspection and IP Source Guard are Layer 2 security features that use the DHCP snooping binding table against address spoofing. ARP inspection checks ARP packets against the binding table and drops the ones that do not match. IP Source Guard checks the source IP address of IPv4 packets and drops the ones without a binding entry for the ingress port. On trusted ports, all ARP packets and IP traffic are forwarded without checks.
+ARP inspection 和 IP Source Guard 是二层安全功能，借助 DHCP snooping 绑定表防范地址欺骗。ARP inspection 依据绑定表检查 ARP 数据包，并丢弃不匹配的数据包。IP Source Guard 检查 IPv4 数据包的源 IP 地址，并丢弃入接口上没有绑定条目的数据包。在信任端口上，所有 ARP 数据包和 IP 流量均直接转发，不做检查。
 
-First, enable DHCP snooping on the bridge and mark the port to your DHCP server as trusted:
+首先，在网桥上启用 DHCP snooping，并将连接 DHCP 服务器的端口标记为信任：
 
 ```ros
 /interface/bridge/set [find name="bridge1"] dhcp-snooping=yes
 /interface/bridge/port/set [find interface=ether1] trusted=yes
 ```
 
-Enable ARP inspection and mark the trusted ARP ports:
+启用 ARP inspection，并标记信任的 ARP 端口：
 
 ```ros
 /interface/bridge/set [find name="bridge1"] arp-inspection=yes
@@ -1400,23 +1400,23 @@ Enable ARP inspection and mark the trusted ARP ports:
 /interface/bridge/set [find name="bridge1"] ip-source-guard=yes
 ```
 
-To exempt a single access port from IP Source Guard and still reject DHCP server messages received on it, set [`trusted-ipsg`](./cli-reference/interface/bridge/port.md#trusted-ipsg) instead of `trusted`. ARP inspection still applies to the port unless `trusted-arp` is set too:
+如需让单个接入端口不受 IP Source Guard 限制，同时仍拒绝在该端口上收到的 DHCP 服务器报文，请设置 [`trusted-ipsg`](./cli-reference/interface/bridge/port.md#trusted-ipsg) 而非 `trusted`。除非同时设置 `trusted-arp`，否则 ARP inspection 仍适用于该端口：
 
 ```ros
 /interface/bridge/port/set [find interface=ether5] trusted-ipsg=yes
 ```
 
 :::warning
-IP Source Guard blocks the RouterOS MAC access features on untrusted ports. When you enable it, MAC Telnet, MAC WinBox and MAC ping through the bridge stop working, because their packets carry the source address `0.0.0.0` and do not match a DHCP snooping binding entry.
+IP Source Guard 会阻止非信任端口上的 RouterOS MAC 访问功能。启用后，通过网桥的 MAC Telnet、MAC WinBox 和 MAC ping 将停止工作，因为这些功能的数据包携带源地址 `0.0.0.0`，与 DHCP snooping 绑定条目不匹配。
 :::
 
-Print the bridge host table to check that the bridge learns the DHCP bindings:
+打印网桥主机表，检查网桥是否学习到 DHCP 绑定：
 
 ```ros
 /interface/bridge/host/print where dhcpv4-status
 ```
 
-On Marvell Prestera switch chips, the bridge applies these features with switch rules. Check the dynamic rules in `/interface/ethernet/switch/rule`:
+在 Marvell Prestera 交换芯片上，网桥通过交换规则应用这些功能。请在 `/interface/ethernet/switch/rule` 中检查动态规则：
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/switch/rule/print
@@ -1437,7 +1437,7 @@ Flags: D - DYNAMIC
     switch=switch1 ports=ether2,ether3,ether4 mac-protocol=ip copy-to-cpu=no redirect-to-cpu=no mirror=no new-dst-ports=""
 ```
 
-The bridge logs the dropped packets with the `bridge` and `warning` topics:
+网桥使用 `bridge` 和 `warning` 主题记录被丢弃的数据包：
 
 ```ros
 [admin@MikroTik] > /log/print where message~"dropped"
@@ -1448,18 +1448,18 @@ The bridge logs the dropped packets with the `bridge` and `warning` topics:
 
 ## DHCPv6 snooping / DHCPv6 Shield
 
-DHCPv6 snooping is a Layer 2 security feature that stops unauthorized DHCPv6 servers from giving malicious information to users. You mark which bridge ports are trusted (the known DHCPv6 server is behind them, and DHCPv6 messages are forwarded) and which are untrusted (usually access ports, where received DHCPv6 server messages are dropped). Dropping server messages on untrusted ports implements DHCPv6-Shield. Enable it with the bridge [`dhcpv6-snooping`](./cli-reference/interface/bridge.md#dhcpv6-snooping) setting and mark trusted ports with [`trusted-dhcpv6`](./cli-reference/interface/bridge/port.md#trusted-dhcpv6).
+DHCPv6 snooping 是一种二层安全功能，用于阻止未经授权的 DHCPv6 服务器向用户提供恶意信息。可以标记受信任的网桥端口（已知 DHCPv6 服务器位于这些端口之后，DHCPv6 报文会被转发）和不受信任的端口（通常为接入端口，在这些端口上收到的 DHCPv6 服务器报文会被丢弃）。在不受信任的端口上丢弃服务器报文即可实现 DHCPv6-Shield。通过网桥的 [`dhcpv6-snooping`](./cli-reference/interface/bridge.md#dhcpv6-snooping) 设置启用该功能，并使用 [`trusted-dhcpv6`](./cli-reference/interface/bridge/port.md#trusted-dhcpv6) 标记受信任端口。
 
-DHCPv6 option 18 (Interface-Id) and option 37 (Remote-Id) are additional information that a device with DHCPv6 snooping adds, so the DHCPv6 server can identify the device itself and the DHCPv6 clients. Set them with [`dhcpv6-agent-circuit-id`](./cli-reference/interface/bridge.md#dhcpv6-agent-circuit-id) and [`dhcpv6-agent-remote-id`](./cli-reference/interface/bridge.md#dhcpv6-agent-remote-id).
+DHCPv6 选项 18（Interface-Id）和选项 37（Remote-Id）是启用 DHCPv6 snooping 的设备所添加的附加信息，使 DHCPv6 服务器能够识别设备本身和 DHCPv6 客户端。使用 [`dhcpv6-agent-circuit-id`](./cli-reference/interface/bridge.md#dhcpv6-agent-circuit-id) 和 [`dhcpv6-agent-remote-id`](./cli-reference/interface/bridge.md#dhcpv6-agent-remote-id) 进行设置。
 
-These options give IPv6 a more granular and flexible DHCPv6 relay agent process. They serve the same purpose as option 82 in IPv4: option 18 is the circuit ID (the port and VLAN of the client), and option 37 is the remote ID (the relay agent or switch itself).
+这些选项为 IPv6 提供了更细粒度、更灵活的 DHCPv6 中继代理处理机制。它们与 IPv4 中的选项 82 作用相同：选项 18 是电路 ID（客户端的端口和 VLAN），选项 37 是远程 ID（中继代理或交换机本身）。
 
-- Option 18: Identifies the interface (port) on which the message of the client was received. The server then knows where the request came from and can apply the correct policy.
-- Option 37: Identifies the relay agent (the switch or router) itself. It contains a unique identifier, such as a DHCP Unique Identifier (DUID), and tells the server which device in the network is talking to it.
+- 选项 18：标识接收到客户端报文的接口（端口）。服务器由此可知请求来自何处，从而应用正确的策略。
+- 选项 37：标识中继代理（交换机或路由器）本身。它包含唯一标识符，例如 DHCP 唯一标识符（DUID），用于告知服务器网络中的哪台设备正在与其通信。
 
 ## RA Guard
 
-RA guard discards IPv6 packets with router advertisement (RA) messages that arrive on bridge ports you have not marked as trusted. It protects the network from rogue RA attacks and from accidental misconfiguration. With RA guard enabled ([`ra-guard`](./cli-reference/interface/bridge.md#ra-guard)), each bridge port is either trusted or untrusted for RAs ([`trusted-ra`](./cli-reference/interface/bridge/port.md#trusted-ra)). By default, all bridge ports are untrusted.
+RA guard 会丢弃从尚未标记为信任的网桥端口到达的、携带路由器通告（RA）消息的 IPv6 数据包。它可保护网络免受恶意 RA 攻击和意外错误配置的影响。启用 RA guard（[`ra-guard`](./cli-reference/interface/bridge.md#ra-guard)）后，每个网桥端口对 RA 而言要么是信任的，要么是不信任的（[`trusted-ra`](./cli-reference/interface/bridge/port.md#trusted-ra)）。默认情况下，所有网桥端口均为不信任状态。
 
 在此示例中，网关路由器连接到接入交换机的 ether1，主机连接到 ether2-ether4。仅 ether1 受信任。如果 ether4 上的恶意路由器或攻击者发送 RA，交换机会丢弃这些 RA，主机则仍将网关路由器作为其 IPv6 网关：
 
@@ -1482,67 +1482,67 @@ graph TB
 /interface/bridge/port/add bridge=bridge1 interface=ether4
 ```
 
-### Why RA guard is needed
+### 为什么需要 RA guard {#why-ra-guard-is-needed}
 
-In IPv6, devices configure themselves with ICMPv6 messages.
+在 IPv6 中，设备通过 ICMPv6 消息进行自我配置。
 
-Routers send Router Advertisements (ICMPv6 type 134) to tell the hosts: "I am the gateway, and this is your network prefix."
+路由器发送路由器通告（ICMPv6 类型 134），告知主机：“我是网关，这是你的网络前缀。”
 
-If someone connects a consumer router (such as a home Wi-Fi router) to an access port by accident, or an attacker starts a rogue RA tool there, that device starts to send RAs.
+如果某人误将消费级路由器（例如家用 Wi-Fi 路由器）连接到接入端口，或者攻击者在某个端口上启动恶意的 RA 工具，该设备就会开始发送 RA。
 
-The other hosts on the network then configure their IPv6 addresses from the rogue device and use it as their default gateway. The result is a man-in-the-middle attack or a complete denial of service.
+网络中的其他主机会根据该恶意设备配置自己的 IPv6 地址，并将其用作默认网关。结果便是中间人攻击或完全的服务拒绝。
 
-### Trusted and untrusted ports
+### 受信任端口和不受信任端口 {#trusted-and-untrusted-ports}
 
-RA guard works on the same principle as DHCP snooping in IPv4. It creates a security boundary in the Layer 2 switch network by putting each switch port into one of two roles:
+RA guard 的工作原理与 IPv4 中的 DHCP snooping 相同。它在二层交换网络中建立安全边界：将每个交换机端口归入以下两种角色之一：
 
-- Trusted ports: Connect to legitimate, authorized IPv6 routers. These ports can send RA packets.
-- Untrusted ports: Connect to end hosts. RA packets from these ports are blocked.
+- 受信任端口：连接到合法、已授权的 IPv6 路由器。这些端口可以发送 RA 数据包。
+- 不受信任端口：连接到终端主机。来自这些端口的 RA 数据包会被阻止。
 
 ### 数据包解析过程 {#packet-parsing-process}
 
-On ports that are not RA trusted, the RA guard parser walks the IPv6 extension header chain until it reaches a header that is not an extension header. These rules decide what happens to the packet:
+在未启用 RA 信任的端口上，RA guard 解析器会遍历 IPv6 扩展首部链，直到遇到不是扩展首部的首部。以下规则决定数据包的处理结果：
 
-- Transport layer header: When the parser finds a valid transport layer header, such as TCP, UDP, ESP, RSVP or an encapsulated IPv4 or IPv6 header, parsing stops and the packet is forwarded (subject to the usual bridge checks).
-- Drop conditions: The packet is discarded when any of these is true:
-  1. It contains no transport layer header.
-  2. The last extension header in the chain does not have NO\_NEXT\_HEADER (59) in its Next Header field.
-  3. It is an ICMPv6 message of type 134.
-- Fragments: These rules apply only to the first fragment of a fragmented IPv6 packet. The bridge forwards the later fragments whatever they contain, because they do not carry the protocol headers needed to identify an RA.
+- 传输层首部：当解析器发现有效的传输层首部（例如 TCP、UDP、ESP、RSVP，或封装的 IPv4 或 IPv6 首部）时，解析停止，数据包被转发（受常规网桥检查约束）。
+- 丢弃条件：满足以下任一条件时，数据包被丢弃：
+  1. 不包含传输层首部。
+  2. 链中最后一个扩展首部的 Next Header 字段不是 NO\_NEXT\_HEADER (59)。
+  3. 是类型为 134 的 ICMPv6 消息。
+- 分片：这些规则仅适用于分片的 IPv6 数据包的第一个分片。后续分片无论包含什么内容都会被网桥转发，因为它们不携带识别 RA 所需的协议首部。
 
-## Bridge firewall
+## 网桥防火墙 {#bridge-firewall}
 
-The bridge firewall filters packets and so manages the data flow to, from and through the bridge.
+网桥防火墙对数据包进行过滤，从而管理进入、离开和经过网桥的数据流。
 
-The [packet flow diagram](./firewall-and-quality-of-service/packet-flow-in-routeros.md) shows how the router processes packets. Traffic between bridge ports passes only the bridge firewall, not the IP/IPv6 firewall. To filter it with `/ip/firewall/filter` rules too, set `use-ip-firewall=yes` in `/interface/bridge/settings` (see Bridge settings). Packets that the switch chip forwards in hardware never reach the CPU, so neither firewall sees them (see Bridge hardware offloading).
+[数据包流向图](./firewall-and-quality-of-service/packet-flow-in-routeros.md)展示了路由器处理数据包的过程。网桥端口之间的流量只经过网桥防火墙，不经过 IP/IPv6 防火墙。如需同时用 `/ip/firewall/filter` 规则过滤这些流量，请在 `/interface/bridge/settings` 中设置 `use-ip-firewall=yes`（参阅“网桥设置”）。由交换芯片在硬件层面转发的数据包永远不会到达 CPU，因此两个防火墙都无法看到它们（参阅“网桥硬件卸载”）。
 
-The bridge firewall has two tables:
+网桥防火墙有两个表：
 
-- **filter**: The bridge packet filter, with three built-in chains:
-  - **input**: Filters packets destined to the bridge, including packets that are routed, because they are also addressed to the bridge MAC address.
-  - **output**: Filters packets that come from the bridge, including packets that were routed.
-  - **forward**: Filters packets bridged between ports of the same bridge. This chain does not apply to packets routed through the router.
-- **nat**: Bridge network address translation changes the source or destination MAC address of packets that pass the bridge. It has two built-in chains:
-  - **srcnat**: Hides a host or a network behind a different MAC address. This chain applies to packets that leave the router through a bridged interface.
-  - **dstnat**: Redirects packets to other destinations.
+- **filter**：网桥数据包过滤器，包含三个内置链：
+  - **input**：过滤发往网桥的数据包，包括被路由的数据包，因为它们同样以网桥的 MAC 地址为目的地址。
+  - **output**：过滤来自网桥的数据包，包括被路由的数据包。
+  - **forward**：过滤在同一网桥各端口之间桥接的数据包。该链不适用于经路由器路由的数据包。
+- **nat**：网桥网络地址转换会更改经过网桥的数据包的源 MAC 地址或目的 MAC 地址。它包含两个内置链：
+  - **srcnat**：将主机或网络隐藏在不同的 MAC 地址之后。该链适用于经桥接接口离开路由器的数据包。
+  - **dstnat**：将数据包重定向到其他目的地。
 
-The bridge firewall (filter and NAT) can set packet marks. These are the same packet marks as in `/ip/firewall/mangle`, so packet marks set by the bridge firewall work in the IP firewall, and the other way round.
+网桥防火墙（filter 和 NAT）可以设置数据包标记。这些标记与 `/ip/firewall/mangle` 中的标记相同，因此网桥防火墙设置的数据包标记可在 IP 防火墙中使用，反之亦然。
 
-Some matchers are valid only for certain packets:
+部分匹配器仅对特定数据包有效：
 
-- STP matchers are valid only when the destination MAC address is `01:80:C2:00:00:00/FF:FF:FF:FF:FF:FF` (the bridge group address) and STP is enabled.
-- ARP matchers are valid only when `mac-protocol` is `arp` or `rarp`.
-- VLAN matchers are valid only for the `0x8100` and `0x88a8` Ethernet protocols.
-- IP and IPv6 matchers are valid only when `mac-protocol` is `ip` or `ipv6`.
-- 802.3 matchers are checked only when the frame complies with the IEEE 802.2 and IEEE 802.3 standards. They are ignored for other packets.
+- STP 匹配器仅在目标 MAC 地址为 `01:80:C2:00:00:00/FF:FF:FF:FF:FF:FF`（网桥组地址）且启用了 STP 时有效。
+- ARP 匹配器仅在 `mac-protocol` 为 `arp` 或 `rarp` 时有效。
+- VLAN 匹配器仅对 `0x8100` 和 `0x88a8` 以太网协议有效。
+- IP 和 IPv6 匹配器仅在 `mac-protocol` 为 `ip` 或 `ipv6` 时有效。
+- 802.3 匹配器仅在帧符合 IEEE 802.2 和 IEEE 802.3 标准时才会检查，对其他数据包则忽略。
 
-### Bridge packet filter
+### 网桥数据包过滤器 {#bridge-packet-filter}
 
-The [bridge filter](./cli-reference/interface/bridge/filter.md) menu holds the bridge filter rules, their matchers and actions.
+[bridge filter](./cli-reference/interface/bridge/filter.md) 菜单包含网桥过滤规则及其匹配条件和动作。
 
 ### 网桥 NAT {#bridge-nat}
 
-The [bridge NAT](./cli-reference/interface/bridge/nat.md) menu holds the bridge NAT rules, their matchers and actions.
+[bridge NAT](./cli-reference/interface/bridge/nat.md) 菜单包含网桥 NAT 规则及其匹配条件和动作。
 
 ## 另请参阅 {#see-also}
 

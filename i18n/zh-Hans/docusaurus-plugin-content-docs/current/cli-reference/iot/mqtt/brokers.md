@@ -4,7 +4,7 @@ sidebar_position: 1
 title: "brokers"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/brokers
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T02:51:25.099Z"
+translated_at: "2026-12-22T03:26:24.076Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -19,7 +19,7 @@ translation_source: "llm"
 路由器作为客户端连接的 MQTT 代理（服务器）。使用 [`connect`](./connect.md) 建立连接，或由 `auto-connect` 保持连接。已连接的代理无法删除：请先断开连接。示例请参阅 [MQTT](../../../internet-of-things.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="W" typ="遗嘱消息已启用">该代理条目设置了遗嘱（已设置 `will-topic` 和 `will-message`）。</ArgTableRow>
+<ArgTableRow arg="W" typ="遗嘱消息已启用">代理条目包含遗嘱（已设置 `will-topic` 和 `will-message`）。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

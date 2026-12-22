@@ -1,34 +1,24 @@
 {
  "schema": 1,
- "started_at": "2026-12-22T02:51:27.556Z",
- "finished_at": "2026-12-22T03:23:17.441Z",
- "stopped": "budget",
- "limit": "budget-minutes",
+ "started_at": "2026-12-22T03:26:25.865Z",
+ "finished_at": "2026-12-22T03:36:45.811Z",
+ "stopped": "done",
+ "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 10557,
- "translated_blocks": 3716,
- "translated_titles": 1,
+ "translated": 8108,
+ "translated_blocks": 294,
+ "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 3716,
- "tm_reused": 6841,
- "pages": 527,
+ "llm_translated": 294,
+ "tm_reused": 7814,
+ "pages": 363,
  "block_errors": [
   {
-   "file": "docs-7.24/cli-reference/app/settings.md",
-   "reason": "length_ratio",
-   "sample": "Manually specifies the bridge interface that represents the local area network"
-  },
-  {
-   "file": "docs-7.24/cli-reference/task/add.md",
+   "file": "docs-7.25/cli-reference/task/add.md",
    "reason": "length_ratio",
    "sample": "command that should be executed in the background"
-  },
-  {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
   },
   {
    "file": "docs-7.25/cli-reference/app/settings.md",
@@ -36,14 +26,9 @@
    "sample": "Manually specifies the bridge interface that represents the local area network"
   },
   {
-   "file": "docs-7.25/cli-reference/task/add.md",
-   "reason": "length_ratio",
-   "sample": "command that should be executed in the background"
-  },
-  {
-   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
+   "file": "docs/bridging-and-switching.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN Filterin"
   },
   {
    "file": "docs/cli-reference/task/add.md",
@@ -51,14 +36,14 @@
    "sample": "command that should be executed in the background"
   },
   {
-   "file": "docs/cli-reference/ip/traffic-flow/ipfix.md",
-   "reason": "length_ratio",
-   "sample": "Include the destination port number of the flow"
-  },
-  {
    "file": "docs/cli-reference/interface/ethernet/monitor.md",
    "reason": "length_ratio",
    "sample": "Whether data is transmitted in both directions at the same time."
+  },
+  {
+   "file": "docs/cli-reference/system/reset-configuration.md",
+   "reason": "length_ratio",
+   "sample": "Does not apply the default configuration after the reset."
   },
   {
    "file": "docs/cli-reference/interface/ethernet.md",
@@ -74,11 +59,6 @@
    "file": "docs/cli-reference/interface/ethernet.md",
    "reason": "length_ratio",
    "sample": "Total count of transmitted frames that were deferred for an excessive period of "
-  },
-  {
-   "file": "docs/cli-reference/system/reset-configuration.md",
-   "reason": "length_ratio",
-   "sample": "Does not apply the default configuration after the reset."
   }
  ],
  "policy_bilingual": {},
@@ -97,12 +77,12 @@
   "preserved": 0,
   "stale": 23,
   "rechecked": 21,
-  "rebuilt": 0,
-  "blocked": 23,
+  "rebuilt": 1,
+  "blocked": 22,
   "dirty": true,
-  "tmHits": 0,
-  "reusedOverlay": 0,
-  "pendingBlocks": 0,
+  "tmHits": 2,
+  "reusedOverlay": 17,
+  "pendingBlocks": 1,
   "blocked_pages": [
    "versioned_docs/version-7.24/authentication-authorization-accounting/user-manager.md",
    "versioned_docs/version-7.24/getting-started/routeros-licensing/chr/chr-licensing.md",
@@ -124,21 +104,20 @@
    "versioned_docs/version-7.25/wireless/wifi.md",
    "docs/bridging-and-switching/user-guides/basic-vlan-switching.md",
    "docs/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-   "docs/cli-reference/iot/mqtt/brokers.md",
    "docs/internet-of-things/bluetooth.md",
    "hardware/iot-products/tg-lr-setup-guide.md"
   ]
  },
  "pending": {
-  "blocks": 8479,
+  "blocks": 8309,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 362,
-  "units": 8479,
+  "pages": 361,
+  "units": 8309,
   "bySection": {
    "docs": {
-    "blocks": 5282,
+    "blocks": 5112,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -160,7 +139,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching.md",
-    "blocks": 170,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1249,14 +1228,6 @@
     "section": "docs",
     "path": "cli-reference/ip/tftp.md",
     "blocks": 12,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/traffic-flow/ipfix.md",
-    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3090,9 +3061,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 1893501,
-  "completion": 603608,
-  "calls": 1515
+  "prompt": 184761,
+  "completion": 48172,
+  "calls": 142
  },
  "model": "deepseek-v4.1-flash",
  "error": null

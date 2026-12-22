@@ -4,7 +4,7 @@ sidebar_position: 1
 title: "ipfix"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/ipfix
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T02:51:25.099Z"
+translated_at: "2026-12-22T03:26:24.076Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -24,7 +24,7 @@ translation_source: "llm"
 <ArgTableRow arg="packets" typ="bool">包含流中的数据包数量</ArgTableRow>
 <ArgTableRow arg="bytes" typ="bool">包含流的总字节数</ArgTableRow>
 <ArgTableRow arg="src-port" typ="bool">包含流的源端口号。</ArgTableRow>
-<ArgTableRow arg="dst-port" typ="bool">Include the destination port number of the flow</ArgTableRow>
+<ArgTableRow arg="dst-port" typ="bool">包含该流的目的端口号</ArgTableRow>
 <ArgTableRow arg="in-interface" typ="bool">包含接收该流的接口。</ArgTableRow>
 <ArgTableRow arg="out-interface" typ="bool">包含发送该流的出接口</ArgTableRow>
 <ArgTableRow arg="protocol" typ="bool">包含 IP 协议号（TCP、UDP、ICMP……）</ArgTableRow>
