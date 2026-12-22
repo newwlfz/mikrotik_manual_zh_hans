@@ -1,22 +1,22 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261222T073904Z-1261fe",
- "started_at": "2026-12-22T07:39:04.578Z",
- "started_ms": 1797925144578,
+ "run_id": "20261222T100949Z-66c246",
+ "started_at": "2026-12-22T10:09:49.613Z",
+ "started_ms": 1797934189613,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797926944578,
- "deadline": "2026-12-22T08:09:04.578Z",
+ "deadline_ms": 1797935989613,
+ "deadline": "2026-12-22T10:39:49.613Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-22T07:45:10.320Z",
- "stopped_ms": 1797925510320,
- "elapsed_ms": 365742,
- "headroom_ms": 1434258,
+ "finished_at": "2026-12-22T10:17:09.534Z",
+ "stopped_ms": 1797934629534,
+ "elapsed_ms": 439921,
+ "headroom_ms": 1360079,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/interface/bridge/port.md",
+  "file_rel": "cli-reference/interface/ethernet.md",
   "page_index": 360
  },
  "completed": [
@@ -44,9 +44,9 @@
   "docs-7.24/cli-reference/ip/firewall/nat.md",
   "docs-7.24/cli-reference/ipv6/firewall/mangle.md",
   "docs-7.24/cli-reference/ip/firewall/mangle.md",
-  "docs-7.24/cli-reference/app/settings.md",
   "docs-7.24/cli-reference/task/add.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+  "docs-7.24/cli-reference/app/settings.md",
   "docs-7.25/cli-reference/routing/filter/community-ext-list.md",
   "docs-7.25/cli-reference/routing/filter/community-list.md",
   "docs-7.25/cli-reference/routing/ospf/interface.md",
@@ -159,8 +159,8 @@
   "docs-7.25/cli-reference/ipv6/firewall/mangle.md",
   "docs-7.25/cli-reference/ip/firewall/mangle.md",
   "docs-7.25/cli-reference/disk.md",
-  "docs-7.25/cli-reference/app/settings.md",
   "docs-7.25/cli-reference/task/add.md",
+  "docs-7.25/cli-reference/app/settings.md",
   "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs/cli-reference/interface/dot1x/server/state.md",
   "docs/cli-reference/interface/wifi/flat-snoop.md",
@@ -376,10 +376,10 @@
   "docs/cli-reference/interface/ethernet/switch/qos/port.md",
   "docs/cli-reference/system/reset-configuration.md",
   "docs/cli-reference/task/add.md",
-  "docs/cli-reference/interface/ethernet/monitor.md",
-  "docs/cli-reference/interface/ethernet.md",
   "docs/cli-reference/ip/dhcp-server.md",
-  "docs/cli-reference/interface/bridge/port.md"
+  "docs/cli-reference/interface/ethernet/monitor.md",
+  "docs/cli-reference/interface/bridge/port.md",
+  "docs/cli-reference/interface/ethernet.md"
  ],
  "completed_pages": 360,
  "pending": {
@@ -3295,8 +3295,8 @@
  },
  "tm": {
   "baseline_entries": 67675,
-  "shard_files": 1898,
-  "shard_entries": 69856,
+  "shard_files": 1899,
+  "shard_entries": 69859,
   "merged_entries": 67675
  },
  "counts": {
@@ -3308,10 +3308,10 @@
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261222T060827Z-ac6285",
+  "run_id": "20261222T073904Z-1261fe",
   "locale": "zh-Hans",
-  "started_at": "2026-12-22T06:08:27.643Z",
-  "finished_at": "2026-12-22T06:14:31.803Z",
+  "started_at": "2026-12-22T07:39:04.578Z",
+  "finished_at": "2026-12-22T07:45:10.320Z",
   "stopped": "done",
   "limit": null,
   "translated": 7936,

@@ -2,7 +2,7 @@
 title: "settings"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/app/settings
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T03:26:24.076Z"
+translated_at: "2026-12-22T10:09:47.736Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

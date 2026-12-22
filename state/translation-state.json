@@ -156,7 +156,7 @@
     "reason": "cjk-regression",
     "budget": 6098,
     "rebuilt": 5051,
-    "at": "2026-12-22T07:39:27+00:00"
+    "at": "2026-12-22T10:10:16+00:00"
    }
   },
   "versioned_docs/version-7.24/authentication-authorization-accounting/radius.md": {
@@ -797,8 +797,8 @@
    "source_blocks": "095d20fb2b02d53613ec1ecf58b9c97ff633b0810c3598ad1c129224f6db1f14426435c9adf9a9e955adc22992163bb7baa0b935ef7c98e12e91196205a0e19d9a8e504ea66b87d9a3b4ab117cf7eec3baa0b935",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "f6a26565bbab2a2d6c0a45e34f7beb1c8f48f33fe9325fe4265287a49827d160",
-   "mdx_checked_sha256": "f6a26565bbab2a2d6c0a45e34f7beb1c8f48f33fe9325fe4265287a49827d160",
+   "overlay_sha256": "3b37f88eaaac4161b60cbfe59bbdf6f0bd848ded410e265685c09d16be9377af",
+   "mdx_checked_sha256": "3b37f88eaaac4161b60cbfe59bbdf6f0bd848ded410e265685c09d16be9377af",
    "rules_version": "db03b183177d0c4a",
    "refreshed_at": "2026-12-22T01:43:47+00:00",
    "refresh": {
@@ -19534,8 +19534,8 @@
    "source_blocks": "095d20fb4e17d35113ec1ecf0d565b2dbad3617afae4197f35e9af433ab698d91c5a122bf4bfd9335a82634723b9c4d7baa0b935",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "7072c9448764e6dbf37887c9b7014d32b0abb3ad66e40f62f7f6c9f469d728f9",
-   "mdx_checked_sha256": "7072c9448764e6dbf37887c9b7014d32b0abb3ad66e40f62f7f6c9f469d728f9",
+   "overlay_sha256": "8ff02ce2010b26f5700992b5649aea4d12a4f5dbc9c9041f0ae736dd474d1c64",
+   "mdx_checked_sha256": "8ff02ce2010b26f5700992b5649aea4d12a4f5dbc9c9041f0ae736dd474d1c64",
    "fence_checked_sha256": "0374aa270030d334fd0ec5f9a4fadcff1d1a8d7e5e5ee73b8a1470f951253ec3",
    "rules_version": "db03b183177d0c4a",
    "refreshed_at": "2026-12-22T01:43:49+00:00",
@@ -23476,8 +23476,8 @@
    "source_blocks": "4977e5e726514b24a34683bf390f4fc0c5a7efcf834891fb5c0de8baea414e07e655076f93a6326b118bca4d32c7dca3be89bc9f20ea154b7fcf5ddb2c7fc54ed95b9750bba9521cb17f221441fe8599769b28c6d316fbf06ea8bdb568c313376ad865801471ed97d8093dce132630bf04d9afcf1f87eb97310586f58c7642510698af6988eaa40265eefe780e18f370fdd4464f51d08bf4",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "487df2f4f87052fe997a78330359ea61e257d9f6347370ec2acfa5304ae73696",
-   "mdx_checked_sha256": "487df2f4f87052fe997a78330359ea61e257d9f6347370ec2acfa5304ae73696",
+   "overlay_sha256": "70ae1662971a8b44f3c9e711dafd3ac10d2a0052b1134a67946b3b381c4dc6c8",
+   "mdx_checked_sha256": "70ae1662971a8b44f3c9e711dafd3ac10d2a0052b1134a67946b3b381c4dc6c8",
    "rules_version": "db03b183177d0c4a",
    "refreshed_at": "2026-12-22T01:43:50+00:00",
    "refresh": {
@@ -23782,7 +23782,7 @@
     "reason": "cjk-regression",
     "budget": 3513,
     "rebuilt": 3042,
-    "at": "2026-12-22T07:39:27+00:00"
+    "at": "2026-12-22T10:10:16+00:00"
    }
   },
   "versioned_docs/version-7.24/getting-started/routeros-licensing/chr.md": {
@@ -24704,7 +24704,7 @@
     "reason": "cjk-regression",
     "budget": 3667,
     "rebuilt": 2490,
-    "at": "2026-12-22T07:39:27+00:00"
+    "at": "2026-12-22T10:10:16+00:00"
    }
   },
   "versioned_docs/version-7.24/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md": {
@@ -25236,7 +25236,7 @@
     "reason": "cjk-regression",
     "budget": 2402,
     "rebuilt": 2254,
-    "at": "2026-12-22T07:39:27+00:00"
+    "at": "2026-12-22T10:10:16+00:00"
    }
   },
   "versioned_docs/version-7.24/management-tools/webfig.md": {
@@ -26780,7 +26780,7 @@
     "reason": "cjk-regression",
     "budget": 3713,
     "rebuilt": 3168,
-    "at": "2026-12-22T07:39:27+00:00"
+    "at": "2026-12-22T10:10:16+00:00"
    }
   },
   "versioned_docs/version-7.24/user-guides/routing-and-networking-protocols/routing-decision.md": {
@@ -27355,7 +27355,7 @@
     "reason": "cjk-regression",
     "budget": 14469,
     "rebuilt": 13145,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:17+00:00"
    }
   },
   "versioned_docs/version-7.24/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac.md": {
@@ -27668,7 +27668,7 @@
     "reason": "cjk-regression",
     "budget": 9035,
     "rebuilt": 7372,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:17+00:00"
    }
   },
   "versioned_docs/version-7.24/wireless/abgn/capsman/capsman-with-vlans.md": {
@@ -27705,7 +27705,7 @@
     "reason": "cjk-regression",
     "budget": 5090,
     "rebuilt": 3322,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:17+00:00"
    }
   },
   "versioned_docs/version-7.24/wireless/abgn/hwmpplus-mesh.md": {
@@ -27819,7 +27819,7 @@
     "reason": "cjk-regression",
     "budget": 19174,
     "rebuilt": 13400,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:17+00:00"
    }
   },
   "versioned_docs/version-7.24/wireless/abgn/wireless-troubleshooting.md": {
@@ -28193,7 +28193,7 @@
     "reason": "cjk-regression",
     "budget": 14298,
     "rebuilt": 13184,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:17+00:00"
    }
   },
   "versioned_docs/version-7.24/wireless.md": {
@@ -28350,7 +28350,7 @@
     "reason": "cjk-regression",
     "budget": 6080,
     "rebuilt": 5071,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:17+00:00"
    }
   },
   "versioned_docs/version-7.25/authentication-authorization-accounting/user.md": {
@@ -28973,8 +28973,8 @@
    "source_blocks": "095d20fb2b02d53613ec1ecf58b9c97ff633b0810c3598ad1c129224f6db1f14426435c9adf9a9e955adc22992163bb7baa0b935ef7c98e12e91196205a0e19d9a8e504ea66b87d9a3b4ab117cf7eec3baa0b935",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "79e75723c9ea66d443665f114137751bc26e59b9033d0d2a41f810e88e6fac71",
-   "mdx_checked_sha256": "79e75723c9ea66d443665f114137751bc26e59b9033d0d2a41f810e88e6fac71",
+   "overlay_sha256": "22b99cad93ff86fcd495aef25070f41587cc89d0f1b1006ba64c587f8b0398ff",
+   "mdx_checked_sha256": "22b99cad93ff86fcd495aef25070f41587cc89d0f1b1006ba64c587f8b0398ff",
    "rules_version": "db03b183177d0c4a",
    "refreshed_at": "2026-12-22T01:43:54+00:00",
    "refresh": {
@@ -47699,8 +47699,8 @@
    "source_blocks": "095d20fb4e17d35113ec1ecf0d565b2dbad3617afae4197f35e9af433ab698d91c5a122bf4bfd9335a82634723b9c4d7baa0b935",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "88f991760771d74b1f2f7ac4da6ee4df3ae7326d013a84ce2b22246207640fda",
-   "mdx_checked_sha256": "88f991760771d74b1f2f7ac4da6ee4df3ae7326d013a84ce2b22246207640fda",
+   "overlay_sha256": "d71f7c287f6b9c4bf8d5706a7904418f937f21d7c051b79a6256c2c608af12a9",
+   "mdx_checked_sha256": "d71f7c287f6b9c4bf8d5706a7904418f937f21d7c051b79a6256c2c608af12a9",
    "fence_checked_sha256": "edee6045589b454e5272a9bf70342055c4b7d6856d375bea059e22910fd46e8b",
    "rules_version": "db03b183177d0c4a",
    "refreshed_at": "2026-12-22T01:43:56+00:00",
@@ -51645,8 +51645,8 @@
    "source_blocks": "4977e5e726514b24a34683bf390f4fc0c5a7efcf834891fb5c0de8baea414e07e655076f93a6326b118bca4d32c7dca3be89bc9f20ea154b7fcf5ddb2c7fc54ed95b9750bba9521cb17f221441fe8599769b28c6d316fbf06ea8bdb568c313376ad865801471ed97d8093dce132630bf04d9afcf1f87eb97310586f58c7642510698af6988eaa40265eefe780e18f370fdd4464f51d08bf4",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "08e9627e1c823e1133588d5dc1b74a3b4e409875b77be776c228c53be732ec11",
-   "mdx_checked_sha256": "08e9627e1c823e1133588d5dc1b74a3b4e409875b77be776c228c53be732ec11",
+   "overlay_sha256": "3ba524283c592ce1516ff5d1e054624c6e3a9d9bd7dcd6e0be590a77cd778b8a",
+   "mdx_checked_sha256": "3ba524283c592ce1516ff5d1e054624c6e3a9d9bd7dcd6e0be590a77cd778b8a",
    "rules_version": "db03b183177d0c4a",
    "refreshed_at": "2026-12-22T01:43:58+00:00",
    "refresh": {
@@ -51931,7 +51931,7 @@
     "reason": "cjk-regression",
     "budget": 3531,
     "rebuilt": 3085,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:17+00:00"
    }
   },
   "versioned_docs/version-7.25/getting-started/routeros-licensing/chr.md": {
@@ -52854,7 +52854,7 @@
     "reason": "cjk-regression",
     "budget": 3663,
     "rebuilt": 2490,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:17+00:00"
    }
   },
   "versioned_docs/version-7.25/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md": {
@@ -55071,7 +55071,7 @@
     "reason": "cjk-regression",
     "budget": 3695,
     "rebuilt": 3168,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:17+00:00"
    }
   },
   "versioned_docs/version-7.25/user-guides/routing-and-networking-protocols/routing-decision.md": {
@@ -55982,7 +55982,7 @@
     "reason": "cjk-regression",
     "budget": 9021,
     "rebuilt": 7372,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:17+00:00"
    }
   },
   "versioned_docs/version-7.25/wireless/abgn/capsman/capsman-with-vlans.md": {
@@ -56019,7 +56019,7 @@
     "reason": "cjk-regression",
     "budget": 5090,
     "rebuilt": 3322,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:17+00:00"
    }
   },
   "versioned_docs/version-7.25/wireless/abgn/hwmpplus-mesh.md": {
@@ -56133,7 +56133,7 @@
     "reason": "cjk-regression",
     "budget": 18675,
     "rebuilt": 13549,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:18+00:00"
    }
   },
   "versioned_docs/version-7.25/wireless/abgn/wireless-troubleshooting.md": {
@@ -56508,7 +56508,7 @@
     "reason": "cjk-regression",
     "budget": 14372,
     "rebuilt": 13258,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:18+00:00"
    }
   },
   "versioned_docs/version-7.25/wireless.md": {
@@ -56964,7 +56964,7 @@
     "reason": "cjk-regression",
     "budget": 107,
     "rebuilt": 96,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:18+00:00"
    }
   },
   "docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md": {
@@ -57147,7 +57147,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 12,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:18+00:00"
    }
   },
   "docs/bridging-and-switching/user-guides/wireless-vlan-trunk.md": {
@@ -76163,8 +76163,8 @@
    "source_blocks": "095d20fb21dea9222228013313ec1ecf9b818122adc1a60a441692201cf2394a6510f95e9ac49e7da580bdc339a2b8628470574bbaa0b935",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "ef622b35743c466cdf6c7d2e1745d12ae2cd92c457354d0bc5c7d70163fb787c",
-   "mdx_checked_sha256": "ef622b35743c466cdf6c7d2e1745d12ae2cd92c457354d0bc5c7d70163fb787c",
+   "overlay_sha256": "c99ca77655b9067b5f669cfa168fc8a5814587cb6f4f887fc2c985de3a571ce5",
+   "mdx_checked_sha256": "c99ca77655b9067b5f669cfa168fc8a5814587cb6f4f887fc2c985de3a571ce5",
    "fence_checked_sha256": "ac903ebcd514727fdbe757bd5045808c12299c1c5759a678412b10cadb2dffcf",
    "refreshed_at": "2026-12-22T01:44:04+00:00",
    "refresh": {
@@ -77079,8 +77079,8 @@
    "source_blocks": "095d20fb4e17d35113ec1ecf0d565b2dbad3617afae4197f35e9af433ab698d91c5a122bf4bfd9335a82634723b9c4d7baa0b935",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "4afeae6bc21c8668f281dc31fba1eca702c57b8d469e7c58cb1433d44a8f67b5",
-   "mdx_checked_sha256": "4afeae6bc21c8668f281dc31fba1eca702c57b8d469e7c58cb1433d44a8f67b5",
+   "overlay_sha256": "84bf01880a08b3479f9bf4078e505393e381d2720c84276a14ec2232a843f47c",
+   "mdx_checked_sha256": "84bf01880a08b3479f9bf4078e505393e381d2720c84276a14ec2232a843f47c",
    "fence_checked_sha256": "84728fb60d697bf3bb6db4d73fdb2e91407054cf685b6e09e7a34e31790e7aab",
    "refreshed_at": "2026-12-22T01:44:04+00:00",
    "refresh": {
@@ -82474,7 +82474,7 @@
     "reason": "cjk-regression",
     "budget": 3579,
     "rebuilt": 2469,
-    "at": "2026-12-22T07:39:28+00:00"
+    "at": "2026-12-22T10:10:18+00:00"
    }
   },
   "docs/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md": {
@@ -88964,7 +88964,7 @@
     "reason": "cjk-regression",
     "budget": 11825,
     "rebuilt": 11034,
-    "at": "2026-12-22T07:39:29+00:00"
+    "at": "2026-12-22T10:10:18+00:00"
    }
   },
   "hardware/iot-products/tg-lr82.md": {
@@ -95618,5 +95618,5 @@
    }
   }
  },
- "generated_at": "2026-12-22T07:44:46+00:00"
+ "generated_at": "2026-12-22T10:16:43+00:00"
 }

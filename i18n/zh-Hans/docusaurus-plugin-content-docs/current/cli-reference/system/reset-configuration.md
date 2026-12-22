@@ -4,7 +4,7 @@ sidebar_position: 23
 title: "reset-configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/system/reset-configuration
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T03:26:24.076Z"
+translated_at: "2026-12-22T10:09:47.736Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

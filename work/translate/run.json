@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-22T07:39:04.578Z",
- "finished_at": "2026-12-22T07:45:57.842Z",
+ "started_at": "2026-12-22T10:09:49.613Z",
+ "finished_at": "2026-12-22T10:18:00.842Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -14,7 +14,68 @@
  "llm_translated": 3,
  "tm_reused": 7933,
  "pages": 360,
- "block_errors": [],
+ "block_errors": [
+  {
+   "file": "docs-7.24/cli-reference/task/add.md",
+   "reason": "length_ratio",
+   "sample": "command that should be executed in the background"
+  },
+  {
+   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
+  },
+  {
+   "file": "docs-7.24/cli-reference/app/settings.md",
+   "reason": "length_ratio",
+   "sample": "Manually specifies the bridge interface that represents the local area network"
+  },
+  {
+   "file": "docs-7.25/cli-reference/task/add.md",
+   "reason": "length_ratio",
+   "sample": "command that should be executed in the background"
+  },
+  {
+   "file": "docs-7.25/cli-reference/app/settings.md",
+   "reason": "length_ratio",
+   "sample": "Manually specifies the bridge interface that represents the local area network"
+  },
+  {
+   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
+  },
+  {
+   "file": "docs/cli-reference/system/reset-configuration.md",
+   "reason": "length_ratio",
+   "sample": "Does not apply the default configuration after the reset."
+  },
+  {
+   "file": "docs/cli-reference/task/add.md",
+   "reason": "length_ratio",
+   "sample": "command that should be executed in the background"
+  },
+  {
+   "file": "docs/cli-reference/interface/ethernet/monitor.md",
+   "reason": "length_ratio",
+   "sample": "Whether data is transmitted in both directions at the same time."
+  },
+  {
+   "file": "docs/cli-reference/interface/ethernet.md",
+   "reason": "length_ratio",
+   "sample": "Total count of transmitted frames that made more than one collision and were the"
+  },
+  {
+   "file": "docs/cli-reference/interface/ethernet.md",
+   "reason": "length_ratio",
+   "sample": "Total count of transmitted frames that made only a single collision and were the"
+  },
+  {
+   "file": "docs/cli-reference/interface/ethernet.md",
+   "reason": "length_ratio",
+   "sample": "Total count of transmitted frames that were deferred for an excessive period of "
+  }
+ ],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -3007,9 +3068,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 10688,
-  "completion": 3067,
-  "calls": 8
+  "prompt": 38322,
+  "completion": 4015,
+  "calls": 30
  },
  "model": "deepseek-v4.1-flash",
  "error": null
