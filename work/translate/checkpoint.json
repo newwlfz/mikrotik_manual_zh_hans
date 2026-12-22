@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261222T050826Z-da0596",
- "started_at": "2026-12-22T05:08:26.729Z",
- "started_ms": 1797916106729,
+ "run_id": "20261222T060827Z-ac6285",
+ "started_at": "2026-12-22T06:08:27.643Z",
+ "started_ms": 1797919707643,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797917906729,
- "deadline": "2026-12-22T05:38:26.729Z",
+ "deadline_ms": 1797921507643,
+ "deadline": "2026-12-22T06:38:27.643Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-22T05:16:00.759Z",
- "stopped_ms": 1797916560759,
- "elapsed_ms": 454030,
- "headroom_ms": 1345970,
+ "finished_at": "2026-12-22T06:14:31.803Z",
+ "stopped_ms": 1797920071803,
+ "elapsed_ms": 364160,
+ "headroom_ms": 1435840,
  "cursor": {
   "section": "docs",
   "file_rel": "cli-reference/interface/bridge/port.md",
@@ -3295,8 +3295,8 @@
  },
  "tm": {
   "baseline_entries": 67675,
-  "shard_files": 1896,
-  "shard_entries": 69850,
+  "shard_files": 1897,
+  "shard_entries": 69853,
   "merged_entries": 67675
  },
  "counts": {
@@ -3308,10 +3308,10 @@
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261222T043835Z-d6002d",
+  "run_id": "20261222T050826Z-da0596",
   "locale": "zh-Hans",
-  "started_at": "2026-12-22T04:38:35.695Z",
-  "finished_at": "2026-12-22T04:47:42.226Z",
+  "started_at": "2026-12-22T05:08:26.729Z",
+  "finished_at": "2026-12-22T05:16:00.759Z",
   "stopped": "done",
   "limit": null,
   "translated": 7936,
