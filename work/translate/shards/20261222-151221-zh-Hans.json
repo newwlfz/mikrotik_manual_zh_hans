@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-22T15:12:21.608Z","entries":{"docs\u0000Number of requests the rule matched. Reset it with [`reset-counters`](LINK) or [`reset-counters-all`](LINK).":"该规则匹配的请求数。可使用 [`reset-counters`](/docs/cli-reference/ip/proxy/direct/reset-counters) 或 [`reset-counters-all`](/docs/cli-reference/ip/proxy/direct/reset-counters-all) 重置该计数。"}}

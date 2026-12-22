@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-22T14:55:52.567Z",
- "finished_at": "2026-12-22T15:05:49.420Z",
+ "started_at": "2026-12-22T15:08:20.844Z",
+ "finished_at": "2026-12-22T15:16:15.912Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 7937,
+ "translated": 7936,
  "translated_blocks": 3,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
  "llm_translated": 3,
- "tm_reused": 7934,
- "pages": 358,
+ "tm_reused": 7933,
+ "pages": 357,
  "block_errors": [
   {
    "file": "docs-7.24/cli-reference/task/add.md",
@@ -32,18 +32,18 @@
   },
   {
    "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "model-kept-english-after-retry",
+   "reason": "echo",
    "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
-  },
-  {
-   "file": "docs/cli-reference/task/add.md",
-   "reason": "length_ratio",
-   "sample": "command that should be executed in the background"
   },
   {
    "file": "docs/cli-reference/interface/ethernet/monitor.md",
    "reason": "length_ratio",
    "sample": "Whether data is transmitted in both directions at the same time."
+  },
+  {
+   "file": "docs/cli-reference/task/add.md",
+   "reason": "length_ratio",
+   "sample": "command that should be executed in the background"
   },
   {
    "file": "docs/cli-reference/interface/ethernet.md",
@@ -3029,8 +3029,8 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 30835,
-  "completion": 17022,
+  "prompt": 31023,
+  "completion": 10631,
   "calls": 24
  },
  "model": "subq-savant-1.4-free",

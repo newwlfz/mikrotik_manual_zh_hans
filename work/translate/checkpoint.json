@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261222T145552Z-3e1186",
- "started_at": "2026-12-22T14:55:52.567Z",
- "started_ms": 1797951352567,
+ "run_id": "20261222T150820Z-10c4e4",
+ "started_at": "2026-12-22T15:08:20.844Z",
+ "started_ms": 1797952100844,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797953152567,
- "deadline": "2026-12-22T15:25:52.567Z",
+ "deadline_ms": 1797953900844,
+ "deadline": "2026-12-22T15:38:20.844Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-22T15:04:56.047Z",
- "stopped_ms": 1797951896047,
- "elapsed_ms": 543480,
- "headroom_ms": 1256520,
+ "finished_at": "2026-12-22T15:15:32.815Z",
+ "stopped_ms": 1797952532815,
+ "elapsed_ms": 431971,
+ "headroom_ms": 1368029,
  "cursor": {
   "section": "docs",
   "file_rel": "cli-reference/interface/bridge/port.md",
-  "page_index": 358
+  "page_index": 357
  },
  "completed": [
   "docs-7.24/cli-reference/routing/filter/community-ext-list.md",
@@ -158,7 +158,6 @@
   "docs-7.25/cli-reference/ipv6/firewall/mangle.md",
   "docs-7.25/cli-reference/ip/firewall/mangle.md",
   "docs-7.25/cli-reference/disk.md",
-  "docs-7.25/cli-reference/app/settings.md",
   "docs-7.25/cli-reference/task/add.md",
   "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs/cli-reference/interface/dot1x/server/state.md",
@@ -373,13 +372,13 @@
   "docs/cli-reference/interface/wifi.md",
   "docs/cli-reference/disk.md",
   "docs/cli-reference/interface/ethernet/switch/qos/port.md",
-  "docs/cli-reference/task/add.md",
   "docs/cli-reference/interface/ethernet/monitor.md",
+  "docs/cli-reference/task/add.md",
   "docs/cli-reference/interface/ethernet.md",
   "docs/cli-reference/ip/dhcp-server.md",
   "docs/cli-reference/interface/bridge/port.md"
  ],
- "completed_pages": 358,
+ "completed_pages": 357,
  "pending": {
   "blocks": 8305,
   "titles": 0,
@@ -3268,27 +3267,27 @@
   "pageListTruncated": false
  },
  "tm": {
-  "baseline_entries": 67677,
-  "shard_files": 1904,
-  "shard_entries": 69868,
+  "baseline_entries": 67678,
+  "shard_files": 1907,
+  "shard_entries": 69873,
   "merged_entries": 67678
  },
  "counts": {
-  "translated": 7937,
+  "translated": 7936,
   "llm_translated": 3,
-  "tm_reused": 7934,
+  "tm_reused": 7933,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261222T144046Z-f46c18",
+  "run_id": "20261222T145552Z-3e1186",
   "locale": "zh-Hans",
-  "started_at": "2026-12-22T14:40:46.188Z",
-  "finished_at": "2026-12-22T14:51:06.928Z",
+  "started_at": "2026-12-22T14:55:52.567Z",
+  "finished_at": "2026-12-22T15:04:56.047Z",
   "stopped": "done",
   "limit": null,
-  "translated": 7938,
-  "tm_merged_entries": 67677
+  "translated": 7937,
+  "tm_merged_entries": 67678
  }
 }
