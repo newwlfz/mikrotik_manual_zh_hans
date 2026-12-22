@@ -156,7 +156,7 @@
     "reason": "cjk-regression",
     "budget": 6098,
     "rebuilt": 5051,
-    "at": "2026-12-22T03:40:10+00:00"
+    "at": "2026-12-22T03:54:03+00:00"
    }
   },
   "versioned_docs/version-7.24/authentication-authorization-accounting/radius.md": {
@@ -23782,7 +23782,7 @@
     "reason": "cjk-regression",
     "budget": 3513,
     "rebuilt": 3042,
-    "at": "2026-12-22T03:40:10+00:00"
+    "at": "2026-12-22T03:54:03+00:00"
    }
   },
   "versioned_docs/version-7.24/getting-started/routeros-licensing/chr.md": {
@@ -24704,7 +24704,7 @@
     "reason": "cjk-regression",
     "budget": 3667,
     "rebuilt": 2490,
-    "at": "2026-12-22T03:40:10+00:00"
+    "at": "2026-12-22T03:54:03+00:00"
    }
   },
   "versioned_docs/version-7.24/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md": {
@@ -25236,7 +25236,7 @@
     "reason": "cjk-regression",
     "budget": 2402,
     "rebuilt": 2254,
-    "at": "2026-12-22T03:40:10+00:00"
+    "at": "2026-12-22T03:54:03+00:00"
    }
   },
   "versioned_docs/version-7.24/management-tools/webfig.md": {
@@ -26780,7 +26780,7 @@
     "reason": "cjk-regression",
     "budget": 3713,
     "rebuilt": 3168,
-    "at": "2026-12-22T03:40:10+00:00"
+    "at": "2026-12-22T03:54:03+00:00"
    }
   },
   "versioned_docs/version-7.24/user-guides/routing-and-networking-protocols/routing-decision.md": {
@@ -27355,7 +27355,7 @@
     "reason": "cjk-regression",
     "budget": 14469,
     "rebuilt": 13145,
-    "at": "2026-12-22T03:40:10+00:00"
+    "at": "2026-12-22T03:54:04+00:00"
    }
   },
   "versioned_docs/version-7.24/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac.md": {
@@ -27668,7 +27668,7 @@
     "reason": "cjk-regression",
     "budget": 9035,
     "rebuilt": 7372,
-    "at": "2026-12-22T03:40:11+00:00"
+    "at": "2026-12-22T03:54:04+00:00"
    }
   },
   "versioned_docs/version-7.24/wireless/abgn/capsman/capsman-with-vlans.md": {
@@ -27705,7 +27705,7 @@
     "reason": "cjk-regression",
     "budget": 5090,
     "rebuilt": 3322,
-    "at": "2026-12-22T03:40:11+00:00"
+    "at": "2026-12-22T03:54:04+00:00"
    }
   },
   "versioned_docs/version-7.24/wireless/abgn/hwmpplus-mesh.md": {
@@ -27819,7 +27819,7 @@
     "reason": "cjk-regression",
     "budget": 19174,
     "rebuilt": 13400,
-    "at": "2026-12-22T03:40:11+00:00"
+    "at": "2026-12-22T03:54:04+00:00"
    }
   },
   "versioned_docs/version-7.24/wireless/abgn/wireless-troubleshooting.md": {
@@ -28193,7 +28193,7 @@
     "reason": "cjk-regression",
     "budget": 14298,
     "rebuilt": 13184,
-    "at": "2026-12-22T03:40:11+00:00"
+    "at": "2026-12-22T03:54:04+00:00"
    }
   },
   "versioned_docs/version-7.24/wireless.md": {
@@ -28350,7 +28350,7 @@
     "reason": "cjk-regression",
     "budget": 6080,
     "rebuilt": 5071,
-    "at": "2026-12-22T03:40:11+00:00"
+    "at": "2026-12-22T03:54:04+00:00"
    }
   },
   "versioned_docs/version-7.25/authentication-authorization-accounting/user.md": {
@@ -51931,7 +51931,7 @@
     "reason": "cjk-regression",
     "budget": 3531,
     "rebuilt": 3085,
-    "at": "2026-12-22T03:40:11+00:00"
+    "at": "2026-12-22T03:54:04+00:00"
    }
   },
   "versioned_docs/version-7.25/getting-started/routeros-licensing/chr.md": {
@@ -52854,7 +52854,7 @@
     "reason": "cjk-regression",
     "budget": 3663,
     "rebuilt": 2490,
-    "at": "2026-12-22T03:40:11+00:00"
+    "at": "2026-12-22T03:54:04+00:00"
    }
   },
   "versioned_docs/version-7.25/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md": {
@@ -55071,7 +55071,7 @@
     "reason": "cjk-regression",
     "budget": 3695,
     "rebuilt": 3168,
-    "at": "2026-12-22T03:40:11+00:00"
+    "at": "2026-12-22T03:54:04+00:00"
    }
   },
   "versioned_docs/version-7.25/user-guides/routing-and-networking-protocols/routing-decision.md": {
@@ -55982,7 +55982,7 @@
     "reason": "cjk-regression",
     "budget": 9021,
     "rebuilt": 7372,
-    "at": "2026-12-22T03:40:12+00:00"
+    "at": "2026-12-22T03:54:04+00:00"
    }
   },
   "versioned_docs/version-7.25/wireless/abgn/capsman/capsman-with-vlans.md": {
@@ -56019,7 +56019,7 @@
     "reason": "cjk-regression",
     "budget": 5090,
     "rebuilt": 3322,
-    "at": "2026-12-22T03:40:12+00:00"
+    "at": "2026-12-22T03:54:04+00:00"
    }
   },
   "versioned_docs/version-7.25/wireless/abgn/hwmpplus-mesh.md": {
@@ -56133,7 +56133,7 @@
     "reason": "cjk-regression",
     "budget": 18675,
     "rebuilt": 13549,
-    "at": "2026-12-22T03:40:12+00:00"
+    "at": "2026-12-22T03:54:05+00:00"
    }
   },
   "versioned_docs/version-7.25/wireless/abgn/wireless-troubleshooting.md": {
@@ -56508,7 +56508,7 @@
     "reason": "cjk-regression",
     "budget": 14372,
     "rebuilt": 13258,
-    "at": "2026-12-22T03:40:12+00:00"
+    "at": "2026-12-22T03:54:05+00:00"
    }
   },
   "versioned_docs/version-7.25/wireless.md": {
@@ -56964,7 +56964,7 @@
     "reason": "cjk-regression",
     "budget": 107,
     "rebuilt": 96,
-    "at": "2026-12-22T03:40:12+00:00"
+    "at": "2026-12-22T03:54:05+00:00"
    }
   },
   "docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md": {
@@ -57147,7 +57147,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 12,
-    "at": "2026-12-22T03:40:12+00:00"
+    "at": "2026-12-22T03:54:05+00:00"
    }
   },
   "docs/bridging-and-switching/user-guides/wireless-vlan-trunk.md": {
@@ -82474,7 +82474,7 @@
     "reason": "cjk-regression",
     "budget": 3579,
     "rebuilt": 2469,
-    "at": "2026-12-22T03:40:12+00:00"
+    "at": "2026-12-22T03:54:05+00:00"
    }
   },
   "docs/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md": {
@@ -88964,7 +88964,7 @@
     "reason": "cjk-regression",
     "budget": 11825,
     "rebuilt": 11034,
-    "at": "2026-12-22T03:40:12+00:00"
+    "at": "2026-12-22T03:54:05+00:00"
    }
   },
   "hardware/iot-products/tg-lr82.md": {
@@ -95618,5 +95618,5 @@
    }
   }
  },
- "generated_at": "2026-12-22T03:48:07+00:00"
+ "generated_at": "2026-12-22T04:00:10+00:00"
 }

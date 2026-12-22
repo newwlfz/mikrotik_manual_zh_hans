@@ -1,46 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-22T03:39:26.300Z",
- "finished_at": "2026-12-22T03:50:12.855Z",
+ "started_at": "2026-12-22T03:53:37.003Z",
+ "finished_at": "2026-12-22T04:01:30.335Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 7937,
- "translated_blocks": 7,
+ "translated": 7936,
+ "translated_blocks": 3,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 7,
- "tm_reused": 7930,
- "pages": 361,
- "block_errors": [
-  {
-   "file": "docs/cli-reference/task/add.md",
-   "reason": "length_ratio",
-   "sample": "command that should be executed in the background"
-  },
-  {
-   "file": "docs/cli-reference/interface/ethernet/monitor.md",
-   "reason": "length_ratio",
-   "sample": "Whether data is transmitted in both directions at the same time."
-  },
-  {
-   "file": "docs/cli-reference/interface/ethernet.md",
-   "reason": "length_ratio",
-   "sample": "Total count of transmitted frames that made more than one collision and were the"
-  },
-  {
-   "file": "docs/cli-reference/interface/ethernet.md",
-   "reason": "length_ratio",
-   "sample": "Total count of transmitted frames that made only a single collision and were the"
-  },
-  {
-   "file": "docs/cli-reference/interface/ethernet.md",
-   "reason": "length_ratio",
-   "sample": "Total count of transmitted frames that were deferred for an excessive period of "
-  }
- ],
+ "llm_translated": 3,
+ "tm_reused": 7933,
+ "pages": 360,
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -3033,9 +3007,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 40202,
-  "completion": 10655,
-  "calls": 30
+  "prompt": 10688,
+  "completion": 4061,
+  "calls": 8
  },
  "model": "deepseek-v4.1-flash",
  "error": null
