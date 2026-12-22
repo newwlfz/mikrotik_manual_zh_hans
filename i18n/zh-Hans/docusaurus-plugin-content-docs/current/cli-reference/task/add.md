@@ -4,7 +4,7 @@ sidebar_position: 1
 title: "add"
 source: https://manual.mikrotik.com/docs/cli-reference/task/add
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T14:40:43.544Z"
+translated_at: "2026-12-22T14:55:50.594Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

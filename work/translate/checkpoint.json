@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261222T144046Z-f46c18",
- "started_at": "2026-12-22T14:40:46.188Z",
- "started_ms": 1797950446188,
+ "run_id": "20261222T145552Z-3e1186",
+ "started_at": "2026-12-22T14:55:52.567Z",
+ "started_ms": 1797951352567,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797952246188,
- "deadline": "2026-12-22T15:10:46.188Z",
+ "deadline_ms": 1797953152567,
+ "deadline": "2026-12-22T15:25:52.567Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-22T14:51:06.928Z",
- "stopped_ms": 1797951066928,
- "elapsed_ms": 620740,
- "headroom_ms": 1179260,
+ "finished_at": "2026-12-22T15:04:56.047Z",
+ "stopped_ms": 1797951896047,
+ "elapsed_ms": 543480,
+ "headroom_ms": 1256520,
  "cursor": {
   "section": "docs",
   "file_rel": "cli-reference/interface/bridge/port.md",
-  "page_index": 360
+  "page_index": 358
  },
  "completed": [
   "docs-7.24/cli-reference/routing/filter/community-ext-list.md",
@@ -33,9 +33,9 @@
   "docs-7.24/cli-reference/routing/ospf/interface-template.md",
   "docs-7.24/cli-reference/ipv6/settings.md",
   "docs-7.24/cli-reference/ip/settings.md",
-  "docs-7.24/cli-reference/system/routerboard/settings.md",
   "docs-7.24/cli-reference/ipv6/firewall/raw.md",
   "docs-7.24/cli-reference/ip/firewall/raw.md",
+  "docs-7.24/cli-reference/system/routerboard/settings.md",
   "docs-7.24/cli-reference/ipv6/firewall/nat.md",
   "docs-7.24/cli-reference/ipv6/firewall/filter.md",
   "docs-7.24/cli-reference/tool/netwatch.md",
@@ -44,7 +44,6 @@
   "docs-7.24/cli-reference/ip/firewall/nat.md",
   "docs-7.24/cli-reference/ipv6/firewall/mangle.md",
   "docs-7.24/cli-reference/ip/firewall/mangle.md",
-  "docs-7.24/cli-reference/app/settings.md",
   "docs-7.24/cli-reference/task/add.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.25/cli-reference/routing/filter/community-ext-list.md",
@@ -136,8 +135,8 @@
   "docs-7.25/cli-reference/system/logging/action.md",
   "docs-7.25/cli-reference/system/routerboard/settings.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/rule.md",
-  "docs-7.25/cli-reference/tool/bandwidth-test.md",
   "docs-7.25/cli-reference/interface/vrrp.md",
+  "docs-7.25/cli-reference/tool/bandwidth-test.md",
   "docs-7.25/cli-reference/ip/dhcp-server.md",
   "docs-7.25/cli-reference/ipv6/dhcp-client.md",
   "docs-7.25/cli-reference/ip/dhcp-client.md",
@@ -159,8 +158,8 @@
   "docs-7.25/cli-reference/ipv6/firewall/mangle.md",
   "docs-7.25/cli-reference/ip/firewall/mangle.md",
   "docs-7.25/cli-reference/disk.md",
-  "docs-7.25/cli-reference/task/add.md",
   "docs-7.25/cli-reference/app/settings.md",
+  "docs-7.25/cli-reference/task/add.md",
   "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs/cli-reference/interface/dot1x/server/state.md",
   "docs/cli-reference/interface/wifi/flat-snoop.md",
@@ -331,8 +330,8 @@
   "docs/cli-reference/caps-man/interface.md",
   "docs/cli-reference/system/routerboard/settings.md",
   "docs/cli-reference/interface/wireless/interworking-profiles.md",
-  "docs/cli-reference/tool/bandwidth-test.md",
   "docs/cli-reference/interface/bridge/port/monitor.md",
+  "docs/cli-reference/tool/bandwidth-test.md",
   "docs/cli-reference/interface/vxlan.md",
   "docs/cli-reference/interface/wifi/interworking.md",
   "docs/cli-reference/interface/wireless/security-profiles.md",
@@ -348,7 +347,6 @@
   "docs/cli-reference/interface/ethernet/switch.md",
   "docs/cli-reference/interface/macsec.md",
   "docs/cli-reference/ip/dhcp-server/lease.md",
-  "docs/cli-reference/system/reset-configuration.md",
   "docs/cli-reference/caps-man/configuration.md",
   "docs/cli-reference/tool/sniffer/quick.md",
   "docs/cli-reference/ipv6/firewall/raw.md",
@@ -364,7 +362,6 @@
   "docs/cli-reference/interface/bridge.md",
   "docs/cli-reference/interface/ethernet/switch/port.md",
   "docs/cli-reference/interface/bridge/nat.md",
-  "docs/cli-reference/interface/ethernet/monitor.md",
   "docs/cli-reference/ip/firewall/filter.md",
   "docs/cli-reference/ip/firewall/nat.md",
   "docs/cli-reference/ipv6/firewall/mangle.md",
@@ -372,23 +369,24 @@
   "docs/cli-reference/container.md",
   "docs/cli-reference/interface/wireless.md",
   "docs/cli-reference/interface/wifi/network.md",
-  "docs/cli-reference/task/add.md",
   "docs/cli-reference/interface/wifi/configuration.md",
   "docs/cli-reference/interface/wifi.md",
   "docs/cli-reference/disk.md",
   "docs/cli-reference/interface/ethernet/switch/qos/port.md",
+  "docs/cli-reference/task/add.md",
+  "docs/cli-reference/interface/ethernet/monitor.md",
   "docs/cli-reference/interface/ethernet.md",
   "docs/cli-reference/ip/dhcp-server.md",
   "docs/cli-reference/interface/bridge/port.md"
  ],
- "completed_pages": 360,
+ "completed_pages": 358,
  "pending": {
-  "blocks": 8306,
+  "blocks": 8305,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 358,
-  "units": 8306,
+  "pages": 357,
+  "units": 8305,
   "bySection": {
    "docs": {
     "blocks": 5110,
@@ -397,7 +395,7 @@
     "descriptions": 0
    },
    "docs-7.25": {
-    "blocks": 2436,
+    "blocks": 2435,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -2148,14 +2146,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/app/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/disk/test.md",
     "blocks": 22,
     "title": false,
@@ -3278,27 +3268,27 @@
   "pageListTruncated": false
  },
  "tm": {
-  "baseline_entries": 67675,
-  "shard_files": 1902,
-  "shard_entries": 69864,
-  "merged_entries": 67677
+  "baseline_entries": 67677,
+  "shard_files": 1904,
+  "shard_entries": 69868,
+  "merged_entries": 67678
  },
  "counts": {
-  "translated": 7938,
-  "llm_translated": 5,
-  "tm_reused": 7933,
+  "translated": 7937,
+  "llm_translated": 3,
+  "tm_reused": 7934,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261222T100949Z-66c246",
+  "run_id": "20261222T144046Z-f46c18",
   "locale": "zh-Hans",
-  "started_at": "2026-12-22T10:09:49.613Z",
-  "finished_at": "2026-12-22T10:17:09.534Z",
+  "started_at": "2026-12-22T14:40:46.188Z",
+  "finished_at": "2026-12-22T14:51:06.928Z",
   "stopped": "done",
   "limit": null,
-  "translated": 7936,
-  "tm_merged_entries": 67675
+  "translated": 7938,
+  "tm_merged_entries": 67677
  }
 }

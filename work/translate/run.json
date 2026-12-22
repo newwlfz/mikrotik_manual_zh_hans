@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-22T14:40:46.188Z",
- "finished_at": "2026-12-22T14:52:26.210Z",
+ "started_at": "2026-12-22T14:55:52.567Z",
+ "finished_at": "2026-12-22T15:05:49.420Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 7938,
- "translated_blocks": 5,
+ "translated": 7937,
+ "translated_blocks": 3,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 5,
- "tm_reused": 7933,
- "pages": 360,
+ "llm_translated": 3,
+ "tm_reused": 7934,
+ "pages": 358,
  "block_errors": [
   {
    "file": "docs-7.24/cli-reference/task/add.md",
@@ -31,24 +31,19 @@
    "sample": "command that should be executed in the background"
   },
   {
-   "file": "docs-7.25/cli-reference/app/settings.md",
-   "reason": "length_ratio",
-   "sample": "Manually specifies the bridge interface that represents the local area network"
-  },
-  {
    "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "structure",
+   "reason": "model-kept-english-after-retry",
    "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
-  },
-  {
-   "file": "docs/cli-reference/interface/ethernet/monitor.md",
-   "reason": "length_ratio",
-   "sample": "Whether data is transmitted in both directions at the same time."
   },
   {
    "file": "docs/cli-reference/task/add.md",
    "reason": "length_ratio",
    "sample": "command that should be executed in the background"
+  },
+  {
+   "file": "docs/cli-reference/interface/ethernet/monitor.md",
+   "reason": "length_ratio",
+   "sample": "Whether data is transmitted in both directions at the same time."
   },
   {
    "file": "docs/cli-reference/interface/ethernet.md",
@@ -114,12 +109,12 @@
   ]
  },
  "pending": {
-  "blocks": 8306,
+  "blocks": 8305,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 358,
-  "units": 8306,
+  "pages": 357,
+  "units": 8305,
   "bySection": {
    "docs": {
     "blocks": 5110,
@@ -128,7 +123,7 @@
     "descriptions": 0
    },
    "docs-7.25": {
-    "blocks": 2436,
+    "blocks": 2435,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -1879,14 +1874,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/app/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/disk/test.md",
     "blocks": 22,
     "title": false,
@@ -3042,9 +3029,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 35782,
-  "completion": 10870,
-  "calls": 28
+  "prompt": 30835,
+  "completion": 17022,
+  "calls": 24
  },
  "model": "subq-savant-1.4-free",
  "error": null

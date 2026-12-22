@@ -1,95 +1,86 @@
 {
  "schema": 1,
  "fingerprint": "subq-savant-1.4-free@https://opencode.ai/inference/go/v1/chat/completions|tool:12",
- "updated_at": "2026-12-22T14:49:23.712Z",
+ "updated_at": "2026-12-22T15:02:59.520Z",
  "entries": {
   "docs-7.24/cli-reference/task/add.md:6a4b28cbb9dc3a58": {
    "file": "docs-7.24/cli-reference/task/add.md",
    "block_hash": "6a4b28cbb9dc3a58",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T14:42:54.275Z",
-   "last_failure_at": "2026-12-22T14:42:54.275Z",
+   "last_failure_at": "2026-12-22T14:57:19.726Z",
    "reason": "length_ratio",
    "until": 0
   },
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md:76a5580801d62234": {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
    "block_hash": "76a5580801d62234",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T14:43:13.196Z",
-   "last_failure_at": "2026-12-22T14:43:13.196Z",
+   "last_failure_at": "2026-12-22T14:57:25.670Z",
    "reason": "model-kept-english-after-retry",
    "until": 0
   },
   "docs-7.25/cli-reference/task/add.md:6a4b28cbb9dc3a58": {
    "file": "docs-7.25/cli-reference/task/add.md",
    "block_hash": "6a4b28cbb9dc3a58",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T14:45:20.807Z",
-   "last_failure_at": "2026-12-22T14:45:20.807Z",
-   "reason": "length_ratio",
-   "until": 0
-  },
-  "docs-7.25/cli-reference/app/settings.md:f28d31bfc5f62d91": {
-   "file": "docs-7.25/cli-reference/app/settings.md",
-   "block_hash": "f28d31bfc5f62d91",
-   "failures": 1,
-   "first_failure_at": "2026-12-22T14:45:25.544Z",
-   "last_failure_at": "2026-12-22T14:45:25.544Z",
+   "last_failure_at": "2026-12-22T14:59:15.633Z",
    "reason": "length_ratio",
    "until": 0
   },
   "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md:76a5580801d62234": {
    "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
    "block_hash": "76a5580801d62234",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T14:45:26.476Z",
-   "last_failure_at": "2026-12-22T14:45:26.476Z",
-   "reason": "structure",
+   "last_failure_at": "2026-12-22T14:59:23.748Z",
+   "reason": "model-kept-english-after-retry",
    "until": 0
   },
   "docs/cli-reference/interface/ethernet/monitor.md:70ad2ad5b67e1128": {
    "file": "docs/cli-reference/interface/ethernet/monitor.md",
    "block_hash": "70ad2ad5b67e1128",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T14:49:03.400Z",
-   "last_failure_at": "2026-12-22T14:49:03.400Z",
+   "last_failure_at": "2026-12-22T15:02:44.208Z",
    "reason": "length_ratio",
    "until": 0
   },
   "docs/cli-reference/task/add.md:6a4b28cbb9dc3a58": {
    "file": "docs/cli-reference/task/add.md",
    "block_hash": "6a4b28cbb9dc3a58",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T14:49:12.106Z",
-   "last_failure_at": "2026-12-22T14:49:12.106Z",
+   "last_failure_at": "2026-12-22T15:02:43.234Z",
    "reason": "length_ratio",
    "until": 0
   },
   "docs/cli-reference/interface/ethernet.md:9fa941833421b68c": {
    "file": "docs/cli-reference/interface/ethernet.md",
    "block_hash": "9fa941833421b68c",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T14:49:20.897Z",
-   "last_failure_at": "2026-12-22T14:49:20.897Z",
+   "last_failure_at": "2026-12-22T15:02:53.145Z",
    "reason": "length_ratio",
    "until": 0
   },
   "docs/cli-reference/interface/ethernet.md:378ce4201cf4ea59": {
    "file": "docs/cli-reference/interface/ethernet.md",
    "block_hash": "378ce4201cf4ea59",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T14:49:22.910Z",
-   "last_failure_at": "2026-12-22T14:49:22.910Z",
+   "last_failure_at": "2026-12-22T15:02:57.244Z",
    "reason": "length_ratio",
    "until": 0
   },
   "docs/cli-reference/interface/ethernet.md:a9479139ee068039": {
    "file": "docs/cli-reference/interface/ethernet.md",
    "block_hash": "a9479139ee068039",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-22T14:49:23.606Z",
-   "last_failure_at": "2026-12-22T14:49:23.606Z",
+   "last_failure_at": "2026-12-22T15:02:59.375Z",
    "reason": "length_ratio",
    "until": 0
   }
