@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-22T15:08:20.844Z",
- "finished_at": "2026-12-22T15:16:15.912Z",
+ "started_at": "2026-12-22T15:40:49.595Z",
+ "finished_at": "2026-12-22T15:51:54.670Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -14,53 +14,7 @@
  "llm_translated": 3,
  "tm_reused": 7933,
  "pages": 357,
- "block_errors": [
-  {
-   "file": "docs-7.24/cli-reference/task/add.md",
-   "reason": "length_ratio",
-   "sample": "command that should be executed in the background"
-  },
-  {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
-  },
-  {
-   "file": "docs-7.25/cli-reference/task/add.md",
-   "reason": "length_ratio",
-   "sample": "command that should be executed in the background"
-  },
-  {
-   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "echo",
-   "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
-  },
-  {
-   "file": "docs/cli-reference/interface/ethernet/monitor.md",
-   "reason": "length_ratio",
-   "sample": "Whether data is transmitted in both directions at the same time."
-  },
-  {
-   "file": "docs/cli-reference/task/add.md",
-   "reason": "length_ratio",
-   "sample": "command that should be executed in the background"
-  },
-  {
-   "file": "docs/cli-reference/interface/ethernet.md",
-   "reason": "length_ratio",
-   "sample": "Total count of transmitted frames that made more than one collision and were the"
-  },
-  {
-   "file": "docs/cli-reference/interface/ethernet.md",
-   "reason": "length_ratio",
-   "sample": "Total count of transmitted frames that made only a single collision and were the"
-  },
-  {
-   "file": "docs/cli-reference/interface/ethernet.md",
-   "reason": "length_ratio",
-   "sample": "Total count of transmitted frames that were deferred for an excessive period of "
-  }
- ],
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -3029,9 +2983,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 31023,
-  "completion": 10631,
-  "calls": 24
+  "prompt": 10688,
+  "completion": 12105,
+  "calls": 8
  },
  "model": "subq-savant-1.4-free",
  "error": null
