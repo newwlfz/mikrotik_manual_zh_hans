@@ -1,22 +1,22 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261222T161125Z-253315",
- "started_at": "2026-12-22T16:11:25.212Z",
- "started_ms": 1797955885212,
+ "run_id": "20261222T171146Z-47f7dc",
+ "started_at": "2026-12-22T17:11:46.351Z",
+ "started_ms": 1797959506351,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797957685212,
- "deadline": "2026-12-22T16:41:25.212Z",
+ "deadline_ms": 1797961306351,
+ "deadline": "2026-12-22T17:41:46.351Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-22T16:20:27.513Z",
- "stopped_ms": 1797956427513,
- "elapsed_ms": 542301,
- "headroom_ms": 1257699,
+ "finished_at": "2026-12-22T17:21:30.791Z",
+ "stopped_ms": 1797960090791,
+ "elapsed_ms": 584440,
+ "headroom_ms": 1215560,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/interface/bridge/port.md",
+  "file_rel": "cli-reference/ip/dhcp-server.md",
   "page_index": 357
  },
  "completed": [
@@ -375,8 +375,8 @@
   "docs/cli-reference/task/add.md",
   "docs/cli-reference/interface/ethernet/monitor.md",
   "docs/cli-reference/interface/ethernet.md",
-  "docs/cli-reference/ip/dhcp-server.md",
-  "docs/cli-reference/interface/bridge/port.md"
+  "docs/cli-reference/interface/bridge/port.md",
+  "docs/cli-reference/ip/dhcp-server.md"
  ],
  "completed_pages": 357,
  "pending": {
@@ -3268,8 +3268,8 @@
  },
  "tm": {
   "baseline_entries": 67678,
-  "shard_files": 1911,
-  "shard_entries": 69879,
+  "shard_files": 1913,
+  "shard_entries": 69882,
   "merged_entries": 67678
  },
  "counts": {
@@ -3281,10 +3281,10 @@
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261222T154049Z-db0d57",
+  "run_id": "20261222T161125Z-253315",
   "locale": "zh-Hans",
-  "started_at": "2026-12-22T15:40:49.595Z",
-  "finished_at": "2026-12-22T15:50:34.807Z",
+  "started_at": "2026-12-22T16:11:25.212Z",
+  "finished_at": "2026-12-22T16:20:27.513Z",
   "stopped": "done",
   "limit": null,
   "translated": 7936,
