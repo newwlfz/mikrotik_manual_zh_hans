@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/resource
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "资源"
-translated_at: "2026-12-16T03:36:19.340Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 常规 {#general}

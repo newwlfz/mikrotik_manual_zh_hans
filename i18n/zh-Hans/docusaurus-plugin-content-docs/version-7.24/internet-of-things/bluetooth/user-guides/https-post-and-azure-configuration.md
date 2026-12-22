@@ -1,12 +1,12 @@
 ---
-title: "HTTPS post 和 Azure 配置"
+title: "HTTPS post 与 Azure 配置"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "HTTPS post 和 Azure 配置"
-translated_at: "2026-12-13T16:30:16.705Z"
+sidebar_label: "HTTPS POST 和 Azure 配置"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 简介 {#introduction}
@@ -15,7 +15,7 @@ translation_source: "llm"
 
 在开始设置之前，你需要在 Azure 系统中创建账户。具体操作方法请参阅此[链接](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account?icid=azurefreeaccount)。
 
-Azure 提供多种不同的选项和服务，其中许多选项/服务都有价格表。有关定价的详细信息，请参阅[链接](https://www.azure.cn/en-us/pricing/)。
+Azure 提供许多不同的选项和服务，其中许多选项和服务都有价目表。有关定价的详细信息，请参阅此[链接](https://www.azure.cn/en-us/pricing/)。
 
 ### Azure 配置 {#azure-configuration}
 
@@ -75,7 +75,7 @@ Azure 提供多种不同的选项和服务，其中许多选项/服务都有价�
 
 #### 使用脚本进行 HTTPS POST {#https-post-with-a-script}
 
-使用 [fetch 工具](/docs/system-information-and-utilities/fetch) 即可实现 HTTPS POST。为了将来自蓝牙标签（本例中为 TG-BT5-XX）的数据 POST 到 Azure，将使用脚本。脚本示例如下。
+使用 [fetch 工具](../../../system-information-and-utilities/fetch.md) 即可实现 HTTPS POST。为了将来自蓝牙标签（本例中为 TG-BT5-XX）的数据 POST 到 Azure，将使用脚本。脚本示例如下。
 
 以符号 `#` 开头的每一行都是说明性内容，用于描述将在该行下方配置的参数。请修改引号 `""` 内适用于你具体情况的参数。
 

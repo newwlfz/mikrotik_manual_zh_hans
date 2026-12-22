@@ -6,10 +6,6 @@ tags:
   - 'iot'
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/lora/user-guides/chirpstack
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T06:11:13.460Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 [ChirpStack](https://www.chirpstack.io/) 是一个开源的 LoRaWAN 服务器，可在本地安装。

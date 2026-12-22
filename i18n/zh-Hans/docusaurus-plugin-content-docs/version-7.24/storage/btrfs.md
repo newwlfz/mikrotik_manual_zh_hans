@@ -7,14 +7,10 @@ tags:
   - 'file-system'
 source: https://manual.mikrotik.com/docs/7.24/storage/btrfs
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:38:06.969Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 :::info
-Btrfs 页面上描述的功能从 RouterOS v7.18beta2 开始提供，并且需要 [Storage](/docs) 软件包。
+Btrfs 页面上描述的功能从 RouterOS v7.18beta2 开始提供，并且需要 [Storage](/docs/7.24) 软件包。
 :::
 
 Btrfs 是一种功能丰富的写时复制文件系统，自 2007 年起便已存在。它是某些流行 Linux 发行版（如 [Fedora](https://en.wikipedia.org/wiki/Fedora_Linux)）的默认文件系统，并被许多大型公司（如 [Meta](https://en.wikipedia.org/wiki/Meta_Platforms)）用于其数据中心。多年来，它已证明自身比其他流行文件系统更稳定、更灵活。最重要的功能包括：
@@ -38,6 +34,6 @@ Btrfs 是一种功能丰富的写时复制文件系统，自 2007 年起便已�
 
 ## 另请参阅 {#see-also}
 
-- [Btrfs RAID](/docs/storage/raid) —— RAID1 和 RAID10 配置、磁盘更换以及 BraidHealthCheck 脚本。
-- [Btrfs 子卷和快照](/docs/storage/btrfs/snapshots) —— 创建子卷、创建快照以及在设备之间传输快照。
-- [Btrfs 维护](/docs/storage/btrfs/maintenance) —— 定期执行 scrub 和 balance、自动轮换快照以及管理可用空间。
+- [Btrfs RAID](./raid.md) —— RAID1 和 RAID10 配置、磁盘更换以及 BraidHealthCheck 脚本。
+- [Btrfs 子卷和快照](./btrfs/snapshots.md) —— 创建子卷、创建快照以及在设备之间传输快照。
+- [Btrfs 维护](./btrfs/maintenance.md) —— 定期执行 scrub 和 balance、自动轮换快照以及管理可用空间。

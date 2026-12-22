@@ -7,15 +7,15 @@ tags:
   - 'storage'
 source: https://manual.mikrotik.com/docs/7.24/storage/encrypted-storage
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "加密存储（dm-crypt）"
-translated_at: "2026-12-13T21:38:06.969Z"
+sidebar_label: "加密存储 (dm-crypt)"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 :::info
-此功能需要 [Storage](/docs/storage/encrypted-storage) 软件包。
+此功能需要 [Storage](./encrypted-storage.md) 软件包。
 :::
 
 驱动器或设备与 `type=crypted` 配合使用，以创建 `dm_crypt` 加密存储。`dm-crypt` 是一种透明磁盘加密子系统，旨在为块设备提供加密。

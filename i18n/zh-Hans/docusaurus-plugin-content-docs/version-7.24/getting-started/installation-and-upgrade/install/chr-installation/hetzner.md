@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation/hetzner
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CHR：Hetzner Cloud 安装"
-translated_at: "2026-12-13T08:43:16.703Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 概述 {#overview}
@@ -46,7 +46,7 @@ Cloud Hosted Router (CHR) 是专为在 x86_64 虚拟化环境中运行而设计�
 
 安装完成后，执行 `reboot` 命令重启服务器。
 :::warning
-立即[保护你的 RouterOS](/docs/getting-started/securing-your-router) 安装，这一点至关重要！
+立即[保护你的 RouterOS](../../../securing-your-router.md) 安装，这一点至关重要！
 :::
 
 请确保 RouterOS 保持更新，并遵循最佳安全实践，以保障服务器的安全性和性能。

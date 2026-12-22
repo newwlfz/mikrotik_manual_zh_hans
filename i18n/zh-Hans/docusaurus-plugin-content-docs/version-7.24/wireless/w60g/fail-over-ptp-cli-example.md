@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/wireless/w60g/fail-over-ptp-cli-example
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "故障转移 PtP CLI 示例"
-translated_at: "2026-12-14T07:11:48.711Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 摘要 {#summary}
@@ -61,9 +61,9 @@ Flags: X - disabled, R - running
  0 R name="bridge" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled arp-timeout=auto mac-address=1A:7F:BB:41:B0:94 protocol-mode=rstp  fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6  vlan-filtering=no dhcp-snooping=no
 ```
 
-### 设置 60Ghz 无线连接 {#set-up-60ghz-wireless-connection}
+### 配置 60Ghz 无线连接 {#set-up-60ghz-wireless-connection}
 
-前面说明的所有步骤与 Bridge 和 Station 设备相同。配置无线接口时，需要使用不同的模式。  
+之前说明的所有步骤与 Bridge 和 Station 设备相同。配置无线接口时，需要使用不同的模式。  
 
 #### 对于网桥设备 {#for-bridge-device}
 
@@ -145,7 +145,7 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
 
 ### 其他配置 {#additional-configuration}
 
-完成前述所有步骤后，应建立链路。建议在两台设备上设置管理员密码。
+应在完成前面说明的所有步骤后再建立链路。建议在两台设备上都设置管理员密码。
 
 ### 故障排查 {#troubleshooting}
 

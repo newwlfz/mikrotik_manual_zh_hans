@@ -2,9 +2,9 @@
 title: "apply-changes"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/system/package/apply-changes
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T02:51:15.269Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -16,5 +16,5 @@ translation_source: "llm"
 应用已计划的更改并重启设备。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="ignore-missing" typ="bool" unset="1">Upgrade only the RouterOS main package, omitting packages that are missing or not uploaded.</ArgTableRow>
+<ArgTableRow arg="ignore-missing" typ="bool" unset="1">仅升级 RouterOS 主软件包，跳过缺失或未上传的软件包。</ArgTableRow>
 </ArgTable>

@@ -7,10 +7,6 @@ tags:
   - 'ipsec'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/l2tp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T04:43:22.074Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 本节介绍 L2TP 示例。可用其配置 LAC 与 LNS 场景以及相关的 L2TP 互操作案例。
@@ -47,7 +43,7 @@ L2TP 不为隧道流量提供加密机制。可使用 IPsec 提供额外的安�
 | **max-mtu**（*integer*；默认值：**1450**） | 最大传输单元。L2TP 接口在不进行数据包分片的情况下能够发送的最大数据包大小。 |
 | **mrru**（*disabled \| integer*；默认值：**disabled**） | 链路上可接收的最大数据包大小。如果数据包大于隧道 MTU，它将被拆分为多个数据包，从而允许通过隧道发送完整大小的 IP 或以太网数据包。 |
 | **name**（*string*；默认值：） | 接口的描述性名称。 |
-| **password**（*string*；默认值：**""**）*[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于认证的密码。 |
+| **password**（*string*；默认值：**""**）*[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于认证的密码。 |
 | **profile**（*name*；默认值：**default-encryption**） | 指定建立隧道时使用的 PPP profile 配置。 |
 | **user**（*string*；默认值：） | 用于认证的用户名。 |
 | **use-ipsec**（*yes \| no*；默认值：**no**） | 启用此选项后，将添加动态 IPSec 对等体配置和策略（传输模式），以把 L2TP 连接封装到 IPSec 隧道中。<br/><br/><strong>注意：</strong>此模式下，位于同一 NAT 之后的多个 L2tp/ipsec 客户端将无法工作。要实现此类场景，请禁用 use-ipsec，并为启用了 tunnel=yes、level=unique 设置的客户端配置静态策略。<br/><br/> |
@@ -59,7 +55,7 @@ L2TP 不为隧道流量提供加密机制。可使用 IPsec 提供额外的安�
 | **copy-from** | 复制已创建的对等体。 |
 | **src-address** | 指定源地址。 |
 | **l2tpv3-circuit-id** | 设置虚拟电路标识符，以绑定 L2TPv3 控制通道的一端。 |
-| **ipsec-secret**（*string*；默认值：）*[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 启用 use-ipsec 时使用的预共享密钥。 |
+| **ipsec-secret**（*string*；默认值：）*[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 启用 use-ipsec 时使用的预共享密钥。 |
 
 ## L2TP 服务器 {#l2tp-server}
 
@@ -85,7 +81,7 @@ L2TP 不为隧道流量提供加密机制。可使用 IPsec 提供额外的安�
 | **keepalive-timeout** (*integer*; Default: **30**) | 如果在 keepalive-timeout 周期内服务器未收到任何数据包，它将每秒发送一次 keepalive 数据包，共五次。如果服务器仍未收到客户端的任何响应，则客户端将在 5 秒后断开连接。日志将显示 5 条“LCP missed echo reply”消息，然后断开连接。 |
 | **max-mtu** (*integer*; Default: **1450**) | 最大传输单元。L2TP 接口在不进行数据包分片的情况下能够发送的最大数据包大小。 |
 | **use-ipsec** (*no \| yes \| require*; Default: **no**) | 启用该选项后，将添加动态 IPsec 对端配置，以适应大多数 L2TP 移动办公场景。选择 require 时，服务器仅接受封装在 IPsec 隧道中的 L2TP 连接尝试。 |
-| **ipsec-secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 启用 use-ipsec 时使用的预共享密钥。 |
+| **ipsec-secret** (*string*; Default: ) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 启用 use-ipsec 时使用的预共享密钥。 |
 | **accept-proto-version** ( all *\|* l2tpv2 *\|* l2tpv3; Default: **all** ) cli-only | 指定协议版本。 |
 | **accept-pseudowire-type** ( all *\|* ether *\|* ppp; Default: **all** ) | 为特定的伪线类型设置伪线信令协议。 |
 | **allow-fast-path** (*no \| yes*; Default: **no** ) | 在 Linux 内核中转发数据包而不进行额外处理。 |
@@ -168,4 +164,4 @@ Layer 2 Tunnel Protocol Version 3（L2TPv3）由互联网工程任务组（IETF�
 | **digest-hash** (*md5 \| none \| sha1* ; Default: **md5** ) | 指定要使用的哈希函数。 |
 | **use-l2-specific-sublayer** ( *yes \| no*; Default: **no**) | 启用 L2TPv3 以太网伪线二层默认子层。 |
 | **circuit-id** | 设置虚拟电路标识符，以绑定 L2TPv3 控制通道的一端。它可作为每个冗余伪线的标识符。 |
-| **ipsec-secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 启用 use-ipsec 时使用的预共享密钥。 |
+| **ipsec-secret** (*string*; Default: ) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 启用 use-ipsec 时使用的预共享密钥。 |

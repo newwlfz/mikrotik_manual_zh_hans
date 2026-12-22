@@ -2,10 +2,6 @@
 title: "ip-scan"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/ip-scan
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T23:13:02.196Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 命令
 
-查找网络中的主机，仅支持 IPv4。使用 `address-range` 时，路由器探测范围内每个地址，并列出响应的主机；仅使用 `interface` 时，路由器不发送探测数据包，仅列出在该接口流量中观察到的地址。扫描将持续运行，直至手动停止或达到 `duration` 所指定的时长。示例请参阅 [IP Scan](/docs/diagnostics-monitoring-and-troubleshooting/ip-scan)。
+查找网络中的主机，仅支持 IPv4。使用 `address-range` 时，路由器探测范围内每个地址，并列出响应的主机；仅使用 `interface` 时，路由器不发送探测数据包，仅列出在该接口流量中观察到的地址。扫描将持续运行，直至手动停止或达到 `duration` 所指定的时长。示例请参阅 [IP 扫描](../../diagnostics-monitoring-and-troubleshooting/ip-scan.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dhcp">dhcp</ArgTableRow>

@@ -7,10 +7,6 @@ tags:
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/ipsec
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T12:19:30.957Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 本节介绍 IPsec 示例与集成。可用于配置 IKEv2、预共享密钥和后量子密钥工作流，以及第三方 VPN 连接。
@@ -23,7 +19,7 @@ IPsec 协议套件可分为以下几组：
 - **Authentication Header (AH)**，见 RFC 4302。
 - **Encapsulating Security Payload (ESP)**，见 RFC 4303。
 
-## Internet 密钥交换协议（IKE） {#internet-key-exchange-protocol-ike}
+## Internet 密钥交换协议（IKE）
 
 Internet Key Exchange（IKE）是一种协议，为 Internet Security Association and Key Management Protocol（ISAKMP）框架提供经过认证的密钥材料。其他密钥交换方案也可与 ISAKMP 配合使用，但 IKE 是使用最广泛的一种。二者共同提供了主机认证和安全关联（SA）自动管理的手段。
 
@@ -59,23 +55,23 @@ IKE 可选地提供完美前向保密（PFS），这是密钥交换的一种特�
 
 密钥材料的生成在计算上开销很大。例如，即使在一台非常快的计算机上，modp8192 组交换也可能需要数秒。它通常每次 Phase 1 交换只进行一次，而 Phase 1 交换在任意一对主机之间只发生一次，随后会长期保持。PFS 也会将这一高开销操作添加到每次 Phase 2 交换中。
 
-### Diffie-Hellman 组 {#diffie-hellman-groups}
+### Diffie-Hellman 组
 
 Diffie-Hellman（DH）密钥交换协议允许两个最初没有共享密钥的参与方安全地建立一个共享密钥。支持以下 Modular Exponential（MODP）和 ECP Diffie-Hellman（也称为“Oakley”）组：
 
 | Diffie-Hellman 组 | 名称 | 参考 |
 | :-- | :-- | :-- |
-| Group 1 | 768-bit MODP group | RFC 2409 |
-| Group 2 | 1024-bit MODP group | RFC 2409 |
-| Group 5 | 1536-bit MODP group | RFC 3526 |
-| Group 14 | 2048-bit MODP group | RFC 3526 |
-| Group 15 | 3072-bit MODP group | RFC 3526 |
-| Group 16 | 4096-bit MODP group | RFC 3526 |
-| Group 17 | 6144-bit MODP group | RFC 3526 |
-| Group 18 | 8192-bit MODP group | RFC 3526 |
-| Group 19 | 256-bit random ECP group | RFC 5903 |
-| Group 20 | 384-bit random ECP group | RFC 5903 |
-| Group 21 | 521-bit random ECP group | RFC 5903 |
+| 组 1 | 768 位 MODP 组 | RFC 2409 |
+| 组 2 | 1024 位 MODP 组 | RFC 2409 |
+| 组 5 | 1536 位 MODP 组 | RFC 3526 |
+| 组 14 | 2048 位 MODP 组 | RFC 3526 |
+| 组 15 | 3072 位 MODP 组 | RFC 3526 |
+| 组 16 | 4096 位 MODP 组 | RFC 3526 |
+| 组 17 | 6144 位 MODP 组 | RFC 3526 |
+| 组 18 | 8192 位 MODP 组 | RFC 3526 |
+| 组 19 | 256 位随机 ECP 组 | RFC 5903 |
+| 组 20 | 384 位随机 ECP 组 | RFC 5903 |
+| 组 21 | 521 位随机 ECP 组 | RFC 5903 |
 
 有关标准的更多信息可查看[此处](https://www.iana.org/assignments/ipsec-registry/ipsec-registry.xhtml)。
 
@@ -93,11 +89,11 @@ DH Group 2（1024 位）— 应谨慎使用，因为它在常用组中安全性�
 要为网络基础设施计算适当的安全级别，请先确定所需的安全位数，并估算解密受保护数据所需的时间。根据这些要求，选择适当的算法。参考资料请见 [https://www.keylength.com/en/4/](https://www.keylength.com/en/4/)。
 :::
 
-### IKE 流量 {#ike-traffic}
+### IKE 流量
 
 为避免 IKE 数据包命中某些 SPD 规则、且需要用尚未建立的 SA 加密（该数据包可能正试图建立此 SA）而引发的问题，源 UDP 端口为 500 的本地发起数据包不经过 SPD 处理。同样，要交付给本地的、目的 UDP 端口为 500 的数据包也不经过入站策略检查。
 
-### 配置步骤 {#setup-procedure}
+### 配置步骤
 
 要使 IPsec 通过 IKE-ISAKMP 进行自动密钥协商正常工作，必须配置 policy、peer 和 proposal（可选）条目。
 
@@ -105,9 +101,9 @@ DH Group 2（1024 位）— 应谨慎使用，因为它在常用组中安全性�
 IPsec 对时间变化非常敏感。如果 IPsec 隧道两端的时间同步不一致（例如，不同的 NTP 服务器未使用相同的时间戳更新时间），隧道将中断，并且必须重新建立。
 :::
 
-### EAP 认证方法 {#eap-authentication-methods}
+### EAP 认证方法
 
-| Outer Auth | Inner Auth |
+| 外部认证 | 内部认证 |
 | :-- | :-- |
 | EAP-GTC |  |
 | EAP-MD5 |  |
@@ -127,7 +123,7 @@ IKEv2 认证不支持 AES-GCM 加密。
 **重要：** 不支持使用 ed25519 认证。
 :::
 
-## 认证头（AH） {#authentication-header-ah}
+## 认证头（AH）
 
 AH 是一种协议，它通过添加根据数据报中的值计算出的报头，为数据报的全部或部分内容提供认证。计算时使用数据报的哪些部分，以及报头的位置，取决于使用的是隧道模式还是传输模式。
 
@@ -135,15 +131,15 @@ AH 报头的存在可以验证消息的完整性，但不会对消息进行加�
 
 RouterOS 支持以下用于 AH 的认证算法：
 
-- SHA2 (256, 512)
+- SHA2（256、512）
 - SHA1
 - MD5
 
-### 传输模式 {#transport-mode}
+### 传输模式
 
 在传输模式下，AH 头插入到 IP 头之后。使用 IP 数据和 IP 头计算认证值。传输过程中可能发生变化的 IP 字段（如 TTL 和跳数）在认证前会被置为零值。
 
-### 隧道模式 {#tunnel-mode}
+### 隧道模式
 
 在隧道模式下，原始 IP 数据包会被封装到一个新的 IP 数据包中。所有原始 IP 数据包都会经过认证。
 
@@ -157,13 +153,13 @@ ESP 的字段打包方式与 AH 截然不同。它并非只有一个报头，而
 - **ESP Trailer**：该部分位于加密数据之后。它包含用于对齐加密数据的填充。
 - **ESP Authentication Data**：该字段包含完整性校验值（ICV）；当使用 ESP 的可选认证功能时，该值按与 AH 协议类似的方式计算得出。
 
-### 传输模式 {#transport-mode-1}
+### 传输模式
 
 在传输模式下，ESP 头插入到原始 IP 头之后。ESP 尾部和认证值添加到数据包末尾。在此模式下，仅对 IP 载荷进行加密和认证；IP 头不受保护。
 
 ![](/img/e820cafb5508d83a.webp)
 
-### 隧道模式 {#tunnel-mode-1}
+### 隧道模式
 
 在隧道模式下，原始 IP 数据包被封装在新的 IP 数据包中，从而保护 IP 载荷和 IP 头。
 
@@ -177,7 +173,7 @@ RouterOS ESP 支持各种加密和认证算法。
 
 - **MD5**
 - **SHA1**
-- **SHA2 (256-bit, 512-bit)**
+- **SHA2（256 位、512 位）**
 
 #### Encryption
 
@@ -188,7 +184,7 @@ RouterOS ESP 支持各种加密和认证算法。
 - **DES** - 56 位 DES-CBC 加密算法。
 - **3DES** - 168 位（3 x 56 位）DES 加密算法。
 
-### 硬件加速 {#hardware-acceleration}
+### 硬件加速
 
 硬件加速利用 CPU 内置的加密引擎，加快加密速度。
 
@@ -229,7 +225,7 @@ RouterOS ESP 支持各种加密和认证算法。
 
 各种加密与哈希算法组合的 IPsec 吞吐量结果发布在 [MikroTik 产品页面](https://mikrotik.com/products) 上。
 
-### 带 NAT 的 RoadWarrior 客户端 {#roadwarrior-client-with-nat}
+### 带 NAT 的 RoadWarrior 客户端
 
 考虑如下图所示的设置。RouterOS 作为 RoadWarrior 客户端连接到办公网络，从而允许访问其内部资源。
 
@@ -275,7 +271,7 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 dst-address=192.168.55.0
 chain=srcnat action=src-nat to-addresses=192.168.77.254 dst-address=10.5.8.0/24 src-address-list=local-RW
 ```
 
-### 仅允许 IPsec 封装的流量 {#allow-only-ipsec-encapsulated-traffic}
+### 仅允许 IPsec 封装的流量
 
 在某些场景中，出于安全考虑，当入站/出站数据包未加密时，需要丢弃来自/发往特定网络的访问。例如，在 L2TP/IPsec 部署中，需要丢弃未加密的 L2TP 连接尝试。
 
@@ -285,7 +281,7 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 dst-address=10.5.8.0/24 
 - 使用通用 IPsec 策略，将 action 设置为 **drop** 并设置较低优先级（可用于动态策略生成的 Road Warrior 部署）。
 - 在 mangle 中设置 DSCP 或优先级，并在解封装后于防火墙中匹配相同的值。
 
-#### IPsec 策略匹配器 {#ipsec-policy-matcher}
+#### IPsec 策略匹配器
 
 设置 IPsec policy matcher，使其接受与任一 IPsec policy 匹配的所有数据包，并丢弃其余数据包：
 
@@ -308,7 +304,7 @@ add chain=input comment="ipsec policy matcher" in-interface=WAN ipsec-policy=in,
 add action=drop chain=input protocol=udp dst-port=1701 comment="drop l2tp" in-interface=WAN log=yes
 ```
 
-#### 使用通用 IPsec policy {#using-generic-ipsec-policy}
+#### 使用通用 IPsec policy
 
 此方法通过添加一条动作为 drop 的默认策略来生效。本示例假设 L2TP/IPsec 服务器位于公网地址 1.1.1.1，并丢弃所有未加密的 L2TP：
 
@@ -340,9 +336,9 @@ ipsec-protocols=esp tunnel=yes sa-src-address=1.1.1.1
 sa-dst-address=0.0.0.0 proposal=default manual-sa=none
 ```
 
-### 在 Peer 配置中手动指定 local-address 参数 {#manually-specifying-local-address-parameter-under-peer-configuration}
+### 在 Peer 配置中手动指定 local-address 参数
 
-#### 使用不同的路由表 {#using-different-routing-table}
+#### 使用不同的路由表
 
 IPsec 与 RouterOS 中的其他服务一样，无论 Peer 配置使用哪个 local-address 参数，都使用主路由表。必须为 IKE 和 IPSec 流量都应用路由标记。
 
@@ -388,7 +384,7 @@ add action=mark-connection chain=output connection-mark=no-mark dst-address=10.1
 add action=mark-routing chain=output connection-mark=ipsec new-routing-mark=backup passthrough=no
 ```
 
-#### 多个 IP 地址共用同一路由表 {#using-the-same-routing-table-with-multiple-ip-addresses}
+#### 多个 IP 地址共用同一路由表
 
 公网接口上存在同一子网的多个 IP 地址。masquerade 规则配置在 out-interface 上。必须显式使用其中一个 IP 地址。
 
@@ -431,15 +427,15 @@ phase 1 连接使用的源地址与指定地址不同，并且日志中会出现
 add action=accept chain=srcnat protocol=udp src-port=500,4500 place-before=0
 ```
 
-## 应用示例 {#application-examples}
+## 应用示例
 
-### 站点到站点 IPsec（IKEv1）隧道 {#site-to-site-ipsec-ikev1-tunnel}
+### 站点到站点 IPsec（IKEv1）隧道
 
 以下图所示的设置为例。两台远程办公室路由器连接到互联网，办公室工作站位于 NAT 之后。每个办公室都有自己的本地子网：Office1 为 10.1.202.0/24，Office2 为 10.1.101.0/24。两个远程办公室都需要通过安全隧道连接到路由器后方的本地网络。
 
 ![](/img/e82d4ebd9d1188e7.webp)
 
-#### **站点 1 配置** {#site-1-configuration}
+#### **站点 1 配置**
 
 首先，使用符合自身需求的更强或更弱的加密参数，创建新的 Phase 1 profile 和 Phase 2 proposal 条目。应为每个菜单分别创建条目，使其对每个 peer 都是唯一的，以便日后需要调整任何设置。这些参数在各站点之间必须一致，否则连接无法建立。
 
@@ -475,7 +471,7 @@ add peer=ike1-site2 secret=thisisnotasecurepsk
 add src-address=10.1.202.0/24 src-port=any dst-address=10.1.101.0/24 dst-port=any tunnel=yes action=encrypt proposal=ike1-site2 peer=ike1-site2
 ```
 
-#### **站点 2 配置** {#site-2-configuration}
+#### **站点 2 配置**
 
 办公室 2 的配置与办公室 1 几乎相同，只需正确配置 IP 地址。首先创建新的 Phase 1 配置文件和 Phase 2 提议条目：
 
@@ -510,7 +506,7 @@ active-peers print
 installed-sa print
 ```
 
-#### **NAT 和 Fasttrack 绕过** {#nat-and-fasttrack-bypass}
+#### **NAT 和 Fasttrack 绕过**
 
 此时，如果尝试通过 IPsec 隧道发送流量，将无法正常工作；数据包会丢失。这是因为两台路由器都配置了 NAT 规则（masquerade），会在数据包被加密前修改源地址。由于源地址与策略配置中指定的地址不匹配，路由器无法加密该数据包。详情请参阅 IPsec 数据包流示例。
 
@@ -556,13 +552,13 @@ add action=notrack chain=prerouting src-address=10.1.101.0/24 dst-address=10.1.2
 add action=notrack chain=prerouting src-address=10.1.202.0/24 dst-address=10.1.101.0/24
 ```
 
-### 使用 DNS 的 IPsec（IKEv2）站点到站点 GRE 隧道 {#site-to-site-gre-tunnel-over-ipsec-ikev2-using-dns}
+### 使用 DNS 的 IPsec（IKEv2）站点到站点 GRE 隧道
 
 本示例说明当一侧或两侧站点没有静态 IP 地址时，如何在两台 RouterOS 设备之间建立安全且加密的 GRE 隧道。要进行此配置，必须先为其中一台充当响应方（服务器）的设备分配 DNS 名称。为简化说明，本示例使用 RouterOS 内置的 DDNS 服务 IP/Cloud。
 
 ![](/img/a4224852afe39ede.webp)
 
-#### 站点 1（服务器）配置 {#site-1-server-configuration}
+#### 站点 1（服务器）配置
 
 本端用于侦听传入连接并充当响应方。使用 mode config 为第二个站点提供 IP 地址。首先，创建一个 loopback（空白）网桥，并为其分配一个 IP 地址，该地址稍后将用于建立 GRE 隧道。
 
@@ -635,7 +631,7 @@ add address=172.16.1.1/30 interface=gre-tunnel1
 add dst-address=10.1.202.0/24 gateway=172.16.1.2
 ```
 
-#### Site 2（客户端）配置 {#site-2-client-configuration}
+#### Site 2（客户端）配置
 
 与服务器配置类似，首先创建新的 Phase 1 配置文件和 Phase 2 提议配置。由于此站点是发起方，你可以使用更具体的配置文件配置来控制具体使用哪些加密参数，只需确保它们与服务器端配置的参数有重叠。
 
@@ -710,13 +706,13 @@ add address=172.16.1.2/30 interface=gre-tunnel1
 add dst-address=10.1.101.0/24 gateway=172.16.1.1
 ```
 
-### 使用 IKEv2 和 RSA 认证配置 Road Warrior {#road-warrior-setup-using-ikev2-with-rsa-authentication}
+### 使用 IKEv2 和 RSA 认证配置 Road Warrior
 
 本示例说明如何在连接到互联网的设备（Road Warrior 客户端）与运行 RouterOS 并充当服务器的设备之间建立安全的 IPsec 连接。
 
 ![](/img/15261a1aca9285d4.webp)
 
-#### RouterOS 服务器配置 {#routeros-server-configuration}
+#### RouterOS 服务器配置
 
 配置 IPsec 之前，必须先设置证书。可以使用独立的证书颁发机构来管理证书；不过在本示例中，自签名证书是在 RouterOS 的 System/Certificates 菜单中生成的。要将各种设备连接到服务器，必须满足以下证书要求：
 
@@ -761,14 +757,14 @@ add name=ike2-policies
 add dst-address=192.168.77.0/24 group=ike2-policies proposal=ike2 src-address=0.0.0.0/0 template=yes
 ```
 
-创建新的 IPsec 对等体条目，监听所有传入的 IKEv2 请求。
+新建一个 IPsec peer 条目，用于监听所有传入的 IKEv2 请求。
 
 ```ros
 /ip/ipsec/peer
 add exchange-mode=ike2 name=ike2 passive=yes profile=ike2
 ```
 
-##### Identity 配置 {#identity-configuration}
+##### Identity 配置
 
 identity 菜单可用于匹配特定的远程对端，并为每个对端分配不同的配置。首先，创建一个默认 identity，使其接受所有对端，但使用对端的证书验证其身份。
 
@@ -795,18 +791,18 @@ add address=192.168.66.2 address-prefix-length=32 name=usr_A split-include=192.1
 add auth-method=digital-signature certificate=server1 generate-policy=port-strict match-by=certificate mode-config=usr_A peer=ike2 policy-template-group=ike2-policies remote-certificate=rw-client1
 ```
 
-##### （可选）拆分隧道配置 {#optional-split-tunnel-configuration}
+##### （可选）拆分隧道配置
 
-拆分隧道是一种方法，允许远程接入客户端仅访问特定的受保护网络，同时根据其内部路由表发送其余流量（而不是通过隧道发送所有流量）。要配置拆分隧道，请更改 mode config 参数。
+拆分隧道是一种方法，允许漫游客户端仅访问特定的受保护网络，同时根据其内部路由表发送其余流量（而不是将所有流量都通过隧道发送）。要配置拆分隧道，请更改 mode config 参数。
 
-例如，仅允许远程接入客户端访问 10.5.8.0/24 网络。
+例如，仅允许漫游客户端访问 10.5.8.0/24 网络。
 
 ```ros
 /ip/ipsec/mode-conf
 set [find name="rw-conf"] split-include=10.5.8.0/24
 ```
 
-还可以发送指定的 DNS 服务器供客户端使用。默认使用 system-dns=yes，这会发送路由器自身在 IP/DNS 中配置的 DNS 服务器。使用 static-dns 参数强制客户端使用其他 DNS 服务器。
+还可以为客户端指定要使用的 DNS 服务器。默认使用 system-dns=yes，它会发送路由器自身在 IP/DNS 中配置的 DNS 服务器。使用 static-dns 参数强制客户端改用其他 DNS 服务器。
 
 ```ros
 /ip/ipsec/mode-conf
@@ -824,7 +820,7 @@ add action=drop chain=forward src-address=192.168.77.0/24 dst-address=!10.5.8.0/
 拆分网络并非安全措施。客户端（发起方）仍可请求不同的 Phase 2 流量选择器。
 :::
 
-##### 生成客户端证书 {#generating-client-certificates}
+##### 生成客户端证书
 
 为客户端生成新证书，并使用之前创建的 CA 对其进行签名。
 
@@ -862,7 +858,7 @@ export-certificate rw-client1 export-passphrase=1234567890
 
 现在路由器 Files 部分中有三个文件：*cert\_export\_ca.crt*、*cert\_export\_rw-client1.crt* 和 *cert\_export\_rw-client1.key*，应将这些文件安全地传输到客户端设备。
 
-##### 已知限制 {#known-limitations}
+##### 已知限制
 
 以下列出常见客户端软件 IKEv2 实现中的已知限制。
 
@@ -874,7 +870,7 @@ export-certificate rw-client1 export-passphrase=1234567890
 
 - 尽管某些实现可在 phase 2 使用不同的 PFS 组，但请在 proposals 下使用 pfs-group=none，以避免任何兼容性问题。
 
-#### RouterOS 客户端配置 {#routeros-client-configuration}
+#### RouterOS 客户端配置
 
 在 RouterOS 中导入 PKCS12 格式的证书。
 
@@ -965,7 +961,7 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 src-address-list=local d
 确保动态模式配置地址不属于本地网络。
 :::
 
-#### Windows 客户端配置 {#windows-client-configuration}
+#### Windows 客户端配置
 
 在 Windows 计算机上打开 PKCS12 格式的证书文件。按照说明安装证书。选择 Local Machine 存储位置。![](/img/7f0720a59f02c365.webp) 现在可以转到 Network and Internet settings -> VPN 并添加新配置。填写 Connection name、Server name, or address 参数。在 VPN type 下选择 IKEv2。完成后，选择“Use machine certificates”。可在 Network and Sharing Center 中单击 VPN 连接的 Properties 菜单完成此操作。该设置位于 Security 选项卡下。
 
@@ -973,9 +969,9 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 src-address-list=local d
 
 Windows 10 与以下 Phase 1（profiles）和 Phase 2（proposals）提议集兼容：
 
-| Phase 1 |  |  |
+| 阶段 1 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | DH Group |
+| 哈希算法 | 加密算法 | DH 组 |
 | SHA1 | 3DES | modp1024 |
 | SHA256 | 3DES | modp1024 |
 | SHA1 | AES-128-CBC | modp1024 |
@@ -991,14 +987,14 @@ Windows 10 与以下 Phase 1（profiles）和 Phase 2（proposals）提议集兼
 
 | 阶段 2 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | PFS Group |
+| 哈希算法 | 加密算法 | PFS 组 |
 | SHA1 | AES-256-CBC | none |
 | SHA1 | AES-128-CBC | none |
 | SHA1 | 3DES | none |
 | SHA1 | DES | none |
 | SHA1 | none | none |
 
-#### macOS 客户端配置 {#macos-client-configuration}
+#### macOS 客户端配置
 
 在 macOS 电脑上打开 PKCS12 格式的证书文件，并将证书安装到“System”钥匙串中。由于该 CA 证书为自签名证书，需手动将其标记为受信任。在 macOS 的 Keychain Access 应用中，于 System 标签页下找到该证书，并将其标记为 Always Trust。
 
@@ -1010,9 +1006,9 @@ Windows 10 与以下 Phase 1（profiles）和 Phase 2（proposals）提议集兼
 
 macOS 兼容以下 Phase 1（profiles）和 Phase 2（proposals）提案集：
 
-| Phase 1 |  |  |
+| 阶段 1 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | DH Group |
+| 哈希算法 | 加密算法 | DH 组 |
 | SHA256 | AES-256-CBC | modp2048 |
 | SHA256 | AES-256-CBC | ecp256 |
 | SHA256 | AES-256-CBC | modp1536 |
@@ -1021,12 +1017,12 @@ macOS 兼容以下 Phase 1（profiles）和 Phase 2（proposals）提案集：
 
 | 阶段 2 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | PFS Group |
+| 哈希算法 | 加密算法 | PFS 组 |
 | SHA256 | AES-256-CBC | none |
 | SHA1 | AES-128-CBC | none |
 | SHA1 | 3DES | none |
 
-#### iOS 客户端配置 {#ios-client-configuration}
+#### iOS 客户端配置
 
 通常，PKCS12 证书包中还会包含一张 CA 证书，但 iOS 不会安装该 CA 证书，因此需要以 PEM 格式单独安装自签名 CA 证书。在 iOS 设备上打开这些文件，并按提示安装这两张证书。在 iOS 设备上将自签名 CA 证书标记为受信任。此操作可在 Settings -> General -> About -> Certificate Trust Settings 菜单中完成。完成后，在 Settings -> General -> Profiles 菜单下检查这两张证书是否都标记为“verified”。
 
@@ -1038,9 +1034,9 @@ macOS 兼容以下 Phase 1（profiles）和 Phase 2（proposals）提案集：
 
 iOS 兼容以下 Phase 1（配置文件）和 Phase 2（提案）提案集：
 
-| Phase 1 |  |  |
+| 阶段 1 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | DH Group |
+| 哈希算法 | 加密算法 | DH 组 |
 | SHA256 | AES-256-CBC | modp2048 |
 | SHA256 | AES-256-CBC | ecp256 |
 | SHA256 | AES-256-CBC | modp1536 |
@@ -1049,7 +1045,7 @@ iOS 兼容以下 Phase 1（配置文件）和 Phase 2（提案）提案集：
 
 | 阶段 2 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | PFS Group |
+| 哈希算法 | 加密算法 | PFS 组 |
 | SHA256 | AES-256-CBC | none |
 | SHA1 | AES-128-CBC | none |
 | SHA1 | 3DES | none |
@@ -1058,7 +1054,7 @@ iOS 兼容以下 Phase 1（配置文件）和 Phase 2（提案）提案集：
 如果通过 WiFi 连接 VPN，iOS 设备可能会进入睡眠模式并断开与网络的连接。
 :::
 
-#### Android（strongSwan）客户端配置 {#android-strongswan-client-configuration}
+#### Android（strongSwan）客户端配置
 
 Android 没有原生 IKEv2 支持，但你可以使用 Google Play Store 中的 strongSwan，它为 Android 带来了 IKEv2 支持。StrongSwan 接受 PKCS12 格式的证书，因此在 strongSwan 中设置 VPN 连接之前，请先将 PKCS12 证书包下载到 Android 设备。完成后，在 strongSwan 中新建 VPN 配置文件，输入服务器 IP，并选择“IKEv2 Certificate”作为 VPN Type。选择 User certificate 时，点击 Install，并按证书提取流程指定 PKCS12 证书包。保存配置文件，然后点击该 VPN 配置文件测试连接。
 
@@ -1066,9 +1062,9 @@ Android 没有原生 IKEv2 支持，但你可以使用 Google Play Store 中的 
 
 勾选“Show advanced settings”复选框，即可在 strongSwan 中指定自定义加密设置。StrongSwan 默认兼容以下 Phase 1（profiles）和 Phase 2（proposals）提议集：
 
-| Phase 1 |  |  |
+| 阶段 1 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | DH Group |
+| 哈希算法 | 加密算法 | DH 组 |
 | SHA\* | AES-\*-CBC | modp2048 |
 | SHA\* | AES-\*-CBC | ecp256 |
 | SHA\* | AES-\*-CBC | ecp384 |
@@ -1086,9 +1082,9 @@ Android 没有原生 IKEv2 支持，但你可以使用 Google Play Store 中的 
 | SHA\* | AES-\*-GCM | modp6144 |
 | SHA\* | AES-\*-GCM | modp8192 |
 
-| Phase 2 |  |  |
+| 阶段 2 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | PFS Group |
+| 哈希算法 | 加密算法 | PFS 组 |
 | none | AES-256-GCM | none |
 | none | AES-128-GCM | none |
 | SHA256 | AES-256-CBC | none |
@@ -1101,7 +1097,7 @@ Android 没有原生 IKEv2 支持，但你可以使用 Google Play Store 中的 
 | SHA512 | AES-128-CBC | none |
 | SHA1 | AES-128-CBC | none |
 
-#### Linux（strongSwan）客户端配置 {#linux-strongswan-client-configuration}
+#### Linux（strongSwan）客户端配置
 
 下载 PKCS12 证书包，并将其移动到 `/etc/ipsec`.d/private 目录。
 
@@ -1134,15 +1130,15 @@ ipsec restart
 ipsec up ikev2
 ```
 
-### 使用 IKEv2 并由 User Manager 处理 EAP-MSCHAPv2 认证的 Road Warrior 设置（RouterOS v7） {#road-warrior-setup-using-ikev2-with-eap-mschapv2-authentication-handled-by-user-manager-routeros-v7}
+### 使用 IKEv2 并由 User Manager 处理 EAP-MSCHAPv2 认证的 Road Warrior 设置（RouterOS v7）
 
 本示例说明如何在连接到互联网的设备（road warrior 客户端）与运行 RouterOS 并充当 IKEv2 服务器和 User Manager 的设备之间建立安全的 IPsec 连接。User Manager 可以运行在网络中的另一台设备上，但在本示例中，User Manager 和 IKEv2 服务器都配置在同一台设备（Office）上。
 
 ![](/img/15261a1aca9285d4.webp)
 
-#### RouterOS 服务器配置 {#routeros-server-configuration-1}
+#### RouterOS 服务器配置
 
-##### 前提条件 {#requirements}
+##### 前提条件
 
 要使此配置正常工作，必须满足以下先决条件：
 
@@ -1150,7 +1146,7 @@ ipsec up ikev2
 2. 必须能够通过互联网上的 TCP/80 端口访问路由器。如果服务器位于 NAT 之后，请配置端口转发。
 3. 路由器上必须安装 User Manager 软件包。
 
-##### 生成 Let's Encrypt 证书 {#generating-lets-encrypt-certificate}
+##### 生成 Let's Encrypt 证书
 
 EAP-MSCHAPv2 认证需要 TLS 握手，因此服务器必须持有客户端可验证的证书。为简化这一步，可使用 Let's Encrypt 证书，大多数操作系统无需用户干预即可验证该证书。要生成证书，请在 Certificates 菜单下启用 SSL 证书。默认情况下，该命令使用 IP Cloud 提供的动态 DNS 记录，但也可以指定自定义 DNS 名称。该 DNS 记录应指向路由器。
 
@@ -1164,7 +1160,7 @@ EAP-MSCHAPv2 认证需要 TLS 握手，因此服务器必须持有客户端可�
 /certificate/print detail where name~"letsencrypt"
 ```
 
-##### 配置 User Manager {#configuring-user-manager}
+##### 配置 User Manager
 
 首先，允许来自 localhost（即路由器本身）的 RADIUS 请求：
 
@@ -1187,7 +1183,7 @@ set certificate="letsencrypt_2021-04-09T07:10:55Z" enabled=yes
 add name=user1 password=password
 ```
 
-##### 配置 RADIUS 客户端 {#configuring-radius-client}
+##### 配置 RADIUS 客户端
 
 要让路由器使用 RADIUS 服务器进行用户认证，必须添加一个新的 RADIUS 客户端，且该客户端的共享密钥应与 User Manager 上已配置的共享密钥相同。
 
@@ -1196,7 +1192,7 @@ add name=user1 password=password
 add address=127.0.0.1 secret=test service=ipsec
 ```
 
-##### IPsec（IKEv2）服务器配置 {#ipsec-ikev2-server-configuration}
+##### IPsec（IKEv2）服务器配置
 
 添加新的 Phase 1 配置文件和 Phase 2 提议条目，使用 pfs-group=none：
 
@@ -1240,7 +1236,7 @@ add auth-method=eap-radius certificate="letsencrypt_2021-04-09T07:10:55Z" genera
 policy-template-group=ike2-policies
 ```
 
-##### （可选）拆分隧道配置 {#optional-split-tunnel-configuration-1}
+##### （可选）拆分隧道配置
 
 拆分隧道是一种方法，允许漫游客户端仅访问特定的受保护网络，同时根据其内部路由表发送其余流量（而不是将所有流量都通过隧道发送）。要配置拆分隧道，请更改 mode config 参数。
 
@@ -1262,7 +1258,7 @@ set [find name="rw-conf"] system-dns=no static-dns=10.5.8.1
 拆分网络并非安全措施。客户端（发起方）仍可请求不同的 Phase 2 流量选择器。
 :::
 
-##### （可选）为用户分配静态 IP 地址 {#optional-assigning-static-ip-address-to-user}
+##### （可选）为用户分配静态 IP 地址
 
 通过 RADIUS Framed-IP-Address 属性，可以为任意用户分配静态 IP 地址。
 
@@ -1284,11 +1280,11 @@ set [find name="user1"] attributes=Framed-IP-Address:192.168.77.100 shared-users
 set interim-update=1m
 ```
 
-### L2TP/IPsec 基本设置 {#basic-l2tpipsec-setup}
+### L2TP/IPsec 基本设置
 
 本示例演示如何在 RouterOS 上轻松搭建用于漫游客户端（road warrior）连接的 L2TP/IPsec 服务器（适用于 Windows、Android、iOS、macOS 以及其他厂商的 L2TP/IPsec 实现）。
 
-#### RouterOS 服务器配置 {#routeros-server-configuration-2}
+#### RouterOS 服务器配置
 
 第一步是启用 L2TP 服务器：
 
@@ -1329,7 +1325,7 @@ add name=user2 password=234
 
 现在路由器已准备好接受 L2TP/IPsec 客户端连接。
 
-#### RouterOS 客户端配置 {#routeros-client-configuration-1}
+#### RouterOS 客户端配置
 
 要让 RouterOS 作为 L2TP/IPsec 客户端工作，只需添加一个新的 L2TP 客户端即可。
 
@@ -1341,20 +1337,20 @@ password=123 use-ipsec=yes user=user1
 
 这会自动创建动态 IPsec 对等体和策略配置。
 
-### 使用 XFRM 接口的基于路由的 IPsec {#route-based-ipsec-with-xfrm-interfaces}
+### 使用 XFRM 接口的基于路由的 IPsec
 
 基于策略的 IPsec 通过策略中的源地址和目的地址来选择流量。XFRM 接口则增加了基于路由的模式：IPsec 策略组绑定到虚拟接口，流量被路由到该接口，而不再仅由策略选择器匹配。这样便可以在隧道上运行动态路由协议，并使用路由表决定哪些流量进入隧道。
 
-XFRM 接口是其所属策略组中各策略的隧道端点；使用 [`/interface/xfrm`](/docs/cli-reference/interface/xfrm) 进行配置。它的行为与普通接口相同：具有 IP 地址、最大传输单元和运行状态。当使用该接口的 IPsec SA 建立后，会出现 running 标志。
+XFRM 接口是其所属策略组中各策略的隧道端点；使用 [`/interface/xfrm`](../cli-reference/interface/xfrm.md) 进行配置。它的行为与普通接口相同：具有 IP 地址、最大传输单元和运行状态。当使用该接口的 IPsec SA 建立后，会出现 running 标志。
 
 考虑以下场景：两台路由器通过 IPsec 隧道连接。R1 的 underlay 地址为 203.0.113.1，LAN 为 192.168.51.0/28，XFRM 地址为 192.168.50.1/24。R2 的 underlay 地址为 203.0.113.2，LAN 为 192.168.52.0/28，XFRM 地址为 192.168.50.2/24。R1 发起连接，R2 为响应方。请将地址和预共享密钥替换为您自己的值。
 
-#### 使用场景 {#use-cases}
+#### 使用场景
 
 - 通过 IPsec 进行动态路由：分支机构有多个 LAN，并且会随时间新增子网。使用基于策略的 IPsec 时，每个本地和远程子网对都需要有自己的策略。使用 XFRM 接口时，分支机构通过隧道运行 OSPF，并通过 `xfrm1` 路由总部网络；无需添加 IPsec 策略，新子网也会被通告并保持可达。
 - 多 WAN 与策略路由：由于隧道是一条路由，可以使用路由标记或 VRF 将选定流量引导到 `xfrm1`，并且隧道可以在 WAN 链路之间进行故障切换，而无需更改 IPsec 策略。
 
-#### R1 配置 {#r1-configuration}
+#### R1 配置
 
 首先创建本地网桥、XFRM 接口及其 IP 地址：
 
@@ -1402,7 +1398,7 @@ add peer=xfrm-example group=xfrm1-group tunnel=yes src-address=192.168.51.0/28 d
 add dst-address=192.168.52.0/28 gateway=xfrm1
 ```
 
-#### R2 配置 {#r2-configuration}
+#### R2 配置
 
 R2 上的配置与 R1 相同。创建网桥、XFRM 接口及其 IP 地址：
 
@@ -1445,7 +1441,7 @@ add peer=xfrm-example group=xfrm1-group tunnel=yes src-address=192.168.52.0/28 d
 add dst-address=192.168.51.0/28 gateway=xfrm1
 ```
 
-#### 验证 {#verification}
+#### 验证
 
 检查 XFRM 接口是否正在运行：
 

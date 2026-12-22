@@ -8,6 +8,9 @@ tags:
   - 'sdn'
 source: https://manual.mikrotik.com/docs/network-management/openflow
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 RouterOS 支持 OpenFlow [1.0](https://opennetworking.org/wp-content/uploads/2013/04/openflow-spec-v1.0.0.pdf) 和 [1.3](https://opennetworking.org/wp-content/uploads/2014/10/openflow-spec-v1.3.0.pdf)，可在 OpenFlow 控制器与 OpenFlow 代理之间进行通信。

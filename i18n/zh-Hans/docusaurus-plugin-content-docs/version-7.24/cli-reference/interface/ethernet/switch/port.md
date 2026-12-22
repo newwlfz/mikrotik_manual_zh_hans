@@ -2,9 +2,9 @@
 title: "port"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/ethernet/switch/port
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T17:38:38.221Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -367,7 +367,7 @@ translation_source: "llm"
 <ArgTableRow arg="limit-unknown-unicasts" typ="bool" syscap="crs_prestera"></ArgTableRow>
 <ArgTableRow arg="limit-unknown-multicasts" typ="bool" syscap="crs_prestera"></ArgTableRow>
 <ArgTableRow arg="limit-broadcasts" typ="bool" syscap="crs_prestera"></ArgTableRow>
-<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">Layer 3 Hardware Offloading. Hardware routing via this port.</ArgTableRow>
+<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">三层硬件卸载。通过此端口进行硬件路由。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

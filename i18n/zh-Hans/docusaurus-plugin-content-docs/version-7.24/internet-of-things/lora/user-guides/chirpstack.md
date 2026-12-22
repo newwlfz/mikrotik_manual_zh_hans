@@ -6,10 +6,6 @@ tags:
   - 'iot'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/lora/user-guides/chirpstack
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T18:00:20.659Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 [ChirpStack](https://www.chirpstack.io/) 是一个开源的 LoRaWAN 服务器，可在本地安装。
@@ -137,7 +133,7 @@ Lastly:
 
 ### 为标签上电 {#power-on-the-tag}
 
-请参阅 [TG-LR 选项](/hardware/tg-lr-setup-guide) 的完整指南。
+请查阅 [TG-LR 选项](/hardware/tg-lr-setup-guide) 的完整指南。
 
 一开始，标签会处于 “Shutdown” 模式（休眠）。
 
@@ -151,7 +147,7 @@ Lastly:
 
 节点通电后，应立即开始尝试加入网络。
 
-终端设备将发送“Join-request”数据包，并期望收到“Join-accept”作为响应。
+终端设备将发送 “Join-request” 数据包，并期望收到 “Join-accept” 作为响应。
 
 在 RouterOS 中，可以在“**IoT>LoRa>Traffic**”选项卡中查看该交互过程：
 

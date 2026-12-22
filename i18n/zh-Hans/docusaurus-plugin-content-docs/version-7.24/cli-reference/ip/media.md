@@ -2,9 +2,9 @@
 title: "media"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/media
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T22:02:39.812Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -24,7 +24,7 @@ translation_source: "llm"
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="friendly-name" typ="string"></ArgTableRow>
 <ArgTableRow arg="allowed-ip" typ="ipAddr"></ArgTableRow>
-<ArgTableRow arg="allowed-hostname" typ="string">Only IP address of this hostname (as known to DHCP server) will be allowed to access content</ArgTableRow>
+<ArgTableRow arg="allowed-hostname" typ="string">仅允许该主机名的 IP 地址（以 DHCP Server 所知为准）访问内容</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

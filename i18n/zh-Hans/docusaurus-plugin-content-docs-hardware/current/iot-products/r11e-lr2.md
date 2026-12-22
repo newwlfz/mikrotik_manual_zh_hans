@@ -3,9 +3,6 @@ title: "R11e-LR2"
 slug: /r11e-lr2
 source: https://manual.mikrotik.com/hardware/r11e-lr2
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/r11e-lr2-31679419e5e4a56e1f4d2b5566cb004f.pdf" target="_blank" rel="noopener">PDF 文件</a>。

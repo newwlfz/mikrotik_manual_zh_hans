@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/containers/apps
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "应用"
-translated_at: "2026-12-13T05:17:48.459Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 #### 摘要 {#summary}

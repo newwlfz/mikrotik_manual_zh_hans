@@ -2,9 +2,9 @@
 title: "settings"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/console/settings
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T15:42:38.565Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -14,7 +14,7 @@ translation_source: "llm"
 **类型：** 设置目录
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="sanitize-names" typ="bool">replace reserved characters in file and script names with underscores</ArgTableRow>
-<ArgTableRow arg="log-script-errors" typ="bool">write background script failures to log</ArgTableRow>
-<ArgTableRow arg="tab-width" typ="num">default tab width in fullscreen editor</ArgTableRow>
+<ArgTableRow arg="sanitize-names" typ="bool">将文件名和脚本名中的保留字符替换为下划线</ArgTableRow>
+<ArgTableRow arg="log-script-errors" typ="bool">将后台脚本失败写入日志</ArgTableRow>
+<ArgTableRow arg="tab-width" typ="num">全屏编辑器中的默认制表符宽度</ArgTableRow>
 </ArgTable>

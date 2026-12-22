@@ -7,15 +7,11 @@ tags:
   - 'rest-api'
 source: https://manual.mikrotik.com/docs/7.25/developer-guides/rest-api
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T03:36:19.340Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 REST API 通过 HTTP 提供对 RouterOS 命令行的访问。每个菜单对应 `/rest` 下的 URL：`/ip/address` 菜单为 `https://192.168.88.1/rest/ip/address`。JSON 请求可读取、创建、更改和删除配置，并可运行任意控制台命令。脚本、监控系统、自动化工具和 Web 仪表板使用该 API 在不依赖 WinBox 或 SSH 的情况下管理路由器。
 
-REST API 是 [API](/docs/developer-guides/api) 的 JSON 封装：Web 服务器以已认证用户的身份登录 API，并将每个请求作为 API 命令运行。因此，REST API 提供与控制台相同的菜单、参数和权限，[CLI 参考](/docs/cli-reference)对此进行了说明。Web 服务器通过 `www-ssl` 服务（`https://<router>/rest`）经 HTTPS 提供 REST API，并通过 `www` 服务（`http://<router>/rest`）经 HTTP 提供 REST API。
+REST API 是 [API](./api.md) 的 JSON 封装：Web 服务器以已认证用户的身份登录 API，并将每个请求作为 API 命令运行。因此，REST API 提供与控制台相同的菜单、参数和权限，[CLI 参考](../cli-reference.md)对此进行了说明。Web 服务器通过 `www-ssl` 服务（`https://<router>/rest`）经 HTTPS 提供 REST API，并通过 `www` 服务（`http://<router>/rest`）经 HTTP 提供 REST API。
 
 使用 cURL 发起第一个请求。该请求使用[配置 HTTPS](#set-up-https)中的 `rest-ca.crt` 文件，并提示输入[创建 REST 用户](#create-a-rest-user)中 `monitoring` 用户的密码：
 
@@ -29,7 +25,7 @@ curl --cacert rest-ca.crt -u monitoring -G \
 {"board-name":"hAP ax^2","cpu-load":"7","free-memory":"687116288","uptime":"1d7h44m20s"}
 ```
 
-任意 HTTP 客户端均可使用：cURL、wget、编程语言的 HTTP 库，以及另一台 RouterOS 设备上的 [`/tool/fetch`](/docs/system-information-and-utilities/fetch)。
+任意 HTTP 客户端均可使用：cURL、wget、编程语言的 HTTP 库，以及另一台 RouterOS 设备上的 [`/tool/fetch`](../system-information-and-utilities/fetch.md)。
 
 ## Enable REST access
 
@@ -58,9 +54,9 @@ REST API 使用 [HTTP 基本身份验证](https://en.wikipedia.org/wiki/Basic_ac
 
 将路由器文件中的 `rest-ca.crt` 复制到客户端（例如使用 `scp admin@192.168.88.1:rest-ca.crt .`），并使客户端信任该证书：cURL 中使用 `--cacert rest-ca.crt`，Python 中使用 `verify="rest-ca.crt"`。在 URL 中使用证书中命名的地址访问路由器，此处为 `192.168.88.1`；客户端会拒绝为其他名称或地址签发的证书。服务器证书有效期为一年（`days-valid=365`）；在过期前创建新证书。
 
-对于具有公共 DNS 名称的路由器，可以改用 Let's Encrypt 证书；参阅 [证书](/docs/authentication-authorization-accounting/certificates)。如需快速测试，cURL 中的 `-k` 和 wget 中的 `--no-check-certificate` 会跳过检查，同时也失去证书提供的保护。
+对于具有公共 DNS 名称的路由器，可以改用 Let's Encrypt 证书；参阅 [证书](../authentication-authorization-accounting/certificates.md)。如需快速测试，cURL 中的 `-k` 和 wget 中的 `--no-check-certificate` 会跳过检查，同时也失去证书提供的保护。
 
-`www-ssl` 接受 TLS 1.0、1.1 和 1.2。设置 `tls-version=only-1.2` 以拒绝旧版本。未配置证书（`certificate=none`）时，`www-ssl` 仅提供匿名密码套件，浏览器和 cURL 不接受此类密码套件，因此 HTTPS 请求会失败。有关全部服务设置，请参阅 [`/ip/service`](/docs/cli-reference/ip/service)。
+`www-ssl` 接受 TLS 1.0、1.1 和 1.2。设置 `tls-version=only-1.2` 以拒绝旧版本。未配置证书（`certificate=none`）时，`www-ssl` 仅提供匿名密码套件，浏览器和 cURL 不接受此类密码套件，因此 HTTPS 请求会失败。有关全部服务设置，请参阅 [`/ip/service`](../cli-reference/ip/service.md)。
 
 ### 创建 REST 用户 {#create-a-rest-user}
 
@@ -76,11 +72,11 @@ REST API 代表用户登录 API，因此该用户的用户组需要同时包含 
 
 本页中涉及更改配置的示例使用 `admin`。对于脚本，请根据任务所需的策略创建用户；例如，封禁地址需要 `read,write,api,rest-api`，配置备份需要 `read,write,ftp,test,api,rest-api`。
 
-`/user/group/add` 会撤销未列出的所有策略。`/user/group/set` 仅更改列出的策略，因此使用 `!` 撤销策略，例如 `policy=!write`。有关全部策略，请参阅 [`/user/group`](/docs/cli-reference/user/group) 和 [用户](/docs/authentication-authorization-accounting/user)。
+`/user/group/add` 会撤销未列出的所有策略。`/user/group/set` 仅更改列出的策略，因此使用 `!` 撤销策略，例如 `policy=!write`。有关全部策略，请参阅 [`/user/group`](../cli-reference/user/group.md) 和 [用户](../authentication-authorization-accounting/user.md)。
 
 ### 限制访问 {#restrict-access}
 
-默认防火墙会丢弃不来自 `LAN` 接口列表的路由器连接，这也会阻止通过互联网访问 REST API。保持该设置：通过 VPN（例如 [WireGuard](/docs/virtual-private-networks/wireguard)）访问远程路由器，而不是将 Web 服务开放到互联网。参阅 [保护路由器安全](/docs/getting-started/securing-your-router)。REST API 不使用 `api` 服务：禁用 `api` 或限制其 `available-from` 不会影响 REST。
+默认防火墙会丢弃不来自 `LAN` 接口列表的路由器连接，这也会阻止通过互联网访问 REST API。保持该设置：通过 VPN（例如 [WireGuard](../virtual-private-networks/wireguard.md)）访问远程路由器，而不是将 Web 服务开放到互联网。参阅 [保护路由器安全](../getting-started/securing-your-router.md)。REST API 不使用 `api` 服务：禁用 `api` 或限制其 `available-from` 不会影响 REST。
 
 限制可使用该服务的客户端（如果 VPN 客户端使用 REST，请包含其地址），并关闭通过 HTTP 提供的 REST API：
 
@@ -93,7 +89,7 @@ REST API 代表用户登录 API，因此该用户的用户组需要同时包含 
 - `rest-plain=no` 关闭 HTTP 上的 REST API（回复为 `403 Forbidden`），而 HTTP 上的 WebFig 继续可用。如需完全关闭 HTTP，请禁用 `www` 服务。
 - 如需仅通过 HTTPS 提供 REST API，还应设置 `index-secure=no webfig-secure=no graphs-secure=no`。此时，通过 HTTPS 访问主页、WebFig、graphs 和静态文件均返回 `403 Forbidden`。
 
-Web 服务器设置请参阅 [`/ip/service/webserver`](/docs/cli-reference/ip/service/webserver)。
+Web 服务器设置请参阅 [`/ip/service/webserver`](../cli-reference/ip/service/webserver.md)。
 
 ## 读取数据 {#read-data}
 
@@ -238,7 +234,7 @@ POST https://192.168.88.1/rest/password
 {"old-password":"old","new-password":"N3w","confirm-new-password":"N3w"}
 ```
 
-响应结构与 [API](/docs/developer-guides/api) 响应相同：
+响应结构与 [API](./api.md) 响应相同：
 
 - 返回记录的命令（`print`、`ping`、`monitor-traffic`）返回一个对象列表，每条记录对应一个对象（`!re` 句子）。
 - 在 `!done` 句子中返回数据的命令返回一个包含这些数据的对象，通常在 `ret` 中包含一个值：新增记录的 ID（用于 `add`）、记录数（用于 `print count-only`）、配合 `as-string` 使用的 `execute` 输出。
@@ -271,7 +267,7 @@ curl --cacert rest-ca.crt -u monitoring -X POST \
 ?#|!
 ```
 
-[API 查询](/docs/developer-guides/api#queries) 一节说明查询词和运算符。以下请求返回既不是以太网接口也不是 VLAN 接口的接口：
+[API 查询](./api.md#queries) 一节说明查询词和运算符。以下请求返回既不是以太网接口也不是 VLAN 接口的接口：
 
 ```bash
 curl --cacert rest-ca.crt -u monitoring -X POST \
@@ -401,7 +397,7 @@ curl --cacert rest-ca.crt -u admin -X PUT \
     comment="drop blocked addresses"
 ```
 
-被阻止的地址在整个超时时间内无法从互联网访问路由器或其后方网络，因此在将其自动化之前，请先检查报告系统发送的内容。参见[地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)。
+被阻止的地址在整个超时时间内无法从互联网访问路由器或其后方网络，因此在将其自动化之前，请先检查报告系统发送的内容。参见[地址列表](../firewall-and-quality-of-service/firewall/address-lists.md)。
 
 另一台 RouterOS 设备可以使用 `/tool/fetch` 发送此类请求；此请求添加的条目没有超时限制。发起请求的路由器需要导入 `rest-ca.crt`（`/certificate/import`）以检查证书；如果没有该证书，Fetch 将失败并返回 `no trusted CA certificate found`：
 
@@ -430,9 +426,9 @@ curl --cacert rest-ca.crt -u admin -X DELETE \
     https://192.168.88.1/rest/file/backup.rsc
 ```
 
-对于大于 32768 字节的文件，请重复读取，并将 `offset` 增加已接收的字节数，直到回复不包含数据（文件末尾为 `[{"data":""}]`；偏移超出文件末尾时将报错 `failure: chunk out of file bounds`）。请参阅 [`/file/read`](/docs/cli-reference/file/read)。
+对于大于 32768 字节的文件，请重复读取，并将 `offset` 增加已接收的字节数，直到回复不包含数据（文件末尾为 `[{"data":""}]`；偏移超出文件末尾时将报错 `failure: chunk out of file bounds`）。请参阅 [`/file/read`](../cli-reference/file/read.md)。
 
-导出会排除密码和私钥。如需包含这些内容，请添加 `"show-sensitive":""`，并同时为该用户授予 `sensitive` 策略；没有该策略时，文件中仍会排除这些内容。请像保护路由器密码一样保护此类文件。要以二进制格式备份整个配置，请参阅 [备份](/docs/getting-started/configuration-management/backup)。
+导出会排除密码和私钥。如需包含这些内容，请添加 `"show-sensitive":""`，并同时为该用户授予 `sensitive` 策略；没有该策略时，文件中仍会排除这些内容。请像保护路由器密码一样保护此类文件。要以二进制格式备份整个配置，请参阅 [备份](../getting-started/configuration-management/backup.md)。
 
 ### 运行脚本并写入日志 {#run-a-script-and-write-to-the-log}
 
@@ -536,7 +532,7 @@ for port in traffic.json():
 ether2: rx 0.1 Mbit/s, tx 0.0 Mbit/s
 ```
 
-有关二进制 [API](/docs/developer-guides/api)，请参阅 [Python 3 示例](/docs/developer-guides/api/python3-example)。
+有关二进制 [API](./api.md)，请参阅 [Python 3 示例](./api/python3-example.md)。
 
 ## 构建仪表板或集成 {#build-a-dashboard-or-integration}
 
@@ -548,7 +544,7 @@ Web 仪表板、状态页面或与其他系统的集成可通过 REST API 读取
 - **使用独立用户和短请求。**同一用户的请求一次只能处理一个，因此同时轮询多个值的仪表板必须逐项等待响应。使用带 `once` 的 `monitor` 命令、带 `count` 的 `ping` 以及 `.proplist`，以保持响应简短。
 - **响应中的字符串。**所有值均以字符串形式返回：计算前先转换数值。流量速率以比特每秒为单位，内存和磁盘容量以字节为单位，`cpu-load` 以百分比为单位，`uptime` 等持续时间的格式为 RouterOS 格式，例如 `1d7h44m20s`。
 - **使用单个连接。**重复使用 HTTP 连接（keep-alive）进行轮询，以节省 TCP 和 TLS 的建立开销。路由器会在任意连接上保留用户登录状态 10 分钟，因此频繁轮询无需每次都重新登录。
-- **菜单和参数。** [CLI 参考](/docs/cli-reference) 说明了每个菜单和参数。路由器还可通过 `/console/inspect` 说明自身，该命令会列出某个菜单的命令和参数：
+- **菜单和参数。** [CLI 参考](../cli-reference.md) 说明了每个菜单和参数。路由器还可通过 `/console/inspect` 说明自身，该命令会列出某个菜单的命令和参数：
 
 ```bash
 curl --cacert rest-ca.crt -u monitoring -X POST \

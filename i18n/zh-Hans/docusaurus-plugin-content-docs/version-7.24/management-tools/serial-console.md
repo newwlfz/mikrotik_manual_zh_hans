@@ -7,11 +7,11 @@ tags:
   - 'rs232'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/serial-console
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T20:07:27.085Z"
+sidebar_label: "串口控制台"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
-sidebar_label: "串行控制台"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 Serial Console 和 Serial Terminal 是用于与通过串口互连的设备及其他系统进行通信的工具。串行终端可用于监控和配置许多设备，包括调制解调器、网络设备（包括 MikroTik 路由器），以及任何可连接到串行（异步）端口的设备。
@@ -165,7 +165,7 @@ RouterOS 可通过 `/system/serial-terminal` 命令，与通过串口连接到�
 
   你可以重新配置 RouterBOOT，使其仅在收到 <kbd>Delete</kbd> 字符时才进入 RouterBOOT 菜单——利用这一点可降低重启时路由器卡住的可能性！
 
-  或者，如果使用较新版本，可使用 ["Silent boot"](/docs/getting-started/installation-and-upgrade/routerboot) 功能来抑制串口上的所有输出，包括移除启动声音。
+  或者，如果使用较新版本，可使用 ["Silent boot"](../getting-started/installation-and-upgrade/routerboot.md) 功能来抑制串口上的所有输出，包括移除启动声音。
 :::
 
 接下来，你需要根据所连接设备的串口设置来配置串口。使用以下命令，可将串口设置为 19200 Baud 8N1。具体需要使用哪些设置取决于你要连接的设备：

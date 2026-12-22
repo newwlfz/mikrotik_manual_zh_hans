@@ -8,17 +8,17 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-freeradius-server
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "Container - freeradius 服务器"
-translated_at: "2026-12-13T05:45:38.120Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 简介 {#introduction}
 
 将 Container 功能引入 RouterOS 后，就可以在路由器内部运行各类服务器，以完成各种任务。对于希望减少网络中设备数量的用户而言，这一点尤为重要。与其在单独的设备或机器上运行服务器，为何不在路由器内部运行呢？
 
-[Radius](/docs/authentication-authorization-accounting/radius) 是 Remote Authentication Dial-In User Service 的缩写。RouterOS 具有 RADIUS 客户端功能，可为 HotSpot、[PPP](/docs/mobile-networking/ppp)、[PPPoE](/docs/virtual-private-networks/pppoe)、[PPTP](/docs/virtual-private-networks/pptp)、[L2TP](/docs/virtual-private-networks/l2tp) 和 ISDN 连接进行认证。简而言之，该功能允许将 RouterOS 连接到 RADIUS 服务器，然后利用该服务器中的用户数据库进行客户端认证。
+[Radius](../../authentication-authorization-accounting/radius.md) 是 Remote Authentication Dial-In User Service 的缩写。RouterOS 具有 RADIUS 客户端功能，可为 HotSpot、[PPP](../../mobile-networking/ppp.md)、[PPPoE](../../virtual-private-networks/pppoe.md)、[PPTP](../../virtual-private-networks/pptp.md)、[L2TP](../../virtual-private-networks/l2tp.md) 和 ISDN 连接进行认证。简而言之，该功能允许将 RouterOS 连接到 RADIUS 服务器，然后利用该服务器中的用户数据库进行客户端认证。
 
 在示例中，将演示 **[freeradius/freeradius-server](https://hub.docker.com/r/freeradius/freeradius-server/tags)** 镜像的安装。
 
@@ -90,11 +90,11 @@ translation_source: "llm"
 
 其中 `cmd="-X"` 用于启用调试日志记录（依据“freeradius”文档）。
 
-运行该命令后，RouterOS 应开始“extracting”软件包。在“File System”中查看新建的文件夹，并使用命令 `/container/print` 监控 Container 状态。
+运行该命令后，RouterOS 应开始“extracting”该软件包。检查“File System”中新建的文件夹，并使用命令 `/container/print` 监控 Container 状态。
 
 ### 启动 Container {#starting-the-container}
 
-确认 Container 已添加，且在使用 `/container/print` 后状态已变为 `status=stopped`，即可启动它：
+确认已添加 Container，并且在使用 `/container/print` 后状态已变为 `status=stopped`，即可启动它：
 
 ```ros
 /container/start 0
@@ -102,7 +102,7 @@ translation_source: "llm"
 
 ### 修改服务器的配置文件 {#altering-the-servers-configuration-files}
 
-要访问服务器的配置文件（**clients.conf** 和 **authorize**），需要使用 SFTP（通过 SSH 传输文件）协议，因此请确保已启用 SSH [服务](/docs/system-information-and-utilities/services)。
+要访问服务器的配置文件（**clients.conf** 和 **authorize**），需要使用 SFTP（通过 SSH 传输文件）协议，因此请确保已启用 SSH [服务](../../system-information-and-utilities/services.md)。
 
 打开命令行终端（Windows 用户请以管理员身份打开“CMD”，Linux 用户请打开“Linux Shell 或命令行终端”），并进入要下载配置文件的目录。例如，进入“桌面”上的“radius”文件夹：
 
@@ -112,7 +112,7 @@ C:\WINDOWS\system32>cd C:\Users\Administrator\Desktop\radius
 C:\Users\Administrator\Desktop\radius>
 ```
 
-通过 SFTP 连接设备的 IP 地址：
+通过 SFTP 连接到设备的 IP 地址：
 
 ```powershell
 C:\Users\Administrator\Desktop\radius>sftp admin@10.55.8.53
@@ -204,7 +204,7 @@ authorize                                                                       
 /container/start 0
 ```
 
-请确保等待 Container 停止（使用 `/container/print` 命令后应显示 `status=stopped`）后再重新启动它。
+确保等待 Container 停止（使用 `/container/print` 命令后应显示 `status=stopped`），然后再重新启动它。
 
 ## 结果验证 {#result-verification}
 

@@ -7,11 +7,11 @@ tags:
   - 'usb'
 source: https://manual.mikrotik.com/docs/7.25/hardware/peripherals
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T12:29:03.467Z"
+sidebar_label: "外设"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "外设"
+translation_source: "memory"
 ---
 
 本文介绍 RouterBOARD 硬件设备支持的附加外设。
@@ -144,11 +144,11 @@ RouterOS v7 支持以下蜂窝调制解调器：
 
 | 品牌 | 型号 | 速率 | 接口/线缆类型 | 波长 | 测试搭配 | 可用 / 不可用 |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| MikroTik | S-85DLC05D | 1,25G | Dual LC, MM | 850nm | \*请查看：  [SFP/SFP+ 兼容性参考表](/docs/wired-connections/mikrotik-wired-interface-compatibility) | 原生支持 |
-| MikroTik | S-31DLC20D | 1,25G | Dual LC, SM | 1310nm | \*请查看：  [SFP/SFP+ 兼容性参考表](/docs/wired-connections/mikrotik-wired-interface-compatibility) | 原生支持 |
-| MikroTik | S-35LC20D | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1550nm | \*请查看：  [SFP/SFP+ 兼容性参考表](/docs/wired-connections/mikrotik-wired-interface-compatibility) | 原生支持 |
-| MikroTik | S-53LC20D | 1,25G | BiDi LC, SM | Tx:1550nm/Rx:1310nm | \*请查看：  [SFP/SFP+ 兼容性参考表](/docs/wired-connections/mikrotik-wired-interface-compatibility) | 原生支持 |
-| MikroTik | S-RJ01 | 1000/100/10 | RJ45, Cat5/Cat6 | N/A | \*请查看：  [SFP/SFP+ 兼容性参考表](/docs/wired-connections/mikrotik-wired-interface-compatibility) | 原生支持 |
+| MikroTik | S-85DLC05D | 1,25G | Dual LC, MM | 850nm | \*请查看：  [SFP/SFP+ 兼容性参考表](../wired-connections/mikrotik-wired-interface-compatibility.md) | 原生支持 |
+| MikroTik | S-31DLC20D | 1,25G | Dual LC, SM | 1310nm | \*请查看：  [SFP/SFP+ 兼容性参考表](../wired-connections/mikrotik-wired-interface-compatibility.md) | 原生支持 |
+| MikroTik | S-35LC20D | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1550nm | \*请查看：  [SFP/SFP+ 兼容性参考表](../wired-connections/mikrotik-wired-interface-compatibility.md) | 原生支持 |
+| MikroTik | S-53LC20D | 1,25G | BiDi LC, SM | Tx:1550nm/Rx:1310nm | \*请查看：  [SFP/SFP+ 兼容性参考表](../wired-connections/mikrotik-wired-interface-compatibility.md) | 原生支持 |
+| MikroTik | S-RJ01 | 1000/100/10 | RJ45, Cat5/Cat6 | N/A | \*请查看：  [SFP/SFP+ 兼容性参考表](../wired-connections/mikrotik-wired-interface-compatibility.md) | 原生支持 |
 | Axiom | AXG91632 | 1000BASE-LX | Dual LC | 1310nm | CRS125-24G-1S-RM | 可用！ |
 | Finisar | FCLF-8521-3 | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | 可用！ |
 | Finisar | FCLF-8521-3-MD | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | 可用！ |

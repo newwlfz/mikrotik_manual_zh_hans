@@ -4,10 +4,10 @@ description: "本页介绍如何在 Microsoft Hyper-V 上安装 MikroTik RouterO
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/install/chr-installation/hyperv
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "CHR：Hyper-V 安装"
-translated_at: "2026-12-17T02:43:09.417Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 支持的网络与磁盘接口 {#supported-network-and-disk-interfaces}
@@ -30,4 +30,4 @@ translation_source: "llm"
 
 **Hyper-V 文档：**
 
-https://technet.microsoft.com/en-us/library/cc816585(v=ws.10).aspx#Anchor_2
+- https://technet.microsoft.com/en-us/library/cc816585(v=ws.10).aspx#Anchor_2

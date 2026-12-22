@@ -7,22 +7,22 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/wired-connections/mikrotik-wired-interface-compatibility
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "MikroTik 有线接口兼容性"
-translated_at: "2026-12-17T04:43:22.074Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## MikroTik SFP/SFP+/SFP28/QSFP+/QSFP28/QSFP56-DD 兼容性 {#mikrotik-sfpsfpsfp28qsfpqsfp28qsfp56-dd-compatibility}
 
-本文介绍 MikroTik 设备与 SFP、SFP+、SFP28、QSFP+、QSFP28 和 QSFP56-DD 光模块的兼容性。文中提供详细的兼容性表格，可帮助了解哪些光模块适用于 MikroTik 设备。此外，还给出了一些使用 RouterOS CLI 设置不同数据传输速率的实用配置示例。有关属性的详细说明，请参阅 [Ethernet](/docs/wired-connections/ethernet) 用户手册。
+本文介绍 MikroTik 设备与 SFP、SFP+、SFP28、QSFP+、QSFP28 和 QSFP56-DD 光模块的兼容性。文中提供详细的兼容性表格，可帮助了解哪些光模块适用于 MikroTik 设备。此外，还给出了一些使用 RouterOS CLI 设置不同数据传输速率的实用配置示例。有关属性的详细说明，请参阅 [以太网](./ethernet.md) 用户手册。
 
 :::info
 MikroTik 设备和 SFP、SFP+、SFP28、QSFP+、QSFP28 及 QSFP56-DD 模块对其他厂商设备没有任何限制。
 
 虽然 MikroTik 无法保证与所有制造商的模块完全兼容，但只要其他厂商的模块和设备符合光模块多源协议（MSA），就应与 MikroTik 兼容。
 
-**警告：** RouterOS 默认将 SFP28 和 QSFP28 接口的 **FEC** 模式设为禁用。为确保与其他厂商设备成功建立链路，可能需要通过将其配置为 `fec74` 或 `fec91` 来启用 FEC 模式。详情请参阅 [Ethernet](/docs/wired-connections/ethernet) 用户手册。
+**警告：** RouterOS 默认将 SFP28 和 QSFP28 接口的 **FEC** 模式设为禁用。为确保与其他厂商设备成功建立链路，可能需要通过将其配置为 `fec74` 或 `fec91` 来启用 FEC 模式。详情请参阅 [以太网](./ethernet.md) 用户手册。
 :::
 
 ### 1G SFP
@@ -303,7 +303,7 @@ Notes
 
 ### S+RJ10
 
-仅在启用自动协商的 10G SFP+ 端口上使用这些模块。不支持强制链路速率和可配置的链路速率通告。它们会协商到正确的双工模式和尽可能最高的速率。有关 S+RJ10 模块的正确安装方法和推荐使用场景，请参阅 [S+RJ10 通用指南](/docs/hardware/s-plus-rj10-general-guidance)。
+仅在启用自动协商的 10G SFP+ 端口上使用这些模块。不支持强制链路速率和可配置的链路速率通告。它们会协商到正确的双工模式和尽可能最高的速率。有关 S+RJ10 模块的正确安装方法和推荐使用场景，请参阅 [S+RJ10 通用指南](../hardware/s-plus-rj10-general-guidance.md)。
 
 | 速率 | 线缆类型 | S+RJ10 至以太网端口 |
 | :-- | :-- | :-- |
@@ -531,7 +531,7 @@ Columns: NAME, MTU, MAC-ADDRESS, ARP, SWITCH
 - **40G**：可使用 auto-negotiation 或强制 40G 速率进行配置。
 - **4x10G 和 4x1G**：必须设置为强制速率模式并禁用 auto-negotiation。
 
-从 RouterOS 7.12 版本开始，除了选择合适的传输速率外，还需要指定正确的链路模式。例如，DAC（Direct Attach Copper）可使用 **CR4**，光纤可使用 **SR4-LR4**。
+从 RouterOS 7.12 版本开始，除了选择正确的传输速率，指定正确的链路模式同样重要。例如，DAC（Direct Attach Copper）可使用 **CR4**，光纤可使用 **SR4-LR4**。
 
 #### 配置示例 {#configuration-examples}
 
@@ -561,7 +561,7 @@ Columns: NAME, MTU, MAC-ADDRESS, ARP, SWITCH
 在单链路模式下，只需配置第一个 QSFP+ 子接口，其余子接口应保持启用。
 :::
 
-*适用于低于 v7.12 的 RouterOS 版本：*
+*适用于 v7.12 之前的 RouterOS 版本：*
 
 ```routeros
 # 1x40G - DAC/Optical
@@ -632,7 +632,7 @@ Columns: NAME, MTU, MAC-ADDRESS, ARP, SWITCH
 在单链路模式下，只需配置第一个 QSFP28 子接口，其余子接口应保持启用。同样，对于 2x50G 链路模式，只需配置主接口（例如 qsfp28-1-1 和 qsfp28-1-3），但其他子接口必须保持启用。
 :::
 
-*对于早于 v7.12 的 RouterOS 版本：*
+*适用于 v7.12 之前的 RouterOS 版本：*
 
 ```ros
 # 1x100G - DAC/Optical

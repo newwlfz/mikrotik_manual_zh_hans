@@ -6,10 +6,6 @@ tags:
   - 'tunnel'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/ipip
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 IPIP（IP-in-IP）是 RFC 2003 中定义的一种简单隧道协议，它将 IP 数据包封装在另一个 IP 首部中，以便在两个端点之间传输流量。在 RouterOS 中，可使用 IPIP 跨越中间 IP 网络在路由器之间创建点对点隧道。
@@ -20,7 +16,7 @@ IPIP 通常用于通过公有或私有 IP 基础设施连接远程网络，而�
 
 IPIP 的典型用例包括：通过互联网为私有网络建立隧道、在远程站点之间建立路由链路，以及在网络设计中作为源路由的替代方案。由于 IPIP 不提供加密、身份验证或流量完整性保护，因此在需要安全传输时通常与 IPsec 配合使用。
 
-IPIP 在 [`/interface/ipip`](/docs/cli-reference/interface/ipip) 和 [`/interface/ipipv6`](/docs/cli-reference/interface/ipipv6) 菜单中配置。
+IPIP 在 [`/interface/ipip`](../cli-reference/interface/ipip.md) 和 [`/interface/ipipv6`](../cli-reference/interface/ipipv6.md) 菜单中配置。
 
 ## 示例 {#example}
 

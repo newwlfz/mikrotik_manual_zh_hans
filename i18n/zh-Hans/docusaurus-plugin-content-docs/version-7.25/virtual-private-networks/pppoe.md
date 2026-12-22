@@ -7,10 +7,6 @@ tags:
   - 'mtu'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/pppoe
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T10:10:18.654Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 本节介绍 PPPoE 示例。可使用这些示例在 PPP 上配置 IPv6 前缀委派，并在一条或多条链路上配置 MLPPP。
@@ -67,7 +63,7 @@ PPPoE 服务器向客户端发送 *Echo-Request* 数据包，以确定会话状�
 
 TCP 协议栈会尽量避免分片，因此使用 MSS（最大报文段长度）。默认情况下，MSS 取为出站接口的 MTU 减去 TCP 和 IP 首部的通常长度（40 字节），对于以太网接口即为 1460 字节。MTU 较低的中间链路可能导致分片。在这种情况下，TCP 协议栈会执行路径 MTU 发现。无法在不分片的情况下转发数据报的路由器，应丢弃该数据包并向源主机发送 *ICMP-Fragmentation-Required*。主机收到此类 ICMP 数据包后，会尝试降低 MTU。这在理想环境中应当可行；但在现实环境中，许多路由器不会生成需要分片的 ICMP 数据报，许多防火墙还会丢弃所有 ICMP 数据报。
 
-此问题的解决方法是，在 MSS 过大时[调整 MSS](/docs/firewall-and-quality-of-service/firewall/mangle#change-mss)。
+此问题的解决方法是，在 MSS 过大时[调整 MSS](../firewall-and-quality-of-service/firewall/mangle.md#change-mss)。
 
 ## MRRU
 
@@ -78,7 +74,7 @@ TCP 协议栈会尽量避免分片，因此使用 MSS（最大报文段长度）
 
 PPPoE 服务器（接入集中器）支持为每个接口配置多个服务器，并使用不同的服务名称。客户端使用接入集中器名称和 PPPoE 服务名称来识别要注册的接入集中器。接入集中器名称与命令提示符前显示的路由器标识相同。标识在 *`/system/identity`* 子菜单中设置。
 
-接入集中器在 [`/interface/pppoe-server/server`](/docs/cli-reference/interface/pppoe-server/server) 菜单中配置。
+接入集中器在 [`/interface/pppoe-server/server`](../cli-reference/interface/pppoe-server/server.md) 菜单中配置。
 
 :::tip
 不要为接收 PPPoE 请求的接口分配 IP 地址。

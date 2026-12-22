@@ -9,6 +9,9 @@ tags:
   - 'secrets'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "带敏感参数的菜单列表"
 ---
 
@@ -112,7 +115,7 @@ Columns: NAME, SERVICE, PASSWORD, PROFILE
 | `/system/swos/password` | new-password, confirm-new-password | [`/system/swos/password`](../../cli-reference/system/swos/password.md) |
 | `/tool/e-mail` | password | [电子邮件](../../system-information-and-utilities/e-mail.md) |
 | `/tool/romon`, `/tool/romon/port` | secrets | [RoMON](../../management-tools/romon.md) |
-| `/tool/sms` | secret, sim-pin | [SMS](../../mobile-networking/sms.md) |
+| `/tool/sms` | secret, sim-pin | [短信](../../mobile-networking/sms.md) |
 | `/tr069-client` | password, connection-request-password | [TR-069](../../management-tools/tr-069.md) |
 | `/user` | password | [用户](../../authentication-authorization-accounting/user.md) |
 | `/user-manager` | password and otp-secret (users), shared-secret (routers), paypal-password and web-private-password (advanced settings) | [用户管理器](../../authentication-authorization-accounting/user-manager.md) |

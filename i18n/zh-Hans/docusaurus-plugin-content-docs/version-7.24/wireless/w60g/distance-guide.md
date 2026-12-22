@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/wireless/w60g/distance-guide
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "距离指南"
-translated_at: "2026-12-14T06:42:12.084Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ![](/img/83498e51a1577268.webp)

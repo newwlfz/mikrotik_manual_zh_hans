@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/storage/btrfs/snapshots
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "Btrfs 子卷和快照"
-translated_at: "2026-12-17T08:14:39.054Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 :::info
@@ -202,7 +202,7 @@ translation_source: "llm"
 
 ## 传输快照 {#transfer-your-snapshots}
 
-Btrfs 允许你通过 [`/disk/btrfs/transfer`](/docs/cli-reference/disk/btrfs/transfer) 在两端均使用 Btrfs 的两台设备之间轻松发送快照：发送端使用 `send` 条目，接收端使用 `receive` 条目。本示例使用两台运行 Storage 软件包的 RouterOS 设备。包含需要备份的快照的 RouterOS 设备称为 `RouterA`，接收备份的 RouterOS 设备称为 `RouterB`。
+Btrfs 允许你通过 [`/disk/btrfs/transfer`](../../cli-reference/disk/btrfs/transfer.md) 在两端均使用 Btrfs 的两台设备之间轻松发送快照：发送端使用 `send` 条目，接收端使用 `receive` 条目。本示例使用两台运行 Storage 软件包的 RouterOS 设备。包含需要备份的快照的 RouterOS 设备称为 `RouterA`，接收备份的 RouterOS 设备称为 `RouterB`。
 
 :::info
 

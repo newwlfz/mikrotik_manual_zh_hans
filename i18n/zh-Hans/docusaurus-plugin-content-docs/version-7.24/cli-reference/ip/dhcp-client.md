@@ -2,9 +2,9 @@
 title: "dhcp-client"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/dhcp-client
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T21:04:52.066Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -38,9 +38,9 @@ translation_source: "llm"
 <ArgTableRow arg="use-peer-dns" typ="bool"></ArgTableRow>
 <ArgTableRow arg="use-peer-ntp" typ="bool"></ArgTableRow>
 <ArgTableRow arg="allow-reconfigure" typ="bool"></ArgTableRow>
-<ArgTableRow arg="vlan-priority" typ="num">Priority of outgoing packets; applicable for VLAN interface only</ArgTableRow>
-<ArgTableRow arg="dscp" typ="num">DSCP of outgoing packets</ArgTableRow>
-<ArgTableRow arg="use-broadcast" typ="enum (always | never | both)">Controls BROADCAST flag of DHCPDISCOVER and DHCPREQUEST (during requesting and rebinding only) messages</ArgTableRow>
+<ArgTableRow arg="vlan-priority" typ="num">出站数据包的优先级；仅适用于 VLAN 接口</ArgTableRow>
+<ArgTableRow arg="dscp" typ="num">出站数据包的 DSCP</ArgTableRow>
+<ArgTableRow arg="use-broadcast" typ="enum (always | never | both)">控制 DHCPDISCOVER 和 DHCPREQUEST 消息的 BROADCAST 标志（仅在请求和重新绑定期间）</ArgTableRow>
 <ArgTableRow arg="dhcp-options" typ="multi { array-id, option: enum
  }"></ArgTableRow>
 <ArgTableRow arg="script" typ="alt { script: string

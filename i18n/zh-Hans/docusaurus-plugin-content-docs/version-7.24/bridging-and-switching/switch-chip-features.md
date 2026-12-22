@@ -7,11 +7,11 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/switch-chip-features
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T12:19:30.957Z"
+sidebar_label: "其他交换芯片功能"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "其他交换芯片功能"
+translation_source: "memory"
 ---
 
 ---
@@ -19,7 +19,7 @@ sidebar_label: "其他交换芯片功能"
 RouterBOARD 设备上有多种类型的交换芯片，它们支持的功能各不相同。
 
 :::info
-Cloud Router Switch (CRS) 系列设备内置了非常先进的交换芯片，支持多种功能。对于配备 Marvell Prestera 交换芯片的 MikroTik 设备（例如 CRS3xx），请参阅 [Marvell Prestera 交换芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features) 手册。有关 CRS1xx/CRS2xx 系列设备交换芯片功能的更多详情，请查阅 [CRS1xx/CRS2xx 系列交换机](/docs/bridging-and-switching/crs1xx-and-2xx-series-switches) 手册。
+Cloud Router Switch (CRS) 系列设备内置了非常先进的交换芯片，支持多种功能。对于配备 Marvell Prestera 交换芯片的 MikroTik 设备（例如 CRS3xx），请参阅 [Marvell Prestera 交换芯片功能](./marvell-prestera-switch-chip-features.md) 手册。有关 CRS1xx/CRS2xx 系列设备交换芯片功能的更多详情，请查阅 [CRS1xx/CRS2xx 系列交换机](./crs1xx-and-2xx-series-switches.md) 手册。
 :::
 
 | 交换芯片 | 端口交换 | 端口镜像 | TX 限制¹ | RX 限制¹ | 主机表 | VLAN 表² | 规则表 |
@@ -36,8 +36,8 @@ Cloud Router Switch (CRS) 系列设备内置了非常先进的交换芯片，支
 | IPQ-PPE | ✓ | ✗ | ✗ | ✗ | 最多 2K | ✗ | ✗ |
 | PIPE 98PX1012, QCA8386 | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 
-1. 对于 RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531 和 EN7523，可以通过 `/interface/ethernet/switch/port` 菜单中的 `egress-rate` 和 `ingress-rate` 属性更改 Tx/Rx 速率限制。对于 QCA8337、Atheros8327、Atheros8316、Atheros8227 和 Atheros7240，可以通过 `/interface/ethernet` 菜单中的 `bandwidth` 属性更改 Tx/Rx 速率限制，更多详情请参阅 [以太网手册](/docs/wired-connections/ethernet)。
-2. 对于 88E6393X、88E6191X、88E6190、MT7621、MT7531、EN7523、RTL8367 交换芯片，VLAN 表通过 `/interface/bridge` 菜单使用 [网桥硬件 VLAN 过滤](/docs/bridging-and-switching/switch-chip-features#bridge-vlan-filtering) 进行配置。对于其他支持 VLAN 表的交换机，请参阅 [VLAN 表](/docs/bridging-and-switching/switch-chip-features#vlan-table)，并使用 `/interface/ethernet/switch/vlan` 菜单配置 VLAN 表。
+1. 对于 RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531 和 EN7523，可以通过 `/interface/ethernet/switch/port` 菜单中的 `egress-rate` 和 `ingress-rate` 属性更改 Tx/Rx 速率限制。对于 QCA8337、Atheros8327、Atheros8316、Atheros8227 和 Atheros7240，可以通过 `/interface/ethernet` 菜单中的 `bandwidth` 属性更改 Tx/Rx 速率限制，更多详情请参阅 [以太网手册](../wired-connections/ethernet.md)。
+2. 对于 88E6393X、88E6191X、88E6190、MT7621、MT7531、EN7523、RTL8367 交换芯片，VLAN 表通过 `/interface/bridge` 菜单使用 [网桥硬件 VLAN 过滤](./switch-chip-features.md#bridge-vlan-filtering) 进行配置。对于其他支持 VLAN 表的交换机，请参阅 [VLAN 表](./switch-chip-features.md#vlan-table)，并使用 `/interface/ethernet/switch/vlan` 菜单配置 VLAN 表。
 
 | RouterBoard | 交换芯片说明 |
 | :-- | :-- |
@@ -107,7 +107,7 @@ Flags: I - invalid
 
 ### 端口交换 {#port-switching}
 
-在非 CRS 系列设备上设置端口交换时，请参阅[网桥硬件卸载](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading)页面。
+在非 CRS 系列设备上设置端口交换时，请参阅[网桥硬件卸载](./switch-chip-features.md#bridge-hardware-offloading)页面。
 
 :::warning
 RouterOS v6.41 及更高版本中的端口交换通过网桥配置完成。在 RouterOS v6.41 之前，端口交换通过 master-port 属性完成。
@@ -169,7 +169,7 @@ set switch1 mirror-source=ether2 mirror-target=ether3
 
 ### 端口设置 {#port-settings}
 
-此菜单下的属性用于为支持 VLAN Table 的交换芯片配置 VLAN 交换和过滤选项。这些属性仅对支持 VLAN Table 的交换芯片可用。请查阅 [Switch Chip Features](/docs/bridging-and-switching/switch-chip-features) 表，确认您的设备支持该功能。
+此菜单下的属性用于为支持 VLAN Table 的交换芯片配置 VLAN 交换和过滤选项。这些属性仅对支持 VLAN Table 的交换芯片可用。请查阅 [交换芯片功能](./switch-chip-features.md) 表，确认您的设备支持该功能。
 
 :::danger
 入向流量指发送 **IN** 某个端口的流量；该端口有时称为 **ingress port**（入端口）。出向流量指从某个端口发送 **OUT** 的流量；该端口有时称为 **egress port**（出端口）。正确区分二者对于正确设置 VLAN 过滤非常重要，因为某些属性仅适用于入向或出向流量。
@@ -182,12 +182,12 @@ set switch1 mirror-source=ether2 mirror-target=ether3
 | **default-vlan-id** (*auto \| integer: 0..4095*; 默认：**auto**) | 在端口上为所有不带标签的入向流量添加带有指定 VLAN ID 的 VLAN 标签。在端口上应与设置为 `always-strip` 的 vlan-header 配合使用，以将该端口配置为 access 端口。对于 hybrid 端口，default-vlan-id 用于为不带标签的流量打标签。如果两个端口具有相同的 default-vlan-id，则不会添加 VLAN 标签，因为交换芯片认为流量是在 access 端口之间转发的。 |
 
 :::warning
-在 **QCA8337** 和 **Atheros8327** 交换芯片上，应使用默认的 `vlan-header=leave-as-is` 属性。交换芯片将通过 `default-vlan-id` 属性确定哪些端口是 access 端口。`default-vlan-id` 只应在 access/hybrid 端口上使用，用于指定不带标签的入向流量被分配到哪个 VLAN。
+在 **QCA8337** 和 **Atheros8327** 交换芯片上，应使用默认的 `vlan-header=leave-as-is` 属性。交换芯片将通过 `default-vlan-id` 属性确定哪些端口是接入端口。`default-vlan-id` 仅应在接入/混合端口上使用，以指定未打标签的入站流量分配到哪个 VLAN。
 :::
 
 ### VLAN 表 {#vlan-table}
 
-VLAN 表为带有特定 802.1Q 标记的数据包指定了某些转发规则。这些规则的优先级高于使用[网桥硬件卸载](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading)功能配置的交换机分组。简单来说，该表包含将特定 VLAN 标记 ID 映射到一组一个或多个端口的条目。带有 VLAN 标记的数据包通过相应表条目中设置的一个或多个端口离开交换芯片。控制带 VLAN 标记数据包处理方式的具体逻辑由 `vlan-mode` 参数控制，该参数可按交换机端口更改。
+VLAN 表为带有特定 802.1Q 标记的数据包指定了某些转发规则。这些规则的优先级高于使用[网桥硬件卸载](./switch-chip-features.md#bridge-hardware-offloading)功能配置的交换机分组。简单来说，该表包含将特定 VLAN 标记 ID 映射到一组一个或多个端口的条目。带有 VLAN 标记的数据包通过相应表条目中设置的一个或多个端口离开交换芯片。控制带 VLAN 标记数据包处理方式的具体逻辑由 `vlan-mode` 参数控制，该参数可按交换机端口更改。
 
 基于 VLAN ID 的转发会考虑主机表中动态学习或手动添加的 MAC 地址。QCA8337 和 Atheros8327 交换芯片还支持独立 VLAN 学习（IVL），即同时基于 MAC 地址和 VLAN ID 进行学习，从而允许同一 MAC 地址在多个 VLAN 中使用。
 
@@ -202,7 +202,7 @@ VLAN 表为带有特定 802.1Q 标记的数据包指定了某些转发规则。�
 | **vlan-id** (*integer: 0..4095*; 默认值：) | 用于特定交换机端口配置的 VLAN ID。 |
 
 :::warning
-搭载 **MT7621**、**MT7531**、**EN7523、RTL8367**、**88E6393X**、**88E6191X**、**88E6190** 交换芯片的设备在 RouterOS v7 中支持[硬件卸载的 vlan-filtering](/docs/bridging-and-switching/switch-chip-features#bridge-vlan-filtering)。`/interface/ethernet/switch` 菜单中与 VLAN 相关的配置不可用。
+搭载 **MT7621**、**MT7531**、**EN7523、RTL8367**、**88E6393X**、**88E6191X**、**88E6190** 交换芯片的设备在 RouterOS v7 中支持[硬件卸载的 vlan-filtering](./switch-chip-features.md#bridge-vlan-filtering)。`/interface/ethernet/switch` 菜单中与 VLAN 相关的配置不可用。
 :::
 
 #### VLAN 转发 {#vlan-forwarding}
@@ -384,7 +384,7 @@ add interface=ether3 bridge=bridge1 hw=yes
 ```
 
 :::warning
-默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。对于某些设备，这可能会禁用硬件卸载，因为特定的交换机芯片不支持该功能。有关支持的功能，请参阅[网桥硬件卸载](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading)一节。
+默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。对于某些设备，这可能会禁用硬件卸载，因为特定交换机芯片不支持此功能。支持的功能请参阅[网桥硬件卸载](./switch-chip-features.md#bridge-hardware-offloading)章节。
 :::
 
 为每个需要隔离的交换机端口覆盖出口端口（不包括上行链路端口）：
@@ -424,7 +424,7 @@ add bridge=bridge1 interface=ether5 hw=yes
 ```
 
 :::warning
-默认情况下，网桥接口的 `protocol-mode` 配置为 `rstp`。对于某些设备，这会禁用硬件卸载，因为特定的交换机芯片不支持该功能。请参阅 [网桥硬件卸载](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading) 部分及支持的功能。
+默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。对于某些设备，这可能会禁用硬件卸载，因为特定交换机芯片不支持此功能。支持的功能请参阅[网桥硬件卸载](./switch-chip-features.md#bridge-hardware-offloading)章节。
 :::
 
 然后，在 `forwarding-override` 属性中指定所有希望位于同一隔离交换机组的端口（应用该属性的端口除外）。例如，要为 **A** 设备创建隔离交换机组：
@@ -551,11 +551,11 @@ set ether5 forwarding-override=ether4
 ---
 
 :::info
-使用 secure `vlan-mode` 时，请确保已将所需的所有接口添加到 VLAN 表。为使路由功能在同一设备上通过使用 secure `vlan-mode` 的端口正常工作，需要允许这些端口访问 CPU；可将 switchX-cpu 接口本身添加到 VLAN 表来实现。示例请参阅[管理端口](/docs/bridging-and-switching/switch-chip-features#management-access-configuration)部分。
+使用 secure `vlan-mode` 时，请确保已将所需的所有接口添加到 VLAN 表。为使路由功能在同一设备上通过使用 secure `vlan-mode` 的端口正常工作，需要允许这些端口访问 CPU；可将 switchX-cpu 接口本身添加到 VLAN 表来实现。示例请参阅[管理端口](./switch-chip-features.md#management-access-configuration)部分。
 :::
 
 :::note
-可以同时使用内置交换芯片和 CPU 来构建交换机-路由器配置，使设备同时充当交换机和路由器。配置示例请参阅[交换机-路由器](/docs/bridging-and-switching/switch-chip-features#inter-vlan-routing)部分。
+可以同时使用内置交换芯片和 CPU 来构建交换机-路由器配置，使设备同时充当交换机和路由器。配置示例请参阅[交换机-路由器](./switch-chip-features.md#inter-vlan-routing)部分。
 :::
 
 :::warning
@@ -563,7 +563,7 @@ set ether5 forwarding-override=ether4
 :::
 
 :::warning
-配备 **MT7621**、**MT7531**、**EN7523, RTL8367**、**88E6393X**、**88E6191X,** **88E6190** 交换芯片的设备在 RouterOS v7 中支持[硬件卸载的 vlan-filtering](/docs/bridging-and-switching/switch-chip-features#bridge-vlan-filtering)。`/interface/ethernet/switch` 菜单中的 VLAN 相关配置不可用。
+配备 **MT7621**、**MT7531**、**EN7523, RTL8367**、**88E6393X**、**88E6191X,** **88E6190** 交换芯片的设备在 RouterOS v7 中支持[硬件卸载的 vlan-filtering](./switch-chip-features.md#bridge-vlan-filtering)。`/interface/ethernet/switch` 菜单中的 VLAN 相关配置不可用。
 :::
 
 :::warning
@@ -576,7 +576,7 @@ set ether5 forwarding-override=ether4
 
 ![Access Ports](/img/d235e6fd5caac3d6.webp)
 
-将所需端口加入同一个交换组：
+将所需端口组合到同一交换机中：
 
 ```ros
 /interface/bridge
@@ -589,7 +589,7 @@ add bridge=bridge1 interface=ether5 hw=yes
 ```
 
 :::warning
-默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。对于某些设备，这会禁用硬件卸载，因为特定的交换芯片不支持此功能。请参阅[网桥硬件卸载](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading)一节，了解支持的功能。
+默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。对于某些设备，这可能会禁用硬件卸载，因为特定交换机芯片不支持此功能。支持的功能请参阅[网桥硬件卸载](./switch-chip-features.md#bridge-hardware-offloading)章节。
 :::
 
 添加 VLAN 表项，以允许带有特定 VLAN ID 的帧在端口之间传输：
@@ -639,7 +639,7 @@ add bridge=bridge1 interface=ether5 hw=yes
 ```
 
 :::warning
-默认情况下，网桥接口的 `protocol-mode` 配置为 `rstp`。对于某些设备，这可能会禁用硬件卸载，因为特定的交换芯片不支持该功能。有关支持的功能，请参阅 [Bridge Hardware Offloading](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading) 一节。
+默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。对于某些设备，这可能会禁用硬件卸载，因为特定交换机芯片不支持此功能。支持的功能请参阅[网桥硬件卸载](./switch-chip-features.md#bridge-hardware-offloading)章节。
 :::
 
 添加 VLAN 表条目，以允许带有特定 VLAN ID 的帧在端口之间通过。
@@ -678,7 +678,7 @@ add interface=ether2 bridge=bridge1 hw=yes
 ```
 
 :::warning
-默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。对于某些设备，这可能会禁用硬件卸载，因为特定交换机芯片不支持此功能。支持的功能请参阅[网桥硬件卸载](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading)章节。
+默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。对于某些设备，这可能会禁用硬件卸载，因为特定交换机芯片不支持此功能。支持的功能请参阅[网桥硬件卸载](./switch-chip-features.md#bridge-hardware-offloading)章节。
 :::
 
 在这些示例中，假定 **ether1** 为 trunk 端口，**ether2** 为 access 端口，配置如下：
@@ -713,7 +713,7 @@ add ports=ether1,switch1-cpu switch=switch1 vlan-id=99
 在此 VLAN 表项中仅指定 trunk 端口。无法通过 access 端口允许带标签的流量访问 CPU，因为 access 端口会使用指定的 `default-vlan-id` 值为所有入站流量打上标签。
 :::
 
-当 VLAN 表配置完成后，可以启用 `vlan-mode=secure` 来限制对 CPU 的访问：
+配置 VLAN 表后，可以启用 `vlan-mode=secure` 来限制对 CPU 的访问：
 
 ```ros
 /interface/ethernet/switch/port
@@ -744,7 +744,7 @@ add ports=ether1,ether2,switch1-cpu switch=switch1 vlan-id=100
 最常见的情况是 access（untagged）端口伴随一个 trunk（tagged）端口。在对 CPU 进行 untagged 访问时，必须同时指定 access 端口和 trunk 端口。这样也会从 trunk 端口获得对 CPU 的访问权限。这并非总是所需，可能需要在 VLAN filtering 之上配置 Firewall。
 :::
 
-配置好 VLAN 表后，可以启用 `vlan-mode=secure` 来限制对 CPU 的访问：
+配置 VLAN 表后，可以启用 `vlan-mode=secure` 来限制对 CPU 的访问：
 
 ```ros
 /interface/ethernet/switch/port
@@ -864,10 +864,10 @@ add dst-address=192.168.10.0/24 new-dst-ports="" ports=ether3 switch=switch1
 
 ## 另请参阅 {#see-also}
 
-- [Switch Router](/docs/bridging-and-switching/switch-chip-features#inter-vlan-routing)
-- [Basic VLAN Switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching)
-- [Bridge Hardware Offloading](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading)
-- [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol)
-- [DHCP Snooping and Option 82](/docs/bridging-and-switching/switch-chip-features#dhcp-snooping-and-dhcp-option-82)
-- [MTU on RouterBOARD](/docs/hardware/mtu-in-routeros)
-- [Layer2 misconfiguration](/docs/bridging-and-switching/user-guides/layer2-misconfiguration)
+- [Switch Router](./switch-chip-features.md#inter-vlan-routing)
+- [VLAN 交换基础](./user-guides/basic-vlan-switching.md)
+- [Bridge Hardware Offloading](./switch-chip-features.md#bridge-hardware-offloading)
+- [Spanning Tree Protocol](./user-guides/spanning-tree-protocol.md)
+- [DHCP Snooping and Option 82](./switch-chip-features.md#dhcp-snooping-and-dhcp-option-82)
+- [MTU on RouterBOARD](../hardware/mtu-in-routeros.md)
+- [二层配置错误](./user-guides/layer2-misconfiguration.md)

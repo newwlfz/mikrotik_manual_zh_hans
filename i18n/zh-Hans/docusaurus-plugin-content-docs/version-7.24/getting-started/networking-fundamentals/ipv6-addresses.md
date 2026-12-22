@@ -7,11 +7,11 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals/ipv6-addresses
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+sidebar_label: "IPv6 地址"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "IPv6 地址"
+translation_source: "memory"
 ---
 
 互联网协议第 6 版（IPv6）是互联网协议（IP）的更新版本。最初预计它能在足够短的时间内取代 IPv4，但就目前来看，这两个版本似乎将在可预见的未来于互联网上共存。尽管如此，随着未分配的 IPv4 地址池耗尽之日临近，IPv6 正变得愈发重要。

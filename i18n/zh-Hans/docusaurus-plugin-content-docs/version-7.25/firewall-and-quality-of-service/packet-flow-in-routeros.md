@@ -1,5 +1,5 @@
 ---
-title: "RouterOS 中的数据包流"
+title: "RouterOS 中的数据包流程"
 description: "本页说明数据包如何在 MikroTik RouterOS 中流转，并详细描述网桥、路由、MPLS 决策与防火墙链之间的交互。页面包含示意图，展示从入口到出口各阶段的数据包处理过程，同时说明路由表和防火墙链等关键组件。"
 tags:
   - 'firewall'
@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/packet-flow-in-routeros
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "RouterOS 中的数据包流"
-translated_at: "2026-12-16T04:34:40.398Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 更复杂的防火墙配置，或诸如流量优先级、路由策略这类需要借助多个 RouterOS 功能完成的复杂任务，都要求先弄清：这些功能如何协同工作？在什么时机、因何而发生什么？
@@ -242,7 +242,7 @@ prerouting、input、forward、output 和 postrouting 各块都包含更多功�
 
 ### 硬件卸载数据包的流程 {#flow-of-hardware-offloaded-packet}
 
-在上一主题中，仅讨论了软件网桥，该方式需要由主 CPU 处理并通过正确的网桥端口转发数据包。大多数 MikroTik 设备都配备了专用交换硬件，即交换芯片或交换 ASIC。这可将部分网桥功能（如网桥端口之间的数据包转发或数据包过滤）卸载到专用硬件芯片，而不占用 CPU 资源。在 RouterOS 中，该功能称为 Bridge Hardware (HW) Offloading。不同的 MikroTik 设备可能配备不同的交换芯片，每种芯片支持的功能集也各不相同。详情请参阅 [Bridge Hardware Offloading](/docs/bridging-and-switching#bridge-hardware-offloading)。
+在上一主题中，仅讨论了软件网桥，这种网桥需要主 CPU 处理才能将数据包转发到正确的网桥端口。大多数 MikroTik 设备都配备了专用交换硬件，即所谓的交换芯片或交换 ASIC。这样可以将部分网桥功能（例如网桥端口之间的数据包转发或数据包过滤）卸载到该专用硬件芯片，而无需消耗任何 CPU 资源。在 RouterOS 中，此功能称为网桥硬件（HW）卸载。不同 MikroTik 设备的交换芯片可能不同，每款芯片支持的功能集也各异，因此请务必查阅本文以获取更多详情：[网桥硬件卸载](../bridging-and-switching.md#bridge-hardware-offloading)。
 
 ![](/img/ea5afd533506de95.webp)
 

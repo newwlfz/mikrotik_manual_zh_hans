@@ -7,6 +7,9 @@ tags:
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 RouterOS 为 IPv4 和 IPv6 实现 BGP-4，并为运行在 BGP 之上的 VPN 服务提供多协议扩展。

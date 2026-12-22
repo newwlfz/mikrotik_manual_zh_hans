@@ -2,16 +2,12 @@
 title: "netwatch"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/tool/netwatch
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T04:20:15.519Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 -----------
 
-## tool/netwatch
-**类型：** 目录
+## tool/netwatch 
+**类型：** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
@@ -19,7 +15,7 @@ translation_source: "llm"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">The name of the Netwatch probe.</ArgTableRow>
-<ArgTableRow arg="host" typ="address (flags=46viD)" mandatory="1">The IP address or domain name of the server to be probed. See [address flags](/docs/cli-reference/tool/netwatch#address-flags)</ArgTableRow>
+<ArgTableRow arg="host" typ="address (flags=46viD)" mandatory="1">The IP address or domain name of the server to be probed. See [address flags](/docs/7.24/cli-reference/tool/netwatch#address-flags)</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (simple | icmp | tcp-conn | http-get | https-get | dns)">
 Type of the probe (default value: **"simple"**) :
 - simple - simplified ICMP probe, with fewer options than "ICMP" type, used for backward compatibility with the older Netwatch version
@@ -29,7 +25,7 @@ Type of the probe (default value: **"simple"**) :
 - https-get - do an HTTPS Get request and test for a range of correct replies
 - dns - do a specified DNS query for the domain name
 </ArgTableRow>
-<ArgTableRow arg="src-address" typ="address (flags=46)" unset="1">Source IP address which the Netwatch will try to use in order to reach the host. If the address is not configured on the router or was lost, then the host will be considered as "down". See [address flags](/docs/cli-reference/tool/netwatch#address-flags)</ArgTableRow>
+<ArgTableRow arg="src-address" typ="address (flags=46)" unset="1">Source IP address which the Netwatch will try to use in order to reach the host. If the address is not configured on the router or was lost, then the host will be considered as "down". See [address flags](/docs/7.24/cli-reference/tool/netwatch#address-flags)</ArgTableRow>
 <ArgTableRow arg="interval" typ="time" unset="1">The time interval between probe tests. (default value: **10s**)</ArgTableRow>
 <ArgTableRow arg="timeout" typ="time" unset="1">Max time limit to wait for a response. (default value: **3s**)</ArgTableRow>
 <ArgTableRow arg="start-delay" typ="time" unset="1">Time to wait before starting the probe. (default value: **3s**) (on add, enable, or system startup in cases when "startup-delay" value is smaller then "start-delay" value)</ArgTableRow>
@@ -63,7 +59,7 @@ Type of the probe (default value: **"simple"**) :
 <ArgTableRow arg="certificate" typ="enum (none) { none:0 }" unset="1">Certificate from the local store that should be used for host verification. This parameter is specific to the [**HTTPS-GET**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#https-get-probe) probe type.</ArgTableRow>
 <ArgTableRow arg="check-certificate" typ="bool" unset="1">Enables trust chain validation from the local certificate store. This parameter is specific to the [**HTTPS-GET**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#https-get-probe) probe type. (default value: **no**)</ArgTableRow>
 <ArgTableRow arg="record-type" typ="enum (A | AAAA | MX | NS)" unset="1">Record type that will be used for DNS probe. This parameter is specific to the [**DNS**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#dns-probe) probe type. (default value: **A**)</ArgTableRow>
-<ArgTableRow arg="dns-server" typ="address (flags=46)" unset="1">The DNS server that the probe should send its requests to; if not specified, it will use the value from `/ip/dns`. This parameter is specific to the [**DNS**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#dns-probe) probe type. See [address flags](/docs/cli-reference/tool/netwatch#address-flags)</ArgTableRow>
+<ArgTableRow arg="dns-server" typ="address (flags=46)" unset="1">The DNS server that the probe should send its requests to; if not specified, it will use the value from `/ip/dns`. This parameter is specific to the [**DNS**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#dns-probe) probe type. See [address flags](/docs/7.24/cli-reference/tool/netwatch#address-flags)</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

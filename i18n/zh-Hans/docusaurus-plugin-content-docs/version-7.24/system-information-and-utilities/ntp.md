@@ -6,10 +6,6 @@ tags:
   - 'time-synchronization'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/ntp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-20T17:53:41.449Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 RouterOS 主软件包包含网络时间协议（NTP）客户端与服务器功能，该功能基于 RFC5905。
@@ -22,7 +18,7 @@ RouterOS 主软件包包含网络时间协议（NTP）客户端与服务器功�
 | :-- | :-- |
 | **enabled** (*yes, no default: no*) | 启用 NTP 客户端进行时间同步 |
 | **mode** (*broadcast, manycast, multicast, unicast*) | NTP 客户端的工作模式 |
-| **NTP servers** | NTP 服务器列表。可以添加静态条目。<br/> 支持以下格式：<br/> - 可使用 FQDN（地址解析后，“Resolved Address”会显示在“Servers”窗口的相应列中）或 IP 地址。如果 DHCP-Client 属性为 <strong>use-peer-ntp=yes</strong>，则为由 <a href="/docs/network-management/dhcp">DHCP</a> 通告的动态条目<br/> - <em>ipv4</em><br/> - <em>ipv4</em><code>@</code><em>vrf</em><br/> - <em>ipv6</em><br/> - <em>ipv6</em><code>@</code><em>vrf</em><br/> - <em>ipv6-linklocal</em><code>%</code><em>interface</em> |
+| **NTP servers** | NTP 服务器列表。可以添加静态条目。<br/> 支持以下格式：<br/> - 可使用 FQDN（地址解析后，“Resolved Address”会显示在“Servers”窗口的相应列中）或 IP 地址。如果 DHCP-Client 属性为 <strong>use-peer-ntp=yes</strong>，则为由 <a href="/docs/7.24/network-management/dhcp">DHCP</a> 通告的动态条目<br/> - <em>ipv4</em><br/> - <em>ipv4</em><code>@</code><em>vrf</em><br/> - <em>ipv6</em><br/> - <em>ipv6</em><code>@</code><em>vrf</em><br/> - <em>ipv6-linklocal</em><code>%</code><em>interface</em> |
 | **vrf** (*default: main*) | 虚拟路由转发 |
 | **Servers** (*按钮/区域*) | 动态和静态添加的 NTP 服务器的详细表格（Address、Resolved address、Min Poll、Max Poll、iBurst、Auth. Key）<br/> 使用 FQDN 设置 NTP 服务器。每次发送 NTP 请求时都会解析该域名。路由器必须已配置 <em><code>/ip/dns</code></em>。 |
 | **Peers** | 当前参数值<br/><code>[admin@ntp-example_v7] &gt; /system/ntp/monitor-peers</code><br/><code>type="ucast-client" address=x.x.x.x refid="y.y.y.y" stratum=3 hpoll=10 ppoll=10 root-delay=28.869 ms root-disp=50.994 ms</code><br/><code>offset=-0.973 ms delay=0.522 ms disp=15.032 ms jitter=0.521 ms</code><br/><code>-- [Q quit D dump C-z pause]</code> |
@@ -73,7 +69,7 @@ RouterOS 主软件包包含网络时间协议（NTP）客户端与服务器功�
 
 ### 日志消息 {#log-messages}
 
-SNTP 客户端可能生成以下日志消息。有关如何设置日志记录以及如何查看日志，请参阅“[log](/docs/diagnostics-monitoring-and-troubleshooting/log)”一文。
+SNTP 客户端可能生成以下日志消息。有关如何设置日志记录以及如何查看日志，请参阅“[log](../diagnostics-monitoring-and-troubleshooting/log.md)”一文。
 
 - **ntp**、**debug** 按 *OFFS* 逐步调整。
 - **ntp**、**debug** 按 *OFFS* 立即调整。

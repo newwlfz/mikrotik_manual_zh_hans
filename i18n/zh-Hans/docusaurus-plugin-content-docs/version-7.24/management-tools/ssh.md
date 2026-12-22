@@ -5,15 +5,11 @@ tags:
   - 'ssh'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/ssh
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:31:18.731Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ## SSH 服务器 {#ssh-server}
 
-RouterOS 内置 SSH（SSH v2）服务器，该服务器默认启用，并监听 TCP/22 端口上的传入连接。可以在 [Services](/docs/system-information-and-utilities/services) 菜单下更改端口并禁用该服务器。
+RouterOS 内置 SSH（SSH v2）服务器，该服务器默认启用，并监听 TCP/22 端口上的传入连接。可以在 [服务](../system-information-and-utilities/services.md) 菜单下更改端口并禁用该服务器。
 
 ### 属性 {#properties}
 
@@ -36,7 +32,7 @@ RouterOS 内置 SSH（SSH v2）服务器，该服务器默认启用，并监听 
 将 RSA/Ed25519 公钥和私钥导出到文件。该命令接受两个参数：
 
 - **key-file-prefix** - 用于生成文件的前缀，例如，前缀 'my' 将生成文件 'my_rsa'、'my_rsa.pub' 等。
-- **passphrase** - 私钥口令 [sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)
+- **passphrase** - 私钥口令 [sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)
 
 :::info
 主机密钥以 PKCS#8 格式导出。
@@ -51,7 +47,7 @@ RouterOS 内置 SSH（SSH v2）服务器，该服务器默认启用，并监听 
 从指定文件导入并替换私有 RSA/Ed25519 密钥。该命令接受两个参数：
 
 - **private-key-file**：私有 RSA/Ed25519 密钥文件的名称
-- **passphrase**：私钥口令 [敏感参数](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)
+- **passphrase**：私钥口令 [敏感参数](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)
 
 :::info
 私钥支持 PEM 或 PKCS#8 格式。
@@ -69,7 +65,7 @@ RouterOS 内置 SSH（SSH v2）服务器，该服务器默认启用，并监听 
 
 [在客户端设备上获取 SSH 密钥对](#log-in-using-ssh-key)（即你将从中连接的设备）。将 SSH 公钥上传到路由器并导入。
 
-有关支持的 SSH 密钥的更多信息，请参阅[用户 SSH 密钥](/docs/authentication-authorization-accounting/user#ssh-keys)一节。
+有关支持的 SSH 密钥的更多信息，请参阅[用户 SSH 密钥](../authentication-authorization-accounting/user.md#ssh-keys)一节。
 
 ```ros
 /user/ssh-keys/import public-key-file=id_rsa.pub user=admin
@@ -122,7 +118,7 @@ RouterOS 不支持直接生成 SSH 密钥，而 Linux 系统支持此功能。
 /ip/ssh/export-host-key key-file-prefix=admin
 ```
 
-将生成两个文件：*admin\_rsa* 和 *admin\_rsa.pub*。SSH 服务器端需要信任公钥文件（[如何在 RouterOS 上启用 SSH PKI](/docs/management-tools/ssh#enabling-pki-authentication)）。需要为指定用户添加私钥。
+将生成两个文件：*admin\_rsa* 和 *admin\_rsa.pub*。SSH 服务器端需要信任公钥文件（[如何在 RouterOS 上启用 SSH PKI](./ssh.md#enabling-pki-authentication)）。需要为指定用户添加私钥。
 
 ```ros
 /user/ssh-keys/private/import user=admin private-key-file=admin_rsa

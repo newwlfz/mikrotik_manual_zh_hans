@@ -1,5 +1,5 @@
 ---
-title: "在单链路和多链路上运行 MLPPP"
+title: "单链路和多链路上的 MLPPP"
 description: "MLPPP 通过在多条逻辑或物理链路上拆分并重组数据来增强 PPP 链路，从而无需升级硬件即可提高带宽。它同时支持单链路（使用 MRRU）和多链路配置，并提供了 PPPoE 服务器/客户端配置的示例。"
 tags:
   - 'mlppp'
@@ -8,13 +8,13 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "在单链路和多链路上运行 MLPPP"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-**Standards:** `RFC 1990`
+**标准：** `RFC 1990`
 
 Multi-Link Point to Point Protocol（MP、Multi-Link PPP、MultiPPP 或 MLPPP）是一种跨多条逻辑数据链路拆分、重组和排序数据的方法。
 
@@ -22,7 +22,7 @@ Multi-Link Point to Point Protocol（MP、Multi-Link PPP、MultiPPP 或 MLPPP）
 
 大型数据包实际上会被拆分为分片，并均匀地通过所有逻辑数据链路发送。此过程瞬时完成，且不会损失带宽。需要注意的是，链路另一端必须使用相同的协议才能重组数据。
 
-Multilink 基于 [LCP](/docs/mobile-networking/ppp#introduction) 选项协商，通过该协商可以向对端表明自身能够合并多条物理链路。
+Multilink 基于 [LCP](../../mobile-networking/ppp.md#introduction) 选项协商，通过该协商可以向对端表明自身能够合并多条物理链路。
 
 ## 单链路上的 MLPPP {#mlppp-over-single-link}
 
@@ -102,4 +102,4 @@ add chain=input src-address=192.168.88.0/24 action=accept \
 add chain=input action=drop comment="Drop everything else"   
 ```
 
-如需更完善的路由器与客户保护，请参阅[防火墙示例](/docs/firewall-and-quality-of-service/firewall/filter)。
+如需更完善的路由器与客户保护，请参阅[防火墙示例](../../firewall-and-quality-of-service/firewall/filter.md)。

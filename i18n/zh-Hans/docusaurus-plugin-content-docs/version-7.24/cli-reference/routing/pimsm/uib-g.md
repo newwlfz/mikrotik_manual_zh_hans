@@ -2,9 +2,9 @@
 title: "uib-g"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/pimsm/uib-g
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T01:53:18.099Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -21,9 +21,9 @@ translation_source: "llm"
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="instance" typ="enum">Name of the PIM instance the multicast group is created on.</ArgTableRow>
-<ArgTableRow arg="group" typ="address (flags=46i)">The multicast group address.</ArgTableRow>
-<ArgTableRow arg="rp" typ="address (flags=46i)">The address of the Rendezvous Point for this group.</ArgTableRow>
-<ArgTableRow arg="rpf" typ="address (flags=46i)">The Reverse Path Forwarding (RPF) indicates the router address and outgoing interface that a Join message for that group is directed to.</ArgTableRow>
-<ArgTableRow arg="rp-local" typ="bool">Indicates whether the multicast router itself is the RP.</ArgTableRow>
+<ArgTableRow arg="instance" typ="enum">创建组播组所在的 PIM 实例名称。</ArgTableRow>
+<ArgTableRow arg="group" typ="address (flags=46i)">组播组的地址。</ArgTableRow>
+<ArgTableRow arg="rp" typ="address (flags=46i)">该组的 Rendezvous Point 地址。</ArgTableRow>
+<ArgTableRow arg="rpf" typ="address (flags=46i)">反向路径转发（RPF）指明该组的 Join 消息所指向的路由器地址和出接口。</ArgTableRow>
+<ArgTableRow arg="rp-local" typ="bool">指示组播路由器自身是否为 RP。</ArgTableRow>
 </ArgTable>

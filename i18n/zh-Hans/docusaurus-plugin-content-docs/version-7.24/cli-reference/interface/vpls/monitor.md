@@ -2,9 +2,9 @@
 title: "monitor"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/vpls/monitor
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T19:03:43.032Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -29,13 +29,13 @@ imposed-labels: 800000
 ```
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="remote-label" typ="num">MPLS label assigned by the remote peer for this pseudowire (RFC 4447 Section 5.1).</ArgTableRow>
-<ArgTableRow arg="local-label" typ="num">MPLS label assigned locally for this pseudowire (RFC 4447 Section 5.1).</ArgTableRow>
-<ArgTableRow arg="remote-status" typ="ubit (not-forwarding, attachment-circuit-rx-fault, attachment-circuit-tx-fault, pw-rx-fault, pw-tx-fault)">Pseudowire status received from the remote peer via LDP status signaling (RFC 4447 Section 5.4).</ArgTableRow>
-<ArgTableRow arg="remote-group" typ="num">Group ID of the remote peer, used for LDP status withdrawal aggregation (RFC 4447 Section 5.3).</ArgTableRow>
-<ArgTableRow arg="te-tunnel" typ="enum">Name of the transport interface. Shown when VPLS is running over a [Traffic Engineering](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng) tunnel.</ArgTableRow>
+<ArgTableRow arg="remote-label" typ="num">远程对端为此伪线分配的 MPLS 标签（RFC 4447 第 5.1 节）。</ArgTableRow>
+<ArgTableRow arg="local-label" typ="num">本地为此伪线分配的 MPLS 标签（RFC 4447 第 5.1 节）。</ArgTableRow>
+<ArgTableRow arg="remote-status" typ="ubit (not-forwarding, attachment-circuit-rx-fault, attachment-circuit-tx-fault, pw-rx-fault, pw-tx-fault)">通过 LDP 状态信令从远程对端接收的伪线状态（RFC 4447 第 5.4 节）。</ArgTableRow>
+<ArgTableRow arg="remote-group" typ="num">远程对端的组 ID，用于 LDP 状态撤销聚合（RFC 4447 第 5.3 节）。</ArgTableRow>
+<ArgTableRow arg="te-tunnel" typ="enum">传输接口的名称。当 VPLS 运行在[流量工程](../../../user-guides/routing-and-networking-protocols/mpls/traffic-eng.md)隧道上时显示。</ArgTableRow>
 <ArgTableRow arg="nexthops" typ="object { label: enum (expl-null | alert | expl-null6 | impl-null) { expl-null:0, alert:1, expl-null6:2, impl-null:3 }
 , nh: address
 , interface: iface_enum
- }">Transport nexthops in use.</ArgTableRow>
+ }">正在使用的传输下一跳。</ArgTableRow>
 </ArgTable>

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/profile"
 sidebar_position: 5
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/profile
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T23:07:38.462Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -30,8 +26,8 @@ QoS 配置文件决定转发/路由数据包的优先级字段值（PCP、DSCP�
 <ArgTableRow arg="name" typ="string" mandatory="1">The user-defined name of the QoS profile.</ArgTableRow>
 <ArgTableRow arg="pcp" typ="num">VLAN priority value (IEEE 802.1q PCP - Priority Code Point). Used only if the egress packets assigned to the QoS profile are VLAN-tagged (have the 802.1q header). The value can be further altered via the QoS Egress Map.</ArgTableRow>
 <ArgTableRow arg="dscp" typ="num">IPv4/IPv6 DSCP field value for the egress packets assigned to the QoS profile.</ArgTableRow>
-<ArgTableRow arg="traffic-class" typ="num">The traffic class determines the packet priority and the egress queue. On switch ports, the queue number is usually the same as the traffic class (packets with tc0 go into queue0, tc1 - queue1, ... tc7 - queue7). Traffic sent toward the switch CPU uses a separate queue mapping. Use `cpu-high-priority=yes` on a switch rule that also sets `redirect-to-cpu=yes` or `copy-to-cpu=yes` to send that traffic through the CPU high-priority queue. See [To CPU QoS](/docs/bridging-and-switching/quality-of-service#to-cpu-qos).</ArgTableRow>
-<ArgTableRow arg="automap" typ="bool">Automatically maps packets with matching PCP or DSCP values to this QoS profile. Only applies to **trusted** ports.</ArgTableRow>
+<ArgTableRow arg="traffic-class" typ="num">The traffic class determines the packet priority and the egress queue. On switch ports, the queue number is usually the same as the traffic class (packets with tc0 go into queue0, tc1 - queue1, ... tc7 - queue7). Traffic sent toward the switch CPU uses a separate queue mapping. Use `cpu-high-priority=yes` on a switch rule that also sets `redirect-to-cpu=yes` or `copy-to-cpu=yes` to send that traffic through the CPU high-priority queue. See [To CPU QoS](../../../../../bridging-and-switching/quality-of-service.md#to-cpu-qos).</ArgTableRow>
+<ArgTableRow arg="automap" typ="bool">Automatically maps packets with the profile's PCP and DSCP values to this QoS profile on **trusted** ports. RouterOS adds dynamic entries (`D` flag) for the values to [map/ip](./map/ip.md) and [map/vlan](./map/vlan.md); a static map entry for the same value replaces the dynamic one. Default: yes.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

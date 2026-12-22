@@ -6,11 +6,11 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/software-specifications
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T13:08:05.039Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "软件规格"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 #### 硬件支持 {#hardware-support}
@@ -34,23 +34,23 @@ sidebar_label: "软件规格"
 
 #### 安装 {#installation}
 
-- [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)：通过支持 PXE 或 EtherBoot 的网卡进行完整的网络安装。
-- [CHR](/docs/getting-started/installation-and-upgrade/install/chr-installation)：用于在虚拟机中运行的 RouterOS 版本。
+- [Netinstall](./installation-and-upgrade/netinstall.md)：通过支持 PXE 或 EtherBoot 的网卡进行完整的网络安装。
+- [CHR：安装](./installation-and-upgrade/install/chr-installation.md)：用于在虚拟机中运行的 RouterOS 版本。
 - 基于 CD 的安装。
 
 #### 配置 {#configuration}
 
 - 用于初始配置的基于 MAC 的访问。
-- [WinBox](/docs/management-tools/winbox)：独立的 Windows GUI 配置工具。
-- [WebFig](/docs/management-tools/webfig)：基于 Web 的高级配置接口。
-- MikroTik：[基于 Android 和 iOS 的配置工具](/docs/management-tools/mikrotik-mobile-app)。
+- [WinBox](../management-tools/winbox.md)：独立的 Windows GUI 配置工具。
+- [WebFig](../management-tools/webfig.md)：基于 Web 的高级配置接口。
+- MikroTik：[基于 Android 和 iOS 的配置工具](../management-tools/mikrotik-mobile-app.md)。
 - 功能强大的命令行配置接口，内置脚本功能，可通过本地终端、串行控制台、telnet 和 ssh 访问。
 - API：创建自己的配置和监控应用程序的方式。
 
 #### Backup/Restore
 
-- 二进制配置[备份](/docs/getting-started/configuration-management/backup)的保存和加载。
-- 以人类可读的文本格式进行[配置导出和导入](/docs/getting-started/configuration-management#configuration-export-and-import)。
+- 二进制配置[备份](./configuration-management/backup.md)的保存和加载。
+- 以人类可读的文本格式进行[配置导出和导入](./configuration-management.md#configuration-export-and-import)。
 
 #### Firewall
 

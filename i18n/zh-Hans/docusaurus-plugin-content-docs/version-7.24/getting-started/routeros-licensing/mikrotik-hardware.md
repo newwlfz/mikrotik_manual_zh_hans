@@ -6,10 +6,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/routeros-licensing/mikrotik-hardware
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "MikroTik 硬件许可"
-translated_at: "2026-12-13T15:30:57.057Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 许可证基础知识 {#licensing-basics}
@@ -18,7 +18,7 @@ translation_source: "llm"
 
 ## RouterOS 许可证密钥级别 {#routeros-license-key-levels}
 
-许可证信息可通过 CLI 系统控制台获取：
+许可证信息可在 CLI 系统控制台中获取：
 
 ```text
 [admin@MikroTik] > /system/license/print
@@ -28,7 +28,7 @@ translation_source: "llm"
 [admin@MikroTik] >
 ```
 
-相同的信息也可在 [WinBox](/docs/management-tools/winbox) 或 [WebFig](/docs/management-tools/webfig) 中查看。
+相同的信息也可在 [WinBox](../../management-tools/winbox.md) 或 [WebFig](../../management-tools/webfig.md) 中查看。
 
 ```text
 [admin@MikroTik] /system/license/print 
@@ -123,21 +123,21 @@ Prepaid Key 是一种可提前为 MikroTik 产品购买的许可证类型。它�
    - 登录您的 [mikrotik.com](https://mikrotik.com) 账户。
    - 如果尚未购买 RouterOS 预付费密钥，请先购买。
 
-2. **访问“Make a Key from Prepaid Key”部分。**
+2. **访问“从预付费密钥创建密钥”部分。**
 
    - 在账户中前往“Make a key from prepaid key”部分。
 
-3. **选择并转换预付密钥。**
+3. **选择并转换预付费密钥。**
 
    - 从列表中选择所需的 Prepaid Key。
    - 输入要升级许可证级别的路由器的 **Software ID**。
 
 ![](/img/e711992d34ff1204.png)
 
-4. **生成许可证密钥。**
+1. **生成许可证密钥。**
 
-   - 点击“Generate”。
-   - 将显示确认消息：“已成功将预付费密钥转换为新许可证！”
+   - 单击“Generate”。
+   - 将出现确认消息：“已成功将预付费密钥转换为新许可证！”。
 
 ![](/img/b2441fab5c176c43.png)
 
@@ -163,7 +163,7 @@ Prepaid Key 是一种可提前为 MikroTik 产品购买的许可证类型。它�
 不，替换密钥仅适用于 x86。
 
 :::warning
-*如果许可证因非由经销商在保修范围内执行的维修而丢失，则需以全价购买新的 RouterOS 许可证。*
+*如果许可证丢失是因非经销商在保修范围内实施的维修所致，则必须以全价购买新的 RouterOS 许可证。*
 :::
 
 ## 使用许可证 {#using-the-license}
@@ -182,4 +182,4 @@ MikroTik 硬件包含一个永久绑定到设备的嵌入式许可证。该许�
 
 涵盖 RouterOS x86 系统要求与安装方法，包括 USB 和 Netinstall 部署。
 
-[x86 Installation Guide](/docs/getting-started/installation-and-upgrade/install/x86-installation)
+[x86 安装](../installation-and-upgrade/install/x86-installation.md)

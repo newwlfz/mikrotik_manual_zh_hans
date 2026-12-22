@@ -7,11 +7,11 @@ tags:
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T07:12:59.075Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "默认配置"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 所有 MikroTik 设备都带有某种默认配置。根据板卡类型，配置有数种：
@@ -350,8 +350,8 @@ Ethernet 与无线接口桥接。在网桥接口上设置 IP 地址 192.168.88.1
 
 ## CAP
 
-当设备需要作为受 [CAPsMAN](/docs/wireless/abgn/capsman) 控制的无线客户端设备运行时，使用该配置类型。
+当设备需要作为受 [CAPsMAN](../../wireless/abgn/capsman.md) 控制的无线客户端设备运行时，使用该配置类型。
 
 加载 CAP 默认配置后，ether1 为已配置 DHCP Client 的管理端口。其他所有以太网接口均桥接在一起，wlan1 由 CAPsMAN 管理。
 
-要加载 CAP 配置，请参阅 [复位按钮手册](/docs/getting-started/configuration-management/routeros-configuration-reset)。
+要加载 CAP 配置，请参阅 [复位按钮手册](./routeros-configuration-reset.md)。

@@ -5,10 +5,6 @@ tags:
   - 'flashfig'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/flashfig
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T18:29:08.857Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ### 描述 {#description}
@@ -19,14 +15,14 @@ FlashFig 是一款基于 Windows 的工具，用于对 MikroTik RouterBOARD 进�
 
 FlashFig 工具可从 MikroTik [下载](https://mikrotik.com/download) 页面下载。
 
-自 2010 年 3 月起生产的所有 RouterBOARD 设备默认启用 FlashFig 模式。对于较旧的型号，可通过 [RouterBOARD](/docs/hardware/routerboard#settings) 设置将 *boot-device* 设为 `flash‑boot` 或 `flash‑boot‑once‑then‑nand`，也可使用 RouterOS 控制台命令：*`/system/routerboard/settings/set boot-device=flash-boot-once-then-nand`* 或 *`/system/routerboard/settings/set boot-device=flash-boot`* 来启用 FlashFig。
+自 2010 年 3 月起生产的所有 RouterBOARD 设备默认启用 FlashFig 模式。对于较旧的型号，可通过 [RouterBOARD](../hardware/routerboard.md#settings) 设置将 *boot-device* 设为 `flash‑boot` 或 `flash‑boot‑once‑then‑nand`，也可使用 RouterOS 控制台命令：*`/system/routerboard/settings/set boot-device=flash-boot-once-then-nand`* 或 *`/system/routerboard/settings/set boot-device=flash-boot`* 来启用 FlashFig。
 
 :::info
 从 RouterOS/RouterBOOT **v7.16** 开始，每次由软件发起的系统重置后，都会以与出厂时相同的方式启用 Flash 启动模式。使用复位按钮重置路由器时也会启用同样的模式（需要 bootloader 版本 v7.16 或更高）。
 请注意，如果在路由器上电前按住复位按钮，则会使用备用 booter。此时备用 booter 固件（出厂时安装）也必须为 v7.16 或更高版本。
 :::
 
-全新 RouterBOARD 上的 FlashFig 模式，只有在首次成功用户登录或成功尝试 FlashFig 之后，才会在后续启动时被禁用，以避免日后发生非预期的重新配置。若要在同一台路由器上再次使用 FlashFig，需要在 [RouterBOARD](/docs/hardware/routerboard#settings) 设置中启用 **flash-boot**（在成功更改配置后，或任何用户登录到该板之后，该设置将恢复为 NAND）。
+全新 RouterBOARD 上的 FlashFig 模式，只有在首次成功用户登录或成功尝试 FlashFig 之后，才会在后续启动时被禁用，以避免日后发生非预期的重新配置。若要在同一台路由器上再次使用 FlashFig，需要在 [RouterBOARD](../hardware/routerboard.md#settings) 设置中启用 **flash-boot**（在成功更改配置后，或任何用户登录到该板之后，该设置将恢复为 NAND）。
 
 如果之后使用了 RouterOS 的 *reset-configuration* 命令（或通过复位按钮重置配置），则会加载 FlashFig 配置。要永久覆盖，请使用 Netinstall 过程并勾选 *Apply default configuration*，或在基于 Linux 的命令行中使用 *-r* 标志。
 
@@ -43,7 +39,7 @@ FlashFig 工具可从 MikroTik [下载](https://mikrotik.com/download) 页面下
 Windows 计算机必须配备以下端口，并包含以下文件：
 
 - 可用的以太网端口。
-- 有效的 *Config* 和/或 *Mode* 脚本文件，其中包含类似于[导出/导入文件](/docs/getting-started/configuration-management#configuration-export-and-import)的 MikroTik RouterOS 配置。除了有效的 MikroTik RouterOS CLI 命令外，还可以使用只读变量 *$defconfPassword* 和 *$defconfWifiPassword* 重新应用出厂密码；
+- 有效的 *Config* 和/或 *Mode* 脚本文件，其中包含类似于[导出/导入文件](../getting-started/configuration-management.md#configuration-export-and-import)的 MikroTik RouterOS 配置。除了有效的 MikroTik RouterOS CLI 命令外，还可以使用只读变量 *$defconfPassword* 和 *$defconfWifiPassword* 重新应用出厂密码；
 - 始终使用 [下载](https://mikrotik.com/download) 页面提供的最新 FlashFig 程序。
 - RouterBOARD 必须处于 flash-boot 模式。如果是首次启动，则无需执行任何操作。
 
@@ -56,7 +52,7 @@ Windows 计算机必须配备以下端口，并包含以下文件：
 ###### Windows 计算机 {#windows-computer}
 
 - 运行 FlashFig。
-- 准备 *Config* 和/或 *Mode* 脚本的 **.rsc** 文件。*Config* 和/或 *Mode* 脚本文件是[常规/导入文件](/docs/getting-started/configuration-management#configuration-export-and-import)，它接受有效的 MikroTik RouterOS CLI 命令。可以使用任意文本编辑器程序（Notepad、Notepad++、Text Editor、TextEdit、Microsoft Word、OpenOffice Writer）创建 .rsc 文件。
+- 准备 *Config* 和/或 *Mode* 脚本的 **.rsc** 文件。*Config* 和/或 *Mode* 脚本文件是[常规/导入文件](../getting-started/configuration-management.md#configuration-export-and-import)，它接受有效的 MikroTik RouterOS CLI 命令。可以使用任意文本编辑器程序（Notepad、Notepad++、Text Editor、TextEdit、Microsoft Word、OpenOffice Writer）创建 .rsc 文件。
 
 ![](/img/9ac639cc13e6d13c.png)
 
@@ -80,7 +76,7 @@ Windows 计算机必须配备以下端口，并包含以下文件：
 
 - 默认情况下，每台 RouterBOARD 出厂时都启用了 FlashFig 模式，这意味着 RouterBOARD 上**无需配置**。
 
-- 如果路由器上未启用 FlashFig，请通过 WinBox/Console 访问 RouterBOARD，并将 [boot-device](/docs/hardware/routerboard#settings) 改为 *flash-boot* 或 *flash-boot-once-then-nand*：
+- 如果路由器上未启用 FlashFig，请通过 WinBox/Console 访问 RouterBOARD，并将 [boot-device](../hardware/routerboard.md#settings) 改为 *flash-boot* 或 *flash-boot-once-then-nand*：
 
 ```ros
 /system/routerboard/settings/set boot-device=flash-boot
@@ -125,7 +121,7 @@ Windows 计算机必须配备以下端口，并包含以下文件：
 
 #### FlashFig 已完成，但未应用配置 {#flashfig-is-done-but-a-configuration-is-not-applied}
 
-如果所有步骤均已成功执行，但 .rsc 文件中的 RouterOS 配置未应用，请将[启动延迟](/docs/getting-started/configuration-management#startup-delay)添加到 \*.rsc 配置文件中。原因可能是配置脚本在所有接口启动完成之前就已执行。
+如果所有步骤均已成功执行，但 .rsc 文件中的 RouterOS 配置未应用，请将[启动延迟](../getting-started/configuration-management.md#startup-delay)添加到 \*.rsc 配置文件中。原因可能是配置脚本在所有接口启动完成之前就已执行。
 
 #### 闪存空间不足，已忽略 {#not-enough-flash-space-ignoring}
 

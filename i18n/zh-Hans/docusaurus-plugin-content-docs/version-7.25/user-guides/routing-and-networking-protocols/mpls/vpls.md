@@ -7,13 +7,9 @@ tags:
   - 'bgp'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/mpls/vpls
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
-虚拟专用局域网服务（VPLS）接口可以看作与 [EoIP](/docs/virtual-private-networks/eoip) 接口一样的隧道接口，用于在客户站点之间实现透明以太网段转发。
+虚拟专用局域网服务（VPLS）接口可以看作与 [EoIP](../../../virtual-private-networks/eoip.md) 接口一样的隧道接口，用于在客户站点之间实现透明以太网段转发。
 
 VPLS 隧道的协商可由 LDP 协议或 MP-BGP 完成：隧道两端会交换各自将在隧道中使用的标签。
 
@@ -32,12 +28,12 @@ MikroTik RouterOS 实现以下 VPLS 功能：
 
 为使 VPLS 能够传输 MPLS 数据包，骨干网上应已运行一种标签分发协议；该协议可以是 LDP、RSVP-TE 或静态绑定。
 
-继续操作前，请先熟悉 [LDP 所需的前提条件](/docs/user-guides/routing-and-networking-protocols/mpls/ldp#prerequisites-for-mpls) 以及 RSVP-TE 的前提条件。
+继续操作前，请先熟悉 [LDP 所需的前提条件](./ldp.md#prerequisites-for-mpls) 以及 RSVP-TE 的前提条件。
 
 如果将 BGP 用作 VPLS 发现与信令协议，骨干网应运行 iBGP，最好部署路由反射器。
 
 ## 示例配置 {#example-setup}
 
-假设我们已经有一套可用的 LDP 配置，参见 [LDP 配置示例](/docs/user-guides/routing-and-networking-protocols/mpls/ldp#example-setup)。
+假设我们已经有一套可用的 LDP 配置，参见 [LDP 配置示例](./ldp.md#example-setup)。
 
 路由器 R1、R3 和 R4 连接到客户 A 的站点，路由器 R1 和 R3 连接到客户 B 的站点。客户需要在各站点之间实现透明的 L2 连通性。

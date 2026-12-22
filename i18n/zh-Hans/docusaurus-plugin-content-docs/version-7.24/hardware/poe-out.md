@@ -6,10 +6,6 @@ tags:
   - 'power-over-ethernet'
 source: https://manual.mikrotik.com/docs/7.24/hardware/poe-out
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:59:39.321Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ## 摘要 {#summary}
@@ -70,7 +66,7 @@ RouterOS 提供了通过 Winbox、Webfig 和 CLI 配置和监控 PoE 的选项�
 
 ### SwOS
 
-SwOS 界面提供基本的 PoE 输出配置和监控选项，更多详情请参阅 [SwOS 手册](/docs/bridging-and-switching/swos)。
+SwOS 界面提供基本的 PoE 输出配置和监控选项，更多详情请参阅 [SwOS 手册](../bridging-and-switching/swos.md)。
 
 ## 监控 {#monitoring}
 
@@ -132,7 +128,7 @@ PoE in 监控仅在支持带 LLDP 的 PoE in 的设备上可用。较旧的设�
 
 ### SNMP
 
-可通过 SNMP 协议监控 PoE 输出值。PSE 上必须启用 [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp)。
+可通过 SNMP 协议监控 PoE 输出值。PSE 上必须启用 [SNMP](../diagnostics-monitoring-and-troubleshooting/snmp.md)。
 
 可用的 SNMP OID：
 
@@ -161,7 +157,7 @@ PoE in 监控仅在支持带 LLDP 的 PoE in 的设备上可用。较旧的设�
 
 ### Logging
 
-PoE 事件默认会[记录](/docs/diagnostics-monitoring-and-troubleshooting/log)日志。PoE 输出状态变化使用 `poe-out` 主题，PoE 输入事件（例如，在通过 PoE 供电的板卡上进行 LLDP 功率协商）使用 `poe-in` 主题。重要事件（例如过载或短路）使用 “warning” 主题记录，信息性状态变化使用 “info” 主题记录，例如：
+PoE 事件默认会[记录](../diagnostics-monitoring-and-troubleshooting/log.md)日志。PoE 输出状态变化使用 `poe-out` 主题，PoE 输入事件（例如，在通过 PoE 供电的板卡上进行 LLDP 功率协商）使用 `poe-in` 主题。重要事件（例如过载或短路）使用 “warning” 主题记录，信息性状态变化使用 “info” 主题记录，例如：
 
 ```
 2026-10-08 11:42:45 poe-out,info ether16 detected poe-out status: on
@@ -169,7 +165,7 @@ PoE 事件默认会[记录](/docs/diagnostics-monitoring-and-troubleshooting/log
 
 在 PD 因 current-too-low 而未供电的情况下，为避免不必要的日志记录，RouterOS 将过滤此类事件，并每 512 个 current-too-low 事件添加一条日志。
 
-`poe-out` 和 `poe-in` 主题遵循标准的[日志](/docs/diagnostics-monitoring-and-troubleshooting/log)机制：可将其排除、按严重级别过滤，或像其他任何主题一样发送到单独的日志目标。
+`poe-out` 和 `poe-in` 主题遵循标准的[日志](../diagnostics-monitoring-and-troubleshooting/log.md)机制：可将其排除、按严重级别过滤，或像其他任何主题一样发送到单独的日志目标。
 
 详细的 LLDP 功率协商消息使用“debug”主题，例如：
 
@@ -264,7 +260,7 @@ LLDP 功率请求被拒绝的可能原因：
 | **poe-priority**（*integer: 0..99*；默认：**10**） | poe-priority 指定 PoE 输出端口的重要性。当达到 PoE 输出总限制时，端口优先级最低的接口将首先断电。最高优先级为 0，最低优先级为 99。如果有 2 个或更多端口具有相同优先级，则端口号最小的端口优先级更高。<br/>每 6 秒检查一次因端口优先级而被关闭的端口能否恢复 PoE 输出。 |
 | **poe-voltage**（*auto \| low \| high*；默认：**auto**） | 该功能允许在 PoE 输出端口上手动切换两种电压输出。仅对具有可切换电压模式的 PSE 生效（[CRS112-8P-4S-IN](https://mikrotik.com/product/crs112_8p_4s_in)、[CRS328-24P-4S+RM](https://mikrotik.com/product/crs328_24p_4s_rm)、[netPower 16P](https://mikrotik.com/product/netpower_16p)、[CRS354-48P-4S+2Q+RM](https://mikrotik.com/product/crs354_48p_4s_2q_rm)）。 |
 
-从 RouterOS 7.15 开始，旧的 **poe-lldp-enabled** 端口属性已被移除。PSE 与 PD 之间的 LLDP 功率协商通过 [Neighbor Discovery](/docs/system-information-and-utilities/neighbor-discovery) 的 `lldp-poe-power` 属性进行配置。
+从 RouterOS 7.15 开始，旧的 **poe-lldp-enabled** 端口属性已被移除。PSE 与 PD 之间的 LLDP 功率协商通过 [邻居发现](../system-information-and-utilities/neighbor-discovery.md) 的 `lldp-poe-power` 属性进行配置。
 
 #### 电源循环设置 {#power-cycle-settings}
 
@@ -273,7 +269,7 @@ RouterOS 支持使用 Ping 监控 PD，并在主机无响应时对 PoE 输出端
 | 属性 | 说明 |
 | :-- | :-- |
 | **power-cycle-ping-enabled** (*yes \| no*；默认值：**no**) | 启用 Ping watchdog；如果主机不响应 ICMP 或 MAC-Telnet 数据包，则对端口执行断电重启。 |
-| **power-cycle-ping-address** (*IPv4 \| IPv6 \| MAC*) | 要监控的地址。自 RouterOS 6.46beta16 起，如果配置了 IP 地址，则需要有一条通往 PD 的活动路由，因此请确保 PSE 能够访问 PD。如果指定的是 MAC 地址，PSE 将仅从指定的以太网接口发送 MAC-Telnet Ping 请求。配置 [bridge vlan-filtering](/docs/bridging-and-switching#bridge-vlan-filtering) 或某种 [VLAN 交换](/docs/bridging-and-switching/user-guides/basic-vlan-switching) 方式时，建议使用 IP 地址监控 PD。 |
+| **power-cycle-ping-address** (*IPv4 \| IPv6 \| MAC*) | 要监控的地址。自 RouterOS 6.46beta16 起，如果配置了 IP 地址，则需要有一条通往 PD 的活动路由，因此请确保 PSE 能够访问 PD。如果指定的是 MAC 地址，PSE 将仅从指定的以太网接口发送 MAC-Telnet Ping 请求。配置 [bridge vlan-filtering](../bridging-and-switching.md#bridge-vlan-filtering) 或某种 [VLAN 交换](../bridging-and-switching/user-guides/basic-vlan-switching.md) 方式时，建议使用 IP 地址监控 PD。 |
 | **power-cycle-ping-timeout** (*time: 0..1h*；默认值：**5s**) | 如果主机无响应的时长超过超时时间，则关闭 PoE 输出端口 5s。 |
 | **power-cycle-interval** (*time \| none*；默认值：**none**) | 按指定间隔定期对 PoE 输出端口执行断电重启（关闭电源 5s 后再重新开启）。与 power-cycle-ping 功能无关。 |
 
@@ -349,7 +345,7 @@ PoE in 相关选项是[全局设置](#global-settings)的一部分，例如：
 - MikroTik 设备上的无源 PoE in 使用 Mode B 极性（引脚 4,5 (+) 和 7,8 (-)），但具有 802.3bt PoE in 的设备除外，这些设备可通过全部四对线接受供电。
 - 使用 802.3af/at PSE 或无源 2 对注入器为支持 PoE out 和 802.3bt (PoE++) PoE in 的设备供电，不视为有效的电源：PoE out 将无法工作，监控器会在 PoE out 端口上显示 `no-valid-PSU` 状态。请改用 802.3bt PSE 或 4 对无源注入器。
 
-当设备本身通过 PoE 供电并使用 LLDP 功率协商时（请参阅 [Neighbor Discovery](/docs/system-information-and-utilities/neighbor-discovery) 中的 `lldp-poe-power`），设备会将其请求的功率告知上游 PSE，由上游 PSE 据此批准功率。如果批准的功率低于请求的功率，监控器会显示 `power-limiting port` 消息（请参阅 [PoE in 端口](#poe-in-ports)），并且部分 PoE out 端口可能无法供电。
+当设备本身通过 PoE 供电并使用 LLDP 功率协商时（请参阅 [邻居发现](../system-information-and-utilities/neighbor-discovery.md) 中的 `lldp-poe-power`），设备会将其请求的功率告知上游 PSE，由上游 PSE 据此批准功率。如果批准的功率低于请求的功率，监控器会显示 `power-limiting port` 消息（请参阅 [PoE in 端口](#poe-in-ports)），并且部分 PoE out 端口可能无法供电。
 
 ## 示例 {#examples}
 
@@ -460,4 +456,4 @@ PoE 输出优先级决定在达到 PoE 输出总限制时哪些端口先断电�
 7. **更新 RouterOS。** PoE 功能会定期获得修复和更新，请确保运行的是最新的 [RouterOS 版本](https://mikrotik.com/download)。
 8. **隔离 PD。** 使用匹配的被动式 PoE 注入器为它供电。如果通过注入器可以正常工作，而通过 PSE 端口不行，则问题出在该端口或其配置上。
 
-如果以上步骤都无法解决问题，请收集 monitor 的输出和日志，生成 [supout.rif 文件](/docs/cli-reference/system/sup-output)，并联系 MikroTik 支持。
+如果以上步骤都无法解决问题，请收集 monitor 的输出和日志，生成 [supout.rif 文件](../cli-reference/system/sup-output.md)，并联系 MikroTik 支持。

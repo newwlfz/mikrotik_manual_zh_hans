@@ -6,13 +6,9 @@ tags:
   - 'time-synchronization'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/ntp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
-RouterOS 在主 RouterOS 软件包中包含网络时间协议（NTP，[RFC 5905](https://www.rfc-editor.org/rfc/rfc5905.html)）客户端和服务器。客户端将路由器时钟与 NTP 服务器同步，服务器则将路由器时间分发给网络中的其他设备。两者默认均禁用。NTP 交换的是协调世界时（UTC）；显示时间所用的时区和夏令时规则在 [`/system/clock`](/docs/system-information-and-utilities/clock) 中配置。
+RouterOS 在主 RouterOS 软件包中包含网络时间协议（NTP，[RFC 5905](https://www.rfc-editor.org/rfc/rfc5905.html)）客户端和服务器。客户端将路由器时钟与 NTP 服务器同步，服务器则将路由器时间分发给网络中的其他设备。两者默认均禁用。NTP 交换的是协调世界时（UTC）；显示时间所用的时区和夏令时规则在 [`/system/clock`](./clock.md) 中配置。
 
 ## 同步路由器时钟 {#synchronize-the-routers-clock}
 
@@ -42,7 +38,7 @@ RouterOS 在主 RouterOS 软件包中包含网络时间协议（NTP，[RFC 5905]
 
 `status` 字段显示客户端状态：客户端禁用时为 `stopped`，没有可用服务器时为 `waiting`，时钟跟随 `synced-server` 时为 `synchronized`。有多个服务器时，客户端会轮询所有服务器并选择最优的一个。
 
-服务器可以是 IPv4 或 IPv6 地址，也可以是域名（通过 [`/ip/dns`](/docs/network-management/dns) 解析；结果显示为 `resolved-address`）。服务器在 [`/system/ntp/client/servers`](/docs/cli-reference/system/ntp/client/servers) 列表中管理。当 DHCP Client 的 `use-peer-ntp=yes`（默认值）时，通过 DHCP 收到的服务器会作为动态条目出现在列表中，这些条目无法编辑：
+服务器可以是 IPv4 或 IPv6 地址，也可以是域名（通过 [`/ip/dns`](../network-management/dns.md) 解析；结果显示为 `resolved-address`）。服务器在 [`/system/ntp/client/servers`](../cli-reference/system/ntp/client/servers.md) 列表中管理。当 DHCP Client 的 `use-peer-ntp=yes`（默认值）时，通过 DHCP 收到的服务器会作为动态条目出现在列表中，这些条目无法编辑：
 
 ```ros
 [admin@MikroTik] > /system/ntp/client/servers/print
@@ -83,7 +79,7 @@ Flags: D - DYNAMIC
 
 ## 验证客户端和服务器 {#authenticate-clients-and-servers}
 
-在 [`/system/ntp/key`](/docs/cli-reference/system/ntp/key) 中配置的对称密钥用于验证时间交换。创建密钥，并在客户端的服务器条目中使用 `auth-key` 选择该密钥：
+在 [`/system/ntp/key`](../cli-reference/system/ntp/key.md) 中配置的对称密钥用于验证时间交换。创建密钥，并在客户端的服务器条目中使用 `auth-key` 选择该密钥：
 
 ```ros
 [admin@MikroTik] > /system/ntp/key/add key-id=10 key-val=mysecret
@@ -105,7 +101,7 @@ Flags: D - DYNAMIC
 
 `refid` 是该对等端自身所同步到的源。`stratum` 为 16 表示该对等端未同步。
 
-路由器时钟的估计频率校正值在客户端设置中显示为 `freq-drift`；可使用 [`/system/ntp/client/reset-freq-drift`](/docs/cli-reference/system/ntp/client/reset-freq-drift) 重置。
+路由器时钟的估计频率校正值在客户端设置中显示为 `freq-drift`；可使用 [`/system/ntp/client/reset-freq-drift`](../cli-reference/system/ntp/client/reset-freq-drift.md) 重置。
 
 ## 技术细节 {#technical-details}
 
@@ -136,4 +132,4 @@ ntp,debug peer rejected auth (crypto NAK)
 
 客户端和服务器分别独立配置；启用其中一个不需要启用另一个。两者都有 `vrf` 设置（默认为 `main`），用于限定 NTP 流量使用哪个路由表。
 
-有关所有属性，请参阅 CLI 参考中的 [`/system/ntp/client`](/docs/cli-reference/system/ntp/client)、[`/system/ntp/client/servers`](/docs/cli-reference/system/ntp/client/servers)、[`/system/ntp/server`](/docs/cli-reference/system/ntp/server)、[`/system/ntp/key`](/docs/cli-reference/system/ntp/key) 和 [`/system/ntp/monitor-peers`](/docs/cli-reference/system/ntp/monitor-peers)。
+有关所有属性，请参阅 CLI 参考中的 [`/system/ntp/client`](../cli-reference/system/ntp/client.md)、[`/system/ntp/client/servers`](../cli-reference/system/ntp/client/servers.md)、[`/system/ntp/server`](../cli-reference/system/ntp/server.md)、[`/system/ntp/key`](../cli-reference/system/ntp/key.md) 和 [`/system/ntp/monitor-peers`](../cli-reference/system/ntp/monitor-peers.md)。

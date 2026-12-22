@@ -2,10 +2,10 @@
 title: "ip"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/qos/map/ip
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T01:31:19.241Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -25,8 +25,8 @@ translation_source: "tm"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="map" typ="enum">The name of the mapping table. If not set, the standard (built-in) mapping table gets altered.</ArgTableRow>
+<ArgTableRow arg="map" typ="enum">映射表的名称。如果未设置，将修改标准（内置）映射表。</ArgTableRow>
 <ArgTableRow arg="dscp" typ="multi { dscp-range: range [0 .. 63]
- }" mandatory="1">DSCP value(-s) for the lookup.</ArgTableRow>
-<ArgTableRow arg="profile" typ="enum" mandatory="1">The name of the QoS profile to assign to the matched packets.</ArgTableRow>
+ }" mandatory="1">用于查找的 DSCP 值。</ArgTableRow>
+<ArgTableRow arg="profile" typ="enum" mandatory="1">要分配给匹配数据包的 QoS 配置文件的名称。</ArgTableRow>
 </ArgTable>

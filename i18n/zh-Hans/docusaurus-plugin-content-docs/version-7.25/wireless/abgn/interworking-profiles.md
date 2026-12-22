@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/interworking-profiles
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "互通配置模板"
-translated_at: "2026-12-21T09:52:09.035Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "memory"
 ---
 
 ## Interworking
@@ -25,12 +25,12 @@ Hotspot 2.0 是由 Wi-Fi Alliance 制定并拥有的规范。其设计旨在让�
 互通配置文件依据 IEEE 802.11u 和 Hotspot 2.0 Release 1 规范实现。
 
 :::info
-本手册页介绍旧版 `wireless` 软件包（`/interface/wireless`）的互通配置。对于 `wifi` 软件包（`/interface/wifi`），请参阅 [WiFi6 的互通](/docs/wireless/wifi/interworking-for-wifi6)。
+本手册页介绍旧版 `wireless` 软件包（`/interface/wireless`）的互通配置。对于 `wifi` 软件包（`/interface/wifi`），请参阅 [WiFi6 的互通](../wifi/interworking-for-wifi6.md)。
 :::
 
 ## 配置属性 {#configuration-properties}
 
-**Sub-menu:** `/interface/wireless/interworking-profiles`
+**子菜单：** `/interface/wireless/interworking-profiles`
 
 ### 信标和探测响应中的信息元素 {#information-elements-in-beacon-and-probe-response}
 
@@ -298,7 +298,7 @@ Orion Wifi 使用 RADIUS over TLS（RadSec）确保 AAA 流量的端到端加密
 要检查 RADIUS 消息的状态，可以使用 radius 菜单。  
 ![](/img/69cd6d8993c7246c.webp)  
 或者，也可以通过命令行运行 `/radius/monitor X`，其中 X 为数字 ID。可以使用 `/radius/print` 查看这些 ID。  
-更多信息：可以在 `/system/logging/add topics=radius,debug,packet` 下配置额外的日志记录。可在 [`/log`](/docs/diagnostics-monitoring-and-troubleshooting/log) 中查看结果。
+更多信息：可以在 `/system/logging/add topics=radius,debug,packet` 下配置额外的日志记录。可在 [`/log`](../../diagnostics-monitoring-and-troubleshooting/log.md) 中查看结果。
 
 要查看活动的无线连接，请查看无线注册表 `/interface/wireless/registration-table/print`：
 

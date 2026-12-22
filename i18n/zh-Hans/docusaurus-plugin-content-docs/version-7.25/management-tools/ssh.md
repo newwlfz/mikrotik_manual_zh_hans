@@ -5,19 +5,15 @@ tags:
   - 'ssh'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/ssh
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
-RouterOS 提供用于远程管理路由器的 SSH（SSH v2）服务器，以及用于从路由器连接到其他设备的 SSH 客户端。客户端有两个命令：[`/system/ssh`](/docs/cli-reference/system/ssh) 用于交互式会话和手动命令，[`/system/ssh-exec`](/docs/cli-reference/system/ssh-exec) 用于在脚本和计划任务中非交互式使用。
+RouterOS 提供用于远程管理路由器的 SSH（SSH v2）服务器，以及用于从路由器连接到其他设备的 SSH 客户端。客户端有两个命令：[`/system/ssh`](../cli-reference/system/ssh.md) 用于交互式会话和手动命令，[`/system/ssh-exec`](../cli-reference/system/ssh-exec.md) 用于在脚本和计划任务中非交互式使用。
 
 ## SSH 服务器 {#ssh-server}
 
-SSH 服务器默认启用，并在 TCP/22 端口监听传入连接。可在 [Services](/docs/system-information-and-utilities/services) 菜单下更改端口并禁用该服务器。
+SSH 服务器默认启用，并在 TCP/22 端口监听传入连接。可在 [服务](../system-information-and-utilities/services.md) 菜单下更改端口并禁用该服务器。
 
-参数说明请参阅 [`/ip/ssh`](/docs/cli-reference/ip/ssh) CLI 参考。
+参数说明请参阅 [`/ip/ssh`](../cli-reference/ip/ssh.md) CLI 参考。
 
 ### 服务器主机密钥 {#server-host-key}
 
@@ -47,7 +43,7 @@ ssh,critical host key uses insecure RSA public exponent! Host key will be regene
 
 新安装的默认主机密钥类型为 Ed25519；从旧版 RouterOS 升级的路由器保留其 RSA 密钥。
 
-使用 [`export-host-key`](/docs/cli-reference/ip/ssh/export-host-key) 和 [`import-host-key`](/docs/cli-reference/ip/ssh/import-host-key) 将主机密钥迁移到另一台路由器（例如更换硬件时）。导出的文件以 `key-file-prefix` 命名，例如 `key-file-prefix=bbu` 的 RSA 密钥会导出为 `bbu_rsa.pem` 和 `bbu_rsa_pub.pem`。
+使用 [`export-host-key`](../cli-reference/ip/ssh/export-host-key.md) 和 [`import-host-key`](../cli-reference/ip/ssh/import-host-key.md) 将主机密钥迁移到另一台路由器（例如更换硬件时）。导出的文件以 `key-file-prefix` 命名，例如 `key-file-prefix=bbu` 的 RSA 密钥会导出为 `bbu_rsa.pem` 和 `bbu_rsa_pub.pem`。
 
 ### 使用公钥登录 {#log-in-with-a-public-key}
 
@@ -57,11 +53,11 @@ ssh,critical host key uses insecure RSA public exponent! Host key will be regene
 /user/ssh-keys/import public-key-file=id_rsa.pub user=admin
 ```
 
-当为用户分配至少一个密钥后，该用户的密码登录会被拒绝（默认 `password-authentication=yes-if-no-key`）。支持的密钥格式详情请参阅[用户 SSH 密钥](/docs/authentication-authorization-accounting/user#ssh-keys)章节。
+当为用户分配至少一个密钥后，该用户的密码登录会被拒绝（默认 `password-authentication=yes-if-no-key`）。支持的密钥格式详情请参阅[用户 SSH 密钥](../authentication-authorization-accounting/user.md#ssh-keys)章节。
 
 ## SSH 客户端 {#ssh-client}
 
-交互式 [`/system/ssh`](/docs/cli-reference/system/ssh) 命令通过 SSH 将路由器连接到远程主机。该命令在控制台中使用；对于脚本和调度器，请使用 [`ssh-exec`](#run-remote-commands-from-scripts)。
+交互式 [`/system/ssh`](../cli-reference/system/ssh.md) 命令通过 SSH 将路由器连接到远程主机。该命令在控制台中使用；对于脚本和调度器，请使用 [`ssh-exec`](#run-remote-commands-from-scripts)。
 
 ### 登录远程主机 {#log-in-to-a-remote-host}
 
@@ -92,7 +88,7 @@ ssh,critical host key uses insecure RSA public exponent! Host key will be regene
 
 ### 使用 SSH 密钥登录 {#log-in-with-an-ssh-key}
 
-RouterOS 无法自行生成用户密钥对，因此密钥对必须来自其他地方。可以在管理设备上生成 RSA 或 Ed25519 密钥对，也可以复用路由器自身的主机密钥对：使用 [`/ip/ssh/export-host-key`](/docs/cli-reference/ip/ssh/export-host-key) 将其导出，然后导入导出的私钥文件。
+RouterOS 无法自行生成用户密钥对，因此密钥对必须来自其他地方。可以在管理设备上生成 RSA 或 Ed25519 密钥对，也可以复用路由器自身的主机密钥对：使用 [`/ip/ssh/export-host-key`](../cli-reference/ip/ssh/export-host-key.md) 将其导出，然后导入导出的私钥文件。
 
 将私钥文件上传到路由器（在 WinBox 中使用 Files 菜单，或通过 SFTP），并为发起出站连接的用户导入该文件：
 
@@ -114,9 +110,9 @@ RouterOS 无法自行生成用户密钥对，因此密钥对必须来自其他�
 
 ### 验证远程主机密钥 {#verify-remote-host-keys}
 
-如果不进行验证，SSH 客户端会接受任何主机密钥，从而使连接容易受到中间人攻击者的攻击。客户端的主机密钥验证由 [`/ip/ssh`](/docs/cli-reference/ip/ssh) 中的 `known-hosts-validation` 控制：在新安装的环境中默认启用；从旧版 RouterOS 升级的路由器会保留原有设置，因此在您启用之前，这些设备上的验证仍处于关闭状态。
+如果不进行验证，SSH 客户端会接受任何主机密钥，从而使连接容易受到中间人攻击者的攻击。客户端的主机密钥验证由 [`/ip/ssh`](../cli-reference/ip/ssh.md) 中的 `known-hosts-validation` 控制：在新安装的环境中默认启用；从旧版 RouterOS 升级的路由器会保留原有设置，因此在您启用之前，这些设备上的验证仍处于关闭状态。
 
-受信任的服务器密钥保存在 [`/ip/ssh/known-hosts`](/docs/cli-reference/ip/ssh/known-hosts) 中。
+受信任的服务器密钥保存在 [`/ip/ssh/known-hosts`](../cli-reference/ip/ssh/known-hosts.md) 中。
 
 启用验证后，交互式客户端在首次连接到新服务器时会进行询问，并在确认后固定该密钥：
 
@@ -162,11 +158,11 @@ do you want to update the host key? <y/n>
 MikroTik SSH 服务器不提供伪终端（pseudo-tty，即 OpenSSH 中的 `ssh -T` 模式）。多行命令（例如 `"/ip/address \n add address=1.1.1.1/24"`）在较旧的 RouterOS 版本上会失败；RouterOS 7.25 及更高版本可执行这些命令。
 :::
 
-如果希望通过**脚本**或**调度器**执行远程命令，请使用 [`ssh-exec`](/docs/cli-reference/system/ssh-exec) 命令。
+如果希望通过**脚本**或**调度器**执行远程命令，请使用 [`ssh-exec`](../cli-reference/system/ssh-exec.md) 命令。
 
 ## 从脚本运行远程命令 {#run-remote-commands-from-scripts}
 
-`ssh-exec` 命令是一种非交互式 SSH 命令，允许你通过脚本和 scheduler 在远程设备上执行命令。参数说明请参阅 [`ssh-exec`](/docs/cli-reference/system/ssh-exec) CLI 参考。
+`ssh-exec` 命令是一种非交互式 SSH 命令，允许你通过脚本和 scheduler 在远程设备上执行命令。参数说明请参阅 [`ssh-exec`](../cli-reference/system/ssh-exec.md) CLI 参考。
 
 ### 获取信息 {#retrieve-information}
 
@@ -192,4 +188,4 @@ MikroTik SSH 服务器不提供伪终端（pseudo-tty，即 OpenSSH 中的 `ssh 
 
 观看如何[通过 SSH 执行命令](http://youtube.com/watch?v=JfGfPSicTzs)。
 
-所有参数请参阅 [`/ip/ssh`](/docs/cli-reference/ip/ssh)、[`/system/ssh`](/docs/cli-reference/system/ssh) 和 [`/system/ssh-exec`](/docs/cli-reference/system/ssh-exec) 的 CLI 参考。
+所有参数请参阅 [`/ip/ssh`](../cli-reference/ip/ssh.md)、[`/system/ssh`](../cli-reference/system/ssh.md) 和 [`/system/ssh-exec`](../cli-reference/system/ssh-exec.md) 的 CLI 参考。

@@ -2,9 +2,9 @@
 title: "add-acme"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/certificate/add-acme
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T15:42:38.565Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -15,7 +15,7 @@ translation_source: "llm"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
-<ArgTableRow arg="domain-names" typ="string">comma separated list of domain names or a wildcard domain</ArgTableRow>
+<ArgTableRow arg="domain-names" typ="string">以逗号分隔的域名列表或通配符域名</ArgTableRow>
 <ArgTableRow arg="directory-url" typ="string"></ArgTableRow>
 <ArgTableRow arg="eab-kid" typ="string"></ArgTableRow>
 <ArgTableRow arg="eab-key-b64" typ="string"></ArgTableRow>

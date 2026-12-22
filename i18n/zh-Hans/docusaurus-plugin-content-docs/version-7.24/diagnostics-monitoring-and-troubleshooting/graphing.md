@@ -7,11 +7,11 @@ tags:
   - 'resource-usage'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/graphing
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T06:13:20.119Z"
+sidebar_label: "绘图"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
-sidebar_label: "图表"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 Graphing 是一种工具，用于随时间监控各种 RouterOS 参数，并将收集到的数据绘制成图表。

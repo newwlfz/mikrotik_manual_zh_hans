@@ -6,10 +6,6 @@ tags:
   - 'debugging'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/supout-rif
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 支持输出文件（`supout.rif`）是供 MikroTik 支持团队使用的路由器诊断快照。它包含路由器的配置、日志、各进程的状态、监控命令的输出（例如接口状态），以及 RouterOS 崩溃时的崩溃数据。请在问题仍然存在时创建该文件，使其反映路由器当时的状态，并通过 [MikroTik 支持](https://mikrotik.com/support)页面随请求一并发送。
@@ -20,7 +16,7 @@ translation_source: "llm"
 
 ## 创建文件 {#create-the-file}
 
-在 CLI 中运行 [`/system/sup-output`](/docs/cli-reference/system/sup-output)：
+在 CLI 中运行 [`/system/sup-output`](../cli-reference/system/sup-output.md)：
 
 ```ros
 /system/sup-output
@@ -34,7 +30,7 @@ translation_source: "llm"
 /system/sup-output name=usb1/supout
 ```
 
-如果路由器的文件列表中存在 `flash` 文件夹，则该文件夹之外的文件在重启后会丢失。如果路由器可能在你下载文件之前重启，请将文件写入 `flash`（`name=flash/supout`）。参见 [Files](/docs/system-information-and-utilities/files)。
+如果路由器的文件列表中存在 `flash` 文件夹，则该文件夹之外的文件在重启后会丢失。如果路由器可能在你下载文件之前重启，请将文件写入 `flash`（`name=flash/supout`）。参见 [文件](../system-information-and-utilities/files.md)。
 
 ### 在指定时间创建文件 {#create-the-file-at-a-set-time}
 
@@ -57,7 +53,7 @@ translation_source: "llm"
 
 ![WinBox main menu with Make Supout.rif highlighted and the Make it! window with the file name supout.rif, the progress 42% and the Start button](/img/cd25509ae01612e9.webp)
 
-文件生成后，会列在 **Files** 中。右键点击该文件并选择 **Download**，或将文件拖到桌面。在 WinBox 4 中，从 **Files** 下载该文件（参见 [在 WinBox 中管理文件](/docs/system-information-and-utilities/files#manage-files-in-winbox)）。
+文件生成后，会列在 **Files** 中。右键点击该文件并选择 **Download**，或将文件拖到桌面。在 WinBox 4 中，从 **Files** 下载该文件（参见 [在 WinBox 中管理文件](../system-information-and-utilities/files.md#manage-files-in-winbox)）。
 
 ![WinBox File List with supout.rif selected and Download highlighted in the right-click menu](/img/32c76482e5bb24ff.webp)
 
@@ -69,7 +65,7 @@ translation_source: "llm"
 
 ## 下载文件 {#download-the-file}
 
-在 WinBox 或 WebFig 中通过 **Files** 下载该文件（参见 [在 WinBox 中管理文件](/docs/system-information-and-utilities/files#manage-files-in-winbox)），或在您的计算机上使用 `scp` 或 SFTP 下载。这些方式需要路由器已启用 SSH 服务，并允许从您的计算机访问（参见 [服务](/docs/system-information-and-utilities/services)）：
+在 WinBox 或 WebFig 中通过 **Files** 下载该文件（参见 [在 WinBox 中管理文件](../system-information-and-utilities/files.md#manage-files-in-winbox)），或在您的计算机上使用 `scp` 或 SFTP 下载。这些方式需要路由器已启用 SSH 服务，并允许从您的计算机访问（参见 [服务](../system-information-and-utilities/services.md)）：
 
 ```bash
 scp admin@192.168.88.1:supout.rif .
@@ -85,7 +81,7 @@ scp admin@192.168.88.1:usb1/supout.rif .
 
 ## 崩溃后自动生成 supout {#automatic-supout-after-a-crash}
 
-当 RouterOS 软件发生故障时，路由器会自行写入 `autosupout.rif`，而先前的文件会被重命名为 `autosupout.old.rif`。Watchdog 设置 `automatic-supout` 控制此行为，且该设置默认开启。通过 `auto-send-supout`，路由器还会以电子邮件发送该文件；这需要 Watchdog 的电子邮件设置。Watchdog 重启不属于软件故障，不会写入该文件。请参阅 [Watchdog](/docs/diagnostics-monitoring-and-troubleshooting/watchdog)。
+当 RouterOS 软件发生故障时，路由器会自行写入 `autosupout.rif`，而先前的文件会被重命名为 `autosupout.old.rif`。Watchdog 设置 `automatic-supout` 控制此行为，且该设置默认开启。通过 `auto-send-supout`，路由器还会以电子邮件发送该文件；这需要 Watchdog 的电子邮件设置。Watchdog 重启不属于软件故障，不会写入该文件。请参阅 [Watchdog](../diagnostics-monitoring-and-troubleshooting/watchdog.md)。
 
 ## 技术细节 {#technical-details}
 
@@ -101,4 +97,4 @@ scp admin@192.168.88.1:usb1/supout.rif .
 
 该文件为文本：由一系列编码段组成，每个段均位于一行 `--BEGIN ROUTEROS SUPOUT SECTION` 与一行 `--END ROUTEROS SUPOUT SECTION` 之间。没有查看器便无法读取这些段。
 
-有关参数，请参阅 [`/system/sup-output`](/docs/cli-reference/system/sup-output) CLI 参考。
+有关参数，请参阅 [`/system/sup-output`](../cli-reference/system/sup-output.md) CLI 参考。

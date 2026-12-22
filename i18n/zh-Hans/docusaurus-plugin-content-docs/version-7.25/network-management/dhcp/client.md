@@ -5,15 +5,11 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.25/network-management/dhcp/client
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
-**Sub-menu:** `/ip/dhcp-client`
+**子菜单：** `/ip/dhcp-client`
 
-DHCP Client 从 DHCP Server 获取接口的 IPv4 地址和网络设置。它通常用于将路由器连接到 ISP 或其他上游网络的接口，并且可在任何类以太网接口上启用。有关 DHCP 交互、租约和续租的工作方式，请参阅 [DHCP 概念](/docs/network-management)。
+DHCP Client 从 DHCP Server 获取接口的 IPv4 地址和网络设置。它通常用于将路由器连接到 ISP 或其他上游网络的接口，并且可在任何类以太网接口上启用。有关 DHCP 交互、租约和续租的工作方式，请参阅 [DHCP 概念](../../network-management.md)。
 
 当客户端获得租约时，它会将收到的设置应用到路由器：
 
@@ -66,11 +62,11 @@ DHCP Client 从 DHCP Server 获取接口的 IPv4 地址和网络设置。它通�
 | clientid | 61 | 0x01$(CLIENT\_MAC) |
 | hostname | 12 | $(HOSTNAME) |
 
-默认情况下，客户端发送 `hostname` 和 `clientid`：前者是作为主机名的路由器标识，后者是基于客户端接口 MAC 地址的客户端标识符。若要改用路由器的 DUID 来标识客户端（RFC 4361），请在 `dhcp-options` 中将 `clientid` 替换为 `clientid_duid`。选项值的语法与 DHCP Server 选项相同。这些选项值可包含的变量列于 [`/ip/dhcp-client/option`](/docs/cli-reference/ip/dhcp-client/option) 参考中。
+默认情况下，客户端发送 `hostname` 和 `clientid`：前者是作为主机名的路由器标识，后者是基于客户端接口 MAC 地址的客户端标识符。若要改用路由器的 DUID 来标识客户端（RFC 4361），请在 `dhcp-options` 中将 `clientid` 替换为 `clientid_duid`。选项值的语法与 DHCP Server 选项相同。这些选项值可包含的变量列于 [`/ip/dhcp-client/option`](../../cli-reference/ip/dhcp-client/option.md) 参考中。
 
 ## 属性 {#properties}
 
-DHCP Client 的所有属性、状态值和命令均已在 [`/ip/dhcp-client`](/docs/cli-reference/ip/dhcp-client) CLI 参考中说明。客户端添加的路由还需要进一步说明。
+DHCP Client 的所有属性、状态值和命令均已在 [`/ip/dhcp-client`](../../cli-reference/ip/dhcp-client.md) CLI 参考中说明。客户端添加的路由还需要进一步说明。
 
 ### 来自租约的路由 {#routes-from-the-lease}
 
@@ -86,14 +82,14 @@ DHCP Client 的所有属性、状态值和命令均已在 [`/ip/dhcp-client`](/d
 
 ## 脚本示例 {#script-examples}
 
-租约脚本可获取的变量列在 [`/ip/dhcp-client`](/docs/cli-reference/ip/dhcp-client) CLI 参考的 `script` 属性中。
+租约脚本可获取的变量列在 [`/ip/dhcp-client`](../../cli-reference/ip/dhcp-client.md) CLI 参考的 `script` 属性中。
 
 ### 租约脚本示例 {#lease-script-example}
 
 本示例通过收到的网关为 `WAN1` 路由表添加默认路由，在网关发生变化时更新该路由，并在租约结束时将其删除。请先创建路由表，然后使用脚本添加客户端：
 
 :::warning
-请注意，某些变量在特定菜单中可能已被保留，无法在那里使用。详情请参阅[保留的变量名](/docs/developer-guides/scripting#reserved-variable-names)。
+请注意，某些变量在特定菜单中可能已被保留，无法在那里使用。详情请参阅[保留的变量名](../../developer-guides/scripting.md#reserved-variable-names)。
 :::
 
 ```ros

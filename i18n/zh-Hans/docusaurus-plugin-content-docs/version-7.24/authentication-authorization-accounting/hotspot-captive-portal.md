@@ -7,11 +7,11 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+sidebar_label: "HotSpot - 强制门户"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "HotSpot - 强制门户"
+translation_source: "memory"
 ---
 
 MikroTik HotSpot 网关在客户端访问公共网络之前为其提供认证。
@@ -21,7 +21,7 @@ Hotspot（强制门户）使用 web-proxy，目前只能使用默认路由表；
 :::
 
 :::warning
-HotSpot 功能可能会被 device-mode 阻止。在配置 HotSpot 之前，请确保已在 `/system/device-mode` 中启用该功能（[更多信息](/docs/system-information-and-utilities/device-mode)。
+HotSpot 功能可能会被 device-mode 阻止。在配置 HotSpot 之前，请确保已在 `/system/device-mode` 中启用该功能（[更多信息](../system-information-and-utilities/device-mode.md)。
 :::
 
 ### HotSpot 属性 {#hotspot-properties}
@@ -161,7 +161,7 @@ chain=srcnat action=masquerade src-address=10.5.50.0/24
 | **http-proxy** (*IP:Port*; 默认值：**0.0.0.0:0**) | HotSpot 服务所用代理服务器的地址和端口；使用默认值时，所有请求都由本地的 `/ip/proxy` 处理 |
 | **https-redirect** (*yes \| no*; 默认值：**yes**) | 当用户访问 https:// URL 时，是否将未认证用户重定向到 HotSpot 登录页面。由于证书域名不匹配，这通常会导致错误，因此可以将该参数设置为 "no"，此时所有 https 请求都会被直接拒绝，用户必须访问 http 页面。 |
 | **login-by** (*cookie\|http-chap\|http-pap\|https\|mac\|trial\|mac-cookie*; 默认值：**http-chap, cookie**) | HotSpot 使用的认证方法<ul><li><strong>mac-cookie</strong> - 启用 mac cookie 登录方式</li><li><strong>cookie</strong> - 只能与另一种 HTTP 认证方法配合使用。当用户在 HotSpot 中首次认证时生成 HTTP cookie。系统不再询问用户名/密码，在 <em>cookie-lifetime</em> 有效期内自动完成认证</li><li><strong>http-chap</strong> - 用户需要在 HotSpot 中通过用户名/密码认证。使用带 MD5 哈希算法的 CHAP 质询-响应方法来保护密码。</li><li><strong>http-pap</strong> - 用户需要在 HotSpot 中使用用户名/密码认证。用户名和密码以明文形式通过网络发送。</li><li><strong>https</strong> - 用户需要在 HotSpot 中使用用户名/密码认证。客户端与服务器之间的登录/密码交换通过 SSL 隧道加密。 </li><li><strong>mac</strong> - 客户端无需填写登录表单即可完成认证。客户端 MAC 地址会被添加到 <code>/ip/hotspot/user</code> 数据库，客户端一连接到 HotSpot 即完成认证</li><li><strong>trial</strong> - 允许客户端在指定时间内无需 HotSpot 登录即可使用互联网</li></ul> |
-| **mac-auth-password** (*string*; 默认值：) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 与 MAC 认证配合使用，该字段用于指定通过 MAC 地址认证的用户所使用的密码。当特定 RADIUS 服务器拒绝密码为空的客户端认证时，需要设置该选项 |
+| **mac-auth-password** (*string*; 默认值：) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 与 MAC 认证配合使用，该字段用于指定通过 MAC 地址认证的用户所使用的密码。当特定 RADIUS 服务器拒绝密码为空的客户端认证时，需要设置该选项 |
 | **name** (*string*; 默认值：) | 配置文件的描述性名称 |
 | **nas-port-type** (*string*; 默认值：**wireless-802.11**) | 发送给 RADIUS 服务器的 NAS-Port-Type 值，NAS-Port-Type 的取值在 RADIUS RFC 2865 中描述。该可选值属性表示 HotSpot 服务器物理端口的类型。 |
 | **radius-accounting** (*yes \| no*; 默认值：**yes**) | 当设置为 yes 时，为每个用户向 RADIUS 服务器发送计费信息 |
@@ -224,11 +224,11 @@ chain=srcnat action=masquerade src-address=10.5.50.0/24
 | **limit-uptime** (*time*；默认：**0**) | HotSpot 客户端的在线时长限制。达到该时长后，用户将立即与 HotSpot 断开连接。 |
 | **mac-address** (*MAC*；默认：**00:00:00:00:00:00**) | 仅允许客户端从指定的 MAC 地址登录。如果值为 *00:00:00:00:00:00*，则允许任意 MAC 地址。 |
 | **name** (*string*；默认：空) | HotSpot 登录页面的用户名。使用 MAC 地址认证时，该名称配置为客户端的 MAC 地址 |
-| **password** (*string*；默认：空) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用户密码 |
+| **password** (*string*；默认：空) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用户密码 |
 | **profile** (*string*；默认：**default**) | 在 *`/ip/hotspot/user/profile`* 中配置的用户配置 |
 | **routes** (*string*；默认：空) | 客户端连接时添加到 HotSpot 网关的路由。路由格式为 **dst-address gateway metric**（例如 *192.168.1.0/24 192.168.0.1 1*） |
 | **server** (*string \| all*；默认：**all**) | 允许用户登录的 HotSpot 服务器名称 |
-| **otp-secret** (*string*；默认：空) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于 HotSpot 用户授权的一次性密码令牌。它可作为单独的“密码”用于 HotSpot 用户认证。 |
+| **otp-secret** (*string*；默认：空) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于 HotSpot 用户授权的一次性密码令牌。它可作为单独的“密码”用于 HotSpot 用户认证。 |
 
 ## 只读属性 {#read-only-properties}
 
@@ -402,9 +402,9 @@ MAC cookie 是一项 HotSpot 功能，旨在提升智能手机、笔记本电脑
 
 ## 在 Hotspot 服务器上使用 mangle 进行负载均衡 {#load-balancing-with-mangle-on-hotspot-server}
 
-在多上行链路的 Hotspot 环境中（例如 [PCC](/docs/high-availability-solutions/load-balancing/per-connection-classifier)），默认路由往往无法按预期工作，因为路由器会优先处理 mangle 规则，而非本地目标地址检查。
+在多上行链路的 Hotspot 环境中（例如 [PCC](../high-availability-solutions/load-balancing/per-connection-classifier.md)），默认路由往往无法按预期工作，因为路由器会优先处理 mangle 规则，而非本地目标地址检查。
 
 要解决此问题，请确保在评估 **mangle** 链之前，将发往 Hotspot 服务器的流量通过 **local** 表进行路由。可通过以下方式实现：
 
-1. 调整 "`/routing/settings"`（[路由表查找](/docs/user-guides/routing-and-networking-protocols/routing-decision#routing-table-lookup)。
+1. 调整 "`/routing/settings"`（[路由表查找](../user-guides/routing-and-networking-protocols/routing-decision.md#routing-table-lookup)。
 2. 或者，添加特定的 "`/routing/rule"` 条目，强制 Hotspot 服务器的流量优先使用本地路由表（包括用于检测 Hotspot 服务器的 HTTP 80 流量）。

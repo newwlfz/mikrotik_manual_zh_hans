@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "使用 Elasticsearch 进行 NetFlow 分析"
-translated_at: "2026-12-17T04:43:22.074Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 Elasticsearch 是一种流行的 NoSQL 数据库，可用于存储各种数据，包括 NetFlow 日志。配合 Kibana，你可以构建一个强大的工具，用来分析来自 RouterOS 设备的 NetFlow 数据。本指南依赖 Elasticsearch 集成，因此要使其正常工作，你需要一套可正常运行的 Elasticsearch 环境。本指南不涵盖 Elasticsearch 和 Kibana 的安装说明，但会介绍设置 NetFlow 日志收集与分析的相关步骤。
@@ -77,7 +77,7 @@ Elasticsearch 可采用的配置方式有很多，但本指南采用以下原则
 
 ### RouterOS
 
-1. （可选）创建[接口列表](/docs/system-information-and-utilities/interface-lists)（例如“NetFlow\_interfaces”），并添加需要进行 NetFlow 数据分析的接口。  
+1. （可选）创建[接口列表](../../system-information-and-utilities/interface-lists.md)（例如“NetFlow\_interfaces”），并添加需要进行 NetFlow 数据分析的接口。  
 
    ```routeros
    /interface/list
@@ -86,7 +86,7 @@ Elasticsearch 可采用的配置方式有很多，但本指南采用以下原则
    add interface=VLAN3000 list=NetFlow_interfaces
    ```
 
-2. 配置 [Traffic-flow](/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch)，将 NetFlow 数据发送到你的 Elastic Agent（10.0.0.2）。  
+2. 配置 [Traffic-flow](./netflow-analysis-with-elasticsearch.md)，将 NetFlow 数据发送到你的 Elastic Agent（10.0.0.2）。  
 
    ```routeros
    /ip/traffic-flow

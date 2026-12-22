@@ -7,11 +7,11 @@ tags:
   - 'tls'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/e-mail
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:36:41.953Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "电子邮件"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 E-mail 工具是 RouterOS 内置的实用工具，可让路由器直接从设备发送电子邮件。它可以按计划自动将配置备份和导出文件发送给网络管理员。
@@ -29,7 +29,7 @@ E-mail 工具支持 plain 认证和 TLS 加密，不支持其他认证或加密�
 | **address**（*IP/IPv6 address*；默认值：**0.0.0.0**） | SMTP 服务器的 IP 地址。 |
 | **certificate-verification**（*yes* \| *yes-without-crl* \| *no*；默认值：**no**） | 启用基于本地证书存储的信任链验证。*yes-without-crl* 会验证证书，但不执行 CRL 检查（证书吊销列表）。 |
 | **from**（*string*；默认值：**\<>**） | 将作为发件人显示的名称或电子邮件地址。 |
-| **password**（*string*；默认值：**""**） *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于向 SMTP 服务器进行身份验证的密码。 |
+| **password**（*string*；默认值：**""**） *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于向 SMTP 服务器进行身份验证的密码。 |
 | **port**（*integer[0..65535]*；默认值：**25**） | SMTP 服务器的端口。 |
 | **tls**（*no\|yes\|starttls*；默认值：**no**） | 是否使用 TLS 加密：<ul><li>yes - 发送 STARTTLS，若服务器不支持 TLS 则断开会话</li><li>no - 不发送 STARTTLS</li><li>starttls - 发送 STARTTLS，若服务器响应 TLS 不可用则继续以非 TLS 方式连接</li></ul> |
 | **user**（*string*；默认值：**""**） | 用于向 SMTP 服务器进行身份验证的用户名。 |
@@ -54,7 +54,7 @@ Send 命令包含以下参数：
 | **certificate-verification**(*yes* \| *yes-without-crl* \| *no*; Default: **no**) | 启用基于本地证书存储的信任链验证。*yes-without-crl* 会验证证书，但不执行 CRL 检查（证书吊销列表）。 |
 | **file** (*File[,File]*; Default: ) | 要附加到邮件的文件名列表，以逗号分隔。 |
 | **from** (*string*; Default: ) | 显示为发件人的名称或电子邮件地址。如果未指定，则使用服务器配置中的值。 |
-| **password** (*string*; Default: ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于向 SMTP 服务器进行身份验证的密码。如果未指定，则使用服务器配置中的值。 |
+| **password** (*string*; Default: ) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于向 SMTP 服务器进行身份验证的密码。如果未指定，则使用服务器配置中的值。 |
 | **port** (*integer[0..65535]*; Default: ) | SMTP 服务器的端口。如果未指定，则使用服务器配置中的值。 |
 | **server** (*IP/IPv6 address*; Default: ) | SMTP 服务器的 IP 或 IPv6 地址。如果未指定，则使用服务器配置中的值。 |
 | **tls** (*yes\|no\|starttls*; Default: **no**) | 是否使用 TLS 加密：<ul><li>yes - 发送 STARTTLS，如果服务器不支持 TLS，则断开会话</li><li>no - 不发送 STARTTLS</li><li>starttls - 发送 STARTTLS，如果服务器响应表示不支持 TLS，则在无 TLS 的情况下继续</li></ul> |

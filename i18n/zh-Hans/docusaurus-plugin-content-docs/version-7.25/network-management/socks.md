@@ -7,15 +7,11 @@ tags:
   - 'proxy'
 source: https://manual.mikrotik.com/docs/7.25/network-management/socks
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:14:39.054Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 SOCKS 是用于 TCP 连接的代理协议。支持 SOCKS 的应用程序连接到代理，指明其想要访问的目标，由代理建立连接并转发数据。由于连接由代理建立，能够访问代理的应用程序便可以使用原本会被防火墙规则阻止的目标，同时你可以在一个地方统一控制允许哪些客户端和哪些目标。SOCKS 适用于任何基于 TCP 的协议，例如 HTTP、FTP 或 SSH。
 
-RouterOS 包含一个 SOCKS 服务器（位于 `/ip/socks`，即本页所述内容）以及用于相反方向的 [Socksify](/docs/network-management/socks/socksify) 服务：将防火墙规则选出的流量通过上游 SOCKS 服务器转发。
+RouterOS 包含一个 SOCKS 服务器（位于 `/ip/socks`，即本页所述内容）以及用于相反方向的 [Socksify](./socks/socksify.md) 服务：将防火墙规则选出的流量通过上游 SOCKS 服务器转发。
 
 <DocCardList />
 
@@ -33,7 +29,7 @@ RouterOS 包含一个 SOCKS 服务器（位于 `/ip/socks`，即本页所述内�
 
 ## 访问列表 {#access-list}
 
-**Sub-menu:** `/ip/socks/access`
+**子菜单：** `/ip/socks/access`
 
 访问列表控制服务器接受哪些请求。规则按顺序检查，由第一条匹配的规则决定。未匹配任何规则的请求会被**允许**；空列表允许所有请求。若要使用限制性列表，请在末尾添加一条 `deny` 规则：
 
@@ -50,7 +46,7 @@ RouterOS 包含一个 SOCKS 服务器（位于 `/ip/socks`，即本页所述内�
 
 ## 用户与认证 {#users-and-authentication}
 
-**Sub-menu:** `/ip/socks/users`
+**子菜单：** `/ip/socks/users`
 
 使用 `/ip/socks/set auth-method=password` 时，客户端必须使用列表中用户的用户名和密码进行认证；当不存在用户时，连接会被拒绝。认证采用 SOCKS5 用户名/密码方式：
 
@@ -70,7 +66,7 @@ Columns: NAME, ONLY-ONE
 
 ## 监控连接 {#monitor-connections}
 
-**Sub-menu:** `/ip/socks/connections`
+**子菜单：** `/ip/socks/connections`
 
 该只读列表显示服务器当前中继的连接，包括客户端地址、请求的目标地址和字节计数器。`user` 列显示已认证用户（如有）：
 

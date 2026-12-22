@@ -6,10 +6,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/scripting/scripting-examples
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "脚本示例"
-translated_at: "2026-12-13T07:42:56.286Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 无法直接创建文件；不过，可以使用以下变通方法：
@@ -154,7 +154,7 @@ add address=3.4.5.6 comment=myRad
 
 此脚本会生成备份文件，并将其发送到指定的电子邮件地址。邮件主题包含路由器名称、当前日期和时间。
 
-注意，使用此脚本前必须先配置 SMTP 服务器。配置选项请参阅 [/tool e-mail](/docs/system-information-and-utilities/e-mail)。
+注意，使用此脚本前必须先配置 SMTP 服务器。配置选项请参阅 [电子邮件](../../system-information-and-utilities/e-mail.md)。
 
 ```ros
 /system backup save name=email_backup

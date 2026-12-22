@@ -8,17 +8,17 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/containers/user-guides/container-freeradius-server
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "Container - freeradius 服务器"
-translated_at: "2026-12-16T02:40:14.265Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 简介 {#introduction}
 
 RouterOS 引入 Container 功能后，就可以在路由器内部运行各种服务器来执行各类任务。对于希望减少网络中设备数量的人来说，这一点尤为重要。与其在单独的设备或机器上运行服务器，何不在路由器内部运行？
 
-[Radius](/docs/authentication-authorization-accounting/radius) 是 Remote Authentication Dial-In User Service 的简称。RouterOS 具有 RADIUS 客户端功能，可对 HotSpot、[PPP](/docs/mobile-networking/ppp)、[PPPoE](/docs/virtual-private-networks/pppoe)、[PPTP](/docs/virtual-private-networks/pptp)、[L2TP](/docs/virtual-private-networks/l2tp) 和 ISDN 连接进行身份验证。通过此功能，可将 RouterOS 连接到 RADIUS 服务器，并使用服务器上的用户数据库进行客户端身份验证。
+[Radius](../../authentication-authorization-accounting/radius.md) 是 Remote Authentication Dial-In User Service 的缩写。RouterOS 具有 RADIUS 客户端功能，可为 HotSpot、[PPP](../../mobile-networking/ppp.md)、[PPPoE](../../virtual-private-networks/pppoe.md)、[PPTP](../../virtual-private-networks/pptp.md)、[L2TP](../../virtual-private-networks/l2tp.md) 和 ISDN 连接进行认证。简而言之，该功能允许将 RouterOS 连接到 RADIUS 服务器，然后利用该服务器中的用户数据库进行客户端认证。
 
 在示例中，将演示 **[freeradius/freeradius-server](https://hub.docker.com/r/freeradius/freeradius-server/tags)** 镜像的安装。
 
@@ -28,7 +28,7 @@ RouterOS 引入 Container 功能后，就可以在路由器内部运行各种服
 
 ***注意**：* 必须安装 **container** 软件包。
 
-在继续配置之前，请仔细阅读 [Container](/docs/user-guides) 指南。请查阅 [免责声明](/docs/user-guides#disclaimer) 和 [要求](/docs/user-guides#requirements) 章节，了解全部风险及可能需要执行的必要步骤。
+请务必先研读 [container](/docs/user-guides) 指南，然后再继续配置。请务必查看[免责声明](/docs/user-guides#disclaimer)和[要求](/docs/user-guides#requirements)章节，了解所有风险以及可能需要执行的必要步骤。
 
 在本指南发布时，该镜像**仅**适用于 Linux/**amd64** 操作系统/架构（可供 CHR 和 x86 设备使用）。对于 arm64 设备，您需要从 [FreeRADIUS 源代码](https://github.com/FreeRADIUS/freeradius-server)构建自己的 container。对于 arm64 和 arm32 设备，您也可以使用 **[freeradius/freeradius-server-dev](https://hub.docker.com/r/freeradius/freeradius-dev)** 镜像，**风险自负**（因为它是该镜像的“实验/开发”版本）。
 
@@ -74,7 +74,7 @@ RouterOS 引入 Container 功能后，就可以在路由器内部运行各种服
 
 ### 获取镜像 {#getting-image}
 
-为简化配置，将从外部库获取映像，但也可以通过 [.tar](/docs/user-guides#option-b-import-image-from-pc) 文件导入。
+为简化配置，将从外部库获取镜像，但您也可以通过 [.tar](/docs/user-guides#option-b-import-image-from-pc) 文件导入。
 
 请确保已相应设置“Registry URL”，限制 RAM 使用量（如有必要），并为镜像创建目录：
 
@@ -102,7 +102,7 @@ RouterOS 引入 Container 功能后，就可以在路由器内部运行各种服
 
 ### 修改服务器的配置文件 {#altering-the-servers-configuration-files}
 
-要访问服务器的配置文件（**clients.conf** 和 **authorize**），需要使用基于 SSH 的 SFTP 文件传输协议，请确保 SSH [服务](/docs/system-information-and-utilities/services) 已启用。
+要访问服务器的配置文件（**clients.conf** 和 **authorize**），需要使用 SFTP（通过 SSH 传输文件）协议，因此请确保已启用 SSH [服务](../../system-information-and-utilities/services.md)。
 
 打开命令行终端（Windows 用户请以管理员身份打开“CMD”，Linux 用户请打开“Linux Shell 或命令行终端”），并进入要下载配置文件的目录。例如，进入“桌面”上的“radius”文件夹：
 

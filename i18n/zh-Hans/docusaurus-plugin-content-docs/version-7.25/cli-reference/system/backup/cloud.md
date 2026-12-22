@@ -2,10 +2,6 @@
 title: "cloud"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/system/backup/cloud
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T20:19:00.164Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## system/backup/cloud
 **类型：** 目录
 
-此设备的备份存储在 MikroTik 云服务器上。每个设备只有一个备份槽位。此菜单中的所有命令（包括 `print`）均连接到 `cloud2.mikrotik.com`。示例请参阅 [云备份](/docs/network-management/cloud/cloud-backup)。
+此设备的备份存储在 MikroTik 云服务器上。每个设备只有一个备份槽位。此菜单中的所有命令（包括 `print`）均连接到 `cloud2.mikrotik.com`。示例请参阅 [云备份](../../../network-management/cloud/cloud-backup.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Name of the backup, set with `name` in `upload-file`. `download-file` saves the backup as `<name>.backup` unless `dst-file` is given.</ArgTableRow>

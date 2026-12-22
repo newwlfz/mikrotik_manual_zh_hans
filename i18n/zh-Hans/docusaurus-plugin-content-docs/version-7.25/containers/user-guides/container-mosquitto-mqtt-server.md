@@ -6,11 +6,11 @@ tags:
   - 'container'
 source: https://manual.mikrotik.com/docs/7.25/containers/user-guides/container-mosquitto-mqtt-server
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T03:08:17.167Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 sidebar_label: "Container - mosquitto MQTT 服务器"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 简介 {#introduction}
@@ -19,13 +19,13 @@ RouterOS 引入 Container 功能后，就可以在路由器内部运行各种服
 
 本指南将演示如何安装一个名为 [eclipse-mosquitto](https://mosquitto.org/) 的基础 MQTT 代理（换言之，即服务器）。MQTT 协议是非常流行的选择，尤其是在 IoT 拓扑中。它是一种开放的 OASIS 和 ISO 标准轻量级发布-订阅网络协议，用于在设备之间传输消息。典型拓扑由 MQTT 发布者（发送信息的设备）、MQTT 代理（存储数据的服务器）和 MQTT 订阅者（监听服务器上发布的数据的设备）组成。
 
-RouterOS 支持 [MQTT 发布、订阅](/docs/internet-of-things/mqtt) 功能，现在也可以运行 MQTT broker。
+RouterOS 支持 [MQTT 发布、订阅](../../internet-of-things/mqtt.md) 功能，如今也可以运行 MQTT 代理了。
 
 我们将使用的镜像可通过 hub.docker [链接](https://hub.docker.com/_/eclipse-mosquitto) 获取。
 
 ## 摘要 {#summary}
 
-在进行配置之前，请先研读 [Container](/docs/user-guides) 指南。请查阅 [免责声明](/docs/user-guides#disclaimer) 和 [要求](/docs/user-guides#requirements) 章节，了解所有风险和可能需要采取的必要步骤。
+在继续配置之前，请务必先阅读 [Container](/docs/user-guides) 指南。请务必查看 [免责声明](/docs/user-guides#disclaimer) 和 [要求](/docs/user-guides#requirements) 部分，了解所有风险以及可能需要采取的必要步骤。
 
 可通过以下[链接](https://hub.docker.com/_/eclipse-mosquitto/tags)查看支持的架构。
 
@@ -33,9 +33,9 @@ RouterOS 支持 [MQTT 发布、订阅](/docs/internet-of-things/mqtt) 功能，�
 
 :::warning
 
-以下将介绍一个**非常基础**且**快速**的配置。请参阅 [mosquitto 文档](https://mosquitto.org/documentation/) 页面，了解可实现的其他选项和设置。如需用于生产环境，请**务必加强安全防护**，尽可能采取一切措施：
+将展示一个**非常基础**且**快速**的配置。请务必查看 [mosquitto 文档](https://mosquitto.org/documentation/) 页面，进一步了解可实施的其他选项和设置。如果要在生产环境中使用，请**务必强化安全防护**，尽可能采取一切措施：
 
-- [防火墙](/docs/cli-reference/ip/firewall/filter)，仅允许从受信任的 IP 地址访问 Container；
+- [防火墙](../../cli-reference/ip/firewall/filter.md)，以便仅允许来自可信 IP 地址的流量访问 Container；
 - 从 mosquitto broker/服务器端提高安全性 → 使用强密码、非标准端口等；
 - 使用 SSL MQTT。
 :::
@@ -88,7 +88,7 @@ RouterOS 支持 [MQTT 发布、订阅](/docs/internet-of-things/mqtt) 功能，�
 
 ### 获取镜像 {#getting-image}
 
-为简化配置，将从外部库获取镜像，但也可以通过 [.tar](/docs/user-guides#option-b-import-image-from-pc) 文件导入。
+为简化配置，将从外部库获取镜像，但您也可以通过 [.tar](/docs/user-guides#option-b-import-image-from-pc) 文件导入。
 
 本示例使用设备自身的存储。RB1100AHx4 拥有 128 MB 磁盘空间，基本的 mosquitto 安装占用不应超过约 15 MB。
 
@@ -108,7 +108,7 @@ RouterOS 支持 [MQTT 发布、订阅](/docs/internet-of-things/mqtt) 功能，�
 
 ### 设置 mosquitto 配置文件 {#setting-up-mosquitto-configuration-file}
 
-获取 **mosquitto.conf** 文件需要使用 SFTP 协议（基于 SSH 的文件传输），因此请确保 SSH [服务](/docs/system-information-and-utilities/services) 已启用。也可以使用 FTP。
+要获取 **mosquitto.conf** 文件，需要使用 SFTP（通过 SSH 的文件传输）协议，因此请确保已启用 SSH [服务](../../system-information-and-utilities/services.md)。也可以使用 FTP。
 
 打开命令终端（Windows 用户请以管理员身份打开“CMD”，Linux 用户请打开“Linux Shell or Command Terminal”），并导航到要下载配置文件的目录。例如，进入“桌面”上的“Container”文件夹：
 
@@ -145,9 +145,9 @@ Fetching /mosquitto/mosquitto/config/mosquitto.conf to mosquitto.conf
 
 :::warning
 
-本节将配置用于测试的基本非 SSL MQTT 环境。除非已确认已落实必需的安全措施和限制，否则非 SSL MQTT 对生产环境并不安全。
+本节将配置一个基本的非 SSL MQTT 设置，用于测试。除非你确定已具备所需的安全措施/限制，否则非 SSL MQTT 在生产环境中并不安全。
 
-对于生产环境，如果拓扑中 MQTT 流量可能被捕获或嗅探，或 MQTT 流量经互联网（而非本地）直接路由，请使用 SSL MQTT。详情请参阅 [SSL MQTT 部分](/docs/containers/user-guides/container-mosquitto-mqtt-server#ssl-mqtt)。
+对于生产环境，在能够捕获/嗅探 MQTT 流量的拓扑中，和/或在 MQTT 流量直接通过互联网（而非本地）路由的拓扑中，请使用 SSL MQTT。更多信息请参阅 [SSL MQTT 部分](./container-mosquitto-mqtt-server.md#ssl-mqtt)。
 :::
 
 ```text
@@ -206,7 +206,7 @@ mosquitto.conf                                                                  
 /container/start 0
 ```
 
-如果已启用 Container 日志记录，则在 [日志](/docs/diagnostics-monitoring-and-troubleshooting/log) 部分会看到类似内容：
+如果已启用 Container 日志，您会在[日志](../../diagnostics-monitoring-and-troubleshooting/log.md)部分看到类似以下内容：
 
 ```text
  12:12:46 container,info,debug 1707214366: mosquitto version 2.0.18 starting
@@ -258,7 +258,7 @@ mosquitto.conf                                                                  
 
 ## SSL MQTT
 
-在生产环境中使用 **non-SSL MQTT** **不安全**。可以轻松[捕获/嗅探](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) broker 与 publisher 之间的数据包交换，从而获取用户凭据和其他敏感信息。
+在生产环境中使用 **non-SSL MQTT** **并不安全**。可以轻松[捕获/嗅探](../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)消息代理与发布者之间交换的数据包，从而获取用户凭据和其他敏感信息。
 
 为提高安全性，请使用 SSL MQTT。
 

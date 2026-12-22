@@ -4,6 +4,9 @@ sidebar_position: 2
 title: "qkd-get-key"
 source: https://manual.mikrotik.com/docs/cli-reference/system/keymat-provider/qkd-get-key
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------

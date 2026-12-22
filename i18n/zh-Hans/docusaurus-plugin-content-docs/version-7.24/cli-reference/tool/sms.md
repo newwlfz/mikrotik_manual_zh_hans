@@ -2,9 +2,9 @@
 title: "sms"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/tool/sms
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T04:20:15.519Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -24,9 +24,9 @@ translation_source: "llm"
 <ArgTableRow arg="allowed-number" typ="multi { array-id, number: string
  }"></ArgTableRow>
 <ArgTableRow arg="sim-pin" typ="string"></ArgTableRow>
-<ArgTableRow arg="sms-storage" typ="enum (modem | sim)">Memory for reading, writing, sending and receiving operations (`<mem1>`, `<mem2>` and `<mem3>` in ETSI TS 127 005), will be used in further +CPMS commands (setting effective when using AT commands only)</ArgTableRow>
-<ArgTableRow arg="polling" typ="bool">Poll new SMS every 5s. It's recommended to enable polling only when there are problems with receiving new SMS otherwise.</ArgTableRow>
-<ArgTableRow arg="remove-sent-sms-after-send" typ="bool">Useful when modem automatically stores sent SMS</ArgTableRow>
+<ArgTableRow arg="sms-storage" typ="enum (modem | sim)">用于读取、写入、发送和接收操作的存储位置（`<mem1>`、`<mem2>` 和 `<mem3>`，详见 ETSI TS 127 005），将在后续 +CPMS 命令中使用（该设置仅在使用 AT 命令时生效）</ArgTableRow>
+<ArgTableRow arg="polling" typ="bool">每 5 秒轮询一次新短信。仅当接收新短信出现问题时，才建议启用轮询。</ArgTableRow>
+<ArgTableRow arg="remove-sent-sms-after-send" typ="bool">当调制解调器自动存储已发送短信时，该选项很有用</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

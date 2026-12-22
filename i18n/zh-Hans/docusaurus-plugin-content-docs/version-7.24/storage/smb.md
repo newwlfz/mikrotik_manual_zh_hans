@@ -5,13 +5,9 @@ tags:
   - 'smb'
 source: https://manual.mikrotik.com/docs/7.24/storage/smb
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:07:17.937Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
-RouterOS 内置 **SMB 服务器**，用于与网络客户端共享路由器上的文件夹。此外，[ROSE 软件包](/docs/storage/smb)还提供 **SMB 客户端**，允许 RouterOS 将远程 SMB 共享挂载为磁盘。
+RouterOS 内置 **SMB 服务器**，用于与网络客户端共享路由器上的文件夹。此外，[ROSE 软件包](./smb.md)还提供 **SMB 客户端**，允许 RouterOS 将远程 SMB 共享挂载为磁盘。
 
 ## SMB 服务器 {#smb-server}
 
@@ -67,7 +63,7 @@ RouterOS 仅支持 SMB2.1、SMB3.0 和 SMB3.1.1。由于存在安全漏洞，不
 | **comment** (*string*; Default: ) | 为用户设置描述 |
 | **disabled** (*yes \| no*; Default: **no**) | 定义该用户是启用还是禁用 |
 | **name** (*string*; Default: ) | SMB 服务用户的登录名 |
-| **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | SMB 用户连接 SMB 服务所用的密码 |
+| **password** (*string*; Default: ) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | SMB 用户连接 SMB 服务所用的密码 |
 | **read-only** (*yes \| no*; Default: **yes**) | 设置用户访问共享时仅具有只读权限，还是具有完全访问权限。 |
 
 ### 示例 {#example}
@@ -132,7 +128,7 @@ Columns: NAME, DIRECTORY, REQUIRE-ENCRYPTION
 
 ## SMB 客户端 {#smb-client}
 
-**子菜单：** `/disk` **所需软件包：** [`rose-storage`](/docs/storage/smb)
+**子菜单：** `/disk` **所需软件包：** [`rose-storage`](./smb.md)
 
 ROSE 软件包添加了一个 SMB 客户端，用于将远程 SMB 共享挂载为路由器上的本地磁盘。ROS 软件包目前支持 SMB2.1、SMB3.0 和 SMB3.1.1 方言（由于安全漏洞，不支持 SMB1）。
 
@@ -141,7 +137,7 @@ ROSE 软件包添加了一个 SMB 客户端，用于将远程 SMB 共享挂载�
 | 属性 | 说明 |
 | :-- | :-- |
 | **smb-address** | SMB 服务器的 IP 地址 |
-| **smb-password***[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | SMB 密码 |
+| **smb-password***[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | SMB 密码 |
 | **smb-share** | 要连接的共享名称 |
 | **smb-user** | SMB 用户 |
 

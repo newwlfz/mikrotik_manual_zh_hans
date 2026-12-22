@@ -3,9 +3,6 @@ title: "netPower 16P"
 slug: /netpower-16p
 source: https://manual.mikrotik.com/hardware/netpower-16p
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 ![netPower 16P](/img/bb58f19c26af5720.jpg)

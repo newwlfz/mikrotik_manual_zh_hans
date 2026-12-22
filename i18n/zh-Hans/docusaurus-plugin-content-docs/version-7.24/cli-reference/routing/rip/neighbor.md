@@ -2,9 +2,9 @@
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/rip/neighbor
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T01:53:18.099Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -26,5 +26,5 @@ translation_source: "llm"
 <ArgTableRow arg="packets-total" typ="num"></ArgTableRow>
 <ArgTableRow arg="packets-bad" typ="num"></ArgTableRow>
 <ArgTableRow arg="entries-bad" typ="num"></ArgTableRow>
-<ArgTableRow arg="last-update" typ="time">Time from last update.</ArgTableRow>
+<ArgTableRow arg="last-update" typ="time">距上次更新的时间。</ArgTableRow>
 </ArgTable>

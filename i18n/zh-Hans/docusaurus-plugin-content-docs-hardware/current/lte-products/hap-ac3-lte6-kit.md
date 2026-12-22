@@ -3,6 +3,9 @@ title: "hAP ac3 LTE6 kit"
 slug: /hap-ac3-lte6-kit
 source: https://manual.mikrotik.com/hardware/hap-ac3-lte6-kit
 captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 ![hAP ac3 LTE6 kit](/img/83624341ad069f13.webp)

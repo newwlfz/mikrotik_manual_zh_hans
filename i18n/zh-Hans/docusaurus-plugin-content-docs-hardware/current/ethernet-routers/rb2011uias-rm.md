@@ -3,9 +3,6 @@ title: "RB2011UiAS-RM"
 slug: /rb2011uias-rm
 source: https://manual.mikrotik.com/hardware/rb2011uias-rm
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/rb2011uias-rm-18cd0c183ddf7576ce1765eeba36f87c.pdf" target="_blank" rel="noopener">PDF 文件</a>。

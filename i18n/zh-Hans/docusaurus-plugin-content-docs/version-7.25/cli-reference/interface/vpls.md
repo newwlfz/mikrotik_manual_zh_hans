@@ -2,10 +2,6 @@
 title: "vpls"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/vpls
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T04:52:59.481Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -38,7 +34,7 @@ translation_source: "tm"
 <ArgTableRow arg="cisco-static-id" typ="num" unset="1">Cisco-style VPLS tunnel ID (RFC 4447 FEC type 0x80).</ArgTableRow>
 <ArgTableRow arg="pw-type" typ="enum (tagged-ethernet | raw-ethernet | vpls)" unset="1">Pseudowire type (RFC 4447 Section 5.2). By default, `raw-ethernet` is used.</ArgTableRow>
 <ArgTableRow arg="pw-l2mtu" typ="num" unset="1">L2MTU value advertised to a remote peer (RFC 4447 Section 5.2).</ArgTableRow>
-<ArgTableRow arg="pw-control-word" typ="enum (default | enabled | disabled)" unset="1">Enables or disables Control Word usage (RFC 4623 Section 4). Default values for regular and Cisco-style VPLS tunnels differ. Cisco-style by default has Control Word usage disabled. Read more in the [VPLS Control Word](/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word) article.</ArgTableRow>
+<ArgTableRow arg="pw-control-word" typ="enum (default | enabled | disabled)" unset="1">Enables or disables Control Word usage (RFC 4623 Section 4). Default values for regular and Cisco-style VPLS tunnels differ. Cisco-style by default has Control Word usage disabled. Read more in the [VPLS Control Word](../../user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md) article.</ArgTableRow>
 <ArgTableRow arg="bridge" typ="iface_enum" unset="1">Bridge the VPLS interface belongs to.</ArgTableRow>
 <ArgTableRow arg="bridge-cost" typ="num" unset="1">Cost of the bridge port.</ArgTableRow>
 <ArgTableRow arg="bridge-horizon" typ="num" unset="1">When set to `none`, bridge `horizon` is not used.</ArgTableRow>
@@ -46,6 +42,6 @@ translation_source: "tm"
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="bgp-vpls" typ="enum">Name of the [BGP VPLS](/docs/routing/bgp/vpls) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
-<ArgTableRow arg="bgp-vpls-prfx" typ="string">Prefix of the [BGP VPLS](/docs/routing/bgp/vpls) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
+<ArgTableRow arg="bgp-vpls" typ="enum">Name of the [BGP VPLS](/docs/7.25/routing/bgp/vpls) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
+<ArgTableRow arg="bgp-vpls-prfx" typ="string">Prefix of the [BGP VPLS](/docs/7.25/routing/bgp/vpls) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
 </ArgTable>

@@ -2,10 +2,6 @@
 title: "lease"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dhcp-server/lease
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T13:04:27.579Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ip/dhcp-server/lease
 **类型：** 目录
 
-DHCP Server 的租约。客户端从地址池获取地址时创建动态租约；静态租约可为特定客户端指定固定地址、地址池或专属设置。详情请参阅 [DHCP Server](/docs/network-management/dhcp/server)。
+DHCP Server 的租约。客户端从地址池获取地址时创建动态租约；静态租约可为特定客户端指定固定地址、地址池或专属设置。详情请参阅 [DHCP Server](../../../network-management/dhcp/server.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The lease is disabled.</ArgTableRow>

@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/speed-test
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "速度测试"
-translated_at: "2026-12-13T06:42:12.400Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 Speed Test 是一种简便的测试工具，用于测量从一台 MikroTik 设备到另一台设备的 Ping、抖动、TCP 和 UDP 吞吐量。“speed-test”命令基于 Ping Tool 和 Bandwidth Test。要使用该命令，Bandwidth test 服务器必须可访问。

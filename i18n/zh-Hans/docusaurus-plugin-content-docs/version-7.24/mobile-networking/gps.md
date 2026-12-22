@@ -5,10 +5,6 @@ tags:
   - 'gps'
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/gps
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:31:18.731Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 本节介绍 GPS 跟踪示例。通过这些示例，可将 RouterOS 的 GPS 数据发送到 HTTP 端点、MQTT 代理和 IoT 平台。
@@ -136,7 +132,7 @@ Flags: I - inactive
 /system/gps/set port=serial1 channel=0 enabled=yes
 ```
 
-我们还编写了一篇关于实时 GPS 跟踪的深入文章，介绍如何使用脚本和 Web 服务器：[GPS-tracking](/docs/mobile-networking/gps/gps-tracking-using-http-post)。
+我们还编写了一篇关于实时 GPS 跟踪的深入文章，介绍如何使用脚本和 Web 服务器：[GPS-tracking](./gps/gps-tracking-using-http-post.md)。
 
 ### 故障排查 {#troubleshooting}
 

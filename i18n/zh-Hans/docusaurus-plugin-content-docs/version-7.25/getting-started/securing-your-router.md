@@ -1,5 +1,5 @@
 ---
-title: "保护您的路由器"
+title: "保护路由器安全"
 description: "本页为 MikroTik RouterOS 提供安全建议，包括升级 RouterOS 版本、更改默认用户名和密码、通过防火墙规则和 VPN 保护访问、禁用 MAC-Telnet 和 Neighbor Discovery 等不必要的服务，以及管理 DNS 缓存，以增强路由器安全。"
 tags:
   - 'firewall'
@@ -8,13 +8,13 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/securing-your-router
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "保护您的路由器"
-translated_at: "2026-12-16T07:26:45.393Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-以下步骤为建议：说明在已配置[严格防火墙规则](/docs/firewall-and-quality-of-service/firewall/filter)的基础上如何进一步保护设备。
+以下步骤为建议：说明在已配置[严格防火墙规则](../firewall-and-quality-of-service/firewall/filter.md)的基础上如何进一步保护设备。
 
 ## RouterOS 版本 {#routeros-version}
 
@@ -44,7 +44,7 @@ MikroTik 路由器需要配置密码。使用密码生成工具创建安全且�
 
 ## 用户账户和组 {#user-accounts-and-groups}
 
-为每位管理员创建一个账户，而不是共用一个 `admin` 账户，并为每个账户分配一个仅包含所需策略的自定义组 — 内置的 `read` 组可以重启路由器并查看敏感配置。若要使用密钥登录，请导入每位管理员的 SSH 公钥；为用户分配密钥后，该用户的 SSH 密码登录将禁用。详情请参阅 [用户](/docs/authentication-authorization-accounting/user)。
+为每位管理员创建一个账户，而不是共用一个 `admin` 账户，并为每个账户分配一个仅包含所需策略的自定义组 — 内置的 `read` 组可以重启路由器并查看敏感配置。若要使用密钥登录，请导入每位管理员的 SSH 公钥；为用户分配密钥后，该用户的 SSH 密码登录将禁用。详情请参阅 [用户](../authentication-authorization-accounting/user.md)。
 
 ## 保护对设备的访问 {#securing-access-to-the-device}
 
@@ -57,7 +57,7 @@ MikroTik 路由器需要配置密码。使用密码生成工具创建安全且�
 - 利用未打补丁的 RouterOS 版本中的**已知漏洞**。
 - **设备被完全攻陷** — 攻击者可以拦截流量、重定向 DNS、安装恶意软件，或将路由器用作代理进行进一步攻击。
 
-如果需要远程访问设备，**请使用 VPN**，例如 [WireGuard](/docs/virtual-private-networks/wireguard)，以创建加密隧道。这样管理流量将完全不经过公共互联网。
+如果需要远程访问设备，**请使用 VPN**，例如 [WireGuard](../virtual-private-networks/wireguard.md)，以创建加密隧道。这样管理流量将完全不经过公共互联网。
 :::
 
 ### 从 WAN 开放管理访问（高级） {#opening-management-access-from-wan-advanced}
@@ -111,7 +111,7 @@ add chain=input action=accept \
 
 - 使用强密码，并确保每个密码唯一（请参阅 [访问密码](#access-password)）。
 - 如有可能，将访问限制为特定的源地址。
-- 限制同一地址重复发起的 SSH 连接，具体方法请参阅 [SSH 暴力破解防护](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention)。
+- 限制同一地址重复发起的 SSH 连接，具体方法请参阅 [SSH 暴力破解防护](../firewall-and-quality-of-service/user-guides/bruteforce-prevention.md)。
 - 将 RouterOS 更新至最新稳定版本。
 - 监视日志，检查未经授权的连接尝试。
 :::

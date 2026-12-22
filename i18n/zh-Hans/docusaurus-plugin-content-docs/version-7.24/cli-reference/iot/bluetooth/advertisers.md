@@ -2,9 +2,9 @@
 title: "advertisers"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/iot/bluetooth/advertisers
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T20:05:27.020Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -21,7 +21,7 @@ translation_source: "llm"
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="min-interval" typ="num"></ArgTableRow>
 <ArgTableRow arg="max-interval" typ="num"></ArgTableRow>
-<ArgTableRow arg="own-address-type" typ="enum (public | random-static | rpa-fallback-to-public | rpa-fallback-to-random)">Address type used in AdvA field</ArgTableRow>
+<ArgTableRow arg="own-address-type" typ="enum (public | random-static | rpa-fallback-to-public | rpa-fallback-to-random)">AdvA 字段中使用的地址类型</ArgTableRow>
 <ArgTableRow arg="channel-map" typ="ubit (37, 38, 39)"></ArgTableRow>
 <ArgTableRow arg="phy" typ="enum (1M | 2M | CODED) { 1M:0, 2M:1, CODED:2 }"></ArgTableRow>
 <ArgTableRow arg="legacy" typ="bool"></ArgTableRow>

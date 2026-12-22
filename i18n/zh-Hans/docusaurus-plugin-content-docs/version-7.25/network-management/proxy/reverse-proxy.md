@@ -7,19 +7,19 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/network-management/proxy/reverse-proxy
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "反向代理"
-translated_at: "2026-12-17T08:14:39.054Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-**Sub-menu:** `/ip/reverse-proxy`
+**子菜单：** `/ip/reverse-proxy`
 
 反向代理使路由器后面的 Web 服务器可以通过主机名经 HTTPS 访问，而无需为每台服务器添加目的 NAT 规则。路由器在 443 端口接受 HTTPS 连接，并根据客户端请求的主机名选择规则。它使用该规则的证书终止 TLS，并将请求以 HTTP 转发到该规则对应的服务器。多台服务器可以共享同一个公共地址和端口，每台服务器使用各自的主机名和证书。
 
 RouterOS 还会自动为 Container 应用添加规则。
 
-所有规则属性均在 [`/ip/reverse-proxy`](/docs/cli-reference/ip/reverse-proxy) CLI 参考中说明。
+所有规则属性均在 [`/ip/reverse-proxy`](../../cli-reference/ip/reverse-proxy.md) CLI 参考中说明。
 
 :::info
 SMIPS 设备（hAP lite、hAP lite TC 和 hAP mini）不支持反向代理。
@@ -54,7 +54,7 @@ Prerequisites:
 /ip/firewall/filter/add chain=input protocol=tcp dst-port=443 in-interface-list=WAN action=accept comment="reverse proxy" place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
 
-有关 input 规则的更多信息，请参阅 [Filter](/docs/firewall-and-quality-of-service/firewall/filter)。
+有关 input 规则的更多信息，请参阅 [过滤器](../../firewall-and-quality-of-service/firewall/filter.md)。
 
 ## 规则选择 {#rule-selection}
 
@@ -62,7 +62,7 @@ Prerequisites:
 
 ## 证书 {#certificates}
 
-路由器向客户端出示匹配规则的证书。当规则为 `certificate=none` 时，路由器改为出示 [`/ip/service`](/docs/system-information-and-utilities/services) 中 `reverse-proxy` 服务的证书。当一张证书（例如通配符证书）涵盖多条规则的主机名时，请设置该服务证书。当规则和服务都没有证书时，TLS 握手将失败。
+路由器向客户端出示匹配规则的证书。当规则为 `certificate=none` 时，路由器改为出示 [`/ip/service`](../../system-information-and-utilities/services.md) 中 `reverse-proxy` 服务的证书。当一张证书（例如通配符证书）涵盖多条规则的主机名时，请设置该服务证书。当规则和服务都没有证书时，TLS 握手将失败。
 
 ## 发往服务器的请求 {#requests-to-the-server}
 
@@ -77,7 +77,7 @@ Prerequisites:
 
 ## 服务端口 {#service-port}
 
-反向代理监听 [`/ip/service`](/docs/system-information-and-utilities/services) 中 `reverse-proxy` 服务的端口，默认为 443。仅当至少存在一条已启用的规则时，该端口才会开放。
+反向代理监听 [`/ip/service`](../../system-information-and-utilities/services.md) 中 `reverse-proxy` 服务的端口，默认为 443。仅当至少存在一条已启用的规则时，该端口才会开放。
 
 :::warning
 HTTPS Web 服务 `www-ssl` 默认也使用端口 443。当两个服务在同一端口上启用时，先启动的服务会占用该端口，另一个服务则会显示 `cannot bind to port 443: Address in use`。重启后，`www-ssl` 会占用该端口，因此即使反向代理在重启前正常工作，重启后也会停止工作。
@@ -91,7 +91,7 @@ HTTPS Web 服务 `www-ssl` 默认也使用端口 443。当两个服务在同一�
 
 ## Container 应用 {#container-apps}
 
-带有 `use-https=yes`（默认值）并提供 Web 界面的 [Container 应用](/docs/containers/apps) 会获得一条动态反向代理规则，该规则以 `D` 标志显示。规则的 `sni` 是应用 URL（`ui-url`）的主机名，规则会转发到应用的 Web 端口。该规则使用 `/app/settings` 中设置的证书。
+带有 `use-https=yes`（默认值）并提供 Web 界面的 [Container 应用](../../containers/apps.md) 会获得一条动态反向代理规则，该规则以 `D` 标志显示。规则的 `sni` 是应用 URL（`ui-url`）的主机名，规则会转发到应用的 Web 端口。该规则使用 `/app/settings` 中设置的证书。
 
 ## 故障排除 {#troubleshooting}
 

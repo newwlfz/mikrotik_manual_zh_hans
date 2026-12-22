@@ -7,10 +7,6 @@ tags:
   - 'settings'
 source: https://manual.mikrotik.com/docs/7.25/hardware/routerboard
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 在 RouterBOARD 设备上，可通过 `/system/routerboard` 菜单查看基本的硬件和固件信息。
@@ -28,7 +24,7 @@ translation_source: "llm"
   upgrade-firmware: 7.22.2                          
 ```
 
-每个参数的详细说明请参阅 [CLI 参考](/docs/hardware/routerboard)。
+每个参数的详细说明请参阅 [CLI 参考](./routerboard.md)。
 
 ## 升级 RouterBOOT {#upgrading-routerboot}
 
@@ -61,7 +57,7 @@ RouterBOOT 升级通常包含对 RouterBOARD 整体运行的细微改进。请�
 
 Preboot etherboot 指示 RouterOS 设备在每次启动时，先花费指定时间搜索 Netinstall 服务器，然后再进入常规启动流程（例如 RouterOS）。
 
-默认情况下，Etherboot 接受来自任意 BOOTP/DHCP 服务器的地址；不过，可以通过 [`preboot-etherboot-server`](/docs/cli-reference/system/routerboard/settings#preboot-etherboot-server) 参数，将 preboot-etherboot 过程锁定到具有特定 IP 地址的特定 Netinstall 服务器。
+默认情况下，Etherboot 接受来自任意 BOOTP/DHCP 服务器的地址；不过，可以通过 [`preboot-etherboot-server`](../cli-reference/system/routerboard/settings.md#preboot-etherboot-server) 参数，将 preboot-etherboot 过程锁定到具有特定 IP 地址的特定 Netinstall 服务器。
 
 启用这两个选项后，无需访问 RouterOS 或按下复位按钮，即可远程重新安装设备。
 
@@ -189,7 +185,7 @@ Protected RouterBOOT 设置通过禁用 Etherboot 并限制对引导加载程序
 
 #### RouterOS v7 — 升级步骤 {#routeros-v7--upgrade-steps}
 
-1. 将设备[升级或降级](/docs/getting-started/installation-and-upgrade/upgrade#manual-upgrade)至 RouterOS **7.19.3** 这一特定版本。可在 [MikroTik 下载页面](https://mikrotik.com/download)找到该版本。
+1. 将设备[升级或降级](../getting-started/installation-and-upgrade/upgrade.md#manual-upgrade)至 RouterOS **7.19.3** 这一特定版本。可在 [MikroTik 下载页面](https://mikrotik.com/download)找到该版本。
 
 2. 运行 `/system/routerboard/upgrade` 升级 RouterBOOT 固件，然后重启设备。重启后，请确认 `/system/routerboard/print` 中显示的 **current-firmware** 值与 `/system/resource/print` 中显示的已安装 RouterOS 版本一致，两者均应为 **7.19.3**。
 
@@ -209,7 +205,7 @@ Protected RouterBOOT 设置通过禁用 Etherboot 并限制对引导加载程序
 所有运行 RouterOS 的 MikroTik 设备都支持 **Reset** 按钮的附加选项。部分 RouterBOARD 设备还配有 **Mode** 按钮，可将其配置为按下时运行自定义脚本。
 
 :::warning
-由 Mode 或 Reset 按钮触发的脚本以 `ftp`、`reboot`、`read`、`write`、`test` 和 `romon` 策略运行。详情请参阅[脚本权限](/docs/developer-guides/scripting#script-permissions)。
+由 Mode 或 Reset 按钮触发的脚本以 `ftp`、`reboot`、`read`、`write`、`test` 和 `romon` 策略运行。详情请参阅[脚本权限](../developer-guides/scripting.md#script-permissions)。
 :::
 
 ---
@@ -278,7 +274,7 @@ Reset 按钮的配置方式与 Mode 按钮相同，但使用的菜单路径不�
 
 ### 示例：使用 Mode 按钮切换 LED 深色模式 {#example-toggle-led-dark-mode-with-the-mode-button}
 
-以下脚本在每次按下 Mode 按钮时切换 [LED 深色模式](/docs/hardware/leds#led-settings) 的开启与关闭：
+以下脚本在每次按下 Mode 按钮时切换 [LED 深色模式](./leds.md#led-settings) 的开启与关闭：
 
 ```ros
 /system/script/add name=dark-mode source={

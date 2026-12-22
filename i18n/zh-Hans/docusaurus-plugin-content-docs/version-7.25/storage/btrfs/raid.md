@@ -7,19 +7,15 @@ tags:
   - 'raid'
 source: https://manual.mikrotik.com/docs/7.25/storage/btrfs/raid
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:14:39.054Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 :::info
-此功能需要 [Storage](/docs) 软件包。
+此功能需要 [Storage](/docs/7.25) 软件包。
 :::
 
 # Btrfs RAID
 
-Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`、`system`）使用不同的*存储配置*。将单磁盘文件系统转换为 RAID1 或 RAID10 需要两步：使用 [`add-device`](/docs/cli-reference/disk/btrfs/filesystem/add-device) 添加磁盘，然后使用 [`balance-start`](/docs/cli-reference/disk/btrfs/filesystem/balance-start) 转换配置，全程无需卸载，也不会丢失数据。
+Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`、`system`）使用不同的*存储配置*。将单磁盘文件系统转换为 RAID1 或 RAID10 需要两步：使用 [`add-device`](../../cli-reference/disk/btrfs/filesystem/add-device.md) 添加磁盘，然后使用 [`balance-start`](../../cli-reference/disk/btrfs/filesystem/balance-start.md) 转换配置，全程无需卸载，也不会丢失数据。
 
 ## 双磁盘 Btrfs-RAID（RAID1） {#two-disk-btrfs-raid-raid1}
 
@@ -67,7 +63,7 @@ Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`�
    /disk/btrfs/filesystem/balance-start [find where label=BtrfsRAID] data-profile=raid1 metadata-profile=raid1 system-profile=raid1
    ```
 
-   进度显示在 `/disk/btrfs/filesystem/print detail` 的 `balance-status` 下；完成状态为 `done`。使用 [`balance-cancel`](/docs/cli-reference/disk/btrfs/filesystem/balance-cancel) 取消正在运行的平衡操作。
+   进度显示在 `/disk/btrfs/filesystem/print detail` 的 `balance-status` 下；完成状态为 `done`。使用 [`balance-cancel`](../../cli-reference/disk/btrfs/filesystem/balance-cancel.md) 取消正在运行的平衡操作。
 7. **重要：** 仔细检查磁盘的所有 Btrfs 配置是否一致。在这种情况下，需要确保 `spaces` 列中的 `data`、`meta` 和 `system` 配置均为 `raid1`。  
 
    ```routeros
@@ -112,13 +108,13 @@ Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`�
 
 借助 Btrfs-RAID 等可靠的存储解决方案，可参考以下推荐指南为 RouterOS 设备添加实用功能：
 
-- 运行自己的 [Containers](/docs/containers)
-- [DLNA 媒体服务器](/docs/storage/dlna)
-- [SMB 服务器](/docs/storage/smb)
-- [NFS 服务器](/docs/storage/nfs)
+- 运行自己的 [Containers](../../containers.md)
+- [DLNA 媒体服务器](../dlna.md)
+- [SMB 服务器](../smb.md)
+- [NFS 服务器](../nfs.md)
 
 :::warning
-当常规 [RAID](/docs/storage/btrfs/raid) 与 Btrfs 文件系统一起使用时，RAID 阵列将无法从 Bitrot 中自愈；常规 RAID 只能检测 Bitrot。建议尽可能使用 Btrfs-RAID（本节所述的配置）。
+当常规 [RAID](./raid.md) 与 Btrfs 文件系统配合使用时，RAID 阵列将无法自行修复 Bitrot 造成的损坏，常规 RAID 只能检测 Bitrot。建议尽可能使用 Btrfs-RAID（本节所述的配置）。
 :::
 
 ## 四磁盘 Btrfs-RAID（RAID10） {#four-disk-btrfs-raid-raid10}
@@ -175,7 +171,7 @@ Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`�
    :::
 
    :::danger
-   Btrfs RAID5 和 RAID6 不受支持。如果需要此类 RAID 配置，请使用[常规 RAID](/docs/storage/btrfs/raid)。请注意，将[常规 RAID](/docs/storage/btrfs/raid) 与 Btrfs 一起使用时，将无法获得位腐烂保护。
+   Btrfs RAID5 和 RAID6 不受支持。如果需要此类 RAID 配置，请使用[常规 RAID](./raid.md)。请注意，将[常规 RAID](./raid.md) 与 Btrfs 一起使用时，将无法获得位腐烂保护。
    :::
 
    :::warning
@@ -255,7 +251,7 @@ Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`�
    :::
 
    :::info
-   [`replace-device`](/docs/cli-reference/disk/btrfs/filesystem/replace-device) 适用于缺失（已弹出）或未挂载的设备。如果源磁盘状态正常且仍处于挂载状态，请先卸载它（`/disk/set <disk> mount-filesystem=no`），否则该命令会失败并提示 `could not unmount <disk>`。可在 `replace-status` 中跟踪进度；使用 [`replace-cancel`](/docs/cli-reference/disk/btrfs/filesystem/replace-cancel) 停止操作。
+   [`replace-device`](../../cli-reference/disk/btrfs/filesystem/replace-device.md) 适用于缺失（已弹出）或未挂载的设备。如果源磁盘状态正常且仍处于挂载状态，请先卸载它（`/disk/set <disk> mount-filesystem=no`），否则该命令会失败并提示 `could not unmount <disk>`。可在 `replace-status` 中跟踪进度；使用 [`replace-cancel`](../../cli-reference/disk/btrfs/filesystem/replace-cancel.md) 停止操作。
    :::
 9. 检查替换状态，并确保 `REPLACE-STATUS` 已标记为 `done`。  
 

@@ -3,9 +3,6 @@ title: "SEXTANT G"
 slug: /sextant-g
 source: https://manual.mikrotik.com/hardware/sextant-g
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 ![SEXTANT G](/img/69bc768aa04e219f.webp)

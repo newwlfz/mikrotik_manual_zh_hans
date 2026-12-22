@@ -1,5 +1,5 @@
 ---
-title: "SMS"
+title: "短信"
 description: "本页介绍 MikroTik RouterOS 中的 SMS 功能，说明如何通过 GSM 调制解调器通信，使用 AT 命令发送和接收 SMS 消息。内容涵盖发送方式，port、电话号码、消息编码等参数，以及用于与网络运营商交互的 USSD 消息支持。"
 tags:
   - 'sms'
@@ -7,10 +7,7 @@ tags:
   - 'modem'
 source: https://manual.mikrotik.com/docs/7.25/mobile-networking/sms
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T07:12:59.075Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+sidebar_label: "短信"
 ---
 
 ## 摘要 {#summary}
@@ -19,7 +16,7 @@ translation_source: "tm"
 
 ## Sending
 
-**Sub-menu:** `/tool/sms/send`
+**子菜单：** `/tool/sms/send`
 
 ### **Example**
 
@@ -109,9 +106,9 @@ RouterOS 还支持接收 SMS 消息，可执行脚本，甚至能回复发送方
 | **auto-erase**（*yes \| no*；默认值：**no**） | 自动读取 SIM 存储大小。当 `auto-erase=no` 时，如果存储已满，新短信将无法接收。设置 `auto-erase=yes` 可自动删除最早的已接收短信，为新短信腾出空间。从 v6.44.6 起可用 |
 | **port**（*string*；默认值：(**unknown**)） | 调制解调器端口（调制解调器只能由一个进程使用 "/port> print"） |
 | **receive-enabled**（*yes \| no*；默认值：**no**） | 必须开启才能接收消息 |
-| **secret**（*string*；默认值：""）*[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 密钥密码，必填 |
+| **secret**（*string*；默认值：""）*[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 密钥密码，必填 |
 | **polling**（*yes \| no*；默认值：**no**） | 每 10 秒检查调制解调器是否有新短信，而不是仅在收到调制解调器的命令后才更新收件箱。从 v7.16 起可用 |
-| **sim-pin**（string；默认值：）*[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | SIM 卡的 PIN 码。 |
+| **sim-pin**（string；默认值：）*[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | SIM 卡的 PIN 码。 |
 
 ### 查看已接收消息的基本配置示例 {#basic-example-configuration-to-be-able-to-view-received-messages}
 
@@ -132,7 +129,7 @@ RouterOS 还支持接收 SMS 消息，可执行脚本，甚至能回复发送方
 
 ### **Inbox**
 
-**Sub-menu:** `/tool/sms/inbox`
+**子菜单：** `/tool/sms/inbox`
 
 如果已启用读取器，将在此子菜单中看到收到的消息：
 

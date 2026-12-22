@@ -2,10 +2,10 @@
 title: "static-rp"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/pimsm/static-rp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T19:50:53.837Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -22,7 +22,7 @@ static-rp 菜单用于手动定义组播组到 RP 的映射关系。该机制不
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="instance" typ="enum" mandatory="1">The name of the PIM instance this static RP belongs to.</ArgTableRow>
-<ArgTableRow arg="group" typ="address (flags=46/)">The multicast group that belongs to a specific RP.</ArgTableRow>
-<ArgTableRow arg="address" typ="address (flags=46)">The IP address of the static RP.</ArgTableRow>
+<ArgTableRow arg="instance" typ="enum" mandatory="1">此静态 RP 所属的 PIM 实例的名称。</ArgTableRow>
+<ArgTableRow arg="group" typ="address (flags=46/)">属于特定 RP 的组播组。</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46)">静态 RP 的 IP 地址。</ArgTableRow>
 </ArgTable>

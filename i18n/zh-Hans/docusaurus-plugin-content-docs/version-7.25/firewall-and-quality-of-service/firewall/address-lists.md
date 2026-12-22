@@ -5,11 +5,11 @@ tags:
   - 'address-lists'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/firewall/address-lists
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T05:31:34.796Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 sidebar_label: "地址列表"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 地址列表是按名称命名的 IP 地址和前缀集合，对于 IPv4 还包括地址范围。Filter、NAT、mangle 和 raw 规则通过 `src-address-list` 和 `dst-address-list` 匹配地址列表，在名称前使用 `!` 可匹配不在列表中的所有地址。一条规则即可覆盖多个地址；修改列表（而非规则）即可更改其适用对象。
@@ -38,7 +38,7 @@ Columns: LIST, ADDRESS, CREATION-TIME
 1 blocked  198.51.100.7    2026-10-01 08:50:12
 ```
 
-`/ip/firewall/raw` 中的规则在 [连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking) 之前运行，因此该规则会丢弃经由 WAN 到达且来自这些地址的所有数据包：到路由器的新连接、到转发服务的新连接，以及 LAN 中主机向这些地址发起的连接的回复。若要阻止更多地址，请稍后将这些地址添加到列表中。
+`/ip/firewall/raw` 中的规则在 [连接跟踪](../connection-tracking.md) 之前运行，因此该规则会丢弃经由 WAN 到达且来自这些地址的所有数据包：到路由器的新连接、到转发服务的新连接，以及 LAN 中主机向这些地址发起的连接的回复。若要阻止更多地址，请稍后将这些地址添加到列表中。
 
 要一次添加多个条目，请在终端中粘贴几行 `add` 命令，或将这些命令放入 `.rsc` 文件并使用 `/import` 导入。`203.0.113.77/24` 和 `203.0.113.0/24` 为同一条目，因此第二次执行 `add` 会失败并返回 `failure: already have such entry`，导入也会在此处停止。
 
@@ -84,7 +84,7 @@ Columns: LIST, ADDRESS, CREATION-TIME
 当 DNS 记录过期时，路由器会重新解析该名称，并替换已变更的地址，使该规则跟随办公室地址的变化。
 
 :::warning
-该规则会向具有该名称所解析地址的每个主机开放 SSH 和 WinBox。使用仅由您控制的名称。访问取决于路由器的 DNS 服务器的响应，因此请使用您信任的 DNS 服务器，并保留 VPN 等其他访问方式。如果 `/ip/service` 通过 `available-from` 限制 WinBox 或 SSH，则该地址也必须在该处获准（参见 [限制可使用服务的地址](/docs/system-information-and-utilities/services#limit-who-can-use-a-service)）。
+该规则会向具有该名称所解析地址的每个主机开放 SSH 和 WinBox。使用仅由您控制的名称。访问取决于路由器的 DNS 服务器的响应，因此请使用您信任的 DNS 服务器，并保留 VPN 等其他访问方式。如果 `/ip/service` 通过 `available-from` 限制 WinBox 或 SSH，则该地址也必须在该处获准（参见 [限制可使用服务的地址](../../system-information-and-utilities/services.md#limit-who-can-use-a-service)）。
 :::
 
 ## 阻止探测已关闭端口的主机 {#block-hosts-that-probe-a-closed-port}
@@ -116,7 +116,7 @@ Columns: LIST, ADDRESS, CREATION-TIME, TIMEOUT
 
 带超时的条目为动态条目（`D`）：不会保存在配置中，重启后即被清除。扫描器会再次出现，列表将再次填满。`address-list-timeout=none-static` 可在重启后保留条目，但列表将随每个扫描器不断增大，直到删除条目为止，且每个新条目都会更改已保存的配置。
 
-对于仅在多次尝试后才将主机加入列表的规则，请参阅 [SSH 暴力破解防护](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention) 和 [端口敲门](/docs/firewall-and-quality-of-service/user-guides/port-knocking)，后者仅在一系列秘密的连接尝试后才打开端口。
+对于仅在多次尝试后才将主机加入列表的规则，请参阅 [SSH 暴力破解防护](../user-guides/bruteforce-prevention.md) 和 [端口敲门](../user-guides/port-knocking.md)，后者仅在一系列秘密的连接尝试后才打开端口。
 
 ## 查看、移除和导出条目 {#view-remove-and-export-entries}
 
@@ -149,7 +149,7 @@ add address=203.0.113.0/24 comment="Abuse reports" disabled=no dynamic=no \
 add address=198.51.100.7 disabled=no dynamic=no list=blocked
 ```
 
-使用 WinBox 中的 **Files**（参见 [在 WinBox 中管理文件](/docs/system-information-and-utilities/files#manage-files-in-winbox)）或使用 `scp`，将该文件复制到另一台路由器，然后导入：
+使用 WinBox 中的 **Files**（参见 [在 WinBox 中管理文件](../../system-information-and-utilities/files.md#manage-files-in-winbox)）或使用 `scp`，将该文件复制到另一台路由器，然后导入：
 
 ```ros
 /import blocked.rsc
@@ -207,14 +207,14 @@ add address=198.51.100.7 disabled=no dynamic=no list=blocked
 - 路由器使用自身的 DNS 设置（`/ip/dns`）解析名称，并为每个应答地址添加一个动态条目，注释中填写该名称。IPv4 列表获取 A 记录，IPv6 列表获取 AAAA 记录。
 - 动态条目不显示超时时间。DNS 记录过期后，路由器会再次解析该名称：发生变化的地址将被替换，其他地址保持不变。
 - 列表保存路由器 DNS 服务器返回的内容。过滤 DNS 服务器对某个名称返回 `0.0.0.0` 时，列表中将包含 `0.0.0.0`。向其他 DNS 服务器查询的设备可能获取同一名称的其他地址。
-- 由 CDN 提供服务或使用轮询 DNS 的名称在每次查询时可能返回不同的地址，因此根据名称构建的列表可能遗漏设备使用的地址。当设备将路由器用作 DNS 服务器时，带有 `address-list` 的静态 DNS `FWD` 条目会恰好添加路由器返回给设备的地址（参见[在防火墙规则中使用域名](/docs/network-management/dns#use-domain-names-in-firewall-rules)）。
+- 由 CDN 提供服务或使用轮询 DNS 的名称在每次查询时可能返回不同的地址，因此根据名称构建的列表可能遗漏设备使用的地址。当设备将路由器用作 DNS 服务器时，带有 `address-list` 的静态 DNS `FWD` 条目会恰好添加路由器返回给设备的地址（参见[在防火墙规则中使用域名](../../network-management/dns.md#use-domain-names-in-firewall-rules)）。
 - 包含名称的条目会在 `ADDRESS` 中显示该名称。名称可解析时，其后会出现注释为该名称的动态条目。名称条目没有这些动态条目即表示无法解析；简写范围转换为名称后正是这种情况。
 - 删除名称条目会同时删除其解析得到的地址。
 
 ## 其他添加条目的功能 {#other-features-that-add-entries}
 
-- DNS：带有 `address-list` 的静态 DNS 条目会添加路由器为该名称应答的地址，请参阅[在防火墙规则中使用域名](/docs/network-management/dns#use-domain-names-in-firewall-rules)。
-- DHCP server：服务器或租约上的 `address-lists` 会添加已绑定租约的地址，请参阅 [`/ip/dhcp-server`](/docs/cli-reference/ip/dhcp-server) 和 [`/ip/dhcp-server/lease`](/docs/cli-reference/ip/dhcp-server/lease)。
-- PPP：PPP 配置文件中的 `address-list` 会添加服务器分配的地址或客户端接收的地址，请参阅[用户配置文件](/docs/authentication-authorization-accounting/ppp-aaa#user-profiles)。
+- DNS：带有 `address-list` 的静态 DNS 条目会添加路由器为该名称应答的地址，请参阅[在防火墙规则中使用域名](../../network-management/dns.md#use-domain-names-in-firewall-rules)。
+- DHCP server：服务器或租约上的 `address-lists` 会添加已绑定租约的地址，请参阅 [`/ip/dhcp-server`](../../cli-reference/ip/dhcp-server.md) 和 [`/ip/dhcp-server/lease`](../../cli-reference/ip/dhcp-server/lease.md)。
+- PPP：PPP 配置文件中的 `address-list` 会添加服务器分配的地址或客户端接收的地址，请参阅[用户配置文件](../../authentication-authorization-accounting/ppp-aaa.md#user-profiles)。
 
-有关所有参数，请参阅 [`/ip/firewall/address-list`](/docs/cli-reference/ip/firewall/address-list) 和 [`/ipv6/firewall/address-list`](/docs/cli-reference/ipv6/firewall/address-list) 的 CLI 参考。
+有关所有参数，请参阅 [`/ip/firewall/address-list`](../../cli-reference/ip/firewall/address-list.md) 和 [`/ipv6/firewall/address-list`](../../cli-reference/ipv6/firewall/address-list.md) 的 CLI 参考。

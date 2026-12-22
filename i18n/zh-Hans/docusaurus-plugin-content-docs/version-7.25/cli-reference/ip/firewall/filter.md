@@ -2,10 +2,6 @@
 title: "filter"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/firewall/filter
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T14:02:55.657Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -46,7 +42,7 @@ Specifies the [ICMP error](https://www.iana.org/assignments/icmp-parameters/icmp
 - `tcp-reset` - sends a TCP segment with the RST flag set.
 - `icmp-admin-prohibited` - sends an ICMP address prohibited message. ICMP type 3, code 13
 </ArgTableRow>
-<ArgTableRow arg="hw-offload" typ="bool" syscap="crs_prestera">Enables or disables [FastTrack hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading#offloading-fasttrack-connections). Supported only on [switches with FastTrack offloading](/docs/bridging-and-switching/l3-hardware-offloading) and when `action=fasttrack-connection` is set.</ArgTableRow>
+<ArgTableRow arg="hw-offload" typ="bool" syscap="crs_prestera">Enables or disables [L3 硬件卸载](../../../bridging-and-switching/l3-hardware-offloading.md#offloading-fasttrack-connections). Supported only on [switches with FastTrack offloading](../../../bridging-and-switching/l3-hardware-offloading.md) and when `action=fasttrack-connection` is set.</ArgTableRow>
 <ArgTableRow arg="tcp-flags" typ="super { !,
 , flags: multi { array-id, array-id, flag: super { !
 , flag: enum (fin | syn | rst | psh | ack | urg | ece | cwr) { fin:0, syn:1, rst:2, psh:3, ack:4, urg:5, ece:6, cwr:7 }

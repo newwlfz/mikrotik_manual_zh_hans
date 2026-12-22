@@ -7,10 +7,6 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/loop-protect
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T14:10:57.392Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Loop Protect 功能通过发送 Loop Protect 协议数据包，并在接口收到源自自身的 Loop Protect 数据包时关闭该接口，从而防止二层环路。该功能的工作原理是：将收到的 Loop Protect 数据包的源 MAC 地址与已启用 Loop Protect 的接口的 MAC 地址进行比对。如果匹配成功，Loop Protect 会禁用收到该 Loop Protect 数据包的接口。日志消息会对此事件发出警告，系统会为该接口添加 Loop Protect 注释标记。RouterOS 的 Loop Protect 功能既可用于网桥接口，也可用于在 RouterBOARD 交换芯片上设置为交换模式的以太网接口。

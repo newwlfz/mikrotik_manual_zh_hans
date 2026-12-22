@@ -3,9 +3,6 @@ title: "RB2011iL-RM"
 slug: /rb2011il-rm
 source: https://manual.mikrotik.com/hardware/rb2011il-rm
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/rb2011il-rm-28a4081be856eb022f2a8a315a7be465.pdf" target="_blank" rel="noopener">PDF 文件</a>。

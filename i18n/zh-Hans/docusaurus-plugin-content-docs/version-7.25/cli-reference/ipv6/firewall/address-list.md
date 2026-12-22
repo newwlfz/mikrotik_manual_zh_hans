@@ -2,10 +2,6 @@
 title: "address-list"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ipv6/firewall/address-list
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T16:25:01.593Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ipv6/firewall/address-list 
 **类型：** 目录
 
-IPv6 防火墙地址列表是 IPv6 地址和前缀的命名集合，IPv6 filter、NAT、Mangle 和 raw 规则通过 `src-address-list` 和 `dst-address-list` 与该集合匹配。条目可在此处添加，也可通过规则动作 `add-src-to-address-list` 和 `add-dst-to-address-list` 添加，还可由列表中的 DNS 名称添加。这些动作会将数据包传递到下一条规则。IPv6 列表与 [`/ip/firewall/address-list`](/docs/cli-reference/ipv6/firewall/address-list) 中的 IPv4 列表相互独立，即使列表名称相同也是如此。参阅 [地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)。
+IPv6 防火墙地址列表是 IPv6 地址和前缀的命名集合，IPv6 filter、NAT、Mangle 和 raw 规则通过 `src-address-list` 和 `dst-address-list` 与该集合匹配。条目可在此处添加，也可通过规则动作 `add-src-to-address-list` 和 `add-dst-to-address-list` 添加，还可由列表中的 DNS 名称添加。这些动作会将数据包传递到下一条规则。IPv6 列表与 [`/ip/firewall/address-list`](./address-list.md) 中的 IPv4 列表相互独立，即使列表名称相同也是如此。参阅 [地址列表](../../../firewall-and-quality-of-service/firewall/address-lists.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled: the entry stays in the list but does not match.</ArgTableRow>

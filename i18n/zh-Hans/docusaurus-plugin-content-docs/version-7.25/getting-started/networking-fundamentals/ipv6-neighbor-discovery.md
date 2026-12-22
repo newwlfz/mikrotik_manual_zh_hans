@@ -7,11 +7,11 @@ tags:
   - 'radvd'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/networking-fundamentals/ipv6-neighbor-discovery
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:26:45.393Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 sidebar_label: "IPv6 邻居发现"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 RouterOS 通过 Router Advertisement Daemon（RADVD）支持 IPv6 邻居发现和无状态地址自动配置。
@@ -52,7 +52,7 @@ RouterOS 使用 RADVD 定期向同一链路上的所有节点通告该链路的�
 - 默认路由器的链路本地地址。
 - 其他可选参数包括：链路 MTU、默认跳数限制和路由器生存时间。
 
-主机使用通告配置全局 IPv6 地址和默认路由器。全局 IPv6 地址由所通告的[子网前缀](/docs/getting-started/networking-fundamentals/ipv6-addresses)和 EUI-64 [接口标识符](/docs/getting-started/networking-fundamentals/ipv6-addresses#interface-identifier)生成。
+主机使用该通告配置全局 IPv6 地址和默认路由器。全局 IPv6 地址由通告的[子网前缀](./ipv6-addresses.md)和 EUI-64 [接口标识符](./ipv6-addresses.md#interface-identifier)生成。
 
 可通过发送 ICMPv6 路由器请求数据包来请求通告。在 Linux 上，**rtsol** 工具会发送路由器请求。移动节点应定期发送路由器请求。
 
@@ -98,14 +98,14 @@ sequenceDiagram
 - 解析正在转发 IPv6 数据包的相邻节点的链路层地址，并确定该地址何时发生变化。
 - 确定能否向邻居发送 IPv6 数据包以及能否从邻居接收 IPv6 数据包。
 
-RFC 4861 定义了五种 ND 消息类型：Router Solicitation (RS)、Router Advertisement (RA)、Neighbor Solicitation (NS)、Neighbor Advertisement (NA) 和 Redirect。将接口添加到 [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) 后，仅激活路由器侧消息：
+RFC 4861 定义了五种 ND 消息类型：Router Solicitation (RS)、Router Advertisement (RA)、Neighbor Solicitation (NS)、Neighbor Advertisement (NA) 和 Redirect。将接口添加到 [`/ipv6/nd`](../../cli-reference/ipv6/nd.md) 后，仅激活路由器侧消息：
 
 - Router Solicitation (RS) – 路由器监听主机发送的 RS，并回复 Router Advertisement。
-- Router Advertisement (RA) – 路由器定期发送非请求 RA，并响应收到的任何 RS。RA 内容（前缀、标志位图、生命周期、MTU、定时器值）取自每个接口的 [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) 设置和任意 [`/ipv6/nd/prefix`](/docs/cli-reference/ipv6/nd/prefix) 条目。
+- Router Advertisement (RA) – 路由器定期发送非请求 RA，并响应收到的任何 RS。RA 内容（前缀、标志位图、生命周期、MTU、定时器值）取自每个接口的 [`/ipv6/nd`](../../cli-reference/ipv6/nd.md) 设置和任意 [`/ipv6/nd/prefix`](../../cli-reference/ipv6/nd/prefix.md) 条目。
 - Neighbor Solicitation (NS) – 当路由器收到指向该接口上其任一自身地址（链路本地、SLAAC 或静态地址）的 NS 时，回复 Neighbor Advertisement。这也涵盖路由器自身地址的 Duplicate Address Detection (DAD)。
 - Neighbor Advertisement (NA) – 响应 NS 时发送（如上）。除非显式启用，否则不发送非请求 NA。
 
-终端设备之间的主机到主机 NS/NA 由主机协议栈自动处理，不受 [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) 菜单控制。Redirect 生成为可选项，默认禁用（`redirect=no`）。
+终端设备之间的主机到主机 NS/NA 由主机协议栈自动处理，不受 [`/ipv6/nd`](../../cli-reference/ipv6/nd.md) 菜单控制。Redirect 生成为可选项，默认禁用（`redirect=no`）。
 
 ## 示例 {#examples}
 
@@ -119,7 +119,7 @@ Flags: X - disabled, I - invalid, D - dynamic, G - global, L - link-local
 
 ```
 
-在本示例中，已启用 [`advertise`](/docs/cli-reference/ipv6/address#advertise_) 标志，这表示已添加动态 [`/ipv6/nd/prefix`](/docs/cli-reference/ipv6/nd/prefix) 条目。
+在本示例中，已启用 [`advertise`](../../cli-reference/ipv6/address.md#advertise_) 标志，这表示已添加动态 [`/ipv6/nd/prefix`](../../cli-reference/ipv6/nd/prefix.md) 条目。
 
 ```ros
 [admin@MikroTik] > /ipv6/nd/prefix/print
@@ -144,7 +144,7 @@ valid_lft forever preferred_lft forever
 
 该主机已从路由器收到 *2001:db8::/64* 前缀，并使用该前缀配置了地址。
 
-还可以使用 RADVD 重新分发 [DNS](/docs/network-management/dns) 服务器信息：
+还可以使用 RADVD 重新分发 [DNS](../../network-management/dns.md) 服务器信息：
 
 ```ros
 [admin@MikroTik] > /ipv6/nd/set [find where interface=all] dns=2001:db8::2 advertise-dns=yes

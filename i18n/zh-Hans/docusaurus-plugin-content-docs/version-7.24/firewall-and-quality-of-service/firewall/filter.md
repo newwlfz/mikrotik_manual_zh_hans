@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/firewall/filter
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "过滤器"
-translated_at: "2026-12-13T07:12:47.148Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 防火墙过滤器用于允许或阻止转发到本地网络、源自路由器或发往路由器的特定数据包。
@@ -238,7 +238,7 @@ add chain=output protocol=ospf action=notrack
 
 ## 延伸阅读 {#read-more}
 
-- [Building advanced firewall](/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall)
-- [Connection Rate](/docs/firewall-and-quality-of-service/user-guides/connection-rate)
-- [SSH bruteforce protection](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention)
-- [Syn/DoS protection](/docs/firewall-and-quality-of-service/user-guides/ddos-protection)
+- [构建高级防火墙](../user-guides/building-advanced-firewall.md)
+- [连接速率](../user-guides/connection-rate.md)
+- [SSH bruteforce protection](../user-guides/bruteforce-prevention.md)
+- [Syn/DoS protection](../user-guides/ddos-protection.md)

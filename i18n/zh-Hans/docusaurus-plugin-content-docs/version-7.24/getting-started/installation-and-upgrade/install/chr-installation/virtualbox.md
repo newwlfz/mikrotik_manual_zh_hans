@@ -7,11 +7,11 @@ tags:
   - 'network-adapters'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation/virtualbox
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T09:10:41.076Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "CHR：VirtualBox 安装"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## CHR VirtualBox 安装视频 {#chr-virtualbox-installation-video}

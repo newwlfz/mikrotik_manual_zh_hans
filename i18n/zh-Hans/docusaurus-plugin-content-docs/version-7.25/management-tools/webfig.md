@@ -7,10 +7,6 @@ tags:
   - 'terminal'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/webfig
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T06:44:48.351Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ## 简介 {#introduction}
@@ -27,7 +23,7 @@ WebFig 支持三项主要功能：
 
 ## 连接到路由器 {#connecting-to-a-router}
 
-如[首次配置](/docs/getting-started/first-time-configuration)一节所述，设备默认可通过用户名 **admin** 访问，密码为空或使用设备标签上提供的默认密码（视型号而定）。打开 Web 浏览器，在地址栏中输入设备 IP 地址；默认情况下为 `192.168.88.1`。请确保管理设备配置为同一子网内的 IP 地址（例如 `192.168.88.2`），否则三层连通性将无法正常工作。
+如[首次配置](../getting-started/first-time-configuration.md)一节所述，设备默认可通过用户名 **admin** 访问，密码为空或使用设备标签上提供的默认密码（视型号而定）。打开 Web 浏览器，在地址栏中输入设备 IP 地址；默认情况下为 `192.168.88.1`。请确保管理设备配置为同一子网内的 IP 地址（例如 `192.168.88.2`），否则三层连通性将无法正常工作。
 
 ![](/img/0f36f8d8724f2e8b.png)
 
@@ -94,13 +90,13 @@ Columns:NAME        COMMON-NAME     FINGERPRINT
 
 ### 使用公开受信任的证书（Let's Encrypt） {#use-a-publicly-trusted-certificate-lets-encrypt}
 
-如果通过真实的公网域名而不是其局域网 IP 访问路由器，你可以使用由 [Let's Encrypt](https://letsencrypt.org/) 签发的、受浏览器信任的证书，从而无需分发根 CA。RouterOS 为此内置了 [ACME 客户端](/docs/authentication-authorization-accounting/certificates#acme-client)。
+如果通过真实的公网域名而不是其局域网 IP 访问路由器，你可以使用由 [Let's Encrypt](https://letsencrypt.org/) 签发的、受浏览器信任的证书，从而无需分发根 CA。RouterOS 为此内置了 [ACME 客户端](../authentication-authorization-accounting/certificates.md#acme-client)。
 
 在选择此选项之前，请注意它与仅限 LAN 的部署如何相互影响：
 
-- 公共 CA 不会为私有 IP 地址签发证书，因此在 `https://192.168.88.1` 打开 WebFig 时，这**不会**消除该警告。
-- 证书仅对其域名有效，因此必须通过该域名访问 WebFig。要使该域名在 LAN 内解析到路由器，通常需要一条本地（split-horizon）DNS 记录，将其指向 LAN 地址。
-- DNS-01 质询——用于 [IP Cloud](/docs/network-management/cloud#ddns) `<id>.sn.mynetname.net` 名称——无需入站 WAN 端口，因此即使防火墙阻止从 WAN 访问 WebFig，它仍然有效。
+- 公共 CA 不会为私有 IP 地址签发证书，因此当您在 `https://192.168.88.1` 打开 WebFig 时，这**不会**消除警告。
+- 证书仅对其域名有效，因此您必须通过该域名访问 WebFig。要让该名称在 LAN 内解析到路由器，通常需要一条本地（split-horizon）DNS 记录，将其指向 LAN 地址。
+- DNS-01 质询——用于 [云](../network-management/cloud.md#ddns) `<id>.sn.mynetname.net` 名称——无需入站 WAN 端口，因此即使防火墙阻止从 WAN 访问 WebFig，它仍然可用。
 
 为路由器的 IP Cloud DDNS 名称申请证书：
 

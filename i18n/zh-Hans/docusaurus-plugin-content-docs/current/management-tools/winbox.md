@@ -9,11 +9,7 @@ tags:
   - 'v4'
   - 'native'
 source: https://manual.mikrotik.com/docs/management-tools/winbox
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 ## 摘要 {#summary}
@@ -26,7 +22,7 @@ WinBox 通过 TCP 端口 8291 连接到路由器的 `winbox` 服务。要将 Win
 /ip/service/set winbox port=9999
 ```
 
-要限制允许连接的地址，请参阅 [服务](/docs/system-information-and-utilities/services#limit-who-can-use-a-service)。
+要限制允许连接的地址，请参阅 [服务](../system-information-and-utilities/services.md#limit-who-can-use-a-service)。
 
 使用以下安全功能：
 
@@ -36,7 +32,7 @@ WinBox 通过 TCP 端口 8291 连接到路由器的 `winbox` 服务。要将 Win
 - WinBox 使用 AES128-CBC-SHA 作为加密算法。
 
 :::info
-WinBox v4 取代了基于 Windows 的旧版 WinBox v3。如果仍在使用旧版本，请参阅 [WinBox v3（旧版）](/docs/management-tools/winbox-legacy) 页面。
+WinBox v4 取代了基于 Windows 的旧版 WinBox v3。如果仍在使用旧版本，请参阅 [WinBox v3（旧版）](./winbox-legacy.md) 页面。
 :::
 
 ## 下载与安装 {#download-and-installation}
@@ -140,11 +136,11 @@ Login 部分用于输入设备凭据并连接到设备。其元素包括：
 
 | 元素 | 说明 |
 | :-- | :-- |
-| ![连接到](/img/ba6119c88366e59f.webp) | **Connect to** - 地址字段。支持的地址格式为：MAC、IPv4、[IPv6]、域名。（IPv6 应专门放在方括号内使用）也可以在 IP 地址后输入自定义端口，以冒号分隔（例如 `192.168.88.1:9999`）。端口可在 RouterOS [Services](/docs/system-information-and-utilities/services) 菜单中更改。|
+| ![连接到](/img/ba6119c88366e59f.webp) | **Connect to** - 地址字段。支持的地址格式为：MAC、IPv4、[IPv6]、域名。（IPv6 应专门放在方括号内使用）也可以在 IP 地址后输入自定义端口，以冒号分隔（例如 `192.168.88.1:9999`）。端口可在 RouterOS [服务](../system-information-and-utilities/services.md) 菜单中更改。|
 | ![登录](/img/48b728812eb60cb5.webp) | **Login** - 用户名字段。 |
 | ![密码](/img/4c715bee1070dff3.webp) | **Password** - 密码字段。“Remember password”复选框可用于在会话之间保存密码。|
 | ![工作区](/img/12aefa4d5651b1ce.webp) | **Workspace** - 工作区选择下拉菜单。（请参阅 Workspaces 章节）|
-| ![RoMON 代理](/img/dea95d1cb5b5575b.webp) | **RoMON Agent** - RoMON 代理选择下拉菜单。允许通过 RoMON “代理”使用 MAC 地址连接到设备。详情请参阅 [RoMON 文档](/docs/management-tools/romon)。 |
+| ![RoMON 代理](/img/dea95d1cb5b5575b.webp) | **RoMON Agent** - RoMON 代理选择下拉菜单。允许通过 RoMON “代理”使用 MAC 地址连接到设备。详情请参阅 [RoMON 文档](./romon.md)。 |
 | ![连接](/img/56461866eb1dea40.webp) | <strong>Connect</strong> - 连接按钮组：<br/> - <strong>Connect</strong> - 发起与路由器的连接 <br/> - <strong>Connect to RoMON</strong> - 发起与 RoMON “代理”的连接。详情请参阅 <a href="/docs/management-tools/romon">RoMON 文档</a>。 <br/> - <strong>Open in new</strong> - 启用后，在新窗口中打开路由器的配置界面。（仅适用于 <strong>Connect</strong> 按钮，不适用于 <strong>Connect to RoMON</strong> 按钮） |
 | ![保存到列表](/img/655213734ab64f3e.webp) | <strong>Save to list</strong> - 可将路由器凭据保存到“Saved”列表。其他参数：<br/> - <strong>Group</strong> - 条目所属的组，便于对已保存条目进行排序 <br/> - <strong>Comment</strong> - 可添加设备描述或其他有用信息 <br/> - <strong>with password</strong> - 启用后，密码会与其他凭据一起保存。禁用后，每次使用已保存条目时都必须手动输入密码。 |
 
@@ -160,7 +156,7 @@ Login 部分用于输入设备凭据并连接到设备。其元素包括：
 
 在 **Saved** 选项卡中保存经常访问的路由器。每个条目可包含：
 
-- **Address** - 地址字段。支持的地址格式包括：MAC、IPv4、[IPv6]、域名。（IPv6 应专门放在方括号中）还可以在 IP 地址后输入自定义端口，并用冒号分隔（例如 `192.168.88.1:9999`）。端口可在 RouterOS 的 [Services](/docs/system-information-and-utilities/services) 菜单中更改。
+- **Address** - 地址字段。支持的地址格式包括：MAC、IPv4、[IPv6]、域名。（IPv6 应专门放在方括号中）还可以在 IP 地址后输入自定义端口，并用冒号分隔（例如 `192.168.88.1:9999`）。端口可在 RouterOS 的 [服务](../system-information-and-utilities/services.md) 菜单中更改。
 - **User** - 用于身份验证的用户名。
 - **Password** - 用于身份验证的密码。（出于安全原因，表中不显示）
 - **Group** - 条目所属的组。
@@ -196,7 +192,7 @@ WinBox 提供 **Set file password** 操作，可对当前 `.cdb` 文件中所有
 
 ![WinBox RoMON Neighbor device list](/img/70c9d9bc33e0ea08.webp)
 
-使用 **RoMON Neighbors** 选项卡可以发现通过 RoMON 覆盖网络可达的路由器。在列表中选中一个路由器，然后选择 **Connect**，即可通过所选代理使用 MAC 地址打开 RoMON 会话。有关代理选择，请参阅 Login 部分中的 **RoMON Agent** 字段。详情请参阅专门的 [RoMON 文档](/docs/management-tools/romon)。
+使用 **RoMON Neighbors** 选项卡可以发现通过 RoMON 覆盖网络可达的路由器。在列表中选中一个路由器，然后选择 **Connect**，即可通过所选代理使用 MAC 地址打开 RoMON 会话。有关代理选择，请参阅 Login 部分中的 **RoMON Agent** 字段。详情请参阅专门的 [RoMON 文档](./romon.md)。
 
 ## 配置界面 {#configuration-interface}
 
@@ -220,8 +216,8 @@ WinBox 提供 **Set file password** 操作，可对当前 `.cdb` 文件中所有
 | ![Workspace](/img/82d638632d765377.webp) | **Workspace** - Workspace selection dropdown menu. (see Workspaces section) |
 | ![Opened windows list](/img/c5590c05291411a9.webp) | **Opened windows list** - list of all currently opened internal WinBox windows. This list allows to easily select the necessary window or close the unnecessary ones.  **Sub-menu:**  ![Opened windows list with the open windows](/img/31a6ee2e3745027e.webp) |
 | ![Menu search](/img/ca4dde25f5a3d02f.webp) | **Menu search** - Allows to search for the menu using its name. For search to work you need to enter **at least three symbols**.  **Sub-menu:**  ![Menu search with results](/img/e8cfa85a2dbd7ae0.webp) |
-| ![Undo](/img/1a16e9dba6871eee.webp) | **Undo** and **Redo** - **Undo** (left button) reverts the last change, **Redo** (right button) adds this change back. Maximum possible amount of the commands that can be undone is 100. For more information you can see [**Configuration Management** documentation](/docs/getting-started/configuration-management#undo-and-redo-changes). |
-| ![Safe Mode toggle](/img/7772d6a7b2259bff.webp) | **Safe Mode toggle** - allows to enable **Safe Mode** to prevent accidental session disconnects. For more information please see [**Safe Mode** documentation](/docs/management-tools/console#safe-mode). |
+| ![Undo](/img/1a16e9dba6871eee.webp) | **Undo** and **Redo** - **Undo** (left button) reverts the last change, **Redo** (right button) adds this change back. Maximum possible amount of the commands that can be undone is 100. For more information you can see [配置管理](../getting-started/configuration-management.md#undo-and-redo-changes). |
+| ![Safe Mode toggle](/img/7772d6a7b2259bff.webp) | **Safe Mode toggle** - allows to enable **Safe Mode** to prevent accidental session disconnects. For more information please see [**Safe Mode** documentation](./console.md#safe-mode). |
 | ![Disconnect](/img/73de7b2a545bddb3.webp) | **Disconnect** - end current session and return to **Login interface**. |
 
 ### 侧边栏区域 {#sidebar-section}
@@ -299,7 +295,7 @@ WinBox 支持叠加多个筛选器。选择 **[+]** 添加另一个筛选器，�
 | ![创建新会话](/img/656345c7a9ef49c4.webp) | **Create new session** - 位于右上角。此按钮可打开新的 WinBox 窗口。 |
 | ![设置/应用信息](/img/07c12793af5f66be.webp) | <strong>Settings/App information</strong> - 位于右上角。打开的下拉菜单包含以下元素：<br/> - <strong>Settings</strong> - GUI 设置菜单 <br/> - <strong>Shortcuts</strong> - 有关可用快捷键组合的信息 <br/> - <strong>About</strong> - 应用信息，例如版本、实用链接、许可证信息 <br/> - <strong>Quit</strong> - 关闭 WinBox 应用程序 |
 | ![WinBox 更新通知](/img/2c3ee497272e4f8b.webp) | **WinBox update notification** - 位于右上角。**仅在 WinBox 更新可用时显示**，允许下载最新版本的 WinBox，而无需访问 [MikroTik 网站](https://mikrotik.com/winbox)。 |
-| ![RouterOS 更新通知](/img/8ce5670532f5a0cd.webp) | **RouterOS update notification** - 位于右上角。**仅在 RouterOS 更新可用时显示于配置界面**，允许下载最新版本的 RouterOS，而无需访问 [软件包菜单](/docs/getting-started/installation-and-upgrade/packages#install-a-package-from-the-router) 或手动上传软件包。 |
+| ![RouterOS 更新通知](/img/8ce5670532f5a0cd.webp) | **RouterOS update notification** - 位于右上角。**仅在 RouterOS 更新可用时显示于配置界面**，允许下载最新版本的 RouterOS，而无需访问 [软件包菜单](../getting-started/installation-and-upgrade/packages.md#install-a-package-from-the-router) 或手动上传软件包。 |
 
 ### GUI 设置菜单 {#gui-settings-menu}
 
@@ -311,7 +307,7 @@ WinBox v4 提供高级 GUI 自定义菜单，可更改 WinBox 显示信息的多
 
 | 元素 | 说明 |
 | :-- | :-- |
-| ![隐藏密码](/img/0071d3c081c5a292.webp) | **Hide password** - 将 RouterOS 敏感字段的内容替换为星号。（[敏感参数列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)） |
+| ![隐藏密码](/img/0071d3c081c5a292.webp) | **Hide password** - 将 RouterOS 敏感字段的内容替换为星号。（[敏感参数列表](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)） |
 | ![注释类型](/img/06422c69914305bc.webp) | **Comment Type** - 选择注释是显示为条目的标题，还是显示为单独的列。 |
 | ![注释列在前](/img/e67aafe2f19cae6f.webp) | **Comment column in front** - 当列类型选择为“Comment Type”时，确保注释位于所有其他列之前。 |
 | ![表格工具位置](/img/73aae9524b6ca127.webp) | **Table tools position** - 选择特定表格的工具是显示在内部 WinBox 窗口的右侧，还是以带下拉菜单的单个按钮形式显示在内部 WinBox 窗口的工具栏中。 |

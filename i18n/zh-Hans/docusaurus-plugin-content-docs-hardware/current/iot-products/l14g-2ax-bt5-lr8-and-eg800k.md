@@ -3,9 +3,6 @@ title: "L14G-2ax-BT5-LR8&EG800K (KNOT Gateway LR8)"
 slug: /l14g-2ax-bt5-lr8-and-eg800k
 source: https://manual.mikrotik.com/hardware/l14g-2ax-bt5-lr8-and-eg800k
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/l14g-2ax-bt5-lr8-and-eg800k-ec6d57bb0b77794ca044e26fe7be0500.pdf" target="_blank" rel="noopener">PDF 文件</a>。

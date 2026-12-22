@@ -5,10 +5,6 @@ tags:
   - 'mpls'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/mpls
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
 ---
 
 MPLS 即 MultiProtocol Label Switching。MPLS 不使用 IP 路由，而是根据附加到数据包上的标签来决定数据包的转发（出接口和下一跳路由器），而不是依据 IP 头中的字段（例如目的地址）和路由表。这种方式加快了转发过程，因为下一跳查找比路由查找（查找最长匹配前缀）更简单。
@@ -56,7 +52,7 @@ RouterOS 支持以下与 MPLS 相关的功能：
   - 用于 TE 隧道的 OSPF 扩展。
   - CSPF 路径选择。
   - 在 TE 隧道上转发 VPLS 和 MPLS IP VPN 流量。
-  - 入口 TE 隧道速率限制与预留带宽自动调整。详情请参阅 [Traffic Eng](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng)。
+  - 入口 TE 隧道速率限制与预留带宽自动调整。详情请参阅 [流量工程](./mpls/traffic-eng.md)。
   - 所有隧道带宽设置均以比特每秒为单位指定和显示。
 - 基于 MP-BGP 的 MPLS IP VPN。
 - 用于基于 MP-BGP 的 MPLS VPN 的按前缀和按 VRF 标签分发策略。

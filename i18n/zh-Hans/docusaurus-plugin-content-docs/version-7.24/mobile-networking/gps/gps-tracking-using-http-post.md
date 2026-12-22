@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/gps/gps-tracking-using-http-post
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "使用 HTTP POST 进行 GPS 跟踪"
-translated_at: "2026-12-13T19:31:18.731Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本文介绍如何使用 RouterOS 的 GPS 功能和脚本创建一个简单的车辆跟踪系统。

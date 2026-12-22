@@ -2,10 +2,6 @@
 title: "lldp"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/neighbor/lldp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T14:58:56.614Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------

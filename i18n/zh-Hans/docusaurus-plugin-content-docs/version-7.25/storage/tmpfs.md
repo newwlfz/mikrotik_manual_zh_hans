@@ -6,10 +6,6 @@ tags:
   - 'tmpfs'
 source: https://manual.mikrotik.com/docs/7.25/storage/tmpfs
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:43:47.904Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Tmpfs 是 RAM 中的文件夹。RouterOS 将其显示为磁盘，例如 `tmp1`，文件可以像放入其他磁盘一样放入其中。将其用于只需短时间保留且不应磨损或占满闪存的文件：数据包捕获文件、脚本下载并导入的文件以及其他临时文件。Tmpfs 是 RouterOS 基础软件包的一部分，可在所有具有 `/disk` 菜单的设备上使用，而 SMIPS 设备没有该菜单。
@@ -88,7 +84,7 @@ Columns: NAME, DIRECTORY, REQUIRE-ENCRYPTION, VALID-USERS
 /disk/settings/set auto-smb-sharing=no auto-media-sharing=no
 ```
 
-如需主动与自己的用户共享文件，请参阅 [SMB](/docs/storage/smb) 和 [DLNA 媒体服务器](/docs/storage/dlna)。
+如需主动与自己的用户共享文件，请参阅 [SMB](./smb.md) 和 [DLNA 媒体服务器](./dlna.md)。
 
 ## 将数据包捕获保留在 RAM 中 {#keep-packet-captures-in-ram}
 
@@ -106,13 +102,13 @@ Columns: NAME, DIRECTORY, REQUIRE-ENCRYPTION, VALID-USERS
 /tool/sniffer/stop
 ```
 
-在路由器重启之前，通过 WinBox 或 WebFig 中的 Files 菜单（参见[在 WinBox 中管理文件](/docs/system-information-and-utilities/files#manage-files-in-winbox)），或从计算机使用 `scp` 下载 `tmp1/capture.pcap`：
+在路由器重启之前，通过 WinBox 或 WebFig 中的 Files 菜单（参见[在 WinBox 中管理文件](../system-information-and-utilities/files.md#manage-files-in-winbox)），或从计算机使用 `scp` 下载 `tmp1/capture.pcap`：
 
 ```bash
 scp admin@192.168.88.1:tmp1/capture.pcap .
 ```
 
-有关过滤器和实时流式传输，请参见[数据包嗅探器](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer)。
+有关过滤器和实时流式传输，请参见[数据包嗅探器](../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
 ## 检查文件夹的占用情况 {#check-how-full-the-folder-is}
 
@@ -168,6 +164,6 @@ tmpfs 是文件系统，不是块设备，因此无法对其进行格式化：
 failure: cannot format nfs/smb/tmpfs/sshfs file systems
 ```
 
-若 RAM 用作块设备（例如作为 RAID 成员），请使用 [Ramdisk](/docs/storage/ramdisk)。
+若 RAM 用作块设备（例如作为 RAID 成员），请使用 [Ramdisk](./ramdisk.md)。
 
-有关各参数，请参阅 [`/disk` CLI reference](/docs/cli-reference/disk)。
+有关各参数，请参阅 [`/disk` CLI reference](../cli-reference/disk.md)。

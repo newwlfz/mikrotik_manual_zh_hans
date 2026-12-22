@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wireless/user-guides/enterprise-wireless-security-user
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "使用 User Manager v5 的企业无线安全"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 User Manager 版本 5（适用于 RouterOS v7）支持通过可扩展认证协议（EAP）进行用户认证。

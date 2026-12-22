@@ -7,10 +7,6 @@ tags:
   - 'destination-nat'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/firewall/nat
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T04:34:40.398Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "memory"
 ---
 
 网络地址转换（NAT）是一种互联网标准，允许局域网中的主机使用一组 IP 地址进行内部通信，并使用另一组 IP 地址进行外部通信。使用 NAT 的局域网称为 *NAT 网络*。要使 NAT 正常工作，每个 *NAT 网络* 中都应有一个 NAT 网关。NAT 网关（NAT 路由器）在数据包往返局域网的过程中执行 IP 地址重写。在 RouterOS 中，NAT 支持 IPv4。RouterOS 不支持 NAT64。

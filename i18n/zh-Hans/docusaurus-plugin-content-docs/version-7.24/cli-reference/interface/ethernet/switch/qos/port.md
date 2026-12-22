@@ -2,9 +2,9 @@
 title: "port"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/ethernet/switch/qos/port
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T17:38:38.221Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -20,12 +20,12 @@ translation_source: "llm"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="profile" typ="enum" syscap="crs_prestera">QoS profile to assign to ingress packets by default</ArgTableRow>
-<ArgTableRow arg="map" typ="enum" syscap="crs_prestera">QoS Packet-to-Profile mapping</ArgTableRow>
-<ArgTableRow arg="trust-l2" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">Trust Layer 2 header (PCP) for QoS mapping</ArgTableRow>
-<ArgTableRow arg="trust-l3" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">Trust Layer 3 header (DSCP) for QoS mapping</ArgTableRow>
-<ArgTableRow arg="tx-manager" typ="enum" syscap="crs_prestera">QoS Tx Manager for egress traffic on this port</ArgTableRow>
-<ArgTableRow arg="pfc" typ="enum" syscap="!prestera-ac3">Priority Flow Control profile for ingress traffic on this port</ArgTableRow>
+<ArgTableRow arg="profile" typ="enum" syscap="crs_prestera">默认分配给入口数据包的 QoS 配置文件</ArgTableRow>
+<ArgTableRow arg="map" typ="enum" syscap="crs_prestera">QoS 数据包到配置文件的映射</ArgTableRow>
+<ArgTableRow arg="trust-l2" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">信任二层头部（PCP）以进行 QoS 映射</ArgTableRow>
+<ArgTableRow arg="trust-l3" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">信任三层头部（DSCP）以进行 QoS 映射</ArgTableRow>
+<ArgTableRow arg="tx-manager" typ="enum" syscap="crs_prestera">用于此端口出口流量的 QoS Tx Manager</ArgTableRow>
+<ArgTableRow arg="pfc" typ="enum" syscap="!prestera-ac3">用于此端口入口流量的优先级流控配置文件</ArgTableRow>
 <ArgTableRow arg="egress-rate-queue0" typ="num" syscap="switch-rate"></ArgTableRow>
 <ArgTableRow arg="egress-rate-queue1" typ="num" syscap="switch-rate"></ArgTableRow>
 <ArgTableRow arg="egress-rate-queue2" typ="num" syscap="switch-rate"></ArgTableRow>

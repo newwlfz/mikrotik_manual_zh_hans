@@ -9,6 +9,9 @@ tags:
   - 'bluetooth'
 source: https://manual.mikrotik.com/docs/internet-of-things/wiliot
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 **[Wiliot](https://www.wiliot.com/company)** 是一家**物联网**公司，以其 [IoT Pixels](https://www.wiliot.com/product/iot-pixels)（标签）等解决方案而闻名。Pixel 的一大优势在于，它是一枚无需电池、标签大小（紧凑）的蓝牙“标签”（通过蓝牙信标广播遥测数据）。

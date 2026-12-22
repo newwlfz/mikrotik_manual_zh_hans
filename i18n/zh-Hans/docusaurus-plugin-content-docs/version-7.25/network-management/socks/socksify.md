@@ -7,10 +7,6 @@ tags:
   - 'nat'
 source: https://manual.mikrotik.com/docs/7.25/network-management/socks/socksify
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:14:39.054Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Socksify 通过上游 SOCKS5 服务器转发由防火墙规则选中的流量，适用于自身不支持 SOCKS 的应用。带有 `action=socksify` 的目标 NAT 规则会将匹配的连接重定向到该服务，该服务再请求 SOCKS 服务器连接到该连接的原始目标地址。

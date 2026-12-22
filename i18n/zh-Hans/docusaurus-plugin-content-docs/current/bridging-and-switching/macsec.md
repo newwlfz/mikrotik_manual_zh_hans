@@ -7,6 +7,9 @@ tags:
   - 'macsec'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/macsec
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 媒体访问控制安全（MACsec）由 IEEE 802.1AE 定义，通过机密性、完整性和真实性保护以太网流量。协商完成后，MACsec 保护第 2 层有效载荷，包括 ARP、DHCP、LLDP 及更高层协议。

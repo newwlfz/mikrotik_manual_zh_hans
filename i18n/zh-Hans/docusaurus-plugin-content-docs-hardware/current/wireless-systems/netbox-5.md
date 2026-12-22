@@ -3,10 +3,6 @@ title: "NetBox 5"
 slug: /netbox-5
 source: https://manual.mikrotik.com/hardware/netbox-5
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T12:19:30.957Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 ## [NetBox 5](https://mikrotik.com/product/RB911G-5HPacD-NB) (RB911G-5HPacD-NB)
@@ -129,7 +125,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。建议从此�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。

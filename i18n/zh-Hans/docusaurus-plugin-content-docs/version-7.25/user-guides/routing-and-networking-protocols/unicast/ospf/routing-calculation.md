@@ -7,16 +7,16 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "路由表计算"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 链路状态数据库描述了路由器，以及互连这些路由器并可用于转发的链路。它还包含每条链路的开销（度量值）。该度量值用于计算通往目标网络的最短路径。
 
 每台路由器都可以为自身的链路方向通告不同的开销。这会产生非对称链路：发往目标的数据包沿一条路径传输，而响应则沿另一条路径传输。非对称路径会增加故障排查的难度。
-在 [`/routing/ospf/interface-template`](/docs/cli-reference/routing/ospf/interface-template) 菜单中更改开销值，或在 [`/routing/ospf/interface`](/docs/cli-reference/routing/ospf/interface) 菜单中创建静态 OSPF 接口。例如，要匹配 ether2 接口并将开销设置为 100：
+在 [`/routing/ospf/interface-template`](../../../../cli-reference/routing/ospf/interface-template.md) 菜单中更改开销值，或在 [`/routing/ospf/interface`](../../../../cli-reference/routing/ospf/interface.md) 菜单中创建静态 OSPF 接口。例如，要匹配 ether2 接口并将开销设置为 100：
 
 ```ros
 /routing/ospf/interface-template
@@ -57,7 +57,7 @@ graph LR
     classDef N1,N2,N3 stroke:#4682b4,stroke-width:3px,rx:50%,ry:30%
 ```
 
-已找到到达 172.16.1.0 网络的多条最短路径。这允许对发往目的地的流量进行负载均衡。此类路由称为[等价多路径（ECMP）](/docs/user-guides/routing-and-networking-protocols/routing-decision#multipath-ecmp-routes)。构建最短路径树后，路由器会相应地构建路由表。各网络根据树中计算出的开销到达。
+已找到到达 172.16.1.0 网络的多条最短路径。这允许对发往目的地的流量进行负载均衡。此类路由称为[等价多路径（ECMP）](../../routing-decision.md#multipath-ecmp-routes)。构建最短路径树后，路由器会相应地构建路由表。各网络根据树中计算出的开销到达。
 
 ```mermaid
 graph 

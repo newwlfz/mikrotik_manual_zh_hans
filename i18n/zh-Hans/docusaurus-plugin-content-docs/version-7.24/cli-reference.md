@@ -4,10 +4,10 @@ description: "CLI 参考文档按控制台路径说明 RouterOS 的命令菜单�
 source: https://manual.mikrotik.com/docs/7.24/cli-reference
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CLI 参考"
-translated_at: "2026-12-13T05:17:48.459Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 CLI 参考文档按控制台路径说明 RouterOS 命令菜单和属性。使用本节查阅 RouterOS 功能的命令语法、配置对象和操作命令。

@@ -7,6 +7,9 @@ tags:
   - 'iot'
 source: https://manual.mikrotik.com/docs/internet-of-things/gpio
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 ***说明**：访问 GPIO 设置前，请确认已提前安装 **iot** [软件包](../getting-started/installation-and-upgrade/packages.md)。*

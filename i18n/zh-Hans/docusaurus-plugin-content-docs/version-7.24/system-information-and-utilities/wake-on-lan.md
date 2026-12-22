@@ -7,13 +7,9 @@ tags:
   - 'mac'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/wake-on-lan
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T23:46:09.377Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
-[*Wake on LAN CLI Reference*](/docs/cli-reference/tool/wol)
+[*Wake on LAN CLI Reference*](../cli-reference/tool/wol.md)
 
 **子菜单：** `/tool/wol`
 
@@ -31,6 +27,6 @@ Wake on LAN（WoL）是一项网络功能，会向广播地址发送 UDP Magic P
 /tool/wol mac=FE:4B:71:05:EA:8B interface=ether1
 ```
 
-以下示例展示了 [WinBox](/docs/management-tools/winbox) 中的 Wake on LAN 工具。
+以下示例展示了 [WinBox](../management-tools/winbox.md) 中的 Wake on LAN 工具。
 
 ![Wake on LAN tool in WinBox](/img/c63eb8e43babeb3a.webp)

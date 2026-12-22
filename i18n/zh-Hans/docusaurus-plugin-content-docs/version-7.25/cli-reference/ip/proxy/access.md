@@ -2,10 +2,6 @@
 title: "access"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/proxy/access
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T15:28:39.004Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ip/proxy/access
 **类型：** 目录
 
-允许、拒绝、重定向或更改代理客户端请求的规则，适用于 HTTP 和 HTTPS（`CONNECT`）请求。代理按从上到下的顺序检查规则，第一条匹配的规则决定处理结果。未匹配任何规则的请求将被允许。未设置匹配条件的规则匹配所有请求。在匹配器值前加上 `!` 前缀可对其取反，例如 `src-address=!192.168.88.0/24`。示例请参阅 [Web Proxy](/docs/network-management/proxy/web-proxy)。
+允许、拒绝、重定向或更改代理客户端请求的规则，适用于 HTTP 和 HTTPS（`CONNECT`）请求。代理按从上到下的顺序检查规则，第一条匹配的规则决定处理结果。未匹配任何规则的请求将被允许。未设置匹配条件的规则匹配所有请求。在匹配器值前加上 `!` 前缀可对其取反，例如 `src-address=!192.168.88.0/24`。示例请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled. The rule is not used. New rules are created enabled.</ArgTableRow>
@@ -36,7 +32,7 @@ translation_source: "llm"
  }">Port of the server, for HTTPS requests the port of the `CONNECT` tunnel. A port, a range or a comma-separated list, for example `dst-port=!443`.</ArgTableRow>
 <ArgTableRow arg="local-port" typ="super { !
 , port: num [0 .. 65535]
- }">Port of the proxy the request arrived on. Use it when `port` in [`/ip/proxy`](/docs/cli-reference/ip) lists several ports.</ArgTableRow>
+ }">Port of the proxy the request arrived on. Use it when `port` in [`/ip/proxy`](/docs/7.25/cli-reference/ip) lists several ports.</ArgTableRow>
 <ArgTableRow arg="dst-host" typ="super { !
 , host: string
  }">
@@ -66,5 +62,5 @@ What the proxy does with a matching request.
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="hits" typ="num">Number of requests the rule matched. Reset it with [`reset-counters`](/docs/cli-reference/ip/proxy/reset-counters) or [`reset-counters-all`](/docs/cli-reference/ip/proxy/reset-counters-all).</ArgTableRow>
+<ArgTableRow arg="hits" typ="num">Number of requests the rule matched. Reset it with [`reset-counters`](/docs/7.25/cli-reference/ip/proxy/reset-counters) or [`reset-counters-all`](/docs/7.25/cli-reference/ip/proxy/reset-counters-all).</ArgTableRow>
 </ArgTable>

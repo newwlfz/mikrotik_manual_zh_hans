@@ -8,17 +8,17 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/user
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "用户"
-translated_at: "2026-12-12T11:49:33.698Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 摘要 {#summary}
 
 MikroTik RouterOS 的路由器用户功能用于管理通过任意管理工具连接到路由器的用户。用户通过本地数据库或指定的 RADIUS 服务器进行身份验证。每个用户都会分配到一个用户组，用户组表示该用户的权限。组策略是各个策略项的组合。
 
-如果用户身份验证通过 RADIUS 执行，则应预先配置 [RADIUS](/docs/authentication-authorization-accounting/radius) 客户端。
+如果用户身份验证通过 RADIUS 执行，则应预先配置 [RADIUS](./radius.md) 客户端。
 
 ## 用户设置 {#user-settings}
 
@@ -69,7 +69,7 @@ settings 子菜单可用于控制路由器用户的密码复杂度要求。
 | **inactivity-policy**（*lockscreen* \| *logout* \| *none*；默认值：***none***） | 指定无活动时执行的操作：logout（用户将被注销）或 lockscreen（会话将被锁定，需要输入密码才能继续）。仅适用于 CLI 会话。 |
 | **inactivity-timeout**（*time*；默认值：***10min***） | 指定超时时间，超过后用户将被注销或会话将被锁定。最小超时为 1 分钟，最大超时为 24 小时。仅适用于 CLI 会话。 |
 | **name**（*string*；默认值：） | 用户名。必须以字母数字字符开头和结尾，但可以包含“\_”、“.”、“#”、“-”和“@”符号。但是，用户名中禁止使用“\*”符号。 |
-| **password**（*string*；默认值：） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用户密码。如果未指定，则留空（登录时按 <kbd>Enter</kbd>）。它符合 Unix 密码的标准特征，可包含字母、数字、“\*”和“\_”符号。 |
+| **password**（*string*；默认值：） *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用户密码。如果未指定，则留空（登录时按 <kbd>Enter</kbd>）。它符合 Unix 密码的标准特征，可包含字母、数字、“\*”和“\_”符号。 |
 | **last-logged-in**（*time and date*；默认值：**""**） | 只读字段。用户上次登录的时间和日期。 |
 
 ### Actions
@@ -149,7 +149,7 @@ admin full 0.0.0.0/0 2010-12-08 16:19:24
  此菜单允许导入用于 SSH 认证的私钥和公钥。
 
 :::warning
-默认情况下，如果已为用户添加 SSH 密钥，则不允许该用户通过密码使用 SSH 登录。详情请参阅 [SSH](/docs/management-tools/ssh) 页面。
+默认情况下，如果已为用户添加 SSH 密钥，则不允许该用户通过密码使用 SSH 登录。详情请参阅 [SSH](../management-tools/ssh.md) 页面。
 :::
 
 ### 公钥 {#public-keys}
@@ -216,5 +216,5 @@ admin full 0.0.0.0/0 2010-12-08 16:19:24
 | :-- | :-- |
 | **user** (*string*; Default: ) | 已分配该 SSH 密钥的系统用户 |
 | **key-owner** (*string*) | SSH 密钥所有者 |
-| **passphrase** *(string) [sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 密钥文件口令 |
+| **passphrase** *(string) [sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 密钥文件口令 |
 | **private-key-file** (*string*) | 路由器根目录中包含私钥的文件名 |

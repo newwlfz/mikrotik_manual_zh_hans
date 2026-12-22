@@ -5,10 +5,6 @@ tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/netinstall
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T09:10:41.076Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Netinstall 是一款用于在 MikroTik 设备上安装和重新安装 RouterOS 的工具。它可用于恢复无法访问的设备、执行全新安装，或在系统损坏或配置错误时重新安装 RouterOS。
@@ -19,9 +15,9 @@ Netinstall 是一款用于在 MikroTik 设备上安装和重新安装 RouterOS �
 
 选择与你的环境匹配的安装方式：
 
-- [**Windows Netinstall**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows) - 适用于 Windows 系统的图形界面。
-- [**Linux Netinstall**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux) - 适用于 Linux 系统的命令行工具。
-- [**Netinstall Package**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package) - 可直接在受支持的 MikroTik 设备上启用 Netinstall 功能的 RouterOS 软件包。
+- [Windows 版 Netinstall](./netinstall/netinstall-windows.md) - 适用于 Windows 系统的图形界面。
+- [Netinstall Linux 版](./netinstall/netinstall-linux.md) - 适用于 Linux 系统的命令行工具。
+- [Netinstall 安装包](./netinstall/netinstall-package.md) - 可直接在受支持的 MikroTik 设备上启用 Netinstall 功能的 RouterOS 软件包。
 
 可从 [MikroTik Downloads](https://mikrotik.com/download) 页面下载 Netinstall 工具和 RouterOS 软件包。
 
@@ -55,7 +51,7 @@ Etherboot 模式是 MikroTik 设备上的一种特殊启动状态，可用于通
 
 ## 其他参考资料 {#additional-references}
 
-- [RouterOS configuration management](/docs/getting-started/configuration-management)
-- [RouterOS packages](/docs/getting-started/installation-and-upgrade/packages)
-- [RouterBOOT configuration](/docs/getting-started/installation-and-upgrade/routerboot)
+- [配置管理](../configuration-management.md)
+- [软件包](./packages.md)
+- [RouterBOOT configuration](./routerboot.md)
 - [MikroTik downloads](https://mikrotik.com/download)

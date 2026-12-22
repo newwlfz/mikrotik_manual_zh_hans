@@ -2,10 +2,6 @@
 title: "dns"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dns
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T13:33:27.554Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ip/dns
 **类型：** 设置目录
 
-DNS 解析器和缓存的设置。路由器使用它们进行自身查询，并在启用 `allow-remote-requests=yes` 时响应客户端的 DNS 查询。该菜单的更改立即生效；此时到达的查询可能无响应，客户端将重新发送。缓存得以保留。概述和示例请参阅 [DNS](/docs/network-management/dns)。
+DNS 解析器和缓存的设置。路由器使用它们进行自身查询，并在启用 `allow-remote-requests=yes` 时响应客户端的 DNS 查询。该菜单的更改立即生效；此时到达的查询可能无响应，客户端将重新发送。缓存得以保留。概述和示例请参阅 [DNS](../../network-management/dns.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="servers" typ="multi { servers: address (flags=46v)

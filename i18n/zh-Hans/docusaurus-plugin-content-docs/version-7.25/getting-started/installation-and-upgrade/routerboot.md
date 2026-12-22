@@ -7,10 +7,6 @@ tags:
   - 'firmware-upgrade'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/routerboot
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:28:32.172Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 RouterBOOT 负责在 MikroTik 硬件设备（如接入点、路由器和其他型号）中启动 RouterOS。由于 MikroTik 在各地推出了许多新的硬件系列，因此无论在此处还是其他地方，只要使用 RouterBOARD 这一术语，它也同样适用于所有运行 RouterOS 的其他硬件系列。
@@ -23,7 +19,7 @@ RouterBOOT 负责在 MikroTik 硬件设备（如接入点、路由器和其他�
 /system/routerboard/settings/set force-backup-booter=yes
 ```
 
-也可按住 RESET 按钮为设备上电，以使用备用启动程序。只能升级主 RouterBOOT，因此如果升级失败，可使用备用启动程序启动设备，并降级主加载程序。升级操作请按照 [RouterBOARD#UpgradingRouterBOOT](/docs/hardware/routerboard) 中的单独说明进行。
+还可以在按住 RESET 按钮的同时开启设备，以使用备份引导程序。只能升级主 RouterBOOT，因此如果升级失败，可以使用备份引导程序启动设备并降级主加载器。升级说明请参阅 [RouterBOARD#UpgradingRouterBOOT](../../hardware/routerboard.md) 中的单独说明
 
 ### RouterBOARD 复位按钮 {#routerboard-reset-button}
 
@@ -43,7 +39,7 @@ RouterBOOT 复位按钮具有三种功能：
 
 ### Wireless Wire 套件的配置重置 {#configuration-reset-for-wireless-wire-kits}
 
-复位按钮的功能与其他设备相同，详细说明见 [/docs/Getting%20Started/routeros-configuration-reset](/docs/getting-started/configuration-management/routeros-configuration-reset)。
+复位按钮的功能与其他设备相同，详细说明见 [/docs/Getting%20Started/routeros-configuration-reset](../configuration-management/routeros-configuration-reset.md)。
 
 启动时按住按钮 5 秒（USR LED 开始闪烁）——重置为受密码保护的状态。
 
@@ -51,7 +47,7 @@ RouterBOOT 复位按钮具有三种功能：
 
 ### 配置 {#configuration}
 
-对于配备串口控制台连接器的 RouterBOARD 设备，可访问 RouterBOOT 加载程序配置菜单。所需线缆说明见 [串口控制台](/docs/management-tools/serial-console) 手册。RouterBOARD 串口配置为 **115200bit/s**、**8 数据位**、**1 停止位** 和 **无校验**。建议禁用硬件流控。
+对于配备串口控制台连接器的 RouterBOARD 设备，可以访问 RouterBOOT 加载器配置菜单。所需线缆在[串口控制台](../../management-tools/serial-console.md)手册中有所说明。RouterBOARD 的串口配置为 **115200bit/s**、**8 个数据位**、**1 个停止位**和**无校验**。建议禁用硬件流控制。
 
 此示例显示 RouterBOOT 7.4beta4 中可用的菜单：
 
@@ -103,7 +99,7 @@ your choice:
 | z | 额外内核参数 |  |
 | r | 重置引导程序配置 | 重置此菜单中的设置。**警告：不进行确认！** |
 | e | 格式化存储 | 删除 NAND 上的全部数据，包括 RouterOS 配置和许可证 |
-| w | 对 NAND 重新分区 | 有关更多信息，请参阅 [分区](/docs/system-information-and-utilities/partitions) 文档 |
+| w | 对 NAND 重新分区 | 有关更多信息，请参阅 [分区](../../system-information-and-utilities/partitions.md) 文档 |
 | y | 活动分区 | 选择一个活动分区，尝试从该分区加载 RouterOS |
 | g | 升级固件 | 允许通过网络或 XModem 协议升级 RouterBOOT 版本 |
 | i | 电路板信息 |  |

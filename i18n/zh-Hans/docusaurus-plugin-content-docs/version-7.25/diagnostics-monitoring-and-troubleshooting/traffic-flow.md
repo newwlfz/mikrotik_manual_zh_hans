@@ -1,5 +1,5 @@
 ---
-title: "流量统计"
+title: "流量流"
 description: "MikroTik Traffic-Flow 通过收集经过路由器的数据包统计信息来提供网络监控和计费，支持 NetFlow 版本 1、5、9 和 IPFIX，以便灵活进行流分析。它允许配置接口、缓存条目、超时时间、数据包采样以及用于传输流数据的目标主机。"
 tags:
   - 'traffic-flow'
@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/traffic-flow
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "流量统计"
-translated_at: "2026-12-16T04:34:40.398Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 MikroTik Traffic-Flow 是一个提供经过路由器的数据包统计信息的系统。除了网络监控和计费之外，系统管理员还可以识别网络中可能出现的各种问题。借助 Traffic-Flow，可以分析并优化整体网络性能。由于 Traffic-Flow 与 Cisco NetFlow 兼容，因此可与各种专为 Cisco NetFlow 设计的工具配合使用。
@@ -117,7 +117,7 @@ RouterOS **v7** 支持数据包采样。
 
 ## 备注 {#notes}
 
-查看[数据包流程图](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)可以看到，Traffic Flow 位于 input、forward 和 output 链栈的末端。这意味着 Traffic Flow 只统计到达这些链之一的流量。
+查看[数据包流程图](../firewall-and-quality-of-service/packet-flow-in-routeros.md)可以看到，Traffic Flow 位于 input、forward 和 output 链栈的末端。这意味着 Traffic Flow 只统计到达这些链之一的流量。
 
 例如，在交换机上设置镜像端口，将镜像端口连接到路由器，并设置 Traffic Flow 统计镜像数据包。遗憾的是，这种配置不会生效，因为镜像数据包在到达 input 链之前就会被丢弃。
 

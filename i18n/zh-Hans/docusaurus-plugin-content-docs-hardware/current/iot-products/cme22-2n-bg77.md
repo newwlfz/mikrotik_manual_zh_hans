@@ -3,6 +3,9 @@ title: "CME22-2n-BG77"
 slug: /cme22-2n-bg77
 source: https://manual.mikrotik.com/hardware/cme22-2n-bg77
 captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/cme22-2n-bg77-d526c6030e99db740f8481f8d47777e7.pdf" target="_blank" rel="noopener">PDF 文件</a>。

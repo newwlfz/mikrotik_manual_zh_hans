@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet/switch/l3hw-settings"
 title: "l3hw-settings"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/l3hw-settings
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T22:38:40.418Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -19,7 +15,7 @@ L3HW 设置菜单用于配置三层硬件卸载驱动的全局参数。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="autorestart" typ="bool" syscap="!switch-marvell">Automatically restarts L3HW in case of driver failure. If autorestart is not enabled, then `l3-hw-offloading` gets disabled, and the error code is displayed in the [monitor](/docs/cli-reference/interface/ethernet/switch/docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor). Autorestart does not work for system failures, such as OOM (Out Of Memory).</ArgTableRow>
-<ArgTableRow arg="fasttrack-hw" typ="bool" syscap="!prestera-ac3">Enables or disables FastTrack HW Offloading. Keep it enabled unless HW TCAM memory reservation is required, e.g., for dynamic switch ACL rules creation. Not all switch chips support FastTrack HW Offloading (see [`hw-supports-fasttrack`](/docs/cli-reference/interface/ethernet/switch/l3hw-settings#hw-supports-fasttrack)).</ArgTableRow>
+<ArgTableRow arg="fasttrack-hw" typ="bool" syscap="!prestera-ac3">Enables or disables FastTrack HW Offloading. Keep it enabled unless HW TCAM memory reservation is required, e.g., for dynamic switch ACL rules creation. Not all switch chips support FastTrack HW Offloading (see [`hw-supports-fasttrack`](./l3hw-settings.md#hw-supports-fasttrack)).</ArgTableRow>
 <ArgTableRow arg="ipv6-hw" typ="bool">IPv6 hardware offloading. Disabled by default. IPv6 routes occupy a lot of HW memory, enable this option only if IPv6 traffic is significant enough to benefit from hardware routing.</ArgTableRow>
 <ArgTableRow arg="icmp-reply-on-error" typ="bool">Since the hardware cannot send ICMP messages, the packet must be redirected to the CPU to send an ICMP reply in case of an error (e.g., "Time Exceeded", "Fragmentation required", etc.). Enabling helps with network diagnostics but may open potential vulnerabilities for DDoS attacks. Disabling silently drops the packets on the hardware level in case of an error.</ArgTableRow>
 </ArgTable>

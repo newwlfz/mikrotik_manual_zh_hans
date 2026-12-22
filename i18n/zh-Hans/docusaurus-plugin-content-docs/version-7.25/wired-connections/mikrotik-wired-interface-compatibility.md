@@ -7,22 +7,22 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wired-connections/mikrotik-wired-interface-compatibility
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "MikroTik 有线接口兼容性"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## MikroTik SFP/SFP+/SFP28/QSFP+/QSFP28/QSFP56-DD 兼容性 {#mikrotik-sfpsfpsfp28qsfpqsfp28qsfp56-dd-compatibility}
 
-本文介绍 MikroTik 设备与 SFP、SFP+、SFP28、QSFP+、QSFP28 和 QSFP56-DD 光模块的兼容性。文中提供详细的兼容性表格，可帮助了解哪些光模块适用于 MikroTik 设备。此外，还给出了一些使用 RouterOS CLI 设置不同数据传输速率的实用配置示例。有关属性的详细说明，请参阅 [Ethernet](/docs/wired-connections/ethernet) 用户手册。
+本文介绍 MikroTik 设备与 SFP、SFP+、SFP28、QSFP+、QSFP28 和 QSFP56-DD 光模块的兼容性。文中提供详细的兼容性表格，可帮助了解哪些光模块适用于 MikroTik 设备。此外，还给出了一些使用 RouterOS CLI 设置不同数据传输速率的实用配置示例。有关属性的详细说明，请参阅 [以太网](./ethernet.md) 用户手册。
 
 :::info
 MikroTik 设备和 SFP、SFP+、SFP28、QSFP+、QSFP28 及 QSFP56-DD 模块对其他厂商设备没有任何限制。
 
 虽然 MikroTik 无法保证与所有制造商的模块完全兼容，但只要其他厂商的模块和设备符合光模块多源协议（MSA），就应与 MikroTik 兼容。
 
-**警告：** RouterOS 默认将 SFP28 和 QSFP28 接口的 **FEC** 模式设为禁用。为确保与其他厂商设备成功建立链路，可能需要通过将其配置为 `fec74` 或 `fec91` 来启用 FEC 模式。详情请参阅 [Ethernet](/docs/wired-connections/ethernet) 用户手册。
+**警告：** RouterOS 默认将 SFP28 和 QSFP28 接口的 **FEC** 模式设为禁用。为确保与其他厂商设备成功建立链路，可能需要通过将其配置为 `fec74` 或 `fec91` 来启用 FEC 模式。详情请参阅 [以太网](./ethernet.md) 用户手册。
 :::
 
 ### 1G SFP
@@ -31,7 +31,7 @@ MikroTik 设备和 SFP、SFP+、SFP28、QSFP+、QSFP28 及 QSFP56-DD 模块对�
 
 |  |  |  |  |  |  |  |  |  |  |  |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| **Model** | **[S-RJ01](https://mikrotik.com/product/S-RJ01)** | **[S-85DLC05D](https://mikrotik.com/product/S-85DLC05D-180)** | **[S-31DLC20D](https://mikrotik.com/product/S-31DLC20D-181)** | **[S-3553LC20D](https://mikrotik.com/product/S-3553LC20D)** | **[S-55DLC80D](https://mikrotik.com/product/s_55dlc80d)** | **[S-4554LC80D](https://mikrotik.com/product/s_4554lc80d)** | **[SFP CWDM](https://i.mt.lv/cdn/product_files/splitter_modules_180841.pdf)** | **SFP [1m](https://mikrotik.com/product/SplusDA0001)/[3m](https://mikrotik.com/product/SplusDA0003) DAC** | **[S+AO0005](https://mikrotik.com/product/s_ao0005) AOC** | **SFP28 [1m](https://mikrotik.com/product/xs_da0001)/[3m](https://mikrotik.com/product/xs_da0003) DAC** |
+| **型号** | **[S-RJ01](https://mikrotik.com/product/S-RJ01)** | **[S-85DLC05D](https://mikrotik.com/product/S-85DLC05D-180)** | **[S-31DLC20D](https://mikrotik.com/product/S-31DLC20D-181)** | **[S-3553LC20D](https://mikrotik.com/product/S-3553LC20D)** | **[S-55DLC80D](https://mikrotik.com/product/s_55dlc80d)** | **[S-4554LC80D](https://mikrotik.com/product/s_4554lc80d)** | **[SFP CWDM](https://i.mt.lv/cdn/product_files/splitter_modules_180841.pdf)** | **SFP [1m](https://mikrotik.com/product/SplusDA0001)/[3m](https://mikrotik.com/product/SplusDA0003) DAC** | **[S+AO0005](https://mikrotik.com/product/s_ao0005) AOC** | **SFP28 [1m](https://mikrotik.com/product/xs_da0001)/[3m](https://mikrotik.com/product/xs_da0003) DAC** |
 | CCR1072-1G-8S+ | **+** | **+** | **+** | **+** | **+** | **+** | **+** | **+** | **+** | **+** |
 | CCR1036-12G-4S | **+** | **+** | **+** | **+** | **+** | **+** | **+** | **+** | **+** | **+** |
 | CCR1036-8G-2S+ | **+** | **+** | **+** | **+** | **+** | **+** | **+** | **+** | **+** | **+** |
@@ -104,7 +104,7 @@ MikroTik 设备和 SFP、SFP+、SFP28、QSFP+、QSFP28 及 QSFP56-DD 模块对�
 
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| **Model** | **[S+RJ10](https://mikrotik.com/product/s_rj10)** | **[S+85DLC03D](https://mikrotik.com/product/Splus85DLC03D)** | **[S+31DLC10D](https://mikrotik.com/product/s_31dlc10d)** | **[S+2332LC10D](https://mikrotik.com/product/Splus2332LC10D)** | **[SFP+ CWDM](https://i.mt.lv/cdn/product_files/splitter_modules_180841.pdf)** | **SFP+ [1m](https://mikrotik.com/product/SplusDA0001)/[3m](https://mikrotik.com/product/SplusDA0003) DAC** | **[S+AO0005](https://mikrotik.com/product/s_ao0005) AOC** | **[Q+BC0003-S+](https://mikrotik.com/product/q_bc0003_s)** | **[XQ+BC0003-XS+](https://mikrotik.com/product/xq_bc0003_xs_)** | **SFP28 [1m](https://mikrotik.com/product/xs_da0001)/[3m](https://mikrotik.com/product/xs_da0003) DAC** | **SFP28 [XS+31LC10D](https://mikrotik.com/product/xs_31lc10d)** | **SFP28 [XS+2733LC15D](https://mikrotik.com/product/xs_2733lc15d)** | **SFP28 [XS+85LC01D](https://mikrotik.com/product/xs_85lc01d)** |
+| **型号** | **[S+RJ10](https://mikrotik.com/product/s_rj10)** | **[S+85DLC03D](https://mikrotik.com/product/Splus85DLC03D)** | **[S+31DLC10D](https://mikrotik.com/product/s_31dlc10d)** | **[S+2332LC10D](https://mikrotik.com/product/Splus2332LC10D)** | **[SFP+ CWDM](https://i.mt.lv/cdn/product_files/splitter_modules_180841.pdf)** | **SFP+ [1m](https://mikrotik.com/product/SplusDA0001)/[3m](https://mikrotik.com/product/SplusDA0003) DAC** | **[S+AO0005](https://mikrotik.com/product/s_ao0005) AOC** | **[Q+BC0003-S+](https://mikrotik.com/product/q_bc0003_s)** | **[XQ+BC0003-XS+](https://mikrotik.com/product/xq_bc0003_xs_)** | **SFP28 [1m](https://mikrotik.com/product/xs_da0001)/[3m](https://mikrotik.com/product/xs_da0003) DAC** | **SFP28 [XS+31LC10D](https://mikrotik.com/product/xs_31lc10d)** | **SFP28 [XS+2733LC15D](https://mikrotik.com/product/xs_2733lc15d)** | **SFP28 [XS+85LC01D](https://mikrotik.com/product/xs_85lc01d)** |
 | CCR1072-1G-8S+ | **+** | **+** | **+** | **+** | **+** | **+** | **+** | **+ 5** | **+ 5** | **+** | **+** | **+** | **+** |
 | CCR1036-12G-4S | **-** | **+** | **+** | **+** | **+** | **+** | **+** | **-** | **-** | **+** | **+** | **+** | **+** |
 | CCR1036-8G-2S+ | **+** | **+** | **+** | **+** | **+** | **+** | **+** | **+ 5** | **+ 5** | **+** | **+** | **+** | **+** |
@@ -174,7 +174,7 @@ MikroTik 设备和 SFP、SFP+、SFP28、QSFP+、QSFP28 及 QSFP56-DD 模块对�
 
 |  |  |  |  |
 | :-- | :-- | :-- | :-- |
-| **Model** | **QSFP+ [Q+DA0001](https://mikrotik.com/product/q_da0001)** | **[Q+85MP01D](https://mikrotik.com/product/q_85mp01d)** | **[Q+BC0003-S+](https://mikrotik.com/product/q_bc0003_s)** |
+| **型号** | **QSFP+ [Q+DA0001](https://mikrotik.com/product/q_da0001)** | **[Q+85MP01D](https://mikrotik.com/product/q_85mp01d)** | **[Q+BC0003-S+](https://mikrotik.com/product/q_bc0003_s)** |
 | CRS326-4C+20G+2Q+ | **+** | **+** | **+** |
 | CRS326-24S+2Q+ | **+** | **+** | **+** |
 | CRS354-48G/P-4S+2Q+ | **+** | **+** | **+** |
@@ -194,7 +194,7 @@ MikroTik 设备和 SFP、SFP+、SFP28、QSFP+、QSFP28 及 QSFP56-DD 模块对�
 
 |  |  |  |  |  |  |  |  |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| **Model** | **[XQ+31LC10D](https://mikrotik.com/product/xq_31lc10d)** | **[XQ+31LC02D](https://mikrotik.com/product/xq_31lc02d)** | **[XQ+85MP01D](https://mikrotik.com/product/xq_85mp01d)** | **[XQ+DA0001](https://mikrotik.com/product/xq_da0001)** | **[XQ+DA0003](https://mikrotik.com/product/xq_da0003)** | **[XQ+BC0003-XS+](https://mikrotik.com/product/xq_bc0003_xs_)** | **[XQ+CM0000-XS+](https://mikrotik.com/product/xq_cm0000_xs_)** |
+| **型号** | **[XQ+31LC10D](https://mikrotik.com/product/xq_31lc10d)** | **[XQ+31LC02D](https://mikrotik.com/product/xq_31lc02d)** | **[XQ+85MP01D](https://mikrotik.com/product/xq_85mp01d)** | **[XQ+DA0001](https://mikrotik.com/product/xq_da0001)** | **[XQ+DA0003](https://mikrotik.com/product/xq_da0003)** | **[XQ+BC0003-XS+](https://mikrotik.com/product/xq_bc0003_xs_)** | **[XQ+CM0000-XS+](https://mikrotik.com/product/xq_cm0000_xs_)** |
 | CRS326-4C+20G+2Q+ | **-** | **-** | **+** | **+** | **+** | **+** | **+** |
 | CRS326-24S+2Q+ | **-** | **-** | **+** | **+** | **+** | **+** | **+** |
 | CRS354-48G/P-4S+2Q+ | **-** | **-** | **+** | **+** | **+** | **+** | **+** |
@@ -214,7 +214,7 @@ MikroTik 设备和 SFP、SFP+、SFP28、QSFP+、QSFP28 及 QSFP56-DD 模块对�
 
 |  |  |  |  |
 | :-- | :-- | :-- | :-- |
-| **Model** | **[DDQ+DA0001](https://mikrotik.com/product/ddq_da0001)** | **[DDQ+DA0003](https://mikrotik.com/product/ddq_da0003)** | **[DDQ+85MP01D](https://mikrotik.com/product/ddq_85mp01d)** |
+| **型号** | **[DDQ+DA0001](https://mikrotik.com/product/ddq_da0001)** | **[DDQ+DA0003](https://mikrotik.com/product/ddq_da0003)** | **[DDQ+85MP01D](https://mikrotik.com/product/ddq_85mp01d)** |
 | CRS812-8DS-2DQ-2DDQ | **+** | **+** | **+** |
 | CRS804-4DDQ | **+** | **+** | **+** |
 
@@ -249,7 +249,7 @@ Notes:
 
 |  |  |  |  |
 | :-- | :-- | :-- | :-- |
-| **Model** | **1000** | **100** | **10** |
+| **型号** | **1000** | **100** | **10** |
 | RB5009 | **+** | **+** | **+** |
 | RB4011 | **+** | **+** | **+** |
 | RB3011 | **+** | **+** | **+** |
@@ -303,7 +303,7 @@ Notes
 
 ### S+RJ10
 
-仅在启用自动协商的 10G SFP+ 端口上使用这些模块。不支持强制链路速率和可配置的链路速率通告。它们会协商到正确的双工模式和尽可能最高的速率。有关 S+RJ10 模块的正确安装方法和推荐使用场景，请参阅 [S+RJ10 通用指南](/docs/hardware/s-plus-rj10-general-guidance)。
+仅在启用自动协商的 10G SFP+ 端口上使用这些模块。不支持强制链路速率和可配置的链路速率通告。它们会协商到正确的双工模式和尽可能最高的速率。有关 S+RJ10 模块的正确安装方法和推荐使用场景，请参阅 [S+RJ10 通用指南](../hardware/s-plus-rj10-general-guidance.md)。
 
 | 速率 | 线缆类型 | S+RJ10 至以太网端口 |
 | :-- | :-- | :-- |
@@ -327,7 +327,7 @@ S+RJ10 的最新修订版在序列号末尾带有“/r2”。该版本包含以�
 - 上报实际链路速率。
 - DDM 监控（供电电压、模块温度）。
 
-| Link Speed | Max MTU |
+| 链路速率 | 最大 MTU |
 | :-- | --: |
 | 10Gbps | 10218 |
 | 5Gbps | 10218 |

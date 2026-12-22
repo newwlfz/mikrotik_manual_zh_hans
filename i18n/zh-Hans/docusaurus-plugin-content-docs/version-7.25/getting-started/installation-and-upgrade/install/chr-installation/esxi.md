@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/install/chr-installation/esxi
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "CHR：VMWare ESXi 安装"
-translated_at: "2026-12-17T02:43:09.417Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 支持的网络与磁盘接口 {#supported-network-and-disk-interfaces}
@@ -36,7 +36,7 @@ translation_source: "llm"
 
 **ESXi 文档：**
 
-https://kb.vmware.com/kb/1004099
+- https://kb.vmware.com/kb/1004099
 
 ### 在 VMware ESXi 上运行 {#running-on-vmware-esxi}
 

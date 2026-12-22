@@ -7,14 +7,14 @@ tags:
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/quality-of-service
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T13:09:23.493Z"
+sidebar_label: "服务质量"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "服务质量"
+translation_source: "memory"
 ---
 
-本文档介绍配备 **[Marvell Prestera 交换芯片](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)** 的设备在 RouterOS 中的 **服务质量 (QoS)** 实现。
+本文档介绍 RouterOS 中适用于配备 **[Marvell Prestera 交换芯片](./marvell-prestera-switch-chip-features.md)** 的设备的 **服务质量（QoS）** 实现。
 
 QoS 是网络交换机中的一组功能，使网络管理员能够为流量设置优先级并分配网络资源，以确保关键数据以低延迟顺畅传输。
 
@@ -64,7 +64,7 @@ RouterOS v7.23 在服务质量（QoS）卸载方面引入了重大变更。这�
 
 ## 新一代 Marvell Prestera 交换芯片中的 QoS 增强 {#qos-enhancements-in-new-generation-marvell-prestera-switch-chips}
 
-配备新一代 Marvell Prestera 交换芯片的 MikroTik 设备（例如运行 [switch-marvell package](/docs/getting-started/installation-and-upgrade/packages#extra-packages) 的 CRS8xx 系列）提供了新的 QoS 实施方式。以往型号需要在 Tx 队列的保证缓冲与共享缓冲之间权衡取舍。提高共享缓冲占比后，设备可吸收更大的流量突发，但单个拥塞端口可能占用全部共享缓冲，从而限制其他端口的 QoS 能力。新一代交换芯片通过引入 **Dynamic Buffers** 兼顾两方面优势。交换芯片会根据当前拥塞程度动态调整端口和队列缓冲限制。设备内无拥塞时，单个端口可吸收大流量突发，避免数据包丢失。当多个端口的 Tx 队列增大时，设备会降低每端口和每队列限制，确保共享资源得到公平使用，同时保证未拥塞队列有足够缓冲以继续转发流量。整个过程自动完成，用户无需任何配置。
+配备新一代 Marvell Prestera 交换芯片（例如运行 [switch-marvell package](../getting-started/installation-and-upgrade/packages.md#extra-packages) 的 CRS8xx 系列）的 MikroTik 设备，在 QoS 实施方面提供了新方法。此前的型号需要在保证型 Tx 队列缓冲区与共享 Tx 队列缓冲区之间进行权衡。通过提高共享缓冲区百分比，设备可以吸收更大的流量突发，但同时，一个拥塞端口可能占用所有共享缓冲区，从而限制其他端口的 QoS 能力。使用新一代交换芯片可通过引入 **Dynamic Buffers**（动态缓冲区）兼顾两者优势。交换芯片会根据当前拥塞程度动态调整端口和队列缓冲区限制。如果设备内部没有拥塞，单个端口可以吸收大量突发流量，从而防止丢包。当多个端口的 Tx 队列大小增加时，设备会降低每端口和每队列限制，确保共享资源的公平使用，同时保证非拥塞队列有足够的缓冲区继续转发流量。整个过程自动完成，用户无需进行任何配置。
 
 新一代 Marvell Prestera 交换芯片的另一项改进，是消除了用于存储控制数据的入队数据包描述符短缺问题。上一代设备提供了 Packet Cap 和 Use 统计信息。当设备收到突发的小数据包时，即使有足够的队列缓冲区来存储有效载荷，也可能因为触及 Packet Cap 而开始尾部丢弃数据包。新一代设备确保始终有足够的内存来存储控制数据，使 Dynamic Buffer 大小成为唯一的限制因素。因此，新一代设备中没有 Packet Cap/Use 统计信息。
 
@@ -105,10 +105,10 @@ RouterOS v7.23 在服务质量（QoS）卸载方面引入了重大变更。这�
 
 本示例演示如何在标准 Best Effort 类之上为 VoIP（IP 电话）配置单个 QoS 级别。该配置使用 CRS326-24G-2S+ 设备，设置如下：
 
-- 所有端口均已桥接，并使用 **[vlan-filtering](/docs/bridging-and-switching/quality-of-service#bridge-vlan-filtering)**；
-- sfp-sfpplus1 作为 VLAN trunk，连接至另一台交换机；
-- ether1 至 ether9 为 IP 电话专用端口；
-- ether10 至 ether24 为用于主机连接的标准端口。
+- 所有端口均已桥接，并使用 **[vlan-filtering](./quality-of-service.md#bridge-vlan-filtering)**；
+- sfp-sfpplus1 作为 VLAN Trunk 端口，连接至另一台交换机；
+- ether1 至 ether9 是用于 IP 电话的专用端口；
+- ether10 至 ether24 是用于主机连接的标准端口。
 
 首先，定义一个 QoS 配置文件。该配置文件指定在出方向转发数据包时将应用的 DSCP 和 PCP 值：
 
@@ -261,7 +261,7 @@ set [find] fast-leave=yes
 
 RoCE 支持通过以太网对远程存储系统进行直接内存访问，而无需主机 CPU 参与。这显著降低了延迟和 CPU 开销，使 RoCE 非常适合高性能计算和数据中心环境。RoCE 还支持融合网络，其中各种服务（例如数据存储、网络和多媒体）运行在单一以太网基础设施上，从而简化网络管理，并降低维护独立网络的成本和复杂性。
 
-RoCE 通过使用 **ECN** 和 **PFC** 机制来实现这一点。这些功能有助于防止网络拥塞和数据包丢失，确保可靠、无损的通信。兼容交换机请参阅[设备功能表](/docs/bridging-and-switching/quality-of-service#qos-device-support)。虽然交换机可以支持 RoCE 环境，但终端主机也必须兼容 RoCE 协议，并配备支持 RDMA 的网络接口卡（NIC）。
+RoCE 通过使用 **ECN** 和 **PFC** 机制来实现这一点。这些功能有助于防止网络拥塞和数据包丢失，确保可靠、无损的通信。兼容交换机请参阅[设备功能表](./quality-of-service.md#qos-device-support)。虽然交换机可以支持 RoCE 环境，但终端主机也必须兼容 RoCE 协议，并配备支持 RDMA 的网络接口卡（NIC）。
 
 RoCE 有两个主要版本。RoCEv1 作为以太网链路层协议运行，使用 Ethertype 0x8915。RoCEv2 在标准 IP 网络上运行，使用 UDP 目标端口号 4791。IP 头中的 ECN 位会被标记，以表示网络拥塞，并使用拥塞通知数据包（CNP）向发送方确认拥塞。对于流量优先级，RoCEv2 流量使用 DSCP 26，而 CNP 使用 DSCP 48。
 
@@ -405,11 +405,11 @@ add new-qos-profile=voip port=ether1,ether2 src-mac-address=04:05:06:00:00:00/FF
 
 ### 硬件队列 {#hardware-queues}
 
-每个交换机端口包含 8 个硬件发送（Tx）队列（queue0 至 queue7）。每个队列对应于由 [QoS profile](/docs/cli-reference/interface/ethernet/switch/qos/profile) 定义的流量类别（tc0 至 tc7）。数据包进入交换机后，将获得 QoS profile 分配结果，以确定流量类别，并选择合适的出口队列进行发送。
+每个交换机端口包含 8 个硬件发送（Tx）队列（queue0 至 queue7）。每个队列对应于由 [QoS profile](../cli-reference/interface/ethernet/switch/qos/profile.md) 定义的流量类别（tc0 至 tc7）。数据包进入交换机后，将获得 QoS profile 分配结果，以确定流量类别，并选择合适的出口队列进行发送。
 
-硬件队列的大小不固定，可通过 [Transmission Manager](/docs/cli-reference/interface/ethernet/switch/qos/tx-manager) 进行配置。此外，多个端口和队列可通过 *Shared Buffers* 机制相互共享资源。例如，一台配备 25 个端口的设备，其缓冲内存总共可缓存 1200 个数据包。如果平均分配资源，则每个端口获得 48 个独占缓冲单元，每个队列最多可缓存 6 个数据包（48 除以 8），通常不足以吸收哪怕短暂的流量突发。但是，如果将 50% 的缓冲单元分配用于共享，则每个端口保留 24 个独占缓冲单元（每个队列 3 个），同时单个队列最多可增长至 603 个缓冲单元（3 个独占缓冲单元加 600 个共享缓冲单元）。
+硬件队列的大小不固定，可通过 [Transmission Manager](../cli-reference/interface/ethernet/switch/qos/tx-manager.md) 进行配置。此外，多个端口和队列可通过 *Shared Buffers* 机制相互共享资源。例如，一台配备 25 个端口的设备，其缓冲内存总共可缓存 1200 个数据包。如果平均分配资源，则每个端口获得 48 个独占缓冲单元，每个队列最多可缓存 6 个数据包（48 除以 8），通常不足以吸收哪怕短暂的流量突发。但是，如果将 50% 的缓冲单元分配用于共享，则每个端口保留 24 个独占缓冲单元（每个队列 3 个），同时单个队列最多可增长至 603 个缓冲单元（3 个独占缓冲单元加 600 个共享缓冲单元）。
 
-RouterOS 支持为每个队列单独启用或禁用共享池。此功能可防止低优先级流量耗尽全部可用硬件内存。此外，端口缓冲限制可防止单个低速端口占用整个共享池。详情请参阅 [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings) 和 [Transmission Manager](/docs/cli-reference/interface/ethernet/switch/qos/tx-manager)。
+RouterOS 支持为每个队列单独启用或禁用共享池。此功能可防止低优先级流量耗尽全部可用硬件内存。此外，端口缓冲限制可防止单个低速端口占用整个共享池。详情请参阅 [QoS Settings](../cli-reference/interface/ethernet/switch/qos/settings.md) 和 [Transmission Manager](../cli-reference/interface/ethernet/switch/qos/tx-manager.md)。
 
 :::info
 默认的 best-effort 流量类别（PCP=0, DSCP=0）为流量类别 1，而优先级最低的流量（PCP=1）使用流量类别 0。
@@ -540,7 +540,7 @@ set [find where traffic-class=2] weight=2 schedule=low-priority-group use-shared
 
 部分交换芯片型号支持对 IP 数据包进行硬件级 ECN 标记，符合 RFC 3168。该机制的工作方式与 WRED 类似，但在发生拥塞时不会丢弃数据包，而是在 ECN 字段中将其标记为 CE（Congestion Experienced，二进制 11）。只有支持 ECN 的 IP 数据包才能收到该标记，即 ECN 字段值为 ECT(1) 或 ECT(0)（二进制 01 或 10）的数据包。不支持 ECN 的传输数据包（ECN=00）永远不会被标记。如果数据包已带有 CE 标记（ECN=11），则无论设备是否发生拥塞，都会保留该标识。
 
-通过在所需的 [Tx Manager Queue](/docs/cli-reference/interface/ethernet/switch/qos/tx-manager) 上设置 **ecn=yes** 来启用 ECN 标记。
+要启用 ECN 标记，请在所需的 [Tx Manager Queue](../cli-reference/interface/ethernet/switch/qos/tx-manager.md) 上设置 **ecn=yes**。
 
 :::danger
 ECN 标记机制要求相应的 Tx 队列使用共享缓冲区（**use-shared-buffers=yes**）。

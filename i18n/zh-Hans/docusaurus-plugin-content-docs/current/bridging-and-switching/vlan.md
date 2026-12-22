@@ -9,10 +9,6 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/vlan
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 **Standards:** IEEE 802.1Q, IEEE 802.1ad

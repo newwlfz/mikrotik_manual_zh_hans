@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation/aws
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CHR：AWS 安装"
-translated_at: "2026-12-13T08:43:16.703Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 Amazon Web Services（AWS）并未在 Marketplace 中直接提供 MikroTik CHR。要在 AWS 上部署 CHR，请将 raw 磁盘镜像导入为 Amazon Machine Image（AMI），然后从中启动 EC2 实例。
@@ -102,7 +102,7 @@ aws ec2 register-image \
 6. 启动实例。
 
 :::warning
-确保安全组仅允许来自管理 IP 的 SSH（端口 22）和 WinBox（端口 8291）访问。首次登录后立即加固路由器；请参阅[保护路由器安全](/docs/getting-started/securing-your-router)。
+确保安全组仅允许来自管理 IP 的 SSH（端口 22）和 WinBox（端口 8291）访问。首次登录后立即加固路由器；请参阅[保护路由器安全](../../../securing-your-router.md)。
 :::
 
 ## 步骤 7：连接到 CHR {#step-7-connect-to-chr}
@@ -114,7 +114,7 @@ aws ec2 register-image \
    ```
 
 2. 首次登录时，查看软件许可证并设置强密码。
-3. 继续配置。生产环境设置指南请参阅[首次配置](/docs/getting-started/first-time-configuration)。
+3. 继续配置。生产环境设置指南请参阅[首次配置](../../../first-time-configuration.md)。
 
 :::tip
 默认情况下，AWS 不会分配公有 IP。请确保实例已关联公有 IP 或 Elastic IP，并且安全组允许 SSH 入站。

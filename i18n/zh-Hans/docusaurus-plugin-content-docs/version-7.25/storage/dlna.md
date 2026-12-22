@@ -7,16 +7,16 @@ tags:
   - 'upnp'
 source: https://manual.mikrotik.com/docs/7.25/storage/dlna
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:43:47.904Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "DLNA 媒体服务器"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 DLNA（Digital Living Network Alliance）是一组网络协议，设备通过它共享视频、照片和音乐等数字媒体。DLNA 基于 UPnP（Universal Plug and Play），后者为设备提供发现和控制能力：设备通过 SSDP（Simple Service Discovery Protocol）相互发现，通过 SOAP（Simple Object Access Protocol）交换控制消息，并用 XML 描述自身及其服务。
 
-RouterOS 媒体服务器将磁盘上某个文件夹中的媒体文件共享给电视、手机和 VLC 等播放器应用，该磁盘可以是 USB 磁盘、其他磁盘或 [tmpfs](/docs/storage/tmpfs) 文件夹。每个服务器运行在一个接口上。该接口上的播放器通过服务器名称找到服务器，并播放路由器中的文件。路由器按文件原样提供文件，不进行转换，因此播放器必须支持相应文件格式。
+RouterOS 媒体服务器将磁盘上某个文件夹中的媒体文件共享给电视、手机和 VLC 等播放器应用，该磁盘可以是 USB 磁盘、其他磁盘或 [tmpfs](./tmpfs.md) 文件夹。每个服务器运行在一个接口上。该接口上的播放器通过服务器名称找到服务器，并播放路由器中的文件。路由器按文件原样提供文件，不进行转换，因此播放器必须支持相应文件格式。
 
 :::info
 媒体服务器在 SMIPS 设备上不可用；SMIPS 设备是基于 MIPS 的小型设备，其在 `/system/resource/print` 中的 `architecture-name` 为 `smips`。
@@ -54,7 +54,7 @@ LAN 中的播放器会将服务器列为 `Office media`。作为网桥端口的 
 
 默认情况下，接口上的每台设备都可以使用服务器。要将服务器限制为单台设备，请设置以下任一项：
 
-- `allowed-ip` - 设备的 IP 地址。只接受一个地址；不接受子网。请为设备分配静态 DHCP 租约，以确保其地址不变（请参阅 [Leases](/docs/network-management/dhcp/server#leases)）。
+- `allowed-ip` - 设备的 IP 地址。只接受一个地址；不接受子网。请为设备分配静态 DHCP 租约，以确保其地址不变（请参阅 [Leases](../network-management/dhcp/server.md#leases)）。
 - `allowed-hostname` - 设备在本路由器 DHCP Server 上的 DHCP 租约的主机名。名称必须完全匹配，包括大小写。
 
 服务器只接受二者之一：同时设置两者会失败，并提示 `failure: can't set both allowed IP and allowed hostname`。服务器会拒绝其他设备，因此这些设备看不到它的文件。
@@ -85,7 +85,7 @@ Columns: INTERFACE, FRIENDLY-NAME, PATH, ALLOWED-IP, ALLOWED-HOSTNAME, STATUS
 如果设备在 DHCP 请求中不发送主机名，则其 `HOST-NAME` 为空，无法匹配 `allowed-hostname`。请改用 `allowed-ip` 和静态租约来限制此类设备。
 
 :::note
-`allowed-ip` 和 `allowed-hostname` 并不是访问控制手段。它们只检查请求的源地址或设备在 DHCP 中发送的主机名。服务器不要求输入密码，且文件通过明文 HTTP 传输，因此网络中的任何设备都可以冒用另一台设备的地址或主机名。若要阻止某些设备访问文件，请将这些文件放到具有独立服务器的单独网络中，或通过 [SMB](/docs/storage/smb) 共享这些文件，并配置用户和密码。
+`allowed-ip` 和 `allowed-hostname` 并不是访问控制手段。它们只检查请求的源地址或设备在 DHCP 中发送的主机名。服务器不要求输入密码，且文件通过明文 HTTP 传输，因此网络中的任何设备都可以冒用另一台设备的地址或主机名。若要阻止某些设备访问文件，请将这些文件放到具有独立服务器的单独网络中，或通过 [SMB](./smb.md) 共享这些文件，并配置用户和密码。
 :::
 
 ## 自动为磁盘创建的服务器 {#servers-created-for-disks-automatically}
@@ -93,7 +93,7 @@ Columns: INTERFACE, FRIENDLY-NAME, PATH, ALLOWED-IP, ALLOWED-HOSTNAME, STATUS
 RouterOS 还会自行添加媒体服务器：
 
 - 对于 `/disk` 中 `media-sharing=yes` 的磁盘。
-- 当 `/disk/settings` 中 `auto-media-sharing=yes` 时，针对每个新磁盘和 [tmpfs](/docs/storage/tmpfs#check-what-the-folder-shares) 文件夹。例如，hAP ax² 的默认配置会设置 `auto-media-sharing=yes` 和 `auto-media-interface=bridge`。
+- 当 `/disk/settings` 中 `auto-media-sharing=yes` 时，针对每个新磁盘和 [tmpfs](./tmpfs.md#check-what-the-folder-shares) 文件夹。例如，hAP ax² 的默认配置会设置 `auto-media-sharing=yes` 和 `auto-media-interface=bridge`。
 
 此类服务器是来自 `media-interface`（或 `auto-media-interface`）的接口上的动态条目（标志 `D`），以路由器身份和磁盘插槽命名，例如 `MikroTik usb1 media`。其 `allowed-ip` 为 `0.0.0.0`，因此该接口上的每台设备都能读取磁盘的媒体文件。动态服务器无法编辑或删除。若要限制它，请停止该磁盘的媒体共享，并添加静态服务器。
 
@@ -109,7 +109,7 @@ RouterOS 还会自行添加媒体服务器：
 /disk/settings/set auto-media-sharing=no
 ```
 
-相同的设置还会通过 SMB 将磁盘共享给 `guest` 用户，且无需密码（请参阅 [Tmpfs](/docs/storage/tmpfs#check-what-the-folder-shares)）。要停止单个磁盘以及稍后添加的磁盘的这种共享：
+相同的设置还会通过 SMB 将磁盘共享给 `guest` 用户，且无需密码（请参阅 [Tmpfs](./tmpfs.md#check-what-the-folder-shares)）。要停止单个磁盘以及稍后添加的磁盘的这种共享：
 
 ```ros
 /disk/set usb1 smb-sharing=no
@@ -158,4 +158,4 @@ RouterOS 还会自行添加媒体服务器：
 
 服务器处理到达其接口的请求，也包括来自其他子网、且流量经该接口路由到路由器的设备的请求。监听器接受所有接口上的连接，但若请求经由其他接口到达服务器，则无论使用哪个路由器地址，都会返回 HTTP 404 错误。防火墙负责阻止 WAN 流量：默认防火墙会丢弃来自 WAN 的输入。
 
-有关所有参数的说明，请参阅 [`/ip/media`](/docs/cli-reference/ip/media) 和 [`/ip/media/settings`](/docs/cli-reference/ip/media/settings) 的 CLI 参考。
+有关所有参数的说明，请参阅 [`/ip/media`](../cli-reference/ip/media.md) 和 [`/ip/media/settings`](../cli-reference/ip/media/settings.md) 的 CLI 参考。

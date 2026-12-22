@@ -6,10 +6,6 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/torch
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T06:42:12.400Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 MikroTik Torch 是一款实时流量监控工具，用于观察流经特定接口的流量。它是实时排查故障和分析网络负载的必备实用工具。

@@ -2,10 +2,6 @@
 title: "network"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dhcp-server/network
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T13:04:27.579Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ip/dhcp-server/network
 **类型：** 目录
 
-发送给 DHCP Client 的设置。服务器向客户端发送包含客户端地址的网络条目的设置。详情请参阅 [DHCP Server](/docs/network-management/dhcp/server)。
+发送给 DHCP Client 的设置。服务器向客户端发送包含客户端地址的网络条目的设置。详情请参阅 [DHCP Server](../../../network-management/dhcp/server.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The network was created dynamically.</ArgTableRow>

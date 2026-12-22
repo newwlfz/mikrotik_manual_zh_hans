@@ -2,9 +2,9 @@
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/pimsm/neighbor
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T01:53:18.099Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -22,12 +22,12 @@ neighbor 菜单显示所有检测到的、正在运行 PIM 的邻居及其状态
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="instance" typ="enum">Name of the PIM instance this neighbor is detected on.</ArgTableRow>
-<ArgTableRow arg="address" typ="address (flags=46i)">Shows the neighbor's IP address and local interface the neighbor is detected on.</ArgTableRow>
-<ArgTableRow arg="priority" typ="num">Indicates the neighbor's priority value.</ArgTableRow>
-<ArgTableRow arg="timeout" typ="time">Shows the remaining time after the neighbor is removed from the list if no new Hello message is received. The hold time equals neighbor's `hello-period * 3.5`.</ArgTableRow>
-<ArgTableRow arg="designated-router" typ="bool">Shows whether the neighbor is elected as Designated Router (DR).</ArgTableRow>
-<ArgTableRow arg="propagation-delay" typ="time">Indicates the neighbor's value of the propagation delay in the LAN Prune Delay option in the Hello message.</ArgTableRow>
-<ArgTableRow arg="override-interval" typ="time">Indicates the neighbor's value of the override interval in the LAN Prune Delay option in the Hello message.</ArgTableRow>
-<ArgTableRow arg="join-tracking" typ="bool">Indicates the neighbor's value of a Tracking (T) bit in the LAN Prune Delay option in the Hello message.</ArgTableRow>
+<ArgTableRow arg="instance" typ="enum">此邻居所在 PIM 实例的名称。</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46i)">显示邻居的 IP 地址以及检测到该邻居的本地接口。</ArgTableRow>
+<ArgTableRow arg="priority" typ="num">指示邻居的优先级值。</ArgTableRow>
+<ArgTableRow arg="timeout" typ="time">显示在未收到新的 Hello 消息时，邻居从列表中移除前的剩余时间。保持时间等于邻居的 `hello-period * 3.5`。</ArgTableRow>
+<ArgTableRow arg="designated-router" typ="bool">显示邻居是否被选举为指定路由器（DR）。</ArgTableRow>
+<ArgTableRow arg="propagation-delay" typ="time">表示邻居在 Hello 消息中 LAN Prune Delay 选项内的传播延迟值。</ArgTableRow>
+<ArgTableRow arg="override-interval" typ="time">表示邻居在 Hello 消息中 LAN Prune Delay 选项内的覆盖间隔值。</ArgTableRow>
+<ArgTableRow arg="join-tracking" typ="bool">表示邻居在 Hello 消息中 LAN Prune Delay 选项内的 Tracking（T）位值。</ArgTableRow>
 </ArgTable>

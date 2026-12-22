@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/cloud/back-to-home-file"
 title: "back-to-home-file"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/cloud/back-to-home-file
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T07:17:48.443Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 **系统能力：** cloud-vpn
 **类型：** 目录
 
-通过 File Share 共享的目录和文件。每个共享都会在 `<serial>.routingthecloud.net` 下获得一个秘密链接，并且只要至少存在一个共享，该服务就会运行。示例请参阅 [File Share](/docs/network-management/cloud/file-share)。服务状态位于 [`settings`](/docs/cli-reference/ip/cloud/back-to-home-file/settings)。
+通过 File Share 共享的目录和文件。每个共享都会在 `<serial>.routingthecloud.net` 下获得一个秘密链接，并且只要至少存在一个共享，该服务就会运行。示例请参阅 [文件共享](../../../network-management/cloud/file-share.md)。服务状态位于 [`settings`](./back-to-home-file/settings.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The share is disabled, and its link returns HTTP 404.</ArgTableRow>

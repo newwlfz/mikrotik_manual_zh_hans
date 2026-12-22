@@ -10,11 +10,11 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals
 captured_at: '2026-12-12T06:36:03.410Z'
 pagination_prev: null
-translated_at: "2026-12-21T12:19:30.957Z"
+sidebar_label: "网络基础"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "网络基础"
+translation_source: "memory"
 ---
 
 计算机网络由许多不同的组件和协议协同工作而成。为了理解节点到节点通信是如何发生的，我们先来了解 **OSI 模型** 和 **TCP/IP 模型**。这两种模型都有助于直观展示节点之间的通信是如何进行的。

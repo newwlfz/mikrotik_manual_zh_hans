@@ -7,17 +7,13 @@ tags:
   - 'link-modes'
 source: https://manual.mikrotik.com/docs/7.24/wired-connections/ethernet
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T04:36:41.178Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "以太网"
 ---
 
 MikroTik RouterOS 支持多种类型的以太网接口，涵盖铜双绞线上的 10Mbps 至 10Gbps 以太网、1Gbps、10Gbps、25Gbps 的 SFP/SFP+/SFP28 接口，以及 40Gbps、100Gbps、200Gbps、400Gbps 的 QSFP+/QSFP28/QSFP56/QSFP56-DD 接口。某些 RouterBoard 设备配备 combo 接口，该接口同时包含两种接口类型（例如双绞线以太网和 SFP/SFP+ 接口），允许选择最合适的选项或创建物理链路故障切换。通过 RouterOS，可以控制链路速率、自动协商、双工模式等各种以太网相关属性，监控收发器诊断信息，并查看大量以太网相关统计信息。
 
 :::info
-有关 MikroTik SFP 和 QSFP 类型接口及其兼容性的更多信息，请参阅[有线接口兼容性](/docs/wired-connections/mikrotik-wired-interface-compatibility)页面。
+有关 MikroTik SFP 和 QSFP 类型接口及其兼容性的更多信息，请参阅[有线接口兼容性](./mikrotik-wired-interface-compatibility.md)页面。
 :::
 
 ## 自动协商与强制链路模式 {#auto-negotiation-and-forced-link-mode}
@@ -182,7 +178,7 @@ EEPROM 校验和有误的模块不会向以太网监控输出任何 EEPROM 信�
 
 FEC（Forward Error Correction）是一种数字信号处理方法，它通过在发送端的数据中添加信息（校验位）来改善 SFP28、QSFP+ 和 QSFP28 链路的误码率。接收端随后利用这些信息检测并纠正传输过程中可能引入的错误。
 
-为确保链路成功建立，链路两端应使用相同的 *fec-mode*。RouterOS 默认将 *fec-mode* 设为禁用，但可将其更改为 *fec74*（也称为 FC-FEC）或 *fec91*（也称为 RS-FEC）。有关 FEC 模式选项的详细信息，请参阅[属性](/docs/wired-connections/ethernet#properties-1)说明。下表列出了链路模式及支持的 FEC 模式：
+为确保链路成功建立，链路两端应使用相同的 *fec-mode*。RouterOS 默认将 *fec-mode* 设为禁用，但可将其更改为 *fec74*（也称为 FC-FEC）或 *fec91*（也称为 RS-FEC）。有关 FEC 模式选项的详细信息，请参阅[属性](./ethernet.md#properties)说明。下表列出了链路模式及支持的 FEC 模式：
 
 | 链路模式（用于 advertise 和 speed 属性） | 支持的 FEC 模式 |
 | :-- | :-- |
@@ -216,10 +212,10 @@ FEC（Forward Error Correction）是一种数字信号处理方法，它通过�
 | 属性 | 描述 |
 | :-- | :-- |
 | <strong>advertise</strong>（自 RouterOS v7.12 起：<em>10M-baseT-half &#124; 10M-baseT-full&#124; 100M-baseT-half &#124; 100M-baseT-full &#124; 1G-baseT-half &#124; 1G-baseT-full &#124; 1G-baseX &#124; 2.5G-baseT &#124; 2.5G-baseX &#124; 5G-baseT &#124; 10G-baseT &#124; 10G-baseSR-LR &#124; 10G-baseCR &#124; 40G-baseSR4-LR4 &#124; 40G-baseCR4 &#124; 25G-baseSR-LR &#124; 25G-baseCR &#124; 50G-baseSR2-LR2 &#124; 50G-baseCR2 &#124; 100G-baseSR4-LR4 &#124; 100G-baseCR4;</em> 默认值：） <br/>（较早的 RouterOS：<em>10M-full &#124; 10M-half &#124; 100M-full &#124; 100M-half &#124; 1000M-full &#124; 1000M-half &#124; 2500M-full &#124; 5000M-full &#124; 10000M-full</em>；默认值：） | 通告的链路模式，仅在启用自动协商时生效。通告高于接口实际支持速度的速率可能导致未定义行为。允许多个选项。 |
-| **arp**（*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*；默认值：**enabled**） | 地址解析协议模式：<ul><li>disabled - 接口不使用 ARP</li><li>enabled - 接口使用 ARP</li><li>local-proxy-arp - 路由器在接口上执行代理 ARP，并向同一接口发送应答</li><li>proxy-arp - 路由器在接口上执行代理 ARP，并向其他接口发送应答</li><li>reply-only - 接口仅应答来自匹配 IP 地址/MAC 地址组合的请求，这些组合是在 <a href="/docs/network-management/arp" rel="nofollow">ARP</a> 表中作为静态条目输入的。不会有动态条目自动存储到 ARP 表中。因此，为使通信成功，必须已存在有效的静态条目。</li></ul> |
+| **arp**（*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*；默认值：**enabled**） | 地址解析协议模式：<ul><li>disabled - 接口不使用 ARP</li><li>enabled - 接口使用 ARP</li><li>local-proxy-arp - 路由器在接口上执行代理 ARP，并向同一接口发送应答</li><li>proxy-arp - 路由器在接口上执行代理 ARP，并向其他接口发送应答</li><li>reply-only - 接口仅应答来自匹配 IP 地址/MAC 地址组合的请求，这些组合是在 <a href="/docs/7.24/network-management/arp" rel="nofollow">ARP</a> 表中作为静态条目输入的。不会有动态条目自动存储到 ARP 表中。因此，为使通信成功，必须已存在有效的静态条目。</li></ul> |
 | **arp-timeout**（*auto \| integer*；默认值：**auto**） | 在未收到来自 IP 的数据包后，ARP 记录在 ARP 表中保留的时长。值 `auto` 等于 IP/Settings 中 `arp-timeout` 的值，默认为 30s。 |
 | **auto-negotiation**（*yes \| no*；默认值：**yes**） | 启用后，接口会“通告”其最大能力，以实现尽可能最佳的连接。<ul><li><strong>注意 1：</strong>不应仅在一端禁用自动协商，否则以太网接口可能无法正常工作。</li><li><strong>注意 2：</strong>千兆以太网和 NBASE-T 以太网链路在禁用自动协商时无法工作。</li></ul> |
-| **bandwidth**（*integer/integer*；默认值：**unlimited/unlimited**） | 设置接口将处理的最大 rx/tx 带宽（单位 kbps）。TX 限制在所有 Atheros [switch-chip](/docs/bridging-and-switching/switch-chip-features) 端口上受支持。RX 限制仅在 Atheros8327/QCA8337 switch-chip 端口上受支持。 |
+| **bandwidth**（*integer/integer*；默认值：**unlimited/unlimited**） | 设置接口将处理的最大 rx/tx 带宽（单位 kbps）。TX 限制在所有 Atheros [switch-chip](../bridging-and-switching/switch-chip-features.md) 端口上受支持。RX 限制仅在 Atheros8327/QCA8337 switch-chip 端口上受支持。 |
 | **cable-setting**（*default \| short \| standard*；默认值：**default**） | 更改线缆长度设置（仅适用于 NS DP83815/6 网卡） |
 | **combo-mode**（*auto \| copper \| sfp*；默认值：**auto**） | 选择 auto 模式时，最先连接的端口将建立链路。如果该链路失败，另一个端口将尝试建立新链路。重启后，两个端口中任意一个都可能运行，取决于哪个端口先成功建立链路。选择 sfp 模式时，接口仅通过 SFP/SFP+ 插槽工作。选择 copper 模式时，接口仅通过 RJ45 以太网端口工作。 |
 | **comment**（*string*；默认值：） | 条目的描述性名称 |
@@ -228,15 +224,15 @@ FEC（Forward Error Correction）是一种数字信号处理方法，它通过�
 | **tx-flow-control**（*on \| off \| auto*；默认值：**off**） | 设为 on 时，端口会向上游设备生成暂停帧，以暂时停止数据包传输。仅当路由器的某个输出接口拥塞且数据包无法再传输时，才会生成暂停帧。**auto** 与 **on** 相同，区别在于当 auto-negotiation=yes 时，流控状态通过考虑对端通告的内容来确定。 |
 | **rx-flow-control**（*on \| off \| auto*；默认值：**off**） | 设为 on 时，端口会处理收到的暂停帧，并在需要时暂停传输。**auto** 与 **on** 相同，区别在于当 auto-negotiation=yes 时，流控状态通过考虑对端通告的内容来确定。 |
 | **full-duplex**（*yes \| no*；默认值：**yes**） | 定义数据是否同时双向传输，仅在禁用自动协商时生效。自 RouterOS v7.12 起，该设置已被新的速率链路模式取代。 |
-| **l2mtu**（*integer [0..65536]*；默认值：） | 二层最大传输单元。[了解更多](/docs/hardware/mtu-in-routeros)。 |
+| **l2mtu**（*integer [0..65536]*；默认值：） | 二层最大传输单元。[了解更多](../hardware/mtu-in-routeros.md)。 |
 | **mac-address**（*MAC*；默认值：） | 接口的媒体访问控制（MAC）地址。 |
 | **mdix-enable**（*yes \| no*；默认值：**yes**） | 端口的 MDI/X 自动交叉线缆校正功能是否启用（与硬件相关，例如 RB500 上的 ether1 可设为 yes/no。在其他硬件上固定为 'yes'。） |
 | **mtu**（*integer [0..65536]*；默认值：**1500**） | 三层最大传输单元 |
 | **name**（*string*；默认值：） | 接口的名称 |
 | **orig-mac-address**（*只读：MAC*；默认值：） | 接口的原始媒体访问控制地址。 |
 | **passthrough-interface**（*interface*；默认值：） | 在 CCR2004-1G-2XS-PCIe 设备上将某个接口设置为直通模式。默认情况下，PCIe 接口会显示为四个虚拟以太网接口。其中两个接口以直通模式连接到 25G SFP28 插槽。其余两个虚拟 Ethernet-PCIe 接口与千兆以太网端口桥接，用于管理访问。 |
-| **poe-out**（*auto-on \| forced-on \| off*；默认值：**off**） | PoE 输出设置。[`Read more`](/docs/hardware/poe-out)。 |
-| **poe-priority**（*integer [0..99]*；默认值：） | PoE 输出设置。[`Read more`](/docs/hardware/poe-out)。 |
+| **poe-out**（*auto-on \| forced-on \| off*；默认值：**off**） | PoE 输出设置。[`Read more`](../hardware/poe-out.md)。 |
+| **poe-priority**（*integer [0..99]*；默认值：） | PoE 输出设置。[`Read more`](../hardware/poe-out.md)。 |
 | **sfp-shutdown-temperature**（*integer*；默认值：**95** \| **80**） | 当检测到的 SFP 模块温度过高时，接口将被临时关闭的温度（摄氏度）（v6.48 引入）。SFP/SFP+/SFP28 接口的默认值为 95，QSFP+/QSFP28 接口为 80（v7.6 引入）。 |
 | **sfp-rate-select**（*high \| low*；默认值：**high**） | 允许控制 SFP 端口的速率选择引脚。 |
 | <strong>speed</strong>（自 RouterOS v7.12 起：<em>10M-baseT-half &#124; 10M-baseT-full&#124; 100M-baseT-half &#124; 100M-baseT-full &#124; 1G-baseT-half &#124; 1G-baseT-full &#124; 1G-baseX &#124; 2.5G-baseT &#124; 2.5G-baseX &#124; 5G-baseT &#124; 10G-baseT &#124; 10G-baseSR-LR &#124; 10G-baseCR &#124; 40G-baseSR4-LR4 &#124; 40G-baseCR4 &#124; 25G-baseSR-LR &#124; 25G-baseCR &#124; 50G-baseSR2-LR2 &#124; 50G-baseCR2 &#124; 100G-baseSR4-LR4 &#124; 100G-baseCR4;</em> 默认值：） <br/>（较早的 RouterOS：<em>10Mbps &#124; 10Gbps &#124; 100Mbps &#124; 1Gbps &#124; 2.5Gbps &#124; 5Gbps &#124; 25Gbps &#124; 40Gbps &#124; 100Gbps</em>；默认值：） | 设置接口数据传输速度，仅在禁用自动协商时生效。设置高于接口实际支持速度的速率可能导致未定义行为。仅允许单个选项。 |
@@ -246,7 +242,7 @@ FEC（Forward Error Correction）是一种数字信号处理方法，它通过�
 | 属性 | 说明 |
 | :-- | :-- |
 | **running** (*yes \| no*) | 接口是否正在运行。注意，某些接口没有 running 检查，它们始终报告为“running”。 |
-| **slave** (*yes \| no*) | 接口是否配置为另一个接口的从属接口（例如 [Bonding](/docs/high-availability-solutions/bonding) 或 [Bridge](/docs/bridging-and-switching)） |
+| **slave** (*yes \| no*) | 接口是否配置为另一个接口的从属接口（例如 [Bonding（链路聚合）](../high-availability-solutions/bonding.md) 或 [Bridge](../bridging-and-switching.md)） |
 | **switch** (*integer*) | 交换机芯片接口所属的 ID。 |
 
 ## 菜单专用命令 {#menu-specific-commands}
@@ -254,10 +250,10 @@ FEC（Forward Error Correction）是一种数字信号处理方法，它通过�
 | 属性 | 说明 |
 | :-- | :-- |
 | **blink**（*[id, name]*） | 使以太网 LED 闪烁 |
-| **monitor**（*[id, name]*） | 监控以太网状态。[了解更多](/docs/wired-connections/ethernet#monitor)。 |
-| **reset-counters**（*[id, name]*） | 重置统计计数器。[了解更多](/docs/wired-connections/ethernet#stats)。 |
+| **monitor**（*[id, name]*） | 监控以太网状态。[了解更多](./ethernet.md#monitor)。 |
+| **reset-counters**（*[id, name]*） | 重置统计计数器。[了解更多](./ethernet.md#stats)。 |
 | **reset-mac-address**（*[id, name]*） | 将 MAC 地址重置为厂商默认值。 |
-| **cable-test**（*string*） | 显示检测到的线对问题。[`Read More`](/docs/wired-connections/ethernet#detect-cable-problems)。 |
+| **cable-test**（*string*） | 显示检测到的线对问题。[`Read More`](./ethernet.md#detect-cable-problems)。 |
 
 ## Monitor
 
@@ -424,7 +420,7 @@ cable-pairs: open:4,open:4,open:4,open:4
 
 ## 统计信息 {#stats}
 
-使用 `/interface/ethernet/print stats` 命令，可以查看各种与以太网相关的统计信息。由于以太网驱动不同，RouterBoard 设备之间的统计信息列表可能有所差异。下表列出了所有 RouterBoard 设备上可用的全部计数器。大多数以太网统计信息可通过 [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp) 和 MIKROTIK-MIB 远程监控。
+使用 `/interface/ethernet/print stats` 命令，可以查看各种与以太网相关的统计信息。由于以太网驱动不同，RouterBoard 设备之间的统计信息列表可能有所差异。下表列出了所有 RouterBoard 设备上可用的全部计数器。大多数以太网统计信息可通过 [SNMP](../diagnostics-monitoring-and-troubleshooting/snmp.md) 和 MIKROTIK-MIB 远程监控。
 
 | 属性 | 说明 |
 | :-- | :-- |

@@ -6,10 +6,6 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/ospf/faq
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T01:15:24.423Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "常见问题"
 ---
 
@@ -17,7 +13,7 @@ sidebar_label: "常见问题"
 
 最常见的配置错误原因：
 
-- [`router-id`](/docs/cli-reference/routing/ospf/instance#router-id) 不唯一。
+- [`router-id`](../../../../cli-reference/routing/ospf/instance.md#router-id) 不唯一。
 - 防火墙阻止了 OSPF 协议或 OSPF 使用的组播地址。
 - 配置了 NAT，且 NAT 正在修改 OSPF 数据包。
 

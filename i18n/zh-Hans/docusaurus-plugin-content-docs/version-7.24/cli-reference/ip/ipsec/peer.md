@@ -2,9 +2,9 @@
 title: "peer"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/ipsec/peer
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T22:02:39.812Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -28,12 +28,12 @@ translation_source: "llm"
 <ArgTableRow arg="local-address" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
  }"></ArgTableRow>
-<ArgTableRow arg="passive" typ="bool">Passive peer won't initiate connection</ArgTableRow>
-<ArgTableRow arg="port" typ="num">peer's port</ArgTableRow>
+<ArgTableRow arg="passive" typ="bool">被动对等端不会发起连接</ArgTableRow>
+<ArgTableRow arg="port" typ="num">对等端的端口</ArgTableRow>
 <ArgTableRow arg="profile" typ="enum"></ArgTableRow>
 <ArgTableRow arg="exchange-mode" typ="enum (main | aggressive | ike2)"></ArgTableRow>
 <ArgTableRow arg="send-initial-contact" typ="bool"></ArgTableRow>
-<ArgTableRow arg="ppk-secret" typ="string">static PPK secret with "static-ppk-secret" ID used when no one-time key/psk exist for this peer, ensure the key has 256 bits of entropy</ArgTableRow>
+<ArgTableRow arg="ppk-secret" typ="string">具有 “static-ppk-secret” ID 的静态 PPK 密钥，在对等端不存在一次性密钥/psk 时使用；确保该密钥具有 256 位熵</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

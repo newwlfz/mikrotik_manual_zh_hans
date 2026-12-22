@@ -1,5 +1,5 @@
 ---
-title: "二层配置错误"
+title: "第 2 层配置错误"
 description: "本页介绍 MikroTik RouterOS 中二层（Layer2）配置错误，重点讨论硬件卸载下网桥配置不当以及端口隔离等问题。文中说明吞吐量低、CPU 占用率高、硬件卸载标志不正确等症状，并针对不支持端口隔离的设备给出解决方案。"
 tags:
   - 'bridging'
@@ -7,11 +7,11 @@ tags:
   - 'mac-learning'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/layer2-misconfiguration
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T14:41:38.524Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "二层配置错误"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ---
@@ -55,7 +55,7 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
 
 ### 症状 {#symptoms}
 
-以下是可能由此类错误配置导致的一组症状：
+以下是可能由这类错误配置引起的一些症状：
 
 - 网桥端口缺少“H”标志。
 - 吞吐量低。
@@ -76,7 +76,7 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
 
 ---
 
-设想以下场景：你配置了网桥并启用了硬件卸载，以最大化设备吞吐量；因此，设备会作为交换机运行，但你希望使用 [Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) 或 [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) 工具进行调试，或者希望实现数据包日志记录。
+设想以下场景：你配置了网桥并启用了硬件卸载，以最大化设备吞吐量；因此，设备会作为交换机运行，但你希望使用 [数据包嗅探器](../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md) 或 [Torch](../../diagnostics-monitoring-and-troubleshooting/torch.md) 工具进行调试，或者希望实现数据包日志记录。
 
 ### 配置 {#configuration-1}
 
@@ -90,7 +90,7 @@ add bridge=bridge1 hw=yes interface=ether2 learn=yes
 
 ### 问题 {#problem-1}
 
-使用 [Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) 或 [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) 工具抓取数据包时，你可能会发现几乎看不到任何数据包，只能看到少量单播数据包，而捕获到的主要是广播/组播数据包；同时接口却显示某些接口上流过的流量远大于已捕获的流量。如果将两个或更多以太网接口加入网桥并启用[硬件卸载](/docs/user-guides#bridge-hardware-offloading)，那么将使用交换芯片在端口之间转发数据包。要理解为什么只捕获到部分数据包，必须先了解交换芯片如何与 CPU 互连。在本例中，我们可以使用一个通用 5 端口以太网路由器的框图：
+使用 [数据包嗅探器](../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md) 或 [Torch](../../diagnostics-monitoring-and-troubleshooting/torch.md) 工具抓取数据包时，你可能会发现几乎看不到任何数据包，只能看到少量单播数据包，而捕获到的主要是广播/组播数据包；同时接口却显示某些接口上流过的流量远大于已捕获的流量。如果将两个或更多以太网接口加入网桥并启用[硬件卸载](/docs/user-guides#bridge-hardware-offloading)，那么将使用交换芯片在端口之间转发数据包。要理解为什么只捕获到部分数据包，必须先了解交换芯片如何与 CPU 互连。在本例中，我们可以使用一个通用 5 端口以太网路由器的框图：
 
 ![Switch Chip Block Diagram](/img/ec5a5a402792668a.webp)
 
@@ -100,7 +100,7 @@ add bridge=bridge1 hw=yes interface=ether2 learn=yes
 
 ### 症状 {#symptoms-1}
 
-以下是可能由这类错误配置导致的一些症状：
+以下是可能由这类错误配置引起的一些症状：
 
 - Sniffer 或 Torch 工具无法看到数据包。
 - 过滤规则不生效。
@@ -146,13 +146,13 @@ add bridge=bridge1 interface=sfp-sfpplus1
 
 ### 症状 {#symptoms-2}
 
-以下列出可能是此类错误配置导致的症状：
+以下是可能由这类错误配置引起的一些症状：
 
 - 流量仅通过一个 LAG 成员。
 
 ### 解决方案 {#solution-2}
 
-选择合适的传输哈希策略，并正确测试网络吞吐量。测试此类配置的最简单方法是使用多个目标：例如，不要只向一个服务器发送数据，而应向多个服务器发送数据。这将为每个数据包生成不同的传输哈希，并使跨 LAG 成员的负载均衡成为可能。对于某些配置，您可能需要更改绑定接口模式以提高总吞吐量。对于 UDP 流量，`balance-rr` 模式可能已足够，但可能给 TCP 流量带来问题。有关为您的配置选择合适模式的更多信息，请参阅[此处](/docs/high-availability-solutions/bonding#bonding-modes)。
+选择合适的传输哈希策略，并正确测试网络吞吐量。测试此类配置的最简单方法是使用多个目标：例如，不要只向一个服务器发送数据，而应向多个服务器发送数据。这将为每个数据包生成不同的传输哈希，并使跨 LAG 成员的负载均衡成为可能。对于某些配置，您可能需要更改绑定接口模式以提高总吞吐量。对于 UDP 流量，`balance-rr` 模式可能已足够，但可能给 TCP 流量带来问题。有关为您的配置选择合适模式的更多信息，请参阅[此处](../../high-availability-solutions/bonding.md#bonding-modes)。
 
 ## 从接口上的 VLAN 接口 {#vlan-interface-on-a-slave-interface}
 
@@ -185,7 +185,7 @@ add address=192.168.99.0/24 gateway=192.168.99.1 dns-server=192.168.99.1
 
 ### 症状 {#symptoms-3}
 
-以下列出可能由这种错误配置导致的一些症状：
+以下是可能由这类错误配置引起的一些症状：
 
 - DHCP Client/Server 工作不正常。
 - 设备不可达。
@@ -243,7 +243,7 @@ Flags: X - disabled, I - invalid, D - dynamic, L - local, E - external
 
 ### 症状 {#symptoms-4}
 
-以下是可能由这类错误配置导致的一系列症状：
+以下是可能由这类错误配置引起的一些症状：
 
 - 端口被 RSTP 阻塞。
 - 网络中存在环路。
@@ -275,7 +275,7 @@ add bridge=bridge1 tagged=ether1,ether2 untagged=ether3 vlan-ids=99
 
 ---
 
-此情形与 [网桥中的网桥上的 VLAN](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#vlan-on-a-bridge-in-a-bridge) 非常相似。最常见的用例是将物理接口与 VLAN 桥接（简化的 trunk/access 端口配置）。在这种配置中，你可能需要在一侧发送带标签的流量，在另一侧发送不带标签的流量。为此，请在 trunk 端口（带标签侧）上创建 VLAN 接口，然后创建网桥，并将 VLAN 接口和物理接口（不带标签侧）都添加为网桥端口。
+此情形与 [网桥中的网桥上的 VLAN](./layer2-misconfiguration.md#vlan-on-a-bridge-in-a-bridge) 非常相似。最常见的用例是将物理接口与 VLAN 桥接（简化的 trunk/access 端口配置）。在这种配置中，你可能需要在一侧发送带标签的流量，在另一侧发送不带标签的流量。为此，请在 trunk 端口（带标签侧）上创建 VLAN 接口，然后创建网桥，并将 VLAN 接口和物理接口（不带标签侧）都添加为网桥端口。
 
 ### 配置 {#configuration-5}
 
@@ -295,7 +295,7 @@ add interface=VLAN99 bridge=bridge1
 
 ### 症状 {#symptoms-5}
 
-以下是此类错误配置可能导致的一些症状：
+以下是可能由这类错误配置引起的一些症状：
 
 - 端口被 RSTP 阻塞。
 - 网络中出现环路。
@@ -318,14 +318,14 @@ add bridge=bridge1 tagged=ether1 untagged=ether2 vlan-ids=99
 ```
 
 :::danger
-启用 `vlan-filtering` 后，发往 CPU 的流量将被过滤。在启用 VLAN 过滤之前，应确保已设置好[管理端口](/docs/user-guides#management-access-configuration)。
+启用 `vlan-filtering` 后，将过滤掉发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置好[管理端口](/docs/user-guides#management-access-configuration)。
 :::
 
 ## 物理接口上的桥接 VLAN {#bridged-vlan-on-physical-interfaces}
 
 ---
 
-与[网桥中的网桥上的 VLAN](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#vlan-on-a-bridge-in-a-bridge)非常类似：设想以下场景。网络中有多台交换机，通过 VLAN 隔离特定的二层域，并将这些交换机连接到一台路由器，由该路由器分配地址并将流量路由到外部网络。为实现冗余，将所有交换机直接连接到路由器并启用 RSTP，但为了能够设置 DHCP Server，决定在每台连接到交换机的物理接口上为每个 VLAN 创建一个 VLAN 接口，再将这些 VLAN 接口加入同一个网桥。网络拓扑图如下：
+与[网桥中的网桥上的 VLAN](./layer2-misconfiguration.md#vlan-on-a-bridge-in-a-bridge)非常类似：设想以下场景。网络中有多台交换机，通过 VLAN 隔离特定的二层域，并将这些交换机连接到一台路由器，由该路由器分配地址并将流量路由到外部网络。为实现冗余，将所有交换机直接连接到路由器并启用 RSTP，但为了能够设置 DHCP Server，决定在每台连接到交换机的物理接口上为每个 VLAN 创建一个 VLAN 接口，再将这些 VLAN 接口加入同一个网桥。网络拓扑图如下：
 
 ![Bridged VLANs](/img/3cff20b2aa3e5fb4.webp)
 
@@ -351,7 +351,7 @@ add bridge=bridge20 interface=ether2_v20
 
 ### 问题 {#problem-6}
 
-你可能会注意到网络出现异常延迟，甚至网络无响应。你可能会注意到检测到了环路（收到带有自身 MAC 地址的数据包），并且有流量在无明确来源的情况下产生。该问题之所以出现，是因为从 **路由器** 上创建的任一 VLAN 接口发出的广播数据包会从物理接口发送出去，该数据包会经物理接口和交换机转发，并从另一个物理接口返回；在这种情况下，从 **ether1\_v10** 发出的广播数据包会由 **ether2** 接收，该数据包会被 **ether2\_v10** 捕获，而 **ether2\_v10** 与 **ether1\_v10** 桥接，因此会再次沿同一路径转发（环路）。(R)STP 可能并不总能检测到此环路，因为 (R)STP 无法感知任何 VLAN。使用 untagged 流量时不存在环路，但使用 tagged 流量时存在环路。在此场景中，环路相当容易发现，但在更复杂的设置中，并不总是容易检测到网络设计缺陷。如果你的网络不使用广播流量，这种网络设计缺陷有时可能长时间不被察觉；通常，[Neighbor Discovery Protocol](/docs/system-information-and-utilities/neighbor-discovery) 会从 VLAN 接口广播数据包，并通常会在这种设置中触发环路检测。有时，捕获触发环路检测的数据包很有用；这可以通过使用 sniffer 并分析数据包捕获文件来完成：
+你可能会注意到网络出现异常延迟，甚至网络无响应。你可能会注意到检测到了环路（收到带有自身 MAC 地址的数据包），并且有流量在无明确来源的情况下产生。该问题之所以出现，是因为从 **路由器** 上创建的任一 VLAN 接口发出的广播数据包会从物理接口发送出去，该数据包会经物理接口和交换机转发，并从另一个物理接口返回；在这种情况下，从 **ether1\_v10** 发出的广播数据包会由 **ether2** 接收，该数据包会被 **ether2\_v10** 捕获，而 **ether2\_v10** 与 **ether1\_v10** 桥接，因此会再次沿同一路径转发（环路）。(R)STP 可能并不总能检测到此环路，因为 (R)STP 无法感知任何 VLAN。使用 untagged 流量时不存在环路，但使用 tagged 流量时存在环路。在此场景中，环路相当容易发现，但在更复杂的设置中，并不总是容易检测到网络设计缺陷。如果你的网络不使用广播流量，这种网络设计缺陷有时可能长时间不被察觉；通常，[邻居发现](../../system-information-and-utilities/neighbor-discovery.md) 会从 VLAN 接口广播数据包，并通常会在这种设置中触发环路检测。有时，捕获触发环路检测的数据包很有用；这可以通过使用 sniffer 并分析数据包捕获文件来完成：
 
 ```ros
 /tool/sniffer
@@ -369,7 +369,7 @@ add action=log chain=input src-mac-address=4C:5E:0C:4D:12:44/FF:FF:FF:FF:FF:FF
 
 ### 症状 {#symptoms-6}
 
-以下列出可能由这类配置错误导致的症状：
+以下是可能由这类错误配置引起的一些症状：
 
 - 端口被 (R)STP 阻塞。
 - 网络中存在环路。
@@ -396,14 +396,14 @@ add name=vlan20 interface=bridge vlan-id=20
 ```
 
 :::danger
-启用 `vlan-filtering` 后，发往 CPU 的流量将被过滤掉。启用 VLAN 过滤之前，请确保已设置好[管理端口](/docs/user-guides#management-access-configuration)。
+启用 `vlan-filtering` 后，将过滤掉发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置好[管理端口](/docs/user-guides#management-access-configuration)。
 :::
 
 ## 桥接 VLAN {#bridged-vlan}
 
 ---
 
-这是[物理接口上的桥接 VLAN](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#bridged-vlan-on-physical-interfaces) 的更简化场景，但此处只需将创建于不同物理接口上的两个或多个 VLAN 桥接在一起。这是非常常见的配置类型，值得单独成文，因为此类配置错误已导致多起网络故障。这种配置也用于 VLAN 转换。
+这是[物理接口上的桥接 VLAN](./layer2-misconfiguration.md#bridged-vlan-on-physical-interfaces) 的更简化场景，但此处只需将创建于不同物理接口上的两个或多个 VLAN 桥接在一起。这是非常常见的配置类型，值得单独成文，因为此类配置错误已导致多起网络故障。这种配置也用于 VLAN 转换。
 
 ### 配置 {#configuration-7}
 
@@ -424,7 +424,7 @@ add bridge=bridge1 interface=ether2_v10
 
 ### 症状 {#symptoms-7}
 
-以下列出可能由这类错误配置导致的症状：
+以下是可能由这类错误配置引起的一些症状：
 
 - 端口被 (R)STP 阻塞。
 - 端口抖动。
@@ -483,7 +483,7 @@ add bridge=bridge1 tagged=ether1 untagged=ether4 vlan-ids=40
 
 ### 症状 {#symptoms-8}
 
-以下是可能由这类错误配置引起的症状列表：
+以下是可能由这类错误配置引起的一些症状：
 
 - 网桥端口缺少 “H” 标志。
 - 吞吐量低。
@@ -493,9 +493,9 @@ add bridge=bridge1 tagged=ether1 untagged=ether4 vlan-ids=40
 
 在使用网桥 VLAN 过滤前，请检查设备在硬件层面是否支持该功能。兼容性表格可在[网桥硬件卸载](/docs/user-guides#bridge-hardware-offloading)章节中找到。目前每种设备都需要不同的配置方法。下面列出了为了利用硬件卸载的优势，设备上应使用哪种配置：
 
-- [MikroTik devices with Marvell Prestera switch](/docs/bridging-and-switching#bridge-vlan-filtering)
-- [CRS1xx/CRS2xx series devices](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples#vlan)
-- [Other devices with a switch chip](/docs/bridging-and-switching/switch-chip-features#setup-examples)
+- [MikroTik devices with Marvell Prestera switch](../../bridging-and-switching.md#bridge-vlan-filtering)
+- [CRS1xx/CRS2xx series devices](./crs1xx-2xx-series-switches-examples.md#vlan)
+- [Other devices with a switch chip](../switch-chip-features.md#setup-examples)
 
 ## 多交换芯片的 VLAN 过滤 {#vlan-filtering-with-multiple-switch-chips}
 
@@ -534,7 +534,7 @@ add ports=ether6,ether7,ether8,ether9,ether10,switch2-cpu switch=switch2 vlan-id
 
 运行几项测试后，您可能会发现，来自 **ether6-ether10** 的数据包会按预期转发，但来自 **ether1-ether5** 的数据包并不总能正确转发（尤其是通过 trunk 端口时）。最明显的问题是，来自 **ether1-ether5**、经过 **ether10** 的数据包会被直接丢弃。这是因为这些端口位于另一块交换芯片上。这意味着无法在硬件层面进行 VLAN 过滤，因为交换芯片无法感知另一块交换芯片上的 VLAN 表内容。位于不同交换芯片上的端口之间转发的数据包也会由 CPU 处理，这意味着您将无法获得线速性能。
 
-### 现象 {#symptoms-9}
+### 症状 {#symptoms-9}
 
 以下是可能由这类错误配置引起的一些症状：
 
@@ -849,7 +849,7 @@ LACP（802.3ad）不适用于设备的 bonding 从属接口并非直连的部署
 
 ### 问题 {#problem-15}
 
-启动 [Bandwidth test](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test) 或 [Traffic generator](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) 后，你会发现吞吐量远低于预期。对于性能强劲、本应能够转发数 Gbps 的路由器，你却只看到几 Gbps 的转发量。出现这一现象的原因在于你所使用的测试方法。切勿在同一台路由器上既生成流量又测试吞吐量，因为这会额外增加 CPU 负载，从而降低总吞吐量。
+启动 [带宽测试](../../diagnostics-monitoring-and-troubleshooting/bandwidth-test.md) 或 [流量生成器](../../diagnostics-monitoring-and-troubleshooting/traffic-generator.md) 后，你会发现吞吐量远低于预期。对于性能强劲、本应能够转发数 Gbps 的路由器，你却只看到几 Gbps 的转发量。出现这一现象的原因在于你所使用的测试方法。切勿在同一台路由器上既生成流量又测试吞吐量，因为这会额外增加 CPU 负载，从而降低总吞吐量。
 
 ### 症状 {#symptoms-15}
 
@@ -928,4 +928,4 @@ set [f] horizon=1
 
 ### 解决方案 {#solution-17}
 
-请仅使用受支持的 SFP 模块。如果打算使用 MikroTik 制造的 SFP 模块，请务必查阅 [SFP 兼容性表](/docs/wired-connections/mikrotik-wired-interface-compatibility)。也有一些其他厂商的 SFP 模块可与 MikroTik 设备配合使用。请查阅 [受支持的外设表](/docs/hardware/peripherals#sfp-modules)，以找到其他已确认可与 MikroTik 设备配合使用的 SFP 模块。部分不受支持的模块在特定速率下以及启用自动协商时可能无法正常工作。可以尝试禁用自动协商并手动设置链路速率。
+请仅使用受支持的 SFP 模块。如果打算使用 MikroTik 制造的 SFP 模块，请务必查阅 [SFP 兼容性表](../../wired-connections/mikrotik-wired-interface-compatibility.md)。也有一些其他厂商的 SFP 模块可与 MikroTik 设备配合使用。请查阅 [受支持的外设表](../../hardware/peripherals.md#sfp-modules)，以找到其他已确认可与 MikroTik 设备配合使用的 SFP 模块。部分不受支持的模块在特定速率下以及启用自动协商时可能无法正常工作。可以尝试禁用自动协商并手动设置链路速率。

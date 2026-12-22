@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/log/cef-with-elasticsearch
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "CEF 与 Elasticsearch"
-translated_at: "2026-12-16T03:36:19.340Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 简介 {#introduction}
@@ -126,7 +126,7 @@ Elasticsearch 可采用的配置方式有很多，但本指南采用以下原则
 
 ### RouterOS
 
-1. 在 RouterOS 设备（10.0.0.1）上配置[远程日志操作](/docs/diagnostics-monitoring-and-troubleshooting#send-the-log-to-a-syslog-server)：
+1. 在 RouterOS 设备（10.0.0.1）上配置[远程日志操作](../../diagnostics-monitoring-and-troubleshooting.md#send-the-log-to-a-syslog-server)：
 
    ```ros
    /system/logging/action
@@ -135,7 +135,7 @@ Elasticsearch 可采用的配置方式有很多，但本指南采用以下原则
        syslog-time-format=iso8601 target=remote
    ```
 
-2. 为要从 RouterOS 设备（10.0.0.1）接收的每个[主题](/docs/diagnostics-monitoring-and-troubleshooting#topics)添加一条规则，例如：
+2. 为要从 RouterOS 设备（10.0.0.1）接收的每个[主题](../../diagnostics-monitoring-and-troubleshooting.md#topics)添加一条规则，例如：
 
    ```ros
    /system/logging

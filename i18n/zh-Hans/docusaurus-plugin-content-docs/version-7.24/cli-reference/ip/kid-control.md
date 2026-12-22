@@ -2,9 +2,9 @@
 title: "kid-control"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/kid-control
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T22:02:39.812Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -54,7 +54,7 @@ translation_source: "llm"
 <ArgTableRow arg="tur-sun" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">time with unlimited rate on Sunday</ArgTableRow>
+ }">周日不限速的时间</ArgTableRow>
 <ArgTableRow arg="tur-mon" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }

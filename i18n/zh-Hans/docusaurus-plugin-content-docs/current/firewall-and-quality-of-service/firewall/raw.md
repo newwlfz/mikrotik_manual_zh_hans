@@ -8,10 +8,6 @@ tags:
   - 'raw'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:19:30.957Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 防火墙 RAW 表在[连接跟踪](../connection-tracking.md)之前处理数据包。它有两种用途：

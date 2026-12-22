@@ -6,10 +6,6 @@ tags:
   - 'ldp'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/mpls/ldp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 MikroTik RouterOS 针对 IPv4 和 IPv6 地址族实现 Label Distribution Protocol（RFC 3036、RFC 5036 和 RFC 7552）。LDP 是一种协议，负责执行一系列过程并交换消息；标签交换路由器（LSR）将网络层路由信息直接映射到数据链路层交换路径，从而通过这些过程在网络中建立标签交换路径（LSP）。
@@ -38,8 +34,8 @@ LDP 为活动路由分发标签，因此基本要求是正确配置 IP 路由。
 
 有关如何正确设置 IGP 的说明，请参阅相应的文档章节：
 
-- [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf)
-- [静态路由](/docs/user-guides/routing-and-networking-protocols/routing-decision)
+- [OSPF](../unicast/ospf.md)
+- [静态路由](../routing-decision.md)
 - 等
 
 LDP 支持 ECMP 路由。

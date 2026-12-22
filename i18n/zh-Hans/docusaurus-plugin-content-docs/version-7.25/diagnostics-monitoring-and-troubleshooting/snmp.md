@@ -7,10 +7,6 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/snmp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T04:43:22.074Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 简单网络管理协议（SNMP）是一种互联网标准协议，用于监视和管理 IP 网络中的设备。可与 Cacti、MRTG 或 The Dude 等监控工具配合使用，以收集、可视化并绘制系统数据图表。
@@ -98,9 +94,9 @@ encryption-password: *****
 | 属性 | 说明 |
 | :-- | :-- |
 | **address** （*IP/IPv6 地址*；默认：**0.0.0.0/0**） | 允许连接至 SNMP 服务器的地址 |
-| **authentication-password** （*string*；默认：**""**） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于对与服务器的连接进行身份验证的密码（SNMPv3）。密码长度至少为 8 个字符。 |
+| **authentication-password** （*string*；默认：**""**） *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于对与服务器的连接进行身份验证的密码（SNMPv3）。密码长度至少为 8 个字符。 |
 | **authentication-protocol** （*MD5 \| SHA1*；默认：**MD5**） | 用于身份验证的协议（SNMPv3） |
-| **encryption-password** （*string*；默认：**""**） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于加密的密码（SNMPv3）。密码长度至少为 8 个字符。 |
+| **encryption-password** （*string*；默认：**""**） *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于加密的密码（SNMPv3）。密码长度至少为 8 个字符。 |
 | **encryption-protocol** （*DES \| AES*；默认：**DES**） | 用于加密通信的加密协议（SNMPv3）。AES（见 rfc3826）自 v6.16 起可用。 |
 | **name** （*string*；默认：） | SNMP 共同体的名称。 |
 | **read-access** （*yes \| no*；默认：**yes**） | 该共同体的读取访问是否启用 |

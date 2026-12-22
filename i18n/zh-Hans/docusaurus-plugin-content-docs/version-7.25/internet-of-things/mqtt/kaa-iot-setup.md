@@ -1,5 +1,5 @@
 ---
-title: "Kaa IoT 配置"
+title: "Kaa IoT 设置"
 description: "本页介绍面向 MikroTik RouterOS 的 Kaa IoT 配置，涵盖对 MQTT 和 HTTP 协议的支持、通过脚本进行系统资源监控，以及 Kaa IoT 门户的配置步骤（包括创建应用和设备、管理端点令牌）。此外还概述了 RouterOS 的前置条件，例如可访问互联网，以及使用 MQTT 时可选安装 iot 包。"
 tags:
   - 'mqtt'
@@ -8,15 +8,15 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/mqtt/kaa-iot-setup
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "Kaa IoT 配置"
-translated_at: "2026-12-17T06:11:13.460Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-[MQTT](/docs/internet-of-things/mqtt/kaa-iot-setup) 和 [HTTP](/docs/system-information-and-utilities/fetch) 是传输各类数据时最常用的协议之一。这两种协议在各类 IoT 部署中都被大量使用，并且 [RouterOS](/docs/getting-started/software-specifications) 对两者均提供支持。
+[MQTT](./kaa-iot-setup.md) 和 [HTTP](../../system-information-and-utilities/fetch.md) 是传输各类数据时最常用的协议之一。这两种协议在各类 IoT 部署中都被大量使用，并且 [RouterOS](../../getting-started/software-specifications.md) 对两者均提供支持。
 
-你可能会问，是什么类型的数据？几乎任何数据都可以…… RouterOS 的[脚本](/docs/developer-guides/scripting)是一项非常强大的工具，借助[调度](/docs/system-information-and-utilities/scheduler)，它可以帮助你实现设备自动化。
+你可能会问，是什么类型的数据？几乎任何数据都可以…… RouterOS 的[脚本](../../developer-guides/scripting.md)是一项非常强大的工具，借助[调度](../../system-information-and-utilities/scheduler.md)，它可以帮助你实现设备自动化。
 
 例如，你可以使用命令 `/system/resource/print` 查看系统资源信息：
 
@@ -42,9 +42,9 @@ translation_source: "tm"
                  platform: MikroTik
 ```
 
-该命令会显示一些有用的信息，例如 CPU 使用率、RAM 内存使用率、设备的运行时间以及固件版本。另一条命令会输出 [GPS](/docs/mobile-networking/gps) 坐标（如果设备内置 GPS 芯片）等等……
+该命令会显示一些有用的信息，例如 CPU 使用率、RAM 内存使用率、设备的运行时间以及固件版本。另一条命令会输出 [GPS](../../mobile-networking/gps.md) 坐标（如果设备内置 GPS 芯片）等等……
 
-这实质上意味着，任何能够“打印输出”到 RouterOS [终端](/docs/management-tools/console)的内容，都可以通过脚本组织成 JSON 格式的消息，并按配置的间隔发送出去。本指南后文将展示一个更详细的示例。
+本质上，这意味着任何能够“打印输出”到 RouterOS [终端](../../management-tools/console.md)的内容，都可以通过脚本组织成 JSON 格式的消息，并按配置的时间间隔发送出去。本指南稍后将展示一个更详细的示例。
 
 换言之，你可以将 MikroTik 中的数据发送到你选择的任意 MQTT 或 HTTP 服务器。[Kaa IoT](https://www.kaaiot.com/) 就是这样一个服务器。
 
@@ -70,9 +70,9 @@ b) 在“**Home>Device management>Devices**”下，单击“**Add device**”�
 
 ## RouterOS 配置 {#routeros-configuration}
 
-首先，设备必须能够访问互联网。请参阅[首次配置](/docs/getting-started/first-time-configuration)指南。
+首先，设备必须能够访问互联网。请参阅[首次配置](../../getting-started/first-time-configuration.md)指南。
 
-互联网连接正常后，如果计划使用 [MQTT](/docs/internet-of-things/mqtt/kaa-iot-setup) 协议，请确保已安装 **iot** 软件包。可在[下载页面](https://mikrotik.com/download)中对应设备架构的“Extra packages”文件里下载。解压“Extra packages”文件，并将 **iot** 软件包上传到“[Files](/docs/system-information-and-utilities/files)”（完成后重启设备）。如果仅使用 [HTTP 提交](/docs/system-information-and-utilities/fetch)，则无需安装 iot 软件包。
+互联网连接正常后，如果计划使用 [MQTT](./kaa-iot-setup.md) 协议，请确保已安装 **iot** 软件包。可从[下载页面](https://mikrotik.com/download)的“Extra packages”文件中下载（请选择设备对应的架构）。解压“Extra packages”文件，并将 **iot** 软件包上传到“[文件](../../system-information-and-utilities/files.md)”（之后重启设备）。如果只打算使用 [HTTP 提交](../../system-information-and-utilities/fetch.md)，则无需安装 iot 软件包。
 
 在继续之前，请先阅读 Kaa IoT 的 [MQTT](https://www.kaaiot.com/docs/device-connectivity/mqtt-device-api) 和 [HTTP](https://www.kaaiot.com/docs/device-connectivity/http-device-api) 设备 API 指南。
 
@@ -258,4 +258,4 @@ JSON 消息将如下所示：
 
 ![](/img/cdb90037e971b282.webp)
 
-因此，你可以改为创建自己的脚本，用来收集对你重要的信息，然后只需应用一个 [scheduler](/docs/system-information-and-utilities/scheduler)，按你选择的时间间隔运行该脚本。也许你想从 [LTAP](https://mikrotik.com/product/ltap#fndtn-specifications) 收集 GPS 坐标，并使用 “map” 小部件将其可视化？这完全取决于你！
+因此，你可以改为创建自己的脚本，用来收集对你重要的信息，然后只需应用一个 [scheduler](../../system-information-and-utilities/scheduler.md)，按你选择的时间间隔运行该脚本。也许你想从 [LTAP](https://mikrotik.com/product/ltap#fndtn-specifications) 收集 GPS 坐标，并使用 “map” 小部件将其可视化？这完全取决于你！

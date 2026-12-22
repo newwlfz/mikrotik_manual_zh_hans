@@ -4,10 +4,10 @@ description: "了解 RouterOS 如何连接 MikroTik 升级服务器以检查和�
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/upgrade-server
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "升级服务器"
-translated_at: "2026-12-13T09:10:41.076Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 检查更新时，RouterOS 会联系 `upgrade.mikrotik.com`，以确定适用于你的设备和许可级别的最新可用版本。如果无法访问服务器或 DNS 名称无法解析，则升级检查会失败或返回过时的信息。
@@ -32,7 +32,7 @@ RouterOS 软件包更新机制执行以下步骤：
 :put [:resolve upgrade.mikrotik.com]
 ```
 
-结果应为 `159.148.147.251`。如果该地址无法解析，或解析为其他 IP，请检查 DNS 设置。详情请参阅 [DNS](/docs/network-management/dns) 文章。
+结果应为 `159.148.147.251`。如果该地址无法解析，或解析为其他 IP，请检查 DNS 设置。详情请参阅 [DNS](../../network-management/dns.md) 文章。
 
 ### 检查服务器可达性 {#check-server-reachability}
 

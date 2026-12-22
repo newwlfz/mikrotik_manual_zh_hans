@@ -7,22 +7,18 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/multicast/pim-sm
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
 ---
 
 IP 组播是一种可通过互联网将数据高效共享给众多接收者的技术。发送方将数据发送到特定的组播 IP 地址，接收方则表明自己希望接收发送到该地址的数据。随后，网络负责将数据从发送方传送至接收方。
 
-如果某个组播组的发送方和接收方位于同一本地网段，则该过程不需要路由器。通信可以直接进行，并且可通过使用支持 [IGMP snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping) 的交换机来增强。但是，如果发送方和接收方位于不同网段，则必须使用组播路由协议来建立二者之间的数据传输路径。
+如果某个组播组的发送方和接收方位于同一本地网段，则该过程不需要路由器。通信可以直接进行，并且可通过使用支持 [IGMP snooping](../../../bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md) 的交换机来增强。但是，如果发送方和接收方位于不同网段，则必须使用组播路由协议来建立二者之间的数据传输路径。
 
 Protocol Independent Multicast - Sparse Mode（PIM-SM 或 PIM）使 RouterOS 能够支持在网络区域中进行组播流传输。PIM 代表 Protocol Independent Multicast，这意味着它不依赖于任何特定的单播路由。SM 代表 Sparse-Mode，这意味着特定的控制消息确保数据仅传送到有接收方需要该数据的网段。除了管理网段之间数据传输的路由协议外，路由器还需要一种方法来发现其直连网段上的本地接收方。对于 IPv4，这通过 Internet Group Management Protocol（IGMP）实现；对于 IPv6，则通过 Multicast Listener Discovery（MLD）实现。
 
 ![](/img/6708aabff35dbf61.webp)
 
 :::info
-RouterOS v7 在主 **system** 软件包中提供 PIM-SM 配置。较旧的 RouterOS 版本需要安装额外的 **multicast** 软件包才能使用 PIM-SM。详情请参阅[软件包](/docs/getting-started/installation-and-upgrade/packages)。
+RouterOS v7 在主 **system** 软件包中提供 PIM-SM 配置。较旧的 RouterOS 版本需要安装额外的 **multicast** 软件包才能使用 PIM-SM。详情请参阅[软件包](../../../getting-started/installation-and-upgrade/packages.md)。
 
 SMIPS 设备（hAP lite、hAP lite TC 和 hAP mini）不支持该功能。
 :::
@@ -64,7 +60,7 @@ add instance=pimsm-instance-1 interfaces=ether2
 
 现在，路由器开始监听 IGMP 成员报告（客户端加入消息），并将组播流量路由到有兴趣接收该流量的客户端。
 
-要测试该配置，可使用 RouterOS [traffic-generator](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) 配置组播发送端，并使用 [GMP](/docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol) 配置 IGMP 客户端。
+要测试该配置，可使用 RouterOS [traffic-generator](../../../diagnostics-monitoring-and-troubleshooting/traffic-generator.md) 配置组播发送端，并使用 [GMP](./group-management-protocol.md) 配置 IGMP 客户端。
 
 ```ros
 # 组播发送者
@@ -81,7 +77,7 @@ add address=192.168.20.10/24 interface=ether1 network=192.168.20.0
 add disabled=no groups=229.1.1.2 interfaces=ether1
 ```
 
-要验证组播流量是否被正确路由，请监控客户端接口上的接收数据包计数器，或使用 [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) 或 [Packet Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) 等工具。
+要验证组播流量是否被正确路由，请监控客户端接口上的接收数据包计数器，或使用 [Torch](../../../diagnostics-monitoring-and-troubleshooting/torch.md) 或 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md) 等工具。
 
 也可以在路由器上监控活动的组播组：
 
@@ -105,7 +101,7 @@ Columns: INSTANCE, GROUP, SOURCE
 
 ![](/img/456509a833c70101.webp)
 
-首先，需要配置 IP 地址并设置单播路由。在本示例中，使用 OSPF 在路由器之间交换路由信息。更多详情请参阅 [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf)。
+首先，需要配置 IP 地址并设置单播路由。在本示例中，使用 OSPF 在路由器之间交换路由信息。更多详情请参阅 [OSPF](../unicast/ospf.md)。
 
 ```ros
 # R1 Rendezvous Point：

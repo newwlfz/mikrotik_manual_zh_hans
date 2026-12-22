@@ -7,17 +7,17 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/neighbor-discovery
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "邻居发现"
-translated_at: "2026-12-17T09:14:55.594Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 邻居发现协议可用于在二层广播域中查找兼容 MNDP（MikroTik Neighbor Discovery Protocol）、CDP（Cisco Discovery Protocol）或 LLDP（Link Layer Discovery Protocol）的设备。这些协议可用于梳理网络拓扑。
 
-所有只读的邻居参数记录在 [`/ip/neighbor`](/docs/cli-reference/ip/neighbor) 命令行参考中。
+所有只读的邻居参数记录在 [`/ip/neighbor`](../cli-reference/ip/neighbor.md) 命令行参考中。
 
-通过 LLDP 发现的邻居显示在 [`/ip/neighbor/lldp`](/docs/cli-reference/ip/neighbor/lldp) 的独立只读菜单中。
+通过 LLDP 发现的邻居显示在 [`/ip/neighbor/lldp`](../cli-reference/ip/neighbor/lldp.md) 的独立只读菜单中。
 
 与汇总所有发现协议（MNDP、CDP 和 LLDP）邻居的通用 `/ip/neighbor` 菜单不同，`/ip/neighbor/lldp` 仅显示通过 LLDP 发现的条目。
 
@@ -34,9 +34,9 @@ translation_source: "llm"
 
 截图显示的是现有配置。请为你的网络选择接口列表，而不要照搬其中的选择。
 
-发现设置在 [`/ip/neighbor/discovery-settings`](/docs/cli-reference/ip/neighbor/discovery-settings) 菜单中配置。
+发现设置在 [`/ip/neighbor/discovery-settings`](../cli-reference/ip/neighbor/discovery-settings.md) 菜单中配置。
 
-你可以通过[接口列表](/docs/cli-reference/interface/list)更改某个接口是否参与邻居发现。如果接口包含在发现接口列表中，该接口将发送有关系统的基本信息，并处理接收到的、在二层网络中广播的发现数据包。从接口列表中移除某个接口，将同时禁用该接口上的邻居发现，并消除在该接口上发现本设备自身的可能性。
+你可以通过[接口列表](../cli-reference/interface/list.md)更改某个接口是否参与邻居发现。如果接口包含在发现接口列表中，该接口将发送有关系统的基本信息，并处理接收到的、在二层网络中广播的发现数据包。从接口列表中移除某个接口，将同时禁用该接口上的邻居发现，并消除在该接口上发现本设备自身的可能性。
 
 邻居发现作用于各个从接口。当主接口（例如 bonding 或 bridge）包含在发现接口列表中时，其所有从接口将自动参与邻居发现。若只允许在某些从接口上进行邻居发现，请将特定的从接口加入列表，并确保主接口未包含在列表中。
 
@@ -108,7 +108,7 @@ LLDP-MED Network Policy TLV 仅在发现支持 LLDP-MED 的设备的接口上发
 :::
 
 :::info
-有关网桥 VLAN 配置的更多详细信息，请参阅[网桥 VLAN 过滤](/docs/bridging-and-switching#bridge-vlan-filtering)。
+有关网桥 VLAN 配置的更多详细信息，请参阅[网桥 VLAN 过滤](../bridging-and-switching.md#bridge-vlan-filtering)。
 :::
 
 ## LLDP

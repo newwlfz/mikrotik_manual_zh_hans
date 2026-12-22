@@ -6,15 +6,11 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/torch
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T04:34:40.398Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 Torch 显示当前通过某个接口的流量。它将数据包分组为流：地址、协议、端口和 DSCP 值的每种组合对应一行，并显示每个流双向的速率。使用它可了解谁在使用链路、链路上运行哪些协议，或某个连接的数据包是否到达。
 
-Torch 在防火墙过滤接收到的数据包之前即可看到这些数据包，因此被防火墙规则丢弃的流量仍会显示在数据包到达的接口上。路由器发送的数据包在离开时计数，因此在 forward 链中被丢弃的流量不会出现在出接口上。Torch 运行期间，路由器会关闭 IP fast path 和 FastTrack；[数据包嗅探器](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) 运行时也如此。在繁忙的路由器上，此期间 CPU 负载会上升。要查看数据包内容或将其保存到文件，请改用数据包嗅探器。
+Torch 在防火墙过滤接收到的数据包之前即可看到这些数据包，因此被防火墙规则丢弃的流量仍会显示在数据包到达的接口上。路由器发送的数据包在离开时计数，因此在 forward 链中被丢弃的流量不会出现在出接口上。Torch 运行期间，路由器会关闭 IP fast path 和 FastTrack；[数据包嗅探器](./packet-sniffer.md) 运行时也如此。在繁忙的路由器上，此期间 CPU 负载会上升。要查看数据包内容或将其保存到文件，请改用数据包嗅探器。
 
 Torch 会一直运行，直到你按 <kbd>Control</kbd>+<kbd>C</kbd> 停止。要在设定时间后停止，请添加 `duration`，例如 `duration=10s`。
 
@@ -106,7 +102,7 @@ ip            icmp            0  203.0.113.1  203.0.113.2  165.6kbps  0bps      
 ip            icmp           46  203.0.113.1  203.0.113.2  0bps       165.6kbps           0          50
 ```
 
-Torch 不显示帧的 VLAN 优先级（PCP）；使用 [数据包嗅探器](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) 查看。
+Torch 不显示帧的 VLAN 优先级（PCP）；使用 [数据包嗅探器](./packet-sniffer.md) 查看。
 
 ## 查看防火墙丢弃的流量 {#see-traffic-that-the-firewall-drops}
 
@@ -122,7 +118,7 @@ MAC-PROTOCOL  IP-PROTOCOL  DSCP  SRC-ADDRESS    DST-ADDRESS   TX    RX         T
 ip            icmp            0  192.168.88.21  192.168.88.1  0bps  197.3kbps           0          48
 ```
 
-请求到达（`RX`），路由器未返回任何数据（`TX` 为 0）。仅单向有流量时出现相同现象，也可能是回复经另一路径返回或从未返回，因此请检查规则本身的计数器，确认该规则正在丢弃流量：`/ip/firewall/filter/print stats`（见 [Filter](/docs/firewall-and-quality-of-service/firewall/filter)）。
+请求到达（`RX`），路由器未返回任何数据（`TX` 为 0）。仅单向有流量时出现相同现象，也可能是回复经另一路径返回或从未返回，因此请检查规则本身的计数器，确认该规则正在丢弃流量：`/ip/firewall/filter/print stats`（见 [过滤器](../firewall-and-quality-of-service/firewall/filter.md)）。
 
 ## 查看哪个 CPU 处理流量 {#see-which-cpu-handles-the-traffic}
 
@@ -153,10 +149,10 @@ Torch 运行期间，路由器将对所有流量关闭 IP fast path 和 FastTrac
 
 Torch 只能查看到达路由器 CPU 并经过被监控接口的数据包：
 
-- 在启用硬件卸载的网桥上，交换芯片不经过 CPU 即可转发各端口之间的流量，因此 Torch 无法查看该流量。未知单播、广播及部分组播流量仍会到达 CPU，因此仍可查看。参阅 [硬件卸载与 MAC 学习时的数据包流向](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#packet-flow-with-hardware-offloading-and-mac-learning)。
-- 使用 [L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading) 时，交换芯片转发的路由流量同样不会到达 CPU。
+- 在启用硬件卸载的网桥上，交换芯片不经过 CPU 即可转发各端口之间的流量，因此 Torch 无法查看该流量。未知单播、广播及部分组播流量仍会到达 CPU，因此仍可查看。参阅 [硬件卸载与 MAC 学习时的数据包流向](../bridging-and-switching/user-guides/layer2-misconfiguration.md#packet-flow-with-hardware-offloading-and-mac-learning)。
+- 使用 [L3 硬件卸载](../bridging-and-switching/l3-hardware-offloading.md) 时，交换芯片转发的路由流量同样不会到达 CPU。
 - 启用 client-to-client forwarding 后，无线客户端之间的单播流量对 Torch 不可见。
 
-Torch 显示协议和 IP 地址，不显示 MAC 地址。要查找主机的 MAC 地址，请查看其在 [DHCP Server](/docs/network-management/dhcp/server#leases) 中的租约。
+Torch 显示协议和 IP 地址，不显示 MAC 地址。要查找主机的 MAC 地址，请查看其在 [DHCP Server](../network-management/dhcp/server.md#leases) 中的租约。
 
-所有参数请参阅 CLI 参考中的 [`/tool/torch`](/docs/cli-reference/tool/torch)。
+所有参数请参阅 CLI 参考中的 [`/tool/torch`](../cli-reference/tool/torch.md)。

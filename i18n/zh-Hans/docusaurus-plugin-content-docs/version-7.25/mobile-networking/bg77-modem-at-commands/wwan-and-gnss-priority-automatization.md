@@ -3,10 +3,10 @@ title: "WWAN 和 GNSS 优先级自动化"
 source: https://manual.mikrotik.com/docs/7.25/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "WWAN 和 GNSS 优先级自动化"
-translated_at: "2026-12-17T07:12:59.075Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 # 概述 {#overview}

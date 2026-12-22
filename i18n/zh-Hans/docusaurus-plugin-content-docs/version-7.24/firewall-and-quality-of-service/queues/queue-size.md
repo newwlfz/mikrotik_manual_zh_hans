@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/queue-size
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "队列大小"
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
 队列的最大允许大小可以指定为最大内存限制，但许多算法将其简化为最大数据包数量，因此实际占用的内存会随数据包大小而变化。

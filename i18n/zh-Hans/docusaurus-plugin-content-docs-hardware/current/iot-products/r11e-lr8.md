@@ -3,9 +3,6 @@ title: "R11e-LR8"
 slug: /r11e-lr8
 source: https://manual.mikrotik.com/hardware/r11e-lr8
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/r11e-lr8-d0ac4256b0bb1ec57c362648c9c7ec3a.pdf" target="_blank" rel="noopener">PDF 文件</a>。

@@ -5,10 +5,6 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/network-management/arp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T20:07:27.085Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 **子菜单：** `/ip/arp`
@@ -39,7 +35,7 @@ translation_source: "llm"
 | **VRF** (string) | 指示此 ARP 条目关联的 VRF。 |
 
 :::warning
-ARP 条目的默认最大数量取决于已安装的 RAM 容量。可通过命令 “`/ip/settings/set max-neighbor-entries=`x” 进行调整，详情请参阅 [IPv4 设置](/docs/cli-reference/ip/settings)。
+ARP 条目的默认最大数量取决于已安装的 RAM 容量。可通过命令 “`/ip/settings/set max-neighbor-entries=`x” 进行调整，详情请参阅 [IPv4 设置](../cli-reference/ip/settings.md)。
 :::
 
 ## ARP 模式 {#arp-modes}

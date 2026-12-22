@@ -8,6 +8,9 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/wireguard
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 WireGuard 是一种简单、快速且现代的 VPN，采用先进的密码学技术。与 IPsec 相比，它力求更快、更简单、更精简，并且性能显著高于 OpenVPN。WireGuard 是一种通用 VPN，既面向嵌入式接口，也面向超级计算机，适用于多种不同场景。它最初面向 Linux 内核发布，现已跨平台（Windows、macOS、BSD、iOS、Android），并可广泛部署。

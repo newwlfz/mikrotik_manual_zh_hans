@@ -2,10 +2,6 @@
 title: "reverse-proxy"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/reverse-proxy
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T15:28:39.004Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -14,11 +10,11 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-每条规则将单个主机名的 HTTPS 请求转发到 HTTP 服务器。反向代理在 [`/ip/service`](/docs/cli-reference/ip/service) 的 `reverse-proxy` 服务端口上接受 HTTPS 连接，选择 `sni` 与客户端发送的服务器名称相匹配的规则，使用该规则的证书终止 TLS，并将请求以 HTTP 形式转发到 `ip-address` 和 `port`。仅当存在至少一条已启用的规则时，该服务端口才打开。概览和示例请参阅 [反向代理](/docs/network-management/proxy/reverse-proxy)。
+每条规则将单个主机名的 HTTPS 请求转发到 HTTP 服务器。反向代理在 [`/ip/service`](./service.md) 的 `reverse-proxy` 服务端口上接受 HTTPS 连接，选择 `sni` 与客户端发送的服务器名称相匹配的规则，使用该规则的证书终止 TLS，并将请求以 HTTP 形式转发到 `ip-address` 和 `port`。仅当存在至少一条已启用的规则时，该服务端口才打开。概览和示例请参阅 [反向代理](../../network-management/proxy/reverse-proxy.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The rule is disabled. New rules are created enabled.</ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic">The rule was created by RouterOS for a container app with `use-https=yes` and a web interface (see [`/app`](/docs/cli-reference/app)). Its `sni` is the host name of the app URL, and its certificate is the one set in `/app/settings`.</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">The rule was created by RouterOS for a container app with `use-https=yes` and a web interface (see [`/app`](../app.md)). Its `sni` is the host name of the app URL, and its certificate is the one set in `/app/settings`.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
@@ -27,6 +23,6 @@ translation_source: "llm"
 , ip: ipAddr
  }" mandatory="1">IPv4 or IPv6 address of the server the requests are forwarded to. The router connects from its own address and forwards each request as HTTP/1.1. It keeps the `Host` header and adds `X-Forwarded-For` and `X-Real-Ip` with the address of the client, `X-Forwarded-Proto: https`, `X-Forwarded-Host` and `Forwarded`.</ArgTableRow>
 <ArgTableRow arg="port" typ="num" mandatory="1">TCP port of the server. The router always connects with plain HTTP, also when the port is 443, so the server must accept HTTP on this port.</ArgTableRow>
-<ArgTableRow arg="certificate" typ="enum (none)">Certificate the router presents to clients of this rule, for example one issued for the `sni` host name. With `none`, the certificate of the `reverse-proxy` service in [`/ip/service`](/docs/cli-reference/ip/service) is used. When that is also `none`, the TLS handshake fails, and the `rproxy` log shows `certificate missing for rule <sni>`. Default: none.</ArgTableRow>
+<ArgTableRow arg="certificate" typ="enum (none)">Certificate the router presents to clients of this rule, for example one issued for the `sni` host name. With `none`, the certificate of the `reverse-proxy` service in [`/ip/service`](./service.md) is used. When that is also `none`, the TLS handshake fails, and the `rproxy` log shows `certificate missing for rule <sni>`. Default: none.</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum"></ArgTableRow>
 </ArgTable>

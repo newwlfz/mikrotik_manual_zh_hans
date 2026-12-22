@@ -2,10 +2,10 @@
 title: "settings"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/lte/settings
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T02:55:47.322Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -19,10 +19,10 @@ translation_source: "tm"
 <ArgTableRow arg="esim-channel" typ="enum (auto | at)"></ArgTableRow>
 <ArgTableRow arg="firmware-path" typ="string"></ArgTableRow>
 <ArgTableRow arg="log-dir" typ="file" syscap="modemlog"></ArgTableRow>
-<ArgTableRow arg="log-file-count" typ="num" syscap="modemlog">number of rotated modem log files kept in log-dir</ArgTableRow>
-<ArgTableRow arg="log-filter-file" typ="file" syscap="modemlog">filter file to use for modem log capture</ArgTableRow>
-<ArgTableRow arg="info-polling-interval" typ="num" syscap="tr069-client">info polling interval in seconds</ArgTableRow>
-<ArgTableRow arg="link-recovery-timer" typ="num">in seconds</ArgTableRow>
+<ArgTableRow arg="log-file-count" typ="num" syscap="modemlog">在 log-dir 中保留的轮转调制解调器日志文件数量</ArgTableRow>
+<ArgTableRow arg="log-filter-file" typ="file" syscap="modemlog">用于捕获调制解调器日志的过滤器文件</ArgTableRow>
+<ArgTableRow arg="info-polling-interval" typ="num" syscap="tr069-client">info 轮询间隔，单位为秒</ArgTableRow>
+<ArgTableRow arg="link-recovery-timer" typ="num">单位为秒</ArgTableRow>
 <ArgTableRow arg="sim-slot" typ="enum" syscap="sim-slot"></ArgTableRow>
 <ArgTableRow arg="sim-link" typ="enum" syscap="sim-link"></ArgTableRow>
 <ArgTableRow arg="external-antenna" typ="enum (auto | main | div | both | none)" syscap="modem-antenna-switch"></ArgTableRow>

@@ -2,10 +2,6 @@
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/neighbor
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T14:58:56.614Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -40,7 +36,7 @@ translation_source: "llm"
 <ArgTableRow arg="identity" typ="string">Configured system identity of the discovered device.</ArgTableRow>
 <ArgTableRow arg="platform" typ="string">Name of the platform, e.g. "MikroTik", "cisco".</ArgTableRow>
 <ArgTableRow arg="version" typ="string">Version number of installed software on the remote device.</ArgTableRow>
-<ArgTableRow arg="unpack" typ="enum (none | simple | uncompress-headers | uncompress-all) { none:0x00, simple:0x01, uncompress-headers:0x03, uncompress-all:0x07 }">The [IP packing](/docs/system-information-and-utilities/ip-packing) unpacking setting that the neighbor announces. A router packs toward the neighbor only when it announces unpacking. `simple`, `uncompress-headers` and `uncompress-all` correspond to the `unpacking` values `simple`, `compress-headers` and `compress-all`.</ArgTableRow>
+<ArgTableRow arg="unpack" typ="enum (none | simple | uncompress-headers | uncompress-all) { none:0x00, simple:0x01, uncompress-headers:0x03, uncompress-all:0x07 }">The [IP 打包](../../system-information-and-utilities/ip-packing.md) unpacking setting that the neighbor announces. A router packs toward the neighbor only when it announces unpacking. `simple`, `uncompress-headers` and `uncompress-all` correspond to the `unpacking` values `simple`, `compress-headers` and `compress-all`.</ArgTableRow>
 <ArgTableRow arg="age" typ="time">Time interval since the last discovery packet was received.</ArgTableRow>
 <ArgTableRow arg="uptime" typ="time">Uptime of the remote device. Shown only for devices with RouterOS installed.</ArgTableRow>
 <ArgTableRow arg="software-id" typ="string">RouterOS software ID on the remote device. Applies only to devices with RouterOS installed.</ArgTableRow>

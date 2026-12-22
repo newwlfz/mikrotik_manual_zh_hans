@@ -8,13 +8,13 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/network-management/cloud/file-share
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "文件共享"
-translated_at: "2026-12-17T07:43:09.459Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-File Share 可通过链接，将路由器存储（例如 USB 驱动器）中的目录或单个文件发布到互联网。路由器通过 HTTPS 在 `https://<serial>.routingthecloud.net/s/<key>` 上提供每个共享，其中 `<serial>` 是路由器的序列号，`<key>` 是该共享的随机密钥。路由器会自动为该名称获取 Let's Encrypt 证书。当无法从互联网直接访问路由器时，连接会经由 MikroTik 中继服务器（请参阅[路由器如何连接到云端](/docs/network-management#how-the-router-reaches-the-cloud)）。访问者只需该链接，你也可以允许他们上传文件。
+File Share 可通过链接，将路由器存储（例如 USB 驱动器）中的目录或单个文件发布到互联网。路由器通过 HTTPS 在 `https://<serial>.routingthecloud.net/s/<key>` 上提供每个共享，其中 `<serial>` 是路由器的序列号，`<key>` 是该共享的随机密钥。路由器会自动为该名称获取 Let's Encrypt 证书。当无法从互联网直接访问路由器时，连接会经由 MikroTik 中继服务器（请参阅[路由器如何连接到云端](../../network-management.md#how-the-router-reaches-the-cloud)）。访问者只需该链接，你也可以允许他们上传文件。
 
 ## 共享目录或文件 {#share-a-directory-or-file}
 
@@ -93,7 +93,7 @@ Flags: I - INVALID
 
 路由器会请求中继服务器测试能否从互联网直接访问路由器。当无法直接访问时（例如在 NAT 后面），路由器会保持与中继的连接处于打开状态，并且该名称会解析到中继。中继会将访问者的加密连接转发到路由器，而路由器不会在其自身地址上监听 TCP 端口 443。当另一个服务（例如 `www-ssl`（通过 HTTPS 的 WebFig））已在使用路由器上的 TCP 端口 443 时，File Share 也会使用中继。`/ip/cloud/back-to-home-file/settings` 中的 `relay-ipv4-status` 和 `relay-ipv6-status` 会显示与中继的连接。
 
-[Back To Home](/docs/network-management/cloud/back-to-home) 用户若拥有 `file-access`，则使用同一服务。添加此类用户也会让路由器申请证书。
+[Back To Home](./back-to-home.md) 用户若拥有 `file-access`，则使用同一服务。添加此类用户也会让路由器申请证书。
 
 ### 路由器上的变化 {#what-changes-on-the-router}
 
@@ -101,4 +101,4 @@ Flags: I - INVALID
 - 证书以 `fileshare-<serial>.routingthecloud.net` 的名称存储在 `/certificate` 中。它由 ACME 客户端管理，续期由路由器调度；`certificate,info` 日志会显示证书的创建时间、导入时间以及下次更新的到期时间。
 - 删除最后一个共享后，`/ip/cloud/back-to-home-file/settings` 中的 `enabled` 为 `no`，但 `dns-name` 仍保留在设置中。
 
-有关所有属性的说明，请参阅 CLI 参考中的 [`/ip/cloud/back-to-home-file`](/docs/cli-reference/ip/cloud/back-to-home-file) 和 [`/ip/cloud/back-to-home-file/settings`](/docs/cli-reference/ip/cloud/back-to-home-file/settings)。
+有关所有属性的说明，请参阅 CLI 参考中的 [`/ip/cloud/back-to-home-file`](../../cli-reference/ip/cloud/back-to-home-file.md) 和 [`/ip/cloud/back-to-home-file/settings`](../../cli-reference/ip/cloud/back-to-home-file/settings.md)。

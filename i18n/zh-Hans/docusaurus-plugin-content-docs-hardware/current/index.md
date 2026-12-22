@@ -3,6 +3,9 @@ title: "硬件指南"
 sidebar_position: 1
 source: https://manual.mikrotik.com/hardware/
 captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "硬件指南"
 ---
 

@@ -7,13 +7,9 @@ tags:
   - 'caching'
 source: https://manual.mikrotik.com/docs/7.25/network-management/proxy/web-proxy
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
-**Sub-menu:** `/ip/proxy`
+**子菜单：** `/ip/proxy`
 
 Web Proxy 接受来自你网络中的客户端的 Web 请求，并替客户端从服务器获取内容。可用于：
 
@@ -25,7 +21,7 @@ Web Proxy 接受来自你网络中的客户端的 Web 请求，并替客户端�
 
 HTTPS 内容在客户端与服务器之间加密，因此代理仅对其进行中继。路由器可以按主机名、地址和端口允许或拒绝 HTTPS 连接，但无法查看请求路径或缓存内容，也无法在透明模式下接收 HTTPS 连接。按路径过滤和缓存仅适用于纯 HTTP。
 
-Web Proxy 默认禁用。在 `home` 和 `basic` [Device-mode](/docs/system-information-and-utilities/device-mode) 下不可用。
+Web Proxy 默认禁用。在 `home` 和 `basic` [Device-mode](../../system-information-and-utilities/device-mode.md) 下不可用。
 
 ## 设置常规代理 {#set-up-a-regular-proxy}
 
@@ -303,4 +299,4 @@ access、cache 和 direct 列表的 `method` 匹配器接受 [RFC 9110](https://
 
 `max-client-connections` 限制客户端连接数，默认值为 600。达到该上限后，新请求会等待，直到有空闲连接。
 
-所有属性均在 [`/ip/proxy`](/docs/cli-reference/ip/proxy) CLI 参考中说明。
+所有属性均在 [`/ip/proxy`](../../cli-reference/ip/proxy.md) CLI 参考中说明。

@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation/vultr
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CHR：Vultr 安装"
-translated_at: "2026-12-13T09:10:41.076Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 Vultr 拥有[二十多个数据中心位置](https://www.vultr.com/features/datacenter-locations/)，您可以选择在这些位置部署 MikroTik CHR，以获得最佳的[吞吐量和延迟](https://nj-us-ping.vultr.com/)。  
@@ -79,4 +79,4 @@ Vultr 拥有[二十多个数据中心位置](https://www.vultr.com/features/data
 
 8. 输入上一步设置的强密码。
 
-至此完成基本安装。请[加固您的 MikroTik CHR 路由器](/docs/getting-started/securing-your-router)，并参阅[文档](/docs/getting-started/first-time-configuration)以将服务器配置为生产用途。有关 Vultr 的 [VPC](https://docs.vultr.com/products/network/vpc) 和[防火墙](https://docs.vultr.com/vultr-firewall)功能，请访问 Vultr 网站。
+至此完成基本安装。请[加固您的 MikroTik CHR 路由器](../../../securing-your-router.md)，并参阅[文档](../../../first-time-configuration.md)以将服务器配置为生产用途。有关 Vultr 的 [VPC](https://docs.vultr.com/products/network/vpc) 和[防火墙](https://docs.vultr.com/vultr-firewall)功能，请访问 Vultr 网站。

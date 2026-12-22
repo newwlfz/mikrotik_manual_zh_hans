@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/hardware
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "硬件"
-translated_at: "2026-12-13T15:30:57.057Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 硬件文档涵盖 RouterBOARD 设备、端口、磁盘、LED、PoE-out、接地、USB 功能、产品命名及相关平台细节。在规划、安装或排查 MikroTik 硬件问题时，请使用本节。

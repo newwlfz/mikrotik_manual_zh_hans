@@ -7,10 +7,6 @@ tags:
   - 'settings'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/tftp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T23:46:09.377Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Trivial File Transfer Protocol，简称 TFTP，是一种用于传输文件的非常简单的协议。每个非末尾数据包均单独确认。

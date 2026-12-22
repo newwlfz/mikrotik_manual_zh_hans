@@ -8,13 +8,13 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wireless/wifi/configuring-standalone-access-point
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "配置独立接入点"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-**Package:** `wifi-qcom`
+**软件包：** `wifi-qcom`
 
 :::info
 本指南适用于运行 `wifi-qcom` 软件包/驱动程序的 802.11 AX 设备。
@@ -23,13 +23,13 @@ translation_source: "llm"
 Wi-Fi 设备可以扮演不同的角色。几乎每个家庭都有的最常见设备称为 Wi-Fi 路由器。典型的 Wi-Fi 路由器通常具有 WAN 端口（用于连接 ISP）、LAN 端口（用于本地 PC、有线打印机等）以及 WLAN 网络（Wi-Fi 网络）。路由器也称为“网关”和“防火墙”，因为它们充当本地网络客户端通往互联网的“入口”（这些设备会将连接到 LAN 的客户端“隐藏”在其后方并保护它们）。
 
 :::info
-路由器是防火墙/网关设备，其上连接有 ISP 线缆，受[防火墙保护](/docs/firewall-and-quality-of-service/firewall)，并启用了 [DHCP-server](/docs/network-management/dhcp/server) 功能（该功能为通过无线和有线方式连接的 LAN 客户端提供 IP 地址）。
+路由器是防火墙/网关设备，其上连接有 ISP 线缆，受[防火墙保护](../../firewall-and-quality-of-service/firewall.md)，并启用了 [DHCP-server](../../network-management/dhcp/server.md) 功能（该功能为通过无线和有线方式连接的 LAN 客户端提供 IP 地址）。
 :::
 
 Wi-Fi 设备的另一种角色称为“接入点”，简称“AP”。这类设备通常通过以太网连接（连接到路由器的 LAN 端口）连接到主“路由器/网关/防火墙”；它们不受防火墙保护，也不启用 DHCP-server 功能（它们不提供 IP 地址）。AP 的所有 Wi-Fi 和 LAN 接口/端口均已桥接，因此 AP 从路由器连接中“获取” IP 地址，并将其“传递”给连接到 AP 的客户端（充当“layer2”网桥/交换机）。
 
 :::info
-接入点是“网桥”设备，通过以太网线缆连接到路由器；它们不受[防火墙保护](/docs/firewall-and-quality-of-service/firewall)，并且已禁用 [DHCP-server](/docs/network-management/dhcp/server) 功能（它们将来自路由器的 DHCP 请求“桥接”到 AP 的客户端）。
+接入点是“网桥”设备，通过以太网线缆连接到路由器；它们不受[防火墙保护](../../firewall-and-quality-of-service/firewall.md)，并且已禁用 [DHCP-server](../../network-management/dhcp/server.md) 功能（它们将来自路由器的 DHCP 请求“桥接”到 AP 的客户端）。
 :::
 
 换言之，**Wi-Fi 路由器** **就是** **一种具备附加功能的 AP**。
@@ -43,7 +43,7 @@ AP（用于发射 Wi-Fi 网络的设备）工作在 2.4 和/或 5 GHz 频率上�
 :::warning
 **本指南适用于**“基础”或所谓的**“独立”AP 配置**。如果您使用的是第三方厂商的 Wi-Fi 路由器（非 MikroTik）、旧款 Wi-Fi 5（AC）MikroTik 路由器，或者之前的配置中完全没有 Wi-Fi AP，则可以使用本指南。
 
-**对于使用 `wifi-qcom` 软件包/驱动程序的 AP 配置，请使用 [CAPsMAN 管理](/docs/wireless/wifi/capsman)**，因为它启用 802.11 r/k/v 漫游标准，可使客户端切换更平滑。
+**对于使用 `wifi-qcom` 软件包/驱动程序的 AP 配置，请使用 [CAPsMAN 管理](./capsman.md)**，因为它启用 802.11 r/k/v 漫游标准，可使客户端切换更平滑。
 :::
 
 :::note
@@ -56,12 +56,12 @@ AP（用于发射 Wi-Fi 网络的设备）工作在 2.4 和/或 5 GHz 频率上�
 请记住这一点！一些具有良好算法（决策能力）的设备会正常漫游，而另一些设备则可能一直连接到信号较差（距离最远）的 AP。
 :::
 
-MikroTik 的大多数 Wi-Fi 设备（即使不是全部）出厂时已预配置为[“路由器”角色](/docs/getting-started/first-time-configuration)。本指南将介绍如何将其转换为独立 AP 角色设备（二层桥接 AP）。
+MikroTik 的大多数 Wi-Fi 设备（即使不是全部）出厂时已预配置为[“路由器”角色](../../getting-started/first-time-configuration.md)。本指南将介绍如何将其转换为独立 AP 角色设备（二层桥接 AP）。
 
 ## 接入点设置 {#access-point-setup}
 
 :::warning
-由于需要更改 Wi-Fi 和端口相关配置，建议使用 MAC 地址，通过以太网端口/网线连接到设备进行设置。您可以使用 [Winbox](/docs/management-tools/winbox) 的“Neighbors”选项卡，然后双击列表中设备的 MAC 地址。这样，之后更改接口相关设置时，就不会失去访问权限。
+由于需要更改 Wi-Fi 和端口相关配置，建议使用 MAC 地址，通过以太网端口/网线连接到设备进行设置。您可以使用 [Winbox](../../management-tools/winbox.md) 的“Neighbors”选项卡，然后双击列表中设备的 MAC 地址。这样，之后更改接口相关设置时，就不会失去访问权限。
 :::
 
 整体配置：
@@ -166,7 +166,7 @@ add configuration.mode=ap .ssid=guest.ssid.2 disabled=no master-interface=wifi2 
 
 ### 桥接与列表 {#bridging-and-listing}
 
-[Bridge all ports](/docs/bridging-and-switching#example-1):
+[Bridge all ports](../../bridging-and-switching.md#example-1):
 
 ```ros
 /interface/bridge
@@ -191,10 +191,10 @@ add comment=defconf interface=bridge list=LAN
 add interface=bridge
 ```
 
-在网桥接口上配置 [DHCP-client](/docs/network-management/dhcp/client#configuration-examples)，使 AP 本身及其所有连接的客户端都从主路由器获取 IP 地址。
+在网桥接口上配置 [DHCP-client](../../network-management/dhcp/client.md#configuration-examples)，使 AP 本身及其所有连接的客户端都从主路由器获取 IP 地址。
 
-禁用 [DHCP-server](/docs/network-management/dhcp/server) 功能。
+禁用 [DHCP-server](../../network-management/dhcp/server.md) 功能。
 
 ### Address
 
-如果路由器网络使用同一子网，请删除或禁用默认配置中由网桥分配的 [IP 地址](/docs/getting-started/networking-fundamentals#address-configuration)，以免其与网关 IP 发生“冲突”。
+如果路由器网络使用同一子网，请删除或禁用默认配置中由网桥分配的 [IP 地址](../../getting-started/networking-fundamentals.md#address-configuration)，以免其与网关 IP 发生“冲突”。

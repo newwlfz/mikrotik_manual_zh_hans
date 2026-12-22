@@ -6,10 +6,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/routeros-licensing/mikrotik-hardware
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "MikroTik 硬件许可"
-translated_at: "2026-12-16T07:26:45.393Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 许可基础 {#licensing-basics}
@@ -28,7 +28,7 @@ translation_source: "llm"
 [admin@MikroTik] >
 ```
 
-相同的信息也可在 [WinBox](/docs/management-tools/winbox) 或 [WebFig](/docs/management-tools/webfig) 中查看。
+相同的信息也可在 [WinBox](../../management-tools/winbox.md) 或 [WebFig](../../management-tools/webfig.md) 中查看。
 
 ```text
 [admin@MikroTik] /system/license/print 
@@ -182,4 +182,4 @@ MikroTik 硬件包含一个永久绑定到设备的嵌入式许可证。该许�
 
 涵盖 RouterOS x86 系统要求与安装方法，包括 USB 和 Netinstall 部署。
 
-[x86 Installation Guide](/docs/getting-started/installation-and-upgrade/install/x86-installation)
+[x86 安装](../installation-and-upgrade/install/x86-installation.md)

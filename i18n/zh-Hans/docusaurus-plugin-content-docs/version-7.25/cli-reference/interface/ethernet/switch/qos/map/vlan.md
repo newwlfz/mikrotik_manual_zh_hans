@@ -2,10 +2,10 @@
 title: "vlan"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/qos/map/vlan
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T01:31:19.241Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -25,9 +25,9 @@ translation_source: "tm"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="map" typ="enum">The name of the mapping table.</ArgTableRow>
+<ArgTableRow arg="map" typ="enum">映射表的名称。</ArgTableRow>
 <ArgTableRow arg="pcp" typ="multi { pcp-range: range [0 .. 7]
- }" mandatory="1">VLAN priority (PCP) value(-s) for the lookup.</ArgTableRow>
-<ArgTableRow arg="dei-only" typ="bool">Maps only packets with DEI (formerly CFI) bit set in the VLAN header.</ArgTableRow>
-<ArgTableRow arg="profile" typ="enum" mandatory="1">The name of the QoS profile to assign to the matched packets.</ArgTableRow>
+ }" mandatory="1">用于查找的 VLAN 优先级（PCP）值。</ArgTableRow>
+<ArgTableRow arg="dei-only" typ="bool">仅映射 VLAN 头中设置了 DEI（原 CFI）位的数据包。</ArgTableRow>
+<ArgTableRow arg="profile" typ="enum" mandatory="1">要分配给匹配数据包的 QoS 配置文件的名称。</ArgTableRow>
 </ArgTable>

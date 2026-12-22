@@ -3,9 +3,6 @@ title: "SXTsq-series"
 slug: /sxtsq-series
 source: https://manual.mikrotik.com/hardware/sxtsq-series
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 ![SXTsq Lite5](/img/cc76e9d8f812a4f3.webp)

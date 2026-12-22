@@ -7,11 +7,11 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:59:31.160Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "NordVPN 与 RouterOS 之间的 IKEv2 EAP"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 从 RouterOS v6.45 开始，可以使用 EAP 认证与 NordVPN 服务器建立 IKEv2 安全隧道。本页介绍如何配置。

@@ -5,10 +5,6 @@ sidebar_label: 'domain'
 captured_at: '2026-12-12T06:36:03.410Z'
 pagination_prev: "cli-reference/interface/bridge/msrp/attributes"
 pagination_next: "cli-reference/interface/bridge/msrp/domain/attributes"
-translated_at: "2026-12-12T17:10:00.931Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ## interface/bridge/msrp/domain 

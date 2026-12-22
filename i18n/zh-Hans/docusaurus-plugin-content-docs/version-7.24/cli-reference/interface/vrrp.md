@@ -2,9 +2,9 @@
 title: "vrrp"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/vrrp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T19:03:43.032Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -32,7 +32,7 @@ translation_source: "llm"
  }"></ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="group-master" typ="iface_enum { :0, none:0, self }">deprecated</ArgTableRow>
-<ArgTableRow arg="group-authority" typ="iface_enum { :0, none:0, self }">VRRP interface-authority that controls the entire group</ArgTableRow>
+<ArgTableRow arg="group-authority" typ="iface_enum { :0, none:0, self }">控制整个组的 VRRP 接口权限</ArgTableRow>
 <ArgTableRow arg="vrid" typ="num"></ArgTableRow>
 <ArgTableRow arg="priority" typ="num"></ArgTableRow>
 <ArgTableRow arg="interval" typ="time"></ArgTableRow>
@@ -47,11 +47,11 @@ translation_source: "llm"
  }"></ArgTableRow>
 <ArgTableRow arg="version" typ="enum (2 | 3) { 2:2, 3:3 }"></ArgTableRow>
 <ArgTableRow arg="v3-protocol" typ="enum (ipv4 | ipv6) { ipv4:1, ipv6:2 }"></ArgTableRow>
-<ArgTableRow arg="v3-checksum-as-v2" typ="bool">Controls if pseudoheader checksum is included for v3 ipv4 packets</ArgTableRow>
-<ArgTableRow arg="sync-connection-tracking" typ="bool">Connection tracking data exchange between master and backup</ArgTableRow>
-<ArgTableRow arg="remote-address" typ="ipAddr">Forces address of the sender or receiver of Conntrack data</ArgTableRow>
+<ArgTableRow arg="v3-checksum-as-v2" typ="bool">控制 v3 ipv4 数据包是否包含伪首部校验和</ArgTableRow>
+<ArgTableRow arg="sync-connection-tracking" typ="bool">主用和备用之间的连接跟踪数据交换</ArgTableRow>
+<ArgTableRow arg="remote-address" typ="ipAddr">强制指定 Conntrack 数据的发送方或接收方地址</ArgTableRow>
 <ArgTableRow arg="connection-tracking-mode" typ="enum (passive-active | active-active) { passive-active:0, active-active:1 }"></ArgTableRow>
-<ArgTableRow arg="connection-tracking-port" typ="num">Port used for Conntrack data sync</ArgTableRow>
+<ArgTableRow arg="connection-tracking-port" typ="num">用于 Conntrack 数据同步的端口</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

@@ -1,16 +1,16 @@
 ---
-title: "逐步安装"
+title: "分步安装"
 description: "本页提供在 MikroTik RouterOS 上安装和配置 LoRa mini-PCIe 卡的分步指南，涵盖硬件安装、GUI 设置、包管理以及初始网络服务器配置。"
 tags:
   - 'lora'
   - 'winbox'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/lora/user-guides/step-by-step-installation
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "逐步安装"
-translated_at: "2026-12-13T17:29:37.943Z"
+sidebar_label: "分步安装"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### LoRa 卡安装 {#lora-card-installation}
@@ -66,4 +66,4 @@ Winbox 可从 [链接](https://mikrotik.com/download/winbox) 下载。
 导航到 Traffic 选项卡，以监控周围节点发送的请求：
 ![](/img/399073389e674daf.webp)
 
-以上是 LoRa mini-PCIe 卡的基本安装和配置。如需其他设置，请参阅：[General Properties](/docs/internet-of-things/lora/general-properties)
+以上是 LoRa mini-PCIe 卡的基本安装和配置。如需其他设置，请参阅：[常规属性](../general-properties.md)

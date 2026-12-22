@@ -7,11 +7,11 @@ tags:
   - 'board-features'
 source: https://manual.mikrotik.com/docs/7.25/hardware/product-naming
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "产品命名"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 简介 {#introduction}

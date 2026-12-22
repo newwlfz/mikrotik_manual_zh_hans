@@ -8,16 +8,19 @@ tags:
   - 'bonding'
 source: https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptmp-cli-example
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "PtMP CLI 故障切换示例"
 ---
 
-## 摘要 {#summary}
+## 摘要
 
 本示例介绍如何在 CLI 中将自动故障转移（bonding）的 5Ghz 链路与 60Ghz 设备组合配置。  
 当 60Ghz 无线连接中断时，将自动使用 bonding 接口。  
 本示例在空配置状态下使用 [[WinBox](https://mikrotik.com/download)] 工具完成。
 
-## 逐步连接设备 {#connect-to-the-device-step-by-step}
+## 逐步连接设备
 
 - 配置重置后，仅可使用 mac-telnet。
    通过 MAC 地址连接设备，或使用 WinBox 的 New terminal，执行命令查找 W60G 设备的 MAC 地址：
@@ -42,7 +45,7 @@ sidebar_label: "PtMP CLI 故障切换示例"
  Connected to C4:AD:34:84:EE:5D 
 ```
 
-## 配置网桥 {#configure-bridge}
+## 配置网桥
 
 - 要添加新网桥并为其分配网桥成员，请执行以下命令：
 
@@ -58,11 +61,11 @@ Flags: X - disabled, R - running
  0 R name="bridge" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled arp-timeout=auto mac-address=1A:7F:BB:41:B0:94 protocol-mode=rstp  fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6  vlan-filtering=no dhcp-snooping=no
 ```
 
-## 设置 60Ghz 无线连接 {#set-up-60ghz-wireless-connection}
+## 设置 60Ghz 无线连接
 
 之前说明的所有步骤与 Bridge 和 Station 设备相同。配置无线接口时，需要使用不同的模式。  
   
-### 适用于 ap-bridge 设备 {#for-ap-bridge-device}
+### 适用于 ap-bridge 设备
 
 - 选择 SSID、Password、frequency，并选择在本次设置中充当 **ap-bridge** 的网桥模式选项，具体请参见示例。
 - 设置完所需参数后，启用 W60G 接口。
@@ -75,7 +78,7 @@ Flags: X - disabled, R - running
 [admin@MikroTik] > /interface/w60g/enable wlan60-1 
 ```
 
-### 适用于 station 设备 {#for-station-devices}
+### 适用于 station 设备
 
 - 选择与网桥设备相同的 SSID、Password 和 frequency，并选择 station-bridge 模式选项，该选项将在设置中充当 **station**，请参阅示例。
 - 最多可将 8 个 station 设备连接到单个 AP，以用作 fail-over。
@@ -89,9 +92,9 @@ Flags: X - disabled, R - running
 [admin@MikroTik] > /interface/w60g/enable wlan60-1
 ```
 
-## 设置 5Ghz 无线连接 {#set-up-5ghz-wireless-connection}
+## 设置 5Ghz 无线连接
 
-### 适用于 ap-bridge 设备 {#for-ap-bridge-device-1}
+### 适用于 ap-bridge 设备
 
 - 选择 SSID、Password、frequency，并选择将在该配置中充当 **bridge** 的 bridge mode 选项，请参阅示例。
 - 设置所需参数后，启用 5GHz 接口。
@@ -102,7 +105,7 @@ Flags: X - disabled, R - running
 [admin@MikroTik] > /interface/wireless/enable wlan1 
 ```
 
-### 适用于 station 设备 {#for-station-devices-1}
+### 适用于 station 设备
 
 - 选择与网桥设备相同的 SSID、Password、frequency，并选择将在该配置中充当 **station** 的 station-bridge mode 选项。请参阅示例。
 - 最多可将 8 个 station 设备连接到单个 AP，用作故障转移。
@@ -114,7 +117,7 @@ Flags: X - disabled, R - running
 [admin@MikroTik] > /interface/wireless/enable wlan1
 ```
 
-## 为接入点配置网桥 {#configure-bridge-for-access-point}
+## 为接入点配置网桥
 
 - 为 AP 配置网桥，以确保 5ghz 作为故障转移正常工作。需要桥接 **wlan1**、**ether1** 以及所有 60ghz **station 接口**。
    *示例中仅显示了 2 个 station 设备，但最多可添加 8 个设备。*  
@@ -157,11 +160,11 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
 1     bond1                                  bridge                             yes     1     0x80         10                 10       none
 ```
 
-## 附加配置 {#configure-bridge-and-bonding-for-station-devices}
+## 附加配置
 
 应在完成前面说明的所有步骤后再建立链路。建议在两台设备上都设置管理员密码。
 
-## 故障排除 {#additional-configuration}
+## 故障排除
 
 执行命令检查序列号和型号等设备设置，确保已连接到正确的设备：
 

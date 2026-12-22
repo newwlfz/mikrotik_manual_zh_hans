@@ -2,10 +2,6 @@
 title: "session"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/bandwidth-server/session
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T23:13:02.196Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## tool/bandwidth-server/session 
 **类型：** 目录
 
-在本路由器的带宽测试服务器（[`/tool/bandwidth-server`](/docs/cli-reference/tool)）上运行的测试，从服务器角度看：`send` 表示服务器发送。测试结束时，会话即消失。详见 [带宽测试](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test)。
+在本路由器的带宽测试服务器（[`/tool/bandwidth-server`](/docs/7.25/cli-reference/tool)）上运行的测试，从服务器角度看：`send` 表示服务器发送。测试结束时，会话即消失。详见 [带宽测试](../../../diagnostics-monitoring-and-troubleshooting/bandwidth-test.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="client" typ="alt { ip: ipAddr

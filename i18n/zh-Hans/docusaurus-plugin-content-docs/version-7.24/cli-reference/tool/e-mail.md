@@ -2,9 +2,9 @@
 title: "e-mail"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/tool/e-mail
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T04:20:15.519Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -24,7 +24,7 @@ translation_source: "llm"
 <ArgTableRow arg="from" typ="string"></ArgTableRow>
 <ArgTableRow arg="user" typ="string"></ArgTableRow>
 <ArgTableRow arg="password" typ="string"></ArgTableRow>
-<ArgTableRow arg="certificate-verification" typ="enum (no | yes | yes-without-crl)">TLS certificate validation</ArgTableRow>
+<ArgTableRow arg="certificate-verification" typ="enum (no | yes | yes-without-crl)">TLS 证书验证</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

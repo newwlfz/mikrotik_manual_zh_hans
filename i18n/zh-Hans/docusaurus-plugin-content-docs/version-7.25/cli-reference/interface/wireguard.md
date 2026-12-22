@@ -2,10 +2,6 @@
 title: "wireguard"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/wireguard
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T07:19:47.410Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## interface/wireguard
 **类型：** 目录
 
-[WireGuard](/docs/virtual-private-networks/wireguard) 在由公钥标识的对等点之间创建加密 IP 隧道。
+[WireGuard](../../virtual-private-networks/wireguard.md) 在由公钥标识的对等点之间创建加密 IP 隧道。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

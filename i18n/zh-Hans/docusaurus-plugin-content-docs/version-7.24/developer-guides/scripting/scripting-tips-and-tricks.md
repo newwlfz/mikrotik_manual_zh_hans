@@ -1,15 +1,15 @@
 ---
-title: "脚本技巧与窍门"
+title: "脚本编写技巧与提示"
 description: "本页介绍 MikroTik RouterOS 的脚本编写技巧，强调应使用内部 ID 而非字面值，以免对象重新编号时出错。页面还说明如何通过 `find` 等命令和类型转换，正确引用接口路由、IP 地址及其他网络元素。"
 tags:
   - 'scripting'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/scripting/scripting-tips-and-tricks
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "脚本技巧与窍门"
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 先从基础讲起。在终端中操作时，你习惯用以下语法来访问参数：

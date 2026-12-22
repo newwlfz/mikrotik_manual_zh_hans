@@ -7,10 +7,6 @@ tags:
   - 'mac-address'
 source: https://manual.mikrotik.com/docs/7.24/wired-connections/pwr-line
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 PWR-Line 系列设备支持在受支持的设备之间通过普通电力线实现类似以太网的连接。当接入同一电路时，PWR-Line 设备将使用 HomePlug AV 标准建立连接。
@@ -20,9 +16,9 @@ PWR-Line 系列设备支持在受支持的设备之间通过普通电力线实�
 |  |  |
 | :-- | :-- |
 | **arp** (*disabled \| enabled \| proxy-arp \| reply-only*; Default: **enabled**) | 地址解析协议模式：<ul><li>disabled - 接口将不使用 ARP</li><li>enabled - 接口将使用 ARP</li><li>proxy-arp - 接口将使用 ARP 代理功能</li><li>reply-only - 接口仅回复源自匹配 IP 地址/MAC 地址组合的请求，这些组合已在 <code>/ip/arp</code> 表中作为静态条目输入。ARP 表中不会自动存储动态条目。因此，为使通信成功，必须已存在有效的静态条目。</li></ul> |
-| **bandwidth** (*integer/integer*; Default: **unlimited/unlimited**) | 设置接口可处理的最大 rx/tx 带宽，单位为 kbps。所有 Atheros [交换芯片](/docs/bridging-and-switching/switch-chip-features)端口均支持 TX 限制。仅 Atheros8327/QCA8337 交换芯片端口支持 RX 限制。 |
+| **bandwidth** (*integer/integer*; Default: **unlimited/unlimited**) | 设置接口可处理的最大 rx/tx 带宽，单位为 kbps。所有 Atheros [交换芯片](../bridging-and-switching/switch-chip-features.md)端口均支持 TX 限制。仅 Atheros8327/QCA8337 交换芯片端口支持 RX 限制。 |
 | **comment** (*string*; Default: ) | 条目的描述性名称 |
-| **l2mtu** (*integer [0..65536]*; Default: ) | 二层最大传输单元。[RouterOS 中的 MTU](/docs/hardware/mtu-in-routeros) |
+| **l2mtu** (*integer [0..65536]*; Default: ) | 二层最大传输单元。[RouterOS 中的 MTU](../hardware/mtu-in-routeros.md) |
 | **mac-address** (*MAC*; Default: ) | 接口的媒体访问控制地址。 |
 | **mtu** (*integer [0..65536]*; Default: **1500**) | 三层最大传输单元 |
 | **name** (*string*; Default: ) | 接口名称 |

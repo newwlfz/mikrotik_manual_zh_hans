@@ -9,11 +9,7 @@ tags:
   - 'rke2'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-rke2-kubernetes
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:00:37.413Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 sidebar_label: "Container - Kubernetes（RKE2）单节点集群"
-translation_source: "llm"
 ---
 
 [RKE2](https://docs.rke2.io/) 是 Rancher 提供的 Kubernetes 发行版。MikroTik 为 RouterOS 发布了 RKE2 Container 镜像 [mikrotik/rke2](https://hub.docker.com/r/mikrotik/rke2)。本指南介绍如何在 ROSE Data Server（RDS）上使用 [Calico](https://docs.tigera.io/calico/latest/about/) 网络插件，以单节点 Kubernetes 集群的方式运行该镜像。

@@ -5,10 +5,6 @@ tags:
   - 'watchdog'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/watchdog
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T04:34:40.398Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 Watchdog 在以下两种情况下会自动重启路由器，每种情况在 `/system/watchdog` 中都有独立设置：
@@ -42,7 +38,7 @@ Watchdog 重启是自动执行 `/system/reboot`，不是软件故障。当某项
 /system/watchdog/set watch-address=none
 ```
 
-Ping Watchdog 将在该地址无响应期间持续重启。如需限制重启次数，或在地址停止响应时执行其他操作，请使用 [Netwatch](/docs/diagnostics-monitoring-and-troubleshooting/netwatch) 并配合脚本。
+Ping Watchdog 将在该地址无响应期间持续重启。如需限制重启次数，或在地址停止响应时执行其他操作，请使用 [Netwatch](./netwatch.md) 并配合脚本。
 
 ## 查看路由器重启原因 {#see-why-the-router-rebooted}
 
@@ -57,7 +53,7 @@ Ping Watchdog 重启不会生成支持输出文件（`autosupout.rif`）。
 
 ## 崩溃后的支持输出 {#support-output-after-a-crash}
 
-软件故障时，路由器会自动写入 `autosupout.rif`（`automatic-supout=yes`，默认启用），并将先前的文件重命名为 `autosupout.old.rif`。将这些文件连同问题说明一并发送至 MikroTik 支持部门。有关支持输出文件的详细信息，请参阅 [Supout.rif](/docs/getting-started/supout-rif)。
+软件故障时，路由器会自动写入 `autosupout.rif`（`automatic-supout=yes`，默认启用），并将先前的文件重命名为 `autosupout.old.rif`。将这些文件连同问题说明一并发送至 MikroTik 支持部门。有关支持输出文件的详细信息，请参阅 [Supout.rif](../getting-started/supout-rif.md)。
 
 路由器也可以通过电子邮件发送此文件。例如，要通过 SMTP 服务器 `192.0.2.1` 将文件发送到 `support@example.com`：
 
@@ -66,7 +62,7 @@ Ping Watchdog 重启不会生成支持输出文件（`autosupout.rif`）。
     send-email-to=support@example.com send-smtp-server=192.0.2.1
 ```
 
-未设置 `send-email-from` 或 `send-smtp-server` 时，路由器使用 [`/tool/e-mail`](/docs/system-information-and-utilities/e-mail) 中的值。在 `auto-send-supout=no` 时，`print` 不显示电子邮件设置。
+未设置 `send-email-from` 或 `send-smtp-server` 时，路由器使用 [`/tool/e-mail`](../system-information-and-utilities/e-mail.md) 中的值。在 `auto-send-supout=no` 时，`print` 不显示电子邮件设置。
 
 ## 技术细节 {#technical-details}
 
@@ -80,4 +76,4 @@ Ping Watchdog 重启不会生成支持输出文件（`autosupout.rif`）。
 
 设置 `watchdog-timer=yes` 后，系统无响应 1 分钟时路由器将重启。设置 `watchdog-timer=no` 可关闭该功能。
 
-所有参数请参阅 [`/system/watchdog`](/docs/cli-reference/system/watchdog) CLI 参考。
+所有参数请参阅 [`/system/watchdog`](../cli-reference/system/watchdog.md) CLI 参考。

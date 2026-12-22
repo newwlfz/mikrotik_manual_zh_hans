@@ -6,10 +6,6 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/wireguard
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T07:43:09.459Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 WireGuard 是一种极为简单却又快速、现代的 VPN，采用最先进的加密技术。它的目标是比 IPsec 更快、更简单、更精简、更实用，同时避免大量令人头疼的问题。它力求性能大幅优于 OpenVPN。WireGuard 被设计为通用型 VPN，既可运行在嵌入式接口上，也可运行在超级计算机上，适用于各种不同的环境。它最初面向 Linux 内核发布，如今已跨平台（Windows、macOS、BSD、iOS、Android），可广泛部署。
@@ -24,7 +20,7 @@ WireGuard 是一种极为简单却又快速、现代的 VPN，采用最先进的
 | **mtu** (*integer [0..65536]*; Default: **1420**) | 三层最大传输单元。 |
 | **name** (*string*; Default: ) | 隧道名称。 |
 | **vrf** (string; Default: **main**) | 为 WireGuard 套接字指定 vrf，更多详情见下文。 |
-| **private-key** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Base64 私钥。若未指定，将在创建接口时自动生成。每个网络接口都有一个私钥和一个对等端列表。 |
+| **private-key** (*string*; Default: ) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | Base64 私钥。若未指定，将在创建接口时自动生成。每个网络接口都有一个私钥和一个对等端列表。 |
 
 ### `The vrf` 参数在 WireGuard 上下文中的说明 {#the-vrf-parameter-in-wireguard-context}
 
@@ -62,10 +58,10 @@ WireGuard 的工作分为两个不同的层：
 | **endpoint-port** (*integer:0..65535**; 默认:* ) | 端点端口是 WireGuard 对等端用于监听入站流量的 UDP 端口。 |
 | **interface** (*string; 默认:* ) | 该对等端所属的 WireGuard 接口名称。 |
 | **persistent-keepalive** (*integer:0..65535; 默认: 0*) | 向对等端发送经过认证的空数据包以持续保持有状态防火墙或 NAT 映射有效的间隔（以秒为单位，范围为 0 到 65535，含边界值）。值为 0 表示禁用保活。例如，如果接口很少发送流量，但随时可能从对等端接收流量，并且该接口位于 NAT 之后，则为接口设置 25 秒的 persistent-keepalive 间隔可能会有帮助。 |
-| **preshared-key** (*string; 默认:* ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Base64 预共享密钥。此项可选，可以省略。该选项将额外的对称密钥加密层混入已有的公钥加密中，以增强抗量子能力。当系统管理员提供密钥时，也可以自动生成或手动输入。 |
-| **private-key** *(auto/none; 默认: **none**) [sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Base64 私钥。 |
+| **preshared-key** (*string; 默认:* ) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | Base64 预共享密钥。此项可选，可以省略。该选项将额外的对称密钥加密层混入已有的公钥加密中，以增强抗量子能力。当系统管理员提供密钥时，也可以自动生成或手动输入。 |
+| **private-key** *(auto/none; 默认: **none**) [sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | Base64 私钥。 |
 | **public-key** (*string; 默认:* ) | Base64 公钥由私钥计算得出。每个对等端都有一个公钥。公钥用于对等端之间相互认证。可以分发公钥以便在配置文件中使用。 |
-| **show-client-config**\**[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | *将显示已创建的对等端配置，并生成二维码，以便在客户端设备上更轻松地完成对等端设置。不会影响 WireGuard Server。自 7.21\_ab548 起，要查看二维码，需要开启 show-sensitive。* |
+| **show-client-config**\**[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | *将显示已创建的对等端配置，并生成二维码，以便在客户端设备上更轻松地完成对等端设置。不会影响 WireGuard Server。自 7.21\_ab548 起，要查看二维码，需要开启 show-sensitive。* |
 | 用于客户端-服务器设置场景：当客户端使用二维码导入配置时，在字段中设置完成后，带有 qrcode 的标签页上会显示配置详情： |  |
 | **client-address** *(IP/IPv6 prefix; 默认: )* | 当客户端（例如手机）使用二维码导入配置时，该设备上会为 wg 接口设置此地址。 |
 | **client-dns** *(IP/IPv6 prefix; 默认: )* | 指定将 WireGuard Server 用作对等端流量的 VPN 网关时使用的 DNS。 |
@@ -306,7 +302,7 @@ add action=accept chain=input comment="allow WireGuard traffic" src-address=192.
 add interface=wireguard1 list=LAN
 ```
 
-### iOS configuration
+### iOS 配置 {#ios-configuration}
 
 从 App Store 下载 WireGuard 应用。打开该应用，并从零开始创建新配置。
 
@@ -370,7 +366,7 @@ WireGuard 并不存在服务器与客户端之间的关系，两端都可以充�
 
 ### 配置示例 {#configuration-example}
 
-本示例不包含 WireGuard 接口配置，因为它适用于 [RoadWarrior](/docs/virtual-private-networks/wireguard#roadwarrior-wireguard-tunnel) 和 [Site to Site](/docs/virtual-private-networks/wireguard#site-to-site-wireguard-tunnel) 两种设置，二者均具有两个 WAN 连接，例如 [PCC](/docs/high-availability-solutions/load-balancing/per-connection-classifier) 设置。  
+本示例不包含 WireGuard 接口配置，因为它适用于 [RoadWarrior](./wireguard.md#roadwarrior-wireguard-tunnel) 和 [Site to Site](./wireguard.md#site-to-site-wireguard-tunnel) 两种设置，二者均具有两个 WAN 连接，例如 [PCC](../high-availability-solutions/load-balancing/per-connection-classifier.md) 设置。  
 为使这些规则按预期生效，需要在 WireGuard 对等端设置中启用“responder”选项，因为路由未标记时，“server”可能会通过错误的接口发送握手。
 
 ```ros
@@ -397,7 +393,7 @@ add action=masquerade chain=srcnat log=yes out-interface=ether3 comment="ensure 
 
 ## 2FA 设置 {#2fa-setup}
 
-[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 服务在 RouterOSv7 中可绑定到 WireGuard 接口。管理员因此可以将 WireGuard 的高性能加密与 HotSpot 的强制门户功能结合起来，通过本地数据库、User Manager 或 RADIUS 支持额外的用户级认证；OTP 功能还能进一步增强安全性。
+[HotSpot](../authentication-authorization-accounting/hotspot-captive-portal.md) 服务在 RouterOSv7 中可绑定到 WireGuard 接口。管理员因此可以将 WireGuard 的高性能加密与 HotSpot 的强制门户功能结合起来，通过本地数据库、User Manager 或 RADIUS 支持额外的用户级认证；OTP 功能还能进一步增强安全性。
 
 ### 配置示例 {#configuration-example-1}
 

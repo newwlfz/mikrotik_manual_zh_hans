@@ -7,11 +7,11 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/user-guides/port-knocking
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T04:43:22.074Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "端口敲门"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 所有可用的公网 IP 地址都会不断被机器人程序以及 shodan.io 等服务进行端口扫描，任何人都可能利用这些信息实施暴力破解攻击并执行任何已知漏洞利用。端口敲门是一种经济高效的防御方式：不暴露任何端口，仅监听连接尝试；如果按正确的端口连接尝试顺序进行，客户端便被视为安全，并加入绕过 WAN 防火墙规则的安全地址列表。
@@ -96,5 +96,5 @@ add action=add-src-to-address-list address-list=888 address-list-timeout=30s cha
 </details>
 
 :::warning
-如需额外的安全防护层，请参阅暴力破解防护一文：[暴力破解防护](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention)
+如需额外的安全防护层，请参阅暴力破解防护一文：[暴力破解防护](./bruteforce-prevention.md)
 :::

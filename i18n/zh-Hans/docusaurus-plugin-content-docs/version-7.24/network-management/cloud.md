@@ -1,17 +1,17 @@
 ---
 title: "云"
-description: 'MikroTik Cloud section provides configuration for Back To Home（远程回家）, DDNS, file sharing, and other cloud-assisted services with detailed instructions on enabling/disabling DDNS, triggering updates, and managing IP addresses for remote access.'
+description: "MikroTik Cloud section provides configuration for Back To Home（远程回家）, DDNS, file sharing, and other cloud-assisted services with detailed instructions on enabling/disabling DDNS, triggering updates, and managing IP addresses for remote access."
 tags:
   - 'ddns'
   - 'ntp'
   - 'backup'
 source: https://manual.mikrotik.com/docs/7.24/network-management/cloud
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-16T22:36:29.799Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "云"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本节介绍 MikroTik Cloud 功能。使用本节可配置 Back To Home、Cloud 通信、文件共享及其他云辅助服务。
@@ -66,7 +66,7 @@ DDNS 或动态 DNS 是一项定期更新 A 记录的 IPv4 地址和 AAAA 记录�
 ```
 
 :::warning
-在 7.17 之前，ddns-enabled 的默认值为 “no”。在 7.17 及更高版本中，如果要禁用 DDNS，请先确保禁用 [Back To Home](/docs/network-management/cloud/back-to-home) 功能（如果该功能已启用），然后再设置 “ddns-enabled=auto”
+在 7.17 之前，ddns-enabled 的默认值为 “no”。在 7.17 及更高版本中，如果要禁用 DDNS，请先确保禁用 [Back To Home](./cloud/back-to-home.md) 功能（如果该功能已启用），然后再设置 “ddns-enabled=auto”
 
 **警告：** 一旦禁用该服务，设备就会向 MikroTik 的云服务器发送命令，以删除已存储的 DNS 名称。
 :::
@@ -83,7 +83,7 @@ DDNS 或动态 DNS 是一项定期更新 A 记录的 IPv4 地址和 AAAA 记录�
 
 ### 更新时间 {#update-time}
 
-设备上的时间准确非常重要，否则会导致系统日志出现问题、破坏到设备的 HTTPS 连接、破坏隧道连接以及其他问题。要更新系统时钟，可以使用 [NTP](/docs/system-information-and-utilities/ntp) 或 [SNTP](/docs/system-information-and-utilities/ntp)，但这需要为 NTP Server 指定 IP 地址。在大多数情况下，仅仅为了在设备上设置正确的时间，并不需要 NTP/SNTP；为简单起见，可以使用 IP Cloud 的更新时间服务。下面是与 IP/Cloud 更新时间服务相关的操作细节：
+设备上的时间准确非常重要，否则会导致系统日志出现问题、破坏到设备的 HTTPS 连接、破坏隧道连接以及其他问题。要更新系统时钟，可以使用 [NTP](../system-information-and-utilities/ntp.md) 或 [SNTP](../system-information-and-utilities/ntp.md)，但这需要为 NTP Server 指定 IP 地址。在大多数情况下，仅仅为了在设备上设置正确的时间，并不需要 NTP/SNTP；为简单起见，可以使用 IP Cloud 的更新时间服务。下面是与 IP/Cloud 更新时间服务相关的操作细节：
 
 - 近似时间（精度为几秒，取决于 UDP 数据包延迟）。
 - 在重启后以及每次 DDNS 更新时更新时间（当路由器的 WAN IP 地址发生变化或执行 force-update 命令后）。
@@ -103,12 +103,12 @@ DDNS 或动态 DNS 是一项定期更新 A 记录的 IPv4 地址和 AAAA 记录�
 ```
 
 :::warning
-如果 `/ip/cloud/update-time` 设置为 `auto`，则设备的时钟将使用 MikroTik 云服务器时间进行更新（前提是未启用 [NTP](/docs/system-information-and-utilities/ntp) 或 [SNTP](/docs/system-information-and-utilities/ntp) 客户端）。
+如果 `/ip/cloud/update-time` 设置为 `auto`，则设备的时钟将使用 MikroTik 云服务器时间进行更新（前提是未启用 [NTP](../system-information-and-utilities/ntp.md) 或 [SNTP](../system-information-and-utilities/ntp.md) 客户端）。
 :::
 
 ### 备份 {#backup}
 
-你可以将设备的[备份](/docs/getting-started/configuration-management/backup)存储在 MikroTik 的 Cloud 服务器上。只要设备能够访问 MikroTik 的 Cloud 服务器，备份服务就允许你上传加密的备份文件、下载该文件，并将备份文件应用到设备。以下是与 IP/Cloud 备份服务相关的操作详情：
+你可以将设备的[备份](../getting-started/configuration-management/backup.md)存储在 MikroTik 的 Cloud 服务器上。只要设备能够访问 MikroTik 的 Cloud 服务器，备份服务就允许你上传加密的备份文件、下载该文件，并将备份文件应用到设备。以下是与 IP/Cloud 备份服务相关的操作详情：
 
 - 每台设备 1 个免费备份槽位。
 - 允许的备份大小：15MB。
@@ -165,11 +165,11 @@ DDNS 或动态 DNS 是一项定期更新 A 记录的 IPv4 地址和 AAAA 记录�
 
 ### Back to Home
 
-有关 Back To Home（BTH）服务的更多信息，请参阅单独的[文档页面](/docs/network-management/cloud/back-to-home)。
+有关 Back To Home（BTH）服务的更多信息，请参阅单独的[文档页面](./cloud/back-to-home.md)。
 
 ### 文件共享 {#file-share}
 
-有关 File Share 服务的更多信息，请参阅单独的[文档页面](/docs/network-management/cloud/file-share)。
+有关 File Share 服务的更多信息，请参阅单独的[文档页面](./cloud/file-share.md)。
 
 ### 中继服务 {#relay-service}
 
@@ -183,7 +183,7 @@ Back to home 和 File Share 均部分依赖 MikroTik 云中继服务。通过该
 | :-- | :-- |
 | **ddns-enabled**（*yes \| auto*；默认：**auto**） | 若设置为 <code>yes</code>，设备会向 MikroTik Cloud 服务器发送加密消息。服务器随后解密该消息，并验证发送方是否为真实的 MikroTik 设备。若一切正常，MikroTik Cloud 服务器将为该设备创建 DDNS 记录，并向设备发送响应。路由器上的 IP/Cloud 服务每分钟都会检查 WAN IP 地址是否与发送给 MikroTik Cloud 服务器的地址一致；如果 IP 地址发生变化，就会向 Cloud 服务器发送加密更新。<br/> 若设置为 auto，则仅当启用 <a href="/docs/network-management/cloud/back-to-home">Back To Home</a> 时才会启用 ddns。<br/><br/><strong>重要：</strong>在 7.17 版本之前，默认值为“no”。<br/><br/> |
 | **ddns-update-interval**（*time，最短 60 秒*；默认：**none**） | 若设置此项，DDNS 将按设定的间隔尝试连接 IP Cloud 服务器。若设置为 **none**，则仍会在内部检查 IP 地址更新，并按需连接 IP Cloud 服务器。当所用的 IP 地址不在路由器本身上，因而无法作为路由器内部值进行检查时，此项很有用。 |
-| **update-time**（*yes \| no*；默认：**yes**） | 若设置为 `yes`，则路由器时钟将设置为 Cloud 服务器提供的时间，**前提是**未启用 [NTP](/docs/system-information-and-utilities/ntp) 或 [SNTP](/docs/system-information-and-utilities/ntp) 客户端。若设置为 `no`，则 IP/Cloud 服务绝不会更新设备时钟。若 update-time 设置为 `yes`，即使 ddns-enabled 设置为 auto，时钟也会更新。 |
+| **update-time**（*yes \| no*；默认：**yes**） | 若设置为 `yes`，则路由器时钟将设置为 Cloud 服务器提供的时间，**前提是**未启用 [NTP](../system-information-and-utilities/ntp.md) 或 [SNTP](../system-information-and-utilities/ntp.md) 客户端。若设置为 `no`，则 IP/Cloud 服务绝不会更新设备时钟。若 update-time 设置为 `yes`，即使 ddns-enabled 设置为 auto，时钟也会更新。 |
 | **public-address**（*只读：address*） | 显示已发送到 Cloud 服务器的设备 IPv4 地址。仅在至少一次 IP Cloud 请求成功完成后，此字段才可见。 |
 | **public-address-ipv6**（*只读：address*） | 显示已发送到 Cloud 服务器的设备 IPv6 地址。仅在至少一次 IP Cloud 请求成功完成后，此字段才可见。 |
 | **warning**（*只读：string*） | 如果设备发送的 IP 地址与 MikroTik Cloud 服务器所见的 UDP 数据包头部中的 IP 地址不同，则显示警告消息。通常，当设备位于 NAT 之后时会发生这种情况。示例：“DDNS 服务器收到来自 IP `123.123.123.123` 的请求，但您的本地 IP 为 `192.168.88.23`；DDNS 服务可能无法正常工作” |

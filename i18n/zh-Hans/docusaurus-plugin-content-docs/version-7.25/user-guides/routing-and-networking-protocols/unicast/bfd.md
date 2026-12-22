@@ -5,10 +5,6 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/unicast/bfd
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 **Bidirectional Forwarding Detection**（**BFD**）是一种低开销、短时协议，用于检测两个转发引擎之间双向路径上的故障。这包括物理接口、子接口、数据链路，并尽可能包括转发引擎本身，且所有这些都具有极低时延。它独立于介质、数据协议和路由协议运行。
@@ -33,7 +29,7 @@ translation_source: "tm"
 
 ## 配置 {#configuration}
 
-可在 [`/routing/bfd/configuration`](/docs/cli-reference/routing/bfd/configuration) 菜单中允许或禁止 **BFD** 会话。例如：
+可在 [`/routing/bfd/configuration`](../../../cli-reference/routing/bfd/configuration.md) 菜单中允许或禁止 **BFD** 会话。例如：
 
 ```ros
 /routing bfd configuration
@@ -41,9 +37,9 @@ add interfaces=sfp12 forbid-bfd=yes
 add interfaces=static
 ```
 
-配置条目对顺序敏感，这意味着在上面的示例中，“sfp12”接口上的 BFD 会话被显式禁止（使用 [`forbid-bfd`](/docs/cli-reference/routing/bfd/configuration#forbid-bfd)），而属于 “static” 接口列表的其余接口则允许 BFD 会话。
+配置条目对顺序敏感，这意味着在上面的示例中，“sfp12”接口上的 BFD 会话被显式禁止（使用 [`forbid-bfd`](../../../cli-reference/routing/bfd/configuration.md#forbid-bfd)），而属于 “static” 接口列表的其余接口则允许 BFD 会话。
 
-要过滤多跳会话，可使用 [`addresses`](/docs/cli-reference/routing/bfd/configuration#addresses) 或 [`address-list`](/docs/cli-reference/routing/bfd/configuration#address-list) 属性来匹配目标地址；如果会话不在“main”VRF 中运行，还可匹配相应的 [`vrf`](/docs/cli-reference/routing/bfd/configuration#vrf)。
+要过滤多跳会话，可使用 [`addresses`](../../../cli-reference/routing/bfd/configuration.md#addresses) 或 [`address-list`](../../../cli-reference/routing/bfd/configuration.md#address-list) 属性来匹配目标地址；如果会话不在“main”VRF 中运行，还可匹配相应的 [`vrf`](../../../cli-reference/routing/bfd/configuration.md#vrf)。
 
 ```ros
 /ip firewall address-list
@@ -59,7 +55,7 @@ add address-list=bgp_allow_bfd
 
 ### BFD 与 BGP {#bfd-with-bgp}
 
-要为 [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp) 会话启用 BFD，请在 [`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection#use-bfd) 菜单中为所需条目设置 [`use-bfd`](/docs/cli-reference/routing/bgp/connection)。
+要为 [BGP](./bgp.md) 会话启用 BFD，请在 [`/routing/bgp/connection`](../../../cli-reference/routing/bgp/connection.md#use-bfd) 菜单中为所需条目设置 [`use-bfd`](../../../cli-reference/routing/bgp/connection.md)。
 
 当关联的 BFD 会话处于 down 状态时，BGP 会话输出会显示：
 
@@ -81,11 +77,11 @@ Flags: E - established
 
 ### BFD 与 OSPF {#bfd-with-ospf}
 
-要为 [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) 邻居启用 BFD，请在 [`/routing/ospf/interface-template`](/docs/cli-reference/routing/ospf/interface-template#use-bfd) 菜单中的所需条目上设置 [`use-bfd`](/docs/cli-reference/routing/ospf/interface-template)。
+要为 [OSPF](./ospf.md) 邻居启用 BFD，请在 [`/routing/ospf/interface-template`](../../../cli-reference/routing/ospf/interface-template.md#use-bfd) 菜单中的所需条目上设置 [`use-bfd`](../../../cli-reference/routing/ospf/interface-template.md)。
 
 ## 会话状态 {#session-status}
 
-在 [`/routing/bfd/session`](/docs/cli-reference/routing/bfd/session) 菜单中查看当前会话的状态：
+在 [`/routing/bfd/session`](../../../cli-reference/routing/bfd/session.md) 菜单中查看当前会话的状态：
 
 ```ros
 [admin@dr_02_BGP_MUM] /routing/bfd/session> print 

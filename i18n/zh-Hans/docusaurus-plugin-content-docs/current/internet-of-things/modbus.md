@@ -4,9 +4,12 @@ sidebar_position: 4
 title: "Modbus"
 source: https://manual.mikrotik.com/docs/internet-of-things/modbus
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
-## 简介 {#introduction}
+## 简介
 
 :::warning
 目前，仅 [KNOT](https://mikrotik.com/product/knot)、[KNOT LR8G kit](https://mikrotik.com/product/knot_lr8g_kit) 和 [KNOT LR9G kit](https://mikrotik.com/product/knot_lr9g_kit) 支持 Modbus 协议（具有 RS-485 端口）。
@@ -30,7 +33,7 @@ KNOT 支持：
 - **Modbus TCP 服务器场景**，允许你使用第三方 Modbus 客户端，通过 Modbus TCP/IP 连接（TCP 端口 502）向 KNOT 的 IP 地址发送功能码命令。你可以使用任何 Modbus 客户端软件（网上有很多），也可以用 Python 轻松编写/配置。此时，KNOT 会将 Modbus TCP/IP 请求“转换/桥接”为 Modbus RTU。
 - **Modbus RTU 控制器场景 **（仅从 v**7.10** 开始可用），允许你通过 Modbus/RTU 直接从 RouterOS 命令行发送功能码命令。
 
-### Modbus TCP 数据包结构 {#modbus-tcp-packet-structure}
+### Modbus TCP 数据包结构
 
 有关 Modbus 数据包结构的更多信息，请参阅[维基百科上的 Modbus](https://en.wikipedia.org/wiki/Modbus)。
 
@@ -44,7 +47,7 @@ KNOT 支持：
 - Function Parameters/data - 通常指定寄存器地址、数据长度，以及在使用“write”功能时要写入的数据。
 默认的 Unit ID、Function Codes 和 Parameters 可在具体产品的数据表中找到。应答消息的结构与之类似，也应在产品数据表中说明。
 
-## 配置 {#configuration}
+## 配置
 
 **子菜单：** `/iot modbus`
 
@@ -109,7 +112,7 @@ Columns: DEVICE, NAME, CHANNELS, USED-BY, BAUD-RATE
 
 从上面的输出可以看出，所连接的 Modbus 设备回复了值“100”或数据“01030164”（01→ 地址；03→ 功能码；01→ 字节数；64（十六进制转十进制=100）→ 回复）。
 
-## 通过 Modbus TCP 发送功能码“3”命令 {#sending-function-code-commands-via-modbus-rtu}
+## 通过 Modbus TCP 发送功能码“3”命令
 
 对于功能码 3 专门（对其他任何功能码都不适用），可以使用额外的选项，如下所示：
 
@@ -122,7 +125,7 @@ Columns: DEVICE, NAME, CHANNELS, USED-BY, BAUD-RATE
 
 可变化的参数有“reg-addr”（数据字符串中的地址）、“num-regs”（发往寄存器的数据字符串命令/寄存器数量）以及“slave-id”（设备地址或单元 ID）。这些参数都取决于 MODBUS 连接的设备支持哪些值。
 
-## Modbus 安全 {#sending-function-code-3-command-via-modbus-tcp}
+## Modbus 安全
 
 自 v**7.12** 起可用。
 

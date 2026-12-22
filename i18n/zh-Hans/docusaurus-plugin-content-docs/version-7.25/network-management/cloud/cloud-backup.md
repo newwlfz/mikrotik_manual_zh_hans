@@ -7,13 +7,13 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/network-management/cloud/cloud-backup
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "云备份"
-translated_at: "2026-12-17T07:12:59.075Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-云备份将路由器配置的加密[备份](/docs/getting-started/configuration-management/backup)存储在 MikroTik 云服务器上。之后你可以将其下载到同一台路由器，或使用其秘密下载密钥下载到另一台路由器，例如替换设备。每台设备有一个备份槽位。
+云备份将路由器配置的加密[备份](../../getting-started/configuration-management/backup.md)存储在 MikroTik 云服务器上。之后你可以将其下载到同一台路由器，或使用其秘密下载密钥下载到另一台路由器，例如替换设备。每台设备有一个备份槽位。
 
 ## 上传备份 {#upload-a-backup}
 
@@ -60,7 +60,7 @@ translation_source: "llm"
 /system/backup/cloud/download-file action=download number=0
 ```
 
-路由器会将文件保存为 `<name>.backup`，或保存在 `dst-file` 中指定的名称下。要从中恢复配置，请使用 [`/system/backup/load`](/docs/getting-started/configuration-management/backup#loading-a-backup)。
+路由器会将文件保存为 `<name>.backup`，或保存在 `dst-file` 中指定的名称下。要从中恢复配置，请使用 [`/system/backup/load`](../../getting-started/configuration-management/backup.md#loading-a-backup)。
 
 要一步完成下载和恢复，请提供备份密码。路由器将恢复配置并重启：
 
@@ -74,7 +74,7 @@ translation_source: "llm"
 /system/backup/cloud/download-file action=download secret-download-key=Xy3kP9qLm2Rt7vWz8Bn4Cd5
 ```
 
-任何持有密钥的人都可以下载备份文件，但没有密码就无法读取。请妥善保管密钥，并使用强密码。备份还包含制作备份时所使用设备的 MAC 地址（请参阅 [Backup](/docs/getting-started/configuration-management/backup)）。
+任何持有密钥的人都可以下载备份文件，但没有密码就无法读取。请妥善保管密钥，并使用强密码。备份还包含制作备份时所使用设备的 MAC 地址（请参阅 [备份](../../getting-started/configuration-management/backup.md)）。
 
 ## 技术细节 {#technical-details}
 
@@ -83,4 +83,4 @@ translation_source: "llm"
 - `upload-file` 在连接前会检查路由器上的文件：如果没有密码，`create-and-upload` 会因 `missing password` 而失败，`upload` 则会拒绝未加密的文件，并提示 `src file must be AES encrypted`。
 - `download-file` 也会使用 `download-and-apply` 保存文件，因此下载的备份在恢复后仍会保留在 `/file` 中。
 
-有关所有命令和属性，请参阅 CLI 参考中的 [`/system/backup/cloud`](/docs/cli-reference/system/backup/cloud)。
+有关所有命令和属性，请参阅 CLI 参考中的 [`/system/backup/cloud`](../../cli-reference/system/backup/cloud.md)。

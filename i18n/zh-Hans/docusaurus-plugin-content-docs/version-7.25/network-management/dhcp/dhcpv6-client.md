@@ -7,13 +7,13 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/network-management/dhcp/dhcpv6-client
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "DHCPv6 客户端"
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
-**Sub-menu:** `/ipv6/dhcp-client`
+**子菜单：** `/ipv6/dhcp-client`
 
 DHCPv6 客户端向 DHCPv6 Server 请求 IPv6 配置。该客户端通常用于连接 ISP 的接口，以接收供本地网络使用的委派前缀。`request` 属性用于选择客户端请求的内容，一个客户端可以请求其中多项：
 
@@ -23,7 +23,7 @@ DHCPv6 客户端向 DHCPv6 Server 请求 IPv6 配置。该客户端通常用于�
 
 路由器的 DNS 解析器会使用收到的 DNS 服务器（`use-peer-dns`）。DHCPv6 不提供默认网关，但客户端可通过 `add-default-route` 添加指向 DHCPv6 Server 的默认路由。
 
-客户端通过路由器的 DUID（路由器的 DHCPv6 Server 也使用该 DUID）以及根据客户端所运行的接口生成的身份关联标识符（IAID）来标识自身。有关 DHCPv6 与用于 IPv4 的 DHCP 有何区别，请参阅 [DHCP 概念](/docs/network-management)。
+客户端通过路由器的 DUID（路由器的 DHCPv6 Server 也使用该 DUID）以及根据客户端所运行的接口生成的身份关联标识符（IAID）来标识自身。有关 DHCPv6 与用于 IPv4 的 DHCP 有何区别，请参阅 [DHCP 概念](../../network-management.md)。
 
 ## 配置示例 {#configuration-examples}
 
@@ -148,9 +148,9 @@ my-ipv6  2001:db8:0:1::/64  Address  to-clients
 
 ## 属性 {#properties}
 
-DHCPv6 客户端的所有属性、状态值和命令（包括脚本接收的变量）均在 [`/ipv6/dhcp-client`](/docs/cli-reference/ipv6/dhcp-client) CLI 参考中说明。以下行为需要进一步说明。
+DHCPv6 客户端的所有属性、状态值和命令（包括脚本接收的变量）均在 [`/ipv6/dhcp-client`](../../cli-reference/ipv6/dhcp-client.md) CLI 参考中说明。以下行为需要进一步说明。
 
-### 服务器发起的续订 {#server-initiated-renewal}
+### 服务器发起的续期 {#server-initiated-renewal}
 
 使用 `allow-reconfigure=yes` 时，客户端接受来自 DHCPv6 Server 的 Reconfigure 消息，并在收到消息后立即续约。配置了 `use-reconfigure=yes` 的 RouterOS DHCPv6 Server 会在其设置（例如租约时间）发生变化时自行发送此类消息，因此客户端无需等待续约时间即可获取变更。
 

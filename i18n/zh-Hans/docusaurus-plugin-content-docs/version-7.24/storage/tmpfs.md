@@ -6,14 +6,10 @@ tags:
   - 'tmpfs'
 source: https://manual.mikrotik.com/docs/7.24/storage/tmpfs
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:07:17.937Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 :::info
-此功能需要 [Storage](/docs/storage/tmpfs) 软件包。
+此功能需要 [Storage](./tmpfs.md) 软件包。
 :::
 
 Tmpfs 允许将部分 RAM 用作文件系统。它不能用作块设备。

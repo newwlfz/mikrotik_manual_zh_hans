@@ -1,9 +1,5 @@
 ---
 
-translated_at: "2026-12-20T17:53:41.449Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 # CI 与自动更新 {#ci-and-automatic-updates}

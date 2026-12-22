@@ -7,17 +7,17 @@ tags:
   - 'storage'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/files
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:36:41.953Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "文件"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 文件菜单显示路由器上的所有用户空间文件。可以新建文件或目录、编辑文件内容、删除文件或目录。如果上传了 RouterOS ".npk" 包，文件菜单还会显示该包的特定信息，例如架构、构建日期和时间等。
 
 :::warning
-可以读取和编辑最大 60KB 的文件内容。如需访问更大文件的内容，请参阅 [获取文件内容](/docs/system-information-and-utilities/files#get-or-read-file-contents) 一节。
+可以读取和编辑最大 60KB 的文件内容。如需访问更大文件的内容，请参阅 [获取文件内容](./files.md#get-or-read-file-contents) 一节。
 :::
 
 ```ros
@@ -90,7 +90,7 @@ sidebar_label: "文件"
   data: 345
 ```
 
-#### 菜单特定属性 {#menu-specific-properties}
+#### 菜单专属属性 {#menu-specific-properties}
 
 | 属性 | 描述 |
 | :-- | :-- |

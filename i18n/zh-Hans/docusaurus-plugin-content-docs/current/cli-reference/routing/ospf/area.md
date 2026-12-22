@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/routing/ospf/area"
 title: "area"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T17:15:38.839Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -25,7 +21,7 @@ translation_source: "tm"
 <ArgTableRow arg="name" typ="string">The name of the area</ArgTableRow>
 <ArgTableRow arg="instance" typ="enum" mandatory="1">Name of the OSPF instance this area belongs to.</ArgTableRow>
 <ArgTableRow arg="area-id" typ="ipAddr">OSPF area identifier. If the router has networks in more than one area, then an area with `area-id=0.0.0.0` (the backbone) must always be present. The backbone always contains all area border routers. The backbone is responsible for distributing routing information between non-backbone areas. The backbone must be contiguous, i.e. there must be no disconnected segments. However, area border routers do not need to be physically connected to the backbone - connection to it may be simulated using a virtual link.</ArgTableRow>
-<ArgTableRow arg="type" typ="enum (default | stub | nssa)">The area type. Read more on the area types in the [OSPF user guides](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links).</ArgTableRow>
+<ArgTableRow arg="type" typ="enum (default | stub | nssa)">The area type. Read more on the area types in the [OSPF user guides](../../../user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links.md).</ArgTableRow>
 <ArgTableRow arg="no-summaries" typ="switch">Flag parameter, if set then the area will not flood summary LSAs in the stub area. Set on the ABR of a stub area, the area receives no inter-area routes, only its intra-area routes and the default route that the ABR originates when `default-cost` is set (a totally stubby area).</ArgTableRow>
 <ArgTableRow arg="default-cost" typ="num" unset="1">Default cost of injected LSAs into the area. If the value is not set, then stub area type-3 default LSA will not be originated. With `default-cost=10`, the ABR originates a type-3 `0.0.0.0/0` LSA with metric 10 into the stub area.</ArgTableRow>
 <ArgTableRow arg="nssa-translator" typ="enum (candidate | no | yes)" unset="1">

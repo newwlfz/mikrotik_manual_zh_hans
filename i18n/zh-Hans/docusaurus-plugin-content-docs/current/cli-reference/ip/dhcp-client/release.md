@@ -4,9 +4,6 @@ sidebar_position: 2
 title: "release"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/release
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------

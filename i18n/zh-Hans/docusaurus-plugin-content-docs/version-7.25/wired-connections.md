@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wired-connections
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "有线连接"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 有线连接文档涵盖 Ethernet、PWR-Line 和 MikroTik 有线接口兼容性。使用本节配置并排查物理有线连接问题。

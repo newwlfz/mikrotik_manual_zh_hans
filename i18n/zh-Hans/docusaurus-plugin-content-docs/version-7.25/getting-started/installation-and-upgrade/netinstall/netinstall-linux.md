@@ -1,15 +1,15 @@
 ---
-title: "Linux 版 Netinstall"
+title: "Netinstall Linux 版"
 description: "本页介绍 netinstall-cli，即 MikroTik Netinstall 工具的 Linux 命令行版本，涵盖用于单台和多台设备重新安装的所有命令行选项、脚本与配置标志、网络选项，以及分步安装示例。"
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/netinstall/netinstall-linux
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "Linux 版 Netinstall"
-translated_at: "2026-12-16T06:00:35.220Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 Netinstall 的 Linux 版本 `netinstall-cli` 是一个命令行工具，其功能与 Windows 版本几乎相同。
@@ -139,5 +139,5 @@ Successfully finished installing device 01:23:45:67:89:AA
 ```
 
 :::tip
-正在寻找其他安装方法？请参阅 [**Windows**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows) 或 [**Netinstall Package**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package) 说明。
+需要其他安装方式？请参阅 [**Windows**](./netinstall-windows.md) 或 [Netinstall 软件包](./netinstall-package.md) 的安装说明。
 :::

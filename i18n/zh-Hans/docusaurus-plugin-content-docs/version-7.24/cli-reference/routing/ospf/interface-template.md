@@ -2,18 +2,14 @@
 title: "interface-template"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/ospf/interface-template
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T01:53:18.099Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 -----------
 
-## routing/ospf/interface-template
-**类型：** 目录
+## routing/ospf/interface-template 
+**类型：** Directory
 
-接口模板定义通用的网络与接口匹配项，并规定为匹配的接口分配哪些参数。
+The interface template defines common network and interface matches and what parameters to assign to a matched interface.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

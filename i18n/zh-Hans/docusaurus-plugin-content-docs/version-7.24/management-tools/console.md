@@ -10,9 +10,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/management-tools/console
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "控制台"
-translated_at: "2026-12-13T18:29:08.857Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -435,9 +435,9 @@ admin: ready to break internet?
 
 在 `/console/settings` 菜单中，可以启用一个选项，用于将文件名中的保留字符替换为下划线。
 
-| 属性 | 说明 |
+| Property | Description |
 | :-- | :-- |
-| **sanitize-names**  (*yes* *\| no* 默认：**no**) | 将保留字符 (\ / : \* ?  \|) 替换为下划线 |
+| **sanitize-names**  (*yes* *\| no* Default: **no**) | Replace reserved characters (\ / : \* ?  \|)  with underscores |
 
 ## 内置帮助 {#built-in-help}
 

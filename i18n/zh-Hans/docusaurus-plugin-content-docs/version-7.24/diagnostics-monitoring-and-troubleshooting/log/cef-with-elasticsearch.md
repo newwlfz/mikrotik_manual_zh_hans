@@ -8,17 +8,17 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/log/cef-with-elasticsearch
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CEF 与 Elasticsearch"
-translated_at: "2026-12-13T06:13:20.119Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 简介 {#introduction}
 
 Elasticsearch 是一款流行的 NoSQL 数据库，可用于存储多种数据，包括 CEF 日志。结合 Kibana，你可以创建一个强大的工具来分析来自 RouterOS 设备的 CEF 日志。本指南将依赖 Elasticsearch 集成；要使其正常工作，你需要有一个可用的 Elasticsearch 环境。本指南不涵盖 Elasticsearch 和 Kibana 的设置说明，但会涵盖设置 CEF 日志收集与分析的相关步骤。
 
-使用 Elasticsearch 可以进行多种配置，但本指南将采用以下原则：
+Elasticsearch 可采用的配置方式有很多，但本指南采用以下原则：
 
 - RouterOS（10.0.0.1）设备将 CEF 日志发送到运行 [CEF 集成](https://www.elastic.co/docs/reference/integrations/cef) 的服务器（10.0.0.2）。
 - 运行 CEF 集成的服务器（10.0.0.2）接收 CEF 日志、处理数据并将其发送到 [Fleet Server](https://www.elastic.co/guide/en/fleet/current/fleet-server.html)（10.0.0.3）。
@@ -50,7 +50,7 @@ Elasticsearch 是一款流行的 NoSQL 数据库，可用于存储多种数据�
 
 ## 设置 {#setup}
 
-设置说明分为两部分：Elastic（与 Elasticsearch、Kibana 和 Fleet Server 相关的配置）和 RouterOS（与你的 RouterOS 设备相关的配置）。
+设置说明分为两部分：Elastic（与 Elasticsearch、Kibana 和 Fleet Server 相关的配置）和 RouterOS（与您的 RouterOS 设备相关的配置）。
 
 ### Elastic
 
@@ -126,7 +126,7 @@ Elasticsearch 是一款流行的 NoSQL 数据库，可用于存储多种数据�
 
 ### RouterOS
 
-1. 在 RouterOS 设备（10.0.0.1）上配置[日志记录操作](/docs/diagnostics-monitoring-and-troubleshooting/log/cef-with-elasticsearch#actions)设置：  
+1. 在 RouterOS 设备（10.0.0.1）上配置[日志记录操作](./cef-with-elasticsearch.md#actions)设置：  
 
    ```routeros
    /system/logging/action
@@ -138,7 +138,7 @@ Elasticsearch 是一款流行的 NoSQL 数据库，可用于存储多种数据�
    add action=syslog topics=critical
    ```
 
-2. 添加要从 RouterOS 设备（10.0.0.1）接收的[主题](/docs/diagnostics-monitoring-and-troubleshooting/log/cef-with-elasticsearch#topics-used-by-various-routeros-facilities)，例如：  
+2. 添加要从 RouterOS 设备（10.0.0.1）接收的[主题](./cef-with-elasticsearch.md#topics-used-by-various-routeros-facilities)，例如：  
 
    ```routeros
    /system/logging
@@ -157,8 +157,8 @@ Elasticsearch 是一款流行的 NoSQL 数据库，可用于存储多种数据�
 Kibana 可用于搜索已采集的 CEF 日志。要查看已采集的日志，请执行以下操作：
 
 1. [登录 Kibana](https://www.elastic.co/guide/en/kibana/current/access.html)。
-2. 从主菜单打开“Discover”。
-3. [添加筛选器](https://www.elastic.co/guide/en/kibana/current/discover-get-started.html#explore-fields-in-your-data)，并使用以下参数：  
+2. 从主菜单打开 “Discover”。
+3. [添加过滤器](https://www.elastic.co/guide/en/kibana/current/discover-get-started.html#explore-fields-in-your-data)，并使用以下参数：  
 
    ```routeros
    Select a field: data_stream.dataset

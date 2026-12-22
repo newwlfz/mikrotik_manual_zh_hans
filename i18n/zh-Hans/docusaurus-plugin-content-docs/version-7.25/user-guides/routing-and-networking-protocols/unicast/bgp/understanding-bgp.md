@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "了解 BGP"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 **Border Gateway Protocol**（**BGP**）是一种外部网关协议（**EGP**）。它允许你建立域间动态路由系统。当网络拓扑发生变化时，该系统会自动更新 BGP 路由器上的路由表。
@@ -64,19 +64,19 @@ AS 内的 BGP 发言者使用一组管理策略（路由策略），就特定目
 
 RouterOS 将配置和会话监控划分为四个菜单：
 
-- instance 菜单（[`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance)）
-- connection 菜单（[`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection)）
-- sessions 菜单（[`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session)）
-- template 菜单（[`/routing/bgp/template`](/docs/cli-reference/routing/bgp/template)）
+- instance 菜单（[`/routing/bgp/instance`](../../../../cli-reference/routing/bgp/instance.md)）
+- connection 菜单（[`/routing/bgp/connection`](../../../../cli-reference/routing/bgp/connection.md)）
+- sessions 菜单（[`/routing/bgp/session`](../../../../cli-reference/routing/bgp/session.md)）
+- template 菜单（[`/routing/bgp/template`](../../../../cli-reference/routing/bgp/template.md)）
 
 ## 路由来源 {#route-origin}
 
 BGP 路由器首次通告路由时，会指定其来源，并写入 **ORIGIN** 属性。  
 来源类型共有三种：
 
-- 0 - 路由器最初通过 **IGP** 学习到该路由。如果路由通过 BGP [`output.network`](/docs/cli-reference/routing/bgp/connection#output.network) 学习到，RouterOS 会分配该值。
+- 0 - 路由器最初通过 **IGP** 学习到该路由。如果路由通过 BGP [`output.network`](../../../../cli-reference/routing/bgp/connection.md#output.network) 学习到，RouterOS 会分配该值。
 - 1 - 路由器最初通过 **EGP** 学习到该路由。
-- 2 - 来源未知或不完整。如果路由通过 BGP [`output.redistribute`](/docs/cli-reference/routing/bgp/connection#output.redistribute) 学习到，RouterOS 会分配该值。
+- 2 - 来源未知或不完整。如果路由通过 BGP [`output.redistribute`](../../../../cli-reference/routing/bgp/connection.md#output.redistribute) 学习到，RouterOS 会分配该值。
 
 ## 最佳路径选择 {#best-path-selection}
 
@@ -86,9 +86,9 @@ BGP 路由器可以从多个提供商接收全局路由表的多份副本，但�
 
 - 路由的 **NEXT_HOP** 有效且可达
 - 从外部对等体收到的 **AS_PATH** 不包含本地 AS
-- 该路由未被[路由过滤器](/docs/cli-reference/routing/filter/rule)拒绝
+- 该路由未被[路由过滤器](../../../../cli-reference/routing/filter/rule.md)拒绝
 
-更多信息请参阅 [下一跳选择与验证](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection)。
+更多信息请参阅 [下一跳选择与验证](./nexthop-selection.md)。
 
 最佳路径算法还会比较仅由**单个 BGP 实例**收到的路由。由不同 BGP 实例安装的路由由通用算法进行比较；即比较路由距离，距离较小的路由优先。
 
@@ -99,7 +99,7 @@ BGP 路由器可以从多个提供商接收全局路由表的多份副本，但�
    该参数不属于 BGP 标准，而是为了在本地快速选择最佳路由而引入的。该参数仅在本路由器有效（在 BGP 输入中通过路由过滤器分配），并且无法对外通告。未分配 WEIGHT 的路由默认值为 0。
 3. 优先选择 **LOCAL_PREF** 最高的路径。
    该属性仅在 AS 内使用。没有 LOCAL_PREF 属性的路径默认值为 100。
-4. 优先选择 **AS_PATH** 最短的路径（如果 [`ignore-as-path-len`](/docs/cli-reference/routing/bgp/instance#ignore-as-path-len) 设置为 **yes**，则跳过此项）。  
+4. 优先选择 **AS_PATH** 最短的路径（如果 [`ignore-as-path-len`](../../../../cli-reference/routing/bgp/instance.md#ignore-as-path-len) 设置为 **yes**，则跳过此项）。  
    无论集合大小如何，每个 **AS_SET** 都计为 1。**AS_CONFED_SEQUENCE** 和 **AS_CONFED_SET** 不计入 **AS_PATH** 长度。
 5. ~~优先选择通过聚合或 BGP 网络在本地产生的路径~~
 6. 优先选择 [**ORIGIN** 类型](#route-origin) 最低的路径。
@@ -112,17 +112,17 @@ BGP 路由器可以从多个提供商接收全局路由表的多份副本，但�
    路由器仅对具有相同相邻（最左侧）AS 的路径比较 MED 属性。确定相邻 AS 时不考虑联盟。  
    没有显式 MED 值的路径按 MED 值为 0 处理。
 8. 优先选择 **eBGP** 路径，而非 **iBGP** 路径。
-9. 如果启用了 `multipath`，则在此处停止比较，并将路径视为相等。这会安装 BGP [ECMP](/docs/user-guides/routing-and-networking-protocols/routing-decision#multipath-ecmp-routes) 路由。
+9. 如果启用了 `multipath`，则在此处停止比较，并将路径视为相等。这会安装 BGP [ECMP](../../routing-decision.md#multipath-ecmp-routes) 路由。
 10. 优先选择 **IGP 度量值** 最低的路径。
-11. 优先选择来自 [**路由器 ID**](/docs/cli-reference/routing/bgp/instance#router-id) 最低的 BGP 路由器的路由。如果路由带有 **ORIGINATOR_ID** 属性，则使用 **ORIGINATOR_ID** 代替路由器 ID。
+11. 优先选择来自 [**路由器 ID**](../../../../cli-reference/routing/bgp/instance.md#router-id) 最低的 BGP 路由器的路由。如果路由带有 **ORIGINATOR_ID** 属性，则使用 **ORIGINATOR_ID** 代替路由器 ID。
 12. 优先选择 **路由反射簇列表** 最短的路由。没有簇列表的路由视为其簇列表长度为 0。
 13. 优先选择来自邻居地址最小的路径。
 
 ## 多实例 {#multiple-instances}
 
-可能需要为依赖实例的功能（例如 Layer3 VPN 和 [EVPN](/docs/user-guides/routing-and-networking-protocols/unicast/evpn)）运行多个 BGP 实例。RouterOS 允许在 [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance) 菜单中添加多个实例。
+可能需要为依赖实例的功能（例如 Layer3 VPN 和 [EVPN](../evpn.md)）运行多个 BGP 实例。RouterOS 允许在 [`/routing/bgp/instance`](../../../../cli-reference/routing/bgp/instance.md) 菜单中添加多个实例。
 
-请注意，[最佳路径选择](#best-path-selection) 不适用于来自不同实例的路由。此外，默认重分发策略不会重分发从不属于同一实例的会话接收的 BGP 路由。在这种情况下，如果需要此类重分发，请设置 [`output.redistribute`](/docs/cli-reference/routing/bgp/connection#output.redistribute)`=bgp`。
+请注意，[最佳路径选择](#best-path-selection) 不适用于来自不同实例的路由。此外，默认重分发策略不会重分发从不属于同一实例的会话接收的 BGP 路由。在这种情况下，如果需要此类重分发，请设置 [`output.redistribute`](../../../../cli-reference/routing/bgp/connection.md#output.redistribute)`=bgp`。
 
 ## 支持的标准 {#supported-standards}
 

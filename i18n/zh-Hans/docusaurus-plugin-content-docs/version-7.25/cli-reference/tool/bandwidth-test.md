@@ -2,10 +2,6 @@
 title: "bandwidth-test"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/bandwidth-test
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T23:13:02.196Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## tool/bandwidth-test 
 **类型：** 命令
 
-对另一台 RouterOS 设备的带宽测试服务器运行带宽测试（[`/tool/bandwidth-server`](/docs/cli-reference/tool/bandwidth-server)），每秒打印一次结果，直到 `duration` 结束或手动停止。该测试在单向或双向发送 TCP 或 UDP 流量；服务器必须已启用，且可通过 TCP 端口 2000 和从其 `allocate-udp-ports-from` 开始的 UDP 端口访问，并必须开启 `bandwidth-test` Device mode（参见 [Device mode](/docs/system-information-and-utilities/device-mode)）。服务器在 [`/tool/bandwidth-server/session`](/docs/cli-reference/tool/bandwidth-server/session) 中列出正在运行的测试。如需在一次运行中测量延迟和 TCP 与 UDP 的两个方向，请使用 [`/tool/speed-test`](/docs/cli-reference/tool/speed-test)。参见 [带宽测试](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test)。
+对另一台 RouterOS 设备的带宽测试服务器运行带宽测试（[`/tool/bandwidth-server`](./bandwidth-server.md)），每秒打印一次结果，直到 `duration` 结束或手动停止。该测试在单向或双向发送 TCP 或 UDP 流量；服务器必须已启用，且可通过 TCP 端口 2000 和从其 `allocate-udp-ports-from` 开始的 UDP 端口访问，并必须开启 `bandwidth-test` Device mode（参见 [设备模式](../../system-information-and-utilities/device-mode.md)）。服务器在 [`/tool/bandwidth-server/session`](./bandwidth-server/session.md) 中列出正在运行的测试。如需在一次运行中测量延迟和 TCP 与 UDP 的两个方向，请使用 [`/tool/speed-test`](./speed-test.md)。参见 [带宽测试](../../diagnostics-monitoring-and-troubleshooting/bandwidth-test.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="address (flags=46viD)">IPv4 or IPv6 address of the server. A link-local IPv6 address needs the interface, for example `fe80::1%ether1`.</ArgTableRow>
@@ -33,7 +29,7 @@ Which side sends:
 <ArgTableRow arg="connection-count" typ="num">Number of TCP connections, or of UDP streams with their own ports, that the test uses. Range `1..255`. Default: 20, or the number of CPU cores on routers with more than 20 cores.</ArgTableRow>
 <ArgTableRow arg="local-tx-speed" typ="num">Maximum rate the client sends at, in bits per second (suffixes such as `50M` work). Without it, the client sends as fast as it can: an unlimited UDP test floods for about the first second and then sends more than the receiver reports, so `lost-packets` stays above zero.</ArgTableRow>
 <ArgTableRow arg="remote-tx-speed" typ="num">Maximum rate the server sends at, in bits per second (suffixes such as `50M` work). Without it, the server sends as fast as it can.</ArgTableRow>
-<ArgTableRow arg="user" typ="string">User name on the server. The user's group needs both the `test` and `winbox` policies (see [`/user/group`](/docs/user/group)). Not needed when the server has `authenticate=no`.</ArgTableRow>
+<ArgTableRow arg="user" typ="string">User name on the server. The user's group needs both the `test` and `winbox` policies (see [`/user/group`](/docs/7.25/user/group)). Not needed when the server has `authenticate=no`.</ArgTableRow>
 <ArgTableRow arg="password" typ="string">Password of `user` on the server.</ArgTableRow>
 <ArgTableRow arg="duration" typ="time">How long the test runs. Without it, the test runs until you stop it, for example with <kbd>Control</kbd>+<kbd>C</kbd>.</ArgTableRow>
 <ArgTableRow arg="random-data" typ="bool">Whether to fill the payload with random, incompressible data, so that links that compress traffic do not show a higher rate than they carry. It costs more CPU time on both sides. Default: no.</ArgTableRow>

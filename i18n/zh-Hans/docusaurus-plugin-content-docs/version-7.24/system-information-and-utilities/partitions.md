@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/partitions
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "分区"
-translated_at: "2026-12-13T22:36:41.953Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 支持分区的设备为使用 NAND flash 的 ARM、ARM64、MIPS、TILE 和 PowerPC RouterBOARD 设备。
@@ -56,7 +56,7 @@ Columns: NAME, FALLBACK-TO, VERSION, SIZE
 ```
 
 :::warning
-从 RouterOS 7.17 版本开始，要使用分区，需更新 [device-mode](/docs/system-information-and-utilities/device-mode)。
+从 RouterOS 7.17 版本开始，要使用分区，需更新 [device-mode](./device-mode.md)。
 :::
 
 ## 命令 {#commands}

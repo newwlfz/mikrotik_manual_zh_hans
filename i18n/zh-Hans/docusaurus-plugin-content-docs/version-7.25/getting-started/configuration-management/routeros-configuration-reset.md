@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management/routeros-configuration-reset
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "RouterOS 配置重置"
-translated_at: "2026-12-17T07:43:09.459Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 如何重置配置 {#how-to-reset-configuration}
@@ -34,7 +34,7 @@ translation_source: "llm"
 
 - 在终端中运行以下命令：**`/system/reset-configuration`**
 
-- 或者在 **[WinBox](/docs/management-tools/winbox)** 或 **[WebFig](/docs/management-tools/webfig)** 中导航到 **System → Reset Configuration**。
+- 或者在 **[WinBox](../../management-tools/winbox.md)** 或 **[WebFig](../../management-tools/webfig.md)** 中导航到 **System → Reset Configuration**。
 
 ## 使用复位按钮 {#using-the-reset-button}
 
@@ -56,7 +56,7 @@ MikroTik 设备配有复位按钮，启动时按住该按钮的时间长短不�
 
 ### Enable CAPs Mode
 
-LED 开始闪烁后，继续按住按钮约 **5 秒**。当 LED 变为常亮时，松开按钮以启用 **[CAPs 模式](/docs/wireless/abgn/capsman)**。
+LED 开始闪烁后，继续按住按钮约 **5 秒**。当 LED 变为常亮时，松开按钮以启用 **[CAPs 模式](../../wireless/abgn/capsman.md)**。
 
 **CAPs mode** 也可以通过命令行启用：`/system/reset-configuration caps-mode=yes`
 
@@ -70,7 +70,7 @@ LED 开始闪烁后，继续按住按钮约 **5 秒**。当 LED 变为常亮时�
 观看官方 MikroTips 系列视频：[Netinstall](https://youtu.be/gzlLbIf3Dbk)。
 :::
 
-有关 Netinstall 的详细说明，请参阅 **[Netinstall 文档](/docs/getting-started/installation-and-upgrade/netinstall)**。
+有关 Netinstall 的详细说明，请参阅 **[Netinstall 文档](../installation-and-upgrade/netinstall.md)**。
 
 ## 复位跳线方法 {#reset-jumper-method}
 
@@ -82,7 +82,7 @@ LED 开始闪烁后，继续按住按钮约 **5 秒**。当 LED 变为常亮时�
 
 ### 旧型号的跳线复位 {#jumper-reset-for-older-models}
 
-下图显示了 Reset Jumper 在 RB133C 等较旧 RouterBOARD 上的位置：
+下图显示了较旧 RouterBOARD（如 RB133C）上 Reset 跳线的位置：
 
 ![](/img/7710f08056600f89.jpg)
 

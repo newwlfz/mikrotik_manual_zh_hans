@@ -5,11 +5,11 @@ tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/netinstall/netinstall-package
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:28:32.172Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 sidebar_label: "Netinstall 软件包"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 **Netinstall 软件包**是一个额外的软件包，适用于所有运行 RouterOS 7.24beta1 及更高版本的设备，并且适用于除 SMIPS 以外的所有架构。
@@ -62,7 +62,7 @@ sidebar_label: "Netinstall 软件包"
 | 参数 | 说明 |
 | :-- | :-- |
 | **allow-etherboot** （yes / no；默认：**yes**） | 允许所选接口上的 BOOTP 请求。设置为 no 时，将忽略该设备。 |
-| **allow-flashfig** （yes / no；默认：**yes**） | 启用 [FlashFig](/docs/management-tools/flashfig) 功能 |
+| **allow-flashfig** （yes / no；默认：**yes**） | 启用 [FlashFig](../../../management-tools/flashfig.md) 功能 |
 | **apply-default-configuration** （yes / no；默认：**no**） | 启用后，设备将在安装并重新启动后应用默认配置脚本。详情请参阅 `/system/default-configuration/script/print`。 |
 | **auto-reboot** （none / reboot / shutdown；默认：**reboot**） | 定义设备安装成功后执行的操作。 |
 | **etherboot-image** | 可选择之前已缓存的软件包进行安装。 |
@@ -114,7 +114,7 @@ sidebar_label: "Netinstall 软件包"
 
 ## 使用场景 {#use-cases}
 
-**Netinstall 软件包** 可在 [Preboot Etherboot](/docs/hardware/routerboard#preboot-etherboot) 中使用，适用于将一台安装了 Netinstall 软件包的 MikroTik 路由器专用于远程恢复的场景。
+**Netinstall 软件包** 可在 [Preboot Etherboot](../../../hardware/routerboard.md#preboot-etherboot) 中使用，适用于将一台安装了 Netinstall 软件包的 MikroTik 路由器专用于远程恢复的场景。
 设置 Netinstall 服务器的 `preboot-etherboot-server=ip_address`，目标设备出现任何问题时可远程重新安装 RouterOS。
 使用 `preboot-etherboot-server` 时，在 Netinstall 服务器上配置适当的 **IP 地址范围**，以处理 Etherboot 请求。
 
@@ -174,5 +174,5 @@ Columns: MAC-ADDRESS, INTERFACE, STATE, LAST-STATE-UPDATE, MODEL, AUTO-REBOOT
 ```
 
 :::tip
-寻找其他安装方法？请参阅 [**Windows**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows) 或 [**Linux**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux) 说明。
+需要其他安装方式？请参阅 [**Windows**](./netinstall-windows.md) 或 [**Linux**](./netinstall-linux.md) 的安装说明。
 :::

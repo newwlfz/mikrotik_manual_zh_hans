@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/containers
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "Container"
-translated_at: "2026-12-16T03:08:17.167Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本节介绍 RouterOS 的 Container 支持，涵盖 Container 配置、虚拟以太网接口、存储和应用示例。可通过本节在 RouterOS 设备上运行受支持的容器化服务。
@@ -81,7 +81,7 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
 | **user**（*string*；默认：） | 设置 Container 进程在执行前运行所用的用户和组。 |
 | **memory-high**（*int*；默认：） | 以字节为单位的某个 Container“软”RAM 使用上限。<br/> 如果使用量超过高水位边界，进程将被限流并承受回收压力。 |
 | **memory-max**（*int*；默认：） | 每个 Container 以字节为单位的 RAM 最大使用上限（如果 memory-max 值小于 Container 的 memory-current，该 Container 进程将被终止）。<br/> 自 7.23 起，该参数不能设置得低于 1MB，以避免 Container 在启动过程中过早被终止。 |
-| **swap-max**（*int*；默认：） | Container 可使用的交换空间最大值（以字节为单位）。需要在设备上启用 swap（请参阅[交换空间](/docs/hardware/disks)）。 |
+| **swap-max**（*int*；默认：） | Container 可使用的交换空间最大值（以字节为单位）。需要在设备上启用 swap（请参阅[交换空间](./hardware/disks.md)）。 |
 | **stop-time**（*string*；默认：） | Container 在发送 stop-signal 之前正常停止的时限。 |
 | **tmpfs**（*string*；默认：） | Container 的临时文件系统挂载点。格式：`size@dir`，例如：`64M@/tmp`。 |
 | **layer-dir**（*string*；默认：） | 存储 Container 镜像层并支持多个 Container 之间共享层存储的目录。 |
@@ -119,9 +119,9 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
 | **layer-dir** | 用于存储 Container 镜像层的目录，用于在多个 Container 之间共享层存储 |
 | **memory-high** | 针对特定 Container 的以字节为单位的全局“软” RAM 使用限制。<br/> 如果使用量超过高边界，进程将被限流并承受回收压力。 |
 | **memory-max** | 每个 Container 的以字节为单位的全局最大 RAM 使用限制（如果 memory-max 值小于 Container 的 memory-current，Container 进程将被终止）<br/> 从 7.23 起，该参数不能设置得低于 1MB，以避免 Container 在启动过程中过早被终止 |
-| **swap-max** (*int*；默认： ) | 每个 Container 的最大交换空间量（以字节为单位）的全局默认值。单个 Container 可通过其自身的 `swap-max` 设置覆盖该值。需要在设备上启用交换空间（请参阅 [交换空间](/docs/hardware/disks)）。 |
+| **swap-max** (*int*；默认： ) | 每个 Container 的最大交换空间量（以字节为单位）的全局默认值。单个 Container 可通过其自身的 `swap-max` 设置覆盖该值。需要在设备上启用交换空间（请参阅 [交换空间](./hardware/disks.md)）。 |
 | **username** | 指定身份验证的用户名（自 ROS 7.8 起） |
-| **password** *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 指定身份验证的密码（自 ROS 7.8 起） |
+| **password** *[敏感](./getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 指定身份验证的密码（自 ROS 7.8 起） |
 
 ### 只读属性 {#read-only-properties}
 
@@ -254,20 +254,20 @@ environ({'BAR': '2', 'BAR2': 'this is bar 2', 'EGGS': 'e33s', 'FOO': '1', 'HOME'
 
 #### 前提条件 {#prerequisites}
 
-   1. 运行 RouterOS v7.4beta 或更高版本的 RouterOS 设备，且**已安装 Container 软件包**：[如何安装软件包](/docs/getting-started/installation-and-upgrade/packages)
+   1. 运行 RouterOS v7.4beta 或更高版本的 RouterOS 设备，且**已安装 Container 软件包**：[如何安装软件包](./getting-started/installation-and-upgrade/packages.md)
    2. 对设备具有物理访问权限，以启用 Container 模式——下文将说明
-   3. 已连接用于存储的 HDD、SSD 或 USB 驱动器，并使用 RouterOS 支持的文件系统格式化：[如何格式化/管理磁盘](/docs/hardware/disks)
+   3. 已连接用于存储的 HDD、SSD 或 USB 驱动器，并使用 RouterOS 支持的文件系统格式化：[如何格式化/管理磁盘](./hardware/disks.md)
 
 #### 运行 Pi-hole 的步骤 {#steps-to-run-pi-hole}
 
-1. 启用 Container 模式，并按照该命令给出的说明操作（详情请参阅 [Device-mode](/docs/system-information-and-utilities/device-mode)。你需要按下[复位按钮](/docs/getting-started/configuration-management/routeros-configuration-reset)，或执行冷重启（如果在 x86 上使用 Container），以确认 device-mode）：  
+1. 启用 Container 模式，并按照该命令给出的说明操作（详情请参阅 [Device-mode](./system-information-and-utilities/device-mode.md)。你需要按下[复位按钮](./getting-started/configuration-management/routeros-configuration-reset.md)，或执行冷重启（如果在 x86 上使用 Container），以确认 device-mode）：  
 
    ```routeros
    /system/device-mode/update container=yes 
    ```
 
    :::danger
-   [Device-mode](/docs/system-information-and-utilities/device-mode) 默认会限制 Container 的使用；在授予 Container 模式访问权限之前，请确保设备已具备充分的安全防护。
+   [Device-mode](./system-information-and-utilities/device-mode.md) 默认会限制 Container 的使用；在授予 Container 模式访问权限之前，请确保设备已具备充分的安全防护。
    :::
 2. 创建一个新的 veth 接口，并分配一个 IP 地址，确保该地址所在的地址段在你的网络中唯一：  
 
@@ -276,11 +276,11 @@ environ({'BAR': '2', 'BAR2': 'this is bar 2', 'EGGS': 'e33s', 'FOO': '1', 'HOME'
    ```
 
    :::info
-   以下配置等同于 Docker 等其他 Container 引擎中的 “bridge” 网络模式。也可以创建等同于 “host” 的配置。
+   以下配置等同于 Docker 等其他 Container 引擎中的“bridge”网络模式。也可以创建“host”等效配置。
 
-   **重要：** 一个 veth 接口可供多个 Container 使用。创建多个 veth 接口，可为不同 Container 创建 [隔离](/docs/containers#isolated-containers) 网络。
+   **重要：** 一个 veth 接口可供多个 Container 使用。你可以创建多个 veth 接口，为不同的 Container 创建[隔离](./containers.md#isolated-containers)网络。
    :::
-3. 创建将用于 Container 的新[网桥](/docs/bridging-and-switching)，并分配与 veth 接口网关相同的 IP 地址：  
+3. 创建将用于 Container 的新[网桥](./bridging-and-switching.md)，并分配与 veth 接口网关相同的 IP 地址：  
 
    ```routeros
    /interface/bridge/add name=containers
@@ -334,11 +334,11 @@ environ({'BAR': '2', 'BAR2': 'this is bar 2', 'EGGS': 'e33s', 'FOO': '1', 'HOME'
    ```
 
    :::tip
-   如需在 `/log/print` 中查看 Container 输出，请在创建 Container 时添加 `logging=yes`，并使 root-dir 指向外部驱动器。不建议对 Container 使用内部存储。
+   如果希望在 `/log/print` 中查看 Container 输出，则在创建 Container 时添加 `logging=yes`，root-dir 应指向外部驱动器。不建议将内部存储用于 Container。
 
-   **重要：** 获取 Container 镜像有多种方式。如需其他添加方式，请参阅 [添加 Container 镜像](/docs/containers#adding-a-container-image) 部分。
+   **重要：** 获取 Container 镜像的方式有多种，如需其他添加 Container 镜像的方式，请参阅[添加 Container 镜像](./containers.md#adding-a-container-image)小节。
 
-   **重要：** 添加 Container 后将开始下载或解压，但 Container 本身不会自动启动；首次下载/解压完成后，需手动启动。
+   **重要：** 添加 Container 会开始下载或解压它；添加后 Container 本身不会启动，首次下载/解压完成后需要手动启动。
    :::
 10. 检查 Container 的状态，等待下载/解压完成且显示 `status=stopped`：  
 
@@ -639,7 +639,7 @@ Linux 系统上的镜像和对象可以被 `pruned`。
 
 ### Container 的 IPv4 和 IPv6 {#ipv4-and-ipv6-for-container}
 
-在此网络配置中，Container 可以通过 IPv4 和 IPv6 通信。该方案基于 [带有 NAT 的网桥](/docs/containers#bridge-with-nat) 网络配置。
+在此网络设置中，Container 将能够通过 IPv4 和 IPv6 进行通信。该解决方案基于 [带 NAT 的网桥](./containers.md#bridge-with-nat) 网络设置。
 
 - 网络配置。  
 
@@ -688,9 +688,9 @@ Linux 系统上的镜像和对象可以被 `pruned`。
 
 本示例将搭建一个 HomeAssistant Container，并为其配置一个简单的健康检查。
 
-有关设置 HomeAssistant Container 的指南，请参阅 [HomeAssistant 设置指南](/docs/containers/user-guides/container-homeassistant)。
+有关设置 HomeAssistant Container 的指南，请参阅 [HomeAssistant 设置指南](./containers/user-guides/container-homeassistant.md)。
 
-要设置 E-mail 工具，请参阅我们的 [E-mail 文档页面](/docs/system-information-and-utilities/e-mail)
+要设置 E-mail 工具，请参阅我们的 [E-mail 文档页面](./system-information-and-utilities/e-mail.md)
 
 1. 检查 Container 名称
 
@@ -774,7 +774,7 @@ Linux 系统上的镜像和对象可以被 `pruned`。
 
 ### swap-max
 
-定义 Container 可用的交换空间上限（单位：字节）。该参数与 `memory-max` 配合使用——Container 达到其 `memory-max` 限制后，超出部分的内存将被换出，上限为 `swap-max`。例如，如果某个 Container 的 `memory-max` 为 600MB，而某个进程尝试使用 800MB，则剩余的 200MB 将被换入交换空间。必须在设备上启用交换空间（参见 [交换空间](/docs/hardware/disks)）。
+定义 Container 可用的交换空间上限（单位：字节）。该参数与 `memory-max` 配合使用——Container 达到其 `memory-max` 限制后，超出部分的内存将被换出，上限为 `swap-max`。例如，如果某个 Container 的 `memory-max` 为 600MB，而某个进程尝试使用 800MB，则剩余的 200MB 将被换入交换空间。必须在设备上启用交换空间（参见 [交换空间](./hardware/disks.md)）。
 
 ## 提示与技巧 {#tips-and-tricks}
 

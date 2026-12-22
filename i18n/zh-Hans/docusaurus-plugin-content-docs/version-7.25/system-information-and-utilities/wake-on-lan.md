@@ -7,10 +7,6 @@ tags:
   - 'mac'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/wake-on-lan
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:14:55.594Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Wake on LAN（WoL）通过向已关机或休眠的计算机发送魔术数据包来将其唤醒：该数据包含 6 个 `FF` 字节，其后是计算机的 MAC 地址重复 16 次。路由器始终开机并连接至 LAN，因此即使您不在现场，或按设定的时间，也能唤醒计算机。
@@ -25,11 +21,11 @@ Wake on LAN（WoL）通过向已关机或休眠的计算机发送魔术数据包
 /tool/wol mac=FE:4B:71:05:EA:8B interface=bridge
 ```
 
-路由器在该接口上广播魔术数据包。当接口为网桥时，数据包会到达其所有端口；对于位于 VLAN 中的计算机，请指定 VLAN 接口。该命令无任何输出。要确认计算机是否已唤醒，请待其有足够时间启动后，对其执行 [ping](/docs/diagnostics-monitoring-and-troubleshooting/ping)。
+路由器在该接口上广播魔术数据包。当接口为网桥时，数据包会到达其所有端口；对于位于 VLAN 中的计算机，请指定 VLAN 接口。该命令无任何输出。要确认计算机是否已唤醒，请待其有足够时间启动后，对其执行 [ping](../diagnostics-monitoring-and-troubleshooting/ping.md)。
 
 始终指定 `interface`。若未指定，路由器会通过默认路由将魔术数据包作为 IP 广播发送；在大多数路由器上，该默认路由是互联网连接，而不是 LAN。
 
-请在计算机开机时记下其 MAC 地址。[DHCP Server 租约](/docs/network-management/dhcp/server#leases)会将其与主机名一同显示，ARP 表则会将其与地址一同显示：
+请在计算机开机时记下其 MAC 地址。[DHCP Server 租约](../network-management/dhcp/server.md#leases)会将其与主机名一同显示，ARP 表则会将其与地址一同显示：
 
 ```ros
 /ip/arp/print where address=192.168.88.20
@@ -50,11 +46,11 @@ Wake on LAN（WoL）通过向已关机或休眠的计算机发送魔术数据包
 
 ## 从网络外部唤醒计算机 {#wake-a-computer-from-outside-the-network}
 
-通过 VPN 连接到路由器，例如 [Back To Home（远程回家）](/docs/network-management/cloud/back-to-home) 或 [WireGuard](/docs/virtual-private-networks/wireguard)。然后通过 VPN 打开 WinBox、WebFig，或打开到路由器的 SSH 会话，并在其中运行命令。路由器在 LAN 上发送魔术数据包，由计算机接收。
+通过 VPN 连接到路由器，例如 [Back To Home（远程回家）](../network-management/cloud/back-to-home.md) 或 [WireGuard](../virtual-private-networks/wireguard.md)。然后通过 VPN 打开 WinBox、WebFig，或打开到路由器的 SSH 会话，并在其中运行命令。路由器在 LAN 上发送魔术数据包，由计算机接收。
 
 ## 在设定时间唤醒计算机 {#wake-a-computer-at-a-set-time}
 
-如需每天早晨 07:45 开启办公计算机，请添加一条 [scheduler](/docs/system-information-and-utilities/scheduler) 条目。调度器使用路由器的时钟，因此请在 [Clock](/docs/system-information-and-utilities/clock) 中检查其时间和时区：
+如需每天早晨 07:45 开启办公计算机，请添加一条 [scheduler](./scheduler.md) 条目。调度器使用路由器的时钟，因此请在 [时钟](./clock.md) 中检查其时间和时区：
 
 ```ros
 /system/scheduler/add name=wake-office-pc interval=1d \
@@ -91,4 +87,4 @@ Wake on LAN（WoL）通过向已关机或休眠的计算机发送魔术数据包
 - 带 `interface` 参数时：发送 EtherType 为 `0x0842`（Wake on LAN）的以太网帧，从接口的 MAC 地址发往广播 MAC 地址 `FF:FF:FF:FF:FF:FF`。该方式无需 IP 配置，且仅在该二层网段内传输。
 - 不带 `interface` 参数时：通过默认路由的接口，从路由器地址向 `255.255.255.255` 的端口 9 发送 UDP 数据包。
 
-有关参数，请参阅 [`/tool/wol` CLI 参考](/docs/cli-reference/tool/wol)。
+有关参数，请参阅 [`/tool/wol` CLI 参考](../cli-reference/tool/wol.md)。

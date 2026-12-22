@@ -6,16 +6,12 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/rest-api
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T12:29:03.467Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 **REST API** 通常指通过 HTTP 协议、在一组预定义的面向资源的 URL 上访问的 **API**。
-**REST API** 以 [**API**](/docs/developer-guides/api) 的 JSON 封装接口形式实现。它允许创建、读取、更新和删除资源，并调用任意控制台命令。
+**REST API** 以 [**API**](./api.md) 的 JSON 封装接口形式实现。它允许创建、读取、更新和删除资源，并调用任意控制台命令。
 
-要开始使用 REST API，请在 [`IP Service`](/docs/system-information-and-utilities/services) 菜单中启用 `www-ssl` 或 `www` 服务。
+要开始使用 REST API，请在 [`IP Service`](../system-information-and-utilities/services.md) 菜单中启用 `www-ssl` 或 `www` 服务。
 
 当 `www-ssl` 服务运行中（HTTPS 访问）时，可以连接到：
 
@@ -23,7 +19,7 @@ translation_source: "llm"
 
 当 `www` 服务运行（HTTP 访问）时，可连接到：
 
-- `http://<router_IP>/rest`.
+- `http://<router_IP>/rest`。
 
 通过 HTTP 访问（`www` 服务）的主要风险在于，身份验证凭据可能被被动窃听读取。仅在攻击者无法访问的网络中用于测试，或在确信数据无法被解密时使用，例如 HTTP 通过加密隧道传输时。
 
@@ -44,7 +40,7 @@ $ curl -k -u admin: https://10.155.101.214/rest/system/resource
 
 REST API 的身份验证使用 [HTTP Basic Auth](http://en.wikipedia.org/wiki/Basic_access_authentication)。用户名和密码与控制台用户相同（默认情况下为无密码的 **admin**）。
 
-要使用安全连接（HTTPS），请在 [Certificate 菜单](/docs/authentication-authorization-accounting/certificates) 中配置证书，并将 `www-ssl` 配置为使用新创建或导入的证书。如果使用自签名证书，请将其 CA 导入客户端的受信任根。测试时可不安全地连接（cURL 使用 `-k`，wget 使用 `--no-check-certificate`）。
+要使用安全连接（HTTPS），请在 [Certificate 菜单](../authentication-authorization-accounting/certificates.md) 中配置证书，并将 `www-ssl` 配置为使用新创建或导入的证书。如果使用自签名证书，请将其 CA 导入客户端的受信任根。测试时可不安全地连接（cURL 使用 `-k`，wget 使用 `--no-check-certificate`）。
 
 ### JSON 格式 {#json-format}
 
@@ -162,7 +158,7 @@ $ curl -k -u admin: -X DELETE https://10.155.101.214/rest/ip/address/*9
 
 ### POST
 
-所有 [**API**](/docs/developer-guides/api) 功能均可通过 `POST` 使用。将命令字编码到 URL 中，并将可选参数作为 JSON 对象的字段传递。例如，要更改活动用户的密码，请发送：
+所有 [**API**](./api.md) 功能均可通过 `POST` 使用。将命令字编码到 URL 中，并将可选参数作为 JSON 对象的字段传递。例如，要更改活动用户的密码，请发送：
 
 ```
 POST https://router/rest/password
@@ -175,7 +171,7 @@ REST 响应的结构与 API 响应相同：
 - 如果 `!done` 语句包含数据，JSON 回复将包含带有该数据的对象。
 - 如果 `!done` 语句中没有记录或数据，响应将为空列表。
 
-有两个特殊键：`.proplist` 和 `.query`，它们与 `print` 命令词一起使用。有关 API 响应、属性列表和查询的更多信息，请参阅 [API](/docs/developer-guides/api) 文档。
+有两个特殊键：`.proplist` 和 `.query`，它们与 `print` 命令词一起使用。有关 API 响应、属性列表和查询的更多信息，请参阅 [API](./api.md) 文档。
 
 #### Proplist
 

@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/wireless-troubleshooting
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "无线故障排查"
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "memory"
 ---
 
 ## 无线调试日志 {#wireless-debug-logs}
@@ -43,7 +43,7 @@ translation_source: "tm"
 
 这将帮助您轻松理解并修复无线问题，同时减少与支持团队的交互。
 
-### STATION MODE
+### 站点模式 {#station-mode}
 
 ```ros
 <MAC>@<DEV>: lost connection, <REASON>
@@ -75,7 +75,7 @@ TKIP 消息完整性检查失败，可能有人试图入侵或对网络进行 DO
 
 已进入 TKIP 反制措施状态，这意味着站点将断开与 AP 的连接，并保持静默 60 秒。
 
-### AP MODE
+### AP 模式 {#ap-mode}
 
 ```ros
 <DEV>: radar detected on <FREQ>
@@ -181,7 +181,7 @@ TKIP 对策（60 s 静默期）已结束，AP 恢复以 AP 身份工作。
 
 **“control frame timeout”**：AP 无法向客户端发送数据（类似于在 802.11 协议中看到的错误消息，即大量数据丢失）。
 
-### \<802.11 reason\> and \<802.11 status\>
+### \<802.11 reason\> 和 \<802.11 status\> {#-and-}
 
 这些是编码在 802.11 管理消息中的数字原因/状态码。日志消息包含数字代码以及来自 802.11 系列标准中相应标准的文本描述。尽管这些描述力求尽可能详尽，但必须注意，管理帧中实际出现的原因/状态码仅取决于设备或软件制造商：某一设备发送的 802.11 管理帧会针对导致该帧的情形包含适当的原因/状态码，而另一设备可能发送带有“unspecified”原因/状态码的帧。因此，原因/状态码只能作为参考信息。
 

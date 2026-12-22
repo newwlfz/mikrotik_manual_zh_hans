@@ -2,10 +2,6 @@
 title: "connections"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/socks/connections
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T15:56:52.809Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ip/socks/connections 
 **类型：** 目录
 
-活动代理连接的只读列表。代理连接打开期间，条目持续存在。详情请参阅 [SOCKS](/docs/network-management/socks)。
+活动代理连接的只读列表。代理连接打开期间，条目持续存在。详情请参阅 [SOCKS](../../../network-management/socks.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="src-address" typ="composite { address: alt { addr-ipv4: ipAddr
@@ -38,5 +34,5 @@ Type of the connection.
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="user" typ="enum">Username from [`users`](/docs/cli-reference/ip/socks/users) the client authenticated with. Empty when `auth-method=none`.</ArgTableRow>
+<ArgTableRow arg="user" typ="enum">Username from [`users`](./users.md) the client authenticated with. Empty when `auth-method=none`.</ArgTableRow>
 </ArgTable>

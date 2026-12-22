@@ -7,18 +7,14 @@ tags:
   - 'nat'
 source: https://manual.mikrotik.com/docs/7.24/network-management/socks/socksify
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:08:49.953Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
-[*Socksify CLI Reference*](/docs/cli-reference/ip/socksify)
+[*Socksify CLI Reference*](../../cli-reference/ip/socksify.md)
 
 Socksify 是一项服务，允许路由器通过 SOCKS 代理服务器发送特定流量，即使应用程序本身不原生支持代理连接。  
 它拦截网络调用，并通过已配置的 SOCKS 代理重定向这些调用。
 
-Socksify 服务与 [NAT](/docs/firewall-and-quality-of-service/firewall/nat) action=`socksify` 结合使用。可使用所有可用的防火墙过滤器，精确选择仅需通过 SOCKS 代理重定向的按应用/源流量。
+Socksify 服务与 [NAT](../../firewall-and-quality-of-service/firewall/nat.md) action=`socksify` 结合使用。可使用所有可用的防火墙过滤器，精确选择仅需通过 SOCKS 代理重定向的按应用/源流量。
 
 可同时配置多个 Socksify 服务，从而允许连接到多个 SOCKS 服务器，以便更好地管理流量。
 

@@ -7,14 +7,14 @@ tags:
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/quality-of-service
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T14:05:12.172Z"
+sidebar_label: "服务质量"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "服务质量"
+translation_source: "memory"
 ---
 
-本文档介绍 RouterOS 中适用于配备 **[Marvell Prestera 交换芯片](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)** 的设备的 **服务质量（QoS）** 实现。
+本文档介绍 RouterOS 中适用于配备 **[Marvell Prestera 交换芯片](./marvell-prestera-switch-chip-features.md)** 的设备的 **服务质量（QoS）** 实现。
 
 QoS 是网络交换机中的一组功能，使网络管理员能够为流量设置优先级并分配网络资源，以确保关键数据以低延迟顺畅传输。
 
@@ -64,7 +64,7 @@ RouterOS v7.23 在服务质量（QoS）卸载方面引入了重大变更。这�
 
 ## 新一代 Marvell Prestera 交换芯片中的 QoS 增强 {#qos-enhancements-in-new-generation-marvell-prestera-switch-chips}
 
-配备新一代 Marvell Prestera 交换芯片（例如运行 [switch-marvell package](/docs/getting-started/installation-and-upgrade/packages#extra-packages) 的 CRS8xx 系列）的 MikroTik 设备，在 QoS 实施方面提供了新方法。此前的型号需要在保证型 Tx 队列缓冲区与共享 Tx 队列缓冲区之间进行权衡。通过提高共享缓冲区百分比，设备可以吸收更大的流量突发，但同时，一个拥塞端口可能占用所有共享缓冲区，从而限制其他端口的 QoS 能力。使用新一代交换芯片可通过引入 **Dynamic Buffers**（动态缓冲区）兼顾两者优势。交换芯片会根据当前拥塞程度动态调整端口和队列缓冲区限制。如果设备内部没有拥塞，单个端口可以吸收大量突发流量，从而防止丢包。当多个端口的 Tx 队列大小增加时，设备会降低每端口和每队列限制，确保共享资源的公平使用，同时保证非拥塞队列有足够的缓冲区继续转发流量。整个过程自动完成，用户无需进行任何配置。
+配备新一代 Marvell Prestera 交换芯片（例如运行 [switch-marvell package](../getting-started/installation-and-upgrade/packages.md#extra-packages) 的 CRS8xx 系列）的 MikroTik 设备，在 QoS 实施方面提供了新方法。此前的型号需要在保证型 Tx 队列缓冲区与共享 Tx 队列缓冲区之间进行权衡。通过提高共享缓冲区百分比，设备可以吸收更大的流量突发，但同时，一个拥塞端口可能占用所有共享缓冲区，从而限制其他端口的 QoS 能力。使用新一代交换芯片可通过引入 **Dynamic Buffers**（动态缓冲区）兼顾两者优势。交换芯片会根据当前拥塞程度动态调整端口和队列缓冲区限制。如果设备内部没有拥塞，单个端口可以吸收大量突发流量，从而防止丢包。当多个端口的 Tx 队列大小增加时，设备会降低每端口和每队列限制，确保共享资源的公平使用，同时保证非拥塞队列有足够的缓冲区继续转发流量。整个过程自动完成，用户无需进行任何配置。
 
 新一代 Marvell Prestera 交换芯片的另一项改进，是消除了用于存储控制数据的入队数据包描述符短缺问题。上一代设备提供了 Packet Cap 和 Use 统计信息。当设备收到突发的小数据包时，即使有足够的队列缓冲区来存储有效载荷，也可能因为触及 Packet Cap 而开始尾部丢弃数据包。新一代设备确保始终有足够的内存来存储控制数据，使 Dynamic Buffer 大小成为唯一的限制因素。因此，新一代设备中没有 Packet Cap/Use 统计信息。
 
@@ -105,7 +105,7 @@ RouterOS v7.23 在服务质量（QoS）卸载方面引入了重大变更。这�
 
 本示例演示如何在标准 Best Effort 类之上为 VoIP（IP 电话）配置单个 QoS 级别。该配置使用 CRS326-24G-2S+ 设备，设置如下：
 
-- 所有端口均已桥接，并使用 **[vlan-filtering](/docs/bridging-and-switching/quality-of-service#bridge-vlan-filtering)**；
+- 所有端口均已桥接，并使用 **[vlan-filtering](./quality-of-service.md#bridge-vlan-filtering)**；
 - sfp-sfpplus1 作为 VLAN Trunk 端口，连接至另一台交换机；
 - ether1 至 ether9 是用于 IP 电话的专用端口；
 - ether10 至 ether24 是用于主机连接的标准端口。
@@ -149,7 +149,7 @@ add dscp=46 profile=voip
 add pcp=5 profile=voip
 ```
 
-最后，为上述设置启用 QoS 硬件卸载，使其生效：
+最后，启用 QoS 硬件卸载，以使上述设置生效：
 
 ```ros
 /interface/ethernet/switch
@@ -261,7 +261,7 @@ set [find] fast-leave=yes
 
 RoCE 支持通过以太网对远程存储系统进行直接内存访问，而无需主机 CPU 参与。这显著降低了延迟和 CPU 开销，使 RoCE 非常适合高性能计算和数据中心环境。RoCE 还支持融合网络，其中各种服务（例如数据存储、网络和多媒体）运行在单一以太网基础设施上，从而简化网络管理，并降低维护独立网络的成本和复杂性。
 
-RoCE 通过使用 **ECN** 和 **PFC** 机制来实现这一点。这些功能有助于防止网络拥塞和数据包丢失，确保可靠、无损的通信。兼容交换机请参阅[设备功能表](/docs/bridging-and-switching/quality-of-service#qos-device-support)。虽然交换机可以支持 RoCE 环境，但终端主机也必须兼容 RoCE 协议，并配备支持 RDMA 的网络接口卡（NIC）。
+RoCE 通过使用 **ECN** 和 **PFC** 机制来实现这一点。这些功能有助于防止网络拥塞和数据包丢失，确保可靠、无损的通信。兼容交换机请参阅[设备功能表](./quality-of-service.md#qos-device-support)。虽然交换机可以支持 RoCE 环境，但终端主机也必须兼容 RoCE 协议，并配备支持 RDMA 的网络接口卡（NIC）。
 
 RoCE 有两个主要版本。RoCEv1 作为以太网链路层协议运行，使用 Ethertype 0x8915。RoCEv2 在标准 IP 网络上运行，使用 UDP 目标端口号 4791。IP 头中的 ECN 位会被标记，以表示网络拥塞，并使用拥塞通知数据包（CNP）向发送方确认拥塞。对于流量优先级，RoCEv2 流量使用 DSCP 26，而 CNP 使用 DSCP 48。
 
@@ -548,7 +548,7 @@ set [find where traffic-class=2] weight=2 schedule=low-priority-group use-shared
 
 部分交换芯片型号支持对 IP 数据包进行硬件级 ECN 标记，符合 RFC 3168。该机制的工作方式与 WRED 类似，但在发生拥塞时不会丢弃数据包，而是在 ECN 字段中将其标记为 CE（Congestion Experienced，二进制 11）。只有支持 ECN 的 IP 数据包才能收到该标记，即 ECN 字段值为 ECT(1) 或 ECT(0)（二进制 01 或 10）的数据包。不支持 ECN 的传输数据包（ECN=00）永远不会被标记。如果数据包已带有 CE 标记（ECN=11），则无论设备是否发生拥塞，都会保留该标识。
 
-要启用 ECN 标记，请在所需的 [Tx Manager Queue](/docs/bridging-and-switching/quality-of-service#transmission-manager) 上设置 **ecn=yes**。
+要启用 ECN 标记，请在所需的 [Tx Manager Queue](./quality-of-service.md#transmission-manager) 上设置 **ecn=yes**。
 
 :::danger
 ECN 标记机制要求相应的 Tx 队列使用共享缓冲区（**use-shared-buffers=yes**）。
@@ -758,13 +758,13 @@ QoS 条目有两个主要标志指示器：
 
 | 属性 | 说明 |
 | :-- | :-- |
-| **mirror-buffers**（*percent*：1..90；默认：**auto**） | 用于[镜像](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#mirroring)流量的数据包缓冲区最大数量（占总缓冲区内存的百分比）。 |
-| **mirror-profile**（*name*；默认：**default**） | 分配给[镜像](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#mirroring)数据包的 [QoS 配置文件](#qos-profile)名称（参见 **`/in/eth/sw/qos/profile`**）。 |
+| **mirror-buffers**（*percent*：1..90；默认：**auto**） | 用于[镜像](./marvell-prestera-switch-chip-features.md#mirroring)流量的数据包缓冲区最大数量（占总缓冲区内存的百分比）。 |
+| **mirror-profile**（*name*；默认：**default**） | 分配给[镜像](#qos-profile)数据包的 [QoS 配置文件](./marvell-prestera-switch-chip-features.md#mirroring)名称（参见 **`/in/eth/sw/qos/profile`**）。 |
 | **multicast-buffers**（*percent*：1..90；默认：**auto**） | 用于组播/广播流量的数据包缓冲区最大数量（占总缓冲区内存的百分比）。 |
 | **shared-buffers**（*percent*：0..90；默认：**auto**） | 各端口之间共享的数据包缓冲区最大数量（占总缓冲区内存的百分比）。将其设置为 0 将禁用缓冲区共享。剩余的缓冲区内存会在各端口之间分配。<br/>在使用 <strong>Dynamic Buffers</strong> 的新一代交换芯片上，所有缓冲区均被视为共享。交换芯片会根据当前拥塞程度自动调整端口和队列的缓冲区限制。使用 auto 值可让设备利用 100% 的可用缓冲区内存，这是大多数场景下的推荐设置。在延迟比避免丢包更重要的特定场景中，可以手动降低缓冲区限制。 |
 | **lossless-buffers**（*percent*：0..100；默认：**auto**） | 如果设备支持多个共享缓冲池，此设置可用于调整无损池的大小（占 *共享* 缓冲区内存的百分比，其中 100% 表示由 **shared-buffers** 设置分配的所有共享缓冲区）。例如，如果 shared-buffers=50 且 lossless-buffers=80，则无损池获得总缓冲区内存的 40%（50% 的 80%，即“0.8 \* 0.5 = 0.4”），而有损池获得剩余的 10% 共享缓冲区。 |
 | **lossless-traffic-class**（*integer array*：0..7；默认：**auto**） | 无损流量类别列表。 |
-| **wred-threshold**（*low \| medium \| high*；默认：**medium**） | 共享队列上限（`queueX-shared-packet-cap` 或 `queueX-shared-byte-cap`）之上发生随机丢弃的数据包相对数量。该阈值仅适用于启用了[加权随机早期检测](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred)（**wred=yes**）且使用共享缓冲区的队列（**use-shared-buffers=yes**）。队列缓冲区填充水平越高，数据包丢弃概率越大。*low* 阈值表示随机尾部丢弃开始得更晚；*high* 则表示开始得更早。 |
+| **wred-threshold**（*low \| medium \| high*；默认：**medium**） | 共享队列上限（`queueX-shared-packet-cap` 或 `queueX-shared-byte-cap`）之上发生随机丢弃的数据包相对数量。该阈值仅适用于启用了[加权随机早期检测](./quality-of-service.md#weighted-random-early-detection-wred)（**wred=yes**）且使用共享缓冲区的队列（**use-shared-buffers=yes**）。队列缓冲区填充水平越高，数据包丢弃概率越大。*low* 阈值表示随机尾部丢弃开始得更晚；*high* 则表示开始得更早。 |
 
 ### QoS 监控 {#qos-monitor}
 
@@ -917,7 +917,7 @@ Tx Manager 控制发送时的数据包入队以及数据包的发送顺序。不
 | **weight** *（integer: 0..255；*默认值：**1**） | 当流量类别是某个调度组的成员时，该流量类别的权重值。在严格优先级调度的情况下不使用该字段。 |
 | **queue-buffers** *（percent: 0%..100% \| bytes \| auto；*默认值：**auto**） | 分配给该队列的硬件 Tx 缓冲区数量。除 **auto** 之外的任何值都不按端口数量缩放，即该值会在连接到 Tx Manager 的端口之间分摊。以百分比给出时，表示 tx-manager 的 queue-buffers 值的百分比。 |
 | **use-shared-buffers** *（yes \| no）* | 当 **queue-buffers** 已满时，允许该队列使用共享缓冲池。如果队列已满且共享缓冲区被禁用，数据包会被丢弃。如果启用了共享缓冲区，则该队列最多可从共享池中使用 **shared-packet-cap** 或 **shared-poolX-packet-cap** 个数据包（详见 [QoS 设置](#qos-settings)）。 |
-| **wred** *（yes \| no；*默认值：**no**） | 启用/禁用给定队列的[加权随机早期检测](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred)。 |
+| **wred** *（yes \| no；*默认值：**no**） | 启用/禁用给定队列的[加权随机早期检测](./quality-of-service.md#weighted-random-early-detection-wred)。 |
 | ***ecn** *（**yes \| no；*默认值：**no**） | 启用/禁用所发送数据包的 [ECN 标记](http://help.mikrotik.com#ecn)。 |
 | **wred-actual** *（yes \| no；*read-only） | 实际的 WRED 值。 |
 | **ecn-actual** *（yes \| no；*read-only） | 实际的 ECN 值。 |
@@ -930,7 +930,7 @@ Tx Manager 控制发送时的数据包入队以及数据包的发送顺序。不
 
 **子菜单：** `/interface/ethernet/switch/qos/priority-flow-control`
 
-[PFC](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc-1) 配置按配置文件组织。不同交换机端口可分配至不同的 PFC 配置文件。硬件 Tx 管理器的最大数量取决于交换机芯片型号。名为“**disabled**”的内置配置文件无法更改。
+[PFC](./quality-of-service.md#priority-based-flow-control-pfc) 配置按配置文件组织。不同交换机端口可分配至不同的 PFC 配置文件。硬件 Tx 管理器的最大数量取决于交换机芯片型号。名为“**disabled**”的内置配置文件无法更改。
 
 | 属性 | 说明 |
 | :-- | :-- |

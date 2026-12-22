@@ -2,9 +2,9 @@
 title: "settings"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/mpls/settings
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T23:30:33.840Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -15,9 +15,9 @@ translation_source: "llm"
 **类型：** 设置目录
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="dynamic-label-range" typ="range">Range of Label numbers used for dynamic allocation. The first 16 labels are reserved for special purposes (as defined in RFC). If you intend to configure labels statically then adjust the dynamic default range not to include numbers that will be used in a static configuration.</ArgTableRow>
-<ArgTableRow arg="propagate-ttl" typ="enum (yes | no)">Whether to copy TTL values from IP header to MPLS header. If this option is set to **no** then hops inside the MPLS cloud will be invisible to traceroutes.</ArgTableRow>
-<ArgTableRow arg="allow-fast-path" typ="enum (yes | no)">Enable/disable MPLS fast-path support.</ArgTableRow>
+<ArgTableRow arg="dynamic-label-range" typ="range">用于动态分配的标签号范围。前 16 个标签保留用于特殊用途（如 RFC 中所定义）。如果要静态配置标签，请调整动态默认范围，使其不包含将在静态配置中使用的编号。</ArgTableRow>
+<ArgTableRow arg="propagate-ttl" typ="enum (yes | no)">是否将 TTL 值从 IP 头复制到 MPLS 头。如果该选项设置为 **no**，则 MPLS 云内部的跳数对 traceroutes 不可见。</ArgTableRow>
+<ArgTableRow arg="allow-fast-path" typ="enum (yes | no)">启用/禁用 MPLS fast-path 支持。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

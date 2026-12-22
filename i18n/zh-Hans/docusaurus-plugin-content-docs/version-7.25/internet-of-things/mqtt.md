@@ -7,10 +7,6 @@ tags:
   - 'publish-subscribe'
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/mqtt
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 本节介绍 MQTT 集成示例。可借助这些示例将 RouterOS 的 MQTT 发布和订阅工作流连接到 Kaa IoT、ThingsBoard 等物联网平台。
@@ -23,7 +19,7 @@ MQTT 是一种开放的 OASIS 和 ISO 标准轻量级发布-订阅网络协议�
 - MQTT 代理 → 存储数据的服务器。
 - MQTT 订阅者 → 读取/监控服务器上发布的数据的设备。
 
-RouterOS 可以充当 MQTT 发布者和订阅者（从 **7.11beta2** 开始）。还可以通过 [Container](/docs/containers) 功能运行 MQTT 代理/服务器。有关 Mosquitto MQTT 代理配置，请访问[此链接](/docs/containers/user-guides/container-mosquitto-mqtt-server)。
+RouterOS 可以充当 MQTT 发布者和订阅者（从 **7.11beta2** 开始）。还可以通过 [Container](../containers.md) 功能运行 MQTT 代理/服务器。有关 Mosquitto MQTT 代理配置，请访问[此链接](../containers/user-guides/container-mosquitto-mqtt-server.md)。
 
 以下列出了 MQTT 发布场景的应用示例：
 
@@ -31,13 +27,13 @@ a) [MQTT/HTTPS example with AWS cloud platform](https://help.mikrotik.com/docs/p
 
 b) [MQTT example with Azure cloud platform](https://help.mikrotik.com/docs/display/UM/MQTT+and+Azure+configuration)
 
-c) [MQTT and ThingsBoard configuration](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)
+c) [MQTT 和 ThingsBoard 配置](./mqtt/mqtt-and-thingsboard-configuration.md)
 
 请注意，AWS 和 Azure 示例（脚本）演示了发布蓝牙标签数据。目前，只有 [KNOT](https://mikrotik.com/product/knot) 内置蓝牙芯片。
 
 ## 配置 {#configuration}
 
-**Sub-menu:** `/iot/mqtt`
+**子菜单：** `/iot/mqtt`
 
 ***注意**：* 需要 **iot** 软件包。
 
@@ -55,7 +51,7 @@ IoT 软件包在 RouterOS 6.48.3 版本中提供。可从[下载页面](https://
 
 ### Brokers
 
-**Sub-menu:** `/iot/mqtt/brokers`
+**子菜单：** `/iot/mqtt/brokers`
 
 要添加新的 MQTT broker（或 MQTT 服务器），请运行以下命令：
 
@@ -69,12 +65,12 @@ IoT 软件包在 RouterOS 6.48.3 版本中提供。可从[下载页面](https://
 | :-- | :-- |
 | **address** (*IP\|hostname*; Default: ) | Broker 的 IP 地址或主机名。 |
 | **auto-connect** (*yes \| no*; Default: **no**) | 启用后，当与 MQTT broker 的连接断开或被中断时，RouterOS 会不断尝试重新建立连接。 |
-| **certificate** (*string*; Default: ) | 用于 SSL 连接的[证书存储中的证书](/docs/authentication-authorization-accounting/certificates)。 |
+| **certificate** (*string*; Default: ) | 用于 SSL 连接的[证书存储中的证书](../authentication-authorization-accounting/certificates.md)。 |
 | **client-id** (*string*; Default: ) | 用于该连接的唯一 ID。Broker 使用此 ID 识别客户端。 |
 | **keep-alive** (*integer:30..64800*; Default: **60**) | 定义时间（单位为秒）的参数，超过该时间后客户端应向 MQTT broker 发送 “ping”，表明自己“存活”，以确保连接持续保持。该值应根据 MQTT broker 的设置进行配置。 |
 | **name** (*string*; Default: ) | Broker 的描述性名称。 |
 | **parallel-scripts-limit**(*integer:3..1000;* Default: off) | 定义该 broker 的 [on-message](#subscriptions) 功能允许在同一时刻运行的脚本数量的参数。在消息持续大量发布的情况下，可用于降低 CPU 负载。 |
-| **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Broker 的密码（如果 broker 要求）。 |
+| **password** (*string*; Default: ) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | Broker 的密码（如果 broker 要求）。 |
 | **port** (*integer:*0..4294967295**; Default: **1883**) | Broker 使用的网络端口。 |
 | **ssl** (*yes \| no*; Default: **no**) | Secure Socket Layer 配置。 |
 | **username** (*string*; Default: ) | Broker 的用户名（如果 broker 要求）。 |
@@ -98,7 +94,7 @@ IoT 软件包在 RouterOS 6.48.3 版本中提供。可从[下载页面](https://
 
 ### 连接 {#connect}
 
-**Sub-menu:** `/iot/mqtt/connect`
+**子菜单：** `/iot/mqtt/connect`
 
 要连接到预配置的 MQTT 代理，请执行以下命令：
 
@@ -115,7 +111,7 @@ IoT 软件包在 RouterOS 6.48.3 版本中提供。可从[下载页面](https://
 
 ### Disconnect
 
-**Sub-menu:** `/iot/mqtt/disconnect`
+**子菜单：** `/iot/mqtt/disconnect`
 
 要从 MQTT 代理断开连接，请执行以下命令：
 
@@ -132,7 +128,7 @@ IoT 软件包在 RouterOS 6.48.3 版本中提供。可从[下载页面](https://
 
 ### 发布 {#publish}
 
-**Sub-menu:** `/iot/mqtt/publish`
+**子菜单：** `/iot/mqtt/publish`
 
 Publish 菜单用于向 MQTT broker 发送 MQTT 消息。
 
@@ -154,7 +150,7 @@ Publish 菜单用于向 MQTT broker 发送 MQTT 消息。
 
 ### 订阅 {#subscribe}
 
-**Sub-menu:** `/iot/mqtt/subscribe`
+**子菜单：** `/iot/mqtt/subscribe`
 
 :::info
 请记住，如果与 broker 的连接仍在进行中（连接状态为“**connected=yes**”），且你通过该 broker 订阅主题，则必须重新建立连接！
@@ -188,11 +184,11 @@ Publish 菜单用于向 MQTT broker 发送 MQTT 消息。
 
 ### 订阅 {#subscriptions}
 
-**Sub-menu:** `/iot/mqtt/subscriptions`
+**子菜单：** `/iot/mqtt/subscriptions`
 
-本节用于管理已添加的订阅（此前通过 [Subscribe](/docs/internet-of-things/mqtt#subscribe) 一节添加）。
+本节用于管理已添加的订阅（此前通过 [Subscribe](./mqtt.md#subscribe) 一节添加）。
 
-其属性与 [Subscribe](/docs/internet-of-things/mqtt#subscribe) 一节相同。
+其属性与 [Subscribe](./mqtt.md#subscribe) 一节相同。
 
 :::info
 从 **v7.12beta9** 开始，此菜单允许你为订阅添加“**on-message**”设置。
@@ -200,7 +196,7 @@ Publish 菜单用于向 MQTT broker 发送 MQTT 消息。
 
 | 属性 | 说明 |
 | :-- | :-- |
-| **on-message**（*string*；默认值：） | 配置一个[脚本](/docs/developer-guides/scripting)，当订阅的主题中收到新消息时，该脚本将自动启动/运行。 |
+| **on-message**（*string*；默认值：） | 配置一个[脚本](../developer-guides/scripting.md)，当订阅的主题中收到新消息时，该脚本将自动启动/运行。 |
 
 要检查已订阅的主题，请执行以下命令：
 
@@ -232,7 +228,7 @@ Publish 菜单用于向 MQTT broker 发送 MQTT 消息。
 /iot/mqtt/subscriptions/recv/clear
 ```
 
-要在订阅的主题中出现任何新消息时运行[脚本](/docs/developer-guides/scripting)（例如一个基本的“log”脚本），可以使用 `on-message` 功能：
+要在订阅的主题中出现任何新消息时运行[脚本](../developer-guides/scripting.md)（例如一个基本的“log”脚本），可以使用 `on-message` 功能：
 
 ```ros
 /iot/mqtt/subscriptions/set on-message={:log info "Got data {$msgData} from topic {$msgTopic}"} broker=broker 0
@@ -243,7 +239,7 @@ Publish 菜单用于向 MQTT broker 发送 MQTT 消息。
 :::note
 
 - **$msgData** 和 **$msgTopic** 变量在“**System>Script**”中创建的脚本里不会生效，也就是说，它们不会在通过“/iot/mqtt/subscriptions/set **on-message=\{`/system/script/run` x}**”添加的脚本中生效。这两个变量仅在“**on-message=\{}**”中编写的脚本内使用时才会生效，例如“**on-message=\{:log info "Got data \{$msgData} from topic \{$msgTopic}"}**”。
-- 对 [global](/docs/developer-guides/scripting#scopes) 变量的使用也是如此。如果某些全局变量是由其他脚本“生成”的（即出现在 System>Script>Environment 下的变量），它们在“on-message”脚本中也不会生效。
+- 对 [global](../developer-guides/scripting.md#scopes) 变量的使用也是如此。如果某些全局变量是由其他脚本“生成”的（即出现在 System>Script>Environment 下的变量），它们在“on-message”脚本中也不会生效。
 :::
 
 向已订阅的主题发布新的 MQTT 消息后，应出现一条新的日志记录：
@@ -253,7 +249,7 @@ Publish 菜单用于向 MQTT broker 发送 MQTT 消息。
 10:19:15 script,info Got data {test-message} from topic {my/test/topic}
 ```
 
-第二个示例演示如何在出现特定消息（消息中的关键字）时运行脚本。若要在 MQTT 消息包含特定内容或关键字时才运行脚本，可以使用 **if** [条件语句](/docs/developer-guides/scripting#conditional-statement)：
+第二个示例演示如何在出现特定消息（消息中的关键字）时运行脚本。若要在 MQTT 消息包含特定内容或关键字时才运行脚本，可以使用 **if** [条件语句](../developer-guides/scripting.md#conditional-statement)：
 
 ```ros
 /iot/mqtt/subscriptions/set 0 on-message={:if ($msgData~"\\{\"test\":\"123\"\\}") do={:log info "Got data {$msgData} from topic {$msgTopic}"}}
@@ -302,7 +298,7 @@ Or:
 
 ### 取消订阅 {#unsubscribe}
 
-**Sub-menu:** `/iot/mqtt/unsubscribe`
+**子菜单：** `/iot/mqtt/unsubscribe`
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -317,7 +313,7 @@ Or:
 
 ## 使用脚本发布 RouterOS 统计信息 {#publishing-routeros-statistics-using-scripts}
 
-还可以使用[脚本](/docs/developer-guides/scripting)来构建包含 RouterOS 统计信息的 MQTT 消息。然后，可使用 [scheduler](/docs/system-information-and-utilities/scheduler) 随时运行该脚本。
+还可以使用[脚本](../developer-guides/scripting.md)来构建包含 RouterOS 统计信息的 MQTT 消息。然后，可使用 [scheduler](../system-information-and-utilities/scheduler.md) 随时运行该脚本。
 
 例如，可以运行类似 [mqttpublish.rsc](pathname:///assets/200573055_mqttpublish.rsc) 的脚本（将下方显示的 RouterOS 代码内容复制到新终端中，然后按 <kbd>Enter</kbd>）：
 

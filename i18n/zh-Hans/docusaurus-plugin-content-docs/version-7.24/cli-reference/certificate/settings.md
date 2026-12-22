@@ -2,9 +2,9 @@
 title: "settings"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/certificate/settings
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T15:42:38.565Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -16,9 +16,9 @@ translation_source: "llm"
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="builtin-trust-store" typ="alt { all-none: enum (default | all | untrusted)
 , component: ubit (ipsec, wpa-eap, capsman, fetch, sstp, ovpn, mqtt, email, netwatch, radius, container, userman, lora, wiliot, openflow, tr069, dot1x, dns, www, api, reverse-proxy, logging)
- }">RouterOS provided CA certificates</ArgTableRow>
+ }">RouterOS 提供的 CA 证书</ArgTableRow>
 <ArgTableRow arg="current-defaults" typ="ubit (ipsec, wpa-eap, capsman, fetch, sstp, ovpn, mqtt, email, netwatch, radius, container, userman, lora, wiliot, openflow, tr069, dot1x, dns, www, api, reverse-proxy, logging)"></ArgTableRow>
-<ArgTableRow arg="crl-download" typ="bool">auto CRL download and update</ArgTableRow>
-<ArgTableRow arg="crl-use" typ="bool">perform CRL checking when validating trust chain</ArgTableRow>
-<ArgTableRow arg="crl-store" typ="enum (system | ram)">CRL storage location</ArgTableRow>
+<ArgTableRow arg="crl-download" typ="bool">自动下载和更新 CRL</ArgTableRow>
+<ArgTableRow arg="crl-use" typ="bool">验证信任链时执行 CRL 检查</ArgTableRow>
+<ArgTableRow arg="crl-store" typ="enum (system | ram)">CRL 存储位置</ArgTableRow>
 </ArgTable>

@@ -2,10 +2,6 @@
 title: "dhcp-server"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dhcp-server
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T13:04:27.579Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ip/dhcp-server 
 **类型：** 目录
 
-DHCP Server 为客户端分配 IPv4 地址和网络设置。它从 IP 地址池租出地址，发送 `/ip/dhcp-server/network` 中匹配条目的设置，还可分配静态租约（`/ip/dhcp-server/lease`）。有关概述和配置示例，请参阅 [DHCP Server](/docs/network-management/dhcp/server)。有关 DHCP 的工作原理，请参阅 [DHCP](/docs/network-management/dhcp)。
+DHCP Server 为客户端分配 IPv4 地址和网络设置。它从 IP 地址池租出地址，发送 `/ip/dhcp-server/network` 中匹配条目的设置，还可分配静态租约（`/ip/dhcp-server/lease`）。有关概述和配置示例，请参阅 [DHCP Server](../../network-management/dhcp/server.md)。有关 DHCP 的工作原理，请参阅 [DHCP](../../network-management/dhcp.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The DHCP server was created dynamically.</ArgTableRow>

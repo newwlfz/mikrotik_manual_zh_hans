@@ -3,9 +3,6 @@ title: "hAP be³ Media"
 slug: /hap-be-media
 source: https://manual.mikrotik.com/hardware/hap-be-media
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 sidebar_label: "hAP be³ Media"
 ---
 

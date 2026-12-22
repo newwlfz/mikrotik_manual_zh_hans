@@ -5,11 +5,11 @@ tags:
   - 'firewall'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/user-guides/building-advanced-firewall
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:43:16.703Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "构建高级防火墙"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 基于前面已介绍的内容，接下来构建一个高级防火墙。本示例将尽可能多地实现防火墙功能，以演示这些功能的工作方式以及何时应正确使用它们。

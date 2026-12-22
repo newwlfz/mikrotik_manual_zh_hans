@@ -5,10 +5,6 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/network-management/dhcp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T10:01:56.280Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 ## DHCP Client
@@ -57,7 +53,7 @@ DHCP Client 的默认选项包括以下内容：
 | :-- | :-- |
 | **add-default-route** (*yes \| no \| special-classless*; Default: **yes**) | 是否在路由表中安装从 DHCP Server 收到的默认路由。默认情况下，RouterOS 客户端遵循 RFC，如果收到无类选项 121，则忽略选项 3。要强制客户端不忽略选项 3，请设置 <em>special-classless</em>。此参数在 v6rc12+ 中可用<ul><li><strong>yes</strong> - 如果收到无类路由则添加，否则添加默认路由（旧行为）</li><li><strong>special-classless</strong> - 如果收到无类路由，则同时添加无类路由和默认路由（MS 风格）</li></ul> |
 | **allow-reconfigure** (*yes \| no*; Default: **no**) | 允许接收来自 DHCP Server 的 Reconfigure（forcerenew）消息。现有 dhcp-client 发生更改时，请续订租约。 |
-| **check-gateway** *(none \| arp \| bfd \| ping***;** Default: **none)** | 检查路由[网关可达性](/docs/user-guides/routing-and-networking-protocols/routing-decision)的方法。 |
+| **check-gateway** *(none \| arp \| bfd \| ping***;** Default: **none)** | 检查路由[网关可达性](../user-guides/routing-and-networking-protocols/routing-decision.md)的方法。 |
 | **client-id** (*string*; Default: ) | 对应于网络管理员或 ISP 建议的设置。如果未指定，将发送客户端的 MAC 地址。 |
 | **comment** (*string*; Default: ) | 客户端的简短描述。 |
 | **default-route-tables** (*table:distance*; Default: *default*) | 必须添加默认路由的路由表列表。表名前面可以加上“:x”，其中 x 表示安装该路由时使用的距离。 |
@@ -69,9 +65,9 @@ DHCP Client 的默认选项包括以下内容：
 | **name** (*string;*Default:) | DHCP Client 的名称；如果未指定，由 RouterOS 生成。 |
 | **script** (*script*; Default: ) | 当 DHCP Client 获取新租约或丢失现有租约、收到的网关地址或 DNS 服务器列表发生变化时，执行脚本。事件脚本可访问的变量：<ul><li>bound - 1 - 已添加/更改租约；0 - 已删除租约</li><li>server-address - 服务器地址</li><li>lease-address - 服务器提供的租约地址</li><li>interface - 配置客户端的接口名称</li><li>gateway-address - 服务器提供的网关地址</li><li>vendor-specific - 存储从 DHCP Server 收到的选项 43 的值</li><li>lease-options - 从服务器收到的选项数组</li></ul><a href="#example"><code>Example &gt;&gt;</code></a> |
 | **use-broadcast** (*always* \| *both* \| *never*; Default: **both**) | 是否在 DHCPDISCOVER 和 DHCPREQUEST 消息中设置 <em>broadcast</em> 位。<br/><em>always - broadcast</em> 位始终设置<br/><em>both - broadcast</em> 位仅在前 15 秒设置<br/><em>never - broadcast</em> 位不设置 |
-| **use-peer-dns** (*yes \| no*; Default: **yes**) | 是否接受 [DHCP Server](/docs/network-management/dhcp#dhcp-server) 通告的 [DNS](/docs/network-management/dns) 设置。（将覆盖 `/ip/dns` 子菜单中的设置。） |
-| **use-peer-ntp** (*yes \| no*; Default: **yes**) | 是否接受 [DHCP Server](/docs/network-management/dhcp#dhcp-server) 通告的 [NTP](/docs/system-information-and-utilities/ntp) 设置。（将覆盖 `/system/ntp/client` 子菜单中的设置。） |
-| **vlan-priority** (*integer:0..7*; Default: **0**) | 如果 DHCP Client 运行在 [VLAN 接口](/docs/bridging-and-switching/vlan)（/interface/vlan）上，可以指定优先级代码点（PCP）值。PCP 是 VLAN 头中的 3 位字段，用于标记 VLAN 内数据包的优先级，从而对流量进行相应的优先级排序。此设置仅适用于 VLAN 接口，并影响发出的 DHCP Client 数据包的优先级。 |
+| **use-peer-dns** (*yes \| no*; Default: **yes**) | 是否接受 [DHCP Server](./dns.md) 通告的 [DNS](./dhcp.md#dhcp-server) 设置。（将覆盖 `/ip/dns` 子菜单中的设置。） |
+| **use-peer-ntp** (*yes \| no*; Default: **yes**) | 是否接受 [DHCP Server](../system-information-and-utilities/ntp.md) 通告的 [NTP](./dhcp.md#dhcp-server) 设置。（将覆盖 `/system/ntp/client` 子菜单中的设置。） |
+| **vlan-priority** (*integer:0..7*; Default: **0**) | 如果 DHCP Client 运行在 [VLAN 接口](../bridging-and-switching/vlan.md)（/interface/vlan）上，可以指定优先级代码点（PCP）值。PCP 是 VLAN 头中的 3 位字段，用于标记 VLAN 内数据包的优先级，从而对流量进行相应的优先级排序。此设置仅适用于 VLAN 接口，并影响发出的 DHCP Client 数据包的优先级。 |
 
 #### 只读属性 {#read-only-properties}
 
@@ -138,7 +134,7 @@ DHCP Client 状态可通过以下命令查看：
 当 DHCP client 获取新租约或丢失现有租约时，可以执行脚本。以下示例脚本会自动添加一条带有 routing-table=WAN1 的默认路由，并在租约到期或被移除时将其删除。
 
 :::warning
-请注意，某些变量在特定菜单中可能为保留变量，无法在这些菜单中使用。更多信息请见[此处](/docs/developer-guides/scripting#reserved-variable-names)。
+请注意，某些变量在特定菜单中可能为保留变量，无法在这些菜单中使用。更多信息请见[此处](../developer-guides/scripting.md#reserved-variable-names)。
 :::
 
 ```ros
@@ -230,8 +226,8 @@ RouterOS 中的 DHCP-client 既可作为 DHCPv6-client，也可作为 DHCP-PD �
 | **comment** (*string*; Default: ) | 客户端的简短描述 |
 | **disabled** (*yes \| no*; Default: **no**) |  |
 | **interface** (*string*; Default: ) | 运行 DHCPv6 客户端的接口。 |
-| **pool-name** (*string*; Default: ) | 用于添加接收到的 IPv6 前缀的 [IPv6 pool](/docs/cli-reference/ipv6/pool) 名称 |
-| **pool-prefix-length** (*integer*; Default: ) | 为 [IPv6 pool](/docs/cli-reference/ipv6/pool) 设置的前缀长度参数，接收到的 IPv6 前缀将添加到该池中。前缀长度必须大于或等于所接收前缀的长度。如果未设置该值，则按从服务器接收到的长度添加前缀。 |
+| **pool-name** (*string*; Default: ) | 用于添加接收到的 IPv6 前缀的 [IPv6 pool](../cli-reference/ipv6/pool.md) 名称 |
+| **pool-prefix-length** (*integer*; Default: ) | 为 [IPv6 pool](../cli-reference/ipv6/pool.md) 设置的前缀长度参数，接收到的 IPv6 前缀将添加到该池中。前缀长度必须大于或等于所接收前缀的长度。如果未设置该值，则按从服务器接收到的长度添加前缀。 |
 | **prefix-address-lists**(*string*; Default: ) | 接收到的前缀将添加到的防火墙地址列表的名称。 |
 | **prefix-hint** (*string*; Default: ) | 包含首选前缀长度。 |
 | **request** (*prefix, address*; Default: ) | 用于选择 DHCPv6 请求所请求的内容：地址、IPv6 前缀或两者。 |
@@ -513,11 +509,11 @@ DHCP Server 租约子菜单用于监控和管理服务器租约。已发出的�
 | **address-lists**（*string*；默认：**none**） | 租约绑定后，地址将被添加到的地址列表。 |
 | **agent-circuit-id**（*hex string*；默认：**none**） | 若指定，其值必须与请求中的 Option 82 Agent Circuit ID 子选项匹配。 |
 | **agent-remote-id**（*hex string*；默认：**none**） | 若指定，其值必须与请求中的 Option 82 Agent Remote ID 子选项匹配。 |
-| **allow-dual-stack-queue**（*yes \| no*；默认：**yes**） | 为 IPv4 和 IPv6 地址创建单个简单队列条目，并使用 MAC 地址和 DUID 进行标识。需要 [IPv6 DHCP Server](/docs/network-management/dhcp#dhcpv6-server) 也启用此选项才能正常工作。 |
+| **allow-dual-stack-queue**（*yes \| no*；默认：**yes**） | 为 IPv4 和 IPv6 地址创建单个简单队列条目，并使用 MAC 地址和 DUID 进行标识。需要 [IPv6 DHCP Server](./dhcp.md#dhcpv6-server) 也启用此选项才能正常工作。 |
 | **always-broadcast**（*yes \| no*；默认：**no**） | 更改是否强制广播 DHCP 应答：<br/><ul><li>no - 根据客户端的广播标志发送应答。如果服务器连续发送三个 offer，则第三个和第四个 offer 将以广播方式发送；</li><li>yes - 即使客户端未设置广播标志，应答也始终以广播方式发送。</li></ul> |
 | **block-access**（*yes \| no*；默认：**no**） | 阻止此客户端访问 |
 | **client-id**（*string*；默认：**none**） | 若指定，必须与请求中的 DHCP “client identifier” 选项匹配 |
-| **dhcp-option**（*string*；默认：**none**） | 从 [选项列表](/docs/network-management/dhcp#dhcp-options-1) 添加额外的 DHCP 选项。 |
+| **dhcp-option**（*string*；默认：**none**） | 从 [选项列表](./dhcp.md#dhcp-options-1) 添加额外的 DHCP 选项。 |
 | **dhcp-option-set**（*string*；默认：**none**） | 添加一组额外的 DHCP 选项。 |
 | **insert-queue-before**（*bottom \| first \| name*；默认：**first**） | 指定为设置了 rate-limit 参数的静态 DHCP 租约放置动态简单队列条目的位置。 |
 | **lease-time**（*time*；默认：**0s**） | 客户端可使用该地址的时间。若设为 **0s**，租约永不过期。 |
@@ -906,12 +902,12 @@ lease time: 10m
 
 | 属性 | 说明 |
 | :-- | :-- |
-| **address-pool** (*enum \| static-only*; Default: **static-only**) | [IPv6 pool](/docs/cli-reference/ipv6/pool)，用于为客户端获取 IPv6 地址；pool 的 prefix-length 必须指定为 /128。 |
-| **prefix-pool (*enum \| static-only*; Default: static-only)** | [IPv6 pool](/docs/cli-reference/ipv6/pool)，用于为客户端获取 IPv6 前缀。 |
+| **address-pool** (*enum \| static-only*; Default: **static-only**) | [IPv6 pool](../cli-reference/ipv6/pool.md)，用于为客户端获取 IPv6 地址；pool 的 prefix-length 必须指定为 /128。 |
+| **prefix-pool (*enum \| static-only*; Default: static-only)** | [IPv6 pool](../cli-reference/ipv6/pool.md)，用于为客户端获取 IPv6 前缀。 |
 | ****allow-dual-stack-queue****(*yes \| no*; Default:****yes****) | 为 IPv4 和 IPv6 地址创建单个 simple queue 条目，并使用 MAC 地址和 DUID 进行标识。需要 IPv6 DHCP Server 也启用此选项才能正常工作。 |
 | **address-lists** (*string*; Default:) | 以逗号分隔的 address-list 列表。服务器下发的地址或前缀将添加到这些列表中。 |
 | **binding-script** (*string*; Default: ) | 在绑定被分配或取消分配后执行的脚本。可在脚本中使用的内部“全局”变量：<ul><li>bindingBound - 如果已绑定则设为“1”，否则设为“0”</li><li>bindingServerName - dhcp server 名称</li><li>bindingDUID - DUID</li><li>bindingAddress - 活动地址</li><li>bindingPrefix - 活动前缀</li></ul> |
-| **dhcp-option** (*string*; Default: **none**) | 从[选项列表](/docs/network-management/dhcp#dhcp-options-1)中添加其他 DHCP 选项。 |
+| **dhcp-option** (*string*; Default: **none**) | 从[选项列表](./dhcp.md#dhcp-options-1)中添加其他 DHCP 选项。 |
 | **insert-queue-before** (*bottom \| first \| name*; Default: **first**) | 指定将带有 rate-limit 参数的静态 DHCP 租约的动态 simple queue 条目放置在何处。 |
 | **parent-queue** (*string \| none*; Default: **none**) | 为此租约动态创建的队列将配置为指定父队列的子队列。 |
 | **preference** (*integer [0..255]*; Default: 255) | 定义多个服务器响应时客户端选择中的服务器优先级。 |

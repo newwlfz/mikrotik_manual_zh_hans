@@ -8,17 +8,17 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/interface-stats-and-monitor-traffic
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "接口统计和 monitor-traffic"
-translated_at: "2026-12-16T03:36:19.340Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-每个 RouterOS 接口都包含多种计数器，例如接收和发送的数据包数量、[Fast Path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 字节数以及链路中断次数。这些统计信息可实时查看物理接口和虚拟接口的网络利用率和硬件性能。如需分析实时吞吐量和数据包速率，monitor-traffic 工具可连续输出数据，用于故障排除和带宽验证。
+每个 RouterOS 接口都包含多种计数器，例如接收和发送的数据包数量、[Fast Path](../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path) 字节数以及链路断开次数。这些统计数据可实时反映物理接口和虚拟接口的网络利用率与硬件性能。如需分析实时吞吐量和数据包速率，monitor-traffic 工具可提供持续的数据流，用于故障排查和带宽验证。
 
 ## 统计信息 {#stats}
 
-接口统计信息可实时监控所有物理接口和虚拟接口的数据流和硬件性能。使用 `stats` 或 `stats-detail` 命令打印接口计数器，记录数据包吞吐量、字节数，以及链路稳定性指标（如运行时长和抖动计数）。以 “fp” 开头的数值表示 [Fast Path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 计数器，而 “tx-queue-drop” 通过显示[接口队列](/docs/firewall-and-quality-of-service/queues#interface-queue)丢弃的数据包数量，提示可能存在的拥塞。
+接口统计信息可实时监控所有物理接口和虚拟接口的数据流与硬件性能。使用 `stats` 或 `stats-detail` 命令可打印接口计数器，这些计数器可跟踪数据包吞吐量、字节数以及链路稳定性指标（如运行时间和链路抖动次数）。以“fp”开头的值表示 [Fast Path](../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path) 计数器，而“tx-queue-drop”则通过显示被[接口队列](../firewall-and-quality-of-service/queues.md#interface-queue)丢弃的数据包数量来提示可能出现的拥塞。
 
 监控这些计数器，可通过跟踪 `link-downs` 计数和流量中意外的丢包来帮助识别物理层问题。此外，将 `rx-byte` 和 `tx-byte` 的值与特定链路的预期吞吐量进行对比，也有助于排查带宽瓶颈。
 
@@ -83,5 +83,5 @@ Flags: D - dynamic; X - disabled, R - running; S - slave; P - passthrough
 ```
 
 :::info
-在 `/interface/ethernet` 菜单中提供了更多 [Ethernet 统计信息](/docs/wired-connections/ethernet#stats)。
+在 `/interface/ethernet` 菜单中可查看更多[以太网统计信息](../wired-connections/ethernet.md#stats)。
 :::

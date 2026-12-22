@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "物联网"
-translated_at: "2026-12-17T06:11:13.460Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 物联网文档涵盖 RouterOS 的物联网功能，例如 Bluetooth、GPIO、LoRa、MQTT 和 Wiliot。使用本节将 RouterOS 设备连接到传感器、网关和物联网平台。

@@ -7,10 +7,6 @@ tags:
   - 'bandwidth-control'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T04:43:22.074Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ## 简介 {#introduction}
@@ -39,8 +35,8 @@ Token Bucket 算法基于一个类比：令牌桶中的令牌以字节表示，�
 
 该数据包队列的大小、顺序、数据包加入此队列的方式以及数据包何时被丢弃，均由以下因素决定：
 
-- **queue-type** - [队列](/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket)
-- **queue-size** - [队列大小](/docs/firewall-and-quality-of-service/queues/queue-size)
+- **queue-type** - [队列](./htb-hierarchical-token-bucket.md)
+- **queue-size** - [队列大小](./queue-size.md)
 
 ### 令牌速率选择（示意图中的黑色部分） {#token-rate-selection-black-part-of-the-diagram}
 
@@ -50,7 +46,7 @@ Token Bucket 算法基于一个类比：令牌桶中的令牌以字节表示，�
 - **max-limit** (*NUMBER/NUMBER*)：允许目标使用的最大上传/下载数据速率。
 - **burst-limit** (*NUMBER/NUMBER*)：当 'burst' 激活时，允许目标使用的最大上传/下载数据速率。
 
-**burst-limit** 仅在 'burst' 处于允许状态时生效 - 更多信息见：[队列突发](/docs/firewall-and-quality-of-service/queues/queue-burst)
+**burst-limit** 仅在 'burst' 处于允许状态时生效 - 更多信息见：[队列突发](./queue-burst.md)
 
 当 **limit-at** 为最高值时，需要发放额外令牌，以补偿所有未从其父队列借用的缺失令牌。
 
@@ -156,8 +152,6 @@ HTB 中的每个队列都有两个速率限制：
 CIR(parent)\* ≥ CIR(child1) +...+ CIR(childN)\* 若父级为主父级 CIR(parent)=MIR(parent)
 
 - 任何子级的最大速率必须小于或等于父级的最大速率。
-
-父 MIR 必须大于或等于每个子 MIR：
 
 MIR（父级）≥ MIR（child1）且 MIR（父级）≥ MIR（child2）且 … 且 MIR（父级）≥ MIR（childN）
 

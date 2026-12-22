@@ -2,10 +2,6 @@
 title: "active"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/user/active
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T02:11:50.734Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,16 +9,16 @@ translation_source: "llm"
 ## user/active {#useractive}
 **类型：** 目录
 
-当前已登录的管理会话。所有属性均为只读。使用 `/user/active/remove` 终止会话。完整指南请参阅 [用户](/docs/authentication-authorization-accounting/user)。
+当前已登录的管理会话。所有属性均为只读。使用 `/user/active/remove` 终止会话。完整指南请参阅 [用户](../../authentication-authorization-accounting/user.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="R" typ="radius">User authenticated through RADIUS (see [`/user/aaa`](/docs/cli-reference/user/aaa)).</ArgTableRow>
+<ArgTableRow arg="R" typ="radius">User authenticated through RADIUS (see [`/user/aaa`](./aaa.md)).</ArgTableRow>
 <ArgTableRow arg="M" typ="by-romon">Session came through RoMON; `by-romon` holds the MAC address of the RoMON agent.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="when" typ="date">Date and time the session logged in.</ArgTableRow>
-<ArgTableRow arg="name" typ="string">Name of the logged-in user from [`/user`](/docs/cli-reference).</ArgTableRow>
+<ArgTableRow arg="name" typ="string">Name of the logged-in user from [`/user`](../../cli-reference.md).</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { ip: ipAddr
 , ip6: ip6Addr
 , address: macAddr

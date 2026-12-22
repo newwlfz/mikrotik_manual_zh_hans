@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/connection-tracking
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "连接跟踪"
-translated_at: "2026-12-16T04:34:40.398Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 连接跟踪使内核能够跟踪所有逻辑网络连接或会话，从而将可能组成该连接的所有数据包关联起来。

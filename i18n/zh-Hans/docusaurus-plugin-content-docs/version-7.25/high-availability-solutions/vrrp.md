@@ -6,10 +6,6 @@ tags:
   - 'routing-redundancy'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/vrrp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 ## 摘要 {#summary}
@@ -173,7 +169,7 @@ RouterOS 不能配置为 Owner。VRRP 地址与真实 IP 地址不应相同。
 
 与其他高可用性功能类似，RouterOS v7 支持 VRRP 连接跟踪同步。
 
-VRRP 连接跟踪同步要求 RouterOS [连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking) 正在运行。默认情况下，连接跟踪以 `auto` 模式运行。如果 VRRP 设备不包含任何防火墙规则，则需要手动启用连接跟踪：
+VRRP 连接跟踪同步要求 RouterOS [连接跟踪](../firewall-and-quality-of-service/connection-tracking.md) 处于运行状态。默认情况下，连接跟踪以 `auto` 模式运行。如果 VRRP 设备不包含任何防火墙规则，则需要手动启用连接跟踪：
 
 ```ros
 /ip/firewall/connection/tracking/set enabled=yes

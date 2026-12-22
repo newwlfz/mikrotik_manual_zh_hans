@@ -3,9 +3,6 @@ title: "hEX 升级版"
 slug: /hex-refresh
 source: https://manual.mikrotik.com/hardware/hex-refresh
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 sidebar_label: "hEX 升级版"
 ---
 

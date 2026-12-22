@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wireless/user-guides/wireless-station-modes
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "无线站点模式"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 概述 {#overview}
@@ -22,7 +22,7 @@ translation_source: "tm"
 
 如果不需要通过无线链路进行 L2 桥接（例如在路由或 MPLS 交换网络中），建议使用基本的 **mode=station** 配置，这样可获得最高效率。
 
-特定 *station* 模式是否可用，取决于无线网络中使用的 **wireless-protocol** 以及已安装的驱动（[`wireless` 或 `wifi-qcom`](/docs/wireless#which-section-is-for-my-device)）。有关各协议对模式支持情况的信息，请参阅[适用性矩阵](#applicability-matrix)。即使某个模式在给定协议下不受支持，station 与 AP 之间仍可能建立连接。请注意，此类连接在 L2 桥接方面的行为将不符合预期。
+特定 *station* 模式是否可用，取决于无线网络中使用的 **wireless-protocol** 以及已安装的驱动（[`wireless` 或 `wifi-qcom`](../../wireless.md#which-section-is-for-my-device)）。有关各协议对模式支持情况的信息，请参阅[适用性矩阵](#applicability-matrix)。即使某个模式在给定协议下不受支持，station 与 AP 之间仍可能建立连接。请注意，此类连接在 L2 桥接方面的行为将不符合预期。
 
 ## 802.11 对 L2 桥接的限制 {#80211-limitations-for-l2-bridging}
 

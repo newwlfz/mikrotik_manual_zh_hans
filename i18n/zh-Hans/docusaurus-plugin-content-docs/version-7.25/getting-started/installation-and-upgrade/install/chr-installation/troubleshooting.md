@@ -1,5 +1,5 @@
 ---
-title: "CHR: 故障排除"
+title: "CHR：故障排查"
 description: "本页介绍 MikroTik RouterOS CHR 的故障排除，涵盖 Linux 网桥上的 IGMP snooping 问题、客户机与外部网络之间与 VLAN 相关的数据流问题、虚拟机管理程序中的 VLAN 标记要求，以及 VMware 客户机自动化的限制。"
 tags:
   - 'vlan'
@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "CHR: 故障排除"
-translated_at: "2026-12-16T06:00:35.220Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 在 Linux 上使用网桥 {#using-bridge-on-linux}

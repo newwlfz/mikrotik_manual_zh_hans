@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/map/vlan"
 sidebar_position: 2
 title: "vlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map/vlan
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T23:07:38.462Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "tm"
 **系统能力：** rbswitch 和 crs_prestera
 **类型：** Directory
 
-将 VLAN 优先级（802.1p PCP/DEI 字段）匹配到 QoS 配置文件。默认情况下，所有值均匹配到默认 QoS 配置文件。
+Matches VLAN priorities (802.1p PCP/DEI fields) to QoS profiles. By default, all values are matched to the default QoS profile. A profile with `automap=yes` adds a dynamic entry (`D` flag) for its PCP value; a static entry for the same value replaces it.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>

@@ -7,19 +7,19 @@ tags:
   - 'switching'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/crs1xx-and-2xx-series-switches
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-20T17:53:41.449Z"
+sidebar_label: "CRS1xx 和 2xx 系列交换机"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "CRS1xx 和 2xx 系列交换机"
+translation_source: "memory"
 ---
 
 ---
 
-Cloud Router Switch 系列是高度集成的交换机，配备高性能 MIPS CPU 和功能丰富的数据包处理器。CRS 交换机可应用于各种以太网场景，包括非网管型交换机、二层网管型交换机、运营商交换机以及无线/有线统一数据包处理。配置示例请参阅 [Cloud Router Switch](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples)。
+Cloud Router Switch 系列是高度集成的交换机，配备高性能 MIPS CPU 和功能丰富的数据包处理器。CRS 交换机可应用于各种以太网场景，包括非网管型交换机、二层网管型交换机、运营商交换机以及无线/有线统一数据包处理。配置示例请参阅 [Cloud Router Switch](./user-guides/crs1xx-2xx-series-switches-examples.md)。
 
 :::danger
-本文适用于 CRS1xx 和 CRS2xx 系列交换机，不适用于配备 Marvell Prestera 交换芯片的 MikroTik 设备（例如 CRS3xx）。有关配备 Marvell Prestera 交换芯片的 MikroTik 设备，请参阅 [Marvell Prestera 交换芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features) 手册。
+本文适用于 CRS1xx 和 CRS2xx 系列交换机，不适用于配备 Marvell Prestera 交换芯片的 MikroTik 设备（例如 CRS3xx）。有关配备 Marvell Prestera 交换芯片的 MikroTik 设备，请参阅 [Marvell Prestera 交换芯片功能](./marvell-prestera-switch-chip-features.md) 手册。
 :::
 
 | 功能 | 说明 |
@@ -78,7 +78,7 @@ Drop precedence - 丢弃优先级：CRS 交换机内部的一种 QoS 属性，�
 
 ---
 
-要在 CRS1xx/2xx 系列交换机上设置端口交换，请参阅[网桥硬件卸载](/docs/bridging-and-switching/crs1xx-and-2xx-series-switches#bridge-hardware-offloading)页面。
+要在 CRS1xx/2xx 系列交换机上配置端口交换，请参阅[网桥硬件卸载](./crs1xx-and-2xx-series-switches.md#bridge-hardware-offloading)页面。
 
 :::warning
 在创建硬件卸载网桥时添加交换端口组，CRS 交换机会创建动态保留 VLAN 条目（VLAN4091、VLAN4090、VLAN4089 等）。这些 VLAN 是内部运行所必需的，其优先级低于用户配置的 VLAN。
@@ -666,11 +666,11 @@ Cloud Router Switch 中的 Trunking 提供静态链路聚合组，并具备硬�
 
 ---
 
-- [CRS1xx/2xx series switches examples](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples)
-- [Basic VLAN switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching)
-- [Bridge Hardware Offloading](/docs/bridging-and-switching/crs1xx-and-2xx-series-switches#bridge-hardware-offloading)
-- [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol)
-- [IGMP Snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)
-- [DHCP Snooping and Option 82](/docs/bridging-and-switching/crs1xx-and-2xx-series-switches#dhcp-snooping-and-dhcp-option-82)
-- [MTU on RouterBOARD](/docs/hardware/mtu-in-routeros)
-- [Layer2 misconfiguration](/docs/bridging-and-switching/user-guides/layer2-misconfiguration)
+- [CRS1xx/2xx 系列交换机示例](./user-guides/crs1xx-2xx-series-switches-examples.md)
+- [VLAN 交换基础](./user-guides/basic-vlan-switching.md)
+- [Bridge Hardware Offloading](./crs1xx-and-2xx-series-switches.md#bridge-hardware-offloading)
+- [Spanning Tree Protocol](./user-guides/spanning-tree-protocol.md)
+- [IGMP Snooping](./user-guides/bridge-igmp-mld-snooping.md)
+- [DHCP Snooping and Option 82](./crs1xx-and-2xx-series-switches.md#dhcp-snooping-and-dhcp-option-82)
+- [MTU on RouterBOARD](../hardware/mtu-in-routeros.md)
+- [二层配置错误](./user-guides/layer2-misconfiguration.md)

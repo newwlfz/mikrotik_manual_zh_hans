@@ -5,10 +5,6 @@ tags:
   - 'fetch'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/fetch
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 Fetch 是 RouterOS 的控制台工具，用于复制文件并执行基于 HTTP 的请求。它支持 HTTP、HTTPS、FTP、TFTP 和 SFTP，可用于上传、下载，以及对远程服务器执行任意 GET 或 POST 操作。
@@ -20,7 +16,7 @@ Fetch 是 RouterOS 的控制台工具，用于复制文件并执行基于 HTTP �
 | **address** (*string*; Default: ) | 目标设备的 IP 地址。在地址后追加 `@vrf_name`，可在指定 VRF 内执行 Fetch 操作；使用 <code>url</code> 参数时，也可省略地址，仅提供 VRF |
 | **as-value** (*set \| not-set*; Default: **not-set**) | 设置后，将 Fetch 结果存入变量（需配合 `output` 参数） |
 | **ascii** (*yes \| no*; Default: **no**) | 为 FTP/TFTP 传输启用 ASCII 模式 |
-| **certificate**(*string*; Default: ) | 用于 HTTPS 模式下服务器验证的[证书库中的证书](/docs/authentication-authorization-accounting/certificates)，仅在启用 <code>check-certificate</code> 时适用 |
+| **certificate**(*string*; Default: ) | 用于 HTTPS 模式下服务器验证的[证书库中的证书](../authentication-authorization-accounting/certificates.md)，仅在启用 <code>check-certificate</code> 时适用 |
 | **check-certificate** (*yes \| yes-without-crl \| no*; Default: **no**) | 依据路由器本地证书库启用信任链验证。`yes-without-crl` 会验证证书，但跳过 CRL 检查。仅适用于 HTTPS |
 | **dst-path** (*string*; Default: ) | 获取的文件所保存到的目标路径 |
 | **duration** (*time;* Default: ) | Fetch 操作的最长执行时间 |

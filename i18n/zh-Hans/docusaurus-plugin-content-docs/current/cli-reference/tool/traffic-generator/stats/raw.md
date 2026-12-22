@@ -3,18 +3,14 @@ sidebar_key: "cli-reference/tool/traffic-generator/stats/raw"
 sidebar_position: 3
 title: "raw"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/stats/raw
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:52:23.961Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
 
 ## tool/traffic-generator/stats/raw 
 **类型：** Directory
-已完成或正在运行的测试的原始统计数据，按测量序列、端口和数据流分别列出。请参阅 [Traffic Generator](/docs/diagnostics-monitoring-and-troubleshooting) 指南。
+已完成或正在运行的测试的原始统计数据，按测量序列、端口和数据流分别列出。请参阅 [Traffic Generator](../../../../diagnostics-monitoring-and-troubleshooting.md) 指南。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="seq" typ="enum (TOT) { TOT:0xffffffff }">Measurement sequence number, or TOT for totals.</ArgTableRow>

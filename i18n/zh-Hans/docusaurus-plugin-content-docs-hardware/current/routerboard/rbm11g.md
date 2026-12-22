@@ -3,6 +3,9 @@ title: "RBM11G"
 slug: /rbm11g
 source: https://manual.mikrotik.com/hardware/rbm11g
 captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 ![RBM11G](/img/90ba1c400fce0f3e.webp)

@@ -6,11 +6,11 @@ tags:
   - 'power-management'
 source: https://manual.mikrotik.com/docs/7.24/hardware/usb-features
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:59:39.321Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "USB 功能"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 摘要 {#summary}

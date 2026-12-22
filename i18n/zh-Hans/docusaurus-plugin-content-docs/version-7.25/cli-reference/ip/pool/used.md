@@ -2,10 +2,10 @@
 title: "used"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/pool/used
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T14:58:56.614Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -16,8 +16,8 @@ translation_source: "tm"
 该菜单列出 IP 地址池中所有已使用的 IP 地址。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="pool" typ="enum">Name of the IP pool.</ArgTableRow>
-<ArgTableRow arg="address" typ="ipAddr">IP address that is assigned to a client from the pool.</ArgTableRow>
-<ArgTableRow arg="owner" typ="string">Name of the service which acquired this IP address.</ArgTableRow>
-<ArgTableRow arg="info" typ="string">Additional info, for example, for DHCP - MAC address from the leases menu and for PPP - connections username of a PPP type client.</ArgTableRow>
+<ArgTableRow arg="pool" typ="enum">IP 地址池的名称。</ArgTableRow>
+<ArgTableRow arg="address" typ="ipAddr">从地址池中分配给客户端的 IP 地址。</ArgTableRow>
+<ArgTableRow arg="owner" typ="string">获取该 IP 地址的服务名称。</ArgTableRow>
+<ArgTableRow arg="info" typ="string">附加信息，例如：对于 DHCP，为 leases 菜单中的 MAC 地址；对于 PPP，为 PPP 类型客户端的连接用户名。</ArgTableRow>
 </ArgTable>

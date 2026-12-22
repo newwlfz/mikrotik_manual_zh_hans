@@ -1,12 +1,12 @@
 ---
-title: "BG77 调制解调器 AT 指令"
+title: "BG77 调制解调器 AT 命令"
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/bg77-modem-at-commands
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+sidebar_label: "BG77 调制解调器 AT 命令"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "BG77 调制解调器 AT 指令"
+translation_source: "memory"
 ---
 
 #
@@ -267,7 +267,7 @@ OK
 
 使用命令 ***at+qcfg="iotopmode"****,****mode***,***effect*** 可将 SIM 卡锁定为仅在指定模式下工作，其中 *** mode*** 为模式（0→ 仅 CAT-M；1→ 仅 NB-IoT；2→ 两者），***effect*** 为生效时机（0→ 重启后生效；1→ 立即生效）。
 
-为加快网络搜索，建议先执行命令 ***at+cfun=0***（关闭射频），再使用上述命令。之后执行 ***at+cfun=1,1***（重新开启射频并复位模块以使其生效）。
+为加快网络搜索，建议先执行命令 ***at+cfun=0***（关闭射频），然后使用上述命令。之后，执行 ***at+cfun=1,1***（重新开启射频并重启模块以使设置生效）。
 
 ### at+qcfg="band"?
 

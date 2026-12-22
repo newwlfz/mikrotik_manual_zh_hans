@@ -9,6 +9,9 @@ tags:
   - 'eap'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/road-warrior-ikev2-eap
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "使用 EAP 和 User Manager 的移动办公（Road warrior）"
 ---
 

@@ -5,10 +5,6 @@ tags:
   - 'flashfig'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/flashfig
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T06:44:48.351Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 ### 描述 {#description}
@@ -19,7 +15,7 @@ FlashFig 是一款基于 Windows 的工具，用于对 MikroTik RouterBOARD 进�
 
 FlashFig 工具可从 MikroTik [下载](https://mikrotik.com/download) 页面下载。
 
-自 2010 年 3 月起生产的所有 RouterBOARD 设备均默认启用 FlashFig 模式。对于较旧的型号，可在 RouterBOARD 设置中将 [`boot-device`](/docs/cli-reference/system/routerboard/settings#boot-device) 设置为 `flash‑boot` 或 `flash‑boot‑once‑then‑nand`，以启用 FlashFig：
+自 2010 年 3 月起生产的所有 RouterBOARD 设备均默认启用 FlashFig 模式。对于较旧的型号，可在 RouterBOARD 设置中将 [`boot-device`](../cli-reference/system/routerboard/settings.md#boot-device) 设置为 `flash‑boot` 或 `flash‑boot‑once‑then‑nand`，以启用 FlashFig：
 
 ```ros
 /system/routerboard/settings/set boot-device=flash-boot-once-then-nand
@@ -49,7 +45,7 @@ FlashFig 工具可从 MikroTik [下载](https://mikrotik.com/download) 页面下
 Windows 计算机必须配备以下端口，并包含以下文件：
 
 - 可用的以太网端口。
-- 有效的 *Config* 和/或 *Mode* 脚本文件，包含与[导出/导入文件](/docs/getting-started/configuration-management#configuration-export-and-import)类似的 MikroTik RouterOS 配置。除有效的 MikroTik RouterOS CLI 命令外，还可以使用只读变量 *$defconfPassword* 和 *$defconfWifiPassword* 重新应用出厂密码；
+- 有效的 *Config* 和/或 *Mode* 脚本文件，包含与[导出/导入文件](../getting-started/configuration-management.md#configuration-export-and-import)类似的 MikroTik RouterOS 配置。除有效的 MikroTik RouterOS CLI 命令外，还可以使用只读变量 *$defconfPassword* 和 *$defconfWifiPassword* 重新应用出厂密码；
 - 始终使用从[下载](https://mikrotik.com/download)页面获取的最新版 FlashFig 程序。
 - RouterBOARD 必须处于 flash-boot 模式。如果这是首次启动，则无需执行任何操作。
 
@@ -62,7 +58,7 @@ Windows 计算机必须配备以下端口，并包含以下文件：
 ##### Windows 计算机 {#windows-computer}
 
 - 运行 FlashFig。
-- 准备 *Config* 和/或 *Mode* 脚本 **.rsc** 文件。*Config* 和/或 *Mode* 脚本文件是[常规/导入文件](/docs/getting-started/configuration-management#configuration-export-and-import)，它接受有效的 MikroTik RouterOS CLI 命令。可以使用任意文本编辑器程序（Notepad、Notepad++、Text Editor、TextEdit、Microsoft Word、OpenOffice Writer）创建 .rsc 文件。
+- 准备 *Config* 和/或 *Mode* 脚本的 **.rsc** 文件。*Config* 和/或 *Mode* 脚本文件是[常规/导入文件](../getting-started/configuration-management.md#configuration-export-and-import)，它接受有效的 MikroTik RouterOS CLI 命令。可以使用任意文本编辑器程序（Notepad、Notepad++、Text Editor、TextEdit、Microsoft Word、OpenOffice Writer）创建 .rsc 文件。
 
 ![](/img/9ac639cc13e6d13c.png)
 
@@ -131,7 +127,7 @@ Messages 日志显示“Flashfigged”，并且 RouterBOARD 反复发出字符�
 
 #### FlashFig 已完成，但未应用配置 {#flashfig-is-done-but-a-configuration-is-not-applied}
 
-如果所有步骤均成功执行，但 .rsc 文件中的 RouterOS 配置未生效，请在 \*.rsc 配置文件中添加 [startup delay](/docs/getting-started/configuration-management#startup-delay)。原因可能是配置脚本在所有接口启动完成前就已执行。
+如果所有步骤均已成功执行，但 .rsc 文件中的 RouterOS 配置未应用，请将[启动延迟](../getting-started/configuration-management.md#startup-delay)添加到 \*.rsc 配置文件中。原因可能是配置脚本在所有接口启动完成之前就已执行。
 
 #### 闪存空间不足，已忽略 {#not-enough-flash-space-ignoring}
 

@@ -1,5 +1,5 @@
 ---
-title: "路由区分符与路由目标"
+title: "路由区分符和路由目标"
 description: "Route Distinguisher（RD）为客户地址添加唯一前缀，以便区分 VRF；而 Route Targets 控制实例之间的 BGP 路由信息交换。"
 tags:
   - 'bgp'
@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "路由区分符与路由目标"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## Route Distinguisher

@@ -1,5 +1,5 @@
 ---
-title: "Bonding（链路聚合）"
+title: "绑定"
 description: "绑定可将多个以太网接口组合为一条虚拟链路，以实现更高带宽和故障转移；MikroTik RouterOS 支持多种模式，包括 LACP，并支持针对特定芯片的硬件卸载。"
 tags:
   - 'bonding'
@@ -7,11 +7,11 @@ tags:
   - 'arp-monitoring'
 source: https://manual.mikrotik.com/docs/7.24/high-availability-solutions/bonding
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T17:29:37.943Z"
+sidebar_label: "链路聚合"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
-sidebar_label: "Bonding（链路聚合）"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 摘要 {#summary}
@@ -21,7 +21,7 @@ sidebar_label: "Bonding（链路聚合）"
 绑定（Bonding）是一种技术，可将多个类以太网接口聚合为一条虚拟链路，从而提高数据速率并提供故障转移。
 
 :::warning
-接口绑定不会创建具有更高链路速率的接口。接口绑定会创建一个虚拟接口，可在多个接口之间对流量进行负载均衡。详情请参阅 [LAG 接口与负载均衡](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#lag-interfaces-and-load-balancing) 页面。
+接口绑定不会创建具有更高链路速率的接口。接口绑定会创建一个虚拟接口，可在多个接口之间对流量进行负载均衡。详情请参阅 [LAG 接口与负载均衡](../bridging-and-switching/user-guides/layer2-misconfiguration.md#lag-interfaces-and-load-balancing) 页面。
 :::
 
 :::info
@@ -31,7 +31,7 @@ sidebar_label: "Bonding（链路聚合）"
 
 配备 Marvell Prestera 交换机的 MikroTik 设备始终使用 Layer2+Layer3+Layer4 作为发送哈希策略，而 88E6393X、88E6191X、88E6190 交换芯片则仅限于 Layer2 发送哈希。在使用硬件卸载时手动更改发送哈希策略将不起作用。
 
-详情请参阅 [Marvell Prestera 交换芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)。
+详情请参阅 [Marvell Prestera 交换芯片功能](../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
 :::
 
 ## 快速设置指南 {#quick-setup-guide}
@@ -255,7 +255,7 @@ Flags: A - active, P - partner
 | **link-monitoring**（*arp \| mii \| none*；默认值：**mii**） | 用于监控链路（是否 up 或 down）的方法<ul class="bullets"><li><code>arp</code> - 使用地址解析协议确定远程接口是否可达</li><li><code>mii</code> - 使用媒体独立接口（MII）确定链路状态。链路状态的判定依赖设备驱动程序。</li><li><code>none</code> - 不使用任何链路监控方法。</li></ul><br/><strong>警告：</strong>某些 bonding 模式需要特定的链路监控才能正常工作。 <br/> |
 | **min-links**（*integer: 0..4294967295*；默认值：**0**） | bonding 要变为活动状态所需的活跃 slave 链路数量 |
 | **mii-interval**（*time*；默认值：**00:00:00.100**） | 监控链路故障的频率（仅当 link-monitoring 为 mii 时使用该参数） |
-| **mlag-id**（*integer: 0..4294967295*；默认值：） | 更改 bonding 接口的 MLAG ID。两个对等设备上应使用相同的 MLAG ID，才能成功创建单个 MLAG。详情请参阅 [MLAG](/docs/high-availability-solutions/multi-chassis-link-aggregation-group)。 |
+| **mlag-id**（*integer: 0..4294967295*；默认值：） | 更改 bonding 接口的 MLAG ID。两个对等设备上应使用相同的 MLAG ID，才能成功创建单个 MLAG。详情请参阅 [MLAG](./multi-chassis-link-aggregation-group.md)。 |
 | **mode**（*802.3ad \| active-backup \| balance-alb \| balance-rr \| balance-tlb \| balance-xor \| broadcast*；默认值：**balance-rr**） | 指定 bonding 策略之一<ul class="bullets"><li><code>802.3ad</code> - LACP，IEEE 802.3ad 动态链路聚合。在该模式下，接口聚合为一个组，其中每个 slave 共享相同的速率。它提供容错和负载均衡。出站流量的 slave 选择依据 transmit-hash-policy 进行。</li><li><code>active-backup</code> - 提供链路备份。同一时刻只有一个 slave 处于活动状态。仅当第一个 slave 故障时，另一个 slave 才会变为活动状态。</li><li><code>balance-alb</code> - 自适应负载均衡。与 balance-tlb 相同，但接收流量也会均衡。设备驱动程序应支持更改其 MAC 地址。</li><li><code>balance-rr</code> - 轮询负载均衡。bonding 接口中的 slave 按顺序发送和接收数据。它提供负载均衡和容错。</li><li><code>balance-tlb</code> - 出站流量根据每个 slave 的当前负载进行分配。入站流量不做均衡，由当前 slave 接收。如果接收 slave 故障，则另一个 slave 接管故障 slave 的 MAC 地址。</li><li><code>balance-xor</code> - 静态 LAG，基于选定的 transmit-hash-policy 进行发送。该模式提供负载均衡和容错。</li><li><code>broadcast</code> - 在所有接口上同时广播相同的数据。这提供容错，但在某些较慢的机器上会降低流量吞吐量。</li></ul><br/><strong>重要：</strong>配备 Marvell Prestera 交换芯片以及 88E6393X、88E6191X、88E6190 交换芯片的 MikroTik 设备支持 bonding 接口的网桥硬件卸载。 <br/> 只有 <code>802.3ad</code>（LACP）、<code>balance-xor</code>（静态 LAG）和 <code>active-backup</code> bonding 模式支持硬件卸载，其他 bonding 模式将占用 CPU 资源。 <br/> |
 | **mtu**（*integer*；默认值：**1500**） | 最大传输单元，以字节为单位。必须小于或等于 bonding slave 中最小的 L2MTU 值。bonding 接口的 L2MTU 由其 slave 接口中最低的 L2MTU 值决定 |
 | **name**（*string*；默认值：） | bonding 接口的名称 |
@@ -266,4 +266,4 @@ Flags: A - active, P - partner
 
 ## 另请参阅 {#see-also}
 
-- [Configuration example - VLANs with bonds](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#configuration-example---vlans-with-bonds)
+- [Configuration example - VLANs with bonds](../bridging-and-switching/marvell-prestera-switch-chip-features.md#configuration-example---vlans-with-bonds)

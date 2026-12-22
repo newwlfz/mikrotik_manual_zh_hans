@@ -2,18 +2,14 @@
 title: "nd"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ipv6/nd
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T23:00:21.465Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 -----------
 
 ## ipv6/nd 
-**类型：** 目录
+**类型：** Directory
 
-IPv6 邻居发现（ND）协议已配置。
+IPv6 Neighbor Discovery (ND) protocol is configured.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

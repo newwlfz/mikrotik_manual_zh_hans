@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/pcq-example
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "PCQ 示例"
-translated_at: "2026-12-13T07:42:56.286Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 Per Connection Queue（PCQ）是一种队列规则，可用于以很小的管理开销为多个用户动态均衡或整形流量。可将 PCQ 场景分为三大类：为多个用户提供均等带宽、在用户之间均等分配特定带宽，以及在用户之间均等分配未知带宽。

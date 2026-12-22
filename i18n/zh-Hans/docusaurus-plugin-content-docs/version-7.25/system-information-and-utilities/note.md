@@ -1,5 +1,5 @@
 ---
-title: "说明"
+title: "注意"
 description: "系统备注是 RouterOS 在登录时向管理员显示的文本：路由器的用途、联系方式或警告。可在 CLI、WinBox 中或通过 sys-note.txt 文件设置，并在 Telnet 登录提示符前显示。"
 tags:
   - 'system-note'
@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/note
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "说明"
-translated_at: "2026-12-17T09:14:55.594Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 系统备注是 RouterOS 向每位登录的管理员显示的文本：在命令行中位于横幅之后，在 WinBox 中则在登录后的窗口中显示。可用它说明路由器的作用、应联系谁，或在维护窗口期间不应进行哪些操作。该备注默认为空。
@@ -58,10 +58,10 @@ No reboots 08:00-18:00
 Login:
 ```
 
-此功能独立于 `show-at-login`。任何连接到 Telnet 端口的人无需登录即可看到此文本，因此请勿在备注中放入仅限管理员查看的信息。Telnet 默认启用；请参阅[服务](/docs/system-information-and-utilities/services)。SSH 在登录前不显示备注，而 MAC Telnet 会在连接前要求输入用户名和密码，因此只在登录后显示备注。
+此功能独立于 `show-at-login`。任何连接到 Telnet 端口的人无需登录即可看到此文本，因此请勿在备注中放入仅限管理员查看的信息。Telnet 默认启用；请参阅[服务](./services.md)。SSH 在登录前不显示备注，而 MAC Telnet 会在连接前要求输入用户名和密码，因此只在登录后显示备注。
 
 ## 从文件设置备注 {#set-the-note-from-a-file}
 
 位于路由器文件存储根目录、名为 `sys-note.txt` 的纯文本文件会在下次启动时替换 note 内容，随后路由器会删除该文件。要在新路由器上以这种方式设置 note，请上传该文件（例如通过 SFTP 或 FTP），然后重启路由器。
 
-有关参数说明，请参阅 [`/system/note` CLI 参考](/docs/cli-reference/system/note)。
+有关参数说明，请参阅 [`/system/note` CLI 参考](../cli-reference/system/note.md)。

@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/interface-lists
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "接口列表"
-translated_at: "2026-12-13T22:36:41.953Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 可定义一组接口，以便在 Neighbor Discovery、防火墙、网桥和 Internet Detect 等基于接口的配置部分中更方便地管理接口。

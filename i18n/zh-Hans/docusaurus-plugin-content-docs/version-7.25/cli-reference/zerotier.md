@@ -2,10 +2,6 @@
 title: "zerotier"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/zerotier
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T02:40:14.265Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 **软件包：** zerotier
 **类型：** 目录
 
-[ZeroTier](/docs/virtual-private-networks/zerotier) 网络 hypervisor 是一个独立的网络虚拟化引擎，实现以太网虚拟化层。
+[ZeroTier](../virtual-private-networks/zerotier.md) 网络 hypervisor 是一个独立的网络虚拟化引擎，实现以太网虚拟化层。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

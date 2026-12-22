@@ -2,10 +2,10 @@
 title: "wiliot"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/iot/wiliot
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T12:36:08.961Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -18,11 +18,11 @@ translation_source: "tm"
 <ArgTableRow arg="spoof-gps" typ="bool"></ArgTableRow>
 <ArgTableRow arg="lat" typ="num"></ArgTableRow>
 <ArgTableRow arg="long" typ="num"></ArgTableRow>
-<ArgTableRow arg="server" typ="enum (none)">Used MQTT server</ArgTableRow>
+<ArgTableRow arg="server" typ="enum (none)">使用的 MQTT 服务器</ArgTableRow>
 <ArgTableRow arg="scanner" typ="enum (none)"></ArgTableRow>
 <ArgTableRow arg="advertiser" typ="enum (none)"></ArgTableRow>
 <ArgTableRow arg="wi-fi" typ="iface_enum { none }"></ArgTableRow>
-<ArgTableRow arg="features" typ="ubit (gateway, bridge)">supported Wiliot features</ArgTableRow>
+<ArgTableRow arg="features" typ="ubit (gateway, bridge)">支持的 Wiliot 功能</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

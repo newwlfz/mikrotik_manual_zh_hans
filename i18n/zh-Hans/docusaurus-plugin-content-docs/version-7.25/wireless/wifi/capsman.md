@@ -7,14 +7,10 @@ tags:
   - 'capsman'
 source: https://manual.mikrotik.com/docs/7.25/wireless/wifi/capsman
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T10:51:50.529Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 :::info
-本节介绍 wifi-qcom 和 wifi-qcom-ac 软件包中 CAPsMAN 功能的操作。对于使用较旧“wireless”软件包的设备，请参阅[此处的相应手册](/docs/wireless/abgn/capsman)。此处及下文中，提到“WiFi”时，指的是新的 WiFi 菜单，而非该技术。
+本节介绍 wifi-qcom 和 wifi-qcom-ac 软件包中 CAPsMAN 功能的操作。对于使用较旧“wireless”软件包的设备，请参阅[此处的相应手册](../abgn/capsman.md)。此处及下文中，提到“WiFi”时，指的是新的 WiFi 菜单，而非该技术。
 :::
 
 受控接入点系统管理器（CAPsMAN）允许从集中式配置界面向多个 MikroTik WiFi AP 设备应用无线设置，即实现无线网络管理的集中化。使用 CAPsMAN 时，网络将由若干提供无线连接的“受控接入点”（CAP）和一个管理 AP 配置的“系统管理器”（CAPsMAN）组成，该管理器还负责客户端认证。
@@ -296,7 +292,7 @@ set ca-certificate=auto enabled=yes
 
 ### CAPsMAN 全局配置 {#capsman-global-configuration}
 
-Menu: `/interface/wifi/capsman`
+菜单：`/interface/wifi/capsman`
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -331,7 +327,7 @@ Menu: `/interface/wifi/capsman`
 
 ### CAP 配置 {#cap-configuration}
 
-Menu: `/interface/wifi/cap`
+菜单：`/interface/wifi/cap`
 
 | 属性 | 描述 |
 | :-- | :-- |

@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "诊断和监控"
-translated_at: "2026-12-16T04:34:40.398Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本节介绍 RouterOS 的诊断和监控工具。这些工具可用于检查流量、测试连通性、收集日志、监控资源、分析流数据，以及排查网络或设备问题。

@@ -1,16 +1,16 @@
 ---
-title: "MikroTik 连接性"
+title: "MikroTik 连接"
 description: "MikroTik Connectivity 推出 eSIM 解决方案，实现设备无缝连接，无需更换物理 SIM 卡，并提供通过 MikroTik 账户门户以及 RouterOS CLI/WinBox 接口进行激活的步骤。"
 tags:
   - 'esim'
   - 'connectivity'
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/mikrotik-connectivity
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+sidebar_label: "MikroTik 连通性"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "MikroTik 连接性"
+translation_source: "memory"
 ---
 
 ### 摘要 {#summary}
@@ -84,7 +84,7 @@ Columns: INTERFACE, NAME, SPN, ICCID
 <details>
 <summary>Is the IP address assigned to my device a public IP address?</summary>
 
-不，该 IP 地址为私有地址。您可以配置 BTH 以远程访问您的设备：[Back To Home（远程回家）](/docs/network-management/cloud/back-to-home)
+不，该 IP 地址为私有地址。您可以配置 BTH 以远程访问您的设备：[Back To Home（远程回家）](../network-management/cloud/back-to-home.md)
 
 </details>
 

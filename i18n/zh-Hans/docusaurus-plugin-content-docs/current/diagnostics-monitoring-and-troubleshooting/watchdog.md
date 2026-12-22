@@ -7,6 +7,9 @@ tags:
   - 'watchdog'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/watchdog
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 Watchdog 在以下两种情况下会自动重启路由器，每种情况在 `/system/watchdog` 中都有独立设置：

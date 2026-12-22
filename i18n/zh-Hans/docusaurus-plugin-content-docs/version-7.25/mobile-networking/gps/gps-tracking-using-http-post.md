@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/mobile-networking/gps/gps-tracking-using-http-post
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "使用 HTTP POST 进行 GPS 跟踪"
-translated_at: "2026-12-17T07:12:59.075Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本文介绍如何使用 RouterOS 的 GPS 功能和脚本创建一个简单的车辆跟踪系统。
@@ -46,7 +46,7 @@ translation_source: "tm"
 }
 ```
 
-## index.php file
+## index.php 文件 {#indexphp-file}
 
 在 index.php 文件旁创建一个名为 **sqlite\_db** 的空目录。使用 **chmod -R a+w sqlite\_db/** 确保该目录和文件对组可写。
 

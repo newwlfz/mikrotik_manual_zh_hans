@@ -1,16 +1,16 @@
 ---
-title: "桥接和交换"
+title: "桥接与交换"
 tags:
   - 'bridging'
   - 'stp'
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T13:09:23.493Z"
+sidebar_label: "网桥和交换"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "桥接和交换"
+translation_source: "memory"
 ---
 
 ---
@@ -109,7 +109,7 @@ dhcp-snooping=no
 | **bridge-id** (*priority.MAC address*) | 本地网桥标识符，格式为 bridge-priority.bridge-MAC-address。 |
 | **current-mac-address** (*MAC address*) | 网桥当前的 MAC 地址。 |
 | **designated-port-count** (*integer*) | 指定网桥端口的数量。 |
-| **declared-vlan-ids** (*integer 1..4094*) | 通过 [MVRP 协议](/docs/bridging-and-switching#mvrp)在网桥接口上声明的 VLAN。 |
+| **declared-vlan-ids** (*integer 1..4094*) | 通过 [MVRP 协议](./bridging-and-switching.md#mvrp)在网桥接口上声明的 VLAN。 |
 | **fast-forward** (*yes \| no*) | 网桥快速转发是否处于活动状态。 |
 | **igmp-querier** (*none* \| *interface & IPv4 address*) | 显示检测到的 IGMP 查询器所在的网桥端口和源 IP 地址。仅显示检测到的外部 IGMP 查询器，本地网桥 IGMP 查询器（包括 IGMP Proxy 和 PIM）不会显示。仅当启用 `igmp-snooping` 时才会显示该监控值。 |
 | **mld-querier** (*none* \| *interface & IPv6 address*) | 显示检测到的 MLD 查询器所在的网桥端口和源 IPv6 地址。仅显示检测到的外部 MLD 查询器，本地网桥 MLD 查询器不会显示。仅当启用 `igmp-snooping` 且网桥具有活动 IPv6 地址时才会显示该监控值。 |
@@ -117,7 +117,7 @@ dhcp-snooping=no
 | **multicast-router** (*yes \| no*) | 显示端口上是否检测到组播路由器。仅当启用 `igmp-snooping` 时才会显示该监控值。 |
 | **port-count** (*integer*) | 网桥端口的数量。 |
 | **regional-root-bridge-id** (*priority.MAC address*) | 区域根网桥 ID，格式为 bridge-priority.bridge-MAC-address。仅在启用 MSTP 时适用。 |
-| **registered-vlan-ids** (*integer 1..4094*) | 通过 [MVRP 协议](/docs/bridging-and-switching#mvrp)在网桥接口上注册的 VLAN。 |
+| **registered-vlan-ids** (*integer 1..4094*) | 通过 [MVRP 协议](./bridging-and-switching.md#mvrp)在网桥接口上注册的 VLAN。 |
 | **root-bridge** (*yes \| no*) | 显示该网桥是否为生成树的根网桥。 |
 | **root-bridge-id** (*priority.MAC address*) | 根网桥 ID，格式为 bridge-priority.bridge-MAC-address。 |
 | **root-path-cost** (*integer*) | 到根网桥的路径总开销。 |
@@ -155,7 +155,7 @@ RouterOS 网桥接口能够运行 Spanning Tree Protocol，以确保拓扑无环
 在 RouterOS 中，可以为网桥优先级设置 0 到 65535 之间的任意值，而 IEEE 802.1W 标准规定网桥优先级必须以 4096 为步长。这可能导致与不支持此类值的设备之间出现兼容性问题。为避免兼容性问题，建议仅使用以下优先级：0、4096、8192、12288、16384、20480、24576、28672、32768、36864、40960、45056、49152、53248、57344、61440
 :::
 
-STP 有多个变体；目前 RouterOS 支持 STP、RSTP 和 MSTP。可根据需要选用其中一种；部分设备能够通过硬件卸载运行其中某些协议；有关哪些设备支持该功能的详细信息，请参阅“硬件卸载”章节。STP 被认为已经过时且速度较慢；在所有网络拓扑中，它几乎已完全被 RSTP 取代，而 RSTP 与 STP 向后兼容。对于依赖 VLAN 的网络拓扑，建议使用 MSTP，因为它是 VLAN 感知协议，并且能够按 VLAN 组进行负载均衡。设计启用 STP 的网络时需要考虑诸多因素，更详细的案例研究请参阅 [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol) 一文。在 RouterOS 中，`protocol-mode` 属性控制所使用的 STP 变体。
+STP 有多个变体；目前 RouterOS 支持 STP、RSTP 和 MSTP。可根据需要选用其中一种；部分设备能够通过硬件卸载运行其中某些协议；有关哪些设备支持该功能的详细信息，请参阅“硬件卸载”章节。STP 被认为已经过时且速度较慢；在所有网络拓扑中，它几乎已完全被 RSTP 取代，而 RSTP 与 STP 向后兼容。对于依赖 VLAN 的网络拓扑，建议使用 MSTP，因为它是 VLAN 感知协议，并且能够按 VLAN 组进行负载均衡。设计启用 STP 的网络时需要考虑诸多因素，更详细的案例研究请参阅 [Spanning Tree Protocol](./bridging-and-switching/user-guides/spanning-tree-protocol.md) 一文。在 RouterOS 中，`protocol-mode` 属性控制所使用的 STP 变体。
 
 :::info
 RouterOS 的网桥不支持 PVST 及其变体。PVST BPDU（MAC 目的地址为 01:00:0C:CC:CC:CD）会被 RouterOS 网桥视为典型的组播数据包。简单来说，它们会经过 RouterOS 网桥/交换机的转发逻辑，并可能被加上标记（tagged）或不加标记（untagged）。
@@ -306,7 +306,7 @@ Port 子菜单用于向特定网桥中添加接口。
 | **learn** (*auto \| no \| yes*；默认：**auto**) | 更改网桥端口上的 MAC 学习行为<ul><li><span className="ros-icon-success"><code>yes</code></span> - 启用 MAC 学习</li><li><span className="ros-icon-success"><code>no</code></span> - 禁用 MAC 学习</li><li><span className="ros-icon-success"><code>auto</code></span> - 检测网桥端口是否为 Wireless 接口，并使用 Wireless 注册表代替 MAC 学习；如果 Wireless 接口设置为 <span className="ros-icon-success"><code>ap-bridge</code></span>、<span className="ros-icon-success"><code>bridge</code></span>、<span className="ros-icon-success"><code>wds-slave</code></span> 模式之一，且该 Wireless 接口的 bridge 模式已禁用，则将使用 Wireless 注册表。</li></ul> |
 | **multicast-router** (*disabled \| permanent \| temporary-query*；默认：**temporary-query**) | 组播路由器端口是连接组播路由器或查询器的端口。未注册的组播流和 IGMP/MLD 成员报告将在此端口上发送。该设置会更改网桥端口的组播路由器状态。该属性可用于将 IGMP/MLD 成员报告发送到特定网桥端口，以便进一步进行组播路由或代理。仅当 <code>igmp-snooping</code> 设置为 <span className="ros-icon-success"><code>yes</code></span> 时，该属性才生效。<ul><li><span className="ros-icon-success"><code>disabled</code></span> - 禁用网桥端口上的组播路由器状态。无论连接的是什么设备，未注册的组播和 IGMP/MLD 成员报告都不会发送到该网桥端口。</li><li><span className="ros-icon-success"><code>permanent</code></span> - 启用网桥端口上的组播路由器状态。无论连接的是什么设备，未注册的组播和 IGMP/MLD 成员报告都会发送到该网桥端口。</li><li><span className="ros-icon-success"><code>temporary-query</code></span> - 使用 IGMP/MLD 查询自动检测网桥端口上的组播路由器状态。</li></ul> |
 | **horizon** (*integer 0..429496729*；默认：**none**) | 使用水平分割（split horizon）网桥功能防止网桥环路。为一组端口设置相同的值，可防止它们向具有相同 horizon 值的端口发送数据。水平分割是一种软件功能，会禁用硬件卸载。 |
-| **hw** (*yes \| no*；默认：**yes**) | 允许在支持硬件卸载的接口上启用或禁用[硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)。对于 [EoIP](/docs/virtual-private-networks/eoip) 或 [VLAN](/docs/vlan) 等软件接口，该设置会被忽略且无效。某些网桥或端口功能会自动禁用硬件卸载，可使用 `print` 命令查看 “H” 标志是否处于活动状态。 |
+| **hw** (*yes \| no*；默认：**yes**) | 允许在支持硬件卸载的接口上启用或禁用[硬件卸载](./bridging-and-switching.md#bridge-hardware-offloading)。对于 [EoIP](./virtual-private-networks/eoip.md) 或 [VLAN](/docs/vlan) 等软件接口，该设置会被忽略且无效。某些网桥或端口功能会自动禁用硬件卸载，可使用 `print` 命令查看 “H” 标志是否处于活动状态。 |
 | **internal-path-cost** (*integer: 1..200000000*；默认：) | 区域内 MSTI0 的接口路径开销。如果未手动配置，网桥会根据接口速率和 <code>port-cost-mode</code> 设置自动确定 internal-path-cost。要恢复自动确定并移除任何手动设置的值，只需在 <code>internal-path-cost</code> 属性前加上感叹号。仅当 <code>protocol-mode</code> 设置为 <code>mstp</code> 时，该属性才生效。<br/><code>/interface/bridge/port/set [find interface=sfp28-1] !internal-path-cost</code> 使用 <a href="/docs/bridging-and-switching#bridge-port-monitoring">端口监控</a> 观察已应用的 internal-path-cost。<br/> |
 | **interface** (*name*；默认：**none**) | 接口或接口列表的名称。 |
 | **path-cost** (*integer: 1..200000000*；默认：) | 接口的路径开销，STP 和 RSTP 用它确定最佳路径，MSTP 用它确定区域之间的最佳路径。如果未手动配置，网桥会根据接口速率和 <code>port-cost-mode</code> 设置自动确定 path-cost。要恢复自动确定并移除任何手动设置的值，只需在 <code>path-cost</code> 属性前加上感叹号。当 <code>protocol-mode</code> 设置为 <code>none</code> 时，该属性无效。<br/><code>/interface/bridge/port/set [find interface=sfp28-1] !path-cost</code> 使用 <a href="/docs/bridging-and-switching#bridge-port-monitoring">端口监控</a> 观察已应用的 path-cost。<br/> |
@@ -496,7 +496,7 @@ Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
 | 属性 | 说明 |
 | :-- | :-- |
 | **actual-path-cost** (*integer: 1..200000000*) | 显示实际端口路径开销。该值可手动设置，也可根据接口速率和 `port-cost-mode` 设置自动确定。 |
-| **declared-vlan-ids** (*integer 1..4094*) | 接口通过 [MVRP Protocol](/docs/bridging-and-switching#mvrp) 声明的 VLAN。 |
+| **declared-vlan-ids** (*integer 1..4094*) | 接口通过 [MVRP Protocol](./bridging-and-switching.md#mvrp) 声明的 VLAN。 |
 | **designated-bridge-id** (*priority.MAC address*) | 显示指定桥标识符，该值由端口的优先级向量确定。 |
 | **designated-cost** (*integer*) | 显示指定根路径开销，该值由端口的优先级向量确定。 |
 | **designated-internal-cost** (*integer*) | 显示指定内部根路径开销，该值由端口的优先级向量确定。 |
@@ -515,7 +515,7 @@ Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
 | **last-topology-change** (*time)* | 最近拓扑变化计时器，记录自上次变化以来经过的时间。 |
 | **learning** (*yes \| no*) | 显示端口是否能够学习 MAC 地址。 |
 | **multicast-router** (*yes \| no*) | 显示端口上是否检测到组播路由器。仅当启用 `igmp-snooping` 时才显示该监控值。 |
-| **registered-vlan-ids** (*integer 1..4094*) | 接口通过 [MVRP Protocol](/docs/bridging-and-switching#mvrp) 注册的 VLAN。 |
+| **registered-vlan-ids** (*integer 1..4094*) | 接口通过 [MVRP Protocol](./bridging-and-switching.md#mvrp) 注册的 VLAN。 |
 | **port-id** (*priority*.*integer*) | 在 Spanning Tree Protocol 中，每个端口都有唯一的端口标识符。优先级[十六进制] + 端口号。 |
 | **point-to-point-port** (*yes \| no*) | 端口是否以全双工（yes）或半双工（no）方式连接到网桥端口。 |
 | **role** (*designated \| root-port \| alternate \| backup \| disabled*) | (R/M)STP 算法分配的端口角色： <br/><ul><li><span className="ros-icon-success"><code>disabled-port</code></span> - 已禁用或未激活的端口。</li><li><span className="ros-icon-success"><code>root-port</code></span> - 朝向根桥且具有通往根桥的最佳（最低开销）路径的端口。每个网桥仅选举一个根端口（根桥本身除外）。</li><li><span className="ros-icon-success"><code>alternative-port</code></span> - 朝向根桥但不会转发流量的端口。如果当前根端口发生故障，该端口提供通往根桥的备用路径。</li><li><span className="ros-icon-success"><code>designated-port</code></span> - 背向根桥并将流量从根桥转发到下游设备的端口。</li><li><span className="ros-icon-success"><code>backup-port</code></span> - 背向根桥但会转发流量的端口。该端口在同一网段上作为指定端口的备用。</li></ul> 在 RouterOS 中，<strong>role</strong> 监控属性即使启用了 STP 模式也会显示 RSTP 角色，例如 <code>alternate-port</code> 和 <code>backup-port</code>。虽然这在技术上并不正确，但不会影响 STP 的运行。这是因为 STP 对所有阻塞端口的处理方式相同，不区分其用途（例如作为潜在的备用路径）。显示的角色只是 RSTP 功能的反映，在使用 STP 时没有实际影响。详情请参阅 <a href="/docs/bridging-and-switching/user-guides/spanning-tree-protocol#stp-and-rstp">STP 和 RSTP 页面</a>。 |
@@ -726,23 +726,23 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 数据包可通过交换机 CPU 端口转发到 CPU，用于管理访问、路由、防火墙规则或流量控制。这需要根据具体设备和应用场景进行配置。请查阅具体设备的手册页面：
 
-- [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)
-- [CRS1xx/2xx series switches](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples)
-- [Non-CRS series switches](/docs/bridging-and-switching/switch-chip-features)
+- [Marvell Prestera 交换芯片功能](./bridging-and-switching/marvell-prestera-switch-chip-features.md)
+- [CRS1xx/2xx 系列交换机示例](./bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md)
+- [Non-CRS series switches](./bridging-and-switching/switch-chip-features.md)
 
 :::danger
 某些网桥和以太网端口属性与交换芯片设置直接相关。更改此类属性可能会触发 **交换芯片复位**，暂时禁用所有以太网端口。在生产环境中更改属性时，务必考虑这一点。此类属性包括 DHCP Snooping、IGMP Snooping、VLAN filtering、L2MTU、Flow Control 等。可触发交换芯片复位的具体设置取决于设备型号。
 :::
 
 :::warning
-[CRS1xx/2xx 系列交换机](/docs/bridging-and-switching/crs1xx-and-2xx-series-switches#multiple-switch-groups)的每颗交换芯片支持多个硬件卸载网桥。其他所有设备仅支持一个。在 `/interface/bridge/port` 下使用 `hw=yes/no` 选择哪个网桥使用硬件卸载。
+[CRS1xx/2xx 系列交换机](./bridging-and-switching/crs1xx-and-2xx-series-switches.md#multiple-switch-groups)的每颗交换芯片支持多个硬件卸载网桥。其他所有设备仅支持一个。在 `/interface/bridge/port` 下使用 `hw=yes/no` 选择哪个网桥使用硬件卸载。
 :::
 
 以下表格列出了每种交换芯片类型下，哪些网桥功能支持硬件卸载（✓），哪些会禁用硬件卸载（✗）：
 
 ### 搭载 Marvell Prestera 交换芯片的 MikroTik 设备 {#mikrotik-devices-with-marvell-prestera-switch}
 
-例如：CRS3xx、CRS4xx、CRS5xx、CRS8xx、CCR2116、CCR2216、RDS2216。请参阅 [Marvell Prestera 交换芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)。
+例如：CRS3xx、CRS4xx、CRS5xx、CRS8xx、CCR2116、CCR2216、RDS2216。请参阅 [Marvell Prestera 交换芯片功能](./bridging-and-switching/marvell-prestera-switch-chip-features.md)。
 
 | 功能 | 硬件卸载 |
 | :-- | :--: |
@@ -761,7 +761,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ### 88E6393X, 88E6191X, 88E6190
 
-例如：RB5009 系列、L009 系列、CCR2004-16G-2S+。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
+例如：RB5009 系列、L009 系列、CCR2004-16G-2S+。请参阅 [交换机芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
 | 功能 | 硬件卸载 |
 | :-- | :--: |
@@ -782,7 +782,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ### MT7621, MT7531, EN7523, RTL8367
 
-例如：hEX S、hAP ax lite、hEX Refresh、RBM33G、RB4011、RB1100AHx4。请参阅 [交换芯片功能](/docs/bridging-and-switching/switch-chip-features)。
+例如：hEX S、hAP ax lite、hEX Refresh、RBM33G、RB4011、RB1100AHx4。请参阅 [交换芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
 | 功能 | 硬件卸载（HW Offload） |
 | :-- | :--: |
@@ -801,7 +801,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ### CRS1xx/CRS2xx series
 
-例如：CRS105、CRS106、CRS109、CRS112、CRS125、CRS210、CRS212、CRS226。请参阅 [CRS1xx/2xx 系列交换机](/docs/bridging-and-switching/crs1xx-and-2xx-series-switches)。
+例如：CRS105、CRS106、CRS109、CRS112、CRS125、CRS210、CRS212、CRS226。请参阅 [CRS1xx/2xx 系列交换机](./bridging-and-switching/crs1xx-and-2xx-series-switches.md)。
 
 | 功能 | 硬件卸载 |
 | :-- | :--: |
@@ -816,11 +816,11 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ 该功能在 VLAN 交换配置中无法正常工作。
+¹ 在 VLAN 交换配置中，该功能无法正常工作。
 
 ### QCA8337, Atheros8327, Atheros8316
 
-例如：RB3011、RB1100AHx2、RB850Gx2、cAP ac、wAP ac、Audience、mANTBox、CCR1009。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
+例如：RB3011、RB1100AHx2、RB850Gx2、cAP ac、wAP ac、Audience、mANTBox、CCR1009。请参阅 [交换机芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
 | 功能 | 硬件卸载（HW Offload） |
 | :-- | :--: |
@@ -839,7 +839,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ### Atheros8227, Atheros7240
 
-例如：hAP lite、hEX lite、PowerBox、wsAP ac lite、RBmAP2nD。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
+例如：hAP lite、hEX lite、PowerBox、wsAP ac lite、RBmAP2nD。请参阅 [交换机芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
 | 功能 | 硬件卸载（HW Offload） |
 | :-- | :--: |
@@ -856,7 +856,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ### IPQ-PPE, QCA8386, PIPE 98PX1012
 
-例如：hAP ax 系列、cAP ax、Chateau ax 系列、hAP be³ Media、CCR2004-1G-12S+2XS。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
+例如：hAP ax 系列、cAP ax、Chateau ax 系列、hAP be³ Media、CCR2004-1G-12S+2XS。请参阅 [交换机芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
 | 功能 | 硬件卸载 |
 | :-- | :--: |
@@ -946,7 +946,7 @@ VLAN 的主要设置是 `vlan-filtering`，它全局控制网桥的 VLAN 感知�
 :::
 
 :::warning
-配置不当的网桥 VLAN 过滤可能导致安全问题。在生产环境中部署设备之前，请确保完全了解[网桥 VLAN 表](/docs/bridging-and-switching/user-guides/bridge-vlan-table)的工作方式。
+配置不当的网桥 VLAN 过滤可能导致安全问题。在生产环境中部署设备之前，请确保完全了解[网桥 VLAN 表](./bridging-and-switching/user-guides/bridge-vlan-table.md)的工作方式。
 :::
 
 ### 网桥端口设置 {#bridge-port-settings}
@@ -1032,7 +1032,7 @@ add bridge=bridge1 tagged=ether2 vlan-ids=400
 
 ![hybrid_ports](/img/90b987271e134d95.webp)
 
-创建网桥并禁用 `vlan-filtering`，以免在 VLAN 完全配置完成之前失去对路由器的访问。如果需要对网桥进行管理访问，请参阅[管理访问配置](/docs/bridging-and-switching#management-access-configuration)一节。
+创建网桥并禁用 `vlan-filtering`，以免在 VLAN 完全配置完成之前失去对路由器的访问。如需对网桥进行管理访问，请参阅[管理访问配置](./bridging-and-switching.md#management-access-configuration)一节。
 
 ```ros
 /interface/bridge
@@ -1078,7 +1078,7 @@ add bridge=bridge1 tagged=ether2,ether6,ether7 vlan-ids=400
 
 ![vlan_routing](/img/f659d62947a98802.webp)
 
-创建网桥并禁用 `vlan-filtering`，以免在 VLAN 完全配置完成之前失去对路由器的访问。如需对网桥进行管理访问，请参阅[管理访问配置](/docs/bridging-and-switching#management-access-configuration)一节。
+创建网桥并禁用 `vlan-filtering`，以免在 VLAN 完全配置完成之前失去对路由器的访问。如需对网桥进行管理访问，请参阅[管理访问配置](./bridging-and-switching.md#management-access-configuration)一节。
 
 ```ros
 /interface/bridge
@@ -1129,7 +1129,7 @@ add address=40.0.0.1/24 interface=VLAN400
 /interface/bridge/set bridge1 frame-types=admit-only-vlan-tagged
 ```
 
-自 RouterOS v7 起，部分设备可使用 L3 硬件卸载来路由流量。详情请参阅 [L3 Hardware Offloading](/docs/bridging-and-switching/l3-hardware-offloading)。
+自 RouterOS v7 起，部分设备可使用 L3 硬件卸载来路由流量。详情请参阅 [L3 硬件卸载](./bridging-and-switching/l3-hardware-offloading.md)。
 
 ### 管理访问配置 {#management-access-configuration}
 
@@ -1452,7 +1452,7 @@ Fast Forward 可在特定条件下加快数据包转发。启用 Fast Forward �
 
 - 网桥的 `fast-forward` 设置为 `yes`。
 - 网桥仅有 2 个处于运行状态的端口。
-- 两个网桥端口均支持 [Fast Path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path)，且 Fast Path 在端口上以及网桥全局均处于活动状态。
+- 两个网桥端口均支持 [Fast Path](./firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path)，且 Fast Path 在端口上以及网桥全局均处于活动状态。
 - 网桥硬件卸载已禁用。
 - 网桥 VLAN 过滤已禁用。
 - 网桥 DHCP snooping 已禁用。
@@ -1512,7 +1512,7 @@ Fast Forward 会禁用 MAC 学习；这是为实现更快的数据包转发而�
 
 ---
 
-网桥支持 IGMP/MLD snooping。它控制组播流，并防止组播在不必要的端口上泛洪。其设置位于网桥菜单中，并且在每个网桥接口上独立生效。软件驱动的实现在所有搭载 RouterOS 的设备上均可工作，而配备 Marvell Prestera 交换芯片以及 88E6393X、88E6191X、88E6190 交换芯片的 MikroTik 设备还支持通过硬件卸载实现 IGMP/MLD snooping。更多详情请参阅 [IGMP/MLD snooping manual](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)。
+网桥支持 IGMP/MLD snooping。它控制组播流，并防止组播在不必要的端口上泛洪。其设置位于网桥菜单中，并且在每个网桥接口上独立生效。软件驱动的实现在所有搭载 RouterOS 的设备上均可工作，而配备 Marvell Prestera 交换芯片以及 88E6393X、88E6191X、88E6190 交换芯片的 MikroTik 设备还支持通过硬件卸载实现 IGMP/MLD snooping。更多详情请参阅 [IGMP/MLD snooping manual](./bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md)。
 
 ## DHCP Snooping 和 DHCP Option 82 {#dhcp-snooping-and-dhcp-option-82}
 
@@ -1648,7 +1648,7 @@ IPv6 RA Guard 的基本原理在逻辑上与 IPv4 中的 DHCP Snooping 完全相
 
 网桥防火墙实现数据包过滤，从而提供安全功能，用于管理发往网桥、从网桥发出以及穿过网桥的数据流。
 
-[数据包流程图](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)展示了数据包在路由器中的处理流程。可以强制网桥流量经过 `/ip/firewall/filter` 规则（参见网桥设置）。
+[数据包流程图](./firewall-and-quality-of-service/packet-flow-in-routeros.md)展示了数据包在路由器中的处理流程。可以强制网桥流量经过 `/ip/firewall/filter` 规则（参见网桥设置）。
 
 网桥防火墙有两个表：
 
@@ -1688,7 +1688,7 @@ IPv6 RA Guard 的基本原理在逻辑上与 IPv4 中的 DHCP Snooping 完全相
 | **in-bridge-list** (*name*；默认值：) | 接口列表中定义的网桥接口集合。作用与 `in-bridge` 相同。 |
 | **in-interface** (*name*；默认值：) | 数据包进入所经过的物理接口（即网桥端口）。 |
 | **in-interface-list** (*name*；默认值：) | 接口列表中定义的接口集合。作用与 `in-interface` 相同。 |
-| **ingress-priority** (*integer 0..63*；默认值：) | 匹配入向数据包的优先级。优先级可能来自 VLAN、WMM、DSCP 或 MPLS EXP 位。[详情请参阅](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority) |
+| **ingress-priority** (*integer 0..63*；默认值：) | 匹配入向数据包的优先级。优先级可能来自 VLAN、WMM、DSCP 或 MPLS EXP 位。[详情请参阅](./bridging-and-switching/user-guides/wmm-and-vlan-priority.md) |
 | **ip-protocol** (*dccp \| ddp \| egp \| encap \| etherip \| ggp \| gre \| hmp \| icmp \| icmpv6 \| idpr-cmtp \| igmp \| ipencap \| ipip \| ipsec-ah \| ipsec-esp \| ipv6 \| ipv6-frag \| ipv6-nonxt \| ipv6-opts \| ipv6-route \| iso-tp4 \| l2tp \| ospf \| pim \| pup \| rdp \| rspf \| rsvp \| sctp \| st \| tcp \| udp \| udp-lite \| vmtp \| vrrp \| xns-idp \| xtp*；默认值：) | IP 协议（仅当 MAC 协议设置为 IPv4 时）<ul><li>dccp - 数据报拥塞控制协议</li><li>ddp - 数据报传递协议</li><li>egp - 外部网关协议</li><li>encap - 封装头</li><li>etherip - 以太网封装于 IP</li><li>ggp - 网关到网关协议</li><li>gre - 通用路由封装</li><li>hmp - 主机监视协议</li><li>icmp - IPv4 互联网控制消息协议</li><li>icmpv6 - IPv6 互联网控制消息协议</li><li>idpr-cmtp - 域间策略路由控制消息传输协议</li><li>igmp - 互联网组管理协议</li><li>ipencap - IP 中的 IP（封装）</li><li>ipip - IP 中 IP 封装协议</li><li>ipsec-ah - IPsec 认证头</li><li>ipsec-esp - IPsec 封装安全载荷</li><li>ipv6 - 互联网协议第 6 版</li><li>ipv6-frag - IPv6 分片头</li><li>ipv6-nonxt - IPv6 无下一包头</li><li>ipv6-opts - IPv6 目的选项</li><li>ipv6-route - IPv6 路由头</li><li>iso-tp4 - ISO 传输协议第 4 类</li><li>l2tp - 第二层隧道协议</li><li>ospf - 开放最短路径优先</li><li>pim - 协议无关组播</li><li>pup - PARC 通用数据包协议</li><li>rdp - 可靠数据协议</li><li>rspf - 无线最短路径优先</li><li>rsvp - 资源预留协议</li><li>sctp - 流控制传输协议</li><li>st - 互联网流协议</li><li>tcp - 传输控制协议</li><li>udp - 用户数据报协议</li><li>udp-lite - 轻量级用户数据报协议</li><li>vmtp - 通用消息事务协议</li><li>vrrp - 虚拟路由冗余协议</li><li>xns-idp - Xerox 网络系统互联网数据报协议</li><li>xtp - Xpress 传输协议</li></ul> |
 | **jump-target** (*name*；默认值：) | 如果指定了 `action=jump`，则指定用于处理数据包的用户自定义防火墙链。 |
 | **limit** (*integer/time,integer*；默认值：) | 以限定速率匹配数据包。使用该匹配器的规则会一直匹配，直到达到该限制。<ul><li>count - 最大平均数据包速率，以每秒数据包数（pps）为单位，除非后跟 Time 选项</li><li>time - 指定测量数据包速率的时间间隔</li><li>burst - 突发时匹配的数据包数量</li></ul> |
@@ -1696,11 +1696,11 @@ IPv6 RA Guard 的基本原理在逻辑上与 IPv4 中的 DHCP Snooping 完全相
 | **log-prefix** (*text*；默认值：) | 定义日志信息之前打印的前缀。 |
 | **mac-protocol** (*802.2 \| arp \| capsman \| dot1x \| homeplug-av \| ip \| ipv6 \| ipx \| lacp \| length \| lldp \| loop-protect \| macsec \| mpls-multicast \| mpls-unicast \| mvrp \| packing-compr \| packing-simple \| pppoe \| pppoe-discovery \| rarp \| romon \| service-vlan \| vlan \| integer 0..65535 \| hex 0x0000-0xffff*；默认值：) | 以太网载荷类型（MAC 层协议）。要匹配 VLAN 封装帧（0x8100 或 0x88a8）的协议类型，应使用 vlan-encap 属性。<ul><li>802.2 - 802.2 帧（0x0004）</li><li>arp - 地址解析协议（0x0806）</li><li>homeplug-av - HomePlug AV MME（0x88E1）</li><li>ip - 互联网协议第 4 版（0x0800）</li><li>ipv6 - 互联网协议第 6 版（0x86DD）</li><li>ipx - 网间数据包交换（0x8137）</li><li>length - 带长度字段的数据包（0x0000-0x05DC）</li><li>lldp - 链路层发现协议（0x88CC）</li><li>loop-protect - Loop Protect 协议（0x9003）</li><li>mpls-multicast - MPLS 组播（0x8848）</li><li>mpls-unicast - MPLS 单播（0x8847）</li><li>mvrp - 多 VLAN 注册协议（0x88F5）</li><li>packing-compr - 使用压缩 <a href="/docs/system-information-and-utilities/ip-packing">IP packing</a> 的封装数据包（0x9001）</li><li>packing-simple - 使用简单 <a href="/docs/system-information-and-utilities/ip-packing">IP packing</a> 的封装数据包（0x9000）</li><li>pppoe - PPPoE 会话阶段（0x8864）</li><li>pppoe-discovery - PPPoE 发现阶段（0x8863）</li><li>rarp - 反向地址解析协议（0x8035）</li><li>service-vlan - 运营商桥接（IEEE 802.1ad）与最短路径桥接 IEEE 802.1aq（0x88A8）</li><li>vlan - VLAN 标记帧（IEEE 802.1Q）与具有 NNI 兼容性的最短路径桥接 IEEE 802.1aq（0x8100）</li></ul> |
 | **new-packet-mark** (*string*；默认值：) | 设置新的数据包标记值。 |
-| **new-priority** (*integer \| from-ingress*；默认值：) | 为数据包设置新的优先级。可以是 VLAN、WMM 或 MPLS EXP 优先级 [详情请参阅](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)。该属性也可用于设置内部优先级 |
+| **new-priority** (*integer \| from-ingress*；默认值：) | 为数据包设置新的优先级。可以是 VLAN、WMM 或 MPLS EXP 优先级 [详情请参阅](./bridging-and-switching/user-guides/wmm-and-vlan-priority.md)。该属性也可用于设置内部优先级 |
 | **out-bridge** (*name*；默认值：) | 出向网桥接口。 |
 | **out-bridge-list** (*name*；默认值：) | 接口列表中定义的网桥接口集合。作用与 `out-bridge` 相同。 |
 | **out-interface** (*name*；默认值：) | 数据包离开网桥所经过的接口。 |
-| **out-interface-list** (*name*；默认值：) | [接口列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)中定义的接口集合。作用与 `out-interface` 相同。 |
+| **out-interface-list** (*name*；默认值：) | [接口列表](./getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)中定义的接口集合。作用与 `out-interface` 相同。 |
 | **packet-mark** (*name*；默认值：) | 匹配具有特定数据包标记的数据包。 |
 | **packet-type** (*broadcast \| host \| multicast \| other-host*；默认值：) | MAC 帧类型：<ul><li>broadcast - 广播 MAC 数据包</li><li>host - 数据包的目的地是网桥本身</li><li>multicast - 组播 MAC 数据包</li><li>other-host - 数据包的目的地是其他单播地址，而不是网桥本身</li></ul> |
 | **src-address** (*IP address*；默认值：) | 源 IP 地址（仅当 MAC 协议设置为 IPv4 时）。 |
@@ -1763,9 +1763,9 @@ Footnotes:
 
 ---
 
-- [CRS1xx/2xx series switches](/docs/bridging-and-switching/crs1xx-and-2xx-series-switches)
-- [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)
-- [Switch chip features](/docs/bridging-and-switching/switch-chip-features)
-- [MTU on RouterBOARD](/docs/hardware/mtu-in-routeros)
-- [Layer2 misconfiguration](/docs/bridging-and-switching/user-guides/layer2-misconfiguration)
-- [Bridge VLAN Table](/docs/bridging-and-switching/user-guides/bridge-vlan-table)
+- [CRS1xx/2xx series switches](./bridging-and-switching/crs1xx-and-2xx-series-switches.md)
+- [Marvell Prestera 交换芯片功能](./bridging-and-switching/marvell-prestera-switch-chip-features.md)
+- [交换芯片功能](./bridging-and-switching/switch-chip-features.md)
+- [MTU on RouterBOARD](./hardware/mtu-in-routeros.md)
+- [二层配置错误](./bridging-and-switching/user-guides/layer2-misconfiguration.md)
+- [网桥 VLAN 表](./bridging-and-switching/user-guides/bridge-vlan-table.md)

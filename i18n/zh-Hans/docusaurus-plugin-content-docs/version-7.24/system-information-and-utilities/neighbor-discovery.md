@@ -6,11 +6,11 @@ tags:
   - 'lldp'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/neighbor-discovery
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T01:15:24.423Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "邻居发现"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 邻居发现协议支持在二层广播域中发现与 MNDP（MikroTik Neighbor Discovery Protocol）、CDP（Cisco Discovery Protocol）或 LLDP（Link Layer Discovery Protocol）兼容的设备。这些协议可用于绘制网络拓扑。

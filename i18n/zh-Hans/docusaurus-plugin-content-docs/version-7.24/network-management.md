@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/network-management
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "网络服务"
-translated_at: "2026-12-13T21:08:49.953Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 网络服务文档涵盖 DHCP、DNS、ARP、Cloud 服务、代理功能、SOCKS、OpenFlow 及相关服务。使用本节配置面向网络的支持服务。

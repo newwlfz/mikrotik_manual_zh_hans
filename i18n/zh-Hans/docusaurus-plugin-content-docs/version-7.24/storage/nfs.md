@@ -6,14 +6,10 @@ tags:
   - 'storage'
 source: https://manual.mikrotik.com/docs/7.24/storage/nfs
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:38:06.969Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 :::info
-此功能需要 [Storage](/docs/storage/nfs) 软件包。
+此功能需要 [Storage](./nfs.md) 软件包。
 :::
 
 NFS 允许通过网络共享本地目录。RouterOS 目前仅支持 NFS v4 模式。

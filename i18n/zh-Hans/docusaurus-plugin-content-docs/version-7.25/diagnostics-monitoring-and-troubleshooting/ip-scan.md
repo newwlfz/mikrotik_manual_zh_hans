@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/ip-scan
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "IP 扫描"
-translated_at: "2026-12-16T03:36:19.340Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 IP scan 可查找网络中的设备。提供两种工作方式：
@@ -42,11 +42,11 @@ ADDRESS        MAC-ADDRESS        TIME  DNS                  SNMP
 - `ADDRESS` - 主机的地址。范围内路由器的自身地址也会列出，但不显示 MAC 地址。
 - `MAC-ADDRESS` - 主机 ARP 应答中的 MAC 地址。
 - `TIME` - ICMP 回显请求的响应时间。
-- `DNS` - 通过路由器的 [DNS 解析器](/docs/network-management/dns) 进行反向 DNS 查询得到的名称，例如静态 DNS 条目。许多 LAN 没有反向名称，此时该列为空。
+- `DNS` - 通过路由器的 [DNS 解析器](../network-management/dns.md) 进行反向 DNS 查询得到的名称，例如静态 DNS 条目。许多 LAN 没有反向名称，此时该列为空。
 - `SNMP` - 主机的系统名称，前提是主机以团体字符串 `public` 响应 SNMP 查询。打印机、交换机和路由器通常在此处显示其名称或型号。
 - `NETBIOS` - NetBIOS 名称，前提是主机响应 NetBIOS 名称查询，例如 Windows 计算机。
 
-仅当主机有对应值时，该列才会出现。要将主机与设备对应，请将主机的 MAC 地址与设备标签或 [DHCP Server 租约](/docs/network-management/dhcp/server#leases) 中的主机名进行比较。
+仅当主机有对应值时，该列才会出现。要将主机与设备对应，请将主机的 MAC 地址与设备标签或 [DHCP Server 租约](../network-management/dhcp/server.md#leases) 中的主机名进行比较。
 
 主机响应 ARP 时会出现在列表中，因此防火墙丢弃 Ping 的计算机仍会显示，只是 `TIME` 为空。
 
@@ -119,4 +119,4 @@ ADDRESS       TIME  SNMP
 
 在两种模式下，路由器还会在接口上发送一个 BOOTP 请求。能够应答 BOOTP 请求的 DHCP Server 可将一个地址租给路由器的 MAC 地址。RouterOS DHCP Server 默认仅应答静态租约的 BOOTP 请求（`bootp-support=static`），设置 `bootp-support=dynamic` 时应答所有客户端的请求。
 
-有关参数，请参阅 [`/tool/ip-scan` CLI 参考](/docs/cli-reference/tool/ip-scan)。
+有关参数，请参阅 [`/tool/ip-scan` CLI 参考](../cli-reference/tool/ip-scan.md)。

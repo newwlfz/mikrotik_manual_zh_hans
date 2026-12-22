@@ -9,10 +9,6 @@ tags:
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T13:09:23.493Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "服务质量"
 ---
 

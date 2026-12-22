@@ -2,18 +2,18 @@
 title: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 简介 {#introduction}
 
 我们的 [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out) Bluetooth 标签型号内置温度传感器。这意味着它可用于测量周围温度。
 
-温度值会被“写入”标签通过 Bluetooth 广播信道广播的广播载荷中。根据标签的配置方式，标签可以定期广播该载荷，也可以在检测到触发器时广播，或两者同时进行。有关标签配置选项的更多信息，请参阅[相关章节](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager)。
+温度值会被“写入”标签通过 Bluetooth 广播信道广播的广播载荷中。根据标签的配置方式，标签可以定期广播该载荷，也可以在检测到触发器时广播，或两者同时进行。有关标签配置选项的更多信息，请参阅[相关章节](../mikrotik-beacon-manager.md)。
 
 在 **IoT>Bluetooth>Advertising reports** 选项卡下，可以使用我们的 [KNOT](https://mikrotik.com/product/knot) 型号查看/显示载荷：
 
@@ -44,11 +44,11 @@ sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 
 你需要有一个正常运行中的 ThingsBoard 服务器。你可以通过以下[链接](https://thingsboard.io/docs/installation/)找到有关如何设置服务器的有用信息。你可以将服务器安装在本地机器上，也可以使用其云解决方案。
 
-服务器准备就绪后，你需要对其进行配置，以便能够接收 MQTT 消息。请参阅 [ThingsBoard 配置](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration) 链接，以设置你的“设备”。
+服务器准备就绪后，你需要对其进行配置，以便能够接收 MQTT 消息。请参阅 [ThingsBoard 配置](../../mqtt/mqtt-and-thingsboard-configuration.md) 链接，以设置你的“设备”。
 
 ### RouterOS 配置 {#routeros-configuration}
 
-请查看[此链接](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)，了解如何根据 ThingsBoard 服务器所使用的设备凭证来设置 MQTT 代理。
+请查看[此链接](../../mqtt/mqtt-and-thingsboard-configuration.md)，了解如何根据 ThingsBoard 服务器所使用的设备凭证来设置 MQTT 代理。
 
 设置代理后，请确认蓝牙标签正在广播信息，如上图 **IoT>Bluetooth>Advertising reports** 选项卡所示。
 

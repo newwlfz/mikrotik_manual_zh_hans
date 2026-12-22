@@ -2,10 +2,6 @@
 title: "priority-flow-control"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/qos/priority-flow-control
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T01:31:19.241Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 **系统能力：** rbswitch and crs_prestera and !prestera-ac3
 **类型：** 目录
 
-[PFC](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc) 配置按配置文件组织。不同的交换机端口可以分配到不同的 PFC 配置文件。硬件 Tx 管理器的最大数量取决于交换机芯片型号。内置配置文件“**disabled**”不可更改。
+[PFC](../../../../../bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc) 配置按配置文件组织。不同交换机端口可分配至不同的 PFC 配置文件。硬件 Tx 管理器的最大数量取决于交换机芯片型号。名为“**disabled**”的内置配置文件无法更改。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>

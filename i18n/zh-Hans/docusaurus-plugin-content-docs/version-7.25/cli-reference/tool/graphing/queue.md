@@ -2,10 +2,6 @@
 title: "queue"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/graphing/queue
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T23:13:02.196Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## tool/graphing/queue 
 **类型：** 目录
 
-选择哪些简单队列绘制图表，以及哪些客户端可在路由器的 `/graphs/` 网页上查看其流量图的规则（`/graphs/queue/<queue>/`，名称为 URL 编码形式）。未添加规则前，不绘制任何图表。当队列规则允许客户端地址，或在 `allow-target=yes` 时其地址位于队列的 `target` 中，客户端即可查看该队列的图表。队列规则不开放接口或资源图表。图表以 `In` 显示流向目标的流量（下载），以 `Out` 显示来自目标的流量（上传），并显示占队列 `max-limit` 的比例。详情请参阅 [绘制图表](/docs/diagnostics-monitoring-and-troubleshooting/graphing)。
+选择哪些简单队列绘制图表，以及哪些客户端可在路由器的 `/graphs/` 网页上查看其流量图的规则（`/graphs/queue/<queue>/`，名称为 URL 编码形式）。未添加规则前，不绘制任何图表。当队列规则允许客户端地址，或在 `allow-target=yes` 时其地址位于队列的 `target` 中，客户端即可查看该队列的图表。队列规则不开放接口或资源图表。图表以 `In` 显示流向目标的流量（下载），以 `Out` 显示来自目标的流量（上传），并显示占队列 `max-limit` 的比例。详情请参阅 [绘制图表](../../../diagnostics-monitoring-and-troubleshooting/graphing.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled rule: its graphs are not shown.</ArgTableRow>
@@ -25,7 +21,7 @@ translation_source: "llm"
 , ipv6-prefix: ip6Prefix
  }">The IPv4 or IPv6 prefix of the clients that can see the graphs of this rule's queues on the router's `/graphs/` web page. The pages need no login. A change applies immediately. To allow several prefixes, add a rule for each. Default: 0.0.0.0/0 (every IPv4 address).</ArgTableRow>
 <ArgTableRow arg="store-on-disk" typ="bool">
-- `yes` (default) - Keep the collected data in the system storage: the graphs survive a reboot. The data is written every [`store-every`](/docs/cli-reference/tool).
+- `yes` (default) - Keep the collected data in the system storage: the graphs survive a reboot. The data is written every [`store-every`](/docs/7.25/cli-reference/tool).
 - `no` - Keep the data in RAM only: the graphs start empty after a reboot.
 </ArgTableRow>
 <ArgTableRow arg="allow-target" typ="bool">

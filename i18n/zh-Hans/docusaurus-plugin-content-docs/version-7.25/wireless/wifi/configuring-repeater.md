@@ -8,13 +8,13 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wireless/wifi/configuring-repeater
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "配置无线中继器"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-**Package:** `wifi-qcom`
+**软件包：** `wifi-qcom`
 
 :::info
 本指南适用于运行 `wifi-qcom` 软件包/驱动程序的 802.11 AX 设备。
@@ -63,7 +63,7 @@ WiFi 覆盖范围有限。AP（广播 Wi-Fi 网络的设备）工作在 2.4 和/
 :::
 
 :::warning
-由于我们将更改 Wi-Fi 和端口相关配置，建议通过以太网端口/网线并使用 MAC 地址连接设备的设置。您可以使用 [Winbox](/docs/management-tools/winbox) 的“Neighbors”选项卡，然后双击列表中设备的 MAC 地址。这样，稍后更改接口相关设置时就不会失去访问权限。
+由于我们将更改 Wi-Fi 和端口相关配置，建议通过以太网端口/网线并使用 MAC 地址连接设备的设置。您可以使用 [Winbox](../../management-tools/winbox.md) 的“Neighbors”选项卡，然后双击列表中设备的 MAC 地址。这样，稍后更改接口相关设置时就不会失去访问权限。
 :::
 
 在本示例中，我们希望将 wifi2 (2.4 GHz) 用作“station”接口，同时让 wifi1 (5 GHz) 广播中继器自身的 SSID（并且也可能通过 2.4 GHz 重新广播路由器的 SSID）：
@@ -97,7 +97,7 @@ add interface=bridge
 set [ find default-name=wifi2 ] configuration.mode=station-bridge .ssid=router.ssid.2 disabled=no security.authentication-types=wpa2-psk .passphrase=router.password
 ```
 
-- `configuration.mode=station-bridge` → 选择 [station 模式](/docs/wireless/user-guides/wireless-station-modes)。
+- `configuration.mode=station-bridge` → 选择 [station 模式](../user-guides/wireless-station-modes.md)。
 
 :::info
 **应使用哪种 station 模式？**
@@ -108,7 +108,7 @@ set [ find default-name=wifi2 ] configuration.mode=station-bridge .ssid=router.s
 
 `station-pseudobridge` 的作用类似于“网络地址转换”，但转换的是 MAC 地址。使用此模式时，如果有多台设备连接到中继器，并且它们都访问互联网，路由器会看到所有这些访问尝试都来自同一个 MAC 地址。基本上，所有客户端设备都会隐藏在一个 MAC 地址之后，这可能会引发网络问题。不建议使用此模式，但在这种情况下，没有其他选择。
 
-此外，在旧版 MikroTik 设备上使用 `station-pseudobridge` 时，请确保该旧版设备已使用命令 `/interface/bridge/set protocol-mode=none` 在其网桥端口上禁用 [RSTP](/docs/bridging-and-switching/user-guides/spanning-tree-protocol)。否则，RSTP 可能引发 DHCP-client 功能问题，以及通过网桥端口传递 IP 地址的问题。
+此外，在旧版 MikroTik 设备上使用 `station-pseudobridge` 时，请确保该旧版设备已使用命令 `/interface/bridge/set protocol-mode=none` 在其网桥端口上禁用 [RSTP](../../bridging-and-switching/user-guides/spanning-tree-protocol.md)。否则，RSTP 可能引发 DHCP-client 功能问题，以及通过网桥端口传递 IP 地址的问题。
 :::
 
 - `configuration.country=Latvia` → 选择实际所在的国家/地区，以免违反任何法规（您所在国家/地区的“法律”）。不同的国家/地区配置文件针对不同频率范围允许的输出功率不同。
@@ -151,7 +151,7 @@ add configuration.mode=ap .ssid=router.ssid.2 disabled=no master-interface=wifi2
 
 ### 桥接与列表 {#bridging-and-listing}
 
-[将所有端口加入网桥](/docs/bridging-and-switching#example-1)（Ethernet、Wi-Fi 和虚拟 Wi-Fi 接口）：
+[将所有端口加入网桥](../../bridging-and-switching.md#example-1)（Ethernet、Wi-Fi 和虚拟 Wi-Fi 接口）：
 
 ```ros
 /interface/bridge
@@ -176,10 +176,10 @@ add comment=defconf interface=bridge list=LAN
 add interface=bridge
 ```
 
-在网桥接口上应用 [DHCP-client](/docs/network-management/dhcp/client#configuration-examples)，使中继器本身及其连接的所有客户端都从主路由器获取 IP 地址。
+在网桥接口上应用 [DHCP-client](../../network-management/dhcp/client.md#configuration-examples)，使中继器本身及其连接的所有客户端都从主路由器获取 IP 地址。
 
-禁用 [DHCP-server](/docs/network-management/dhcp/server) 功能。
+禁用 [DHCP-server](../../network-management/dhcp/server.md) 功能。
 
 ### Address
 
-如果您的路由器网络使用相同的子网，请删除或禁用默认配置网桥所分配的 [IP Address](/docs/getting-started/networking-fundamentals#address-configuration)，以免它与网关 IP 发生“冲突”。
+如果您的路由器网络使用相同的子网，请删除或禁用默认配置网桥所分配的 [IP Address](../../getting-started/networking-fundamentals.md#address-configuration)，以免它与网关 IP 发生“冲突”。

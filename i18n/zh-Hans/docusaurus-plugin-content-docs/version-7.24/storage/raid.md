@@ -7,14 +7,10 @@ tags:
   - 'configuration'
 source: https://manual.mikrotik.com/docs/7.24/storage/raid
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:07:17.937Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 :::info
-此功能需要 [Storage](/docs) 软件包。
+此功能需要 [Storage](/docs/7.24) 软件包。
 :::
 
 RAID（独立磁盘冗余阵列）技术允许将数据存储在多个驱动器上，通过将它们组合成逻辑单元来提升数据传输性能、增强数据保护，或同时实现两者。

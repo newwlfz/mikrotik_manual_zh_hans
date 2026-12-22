@@ -1,5 +1,5 @@
 ---
-title: "加密存储 (dm-crypt)"
+title: "加密存储（dm-crypt）"
 description: "加密存储（dm-crypt）可为 RouterOS 中的块设备提供透明磁盘加密，通过 `type=crypted` 和加密密钥进行配置。示例展示了如何在 USB 驱动器上或 RAID1 阵列之上创建加密文件系统。"
 tags:
   - 'dm-crypt'
@@ -8,14 +8,14 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/storage/encrypted-storage
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "加密存储 (dm-crypt)"
-translated_at: "2026-12-17T08:14:39.054Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 :::info
-该功能需要 [Storage](/docs/storage/encrypted-storage) 软件包。
+此功能需要 [Storage](./encrypted-storage.md) 软件包。
 :::
 
 RouterOS 支持使用 `dm-crypt` 进行透明的块设备加密。添加一个 `type=crypted` 的磁盘项，并将 `crypted-backend` 指向要加密的驱动器或分区；解密通过 `encryption-key` 完成。

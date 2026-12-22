@@ -7,10 +7,6 @@ tags:
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/precision-time-protocol
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:14:55.594Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Precision Time Protocol（PTP）由电气电子工程师学会（IEEE）制定，是一种用于在局域网内同步时钟的协议。在电信、金融和工业自动化等对精确计时要求极高的行业和应用中，PTP 不可或缺。PTP 通常可确保亚微秒级的时间精度，但在满足硬件要求时，也可实现纳秒级精度。MikroTik 的 PTP 实现支持 IEEE 1588-2008（PTPv2），并包含硬件时间戳功能，可确保在纳秒范围内实现同步。有关 MikroTik PTP 功能的更多详细信息，请参阅下面的列表。
@@ -27,12 +23,12 @@ Precision Time Protocol（PTP）由电气电子工程师学会（IEEE）制定�
   - SMPTE：专业广播环境中的音频/视频同步。
 
 :::info
-Mikrotik PTP 支持取决于硬件；请参阅[支持的设备](/docs/system-information-and-utilities/precision-time-protocol#supported-devices)列表。
+Mikrotik PTP 支持取决于硬件；请参阅[支持的设备](./precision-time-protocol.md#supported-devices)列表。
 :::
 
 ## 常规属性 {#general-properties}
 
-**Sub-menu:** `/system/ptp`
+**子菜单：** `/system/ptp`
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -88,7 +84,7 @@ Mikrotik PTP 支持取决于硬件；请参阅[支持的设备](/docs/system-inf
 
 #### VLAN 端口上的 PTP {#ptp-on-vlan-ports}
 
-当 PTP 端口同时也是边界时钟设备上 VLAN 的一部分时，对于每个包含 PTP 端口的条目，都必须在 [Bridge VLAN Table](/docs/bridging-and-switching/user-guides/bridge-vlan-table) 中把网桥接口添加为 untagged 端口。
+当 PTP 端口同时也是边界时钟设备上 VLAN 的一部分时，对于每个包含 PTP 端口的条目，都必须在 [网桥 VLAN 表](../bridging-and-switching/user-guides/bridge-vlan-table.md) 中把网桥接口添加为 untagged 端口。
 
 之所以需要这样做，是因为网桥接口充当通往 CPU 的网桥端口。因此，必须将其与 PTP 端口一起包含在 VLAN 表中，以确保数据包能够从物理端口正确接收，并通过网桥转发到 CPU。下面沿用之前的配置继续说明，以便更清楚地理解：
 
@@ -108,7 +104,7 @@ Mikrotik PTP 支持取决于硬件；请参阅[支持的设备](/docs/system-inf
 :::note
 这适用于 IPv4 和 L2-forwardable（01-1B-19-00-00-00）两种传输模式。唯一的例外是 L2-non-forwardable（01-80-C2-00-00-0E），在这种情况下，无需在 Bridge VLAN Table 中将网桥接口添加为 untagged 端口。
 
-要查看每个配置文件的 default(auto) 传输模式值，请参阅 [“常规属性”](/docs/system-information-and-utilities/precision-time-protocol#general-properties) 一节。
+要查看每个配置文件的 default(auto) 传输模式值，请参阅 [“常规属性”](./precision-time-protocol.md#general-properties) 一节。
 :::
 
 #### PTP 与 IGMP Snooping {#ptp-with-igmp-snooping}

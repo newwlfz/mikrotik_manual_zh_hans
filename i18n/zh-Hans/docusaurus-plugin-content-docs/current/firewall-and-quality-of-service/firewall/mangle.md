@@ -9,6 +9,9 @@ tags:
   - 'packet-marking'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 Mangle 表为数据包打标记，以便后续处理。RouterOS 的其他功能（如队列、NAT 和路由）会根据标记查找数据包并相应地处理。标记有三种：数据包标记、连接标记和路由标记。标记只存在于路由器内部，不会被发送到网络中。

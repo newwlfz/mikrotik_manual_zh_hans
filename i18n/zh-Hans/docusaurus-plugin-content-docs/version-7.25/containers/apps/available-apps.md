@@ -4,15 +4,15 @@ description: "可在 RouterOS 上运行的 Container 应用参考列表，包含
 source: https://manual.mikrotik.com/docs/7.25/containers/apps/available-apps
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "可用应用列表"
-translated_at: "2026-12-17T01:12:41.736Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 | 应用                  | 说明                                                                                                                                                                                                                                                                                                                                                              |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| homeassistant-thread | 适用于 hAP be³ Media 的 Home Assistant，支持 Matter 和 Thread。在早期 RouterOS 版本中名为 `ha-otbr-matter`。参见[将 Claire 与 Home Assistant 配对](/docs/containers/user-guides/claire-homeassistant)。 |
+| homeassistant-thread | 适用于 hAP be³ Media 的 Home Assistant，支持 Matter 和 Thread。在早期 RouterOS 版本中名为 `ha-otbr-matter`。参见[将 Claire 与 Home Assistant 配对](../user-guides/claire-homeassistant.md)。 |
 | adventurelog          | AdventureLog 是一个旅行博客和照片日志 Web 应用                                                                                                                                                                                                                                                                                                                    |
 | babybuddy             | 宝宝的伙伴！帮助照护者记录睡眠、喂食、换尿布和趴卧时间，从而了解并预测宝宝的需求，减少猜测                                                                                                                                                                                                                                                                        |
 | backrest              | 基于 Web 的备份方案，支持本地和云端存储后端                                                                                                                                                                                                                                                                                                                        |

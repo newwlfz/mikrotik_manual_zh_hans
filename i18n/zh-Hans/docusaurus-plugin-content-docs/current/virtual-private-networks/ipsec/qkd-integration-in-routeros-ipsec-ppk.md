@@ -9,10 +9,6 @@ tags:
   - 'ppk'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:29:03.467Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "RouterOS IPsec 中的 QKD 集成（PPK）"
 ---
 

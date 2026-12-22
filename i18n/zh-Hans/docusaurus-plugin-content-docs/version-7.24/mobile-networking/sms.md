@@ -7,10 +7,6 @@ tags:
   - 'modem'
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/sms
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T20:07:27.085Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "短信"
 ---
 
@@ -110,9 +106,9 @@ RouterOS 还支持接收 SMS 消息，可执行脚本，甚至能回复发送方
 | **auto-erase**（*yes \| no*；默认值：**no**） | 自动读取 SIM 卡存储容量。当 `auto-erase=no` 时，如果存储已满，则不会接收新 SMS。设置 `auto-erase=yes` 可自动删除最早收到的 SMS，为新消息释放空间。从 v6.44.6 开始可用 |
 | **port**（*string*；默认值：（**unknown**）） | 调制解调器端口（调制解调器只能由一个进程使用“/port> print”） |
 | **receive-enabled**（*yes \| no*；默认值：**no**） | 必须开启才能接收消息 |
-| **secret**（*string*；默认值：""） *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 密码，必填 |
+| **secret**（*string*；默认值：""） *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 密码，必填 |
 | **polling**（*yes \| no*；默认值：**no**） | 每 10 秒检查调制解调器是否有新 SMS，而不是仅在收到调制解调器命令后才更新收件箱。从 v7.16 开始可用 |
-| **sim-pin**（string；默认值：） *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | SIM 卡的 PIN 码。 |
+| **sim-pin**（string；默认值：） *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | SIM 卡的 PIN 码。 |
 
 ### 查看已接收消息的基本配置示例 {#basic-example-configuration-to-be-able-to-view-received-messages}
 

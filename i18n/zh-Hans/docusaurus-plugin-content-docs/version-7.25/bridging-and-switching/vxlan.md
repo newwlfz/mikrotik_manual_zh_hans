@@ -5,10 +5,6 @@ tags:
   - 'vxlan'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/vxlan
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T16:32:39.431Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 ---
@@ -31,11 +27,11 @@ VXLAN 在 IPv4 下产生 50 字节开销，在 IPv6 下产生 70 字节开销。
 
 | 属性 | 说明 |
 | :-- | :-- |
-| **allow-fast-path** (*yes \| no*；默认：**yes**) | 是否允许 [Fast Path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 处理。VXLAN 中分片和泛洪的数据包将通过慢速路径转发。对于使用 VRF 的 VXLAN 接口，Fast Path 将被禁用。该设置自 RouterOS 7.8 起可用。 |
+| **allow-fast-path** (*yes \| no*；默认：**yes**) | 是否允许 [Fast Path](../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path) 处理。VXLAN 中分片和泛洪的数据包将通过慢速路径转发。对于使用 VRF 的 VXLAN 接口，Fast Path 将被禁用。该设置自 RouterOS 7.8 起可用。 |
 | **arp** (*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*；默认：**enabled**) | 地址解析协议设置<ul><li><span className="ros-icon-success"><code>disabled</code></span> - 接口不会使用 ARP</li><li><span className="ros-icon-success"><code>enabled</code></span> - 接口会使用 ARP</li><li><span className="ros-icon-success"><code>local-proxy-arp</code></span> - 路由器在该接口上执行代理 ARP，并向同一接口发送回复</li><li><span className="ros-icon-success"><code>proxy-arp</code></span> - 路由器在该接口上执行代理 ARP，并向其他接口发送回复</li><li><span className="ros-icon-success"><code>reply-only</code></span> - 接口仅回复源自 IP/ARP 表中作为静态条目输入的匹配 IP 地址/MAC 地址组合的请求。不会自动将动态条目存储到 IP/ARP 表中。因此，为保证通信成功，必须已存在有效的静态条目。</li></ul> |
 | **arp-timeout** (*auto \| integer*；默认：**auto**) | ARP 记录在未收到 IP 数据包后在 ARP 表中保留的时长。`auto` 的值等于 IP/Settings 中 `arp-timeout` 的值，默认为 30s。 |
 | **arp-accept** (*yes \| no*；默认：**no**) | 定义是否接受来自尚未出现在 ARP 表中的设备的免费 ARP（GARP）帧：<ul><li><span className="ros-icon-success"><code>no</code></span> - 不在 ARP 表中创建新条目</li><li><span className="ros-icon-success"><code>yes</code></span> - 在 ARP 表中创建新条目</li></ul> 该设置自 RouterOS 7.25.1 起可用。 |
-| **bridge** (*name*；默认： ) | 将 VXLAN 接口添加为从属端口的 [网桥](/docs/user-guides/routing-and-networking-protocols/unicast/bgp) 接口名称。 |
+| **bridge** (*name*；默认： ) | 将 VXLAN 接口添加为从属端口的 [网桥](../user-guides/routing-and-networking-protocols/unicast/bgp.md) 接口名称。 |
 | **bridge-pvid** (*integer 1..4094；* 默认：**1**) | 用于为动态网桥端口分配 PVID 参数。该属性仅在将 bridge vlan-filtering 设置为 yes 时生效。 |
 | **checksum**(*yes \| no*；默认：**no**) | 该设置控制发送的外层 VXLAN 数据包是否计算 UDP 校验和： <br/><ul><li><span className="ros-icon-success"><code>no</code></span> – 发送的外层数据包中将 UDP 校验和设置为零。还可通过 IPv6 接收 UDP 校验和为零的 VXLAN 数据包。</li><li><span className="ros-icon-success"><code>yes</code></span> - 发送的外层数据包中计算 UDP 校验和。</li></ul> 若使用硬件卸载进行数据包传输，该设置将被忽略，行为默认为发送 UDP 校验和为零的数据包。 |
 | **comment** (*string*；默认： ) | 接口的简要说明。 |
@@ -51,7 +47,7 @@ VXLAN 在 IPv4 下产生 50 字节开销，在 IPv6 下产生 70 字节开销。
 | **mtu** (*integer*；默认：**1500**) | 对于最大传输单元，VXLAN 接口默认将 MTU 设置为 1500。`l2mtu` 将根据关联的 `interface` 自动设置（减去与 VXLAN 头对应的 50 字节）。若未指定接口，将使用值为 65535 的 `l2mtu`。无法更改 `l2mtu`。 |
 | **name** (*text*；默认：**vxlan1**) | 接口名称。 |
 | **port** (*integer: 1*..65535**；默认：**4789**) | 用于监听并向远程 VTEP 发送数据包的 UDP 端口号。 |
-| **rem-csum** (*both \| none \| rx \| tx*；默认：**none**) | 更改 VXLAN 接口的远程校验和卸载（RCO）设置。RCO 是一种可省略封装数据报内层校验和的技术，可由网络驱动程序卸载外层校验和的计算。但该技术需要更改封装协议，接收方也必须支持该技术。因此，该功能默认禁用，并提供该设置以确保与依赖该功能的系统兼容。 <br/> RCO 的详细说明见以下 Internet-Drafts： <br/> Remote checksum offload for VXLAN，draft-herbert-vxlan-rco-00。Remote checksum offload for encapsulation，draft-herbert-remotecsumoffload-00。 <br/> 若使用 <a href="/docs/bridging-and-switching/vxlan#hardware-offloaded-vxlan">硬件卸载</a>，该设置将被忽略，行为默认为 none。 |
+| **rem-csum** (*both \| none \| rx \| tx*；默认：**none**) | 更改 VXLAN 接口的远程校验和卸载（RCO）设置。RCO 是一种可省略封装数据报内层校验和的技术，可由网络驱动程序卸载外层校验和的计算。但该技术需要更改封装协议，接收方也必须支持该技术。因此，该功能默认禁用，并提供该设置以确保与依赖该功能的系统兼容。 <br/> RCO 的详细说明见以下 Internet-Drafts： <br/> Remote checksum offload for VXLAN，draft-herbert-vxlan-rco-00。Remote checksum offload for encapsulation，draft-herbert-remotecsumoffload-00。 <br/> 若使用 <a href="/docs/7.25/bridging-and-switching/vxlan#hardware-offloaded-vxlan">硬件卸载</a>，该设置将被忽略，行为默认为 none。 |
 | **ttl** (*auto \| integer: 0*..255**；默认：**auto**) | 指定出站数据包使用的 TTL 值。使用 `auto` 选项时，TTL 默认设置为 64。但 VXLAN 使用组播底层网络时，默认 TTL 设置为 1。若组播网络涉及路由，需将 TTL 提高到更高值。 |
 | **vni** (*integer: 1..16777215*；默认： ) | VXLAN 网络标识符（VNI）。 |
 | **vtep-vrf** (*name*；默认：**main**) | 为 VXLAN 接口设置 VRF，VTEP 将在该 VRF 上监听并建立连接。使用 `interface` 和组播 `group` 设置时不支持 VRF。同一 UDP `port` 不能在多个路由表同时使用。使用未设置为“main”的 VRF 时，将在兼容设备上禁用硬件卸载。该设置自 RouterOS 7.7 起可用。 |
@@ -119,7 +115,7 @@ add interface=vxlan1 remote-ip=192.168.20.20
 
 ---
 
-自 RouterOS 7.18 版本起，引入了对硬件卸载 VXLAN 的初步支持。由此实现了 VXLAN 数据平面的硬件卸载，支持封装与解封装，并允许在启用 VLAN 过滤的网桥内进行 VLAN 到 VXLAN 的静态一对一映射。有关兼容设备的列表，请参阅 [L3HW 设备支持](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-device-support) 文档。
+自 RouterOS 7.18 版本起，引入了对硬件卸载 VXLAN 的初步支持。由此实现了 VXLAN 数据平面的硬件卸载，支持封装与解封装，并允许在启用 VLAN 过滤的网桥内进行 VLAN 到 VXLAN 的静态一对一映射。有关兼容设备的列表，请参阅 [L3HW 设备支持](./l3-hardware-offloading.md#l3hw-device-support) 文档。
 
 目前，部分已知功能尚未实现。
 

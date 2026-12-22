@@ -7,10 +7,6 @@ tags:
   - 'proxy'
 source: https://manual.mikrotik.com/docs/7.24/network-management/socks
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:08:49.953Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 本节介绍 SOCKS 功能。可使用本节内容在 RouterOS 上配置 SOCKS 代理行为和 socksify 规则。
@@ -76,7 +72,7 @@ Active Connection 列表显示所有已建立的 TCP 连接，这些连接通过
 | :-- | :-- |
 | **disabled** (*yes* \| *no*；默认值：yes) | 该用户记录是否处于活动状态。 |
 | **name**(*string*；默认值：) | SOCKS 用户的名称。 |
-| **password** (*string*；默认值：) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 访问 SOCKS 服务器所用的密码。 |
+| **password** (*string*；默认值：) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 访问 SOCKS 服务器所用的密码。 |
 | **only-one** (*yes* \| *no*；默认值：no) | 每个用户仅允许一个连接。 |
 | **rate-limit** (*integer*；默认值：) | 指定用户的速率限制（单位为比特每秒） |
 

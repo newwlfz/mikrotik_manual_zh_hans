@@ -7,10 +7,6 @@ tags:
   - 'matrix'
 source: https://manual.mikrotik.com/docs/7.25/containers/user-guides/container-matrix-synapse
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T02:40:14.265Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 Matrix 是一种去中心化的通信协议。每个 Matrix 服务器都独立运行，维护自己的用户集合，并定义自己的规则和策略。
@@ -41,7 +37,7 @@ Matrix 支持通过桥接中继来自其他聊天平台的消息，包括：
 
 :::info
 
-继续之前，请确保已创建 Container 网络。操作说明请参阅 [Container 网络文档](/docs/user-guides#networking-examples)。
+继续操作前，请确保已创建 Container 网络。有关说明，请参阅 [Container 网络文档](/docs/7.25/user-guides#networking-examples)。
 :::
 
 ---
@@ -259,8 +255,8 @@ Synapse Matrix 服务器现已运行。使用 RouterOS 设备的 IP 地址或域
    /container/add remote-image=postgres:17.2-alpine interface=veth1 root-dir=disk1/postgres-17.2-discord mountlists=discord_postgres_data envlists=postgres_discord_envs name=postgresql_discord
    ```
 
-4. 参阅 [HAProxy](/docs/containers/user-guides/container-haproxy) Container 的指南，并为端口 `8080` 设置反向代理
-5. 创建 Discord bridge Container 的挂载点：  
+4. 按照 [HAProxy](./container-haproxy.md) Container 的指南操作，并为端口 `8080` 设置反向代理
+5. 创建 Discord 桥接 Container 挂载点：  
 
    ```routeros
    /container/mounts/add list=synapse_discord_data src=disk1/synapse-discord-data dst=/data

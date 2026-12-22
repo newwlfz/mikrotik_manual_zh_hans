@@ -2,9 +2,9 @@
 title: "rule"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/ethernet/switch/rule
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T17:38:38.221Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -70,14 +70,14 @@ translation_source: "llm"
 <ArgTableRow arg="new-dst-ports" typ="multi { array-id, port: alt { port: enum
 , bond: iface_enum
  }
- }">Set new-dst-ports to an empty string to drop packets on the hardware level</ArgTableRow>
+ }">将 new-dst-ports 设置为空字符串，以在硬件层面丢弃数据包</ArgTableRow>
 <ArgTableRow arg="mirror-ports" typ="multi { array-id, port: enum
  }" syscap="switch-mv88e6xxx"></ArgTableRow>
-<ArgTableRow arg="new-qos-profile" typ="enum" syscap="crs_prestera">Assign QoS profile to the matched packets</ArgTableRow>
-<ArgTableRow arg="keep-qos-fields" typ="bool" syscap="crs_prestera">Keep the original QoS fields (PCP, DSCP) or replace them from the QoS profile?</ArgTableRow>
+<ArgTableRow arg="new-qos-profile" typ="enum" syscap="crs_prestera">为匹配的数据包分配 QoS 配置文件</ArgTableRow>
+<ArgTableRow arg="keep-qos-fields" typ="bool" syscap="crs_prestera">保留原始 QoS 字段（PCP、DSCP），还是从 QoS 配置文件替换？</ArgTableRow>
 <ArgTableRow arg="new-vlan-id" typ="num"></ArgTableRow>
 <ArgTableRow arg="new-vlan-priority" typ="num"></ArgTableRow>
-<ArgTableRow arg="new-vrf" typ="enum" syscap="crs_prestera">Assign VRF to the matched packets</ArgTableRow>
+<ArgTableRow arg="new-vrf" typ="enum" syscap="crs_prestera">为匹配的数据包分配 VRF</ArgTableRow>
 <ArgTableRow arg="rate" typ="num"></ArgTableRow>
 </ArgTable>
 

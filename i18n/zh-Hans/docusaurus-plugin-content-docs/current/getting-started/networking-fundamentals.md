@@ -11,11 +11,7 @@ tags:
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals
 captured_at: '2026-12-21T10:04:37.938Z'
 pagination_prev: null
-translated_at: "2026-12-21T12:29:03.467Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 sidebar_label: "网络基础"
-translation_source: "llm"
 ---
 
 计算机网络由许多协同工作的组件和协议构成。本页说明手册其余部分所依赖的基础知识：网络各层如何组合、以太网和 IPv4 如何为设备编址、ARP 如何连接两者，以及 TCP 如何可靠地传输数据。IPv6 基础知识位于单独的页面：

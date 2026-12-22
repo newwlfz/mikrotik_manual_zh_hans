@@ -2,19 +2,15 @@
 title: "reserved-fdb"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/reserved-fdb
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T01:31:19.241Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## interface/ethernet/switch/reserved-fdb
+## interface/ethernet/switch/reserved-fdb 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
-Cloud Router Switch 支持 256 个 RFDB 表项。每个 RFDB 表项均可通过特定命令存储一个二层单播或组播 MAC 地址。
+Cloud Router Switch supports 256 RFDB entries. Each RFDB entry can store either a Layer2 unicast or multicast MAC address with specific commands.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

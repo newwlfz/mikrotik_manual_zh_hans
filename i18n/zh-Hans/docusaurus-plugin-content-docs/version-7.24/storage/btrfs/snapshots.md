@@ -8,14 +8,14 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/storage/btrfs/snapshots
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "Btrfs 子卷和快照"
-translated_at: "2026-12-13T21:38:06.969Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 :::info
-此功能需要 [Storage](/docs/storage) 软件包。
+此功能需要 [存储](../../storage.md) 软件包。
 :::
 
 ## 创建子卷 {#creating-subvolumes}

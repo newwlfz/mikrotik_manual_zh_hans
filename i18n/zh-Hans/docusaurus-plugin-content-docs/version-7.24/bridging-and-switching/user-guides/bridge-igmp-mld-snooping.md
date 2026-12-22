@@ -7,10 +7,6 @@ tags:
   - 'sdvoe'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/bridge-igmp-mld-snooping
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T14:10:57.392Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ---
@@ -164,7 +160,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ---
 
-下面介绍最常见的配置示例。部分示例使用带 VLAN 过滤的网桥，因此请务必先理解过滤原理：[网桥 VLAN 过滤](/docs/bridging-and-switching#bridge-vlan-filtering)、[网桥 VLAN 表](/docs/bridging-and-switching/user-guides/bridge-vlan-table)。
+下面介绍最常见的配置示例。部分示例使用带 VLAN 过滤的网桥，因此请务必先理解过滤原理：[网桥 VLAN 过滤](../../bridging-and-switching.md#bridge-vlan-filtering)、[网桥 VLAN 表](./bridge-vlan-table.md)。
 
 ### 基本 IGMP snooping 配置 {#basic-igmp-snooping-configuration}
 
@@ -189,7 +185,7 @@ add bridge=bridge1 interface=ether4
 add bridge=bridge1 interface=ether5
 ```
 
-基本的 IGMP snooping 配置已完成。使用 "`/interface/bridge/mdb/print"` 命令监控活动的组播组。如有必要，可以在同一网桥接口上配置 IP 地址和 [DHCP server](/docs/network-management/dhcp#configuration-examples)。
+基本的 IGMP snooping 配置已完成。使用 "`/interface/bridge/mdb/print"` 命令监控活动的组播组。如有必要，可以在同一网桥接口上配置 IP 地址和 [DHCP server](../../network-management/dhcp.md#configuration-examples)。
 
 ### 使用 VLAN 的 IGMP snooping 配置 {#igmp-snooping-configuration-with-vlans}
 
@@ -223,10 +219,10 @@ add bridge=bridge1 interface=sfp-sfpplus1 pvid=10
 ```
 
 :::warning
-网桥 IGMP 查询器的实现只能发送未打标签的 IGMP 查询。若需要发送带标签的 IGMP 查询，或需要在多个 VLAN 中生成 IGMP 查询，可以配合 [IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy) 或 [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) 配置 VLAN 接口。IGMP Proxy 的下游接口以及 PIM-SM 接口均可作为 IGMP 查询器运行。
+网桥 IGMP 查询器的实现只能发送未打标签的 IGMP 查询。若需要发送带标签的 IGMP 查询，或需要在多个 VLAN 中生成 IGMP 查询，可以配合 [IGMP Proxy](../../user-guides/routing-and-networking-protocols/multicast/igmp-proxy.md) 或 [PIM-SM](../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 配置 VLAN 接口。IGMP Proxy 的下游接口以及 PIM-SM 接口均可作为 IGMP 查询器运行。
 :::
 
-请务必为设备配置[管理访问](/docs/user-guides#management-access-configuration)。在使用 VLAN 过滤配置网桥时，这一步至关重要。在本示例中，将一个带有 IP 地址的 VLAN 99 接口添加到网桥。该 VLAN 将允许在带标签的 sfp-sfpplus1 端口上通过。以下是 Bridge1 的配置命令：
+请务必为设备配置[管理访问](/docs/7.24/user-guides#management-access-configuration)。在使用 VLAN 过滤配置网桥时，这一步至关重要。在本示例中，将一个带有 IP 地址的 VLAN 99 接口添加到网桥。该 VLAN 将允许在带标签的 sfp-sfpplus1 端口上通过。以下是 Bridge1 的配置命令：
 
 ```ros
 /interface/vlan
@@ -237,7 +233,7 @@ add address=192.168.99.1/24 interface=MGMT network=192.168.99.0
 add bridge=bridge1 tagged=bridge1,sfp-sfpplus1 vlan-ids=99
 ```
 
-Bridge2 的配置命令如下：
+Bridge2 的配置如下：
 
 ```ros
 /interface/vlan

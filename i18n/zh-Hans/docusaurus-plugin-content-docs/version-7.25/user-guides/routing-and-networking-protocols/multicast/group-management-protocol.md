@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/multicast/group-management-protocol
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "组管理协议"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 Group Management Protocol 允许任一接口成为组播流的接收者。它允许在不使用专用 IGMP 或 MLD 客户端的情况下测试组播路由与交换配置。该选项自 RouterOS v7.4 起可用，并支持 IGMP v1、v2、v3 和 MLD v1、v2 协议。
@@ -38,4 +38,4 @@ add address=192.168.10.10/24 interface=ether1 network=192.168.10.0
 add groups=229.1.1.1 interfaces=ether1
 ```
 
-现在可以检查组播网络，确认路由器或交换机是否已创建相应的组播转发表项，以及接口是否正在接收组播数据（请参阅接口统计信息，或使用 [Packet Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) 和 [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch)）。
+现在可以检查组播网络，确认路由器或交换机是否已创建相应的组播转发表项，以及接口是否正在接收组播数据（请参阅接口统计信息，或使用 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md) 和 [Torch](../../../diagnostics-monitoring-and-troubleshooting/torch.md)）。

@@ -6,10 +6,6 @@ tags:
   - 'firewall'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/firewall/layer7
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T07:12:47.148Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Layer7-protocol 是一种在 ICMP/TCP/UDP 流中搜索模式的方法。

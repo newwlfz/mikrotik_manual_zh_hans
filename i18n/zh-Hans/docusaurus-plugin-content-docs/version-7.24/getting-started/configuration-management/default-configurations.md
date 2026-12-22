@@ -7,11 +7,11 @@ tags:
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T07:12:59.075Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "默认配置"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 所有 MikroTik 设备都带有某种默认配置。根据板卡类型的不同，存在几种不同的配置：
@@ -27,7 +27,7 @@ sidebar_label: "默认配置"
 
 可以运行命令 `/system/default-configuration/print` 查看实际应用的默认配置命令。
 
-## CPE 路由器 {#cpe-router}
+## CPE 路由器
 
 在此类配置中，路由器被配置为无线客户端设备。WAN 接口为 **Wireless** 接口。WAN 端口已配置 DHCP Client，受 IP 防火墙保护，且 MAC 发现/连接已禁用。
 
@@ -81,11 +81,11 @@ WAN（网关）配置：
 [CPE_Router.txt](pathname:///assets/167706794_CPE_Router.txt)。
 :::
 
-## LTE CPE AP 路由器 {#lte-cpe-ap-router}
+## LTE CPE AP 路由器
 
 此配置类型适用于同时具有 LTE 和无线接口的路由器。LTE 接口被视为受防火墙保护的 WAN 端口，并已禁用 MAC 发现/连接。WAN 端口上的 IP 地址自动获取。无线接口配置为接入点，并与所有可用的以太网端口进行桥接。
 
-使用此配置类型的路由器列表：
+使用此类配置的路由器列表：
 
 - wAP LTE Kit
 - SXT LTE
@@ -166,7 +166,7 @@ WAN（网关）配置：
 [RouterMode.txt](pathname:///assets/167706790_RouterMode.txt)
 :::
 
-## PTP 网桥、W60G 网桥 {#ptp-bridge-w60g-bridge}
+## PTP 网桥、W60G 网桥
 
 带无线接口的桥接以太网。默认 IP 地址 192.168.88.1/24 设置在网桥接口上。有两种可选方案：CPE 和 AP。对于 CPE，无线接口设置为“station-bridge”模式；对于 AP，则使用“bridge”模式。W60G Bridge：此配置类型适用于具有 60 GHz 点对点链路的路由器。
 
@@ -301,8 +301,8 @@ WISP 网桥：
 
 ## CAP
 
-此类配置用于需要将设备作为由 [CAPsMAN](/docs/wireless/abgn/capsman) 控制的无线客户端设备使用的情况。
+此类配置用于需要将设备作为由 [CAPsMAN](../../wireless/abgn/capsman.md) 控制的无线客户端设备使用的情况。
 
 加载 CAP 默认配置时，ether1 被视为管理端口，并已配置 DHCP Client。其他所有以太网接口均桥接，wlan1 则设置为由 CAPsMAN 管理。
 
-要加载 CAP 配置，请参阅[复位按钮手册](/docs/getting-started/configuration-management/routeros-configuration-reset)。
+要加载 CAP 配置，请参阅[复位按钮手册](./routeros-configuration-reset.md)。

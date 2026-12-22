@@ -7,17 +7,17 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/traffic-generator
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "流量生成器"
-translated_at: "2026-12-16T04:34:40.398Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 Traffic Generator 是一种工具，可用于评估 DUT（被测设备）或 SUT（被测系统）的性能。
 
 该工具可以在指定端口上生成并发送 RAW 数据包。它还会收集延迟和抖动值、TX/RX 速率，统计丢失的数据包数量，并检测乱序（OOO）数据包。
 
-Traffic Generator 可像 [带宽测试](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test) 工具一样使用，还可生成数据包并将其路由回数据包生成器，以收集高级状态信息。
+Traffic Generator 可像 [带宽测试](./bandwidth-test.md) 工具一样使用，还可生成数据包并将其路由回数据包生成器，以收集高级状态信息。
 
 :::info
 在生成数据包的设备上，无法使用嗅探工具、Torch 或出接口上的防火墙捕获 traffic-generator 生成的数据包。
@@ -52,11 +52,11 @@ Traffic Generator 可像 [带宽测试](/docs/diagnostics-monitoring-and-trouble
 
 | 属性 | 说明 |
 | :-- | :-- |
-| **quick** () | 该命令可快速启动数据包生成器，并将统计输出打印到终端。该命令还接受多个参数，用于覆盖数据包模板和流设置中的配置。支持的参数包括 <strong>duration, entries-to-show, freeze-frame-interval, id, interface, mbps, measure-out-of-order, packet-count, packet-size, port, pps, stream, test-id, tx-template</strong><ul><li>tx-template - 用于生成流量的数据包模板（最多 16 个模板）</li><li>duration - 测试运行时间</li><li>entries-to-show - 在终端上打印的状态行数</li><li>freeze-frame-interval - 在终端上更新状态的频率</li></ul> 其余参数不是该命令专用的，说明见其他章节。<br/>运行 quick 命令时指定的参数会覆盖已配置的值。如果某个参数仅为一个头部指定，则其值将按需应用于所有其他头部。 |
-| **start** () | 该命令在后台启动流量生成器工具。它接受一个参数 **test-id**。 |
+| **quick** () | 该命令用于快速启动数据包生成器并将统计信息输出到终端。该命令还接受多个参数，用于覆盖 packet template 和 stream 设置中的配置。接受的参数包括 <strong>duration、entries-to-show、freeze-frame-interval、id、interface、mbps、measure-out-of-order、packet-count、packet-size、port、pps、stream、test-id、tx-template</strong><ul><li>tx-template - 用于生成流量的数据包模板（最多 16 个模板）</li><li>duration - 测试运行时长</li><li>entries-to-show - 向终端打印的状态行数</li><li>freeze-frame-interval - 向终端更新状态的频率</li></ul> 其余参数并非该命令专用，已在其他章节说明。 <br/>运行 quick 命令时指定的参数会覆盖已配置的值。如果某参数仅为一种报头指定，则该值会（在需要时）乘以所有其他报头。 |
+| **start** () | 该命令在后台启动流量生成器工具。它接受一个参数 **test-id** |
 | **stop** () | 该命令停止由 **start** 命令启动的流量生成器工具。 |
-| **inject** () | 向接口注入原始数据。 |
-| **inject-pcap** () | 直接从 PCAP 或 PCAPNG 文件注入原始数据。<br/><br/><strong>重要：</strong>从 RouterOS 7.20 起，<a href="/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer">嗅探工具</a>将捕获的数据包保存为 PCAPNG 格式。<br/> traffic-generator inject-pcap 功能从 RouterOS 7.21 起支持 PCAPNG 格式。<br/> |
+| **inject** () | 将原始数据注入接口。 |
+| **inject-pcap** () | 直接从 PCAP 或 PCAPNG 文件注入原始数据。 <br/><br/><strong>重要提示：</strong>从 RouterOS 7.20 开始，<a href="/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer">嗅探工具</a>以 PCAPNG 格式保存捕获的数据包。 <br/> 从 RouterOS 7.21 开始，traffic-generator 的 inject-pcap 功能支持 PCAPNG 格式。 <br/> |
 
 ## 数据包模板 {#packet-template}
 

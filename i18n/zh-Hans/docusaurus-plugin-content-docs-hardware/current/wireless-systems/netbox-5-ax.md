@@ -3,10 +3,6 @@ title: "NetBox 5 ax"
 slug: /netbox-5-ax
 source: https://manual.mikrotik.com/hardware/netbox-5-ax
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T12:19:30.957Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 ![NetBox 5 ax](/img/e1dfd2faec31c861.jpg)
@@ -142,7 +138,7 @@ RouterOS 允许按用户意愿配置每个 LED 的活动状态。可将 LED 配�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。

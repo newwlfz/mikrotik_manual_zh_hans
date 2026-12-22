@@ -8,10 +8,6 @@ tags:
 source: https://manual.mikrotik.com/docs/introduction
 captured_at: '2026-12-21T10:04:37.938Z'
 pagination_prev: null
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "简介"
 ---
 

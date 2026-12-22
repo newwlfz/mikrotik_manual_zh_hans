@@ -2,9 +2,9 @@
 title: "scan"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/pppoe-client/scan
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T03:53:23.001Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -16,11 +16,11 @@ translation_source: "llm"
 PPPoE 扫描器可扫描二层广播域中的所有活跃 PPPoE 服务器。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="interface" typ="iface_enum">Interface to scan for PPPoE servers on.</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum">用于扫描 PPPoE 服务器的接口。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="service" typ="string">Service name configured on the server.</ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr">MAC address of the detected server.</ArgTableRow>
-<ArgTableRow arg="ac-name" typ="string">Name of the Access Concentrator.</ArgTableRow>
+<ArgTableRow arg="service" typ="string">服务器上配置的服务名称。</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">检测到的服务器的 MAC 地址。</ArgTableRow>
+<ArgTableRow arg="ac-name" typ="string">接入集中器的名称。</ArgTableRow>
 </ArgTable>

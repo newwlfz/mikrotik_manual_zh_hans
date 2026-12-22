@@ -1,5 +1,5 @@
 ---
-title: "健康状态"
+title: "健康"
 description: "本页介绍 MikroTik RouterOS 的硬件健康监控功能，详细说明受支持设备上的温度、电压、风扇转速和 CPU 状态等指标。文中包含 CLI 示例、关于设备限制的警告，以及基于 PoE-out 负载或温度阈值的风扇控制参数。"
 tags:
   - 'system-health'
@@ -7,11 +7,11 @@ tags:
   - 'temperature'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/health
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T06:13:20.119Z"
+sidebar_label: "健康"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
-sidebar_label: "健康状态"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 支持监控的硬件会显示不同的硬件状态信息，例如温度、电压、电流、风扇转速等。

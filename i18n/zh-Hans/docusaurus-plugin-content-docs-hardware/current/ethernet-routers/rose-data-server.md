@@ -3,6 +3,9 @@ title: "ROSE 数据服务器"
 slug: /rose-data-server
 source: https://manual.mikrotik.com/hardware/rose-data-server
 captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "ROSE 数据服务器"
 ---
 

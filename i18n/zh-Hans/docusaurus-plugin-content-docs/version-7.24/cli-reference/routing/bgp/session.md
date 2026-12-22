@@ -2,9 +2,9 @@
 title: "session"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/bgp/session
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T01:53:18.099Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -30,18 +30,18 @@ translation_source: "llm"
  }"></ArgTableRow>
 <ArgTableRow arg="remote.id" typ="ipAddr"></ArgTableRow>
 <ArgTableRow arg="remote.refused-cap-opt" typ="bool"></ArgTableRow>
-<ArgTableRow arg="remote.capabilities" typ="ubit (mp, rr, orf, enhe, em, sec, ml, role, gr, as4, dyn, ms, ap, err, llgr, fqdn)">Remote peer's advertised/supported capabilities.</ArgTableRow>
-<ArgTableRow arg="remote.afi" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6, evpn)">Remote peer's advertised/supported address families.</ArgTableRow>
+<ArgTableRow arg="remote.capabilities" typ="ubit (mp, rr, orf, enhe, em, sec, ml, role, gr, as4, dyn, ms, ap, err, llgr, fqdn)">远程对端通告/支持的能力。</ArgTableRow>
+<ArgTableRow arg="remote.afi" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6, evpn)">远程对端通告/支持的地址族。</ArgTableRow>
 <ArgTableRow arg="remote.hold-time" typ="alt { special: enum (infinity) { infinity:0 }
 , number: time [3 .. 65535]
  }"></ArgTableRow>
-<ArgTableRow arg="remote.messages" typ="num">Number of BGP messages received from remote peer.</ArgTableRow>
-<ArgTableRow arg="remote.bytes" typ="num">Total number of bytes received from remote peer.</ArgTableRow>
+<ArgTableRow arg="remote.messages" typ="num">从远程对端接收的 BGP 消息数。</ArgTableRow>
+<ArgTableRow arg="remote.bytes" typ="num">从远程对端接收的总字节数。</ArgTableRow>
 <ArgTableRow arg="remote.gr-restart" typ="bool"></ArgTableRow>
 <ArgTableRow arg="remote.gr-time" typ="num"></ArgTableRow>
 <ArgTableRow arg="remote.gr-afi" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6)"></ArgTableRow>
 <ArgTableRow arg="remote.gr-afi-fwp" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6)"></ArgTableRow>
-<ArgTableRow arg="remote.eor" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6, evpn)">List of address families that received end-of-rib from remote peer.</ArgTableRow>
+<ArgTableRow arg="remote.eor" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6, evpn)">已从远端对等体收到 end-of-rib 的地址族列表。</ArgTableRow>
 <ArgTableRow arg="remote.role" typ="enum (provider | route-server | route-server-client | customer | peer)"></ArgTableRow>
 <ArgTableRow arg="local.role" typ="enum (ibgp | ibgp-rr | ebgp | ebgp-provider | ebgp-rs | ebgp-rs-client | ebgp-customer | ebgp-peer)"></ArgTableRow>
 <ArgTableRow arg="local.address" typ="address (flags=46iv:)"></ArgTableRow>
@@ -68,21 +68,21 @@ translation_source: "llm"
 <ArgTableRow arg="output.no-client-to-client-reflection" typ="bool"></ArgTableRow>
 <ArgTableRow arg="output.no-early-cut" typ="bool"></ArgTableRow>
 <ArgTableRow arg="output.keep-sent-attributes" typ="bool"></ArgTableRow>
-<ArgTableRow arg="output.last-notification" typ="string">Content of last sent notification message.</ArgTableRow>
+<ArgTableRow arg="output.last-notification" typ="string">最后发送的通知消息的内容。</ArgTableRow>
 <ArgTableRow arg="input.affinity" typ="enum (main | alone | remote-as | instance | afi | vrf)"></ArgTableRow>
-<ArgTableRow arg="input.procid" typ="num">Shows which routing process the session is tied to.</ArgTableRow>
+<ArgTableRow arg="input.procid" typ="num">显示该会话绑定到哪个路由进程。</ArgTableRow>
 <ArgTableRow arg="input.filter" typ="enum"></ArgTableRow>
 <ArgTableRow arg="input.allow-as" typ="num"></ArgTableRow>
 <ArgTableRow arg="input.as-override" typ="bool"></ArgTableRow>
 <ArgTableRow arg="input.ignore-as-path-len" typ="bool"></ArgTableRow>
 <ArgTableRow arg="input.limit-process-routes" typ="num"></ArgTableRow>
 <ArgTableRow arg="input.add-path" typ="ubit (ip, ipv6)"></ArgTableRow>
-<ArgTableRow arg="input.last-notification" typ="string">Content of last received notification message.</ArgTableRow>
+<ArgTableRow arg="input.last-notification" typ="string">最后接收的通知消息的内容。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum"></ArgTableRow>
-<ArgTableRow arg="ibgp" typ="switch">Indicates if the session is iBGP.</ArgTableRow>
-<ArgTableRow arg="ebgp" typ="switch">Indicates if the session is eBGP.</ArgTableRow>
-<ArgTableRow arg="limit-exceeded" typ="switch">Indicates if received prefix count exceeds configured prefix limit by `input.limit-process-routes-ipv4` and/or `input.limit-process-routes-ipv6`.</ArgTableRow>
-<ArgTableRow arg="stopped" typ="switch">Indicates whether session is administratively stopped.</ArgTableRow>
+<ArgTableRow arg="ibgp" typ="switch">指示会话是否为 iBGP。</ArgTableRow>
+<ArgTableRow arg="ebgp" typ="switch">指示会话是否为 eBGP。</ArgTableRow>
+<ArgTableRow arg="limit-exceeded" typ="switch">指示接收的前缀数量是否超过由 `input.limit-process-routes-ipv4` 和/或 `input.limit-process-routes-ipv6` 配置的前缀限制。</ArgTableRow>
+<ArgTableRow arg="stopped" typ="switch">指示会话是否处于管理性停止状态。</ArgTableRow>
 <ArgTableRow arg="routing-table" typ="enum"></ArgTableRow>
 <ArgTableRow arg="nexthop-choice" typ="enum (default | force-self | propagate)"></ArgTableRow>
 <ArgTableRow arg="cisco-vpls-nlri-len-fmt" typ="enum (auto-bits | auto-bytes | bits | bytes)"></ArgTableRow>
@@ -92,7 +92,7 @@ translation_source: "llm"
  }"></ArgTableRow>
 <ArgTableRow arg="keepalive-time" typ="time"></ArgTableRow>
 <ArgTableRow arg="use-bfd" typ="bool"></ArgTableRow>
-<ArgTableRow arg="uptime" typ="time">Uptime of established session.</ArgTableRow>
+<ArgTableRow arg="uptime" typ="time">已建立会话的运行时间。</ArgTableRow>
 <ArgTableRow arg="last-started" typ="date"></ArgTableRow>
 <ArgTableRow arg="last-stopped" typ="date"></ArgTableRow>
 <ArgTableRow arg="save-to" typ="string"></ArgTableRow>

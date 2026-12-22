@@ -7,18 +7,18 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/user-guides/port-knocking
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:00:35.220Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 sidebar_label: "端口敲门"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 每个公网 IP 地址都会被机器人和 Shodan 等服务持续扫描，任何人都可以利用扫描结果针对开放端口尝试暴力破解攻击或已知漏洞利用。端口敲击则保持端口关闭：路由器仅监视对一组秘密端口序列的连接尝试。按正确顺序敲击正确端口的客户端会被加入 `secured` 地址列表，防火墙会接受其连接。
 
 典型用例是管理远程站点的路由器，其管理地址不断变化，固定的允许源地址列表无法使用。
 
-端口敲击是一层额外防护，不能替代真正的身份验证。敲击均为明文数据包，任何能够观察您与路由器之间流量的人员都可以重放这些数据包。如条件允许，应通过 VPN 访问管理服务，例如 [WireGuard](/docs/virtual-private-networks/wireguard)；其他措施请参阅 [保护路由器安全](/docs/getting-started/securing-your-router)。
+端口敲击是一层额外防护，不能替代真正的身份验证。敲击均为明文数据包，任何能够观察您与路由器之间流量的人员都可以重放这些数据包。如条件允许，应通过 VPN 访问管理服务，例如 [WireGuard](../../virtual-private-networks/wireguard.md)；其他措施请参阅 [保护路由器安全](../../getting-started/securing-your-router.md)。
 
 ## 通过敲击序列开放访问 {#open-access-with-a-knock-sequence}
 
@@ -94,7 +94,7 @@ add chain=input action=add-src-to-address-list \
 - 第二条规则使端口扫描变慢直至失去意义，同时不会长时间锁定实际用户：对所列端口之一发起连接尝试，会将源地址列入黑名单 1 分钟。该列表可包含除敲门端口以外的所有端口。该规则跳过 `secured` 列表中的地址，因此敲门成功后即可使用这些端口。
 
 :::warning
-可能封锁自身地址。启用这些规则后，在敲门前连接 SSH 或 WinBox 会将自身地址列入黑名单 1 分钟，且在此期间敲门请求将被丢弃。被封锁的客户端会在一段时间内持续重试连接，每次重试都可能延长该条目有效期：被封锁后等待 1 分钟，再重新敲门。仅在有其他方式访问路由器时，或在 [安全模式](/docs/getting-started/configuration-management#safe-mode) 中启用这些规则。
+可能封锁自身地址。启用这些规则后，在敲门前连接 SSH 或 WinBox 会将自身地址列入黑名单 1 分钟，且在此期间敲门请求将被丢弃。被封锁的客户端会在一段时间内持续重试连接，每次重试都可能延长该条目有效期：被封锁后等待 1 分钟，再重新敲门。仅在有其他方式访问路由器时，或在 [安全模式](../../getting-started/configuration-management.md#safe-mode) 中启用这些规则。
 :::
 
 准备就绪后，启用这些规则：
@@ -150,7 +150,7 @@ Layer 7 规则非常消耗资源。除非明确了解其影响，否则不要使
 
 ## 相关主题 {#related-topics}
 
-- [SSH 暴力破解防护](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention) 限制来自同一地址的重复 SSH 连接，并使用同一 `secured` 列表豁免已正确完成端口敲门的客户端。
-- [DDoS 防护](/docs/firewall-and-quality-of-service/user-guides/ddos-protection) 检测针对路由器后主机的新建连接泛洪。
+- [SSH 暴力破解防护](./bruteforce-prevention.md) 限制来自同一地址的重复 SSH 连接，并使用同一 `secured` 列表豁免已正确完成端口敲门的客户端。
+- [DDoS 防护](./ddos-protection.md) 检测针对路由器后主机的新建连接泛洪。
 
-有关所有规则属性，请参阅 CLI 参考中的 [`/ip/firewall/filter`](/docs/cli-reference/ip/firewall/filter)、[`/ip/firewall/address-list`](/docs/cli-reference/ip/firewall/address-list) 和 [`/ip/firewall/layer7-protocol`](/docs/cli-reference/ip/firewall/layer7-protocol)。
+有关所有规则属性，请参阅 CLI 参考中的 [`/ip/firewall/filter`](../../cli-reference/ip/firewall/filter.md)、[`/ip/firewall/address-list`](../../cli-reference/ip/firewall/address-list.md) 和 [`/ip/firewall/layer7-protocol`](../../cli-reference/ip/firewall/layer7-protocol.md)。

@@ -7,11 +7,11 @@ tags:
   - 'radvd'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals/ipv6-neighbor-discovery
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T10:10:09.430Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "IPv6 邻居发现"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 RouterOS 支持 IPv6 邻居发现，并支持使用 Router Advertisement Daemon（RADVD）进行无状态地址自动配置。
@@ -52,7 +52,7 @@ RouterOS 使用 RADVD 定期向同一链路上的所有节点通告该链路的�
 - 默认路由器的链路本地地址。
 - 其他可选参数包括：链路 MTU、默认跳数限制和路由器生存时间。
 
-主机使用该通告配置全局 IPv6 地址和默认路由器。全局 IPv6 地址由通告的[子网前缀](/docs/getting-started/networking-fundamentals/ipv6-addresses)和 EUI-64 [接口标识符](/docs/getting-started/networking-fundamentals/ipv6-addresses#interface-identifier)生成。
+主机使用该通告配置全局 IPv6 地址和默认路由器。全局 IPv6 地址由通告的[子网前缀](./ipv6-addresses.md)和 EUI-64 [接口标识符](./ipv6-addresses.md#interface-identifier)生成。
 
 可通过发送 ICMPv6 路由器请求数据包来请求通告。在 Linux 上，**rtsol** 工具会发送路由器请求。移动节点应定期发送路由器请求。
 
@@ -134,7 +134,7 @@ valid_lft forever preferred_lft forever
 
 该主机已从路由器收到 *2001:db8::/64* 前缀，并使用该前缀配置了地址。
 
-也可以使用 RADVD 分发 [DNS](/docs/network-management/dns) 服务器信息：
+也可以使用 RADVD 分发 [DNS](../../network-management/dns.md) 服务器信息：
 
 ```ros
 [admin@MikroTik] > /ipv6/nd/set [find where interface=all] dns=2001:db8::2 advertise-dns=yes

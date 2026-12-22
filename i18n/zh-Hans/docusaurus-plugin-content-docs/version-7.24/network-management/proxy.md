@@ -7,11 +7,11 @@ tags:
   - 'caching'
 source: https://manual.mikrotik.com/docs/7.24/network-management/proxy
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T04:43:22.074Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "代理"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本节介绍代理功能。可用于配置反向代理行为以及相关的 RouterOS 代理服务。
@@ -281,9 +281,9 @@ Flags: X - disabled, I - invalid, D - dynamic
 
 只读属性：
 
-| 属性 | 说明 |
+| 属性 | 描述 |
 | :-- | :-- |
-| **hits** (*integer*) | 此规则匹配的请求数 |
+| **hits** (*integer*) | 被此规则匹配的请求数量 |
 
 通配符属性（dst-host 和 dst-path）匹配完整字符串（即，如果设置为“example”，则不会匹配“[example.com](http://example.com)”）。可用通配符为“\*”（匹配任意数量的任意字符）和“?”（匹配任意单个字符）。此处也接受正则表达式，但如果该属性应按正则表达式处理，则应以冒号（“:”）开头。
 
@@ -318,7 +318,7 @@ Flags: X - disabled, I - invalid, D - dynamic
 
 | 属性 | 描述 |
 | :-- | :-- |
-| **hits** (*integer*) | 此规则匹配的请求数 |
+| **hits** (*integer*) | 被此规则匹配的请求数量 |
 
 #### 缓存管理 {#cache-management}
 

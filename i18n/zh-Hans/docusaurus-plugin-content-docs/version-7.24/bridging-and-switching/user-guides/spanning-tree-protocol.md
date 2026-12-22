@@ -7,10 +7,6 @@ tags:
   - 'rstp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/spanning-tree-protocol
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:30:57.057Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ---
@@ -471,7 +467,7 @@ add bridge=bridge interface=ether2
 add bridge=bridge tagged=ether1,ether2,ether3,ether4 vlan-ids=10,20,30,40
 ```
 
-在 **R1\_2**、**R2\_2**、**R3\_2** 上使用以下命令：
+- 在 **R1\_2**、**R2\_2**、**R3\_2** 上使用以下命令：
 
 ```ros
 /interface/bridge/vlan
@@ -572,7 +568,7 @@ set bridge protocol-mode=mstp vlan-filtering=yes
 set bridge priority=0x1000
 ```
 
-- 在 **R1\_2** 上使用以下命令：
+- 在 **R1\_2** 上执行以下命令：
 
 ```ros
 /interface/bridge

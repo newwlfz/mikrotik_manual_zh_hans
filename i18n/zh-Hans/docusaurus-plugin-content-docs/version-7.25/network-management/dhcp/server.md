@@ -5,15 +5,11 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.25/network-management/dhcp/server
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 **Sub-menu:** `/ip/dhcp-server`
 
-DHCP Server 会向路由器所服务网络中的客户端分配 IPv4 地址和网络设置。它从 IP 地址池中分配地址，并发送匹配的 DHCP 网络的设置：网关、DNS 服务器、域名、NTP 和 WINS 服务器以及其他选项。它还可以分发绑定到特定客户端的静态租约，并从 RADIUS 服务器获取租约。有关 DHCP 交互、租约和续租的工作方式，请参阅 [DHCP 概念](/docs/network-management)。
+DHCP Server 会向路由器所服务网络中的客户端分配 IPv4 地址和网络设置。它从 IP 地址池中分配地址，并发送匹配的 DHCP 网络的设置：网关、DNS 服务器、域名、NTP 和 WINS 服务器以及其他选项。它还可以分发绑定到特定客户端的静态租约，并从 RADIUS 服务器获取租约。有关 DHCP 交互、租约和续租的工作方式，请参阅 [DHCP 概念](../../network-management.md)。
 
 DHCP Server 需要：
 
@@ -94,7 +90,7 @@ DHCP Server 现已在 ether3 上启用。
 
 ## 属性 {#properties}
 
-DHCP server 的所有属性均在 [`/ip/dhcp-server`](/docs/cli-reference/ip/dhcp-server) CLI 参考中说明。以下行为需要进一步说明。
+DHCP server 的所有属性均在 [`/ip/dhcp-server`](../../cli-reference/ip/dhcp-server.md) CLI 参考中说明。以下行为需要进一步说明。
 
 ### 未知地址的请求 {#requests-for-unknown-addresses}
 
@@ -104,7 +100,7 @@ DHCP server 的所有属性均在 [`/ip/dhcp-server`](/docs/cli-reference/ip/dhc
 
 ### 位于 DHCP Relay 之后的客户端 {#clients-behind-a-dhcp-relay}
 
-只有当服务器的 `relay` 属性已设置时，服务器才会应答中继的请求：将其设为 DHCP Relay 的地址（即 Relay 的 `local-address`），或设为 `255.255.255.255` 以适用于任意 Relay。这样，同一接口上便可运行多个服务器，每个 Relay 对应一个。完整示例请参阅 [DHCP Relay](/docs/network-management/dhcp/relay)。
+只有当服务器的 `relay` 属性已设置时，服务器才会应答中继的请求：将其设为 DHCP Relay 的地址（即 Relay 的 `local-address`），或设为 `255.255.255.255` 以适用于任意 Relay。这样，同一接口上便可运行多个服务器，每个 Relay 对应一个。完整示例请参阅 [DHCP Relay](./relay.md)。
 
 ### 客户端的 DNS 条目 {#dns-entries-for-clients}
 
@@ -112,15 +108,15 @@ DHCP server 的所有属性均在 [`/ip/dhcp-server`](/docs/cli-reference/ip/dhc
 
 ## Network
 
-**Sub-menu:** `/ip/dhcp-server/network`
+**子菜单：** `/ip/dhcp-server/network`
 
-网络条目包含发送给地址位于该网络中的客户端的设置：网关、DNS 和 NTP 服务器、域名、选项以及网络启动设置。未设置 `dns-server` 或 `ntp-server` 时，服务器会发送路由器自身使用的 DNS 或 NTP 服务器；设置 `dns-none` 或 `ntp-none` 可禁止发送。所有属性的说明见 [`/ip/dhcp-server/network`](/docs/cli-reference/ip/dhcp-server/network) CLI 参考。
+网络条目包含发送给地址位于该网络中的客户端的设置：网关、DNS 和 NTP 服务器、域名、选项以及网络启动设置。未设置 `dns-server` 或 `ntp-server` 时，服务器会发送路由器自身使用的 DNS 或 NTP 服务器；设置 `dns-none` 或 `ntp-none` 可禁止发送。所有属性的说明见 [`/ip/dhcp-server/network`](../../cli-reference/ip/dhcp-server/network.md) CLI 参考。
 
 ## Leases
 
-**Sub-menu:** `/ip/dhcp-server/lease`
+**子菜单：** `/ip/dhcp-server/lease`
 
-租约菜单以动态条目形式显示服务器已分配的租约，以及为客户端分配固定地址、特定地址池中的地址或客户端自身设置而添加的静态租约。所有租约属性、状态值和命令的说明见 [`/ip/dhcp-server/lease`](/docs/cli-reference/ip/dhcp-server/lease) CLI 参考。
+租约菜单以动态条目形式显示服务器已分配的租约，以及为客户端分配固定地址、特定地址池中的地址或客户端自身设置而添加的静态租约。所有租约属性、状态值和命令的说明见 [`/ip/dhcp-server/lease`](../../cli-reference/ip/dhcp-server/lease.md) CLI 参考。
 
 客户端请求地址时，服务器按以下方式选择一个地址：
 
@@ -131,7 +127,7 @@ DHCP server 的所有属性均在 [`/ip/dhcp-server`](/docs/cli-reference/ip/dhc
 
 ### 租约存储 {#lease-storage}
 
-服务器会定期将租约保存到磁盘，默认每 5 分钟一次，以减少对闪存的写入。该间隔和 RADIUS 计费设置可在 `/ip/dhcp-server/config` 中配置，请参阅 [`/ip/dhcp-server/config`](/docs/cli-reference/ip/dhcp-server/config) CLI 参考。
+服务器会定期将租约保存到磁盘，默认每 5 分钟一次，以减少对闪存的写入。该间隔和 RADIUS 计费设置可在 `/ip/dhcp-server/config` 中配置，请参阅 [`/ip/dhcp-server/config`](../../cli-reference/ip/dhcp-server/config.md) CLI 参考。
 
 ### 速率限制 {#rate-limiting}
 
@@ -244,13 +240,13 @@ DHCP 警报用于发现接口上的恶意 DHCP 服务器。它会监视接口上
 不要在同一接口上同时充当 DHCP 客户端的路由器上使用 DHCP 警报：警报发送的 DHCPDISCOVER 消息会干扰 DHCP 客户端。请在 DHCP 服务器上，或在具有静态 IP 地址的路由器上使用该警报。
 :::
 
-**Sub-menu:** `/ip/dhcp-server/alert`
+**子菜单：** `/ip/dhcp-server/alert`
 
-新建的警报默认处于禁用状态；添加后请将其启用。所有警报属性的说明请参阅 [`/ip/dhcp-server/alert`](/docs/cli-reference/ip/dhcp-server/alert) CLI 参考。
+新建的警报默认处于禁用状态；添加后请将其启用。所有警报属性的说明请参阅 [`/ip/dhcp-server/alert`](../../cli-reference/ip/dhcp-server/alert.md) CLI 参考。
 
 ## DHCP 选项 {#dhcp-options}
 
-**Sub-menu:** `/ip/dhcp-server/option`
+**子菜单：** `/ip/dhcp-server/option`
 
 您可以为 DHCP 服务器定义要发送的附加选项。当同一选项在多个层级上设置时，以这些层级中最先的为准：
 
@@ -265,11 +261,11 @@ DHCP 警报用于发现接口上的恶意 DHCP 服务器。它会监视接口上
 /ip/dhcp-server/option/set [find name=auto-proxy-config] force=yes
 ```
 
-所有选项属性（包括选项值的书写方式以及可包含的变量）均在 [`/ip/dhcp-server/option`](/docs/cli-reference/ip/dhcp-server/option) CLI 参考中说明。
+所有选项属性（包括选项值的书写方式以及可包含的变量）均在 [`/ip/dhcp-server/option`](../../cli-reference/ip/dhcp-server/option.md) CLI 参考中说明。
 
 ### DHCP 选项集 {#dhcp-option-sets}
 
-**Sub-menu:** `/ip/dhcp-server/option/sets`
+**子菜单：** `/ip/dhcp-server/option/sets`
 
 该菜单允许将多个选项组合为选项集，之后可用选项集覆盖默认的 DHCP Server 选项集。
 
@@ -331,7 +327,7 @@ add name=classless code=121 value="0x18A00000\$(NETWORK_GATEWAY)0x00\$(NETWORK_G
 即使匹配器命中了具有静态租约的客户端，这些客户端仍会保留其静态地址。
 :::
 
-所有 matcher 属性均记录于 [`/ip/dhcp-server/matcher`](/docs/cli-reference/ip/dhcp-server/matcher) CLI 参考文档中。
+所有 matcher 属性均记录于 [`/ip/dhcp-server/matcher`](../../cli-reference/ip/dhcp-server/matcher.md) CLI 参考文档中。
 
 ### Option matcher 示例 {#option-matcher-examples}
 

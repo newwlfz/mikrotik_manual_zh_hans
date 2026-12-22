@@ -9,10 +9,6 @@ tags:
   - 'mac-learning'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/layer2-misconfiguration
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "第 2 层配置错误"
 ---
 
@@ -53,7 +49,7 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
 
 ### 症状 {#symptoms}
 
-此错误配置的可能症状：
+此错误配置可能出现的症状：
 
 - 网桥端口缺少 “H” 标志。
 - 吞吐量低。
@@ -96,7 +92,7 @@ add bridge=bridge1 hw=yes interface=ether2 learn=yes
 
 ### 症状 {#symptoms-1}
 
-此错误配置的可能症状：
+此错误配置可能出现的症状：
 
 - Sniffer 或 Torch 工具无法看到数据包。
 - 过滤规则不生效。
@@ -247,7 +243,7 @@ Columns: MAC-ADDRESS, ON-INTERFACE, BRIDGE
 
 ### 症状 {#symptoms-4}
 
-该错误配置可能出现的症状：
+此错误配置可能出现的症状：
 
 - 端口被 RSTP 阻塞。
 - 网络中出现环路。
@@ -272,7 +268,7 @@ add bridge=bridge1 tagged=ether1,ether2 untagged=ether3 vlan-ids=99
 ```
 
 :::danger
-启用 `vlan-filtering` 会过滤发往 CPU 的流量。在启用 VLAN 过滤之前，请先配置[管理访问](../../bridging-and-switching.md#management-access-configuration)。
+启用 `vlan-filtering` 会过滤发往 CPU 的流量。启用 VLAN 过滤前，请先设置[管理访问](../../bridging-and-switching.md#management-access-configuration)。
 :::
 
 ## 在带物理接口的网桥中使用 VLAN {#vlan-in-a-bridge-with-a-physical-interface}
@@ -297,7 +293,7 @@ add interface=VLAN99 bridge=bridge1
 
 ### 症状 {#symptoms-5}
 
-此错误配置的可能症状：
+此错误配置可能出现的症状：
 
 - 端口被 RSTP 阻塞。
 - 网络中出现环路。
@@ -320,7 +316,7 @@ add bridge=bridge1 tagged=ether1 untagged=ether2 vlan-ids=99
 ```
 
 :::danger
-启用 `vlan-filtering` 会过滤发往 CPU 的流量。在启用 VLAN 过滤之前，请先设置[管理访问](../../bridging-and-switching.md#management-access-configuration)。
+启用 `vlan-filtering` 会过滤发往 CPU 的流量。启用 VLAN 过滤前，请先设置[管理访问](../../bridging-and-switching.md#management-access-configuration)。
 :::
 
 ## 物理接口上的桥接 VLAN {#bridged-vlan-on-physical-interfaces}
@@ -399,7 +395,7 @@ add name=vlan20 interface=bridge vlan-id=20
 ```
 
 :::danger
-启用 `vlan-filtering` 会过滤发往 CPU 的流量。启用 VLAN 过滤前，请先配置[管理访问](../../bridging-and-switching.md#management-access-configuration)。
+启用 `vlan-filtering` 会过滤发往 CPU 的流量。启用 VLAN 过滤前，请先设置[管理访问](../../bridging-and-switching.md#management-access-configuration)。
 :::
 
 ## 桥接 VLAN {#bridged-vlan}
@@ -425,7 +421,7 @@ add bridge=bridge1 interface=ether2_v10
 
 ### 症状 {#symptoms-7}
 
-此错误配置的可能症状：
+此错误配置可能出现的症状：
 
 - 端口被 (R)STP 阻塞。
 - 端口震荡。
@@ -482,7 +478,7 @@ add bridge=bridge1 tagged=ether1 untagged=ether4 vlan-ids=40
 
 ### 症状 {#symptoms-8}
 
-此错误配置的可能症状：
+此错误配置可能出现的症状：
 
 - 网桥端口缺少 “H” 标志。
 - 吞吐量低。
@@ -713,7 +709,7 @@ add interface=ether2 bridge=bridge1
 
 ### 症状 {#symptoms-12}
 
-此错误配置的可能症状：
+此错误配置可能出现的症状：
 
 - 网页无法加载，但 Ping 正常。
 - 隧道丢弃流量。
@@ -812,7 +808,7 @@ add address=192.168.1.X/24 interface=bridge1
 
 ### 症状 {#symptoms-14}
 
-此错误配置的可能症状：
+此错误配置可能出现的症状：
 
 - 连接受限。
 - 链路不稳定（使用 balance-rr 时）。
@@ -866,7 +862,7 @@ LACP（802.3ad）不适用于设备间的绑定从属接口并非直连的场景
 
 ### 症状 {#symptoms-15}
 
-此错误配置的可能症状：
+此错误配置可能出现的症状：
 
 - 吞吐量低。
 - CPU 占用率高。

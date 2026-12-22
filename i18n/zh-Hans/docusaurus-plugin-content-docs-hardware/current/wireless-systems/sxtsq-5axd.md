@@ -3,9 +3,6 @@ title: "SXTsq-5axD"
 slug: /sxtsq-5axd
 source: https://manual.mikrotik.com/hardware/sxtsq-5axd
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 ![SXTsq-5axD](/img/001bb30d34312e04.jpg)
@@ -14,7 +11,7 @@ translation_model: "deepseek-v4.1-flash"
 
 紧凑型户外 Wi-Fi 6 CPE，配备强劲的 16 dBi 天线、AP 模式和多种安装方式，非常适合桅杆、立杆或屋顶部署。
 
-## 安全警告 {#safety-warnings}
+## 安全警告
 
 - 在对任何设备进行操作之前，请了解与电路相关的危险，并熟悉防止事故的标准做法。
 - 本产品的最终处置应遵循所有国家法律法规。
@@ -29,7 +26,7 @@ translation_model: "deepseek-v4.1-flash"
 
 **射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和操作位置与您的身体、职业用户或公众的距离不得小于 20 厘米。
 
-## 快速入门 {#quickstart}
+## 快速入门 {#safety-warnings}
 
 - 打开以太网门。
 - 使用以太网线将设备连接到随附的 PoE 供电器上的数据+供电端；
@@ -44,7 +41,7 @@ translation_model: "deepseek-v4.1-flash"
 - 在左侧字段中设置无线网络密码；
 - 在底部字段中设置路由器密码。
 
-## MikroTik 移动应用 {#mikrotik-mobile-app}
+## MikroTik 移动应用 {#quickstart}
 
 使用 MikroTik 智能手机应用可在现场配置路由器，或为您的 MikroTik 家庭接入点应用最基本的初始设置。
 
@@ -57,12 +54,12 @@ translation_model: "deepseek-v4.1-flash"
 - 选择 Quick setup，应用程序将通过几个简单步骤引导你完成所有基本配置设置。
 - 可使用高级菜单全面配置所有必要设置。
 
-## 配置 {#configuration}
+## 配置 {#mikrotik-mobile-app}
 
 设备预配置为无线客户端（CPE），只需选择要连接的 AP 并更改设备默认密码。可在默认加载的“Quick Set”选项卡中完成此操作。如果无法使用 IP 连接，可使用 WinBox 通过设备的 MAC 地址进行连接。
 如需从网络启动设备，例如使用 MikroTik Netinstall，请在启动设备时按住 RESET 按钮，直到 LED 灯熄灭，随后设备将开始查找 Netinstall 服务器。
 有关使用 RouterOS 和连接此设备的更多信息，请参阅文档：https://mt.lv/help
-## 安装 {#powering}
+## 安装 {#configuration}
 
 本设备的 IP 防护等级为 IP55。在室外安装时，请确保所有电缆开口朝向下方。建议使用 POE 注入器并正确接地。使用和安装本设备时，请注意最大允许暴露量（MPE）安全距离：辐射体与身体之间至少保持 20 cm。
 
@@ -84,22 +81,22 @@ translation_model: "deepseek-v4.1-flash"
 
  专为 SQ 系列设计，支持在杆上进行垂直和水平调节。
 
-## 供电 {#extension-slots-and-ports}
+## 供电 {#powering}
 
 SXTsq-5axD 可通过无源 PoE 注入器接受 12-28 V DC ⎓ 供电（随附一个电源和一个 PoE 注入器），最大负载功耗最高 6 W。
 
-### 连接 PoE 适配器
+### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
 - 将设备的以太网线连接到 PoE 适配器的 PoE+DATA 端口。
 - 将本地网络 (LAN) 的以太网线连接到 PoE 适配器。
 - 将电源线连接到适配器，然后将电源线插入电源插座。
 
-## 扩展槽和端口 {#reset-button}
+## 扩展槽和端口 {#extension-slots-and-ports}
 
 - 1 个 10/100/1000 Mbit 以太网口，支持自动纠正交叉/直连网线（Auto MDI/X），因此可以使用直连网线或交叉网线连接到其他网络设备。
 - 1 个集成无线模块，工作于 5 GHz，支持 802.11a/n/ac/ax 协议，天线增益为 16 dBi。
 
-## Reset 按钮 {#grounding}
+## Reset 按钮 {#reset-button}
 
 reset 按钮有三种功能：
 
@@ -108,11 +105,11 @@ reset 按钮有三种功能：
 - 或者在启动期间按住此按钮，直到 LED 灯开始闪烁，继续按住按钮直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（约 15-20 秒）。
 无论使用上述哪种方式，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 引导程序。这对 RouterBOOT 调试和恢复非常有用。
 
-## 接地 {#accessories}
+## 接地 {#grounding}
 
 设备带有接地连接（标记为 ⏚），应将其连接到设备所在塔架或建筑物的接地装置。这样做可大幅降低静电放电和雷击造成损坏的风险。
 
-## 配件 {#operating-system-support}
+## 配件 {#accessories}
 
 包装包含随设备附带的以下配件：
 
@@ -120,6 +117,6 @@ reset 按钮有三种功能：
 - 带屏蔽连接器的 PoE 注入器/千兆 PoE 注入器。
 - SUS304 软管卡箍（十字槽型；夹紧直径范围 30-70 mm）。
 
-## 操作系统支持
+## 操作系统支持 {#operating-system-support}
 
 该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。

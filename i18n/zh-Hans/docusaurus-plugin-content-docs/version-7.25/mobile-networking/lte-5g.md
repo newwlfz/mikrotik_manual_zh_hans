@@ -7,10 +7,6 @@ tags:
   - 'apn'
 source: https://manual.mikrotik.com/docs/7.25/mobile-networking/lte-5g
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T07:43:09.459Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 ```ros
@@ -28,7 +24,7 @@ Optional lte-mipsbe.npk package is only required for SXT 3-7 built-in modem.
 
 ### LTE 客户端 {#lte-client}
 
-**Sub-menu:** `/interface/lte`
+**子菜单：** `/interface/lte`
 
 #### 属性 {#properties}
 
@@ -45,48 +41,48 @@ Optional lte-mipsbe.npk package is only required for SXT 3-7 built-in modem.
 | **name** (*string*；默认：**""**) | 接口的描述性名称。 |
 | **network-mode** (*3g \| gsm \| lte \| 5g*) | 选择/强制 LTE 接口运行所用的 RAT 模式。要使 5G NSA 正常工作，必须同时选择 lte 和 5g 网络模式！仅选择 5g 时只能连接到 5G SA。 |
 | **operator** (*integer*；默认：**""**) | 用于将设备锁定到特定运营商。锁定使用完整的 PLMN 号码，由 MCC+MNC 组成。[PLMN codes](https://en.wikipedia.org/wiki/Public_land_mobile_network) |
-| **pin** (*integer*；默认：**""**) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | SIM 卡的 PIN 码。 |
+| **pin** (*integer*；默认：**""**) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | SIM 卡的 PIN 码。 |
 | **sms-protocol** (*at \| auto \| mbim*) | 短信功能。**mbim**：使用 MBIM 驱动。**at**：使用 AT 命令。**auto**：根据调制解调器选择合适的选项。 |
 
 #### APN 配置文件 {#apn-profiles}
 
 所有与网络相关的设置均在配置文件下
 
-**Sub-menu:** `/interface/lte/apn`
+**子菜单：** `/interface/lte/apn`
 
-| 属性 | 描述 |
+| 属性 | 说明 |
 | :-- | :-- |
-| **add-default-route** (*yes \| no*) | 是否添加默认路由，以通过 LTE 接口转发所有流量。 |
-| **apn** (*string*) | 服务提供商的接入点名称 |
-| **authentication** (*pap \| chap \| none*; Default: **none**) | 允许用于认证的协议 |
-| **default-route-distance** (*integer*; Default: **2**) | 设置应用于自动创建的默认路由的距离值（如果同时选择了 add-default-route）。LTE 路由默认距离为 2，以优先使用有线路由而非 LTE |
-| **ip-type** (*auto \| ipv4 \| ipv4-ipv6 \| ipv6*; Default:auto ) | 请求的 PDN 类型 |
-| **ipv6-interface** (; Default: ) | 用于通告 IPv6 前缀的接口 |
-| **name** (*string*; Default: ) | APN 配置文件名称 |
-| **number** (*integer*; Default: ) | APN 配置文件编号 |
-| **passthrough-interface** (; Default: ) | 用于透传 IP 配置的接口（激活透传） |
-| **passthrough-mac** (*MAC*; Default: **auto**) | 如果设置为 auto，则从第一个数据包中学习 MAC |
-| **passthrough-subnet-selection** (*auto / p2p*; Default: **auto**) | “auto”选择用于透传接口的尽可能小的子网。“p2p”将透传接口子网设置为 /32，并从 10.177.0.0/16 范围中选择网关地址。在 apn 配置更改之前，网关地址保持不变。 |
-| **password** (*string*; Default: ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 如果任一认证协议处于活动状态，则使用该密码 |
-| **use-network-apn** (*yes \| no*; Default: **yes**) | 该参数从 RouterOS v7 开始可用，且仅用于 MBIM 调制解调器。如果设置为 yes，则使用网络提供的 APN。 |
-| **use-peer-dns** (*yes \| no*; Default: **yes**) | 如果设置为 yes，则使用从 LTE 接口接收的 DNS |
-| **user** (*string*) | 如果任一认证协议处于活动状态，则使用该用户名 |
+| **add-default-route**（*yes \| no*） | 是否添加默认路由，以通过 LTE 接口转发所有流量。 |
+| **apn**（*string*） | 服务提供商的接入点名称 |
+| **authentication**（*pap \| chap \| none*；默认：**none**） | 允许用于认证的协议 |
+| **default-route-distance**（*integer*；默认：**2**） | 设置应用于自动创建的默认路由的距离值（如果同时选择了 add-default-route）。默认情况下，LTE 路由的距离为 2，以便优先使用有线路由而非 LTE |
+| **ip-type**（*auto \| ipv4 \| ipv4-ipv6 \| ipv6*；默认：auto） | 请求的 PDN 类型 |
+| **ipv6-interface**（；默认：） | 用于通告 IPv6 前缀的接口 |
+| **name**（*string*；默认：） | APN 配置文件名称 |
+| **number**（*integer*；默认：） | APN 配置文件编号 |
+| **passthrough-interface**（；默认：） | 用于透传 IP 配置的接口（激活透传） |
+| **passthrough-mac**（*MAC*；默认：**auto**） | 如果设置为 auto，则从第一个数据包中学习 MAC 地址 |
+| **passthrough-subnet-selection**（*auto / p2p*；默认：**auto**） | “auto”会选择可用于透传接口的最小子网。“p2p”会将透传接口的子网设置为 /32，并从 10.177.0.0/16 范围中选择网关地址。网关地址保持不变，直到 apn 配置发生更改。 |
+| **password**（*string*；默认：） *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 任一认证协议处于活动状态时使用的密码 |
+| **use-network-apn**（*yes \| no*；默认：**yes**） | 该参数从 RouterOS v7 开始可用，且仅用于 MBIM 调制解调器。如果设置为 yes，则使用网络提供的 APN。 |
+| **use-peer-dns**（*yes \| no*；默认：**yes**） | 如果设置为 yes，则使用从 LTE 接口接收的 DNS |
+| **user**（*string*） | 任一认证协议处于活动状态时使用的用户名 |
 
 #### LTE 设置 {#lte-settings}
 
 LTE 及路由器特定的 LTE 设置。该菜单从 RouterOS v7 开始可用。
 
-**Sub-menu:** `/interface/lte/settings`
+**子菜单：** `/interface/lte/settings`
 
 | 属性 | 说明 |
 | :-- | :-- |
-| **mode** (*auto \| mbim \| serial* / *user*; *默认：**auto***) | 工作模式设置。 <br/><ul><li>auto - 自动选择工作模式。</li><li>serial - 仅提供串口</li><li>mbim - 如有可能，将调制解调器切换到 MBIM 模式</li><li>user - 操作系统不会尝试自动切换调制解调器模式。（自 RouterOS 7.16 起可用）</li></ul> |
-| **firmware-path** (*string*) | 主机操作系统中的固件路径。[Modem gobi 固件](/docs/mobile-networking/lte-5g#modem-fotadfota-downloads) |
-| **external-antenna** (*auto \| both \| div \| main \| none*; 默认：**auto**) | 此设置仅适用于“Chateau”路由器（Chateau 5G 版本除外）。 <ul><li>auto - 测量内部天线和外部天线的信号电平，并选择信号最佳（RSRP）的天线。</li><li>both - 两个天线均设置为外部</li><li>div - 分集天线设置为外部</li><li>main - 主天线设置为外部</li><li>none - 未选择外部天线（使用内部天线） </li></ul> |
-| **external-antenna-selected** () | 此设置仅适用于“Chateau”路由器（Chateau 5G 版本除外）。当“**external-antenna**”设置为“auto”时，显示当前所选天线 |
-| **sim-slot** () | 此设置适用于具有可切换 SIM 卡槽的路由器（LtAP、SXT）。不同产品的选择选项有所不同。 |
-| **esim-channel** (*auto \| at;* 默认：*auto*)  | 用于 esim 管理的控制信道 |
-| **link-recovery-timer** (*integer* 默认：*120* 范围：*120..4294967295*)  | 若 lte 接口未进入 (R)running 状态，将在该时间（秒）后重新配置。 |
+| **mode**（*auto \| mbim \| serial* / *user*；*默认：**auto***） | 操作模式设置。<br/><ul><li>auto - 自动选择操作模式。</li><li>serial - 仅提供串行端口</li><li>mbim - 如果可能，将调制解调器切换到 MBIM 模式</li><li>user - 操作系统不会尝试自动切换调制解调器模式（自 RouterOS 7.16 起可用）。</li></ul> |
+| **firmware-path**（*string*） | 主机操作系统中的固件路径。[gobi 调制解调器固件](./lte-5g.md#modem-fotadfota-downloads) |
+| **external-antenna**（*auto \| both \| div \| main \| none*；默认：**auto**） | 该设置仅适用于“Chateau”路由器，Chateau 5G 版本除外。<ul><li>auto - 测量内置天线和外置天线的信号电平，并选择信号最佳（RSRP）的天线。</li><li>both - 两根天线均设置为外置</li><li>div - 分集天线设置为外置</li><li>main - 主天线设置为外置</li><li>none - 未选择外置天线（使用内置天线）</li></ul> |
+| **external-antenna-selected** () | 该设置仅适用于“Chateau”路由器，Chateau 5G 版本除外。如果“**external-antenna**”设置为“auto”，则显示当前选择的天线。 |
+| **sim-slot** () | 该设置适用于具有可切换 SIM 插槽的路由器（LtAP、SXT）。选择项因产品而异。 |
+| **esim-channel**（*auto \| at;* 默认：*auto*） | 用于 eSIM 管理的控制信道 |
+| **link-recovery-timer**（*integer* 默认：*120* 范围：*120..4294967295*） | 时间（秒），超过该时间后，如果 LTE 接口未进入 (R)running 状态，将重新配置该接口。 |
 
 #### LTE eSIM
 
@@ -270,7 +266,7 @@ LMT         24701  -36dBm  -63dBm  -7dB
 | **firmware-file**（*string*；默认：""） | 允许用户覆盖固件更新来源，并在无法通过互联网连接 MikroTik 升级服务器进行升级的环境中（例如专用网络等），从自定义位置（文件、URL）执行升级。 |
 
 :::warning
-在尝试升级 LTE 调制解调器固件之前，请先将 RouterOS 版本升级到最新版本 [如何升级 RouterOS](/docs/getting-started/installation-and-upgrade/upgrade)
+在尝试升级 LTE 调制解调器固件之前，请先将 RouterOS 版本升级到最新版本 [如何升级 RouterOS](../getting-started/installation-and-upgrade/upgrade.md)
 :::
 
 ##### 支持固件更新且需要连接的调制解调器 {#modems-with-firmware-update-support-and-connectivity-required}
@@ -338,7 +334,7 @@ https://box.mikrotik.com/d/bfa49081454e4da1972d/
 这些 FOTA 文件可用于离线更新，也可用于无法访问 MikroTik 升级服务器进行标准调制解调器固件升级的环境。
 
 :::warning
-在尝试升级 LTE 调制解调器固件之前，请先将 RouterOS 升级到最新版本。[如何升级 RouterOS](/docs/getting-started/installation-and-upgrade/upgrade)
+在尝试升级 LTE 调制解调器固件之前，请先将 RouterOS 升级到最新版本。[如何升级 RouterOS](../getting-started/installation-and-upgrade/upgrade.md)
 
 LTE 调制解调器在设计上会尽可能拒绝不兼容的 FOTA/DFOTA 固件包。但是，手动升级固件始终存在风险。安装错误的固件镜像可能导致调制解调器故障、功能丢失或永久损坏，甚至可能需要更换调制解调器。
 
@@ -576,13 +572,13 @@ SIM 卡槽切换命令
 /interface/lte/settings/set sim-slot=down
 ```
 
-- RouterOS v6 after 6.45.1
+- RouterOS v6（6.45.1 之后）
 
 ```ros
 /system/routerboard/modem/set sim-slot=down
 ```
 
-- RouterOS v6 pre 6.45.1:
+- RouterOS v6（6.45.1 之前）：
 
 ```ros
 /system/routerboard/sim/set sim-slot=down
@@ -592,7 +588,7 @@ SIM 卡槽切换命令
 
 #### 使用示例 {#usage-example}
 
-请访问此链接：[双 SIM 应用](/docs/mobile-networking/dual-sim-application)，查看相关示例：如何根据漫游状态更改 SIM 卡槽，以及如何在接口状态为 down 时借助 RouterOS 脚本和调度器处理。
+请访问此链接：[双 SIM 应用](./dual-sim-application.md)，查看相关示例：如何根据漫游状态更改 SIM 卡槽，以及如何在接口状态为 down 时借助 RouterOS 脚本和调度器处理。
 
 ### 提示与技巧 {#tips-and-tricks}
 
@@ -851,7 +847,7 @@ where
 6. 不建议将此命令用于商业用途。
 :::
 
-**for FG621-EA**
+**适用于 FG621-EA**
 
 ```
 AT+GTCELLLOCK=<mode>[,<rat>,<type>,<earfcn>[,<PCI>]]

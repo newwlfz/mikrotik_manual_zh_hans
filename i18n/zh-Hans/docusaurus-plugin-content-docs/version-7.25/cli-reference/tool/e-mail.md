@@ -2,10 +2,6 @@
 title: "e-mail"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/e-mail
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T23:13:02.196Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## tool/e-mail 
 **类型：** 设置目录
 
-路由器通过 SMTP 服务器发送电子邮件时使用的设置，包括服务器和端口、TLS 模式、证书验证、发件人地址和登录用户名。除非命令中覆盖了这些设置，否则 `/tool/e-mail/send` 会在每封邮件中使用这些设置。参阅 [电子邮件](/docs/system-information-and-utilities/e-mail)。
+路由器通过 SMTP 服务器发送电子邮件时使用的设置，包括服务器和端口、TLS 模式、证书验证、发件人地址和登录用户名。除非命令中覆盖了这些设置，否则 `/tool/e-mail/send` 会在每封邮件中使用这些设置。参阅 [电子邮件](../../system-information-and-utilities/e-mail.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="server" typ="alt { ipv6: ip6Addr

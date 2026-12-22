@@ -7,10 +7,6 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/network-management/cloud/back-to-home
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T20:38:43.104Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "Back To Home"
 ---
 
@@ -134,9 +130,9 @@ Back to Home 与 IP Cloud 共用该菜单。Back to Home 参数：
 | **vpn-relay-regions** (*read-only: string*) | 可用的 VPN 中继区域，可在 vpn-prefer-relay-code 中引用。此处将显示所有可用的中继。 |
 | **vpn-relay-addressess**(*read-only: string*) | 中继的 IPv4 地址 |
 | **vpn-relay-addressess-ipv6** (*read-only: string*) | 中继的 IPv6 地址 |
-| **vpn-private-key** (*read-only: string*) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | BTH 的私钥 |
+| **vpn-private-key** (*read-only: string*) *[敏感](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | BTH 的私钥 |
 | **vpn-public-key** (*read-only: string*) | BTH 的公钥 |
-| **vpn-peer-private-key**(*read-only: string*) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 对等方私钥 |
+| **vpn-peer-private-key**(*read-only: string*) *[敏感](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 对等方私钥 |
 | **vpn-peer-public-key** (*read-only: string*) | 对等方公钥 |
 | **vpn-prefer-relay-code** (*string;*) | 可以输入首选中继代码用于 BTH 连接；如果未设置，将选择 RTT 最小的中继。 |
 | **vpn-interface** (*read-only: string*) | 为 Back to Home WireGuard® 隧道创建的接口名称。 |
@@ -173,5 +169,5 @@ Flags: X - disabled; A - active
 | <strong>expires</strong>(string; never &#124; date: <em>"YYYY-MM-DD HH:MM:SS";</em><br/> 默认值：<strong>never</strong>*)* | 用户的到期时间和日期。用户创建后无法更改 |
 | **client-address**(string: IPv4 \| IPv6) | 客户端地址。如果未指定，将自动生成一个 |
 | **allow-lan**(string: yes \| no; 默认值：**no**) | 将用户添加到仅允许访问互联网的防火墙地址列表，但会阻止该用户访问内部网络 |
-| **private-key**(string;) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用户的私钥；如果未手动设置，将由系统生成 |
+| **private-key**(string;) *[敏感](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用户的私钥；如果未手动设置，将由系统生成 |
 | **public-key**(string;) | 用户的公钥；如果未手动设置，将由系统生成 |

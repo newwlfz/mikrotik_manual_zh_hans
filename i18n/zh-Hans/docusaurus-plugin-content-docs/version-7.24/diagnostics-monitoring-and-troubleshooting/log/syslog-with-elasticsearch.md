@@ -1,5 +1,5 @@
 ---
-title: "Syslog 与 Elasticsearch"
+title: "使用 Elasticsearch 的 Syslog"
 description: "本指南介绍如何使用 Elasticsearch、Kibana 和 Fleet Server 配合 MikroTik RouterOS 设备配置 Syslog 数据采集与分析。内容涵盖前提条件、Elastic 和 RouterOS 两个组件的设置步骤，包括创建代理策略以及配置 Custom UDP logs 集成。"
 tags:
   - 'syslog'
@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/log/syslog-with-elasticsearch
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "Syslog 与 Elasticsearch"
-translated_at: "2026-12-13T06:13:20.119Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 简介 {#introduction}
@@ -464,14 +464,14 @@ Elasticsearch 可采用的配置方式有很多，但本指南采用以下原则
 
 ### RouterOS
 
-1. 在 RouterOS 设备（10.0.0.1）上配置 [Logging action](/docs/diagnostics-monitoring-and-troubleshooting/log/syslog-with-elasticsearch#actions) 设置：  
+1. 在 RouterOS 设备（10.0.0.1）上配置 [Logging action](./syslog-with-elasticsearch.md#actions) 设置：  
 
    ```routeros
    /system/logging/action
    set [find where name="remote"] remote-log-format=syslog remote=10.0.0.2 remote-port=5514 syslog-facility=syslog
    ```
 
-2. 添加希望从 RouterOS 设备（10.0.0.1）接收的 [Topics](/docs/diagnostics-monitoring-and-troubleshooting/log/syslog-with-elasticsearch#topics-used-by-various-routeros-facilities)，例如：  
+2. 添加希望从 RouterOS 设备（10.0.0.1）接收的 [Topics](./syslog-with-elasticsearch.md#topics-used-by-various-routeros-facilities)，例如：  
 
    ```routeros
    /system/logging

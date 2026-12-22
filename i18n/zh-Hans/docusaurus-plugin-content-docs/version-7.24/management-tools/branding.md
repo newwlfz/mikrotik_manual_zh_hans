@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/management-tools/branding
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "品牌定制"
-translated_at: "2026-12-13T18:29:08.857Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 RouterOS 允许借助品牌定制包对系统进行细微定制（修改默认配置、LCD 徽标、WebFig 主页等）。
@@ -30,9 +30,9 @@ RouterOS 允许借助品牌定制包对系统进行细微定制（修改默认�
 
 可使用品牌包配置的选项：
 
-- **Router name** - RouterOS 中的品牌包名称、设备标识和[平台名称](/docs/diagnostics-monitoring-and-troubleshooting/resource)，只能是一个单词，不要使用空格或特殊字符。
+- **Router name** - RouterOS 中的品牌包名称、设备标识和[平台名称](../diagnostics-monitoring-and-troubleshooting/resource.md)，只能是一个单词，不要使用空格或特殊字符。
 - **Company URL**- 连接到 RouterOS 设备时在控制台中显示的值。
-- **Manual URL**- 文档链接，可在 [WebFig](/docs/management-tools/webfig) 中打开。
+- **Manual URL**- 文档链接，可在 [WebFig](./webfig.md) 中打开。
 - **ASCII Logo** - 登录命令行接口（即 Telnet、SSH、WinBox Terminal）时显示的文本徽标。可在[品牌定制工具](https://mikrotik.com/client/branding)中创建徽标，或从任意其他纯文本编辑器复制。徽标高度不能超过 8 行，宽度不受限制，但请注意在狭窄的终端窗口中徽标可能会变形。
 - **Hide "Mikrotik" from SNMP information** - MikroTik 名称将在 SNMP 信息中隐藏。
 - **Do not run script on install** - 安装品牌包时不运行默认配置脚本。
@@ -106,7 +106,7 @@ RouterOS 默认配置文件将覆盖 RouterOS 默认配置。即使重置 Router
 一个 RouterOS CAPs 模式脚本，用于覆盖 RouterOS 默认的 CAPs 模式脚本。可通过只读变量 *$defconfPassword* 和 *$defconfWifiPassword* 重新应用出厂密码（自 RouterOS 7.15 起可用）。
 
 :::warning
-任何复位按钮模式都会从 branding 包恢复默认配置。只有在设备完全启动后，通过 GUI 或 CLI 执行[配置重置](/docs/getting-started/configuration-management#configuration-reset)，才能应用 CAPs 模式脚本。
+任何复位按钮模式都会从 branding 包恢复默认配置。只有在设备完全启动后，通过 GUI 或 CLI 执行[配置重置](../getting-started/configuration-management.md#configuration-reset)，才能应用 CAPs 模式脚本。
 :::
 
 :::warning

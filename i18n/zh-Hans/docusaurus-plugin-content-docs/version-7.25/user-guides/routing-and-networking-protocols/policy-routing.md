@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/policy-routing
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "策略路由"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 策略路由将匹配条件的流量引导至指定网关。使用它可强制选定的客户或协议（例如 HTTP 流量）始终使用特定网关。它还可以让本地和海外流量通过不同的网关进行路由。
@@ -77,10 +77,10 @@ H - hw-offloaded; + - ecmp
 
 上述配置还不够。你需要一种强制流量使用新表的方法。RouterOS 提供两种选项：
 
-- 防火墙 Mangle：可以更精细地控制用于引导流量的条件，例如按连接或按数据包进行均衡。示例请参阅[防火墙标记](/docs/firewall-and-quality-of-service/firewall/mangle)。
+- 防火墙 Mangle：可以更精细地控制用于引导流量的条件，例如按连接或按数据包进行均衡。示例请参阅[防火墙标记](../../firewall-and-quality-of-service/firewall/mangle.md)。
 - 路由规则：一组基本参数，用于快速引导流量。此示例使用路由规则。
 
-不要同时使用这两种方法，除非确有必要。如果同时使用 Mangle 和路由规则，则默认情况下 Mangle 的优先级更高。如果经 Mangle 标记的流量能在路由表中解析，则路由规则不会处理该流量。执行顺序可以[更改](/docs/user-guides/routing-and-networking-protocols/routing-decision#routing-table-lookup)。
+不要同时使用这两种方法，除非确有必要。如果同时使用 Mangle 和路由规则，则默认情况下 Mangle 的优先级更高。如果经 Mangle 标记的流量能在路由表中解析，则路由规则不会处理该流量。执行顺序可以[更改](./routing-decision.md#routing-table-lookup)。
 
 :::warning
 路由表数量限制为 4096 个唯一表。

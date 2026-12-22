@@ -1,5 +1,5 @@
 ---
-title: "串口控制台"
+title: "串行控制台"
 description: "Serial Console 和 Terminal 工具可通过串行端口实现与设备的直接通信，用于初始配置或恢复配置，最多支持 132 个设备。本页介绍用于硬件流控制的 null-modem 线缆配置，包括无握手以及具备部分或完整握手能力的选项。"
 tags:
   - 'serial-console'
@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/management-tools/serial-console
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "串口控制台"
-translated_at: "2026-12-17T07:12:59.075Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 串行控制台和串行终端是用于与通过串行端口互连的设备及其他系统通信的工具。串行终端用于监控和配置多种设备，包括调制解调器、网络设备（含 MikroTik 路由器），以及任何可连接到串行（异步）端口的设备。
@@ -145,7 +145,7 @@ Cloud Core Router 系列设备在 PCB 板上有一个串行排针，称为 J402 
 
 ## 串口终端用法 {#serial-terminal-usage}
 
-RouterOS 允许通过串口与连接到路由器的设备和其他系统通信，可使用 [`/system/serial-terminal`](/docs/cli-reference/system/serial-terminal) 命令。所有键盘输入都会转发到串口，来自该端口的所有数据都会输出到所连接的设备。
+RouterOS 允许通过串口与连接到路由器的设备和其他系统通信，可使用 [`/system/serial-terminal`](../cli-reference/system/serial-terminal.md) 命令。所有键盘输入都会转发到串口，来自该端口的所有数据都会输出到所连接的设备。
 
 首先，必须有一个空闲的串口。如果设备只有一个串口（例如所有 RouterBoards、WRAP/ALIX 板等），则必须禁用此串口上的系统控制台，才能将其用作 **Serial Terminal** 连接其他设备（例如交换机、调制解调器）：
 
@@ -165,7 +165,7 @@ RouterOS 允许通过串口与连接到路由器的设备和其他系统通信�
 
   您可以将 RouterBOOT 重新配置为仅在收到 <kbd>Delete</kbd> 字符时才进入 RouterBOOT 菜单，从而降低重启时路由器卡住的概率！
 
-  或者，对于较新版本，可以使用 ["Silent boot"](/docs/getting-started/installation-and-upgrade/routerboot) 功能来抑制串行接口上的任何输出，包括移除启动声音。
+  或者，对于较新版本，可以使用 ["Silent boot"](../getting-started/installation-and-upgrade/routerboot.md) 功能来抑制串行接口上的任何输出，包括移除启动声音。
 :::
 
 接下来，必须根据所连接设备的串口设置来配置串口。使用以下命令可将串口设置为 19200 Baud 8N1。需要使用哪些设置取决于所连接的设备：
@@ -208,7 +208,7 @@ RouterOS 允许通过串口与连接到路由器的设备和其他系统通信�
 默认情况下，控制台绑定到串行端口。
 :::
 
-首先，通过禁用 [`/system/console`](/docs/cli-reference/system/console) 菜单中的条目，解除控制台与串口的绑定：
+首先，通过禁用 [`/system/console`](../cli-reference/system/console.md) 菜单中的条目，解除控制台与串口的绑定：
 
 ```ros
 [admin@MikroTik] /system/console> print

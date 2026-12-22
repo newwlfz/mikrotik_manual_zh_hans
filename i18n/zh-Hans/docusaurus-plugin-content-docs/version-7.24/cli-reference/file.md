@@ -2,9 +2,9 @@
 title: "file"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/file
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T17:10:00.931Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -25,7 +25,7 @@ translation_source: "llm"
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="size" typ="num"></ArgTableRow>
-<ArgTableRow arg="last-modified" typ="date">Last modification date and time</ArgTableRow>
+<ArgTableRow arg="last-modified" typ="date">最后修改日期和时间</ArgTableRow>
 <ArgTableRow arg="package-name" typ="string"></ArgTableRow>
 <ArgTableRow arg="package-version" typ="string"></ArgTableRow>
 <ArgTableRow arg="package-build-time" typ="date"></ArgTableRow>

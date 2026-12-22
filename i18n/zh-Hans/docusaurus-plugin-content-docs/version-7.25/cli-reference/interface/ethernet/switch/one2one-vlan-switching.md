@@ -2,9 +2,9 @@
 title: "one2one-vlan-switching"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/one2one-vlan-switching
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T01:01:40.064Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -24,7 +24,7 @@ translation_source: "llm"
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="dst-port" typ="alt { port: enum
 , trunk: enum
- }" mandatory="1">Destination port for matched 1:1 VLAN switching packets.</ArgTableRow>
-<ArgTableRow arg="service-vid" typ="num">Matching service VLAN id for 1:1 VLAN switching.</ArgTableRow>
-<ArgTableRow arg="customer-vid" typ="num">Matching customer VLAN id for 1:1 VLAN switching.</ArgTableRow>
+ }" mandatory="1">匹配的 1:1 VLAN switching 数据包的目标端口。</ArgTableRow>
+<ArgTableRow arg="service-vid" typ="num">匹配 1:1 VLAN switching 的服务 VLAN ID。</ArgTableRow>
+<ArgTableRow arg="customer-vid" typ="num">匹配 1:1 VLAN switching 的客户 VLAN ID。</ArgTableRow>
 </ArgTable>

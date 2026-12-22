@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/lora/user-guides/aws-lorawan-configuration
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "AWS LoRaWAN 配置"
-translated_at: "2026-12-13T17:29:37.943Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 :::info
@@ -63,10 +63,10 @@ translation_source: "llm"
 ### 上传和导入证书 {#uploading-and-importing-certificates}
 
 :::info
-默认情况下，**lora** 服务在[证书 **trust-store**](/docs/authentication-authorization-accounting/certificates)中受信任，并且内置存储已包含所需的 AWS Root 证书。
+默认情况下，**lora** 服务在[证书 **trust-store**](../../../authentication-authorization-accounting/certificates.md)中受信任，并且内置存储已包含所需的 AWS Root 证书。
 以下步骤介绍在需要手动操作时如何获取并安装 Root AWS 证书。
 
-如果 **lora** 服务已在[证书 **trust-store**](/docs/authentication-authorization-accounting/certificates)中启用，则跳过导入 AWS Root CA。
+如果 **lora** 服务已在[证书 **trust-store**](../../../authentication-authorization-accounting/certificates.md)中启用，则跳过导入 AWS Root CA。
 仍需导入各设备独有的证书。
 :::
 
@@ -86,7 +86,7 @@ translation_source: "llm"
 
 #### LNS 场景 {#lns-scenario}
 
-导航到 **IoT>LoRa>Servers** 选项卡，并添加新服务器：
+转到 **IoT>LoRa>Servers** 选项卡，并添加一个新服务器：
 
 ![](/img/582b6fdeddc052ca.webp)
 

@@ -6,13 +6,9 @@ tags:
   - 'hwmpplus'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/hwmpplus-mesh
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T10:51:50.529Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
-**Sub-menu:** `/interface/mesh`
+**子菜单：** `/interface/mesh`
 
 HWMP+ 是 MikroTik 专有的二层路由协议，适用于无线 mesh 网络。它基于 IEEE 802.11s 草案标准中的 Hybrid Wireless Mesh Protocol（HWMP）。在 mesh 部署中，可以用它替代（Rapid）Spanning Tree 协议，以确保无环路的最优路由。
 
@@ -21,7 +17,7 @@ HWMP+ 是 MikroTik 专有的二层路由协议，适用于无线 mesh 网络。�
 请注意，网络中使用的分发系统不必是无线分发系统（WDS）。HWMP+ mesh 路由不仅支持 WDS 接口，还支持 mesh 内部的以太网接口。因此，您既可以使用简单的基于以太网的分发系统，也可以将 WDS 和以太网链路组合使用！
 
 :::warning
-HWMPplus 不支持 [Wifi](/docs/wireless/wifi) 接口，但可用于 [Wireless](/docs/wireless) 接口。
+HWMPplus 不支持 [Wifi](../wifi.md) 接口，但可用于 [无线](../../wireless.md) 接口。
 :::
 
 ## 属性 {#properties}
@@ -265,7 +261,7 @@ HWMP+ 使用 Path Error（PERR）消息通知链路已消失。该消息会传�
 A. WDS 网络通常采用桥接，而不是路由。自配置能力对网状网络很重要，而且路由通常比桥接需要多得多的配置。当然，始终可以在桥接网络上运行任何 L3 路由协议，但在网状网络中这通常意义不大。
 
 :::warning
-由于 mesh 协议不包含优化的二层组播转发，最好避免在 mesh 网络上转发任何组播流量（包括 OSPF）。如果需要使用 OSPF，则必须改为配置使用单播模式的 [OSPF NBMA](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship#discovery-on-nbma-subnets) 邻居。
+由于 mesh 协议不包含优化的二层组播转发，最好避免在 mesh 网络上转发任何组播流量（包括 OSPF）。如果需要使用 OSPF，则必须改为配置使用单播模式的 [OSPF NBMA](../../user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md#discovery-on-nbma-subnets) 邻居。
 :::
 
 **问：性能/CPU 需求如何？**

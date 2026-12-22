@@ -7,11 +7,11 @@ tags:
   - 'stp'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/multi-chassis-link-aggregation-group
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "多机箱链路聚合组"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 简介 {#introduction}
@@ -25,11 +25,11 @@ RouterOS 中的 MLAG（Multi-chassis Link Aggregation Group，多机箱链路聚
 :::info
 MLAG 按网桥接口进行配置。任何 RouterOS 设备（包括虚拟 CHR 实例）均可用作 MLAG 节点。
 
-网桥硬件卸载的 MLAG 仅在[配备 Marvell Prestera 交换芯片的 MikroTik 设备](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)上可用。其他所有设备仅在软件中支持 MLAG。
+网桥硬件卸载的 MLAG 仅在[配备 Marvell Prestera 交换芯片的 MikroTik 设备](../bridging-and-switching/marvell-prestera-switch-chip-features.md)上可用。其他所有设备仅在软件中支持 MLAG。
 :::
 
 :::info
-MLAG 与 [L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading)不兼容。使用 MLAG 时，必须禁用 L3 硬件卸载。
+MLAG 与 [L3 硬件卸载](../bridging-and-switching/l3-hardware-offloading.md)不兼容。使用 MLAG 时，必须禁用 L3 硬件卸载。
 :::
 
 :::danger
@@ -183,7 +183,7 @@ add bridge=bridge1 tagged=sfp-sfpplus1,client-bond vlan-ids=20
 
 ```
 
-如果**客户端**设备是 RouterOS，以下配置命令可用于创建常规的 [LACP bonding](/docs/high-availability-solutions/bonding#8023ad)。要加快 LACP 链路建立，请使用 1 秒的 LACPDU 发送速率：
+如果**客户端**设备是 RouterOS，以下配置命令可用于创建常规的 [链路聚合](./bonding.md#8023ad)。要加快 LACP 链路建立，请使用 1 秒的 LACPDU 发送速率：
 
 ```ros
 /interface/bonding
@@ -192,13 +192,13 @@ add mode=802.3ad name=bond1 slaves=sfp-sfpplus1,sfp-sfpplus2 lacp-rate=1sec
 
 ## MLAG 设置与监控 {#mlag-settings-and-monitoring}
 
-MLAG 相关的设置和监控选项有多个：来自 `interface/bridge` 菜单的 [`mlag-heartbeat`](/docs/cli-reference/interface/bridge#mlag-heartbeat)、[`mlag-init-delay`](/docs/cli-reference/interface/bridge#mlag-init-delay)、[`mlag-lacp-fallback`](/docs/cli-reference/interface/bridge#mlag-lacp-fallback)、[`mlag-peer-port`](/docs/cli-reference/interface/bridge#mlag-peer-port)、[`mlag-priority`](/docs/cli-reference/interface/bridge#mlag-priority)，以及来自 `interface/bonding` 菜单的 [`mlag-id`](/docs/high-availability-solutions/bonding#mlag-id)。
+MLAG 相关的设置和监控选项有多个：来自 `interface/bridge` 菜单的 [`mlag-heartbeat`](../cli-reference/interface/bridge.md#mlag-heartbeat)、[`mlag-init-delay`](../cli-reference/interface/bridge.md#mlag-init-delay)、[`mlag-lacp-fallback`](../cli-reference/interface/bridge.md#mlag-lacp-fallback)、[`mlag-peer-port`](../cli-reference/interface/bridge.md#mlag-peer-port)、[`mlag-priority`](../cli-reference/interface/bridge.md#mlag-priority)，以及来自 `interface/bonding` 菜单的 [`mlag-id`](./bonding.md#mlag-id)。
 
-默认情况下，MLAG 将选举出的主节点的系统 ID 用作共享系统 ID，同时用于 RSTP 网桥 ID 和双连接 bond 的 LACP 系统 ID。如果主节点重启，剩余的从节点会将其 bond 恢复为自身的 LACP 系统 ID（请参阅 [`mlag-lacp-fallback`](/docs/cli-reference/interface/bridge#mlag-lacp-fallback)）。LACP 对端随后必须重新协商该 bond，从而导致短暂的数据包丢失。
+默认情况下，MLAG 将选举出的主节点的系统 ID 用作共享系统 ID，同时用于 RSTP 网桥 ID 和双连接 bond 的 LACP 系统 ID。如果主节点重启，剩余的从节点会将其 bond 恢复为自身的 LACP 系统 ID（请参阅 [`mlag-lacp-fallback`](../cli-reference/interface/bridge.md#mlag-lacp-fallback)）。LACP 对端随后必须重新协商该 bond，从而导致短暂的数据包丢失。
 
 可考虑设置 `mlag-lacp-fallback=no`，以便在对等链路丢失后保留共享的 MLAG 系统 ID，避免 LACP 重新协商。主节点必须重新加入集群才能恢复共享系统 ID。
 
-当节点加入或重新加入集群时，其双连接的 bond 从属接口不会加入 802.3ad bond，直到 MLAG 系统 ID 与对端同步。[`mlag-init-delay`](/docs/cli-reference/interface/bridge#mlag-init-delay) 控制重启后从属接口保持排除状态的时长，从而避免 bond 以本地系统 ID 短暂激活。
+当节点加入或重新加入集群时，其双连接的 bond 从属接口不会加入 802.3ad bond，直到 MLAG 系统 ID 与对端同步。[`mlag-init-delay`](../cli-reference/interface/bridge.md#mlag-init-delay) 控制重启后从属接口保持排除状态的时长，从而避免 bond 以本地系统 ID 短暂激活。
 
 使用 `/interface/bridge/monitor` 命令查看当前 MLAG 状态和活动角色。ICCP 建立后，`mlag-state` 字段显示 `connected`；对等端正在建立或重新建立连接时显示 `connecting`；配置的对等端口不可用时，显示错误（如 `peer port not running`）。
 
@@ -218,4 +218,4 @@ MLAG 相关的设置和监控选项有多个：来自 `interface/bridge` 菜单�
        mlag-active-role: primary   
 ```
 
-可使用 `monitor` 和 `monitor-slaves` 命令监控 LACP bonding 接口和 bonding 从端口。详情请参阅 [bonding 监控](/docs/high-availability-solutions/bonding#bonding-monitoring)。
+可使用 `monitor` 和 `monitor-slaves` 命令监控 LACP bonding 接口和 bonding 从端口。详情请参阅 [bonding 监控](./bonding.md#bonding-monitoring)。

@@ -2,10 +2,10 @@
 title: "scanners"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/iot/bluetooth/scanners
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T10:18:48.460Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -22,9 +22,9 @@ translation_source: "tm"
 <ArgTableRow arg="type" typ="enum (passive | active) { passive:0, active:1 }"></ArgTableRow>
 <ArgTableRow arg="interval" typ="num"></ArgTableRow>
 <ArgTableRow arg="window" typ="num"></ArgTableRow>
-<ArgTableRow arg="own-address-type" typ="enum (public | random-static | rpa-fallback-to-public | rpa-fallback-to-random) { public:0, random-static:1, rpa-fallback-to-public:2, rpa-fallback-to-random:3 }">Address type used in scan requests</ArgTableRow>
+<ArgTableRow arg="own-address-type" typ="enum (public | random-static | rpa-fallback-to-public | rpa-fallback-to-random) { public:0, random-static:1, rpa-fallback-to-public:2, rpa-fallback-to-random:3 }">扫描请求中使用的地址类型</ArgTableRow>
 <ArgTableRow arg="filter-policy" typ="enum (default | whitelist) { default:0, whitelist:1 }"></ArgTableRow>
-<ArgTableRow arg="filter-duplicates" typ="enum (off | keep-oldest | keep-newest | keep-unique) { off:0, keep-oldest:1, keep-newest:2, keep-unique:3 }">Discard duplicate advertisements from the same advertiser</ArgTableRow>
+<ArgTableRow arg="filter-duplicates" typ="enum (off | keep-oldest | keep-newest | keep-unique) { off:0, keep-oldest:1, keep-newest:2, keep-unique:3 }">丢弃来自同一广播者的重复广播</ArgTableRow>
 <ArgTableRow arg="phy" typ="enum (1M | 2M | CODED) { 1M:0, 2M:1, CODED:2 }"></ArgTableRow>
 </ArgTable>
 

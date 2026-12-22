@@ -8,9 +8,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "配置管理"
-translated_at: "2026-12-13T13:57:13.981Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -234,7 +234,7 @@ Note:
 
 以下是包含默认系统条目的所有菜单列表
 
-| 菜单 | 默认条目 |
+| Menu | Default Entry |
 | :-- | :-- |
 | `/interface/wireless/security-profiles` | default |
 | `/ppp/profile` | "default", "default-encryption" |

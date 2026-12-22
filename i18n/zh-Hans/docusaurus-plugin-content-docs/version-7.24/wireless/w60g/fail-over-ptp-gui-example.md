@@ -1,5 +1,5 @@
 ---
-title: "故障转移 PtP GUI 示例"
+title: "故障切换 PtP GUI 示例"
 description: "本指南演示如何使用 MikroTik RouterOS 图形界面，在 60GHz 无线网桥与绑定的 5GHz 接口之间配置自动故障转移，包括网桥设置、无线模式选择以及创建安全配置文件以实现无缝冗余。"
 tags:
   - 'bonding'
@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/wireless/w60g/fail-over-ptp-gui-example
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "故障转移 PtP GUI 示例"
-translated_at: "2026-12-14T07:11:48.711Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 摘要 {#summary}
@@ -22,7 +22,7 @@ translation_source: "llm"
 
 ### 连接到设备 {#connect-to-the-device}
 
-配置重置后，仅可使用 mac-telnet。在 WinBox 主界面中点击 Neighbours，选择设备的 MAC 地址，然后点击 Connect：
+配置重置后，只能使用 mac-telnet 连接。在 WinBox 主界面中点击 Neighbours，选择设备的 MAC 地址，然后点击 Connect：
 
 1. 选择正确的设备 **MAC Address**。
 2. 默认登录名为“**admin**”，且未设置密码。
@@ -44,7 +44,7 @@ translation_source: "llm"
 
 ### 配置 60Ghz 无线连接 {#set-up-60ghz-wireless-connection}
 
-前面说明的所有步骤对 **bridge** 和 **station** 设备均相同。配置无线接口时，需要使用不同的模式。
+前面说明的所有步骤对 **bridge** 和 **station** 设备完全相同。配置无线接口时需要使用不同的模式。
 
 按如下方式配置 **bridge** 设备：
 
@@ -58,7 +58,7 @@ translation_source: "llm"
 
 ![](/img/d697b1afd1973489.webp)
 
-按以下步骤配置 **station** 设备：
+按以下方式配置 **station** 设备：
 
 1. 打开 Interface 菜单；
 2. 双击 wlan60-1 接口；

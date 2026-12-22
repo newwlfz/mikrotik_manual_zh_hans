@@ -7,14 +7,10 @@ tags:
   - 'tcp'
 source: https://manual.mikrotik.com/docs/7.25/storage/nvme-over-tcp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:43:47.904Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 :::info
-此功能需要 [Storage](/docs/storage/nvme-over-tcp) 软件包。
+此功能需要 [Storage](./nvme-over-tcp.md) 软件包。
 :::
 
 NVMe over TCP 允许在发起端（客户端）通过网络将存储作为 NVMe 块设备访问。在目标端（主机）上，该设备可以是 HDD/SSD/NVMe 驱动器，甚至可以是 RAID 阵列。
@@ -132,7 +128,7 @@ nvme disconnect -d /dev/nvme0
 
 在本示例中，一台 RouterOS 设备用作存储服务器（**Host**），另一台 RouterOS 设备（**Client**）需要通过网络挂载存储设备，同时还要提供数据冗余。
 
-1. 在**主机**上配置 [RAID](/docs/raid)，例如：  
+1. 在**主机**上配置 [RAID](/docs/7.25/raid)，例如：  
 
    ```routeros
    /disk/add raid-device-count=8 raid-type=6 slot=RAID6_array type=raid

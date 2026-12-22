@@ -2,9 +2,9 @@
 title: "ovpn-client"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/ovpn-client
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T18:34:49.558Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -39,6 +39,6 @@ translation_source: "llm"
 <ArgTableRow arg="cipher" typ="enum (blowfish128 | aes128-cbc | aes192-cbc | aes256-cbc | aes128-gcm | aes192-gcm | aes256-gcm | null) { blowfish128:1, aes128-cbc:2, aes192-cbc:4, aes256-cbc:8, aes128-gcm:16, aes192-gcm:32, aes256-gcm:64, null:128 }"></ArgTableRow>
 <ArgTableRow arg="use-peer-dns" typ="enum (no | yes | exclusively) { no:0, yes:1, exclusively:2 }"></ArgTableRow>
 <ArgTableRow arg="add-default-route" typ="bool"></ArgTableRow>
-<ArgTableRow arg="route-nopull" typ="bool">If enabled client will not use any routes pushed by server (including def1)</ArgTableRow>
-<ArgTableRow arg="disconnect-notify" typ="bool">Send explicit disconnect notification when using UDP mode</ArgTableRow>
+<ArgTableRow arg="route-nopull" typ="bool">启用后，客户端将不使用服务器推送的任何路由（包括 def1）</ArgTableRow>
+<ArgTableRow arg="disconnect-notify" typ="bool">使用 UDP 模式时发送显式断开连接通知</ArgTableRow>
 </ArgTable>

@@ -3,9 +3,6 @@ title: "hAP ax S"
 slug: /hap-ax-s
 source: https://manual.mikrotik.com/hardware/hap-ax-s
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/hap-ax-s-7ae7fa7f357cabc3d66eefc1cdd37d36.pdf" target="_blank" rel="noopener">PDF 文件</a>。

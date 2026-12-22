@@ -2,10 +2,6 @@
 title: "sync"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/file/sync
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T20:43:45.184Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -22,7 +18,7 @@ translation_source: "tm"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="remote-address" typ="multi { array-id, address: string
- }" mandatory="1">IP address of the remote RouterOS device to synchronize with. The remote device must have the rsync daemon enabled ([`rsync-daemon`](/docs/cli-reference/file/rsync-daemon)).</ArgTableRow>
+ }" mandatory="1">IP address of the remote RouterOS device to synchronize with. The remote device must have the rsync daemon enabled ([`rsync-daemon`](./rsync-daemon.md)).</ArgTableRow>
 <ArgTableRow arg="mode" typ="enum (upload | download)" mandatory="1">
 Direction of the synchronization:
 - `upload` - send the `local-path` file or folder to the remote device.

@@ -1,9 +1,5 @@
 ---
 
-translated_at: "2026-12-21T12:58:38.568Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 # Hub → 语言仓库扇出与跨仓库一致性断言 {#hub--language-repository-fan-out-and-cross-repository-consistency-assertions}

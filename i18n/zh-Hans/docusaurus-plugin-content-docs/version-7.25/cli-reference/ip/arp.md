@@ -2,10 +2,6 @@
 title: "arp"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/arp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T12:36:08.961Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,10 +9,10 @@ translation_source: "llm"
 ## ip/arp
 **类型：** 目录
 
-尽管 IP 数据包使用 IP 地址寻址，仍必须使用硬件地址在主机之间传输数据。地址解析协议（ARP）用于将 OSI 第 3 层 IP 地址映射到 OSI 第 2 层 MAC 地址。路由器维护一张当前使用的 ARP 条目表。该表通常动态生成；为提高网络安全性，可通过添加静态条目部分或全部静态构建该表。如需了解 ARP 的工作原理，请参阅[网络基础](/docs/getting-started/networking-fundamentals#arp-and-tying-it-all-together)。
+尽管 IP 数据包使用 IP 地址寻址，仍必须使用硬件地址在主机之间传输数据。地址解析协议（ARP）用于将 OSI 第 3 层 IP 地址映射到 OSI 第 2 层 MAC 地址。路由器维护一张当前使用的 ARP 条目表。该表通常动态生成；为提高网络安全性，可通过添加静态条目部分或全部静态构建该表。如需了解 ARP 的工作原理，请参阅[网络基础](../../getting-started/networking-fundamentals.md#arp-and-tying-it-all-together)。
 
 :::info
-ARP 条目的默认最大数量取决于设备中安装的 RAM 大小。可使用命令 “`/ip/settings/set max-neighbor-entries=`x” 调整该值，详情请参阅 [IPv4 设置](/docs/cli-reference/ip/settings)。
+ARP 条目的默认最大数量取决于设备中安装的 RAM 大小。可使用命令 “`/ip/settings/set max-neighbor-entries=`x” 调整该值，详情请参阅 [IPv4 设置](./settings.md)。
 :::
 
 <ArgTable c1="Flag" c2="Name" c3="Description">

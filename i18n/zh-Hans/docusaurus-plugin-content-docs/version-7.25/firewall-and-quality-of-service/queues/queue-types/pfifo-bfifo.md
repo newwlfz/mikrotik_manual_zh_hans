@@ -1,5 +1,5 @@
 ---
-title: "PFIFO,BFIFO"
+title: "PFIFO、BFIFO"
 description: "PFIFO 和 BFIFO 是遵循 FIFO 原则的 MikroTik RouterOS 队列管理策略：PFIFO 按到达顺序对数据包划分优先级，BFIFO 则管理基于字节的带宽分配。两者都能保证公平性，但均不具备流量优先级功能，区别在于队列大小的度量方式和数据包丢弃行为。"
 tags:
   - 'pfifo'
@@ -7,10 +7,7 @@ tags:
   - 'queues'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T05:03:03.322Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+sidebar_label: "PFIFO、BFIFO"
 ---
 
 ## 概述 {#overview}

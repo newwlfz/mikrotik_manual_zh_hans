@@ -1,9 +1,5 @@
 ---
 
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 # 多站点架构：一个中心，每种语言一个仓库 {#multi-site-architecture-one-hub-one-repository-per-language}

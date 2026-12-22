@@ -7,14 +7,10 @@ tags:
   - 'raid'
 source: https://manual.mikrotik.com/docs/7.24/storage/btrfs/raid
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:38:06.969Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 :::info
-此功能需要 [Storage](/docs/storage) 软件包。
+此功能需要 [存储](../../storage.md) 软件包。
 :::
 
 ## 双磁盘 Btrfs-RAID（RAID1） {#two-disk-btrfs-raid-raid1}
@@ -107,13 +103,13 @@ translation_source: "llm"
 
 借助 Btrfs-RAID 等可靠的存储解决方案，可参考以下推荐指南为 RouterOS 设备添加实用功能：
 
-- 运行自己的 [Containers](/docs/containers)
-- [DLNA 媒体服务器](/docs/storage/dlna)
-- [SMB 服务器](/docs/storage/smb)
-- [NFS 服务器](/docs/storage/nfs)
+- 运行自己的 [Containers](../../containers.md)
+- [DLNA 媒体服务器](../dlna.md)
+- [SMB 服务器](../smb.md)
+- [NFS 服务器](../nfs.md)
 
 :::warning
-当常规 [RAID](/docs/storage/raid) 与 Btrfs 文件系统配合使用时，RAID 阵列将无法自行修复 Bitrot 造成的损坏，常规 RAID 只能检测 Bitrot。建议尽可能使用 Btrfs-RAID（本节所述的配置）。
+当常规 [RAID](../raid.md) 与 Btrfs 文件系统配合使用时，RAID 阵列将无法自行修复 Bitrot 造成的损坏，常规 RAID 只能检测 Bitrot。建议尽可能使用 Btrfs-RAID（本节所述的配置）。
 :::
 
 ## 四磁盘 Btrfs-RAID（RAID10） {#four-disk-btrfs-raid-raid10}
@@ -170,7 +166,7 @@ translation_source: "llm"
    :::
 
    :::danger
-   不支持 Btrfs RAID5 和 RAID6。如需此类 RAID 配置，请使用[常规 RAID](/docs/storage/raid)。请注意，将[常规 RAID](/docs/storage/raid) 与 Btrfs 一起使用时，将无法防止位衰减。
+   不支持 Btrfs RAID5 和 RAID6。如需此类 RAID 配置，请使用[常规 RAID](../raid.md)。请注意，将[常规 RAID](../raid.md) 与 Btrfs 一起使用时，将无法防止位衰减。
    :::
 
    :::warning

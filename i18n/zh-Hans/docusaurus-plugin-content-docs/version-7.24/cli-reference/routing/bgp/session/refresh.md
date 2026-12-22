@@ -2,9 +2,9 @@
 title: "refresh"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/bgp/session/refresh
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T01:53:18.099Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -17,5 +17,5 @@ translation_source: "llm"
 向指定的 BGP 会话发送路由刷新。用于触发远端对等体重新发送所有路由。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="afi" typ="enum (ip | ipv6 | l2vpn | vpnv4)">Specifies for which address family to send route refresh.</ArgTableRow>
+<ArgTableRow arg="afi" typ="enum (ip | ipv6 | l2vpn | vpnv4)">指定向哪个地址族发送路由刷新。</ArgTableRow>
 </ArgTable>

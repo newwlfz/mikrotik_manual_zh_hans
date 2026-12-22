@@ -1,5 +1,5 @@
 ---
-title: "故障转移 PtMP CLI 示例"
+title: "PtMP CLI 故障切换示例"
 description: "本页提供分步 CLI 指南，介绍如何使用 MikroTik RouterOS 在 60GHz 和 5GHz 无线链路之间配置自动故障转移，包括网桥设置、接口绑定以及 W60G 设备连接说明。"
 tags:
   - 'bridging'
@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/wireless/w60g/fail-over-ptmp-cli-example
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "故障转移 PtMP CLI 示例"
-translated_at: "2026-12-14T07:11:48.711Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 摘要 {#summary}
@@ -46,7 +46,7 @@ translation_source: "llm"
 
 ### 配置网桥 {#configure-bridge}
 
-- 添加新网桥，并执行以下命令为其分配网桥成员：
+- 要添加新网桥并为其分配网桥成员，请执行以下命令：
 
 ```ros
 /interface/bridge/add name=bridge 
@@ -60,11 +60,11 @@ Flags: X - disabled, R - running
  0 R name="bridge" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled arp-timeout=auto mac-address=1A:7F:BB:41:B0:94 protocol-mode=rstp  fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6  vlan-filtering=no dhcp-snooping=no
 ```
 
-### 设置 60Ghz 无线连接 {#set-up-60ghz-wireless-connection}
+### 配置 60Ghz 无线连接 {#set-up-60ghz-wireless-connection}
 
-前面说明的所有步骤与 Bridge 和 Station 设备相同。配置无线接口时，需要使用不同的模式。  
+之前说明的所有步骤与 Bridge 和 Station 设备相同。配置无线接口时，需要使用不同的模式。  
   
-#### 对于 ap-bridge 设备 {#for-ap-bridge-device}
+#### 适用于 ap-bridge 设备 {#for-ap-bridge-device}
 
 - 选择 SSID、Password、frequency，并选择在本次设置中充当 **ap-bridge** 的网桥模式选项，具体请参见示例。
 - 设置完所需参数后，启用 W60G 接口。
@@ -77,7 +77,7 @@ Flags: X - disabled, R - running
 [admin@MikroTik] > /interface/w60g/enable wlan60-1 
 ```
 
-#### 适用于 station 设备 {#for-station-devices}
+#### 对于 station 设备 {#for-station-devices}
 
 - 选择与网桥设备相同的 SSID、Password 和 frequency，并选择 station-bridge 模式选项，该选项将在设置中充当 **station**，请参阅示例。
 - 最多可将 8 个 station 设备连接到单个 AP，以用作 fail-over。
@@ -161,7 +161,7 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
 
 ### 其他配置 {#additional-configuration}
 
-链路应在完成上述所有步骤后建立。建议在两台设备上都设置管理员密码。
+应在完成前面说明的所有步骤后再建立链路。建议在两台设备上都设置管理员密码。
 
 ### 故障排查 {#troubleshooting}
 

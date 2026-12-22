@@ -2,9 +2,9 @@
 title: "range"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/ospf/area/range
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T01:53:18.099Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -20,8 +20,8 @@ translation_source: "llm"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="area" typ="enum" mandatory="1">The OSPF area associated with this range.</ArgTableRow>
-<ArgTableRow arg="prefix" typ="address (flags=46/)" mandatory="1">The network prefix of this range.</ArgTableRow>
-<ArgTableRow arg="advertise" typ="bool">Whether to create a summary LSA and advertise it to the adjacent areas.</ArgTableRow>
-<ArgTableRow arg="cost" typ="num" unset="1">The cost of the summary LSA this range will create. Default - use the largest cost of all routes used (i.e. routes that fall within this range).</ArgTableRow>
+<ArgTableRow arg="area" typ="enum" mandatory="1">与此范围关联的 OSPF 区域。</ArgTableRow>
+<ArgTableRow arg="prefix" typ="address (flags=46/)" mandatory="1">此范围的网络前缀。</ArgTableRow>
+<ArgTableRow arg="advertise" typ="bool">是否创建汇总 LSA 并将其通告到相邻区域。</ArgTableRow>
+<ArgTableRow arg="cost" typ="num" unset="1">此范围将创建的汇总 LSA 的开销。默认 - 使用所用所有路由（即属于此范围的路由）中的最大开销。</ArgTableRow>
 </ArgTable>

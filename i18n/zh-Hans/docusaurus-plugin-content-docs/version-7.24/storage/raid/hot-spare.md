@@ -1,5 +1,5 @@
 ---
-title: "设置热备盘"
+title: "设置热备磁盘"
 description: "本页说明如何在 RouterOS 中为 RAID 阵列配置热备磁盘：通过向 RAID 配置分配备用磁盘，使磁盘故障时能够自动重建。"
 tags:
   - 'raid'
@@ -7,11 +7,11 @@ tags:
   - 'backup'
 source: https://manual.mikrotik.com/docs/7.24/storage/raid/hot-spare
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "设置热备盘"
-translated_at: "2026-12-13T21:38:06.969Z"
+sidebar_label: "设置热备磁盘"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 可以为 RAID 阵列分配一块热备磁盘。磁盘发生故障时，重建会立即在已分配的热备磁盘上开始。

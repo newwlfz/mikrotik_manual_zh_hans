@@ -2,10 +2,6 @@
 title: "instance"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/ospf/instance
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T19:50:53.837Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -28,7 +24,7 @@ translation_source: "tm"
 <ArgTableRow arg="out-filter-select" typ="enum" unset="1">Name of the routing filter select chain, used for output selection. Output operates only with **external** routes.</ArgTableRow>
 <ArgTableRow arg="out-filter-chain" typ="enum" unset="1"></ArgTableRow>
 <ArgTableRow arg="originate-default" typ="enum (never | always | if-installed)" unset="1">Specifies the default route (`0.0.0.0/0`) distribution method.</ArgTableRow>
-<ArgTableRow arg="in-filter-chain" typ="enum" unset="1">Name of the [routing filter](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering#route-filtering) chain used for incoming prefixes.</ArgTableRow>
+<ArgTableRow arg="in-filter-chain" typ="enum" unset="1">Name of the [routing filter](../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering.md#route-filtering) chain used for incoming prefixes.</ArgTableRow>
 <ArgTableRow arg="routing-table" typ="enum" unset="1"></ArgTableRow>
 <ArgTableRow arg="mpls-te-address" typ="address (flags=64)" unset="1"></ArgTableRow>
 <ArgTableRow arg="mpls-te-area" typ="ipAddr" unset="1">The area used for MPLS traffic engineering. TE Opaque LSAs are generated in this area. No more than one OSPF instance can have `mpls-te-area` configured.</ArgTableRow>

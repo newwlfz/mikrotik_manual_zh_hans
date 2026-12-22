@@ -3,9 +3,6 @@ title: "LHG-5axD"
 slug: /lhg-5axd
 source: https://manual.mikrotik.com/hardware/lhg-5axd
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 ![LHG-5axD](/img/2703f96e0e805ba3.jpg)
@@ -14,7 +11,7 @@ translation_model: "deepseek-v4.1-flash"
 
 采用现代 Wi-Fi 6 性能、坚固设计和极具竞争力的价格的长距离室外 CPE。完整规格和宣传手册请参阅 [LHG-5axD 产品页面](https://mikrotik.com/product/lhg_5_ax)。
 
-## 安全警告 {#safety-warnings}
+## 安全警告
 
 - 在操作任何设备之前，应了解电路相关的危险，并熟悉防止事故的标准做法。
 - 本产品的最终处置应按照所有国家法律法规进行处理。
@@ -30,7 +27,7 @@ translation_model: "deepseek-v4.1-flash"
 
 - 为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请了解所在地区将设备运送至指定处置场所的正确流程。
 
-## 组装与安装 {#assembly-and-mounting}
+## 组装与安装 {#safety-warnings}
 
 - 将两条支腿安装到 LHG 外壳上。
 ![LHG-5axD 正面，支腿和外壳处标有带编号的箭头](/img/d58c3d73abedbf96.webp)
@@ -65,7 +62,7 @@ solidMOUNT
 
 ![solidMOUNT bracket with U bolt, screws and hex key](/img/5b3e2f6bc7ad89e2.webp)
 
-## 快速入门 {#quickstart}
+## 快速入门 {#assembly-and-mounting}
 
 - 使用以太网线将设备连接到随附 PoE 注入器的数据+供电端；
 - 将 PoE 注入器的数据端连接到计算机；
@@ -81,16 +78,16 @@ solidMOUNT
 设备已预配置为无线客户端，只需选择要连接的 AP 并设置设备密码即可。可在默认打开的“Quick Set”选项卡中执行此操作。建议单击“Check for updates”按钮并将 RouterOS 软件更新到最新版本，以确保最佳性能和稳定性。
 若 IP 连接不可用，可使用 WinBox 连接到设备的 MAC 地址。
 如果希望通过网络启动设备（例如使用 MikroTik Netinstall），请在启动设备时按住设备的 RESET 按钮，直到 LED 灯熄灭，然后设备将开始查找 Netinstall 服务器。有关使用 RouterOS 和连接此设备的更多信息，请参阅文档：https://mt.lv/help
-## 供电 {#extension-slots-and-ports}
+## 供电 {#quickstart}
 设备仅接受来自 Passive PoE 注入器的供电。
 PoE in 输入电压：12-28 V。
 
-## 扩展槽和端口 {#buttons-and-jumpers}
+## 扩展槽和端口 {#extension-slots-and-ports}
 
 - 一个以太网端口，支持自动纠正交叉线/直通线（Auto MDI/X），因此可使用直通线或交叉线连接其他网络设备。
 - 一个集成无线设备，内置栅格天线。
 
-## 按钮和跳线 {#operating-system-support}
+## 按钮和跳线 {#buttons-and-jumpers}
 
 reset 按钮有三种功能：
 
@@ -100,6 +97,6 @@ reset 按钮有三种功能：
 - 备份 booter - 关闭设备电源，按住 Reset 按钮，然后打开电源。等待 USR LED 闪烁，然后变为常亮。当 USR LED 熄灭时，松开 Reset 按钮 - 设备将使用备份 booter 进入 BOOTP 模式。
 无论使用上述哪个选项，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 加载程序。适用于 RouterBOOT 调试和恢复。
 
-## 操作系统支持
+## 操作系统支持 {#operating-system-support}
 
 该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。

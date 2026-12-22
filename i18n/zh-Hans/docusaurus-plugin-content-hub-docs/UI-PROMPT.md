@@ -1,9 +1,5 @@
 ---
 
-translated_at: "2026-12-20T04:52:19.223Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 # 新会话提示：三项 UI 工作 {#new-session-prompt-the-three-part-ui-work}

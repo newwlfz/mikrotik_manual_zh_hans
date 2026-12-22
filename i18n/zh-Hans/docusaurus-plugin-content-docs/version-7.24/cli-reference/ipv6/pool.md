@@ -2,9 +2,9 @@
 title: "pool"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ipv6/pool
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T23:00:21.465Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -21,10 +21,10 @@ IP 地址池用于定义可供各种 RouterOS 工具使用的 IPv6 前缀，例�
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string" mandatory="1">Name of the pool.</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">地址池的名称。</ArgTableRow>
 <ArgTableRow arg="prefix" typ="ip6Prefix"></ArgTableRow>
-<ArgTableRow arg="from-pool" typ="enum">Name of another pool from which to acquire prefix dynamically.</ArgTableRow>
-<ArgTableRow arg="prefix-length" typ="num" mandatory="1">The option represents the prefix size that will be given out to the client.</ArgTableRow>
+<ArgTableRow arg="from-pool" typ="enum">用于动态获取前缀的另一个地址池的名称。</ArgTableRow>
+<ArgTableRow arg="prefix-length" typ="num" mandatory="1">该选项表示将分配给客户端的前缀大小。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

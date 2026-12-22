@@ -6,11 +6,11 @@ tags:
   - 'filtering'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/packet-sniffer
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T04:04:47.348Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 sidebar_label: "数据包嗅探器"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 数据包嗅探器会捕获路由器接收、发送和转发的数据包。使用该工具可诊断网络问题：设备是否发送了请求并获得响应、哪些数据包到达某个接口，以及某种协议的交互过程是怎样的。可在控制台中实时查看数据包，将数据包保存到文件供 [Wireshark](https://www.wireshark.org/) 使用，或在捕获期间将其流式传输到 PC。
@@ -38,7 +38,7 @@ sidebar_label: "数据包嗅探器"
 /tool/sniffer/start interface=bridge ip-address=192.168.88.50/32
 ```
 
-每次启动都会覆盖该文件。当文件达到 `file-limit` 时，嗅探器将停止写入，但继续运行。对于长时间捕获，请将文件写入 USB 磁盘或 [RAM 磁盘](/docs/storage/tmpfs)，而不要写入路由器的闪存，路径示例为 `file-name=usb1/capture.pcap`。要停止写入文件，请设置 `file-name=""`。
+每次启动都会覆盖该文件。当文件达到 `file-limit` 时，嗅探器将停止写入，但继续运行。对于长时间捕获，请将文件写入 USB 磁盘或 [RAM 磁盘](../storage/tmpfs.md)，而不要写入路由器的闪存，路径示例为 `file-name=usb1/capture.pcap`。要停止写入文件，请设置 `file-name=""`。
 
 ## 实时查看数据包 {#watch-packets-live}
 
@@ -92,7 +92,7 @@ Columns: SRC-ADDRESS, DST-ADDRESS, BYTES, RESENDS, MSS
 0 192.168.88.1:55042   192.168.88.10:80 (http)  104/1536  0/0      1460/1460
 ```
 
-若要查看当前哪些主机占用带宽最多，请改用 [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch)：该功能实时显示速率。
+若要查看当前哪些主机占用带宽最多，请改用 [Torch](./torch.md)：该功能实时显示速率。
 
 ## 将数据包流式传输到 Wireshark {#stream-packets-to-wireshark}
 
@@ -130,15 +130,15 @@ Columns: SRC-ADDRESS, DST-ADDRESS, BYTES, RESENDS, MSS
 
 嗅探器最多在内存中保留 `memory-limit` 限额的数据包。使用 `memory-scroll=yes`（默认）时，内存已满时新数据包会替换最旧的数据包，因此内存中保留的是最新数据包：问题出现后立即停止嗅探器。使用 `no` 时，嗅探器保留最先捕获的数据包，不再存储后续数据包。`only-headers=yes` 仅保留和保存数据包头，可在相同内存或文件中存储更多数据包。将 `memory-limit` 设置为远低于路由器可用内存的值（`/system/resource/print`）。
 
-所有设置请参阅 CLI 参考中的 [`/tool/sniffer`](/docs/cli-reference/tool/sniffer)。
+所有设置请参阅 CLI 参考中的 [`/tool/sniffer`](../cli-reference/tool/sniffer.md)。
 
 ## sniffer 的可见范围 {#what-the-sniffer-sees}
 
 - sniffer 在防火墙和 NAT 之前捕获接收到的数据包，在防火墙和 NAT 之后捕获发送的数据包。对于随后被防火墙丢弃的数据包，仅显示接收方向的数据包，并按线路上的实际值显示地址和端口。
-- sniffer 运行期间，路由器会关闭 IPv4 [快速路径](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path)，同时关闭 FastTrack，因此转发流量会占用更多 CPU。
+- sniffer 运行期间，路由器会关闭 IPv4 [快速路径](../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path)，同时关闭 FastTrack，因此转发流量会占用更多 CPU。
 - 网桥以硬件方式转发的数据包（硬件卸载）不会到达路由器的 CPU，因此无法捕获；但泛洪数据包（例如广播、组播和未知单播）可以捕获。
 - 在启用 client-to-client forwarding 时，无线客户端之间的单播流量不会经过 sniffer。
-- 除非设置了 `fast-path` 参数，否则在同一接口上看不到 [流量生成器](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) 的数据包。
+- 除非设置了 `fast-path` 参数，否则在同一接口上看不到 [流量生成器](./traffic-generator.md) 的数据包。
 
 ## 技术细节 {#technical-details}
 

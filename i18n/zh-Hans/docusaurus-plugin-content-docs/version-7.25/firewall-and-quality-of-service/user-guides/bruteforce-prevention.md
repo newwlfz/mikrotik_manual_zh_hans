@@ -8,25 +8,25 @@ tags:
   - 'firewall'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/user-guides/bruteforce-prevention
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:00:35.220Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 sidebar_label: "SSH 暴力破解防护"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 每个公网 IP 地址都会持续收到自动登录尝试。RouterOS 会延迟对每次登录失败的响应，以减慢猜测速度，但不会阻止源地址。如果路由器上的 SSH 可从互联网访问，bot 就可以无限期地猜测密码。
 
-本页防火墙规则统计来自每个源地址的新 SSH 连接数，并阻止在短时间内打开过多连接的源地址。使用[默认配置](/docs/getting-started/configuration-management/default-configurations)时，防火墙会丢弃 WAN 侧的所有管理访问，因此无需这些规则。
+本页防火墙规则统计来自每个源地址的新 SSH 连接数，并阻止在短时间内打开过多连接的源地址。使用[默认配置](../../getting-started/configuration-management/default-configurations.md)时，防火墙会丢弃 WAN 侧的所有管理访问，因此无需这些规则。
 
 ## 先降低暴露风险 {#reduce-the-exposure-first}
 
 速率限制只能减慢攻击者。以下措施可以直接消除风险；在将 SSH 开放至互联网之前，请考虑这些措施：
 
-- 通过 VPN 访问路由器，例如使用 [WireGuard](/docs/virtual-private-networks/wireguard)，并在 WAN 侧保持 SSH 关闭。
-- 仅允许从用于管理路由器的地址通过 SSH 访问，具体见 [保护路由器安全](/docs/getting-started/securing-your-router#opening-management-access-from-wan-advanced)。
-- 使用 [SSH 密钥](/docs/management-tools/ssh#log-in-with-a-public-key) 登录，并通过 `/ip/ssh/set password-authentication=no` 关闭密码登录。这样密码猜测无从下手。默认设置为 `yes-if-no-key` 时，仅未配置密钥的用户可使用密码登录。
-- 通过 [端口敲门](/docs/firewall-and-quality-of-service/user-guides/port-knocking) 隐藏端口，使 SSH 仅向知道敲门序列的客户端开放。
+- 通过 VPN 访问路由器，例如使用 [WireGuard](../../virtual-private-networks/wireguard.md)，并在 WAN 侧保持 SSH 关闭。
+- 仅允许从用于管理路由器的地址通过 SSH 访问，具体见 [保护路由器安全](../../getting-started/securing-your-router.md#opening-management-access-from-wan-advanced)。
+- 使用 [SSH 密钥](../../management-tools/ssh.md#log-in-with-a-public-key) 登录，并通过 `/ip/ssh/set password-authentication=no` 关闭密码登录。这样密码猜测无从下手。默认设置为 `yes-if-no-key` 时，仅未配置密钥的用户可使用密码登录。
+- 通过 [端口敲门](./port-knocking.md) 隐藏端口，使 SSH 仅向知道敲门序列的客户端开放。
 
 当 SSH 必须保持可从互联网访问时，或作为上述措施之外的额外防护层时，请使用本页的规则。
 
@@ -95,7 +95,7 @@ add chain=input action=drop \
 
 ### 豁免受信任的地址 {#exempt-trusted-addresses}
 
-在计数规则之前，接受来自受信任地址的 SSH 连接。列表名称 `secured` 是[端口敲门](/docs/firewall-and-quality-of-service/user-guides/port-knocking)示例中为正确敲门客户端所用的名称，因此，当其接受规则位于这些规则之前时，该规则已将这些客户端豁免。将固定地址添加到同一列表：
+在计数规则之前，接受来自受信任地址的 SSH 连接。列表名称 `secured` 是[端口敲门](./port-knocking.md)示例中为正确敲门客户端所用的名称，因此，当其接受规则位于这些规则之前时，该规则已将这些客户端豁免。将固定地址添加到同一列表：
 
 ```ros
 /ip/firewall/address-list/add list=secured address=198.51.100.7 \
@@ -145,8 +145,8 @@ RouterOS SSH 服务器在同一连接上最多接受 9 次密码尝试，之后�
 
 ## 相关主题 {#related-topics}
 
-- [DDoS 防护](/docs/firewall-and-quality-of-service/user-guides/ddos-protection) 使用相同的 address-list 技术并结合 `dst-limit`，检测针对路由器后方主机的新建连接泛洪。
-- [端口敲门](/docs/firewall-and-quality-of-service/user-guides/port-knocking) 保持 SSH 关闭，直到客户端发送正确的连接尝试序列。
-- [连接速率](/docs/firewall-and-quality-of-service/user-guides/connection-rate) 匹配器测量单个连接的吞吐量；它不统计连接数。
+- [DDoS 防护](./ddos-protection.md) 使用相同的 address-list 技术并结合 `dst-limit`，检测针对路由器后方主机的新建连接泛洪。
+- [端口敲门](./port-knocking.md) 保持 SSH 关闭，直到客户端发送正确的连接尝试序列。
+- [连接速率](./connection-rate.md) 匹配器测量单个连接的吞吐量；它不统计连接数。
 
-所有规则属性请参阅 CLI 参考中的 [`/ip/firewall/filter`](/docs/cli-reference/ip/firewall/filter) 和 [`/ip/firewall/address-list`](/docs/cli-reference/ip/firewall/address-list)。
+所有规则属性请参阅 CLI 参考中的 [`/ip/firewall/filter`](../../cli-reference/ip/firewall/filter.md) 和 [`/ip/firewall/address-list`](../../cli-reference/ip/firewall/address-list.md)。

@@ -2,10 +2,6 @@
 title: "queue"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/qos/tx-manager/queue
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T01:31:19.241Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -43,8 +39,8 @@ Schedule tx either by strict priority of the traffic class or round-robin within
 <ArgTableRow arg="queue-buffers" typ="alt { queue-buffers-pct: num [ .. 100]
 , queue-buffers-byte: num [1536 .. 67108864]
  }" syscap="!prestera-cpss">The number of hardware Tx buffers allocated to this queue. Any value but **auto** is NOT scaled by the number of ports, i.e., the value gets split on ports linked to the Tx Manager. When given in percent, it means percentage of the tx-manager's queue-buffers value.</ArgTableRow>
-<ArgTableRow arg="use-shared-buffers" typ="bool" syscap="!prestera-cpss">Allow the queue to use the shared buffer pool when **queue-buffers**are full. If the queue is full and the shared buffers are disabled, the packet gets dropped. If the shared buffers are enabled, the queue may use up to **shared-packet-cap** or **shared-poolX-packet-cap** (see [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings) for details) packets from the shared pool.</ArgTableRow>
-<ArgTableRow arg="wred" typ="bool" syscap="!prestera-ac3">Enables/disables [Weighted Random Early Detection](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred) for the given queue.</ArgTableRow>
+<ArgTableRow arg="use-shared-buffers" typ="bool" syscap="!prestera-cpss">Allow the queue to use the shared buffer pool when **queue-buffers**are full. If the queue is full and the shared buffers are disabled, the packet gets dropped. If the shared buffers are enabled, the queue may use up to **shared-packet-cap** or **shared-poolX-packet-cap** (see [QoS Settings](../settings.md) for details) packets from the shared pool.</ArgTableRow>
+<ArgTableRow arg="wred" typ="bool" syscap="!prestera-ac3">Enables/disables [Weighted Random Early Detection](../../../../../../bridging-and-switching/quality-of-service.md#weighted-random-early-detection-wred) for the given queue.</ArgTableRow>
 <ArgTableRow arg="ecn" typ="bool" syscap="!prestera-ac3">Enables/disables ECN marking of the transmitted packets.</ArgTableRow>
 </ArgTable>
 

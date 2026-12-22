@@ -6,13 +6,9 @@ tags:
   - 'ping'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/ping
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:07:17.937Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
-[*Ping CLI Reference*](/docs/cli-reference/tool/ping)
+[*Ping CLI Reference*](../cli-reference/tool/ping.md)
 
 Ping 使用 Internet Control Message Protocol (ICMP) Echo 消息判断远程主机是活动还是非活动，并确定与其通信时的往返延迟。Ping 工具向主机发送 ICMP（类型 8）消息，并等待 ICMP echo-reply（类型 0）。这两个事件之间的间隔称为往返时间（round trip）。如果在间隔结束时仍未收到响应（即 pong），则视为已超时。报告的第二个重要参数是 TTL（Time to Live，生存时间）。数据包每经过一台处理它的机器，TTL 就递减一次。只有当 TTL 大于源与目标之间的路由器数量时，数据包才能到达目的地。
 
@@ -74,12 +70,12 @@ fe80::21a:4dff:fe5d:8e56                56    64  3ms   echo reply
 ```
 
 :::info
-使用域名和 CLI 进行 Ping 时，路由器将使用 [DNS](/docs/network-management/dns) 解析地址。使用 [WinBox](/docs/management-tools/winbox) 的 Tools/Ping 时，将使用计算机的 DNS 解析给定地址。
+使用域名和 CLI 进行 Ping 时，路由器将使用 [DNS](../network-management/dns.md) 解析地址。使用 [WinBox](../management-tools/winbox.md) 的 Tools/Ping 时，将使用计算机的 DNS 解析给定地址。
 :::
 
 ### MAC Ping
 
-此子菜单用于启用 [MAC Ping 服务器](/docs/management-tools/mac-server)。
+此子菜单用于启用 [MAC Ping 服务器](../management-tools/mac-server.md)。
 
 启用 MAC Ping 后，同一广播域中的其他主机可以使用 ping 工具 Ping 某个 MAC 地址：
 

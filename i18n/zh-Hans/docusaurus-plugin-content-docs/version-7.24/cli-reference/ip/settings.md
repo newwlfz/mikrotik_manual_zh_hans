@@ -2,18 +2,14 @@
 title: "settings"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/settings
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T22:31:49.507Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 -----------
 
-## ip/settings
-**类型：** 设置目录
+## ip/settings 
+**类型：** Settings Directory
 
-该菜单用于配置各种与 IPv4 和 IPv6 相关的内核及系统级网络参数。这些设置控制操作系统如何处理 IP 流量和网络通信。
+This menu allows you to configure various IPv4 and IPv6-related kernel and system-wide network parameters. These settings control how the operating system handles IP traffic and network communications.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="ip-forward" typ="bool">Enable or disable packet forwarding between interfaces. Resets all configuration parameters to defaults according to [RFC 1812](https://tools.ietf.org/html/rfc1812) for routers.</ArgTableRow>
@@ -32,13 +28,13 @@ Enable or disable source validation.
 If you use asymmetric routing, complex routing, or VRRP, then `strict` mode will cause problems, enable `loose` mode instead.
 </ArgTableRow>
 <ArgTableRow arg="ipv4-multipath-hash-policy" typ="enum (l3 | l4 | l3-inner) { l3:0, l4:1, l3-inner:2 }">
-IPv4 hash policy used for [ECMP](/docs/user-guides/routing-and-networking-protocols/routing-decision#multipath-ecmp-routes) routing.
+IPv4 hash policy used for [ECMP](/docs/7.24/user-guides/routing-and-networking-protocols/routing-decision#multipath-ecmp-routes) routing.
 
 - l3 - Layer-3 hashing of source and destination IP addresses.
 - l3-inner - Layer-3 hashing, or inner layer-3 hashing if available.
 - l4 - Layer-4 hashing of source and destination IP addresses, IP protocol, source port, and destination port.
 
-With [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading) enabled, hardware-forwarded ECMP uses the switch chip's own hash mask, which includes L4 ports for TCP/UDP; the configured policy is ignored. FastTrack-offloaded connections follow the kernel FIB lookup and may select a different nexthop. [FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) caches routes by L3.
+With [L3 hardware offloading](/docs/7.24/bridging-and-switching/l3-hardware-offloading) enabled, hardware-forwarded ECMP uses the switch chip's own hash mask, which includes L4 ports for TCP/UDP; the configured policy is ignored. FastTrack-offloaded connections follow the kernel FIB lookup and may select a different nexthop. [FastPath](/docs/7.24/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) caches routes by L3.
 </ArgTableRow>
 <ArgTableRow arg="tcp-syncookies" typ="bool">Send syncookies when the SYN backlog queue of a socket overflows. This helps prevent SYN flood attacks. However, syncookies violate the TCP protocol and prevent the use of TCP extensions, which can degrade some services (for example, SMTP relaying). This degradation may be visible to your clients and relays contacting you.</ArgTableRow>
 <ArgTableRow arg="tcp-timestamps" typ="enum (disabled | random-offset | enabled) { disabled:0, random-offset:1, enabled:2 }">Enable or disable TCP timestamps, or add a random offset to TCP timestamps (default behavior). Disabling timestamps can help reduce performance drop spikes.</ArgTableRow>

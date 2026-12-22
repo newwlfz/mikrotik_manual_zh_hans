@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/high-availability-solutions
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "高可用性解决方案"
-translated_at: "2026-12-13T15:59:39.321Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 高可用性文档涵盖冗余和负载分担设计，例如 bonding、VRRP、多机箱链路聚合以及 WAN 负载均衡。使用本节可提升服务的连续性和链路弹性。

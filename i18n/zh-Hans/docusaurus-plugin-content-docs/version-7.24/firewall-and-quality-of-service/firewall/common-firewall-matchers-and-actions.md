@@ -6,11 +6,11 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "常用防火墙匹配器与动作"
-translated_at: "2026-12-13T07:42:56.286Z"
+sidebar_label: "常用防火墙匹配器和操作"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 统计信息 {#stats}

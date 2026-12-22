@@ -7,11 +7,11 @@ tags:
   - 'qos'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:30:57.057Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "队列"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本节介绍 RouterOS 的队列和带宽管理。可使用本节配置 HTB、PCQ、突发行为、队列大小以及用于流量整形的队列类型。
@@ -31,12 +31,12 @@ sidebar_label: "队列"
 - 应用不同的基于时间的限制。
 - 在用户之间平均共享可用流量，或根据信道负载共享。
 
-MikroTik RouterOS 中的队列实现基于 Hierarchical Token Bucket（HTB）。HTB 允许创建分层队列结构，并确定队列之间的关系。这些分层结构可以挂接到两个不同的位置。[数据包流图](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) 同时展示了 *input* 和 *postrouting* 两条链。
+MikroTik RouterOS 中的队列实现基于 Hierarchical Token Bucket（HTB）。HTB 允许创建分层队列结构，并确定队列之间的关系。这些分层结构可以挂接到两个不同的位置。[数据包流图](./packet-flow-in-routeros.md) 同时展示了 *input* 和 *postrouting* 两条链。
 
 在 RouterOS 中配置队列有两种不同的方式：
 
 - `/queue/simple` 菜单：用于简化简单的日常队列配置任务（例如单个客户端的上传/下载限制、p2p 流量限制等）。
-- `/queue/tree` 菜单：用于实现高级队列任务（例如全局优先级策略以及 `/user/group` 限制）。需要来自 [`/ip/firewall/mangle`](/docs/firewall-and-quality-of-service/firewall/mangle) 功能的已标记数据包流。
+- `/queue/tree` 菜单：用于实现高级队列任务（例如全局优先级策略以及 `/user/group` 限制）。需要来自 [`/ip/firewall/mangle`](./firewall/mangle.md) 功能的已标记数据包流。
 
 RouterOS 支持按 8 个级别配置队列：第一级是来自 `/queue/interface` 菜单的接口队列，其余 7 级是可在 Queue Simple 和/或 Queue Tree 中创建的较低级别队列。
 
@@ -95,7 +95,7 @@ Simple queue 的 target 根据 src 和 dst 地址匹配数据包。如果 src �
   - *download* - 仅限制来自目标的流量。
 - **time**（*TIME-TIME,sun,mon,tue,wed,thu,fri,sat* - *TIME* 为本地时间，所有日期名称均可选；默认值：未设置）：允许指定特定队列生效的时间。路由器必须具有正确的时间设置。
 - **dst-address**（IP 地址/子网掩码）：允许仅对特定流（从目标地址到该目的地址）进行限速，并说明什么是 target、什么是 dst、什么是 upload，以及什么不是。
-- **packet-marks**（以逗号分隔的数据包标记名称列表）：允许使用来自 `/ip/firewall/mangle` 的已标记数据包。请参阅 RouterOS 的[数据包流向图](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)。必须在简单队列之前（在 *global-in* HTB 队列之前）标记数据包，否则目标的下载限速将无法生效。*global-in* 之前唯一的 mangle 链是 *prerouting*。
+- **packet-marks**（以逗号分隔的数据包标记名称列表）：允许使用来自 `/ip/firewall/mangle` 的已标记数据包。请参阅 RouterOS 的[数据包流向图](./packet-flow-in-routeros.md)。必须在简单队列之前（在 *global-in* HTB 队列之前）标记数据包，否则目标的下载限速将无法生效。*global-in* 之前唯一的 mangle 链是 *prerouting*。
 
 #### HTB 属性 {#htb-properties}
 
@@ -108,7 +108,7 @@ Simple queue 的 target 根据 src 和 dst 地址匹配数据包。如果 src �
 - **burst-time**（*TIME/TIME*）：用于计算平均上传/下载数据速率的时间段，以秒为单位。（这不是实际突发的时间。）
 - **burst-threshold**（*NUMBER/NUMBER*）：当平均数据速率低于此值时，允许突发；一旦平均数据速率达到此值，即禁止突发。（基本上这是突发的开/关切换。）为获得最佳突发行为，此值应高于 **limit-at** 值并低于 **max-limit** 值。
 
-*global-total* HTB 队列对应的选项如下：
+以及 *global-total* HTB 队列的对应选项：
 
 - **total-queue**（*SOMETHING/SOMETHING*）：对应 **queue**。
 - **total-limit-at**（*NUMBER/NUMBER*）：对应 **limit-at**。

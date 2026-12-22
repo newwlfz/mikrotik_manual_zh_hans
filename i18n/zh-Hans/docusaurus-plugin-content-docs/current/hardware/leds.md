@@ -8,10 +8,6 @@ tags:
   - 'system-configuration'
 source: https://manual.mikrotik.com/docs/hardware/leds
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 `/system/leds` 菜单用于设置设备各 LED 的显示内容：接口流量或链路速率、无线信号强度、调制解调器信号、PoE 输出状态、CAPsMAN 连接，或可由脚本切换的固定开启或关闭状态。

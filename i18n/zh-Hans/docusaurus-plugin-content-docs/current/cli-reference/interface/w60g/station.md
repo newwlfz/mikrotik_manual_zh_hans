@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/w60g/station"
 title: "station"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/w60g/station
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T02:19:01.268Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

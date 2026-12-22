@@ -5,14 +5,14 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/manual-network-setup
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:57:27.900Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 sidebar_label: "手动网络设置"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-大多数 MikroTik 路由器随附[默认配置](/docs/getting-started/configuration-management/default-configurations)，该配置已提供网桥、LAN IP 地址、DHCP Server 和基本防火墙。若保留默认配置，可跳过本页。
+大多数 MikroTik 路由器出厂时都带有[默认配置](./configuration-management/default-configurations.md)，其中已提供网桥、LAN IP 地址、DHCP Server 和基本防火墙。如果保留默认配置，可以跳过本页。
 
 仅在设备**没有默认配置**，或已将其重置为初始状态时，才执行以下步骤。
 
@@ -20,7 +20,7 @@ sidebar_label: "手动网络设置"
 
 1. 将 Internet 线缆连接到路由器的 **ether1** 端口。
 2. 将计算机连接到其他任意 **Ethernet** 端口。
-3. 打开 WinBox，并使用 Neighbor Discovery 找到路由器。详细操作说明请参阅 [WinBox 文章](/docs/management-tools/winbox)。
+3. 打开 WinBox，并使用 Neighbor Discovery 找到路由器。详细操作说明请参阅 [WinBox 文章](../management-tools/winbox.md)。
 4. 选择路由器的 MAC 地址，然后单击 **Connect**。
 
 如需从完全干净的配置开始，请运行以下命令：
@@ -108,7 +108,7 @@ lease time: 1800 [enter]
 </TabItem>
 <TabItem value="winbox" label="WinBox / WebFig">
 
-DHCP Server Setup 向导也可在 [WinBox](/docs/management-tools/winbox) 和 [WebFig](/docs/management-tools/webfig) 中使用：
+DHCP Server Setup 向导也可在 [WinBox](../management-tools/winbox.md) 和 [WebFig](../management-tools/webfig.md) 中使用：
 
 - 打开 **IP → DHCP Server** 窗口，确保选中 **DHCP** 选项卡。
 - 点击 <kbd>**DHCP Setup**</kbd> 按钮打开新对话框。
@@ -123,4 +123,4 @@ DHCP Server Setup 向导也可在 [WinBox](/docs/management-tools/winbox) 和 [W
 
 完成上述步骤后，连接的 PC 应能自动获取动态 IP 地址。随后可以关闭 WinBox，使用 IP 地址 **`192.168.88.1`** 重新连接到路由器。
 
-IP 连接正常后，继续阅读[配置互联网连接](/docs/getting-started/first-time-configuration#configuring-the-internet-connection-wan)以及首次配置指南的其余部分。
+IP 连接正常后，继续阅读[配置互联网连接](./first-time-configuration.md#configuring-the-internet-connection-wan)以及首次配置指南的其余部分。

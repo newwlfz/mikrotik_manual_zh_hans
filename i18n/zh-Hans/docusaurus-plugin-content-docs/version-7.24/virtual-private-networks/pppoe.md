@@ -7,10 +7,6 @@ tags:
   - 'mtu'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/pppoe
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T17:04:25.187Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 本节介绍 PPPoE 示例。可使用这些示例在 PPP 上配置 IPv6 前缀委派，并在一条或多条链路上配置 MLPPP。
@@ -69,7 +65,7 @@ PPPoE 服务器向客户端发送 *Echo-Request* 数据包以确定会话状态�
 
 TCP 协议栈会尽量避免分片，因此使用 MSS（最大报文段长度）。默认情况下，MSS 取外出接口的 MTU 减去 TCP 和 IP 报头的常规大小（40 字节），在以太网接口上结果为 1460 字节。遗憾的是，中间链路可能具有更低的 MTU，从而导致分片。在这种情况下，TCP 协议栈会执行路径 MTU 发现。无法在不分片的情况下转发数据报的路由器，应丢弃该数据包，并向源主机发送 *ICMP-Fragmentation-Required*。主机收到此类 ICMP 数据包后，会尝试降低 MTU。在理想环境中，这应当可行；但在现实环境中，许多路由器不会生成需要分片的数据报；此外，许多防火墙会丢弃所有 ICMP 数据报。
 
-此问题的解决方法是，在 MSS 过大时[调整 MSS](/docs/firewall-and-quality-of-service/firewall/mangle#change-mss)。
+此问题的解决方法是，在 MSS 过大时[调整 MSS](../firewall-and-quality-of-service/firewall/mangle.md#change-mss)。
 
 ## PPPoE 客户端 {#pppoe-client}
 
@@ -88,7 +84,7 @@ TCP 协议栈会尽量避免分片，因此使用 MSS（最大报文段长度）
 | **max-mtu** (*integer*; Default: **1492**) | 最大传输单元 |
 | **mrru** (*integer: 512..65535\|disabled*; Default: **disabled**) | 链路上可接收的最大数据包大小。如果数据包大于隧道 MTU，它将被拆分为多个数据包，从而允许通过隧道发送完整大小的 IP 或以太网数据包。 |
 | **name** (*string*; Default: **pppoe-out[i]**) | PPPoE 接口的名称；若未指定，则由 RouterOS 生成 |
-| **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于认证的密码 |
+| **password** (*string*; Default: ) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于认证的密码 |
 | **profile** (*string*; Default: **default**) | 指定建立隧道时使用的 PPP profile 配置。 |
 | **service-name** (*string*; Default: **""**) | 指定接入集中器上设置的服务名称；可留空以连接到任意 PPPoE 服务器 |
 | **use-peer-dns** (*yes\|no*; Default: **no**) | 启用/禁用从对端获取 DNS 设置 |
@@ -162,7 +158,7 @@ PPPoE 服务器配置中有两种接口（隧道）项：静态用户和动态�
 | **max-sessions** (*integer*; Default: **"0"**) | AC 可服务的客户端的最大数量。'0' = 无限制。 |
 | **mrru** (*integer: 512..65535 \| disabled*; Default: **"disabled"**) | 链路上可接收的最大数据包大小。若数据包大于隧道 MTU，则会将其拆分为多个数据包，从而可通过隧道发送完整大小的 IP 数据包或以太网数据包。 |
 | **one-session-per-host** (*yes \| no*; Default: **"no"**) | 每台主机仅允许创建一个会话（由 MAC 地址确定）。若主机尝试建立新会话，旧会话将关闭。 |
-| **pppoe-over-vlan-range** (*integer 1..4094*; Default: "") | 该设置允许 PPPoE 服务器在 802.1Q VLAN 上运行。默认情况下，PPPoE 服务器仅接受其接口上的未标记数据包。但是，在客户端位于不同 VLAN 的场景中，无需创建多个 802.1Q VLAN 接口并将其桥接在一起，也无需为每个 VLAN 配置单独的 PPPoE 服务器，可直接在 PPPoE 服务器设置中指定所需的 VLAN。 <br/> 指定 VLAN ID 后，PPPoE 服务器将接受来自客户端的 802.1Q 标记数据包，并使用同一 VLAN 进行回复。然后可通过 <code>accept-untagged</code> 属性选择接受或丢弃同一接口上的未标记 PPPoE 客户端。 <br/> 可使用 <code>pppoe-over-vlan-range</code> 设置在 <a href="/docs/bridging-and-switching/vlan">VLAN 接口</a>上配置 PPPoE 服务器，从而还可启用 QinQ 设置。但请注意，内层 VLAN 标记应为 802.1Q。 <br/> 该设置支持 VLAN ID 范围，也支持使用逗号分隔的值指定单个 VLAN。例如：pppoe-over-vlan-range=100-115,120,122,128-130。 <br/><br/><strong>注意：</strong> 避免在接口上配置使用 <code>pppoe-over-vlan-range</code> 的服务器，同时又创建使用位于该范围内的 VLAN ID 的 VLAN 接口。例如： <br/><code>/interface/vlan</code><br/><code>add interface=ether2 name=vlan15 vlan-id=15</code><br/><code>/interface/pppoe-server/server</code><br/><code>add disabled=no interface=ether2 pppoe-over-vlan-range=10-20</code> 若需要此类设置，请从 <code>pppoe-over-vlan-range</code> 中删除重叠的 VLAN ID，并在 VLAN 接口上直接创建单独的 PPPoE 服务器实例，如下所示： <br/><code>/interface/vlan</code><br/><code>add interface=ether2 name=vlan15 vlan-id=15</code><br/><code>/interface/pppoe-server/server</code><br/><code>add disabled=no interface=ether2 pppoe-over-vlan-range=10-14,16-20</code><br/><code>add disabled=no interface=vlan15</code><br/> |
+| **pppoe-over-vlan-range** (*integer 1..4094*; Default: "") | 该设置允许 PPPoE 服务器在 802.1Q VLAN 上运行。默认情况下，PPPoE 服务器仅接受其接口上的未标记数据包。但是，在客户端位于不同 VLAN 的场景中，无需创建多个 802.1Q VLAN 接口并将其桥接在一起，也无需为每个 VLAN 配置单独的 PPPoE 服务器，可直接在 PPPoE 服务器设置中指定所需的 VLAN。 <br/> 指定 VLAN ID 后，PPPoE 服务器将接受来自客户端的 802.1Q 标记数据包，并使用同一 VLAN 进行回复。然后可通过 <code>accept-untagged</code> 属性选择接受或丢弃同一接口上的未标记 PPPoE 客户端。 <br/> 可使用 <code>pppoe-over-vlan-range</code> 设置在 <a href="/docs/7.24/bridging-and-switching/vlan">VLAN 接口</a>上配置 PPPoE 服务器，从而还可启用 QinQ 设置。但请注意，内层 VLAN 标记应为 802.1Q。 <br/> 该设置支持 VLAN ID 范围，也支持使用逗号分隔的值指定单个 VLAN。例如：pppoe-over-vlan-range=100-115,120,122,128-130。 <br/><br/><strong>注意：</strong> 避免在接口上配置使用 <code>pppoe-over-vlan-range</code> 的服务器，同时又创建使用位于该范围内的 VLAN ID 的 VLAN 接口。例如： <br/><code>/interface/vlan</code><br/><code>add interface=ether2 name=vlan15 vlan-id=15</code><br/><code>/interface/pppoe-server/server</code><br/><code>add disabled=no interface=ether2 pppoe-over-vlan-range=10-20</code> 若需要此类设置，请从 <code>pppoe-over-vlan-range</code> 中删除重叠的 VLAN ID，并在 VLAN 接口上直接创建单独的 PPPoE 服务器实例，如下所示： <br/><code>/interface/vlan</code><br/><code>add interface=ether2 name=vlan15 vlan-id=15</code><br/><code>/interface/pppoe-server/server</code><br/><code>add disabled=no interface=ether2 pppoe-over-vlan-range=10-14,16-20</code><br/><code>add disabled=no interface=vlan15</code><br/> |
 | **service-name** (*string*; Default: **""**) | PPPoE 服务名称。服务器将接受发送的 PADI 消息中服务名称与该设置匹配的客户端，或 PADI 消息中 service-name 字段未设置的客户端。 |
 
 PPPoE 服务器（访问集中器）可为每个接口支持多个服务器，且服务名称各不相同。访问集中器名称和 PPPoE 服务名称供客户端识别要注册的访问集中器。访问集中器名称与命令提示符前显示的路由器 identity 相同。identity 可在 *`/system/identity`* 子菜单中设置。

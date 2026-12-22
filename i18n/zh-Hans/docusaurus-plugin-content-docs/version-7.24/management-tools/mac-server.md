@@ -7,11 +7,11 @@ tags:
   - 'mac-winbox'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/mac-server
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:00:22.695Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "MAC 服务器"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 MAC server 小节可用于在 RouterOS 设备上配置 MAC Telnet Server、MAC WinBox Server 和 MAC Ping Server。
@@ -28,7 +28,7 @@ MAC Ping 用于允许向路由器的 MAC 地址发送 MAC ping。
 
 ### MAC Telnet 服务器 {#mac-telnet-server}
 
-可以为属于[接口列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)的特定接口设置 MAC Telnet 访问：
+可以为属于[接口列表](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)的特定接口设置 MAC Telnet 访问：
 
 ```ros
 [admin@device] /tool/mac-server/set allowed-interface-list=listBridge
@@ -112,7 +112,7 @@ B8:69:F4:7F:F2:E7 192.168.69.1            48
 
 ### MAC WinBox 服务器 {#mac-winbox-server}
 
-与 MAC Telnet 相同，也可以将 MAC WinBox 访问设置为属于[接口列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)的特定接口：
+与 MAC Telnet 相同，也可以将 MAC WinBox 访问设置为属于[接口列表](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)的特定接口：
 
 ```ros
 [admin@device] > /tool/mac-server/mac-winbox/set allowed-interface-list=listBridge 

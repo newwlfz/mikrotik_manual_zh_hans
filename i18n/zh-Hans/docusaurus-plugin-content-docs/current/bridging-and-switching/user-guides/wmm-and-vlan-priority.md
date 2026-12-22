@@ -9,10 +9,6 @@ tags:
   - 'qos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "WMM 和 VLAN 优先级"
 ---
 
@@ -146,7 +142,7 @@ add action=set-priority chain=forward new-priority=from-dscp \
 ```
 
 :::info
-通过网桥转发的数据包，在网桥设置中启用了 `use-ip-firewall=yes` 时才会经过 IP Mangle 规则。
+当网桥设置中启用 `use-ip-firewall=yes` 时，经网桥转发的数据包会通过 IP Mangle 规则。
 :::
 
 ## 根据优先级设置 DSCP {#dscp-from-priority}

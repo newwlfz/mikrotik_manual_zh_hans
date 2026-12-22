@@ -9,6 +9,9 @@ tags:
   - 'management-access'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "CRS1xx/2xx 系列交换机示例"
 ---
 
@@ -29,7 +32,7 @@ Cloud Router Switch 系列是高度集成的交换机，配备高性能 MIPS CPU
 | **整形与调度** | <ul class="bullets"><li>每个物理端口 8 个队列</li><li>按端口、按队列、按队列组整形</li></ul> |
 | **访问控制列表** | <ul class="bullets"><li>入站和出站 ACL 表</li><li>最多 128 条 ACL 规则（受 RouterOS 限制）</li><li>基于端口以及 L2、L3、L4 协议头字段进行分类</li><li>ACL 操作包括过滤、转发以及修改协议头字段</li></ul> |
 
-## 适用的 Switch 型号 {#applicable-switch-models}
+## 适用的 Switch 型号
 
 ---
 
@@ -48,7 +51,7 @@ Cloud Router Switch 系列是高度集成的交换机，配备高性能 MIPS CPU
 | **CRS125-24G-1S-2HnD** | QCA-8513L | 600MHz | + | - | - | 4064 |
 | **CRS109-8G-1S-2HnD** | QCA-8513L | 600MHz | + | - | - | 4064 |
 
-## 缩写与说明 {#abbreviations-and-explanations}
+## 缩写与说明
 
 ---
 
@@ -70,7 +73,7 @@ DSCP - Differentiated Services Code Point（区分服务代码点）
 
 Drop precedence - 丢弃优先级：CRS 交换机内部的一种 QoS 属性，用于数据包入队或丢弃。
 
-## 端口交换 {#port-switching}
+## 端口交换
 
 ---
 
@@ -84,7 +87,7 @@ Drop precedence - 丢弃优先级：CRS 交换机内部的一种 QoS 属性，�
 通过使用多个启用了硬件卸载的网桥，可以创建多个隔离的交换机组；这仅在 CRS1xx/2xx 系列交换机上可行。对于更复杂的配置（例如 VLAN 过滤），应改用端口隔离功能。
 :::
 
-### 多个交换机分组 {#multiple-switch-groups}
+### 多个交换机分组
 
 CRS1xx/2xx 系列交换机允许使用多个启用硬件卸载的网桥；这样可以轻松隔离多个交换机分组。只需创建多个网桥并启用硬件卸载即可。
 
@@ -96,7 +99,7 @@ CRS1xx/2xx 系列交换机允许使用多个启用硬件卸载的网桥；这样
 CRS1xx/2xx 系列交换机可以在启用 (R)STP 的情况下运行多个启用硬件卸载的网桥，但不建议这样做，因为设备并非设计为在硬件层面运行多个 (R)STP 实例。要隔离多个交换机分组并启用 (R)STP，应使用端口隔离配置文件隔离端口组。
 :::
 
-## 管理访问配置 {#management-access-configuration}
+## 管理访问配置
 
 ---
 
@@ -184,13 +187,13 @@ add address=192.168.99.1/24 interface=MGMT
 使用多个硬件加速网桥可快速实现简单的端口隔离，但会限制 CRS 交换芯片上的高级 VLAN 功能。对于高级配置，请对所有端口使用 **单个网桥**，配置 VLAN，并使用端口隔离配置文件隔离端口组。
 :::
 
-### 基于端口的 VLAN {#port-based-vlan}
+### 基于端口的 VLAN
 
 :::warning
 对于 CRS3xx 系列设备，必须使用网桥 VLAN 过滤；详情请参阅[网桥 VLAN 过滤](../../bridging-and-switching.md#bridge-vlan-filtering)一节。
 :::
 
-#### 示例 1（Trunk 和 Access 端口） {#example-1-trunk-and-access-ports}
+#### 示例 1（Trunk 和 Access 端口）
 
 ![Access Ports](/img/dcbdce357964f958.webp)
 
@@ -248,7 +251,7 @@ set drop-if-invalid-or-src-port-not-member-of-vlan-on-ports=ether2,ether6,ether7
 可以同时使用内置交换芯片和 CPU 构建 Switch-Router 组合，使设备同时充当交换机和路由器。
 :::
 
-#### 示例 2（Trunk 和 Hybrid 端口） {#example-2-trunk-and-hybrid-ports}
+#### 示例 2（Trunk 和 Hybrid 端口）
 
 ![Hybrid Ports](/img/90b987271e134d95.webp)
 
@@ -298,7 +301,7 @@ add ports=ether2,ether6,ether7,ether8 vlan-id=400 learn=yes
 set drop-if-invalid-or-src-port-not-member-of-vlan-on-ports=ether2,ether6,ether7,ether8
 ```
 
-### 基于协议的 VLAN {#protocol-based-vlan}
+### 基于协议的 VLAN
 
 ![Protocol Based VLAN](/img/279b50d6fabcdc21.webp)
 
@@ -342,7 +345,7 @@ add port=ether2 protocol=0x809B set-customer-vid-for=all new-customer-vid=0
 add port=ether8 protocol=0x809B set-customer-vid-for=all new-customer-vid=400
 ```
 
-### 基于 MAC 的 VLAN {#mac-based-vlan}
+### 基于 MAC 的 VLAN
 
 :::danger
 在内部，基于 MAC 的 VLAN 中的所有 MAC 地址都会进行哈希处理。某些 MAC 地址可能具有相同的哈希值；如果该哈希值与已加载的 MAC 地址的哈希值匹配，则会阻止该 MAC 地址加载到交换芯片中。因此，建议将基于端口的 VLAN 与基于 MAC 的 VLAN 结合使用。这是硬件限制。
@@ -387,7 +390,7 @@ add tagged-ports=ether2 vlan-id=400
 
 此外，在 VLAN 表中添加条目，为每个端口指定 VLAN 成员关系，并启用未知/无效 VLAN 过滤，参见下方示例：未知/无效 VLAN 过滤。当更多接口添加到网桥时，这是网络配置所必需的，因为它允许定义 VLAN 边界。
 
-### InterVLAN 路由 {#intervlan-routing}
+### InterVLAN 路由
 
 ![VLAN Routing](/img/f659d62947a98802.webp)
 
@@ -444,7 +447,7 @@ add address=192.168.30.1/24 interface=VLAN300
 add address=192.168.40.1/24 interface=VLAN400
 ```
 
-### 未知/无效 VLAN 过滤 {#unknowninvalid-vlan-filtering}
+### 未知/无效 VLAN 过滤
 
 VLAN 成员关系在 VLAN 表中定义。添加带有 VLAN ID 和端口的条目，可使该 VLAN 流量在这些端口上有效。设置好有效的 VLAN 配置后，即可启用未知/无效 VLAN 过滤。此 VLAN 过滤配置示例适用于 InterVLAN Routing 设置。
 
@@ -473,7 +476,7 @@ set forward-unknown-vlan=no
 在单个交换芯片上使用多个网桥并启用未知/无效 VLAN 过滤，可能会导致意外行为。使用 VLAN 过滤时，应始终采用单一网桥配置。如果需要端口隔离，则应使用端口隔离功能，而不是使用多个网桥。
 :::
 
-### VLAN 隧道（Q-in-Q） {#vlan-tunneling-q-in-q}
+### VLAN 隧道（Q-in-Q）
 
 本示例介绍一个典型的 VLAN 隧道使用场景：服务提供商设备添加另一个 VLAN 标签以进行独立转发，同时允许客户使用自己的 VLAN。
 
@@ -545,7 +548,7 @@ add tagged-ports=ether10 vlan-id=500
 set bridge-type=service-vid-used-as-lookup-vid
 ```
 
-### CVID 堆叠 {#cvid-stacking}
+### CVID 堆叠
 
 可以在 CVID 堆叠设置中使用 CRS1xx/CRS2xx 系列交换机。CRS1xx/CRS2xx 系列交换机能够基于具有两个 CVID 标签（双 CVID 标签）的带标签数据包的外层标签进行 VLAN 过滤。这些交换机还能够在现有 CVID 标签之上再添加一个 CVID 标签（CVID 堆叠）。例如，在 **ether1** 接收带有 CVID 10 的带标签数据包，但要求 **ether2** 在过滤掉其他所有 VLAN 的同时，使用另一个标签 CVID 20（VLAN10 位于 VLAN20 内）发送这些数据包的设置中，必须配置以下内容：
 
@@ -613,7 +616,7 @@ set drop-if-invalid-or-src-port-not-member-of-vlan-on-ports=ether1,ether2
 
 Cloud Router Switch 支持三种镜像类型。基于端口的镜像可应用于任意 switch-chip 端口；基于 VLAN 的镜像适用于所有指定的 VLAN，与 switch-chip 端口无关；基于 MAC 的镜像则复制从 Unicast Forwarding Database 中配置的端口可达的特定设备所发送或接收的流量。
 
-### 基于端口的镜像 {#port-based-mirroring}
+### 基于端口的镜像
 
 第一种配置将 ether5 端口设置为 mirror0 分析端口，同时用于入方向和出方向镜像。镜像流量将发送到该端口。基于端口的入方向和出方向镜像从 ether6 端口启用。
 
@@ -625,7 +628,7 @@ set ingress-mirror0=ether5 egress-mirror0=ether5
 set ether6 ingress-mirror-to=mirror0 egress-mirror-to=mirror0
 ```
 
-### 基于 VLAN 的镜像 {#vlan-based-mirroring}
+### 基于 VLAN 的镜像
 
 第二个示例要求端口以组为单位进行交换。镜像配置将 ether5 端口设置为 mirror0 分析端口，并指定在发生来自 VLAN 的镜像时使用 mirror0 端口。VLAN 表项仅对 ether2 和 ether7 端口之间 VLAN 300 的流量启用镜像。
 
@@ -643,7 +646,7 @@ set ingress-mirror0=ether5 vlan-uses=mirror0
 add ports=ether2,ether7 vlan-id=300 learn=yes ingress-mirror=yes
 ```
 
-### 基于 MAC 的镜像 {#mac-based-mirroring}
+### 基于 MAC 的镜像
 
 第三种配置同样需要将端口作为一组进行交换。镜像配置将 ether5 端口设置为 mirror0 分析端口，并设置从 Unicast Forwarding 数据库进行镜像时使用的 mirror0 端口。Unicast Forwarding 数据库中的条目为来自 ether8 端口、源或目的 MAC 地址为 E7:16:34:A1:CD:18 的数据包启用镜像。
 
@@ -695,7 +698,7 @@ add name=bonding1 slaves=ether2,ether3,ether4 mode=balance-xor transmit-hash-pol
 网桥 (R)STP 并不了解底层交换机的 trunking 配置，某些 trunk 端口可能会进入丢弃或阻塞状态。当 trunking 成员端口连接到其他网桥时，应禁用 (R)STP，或在 trunk 设备之间过滤所有 BPDU（例如使用 ACL 规则）。
 :::
 
-## 每端口受限 MAC 访问 {#limited-mac-access-per-port}
+## 每端口受限 MAC 访问
 
 ---
 
@@ -732,7 +735,7 @@ set ether7 learn-limit=1
 
 ---
 
-### 端口级隔离 {#port-level-isolation}
+### 端口级隔离
 
 ![Port Level Isolation](/img/b0340fbe7ac5c7ee.webp)
 
@@ -800,7 +803,7 @@ set ether10 isolation-leakage-profile-override=3
 add port-profile=3 ports=ether2,ether9,ether10 type=dst
 ```
 
-### 协议级隔离 {#protocol-level-isolation}
+### 协议级隔离
 
 ![Protocol Level Isolation](/img/efafb0531d23c36a.webp)
 
@@ -836,7 +839,7 @@ set ether5 isolation-leakage-profile-override=2
 add port-profile=2 protocol-type=dhcpv4 type=dst forwarding-type=bridged ports=ether1 registration-status="" traffic-type=""
 ```
 
-## 服务质量 (QoS) {#quality-of-service-qos}
+## 服务质量 (QoS)
 
 ---
 
@@ -852,7 +855,7 @@ add port-profile=2 protocol-type=dhcpv4 type=dst forwarding-type=bridged ports=e
 
 基于 DSCP 的流量调度与整形：[QoS DSCP 映射] -> [优先级] -> [队列] -> [整形器]
 
-### 基于 MAC 的流量调度（使用内部优先级） {#mac-based-traffic-scheduling-using-internal-priority}
+### 基于 MAC 的流量调度（使用内部优先级）
 
 在 Strict Priority 调度模式下，优先调度优先级最高的队列。队列编号表示优先级，编号最大的队列优先级最高。流量从优先级最高的队列开始发送，直到该队列为空，然后转向下一个优先级最高的队列，依此类推。如果出端口没有拥塞，数据包一经收到就会立即发送。如果高优先级流量持续涌入的端口发生拥塞，低优先级队列将长期得不到调度。
 
@@ -944,7 +947,7 @@ add name=policer1 yellow-burst=100k yellow-rate=10M
 add mac-dst-address=E7:16:34:A1:CD:18 policer=policer1
 ```
 
-### 基于 VLAN 的流量调度 + 使用内部优先级的整形 {#mac-based-traffic-shaping-using-internal-priority}
+### 基于 VLAN 的流量调度 + 使用内部优先级的整形
 
 最佳实践是：为受整形器限制的流量分配较低的内部 QoS 优先级，从而使其在 Strict Priority 调度器中的重要性也降低。（优先级越高应越重要且不受限制）
 
@@ -998,7 +1001,7 @@ set ether8 per-queue-scheduling="strict-priority:0,strict-priority:0,strict-prio
 add port=ether6 rate=10M
 ```
 
-### 基于 PCP 的流量调度 {#vlan-based-traffic-scheduling--shaping-using-internal-priorities}
+### 基于 PCP 的流量调度
 
 默认情况下，CRS1xx/CRS2xx 系列设备会忽略 PCP/CoS/802.1p 值，并以 FIFO（先进先出）方式转发数据包。当设备内部队列未满时，数据包按 FIFO 方式发送；但一旦某个队列被填满，高优先级流量就可以先被发送出去。考虑这样一个场景：**ether1** 和 **ether2** 正在向 **ether3** 转发数据，当 **ether3** 发生拥塞时，数据包就会被调度。可以配置交换机，使最低优先级的数据包保留在队列中，直到所有更高优先级的数据包发送完毕。这非常常见于 VoIP 类部署，因为其中某些流量需要被优先处理。
 
@@ -1041,7 +1044,7 @@ set ether1,ether2,ether3 priority-to-queue=0:0,1:1,2:2,3:3,4:4,5:5,6:6,7:7
 set ether1,ether2,ether3 qos-scheme-precedence=pcp-based
 ```
 
-## 带宽限制 {#bandwidth-limiting}
+## 带宽限制
 
 ---
 
@@ -1061,7 +1064,7 @@ add port=ether5 meter-unit=bit rate=10M
 add port=ether5 meter-unit=bit rate=10M
 ```
 
-## 流量风暴控制 {#traffic-storm-control}
+## 流量风暴控制
 
 ---
 
@@ -1081,7 +1084,7 @@ add port=ether5 rate=500 meter-unit=packet packet-types=broadcast
 add port=ether5 rate=5k meter-unit=packet packet-types=broadcast,arp-or-nd,unregistered-multicast
 ```
 
-## 另请参阅 {#see-also}
+## 另请参阅
 
 ---
 

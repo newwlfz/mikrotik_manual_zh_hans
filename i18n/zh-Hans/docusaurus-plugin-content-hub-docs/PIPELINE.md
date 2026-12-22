@@ -1,9 +1,5 @@
 ---
 
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 # 流水线约定 {#pipeline-contract}

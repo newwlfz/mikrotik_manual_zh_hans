@@ -8,18 +8,18 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/clock
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "时钟"
-translated_at: "2026-12-17T08:43:47.904Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-RouterOS 系统时钟为日志条目、[scheduler](/docs/system-information-and-utilities/scheduler)、文件创建时间、证书有效性检查以及其他依赖时间的功能提供本地日期和时间。RouterOS 以 UTC 保存时间，并在显示时间时应用已配置的 GMT 偏移量，其中包括夏令时（DST）。
+RouterOS 系统时钟为日志条目、[scheduler](./scheduler.md)、文件创建时间、证书有效性检查以及其他依赖时间的功能提供本地日期和时间。RouterOS 以 UTC 保存时间，并在显示时间时应用已配置的 GMT 偏移量，其中包括夏令时（DST）。
 
-可访问互联网的路由器无需配置：系统会自动检测时区，MikroTik 云服务会在路由器启动时设置时钟。如需准确计时，请启用 [NTP 客户端](/docs/system-information-and-utilities/ntp)。
+可访问互联网的路由器无需配置：系统会自动检测时区，MikroTik 云服务会在路由器启动时设置时钟。如需准确计时，请启用 [NTP 客户端](./ntp.md)。
 
 :::note
-路由器的内部 CPU 时钟并非精确计时操作的可靠时间源，因为其频率会随电源管理、温度条件和硬件差异而变化，即使是相同型号之间也会如此。这种变化不会影响路由器转发流量或运行服务。如需准确计时，请使用基于网络的时间同步，例如 [NTP](/docs/system-information-and-utilities/ntp)。
+路由器的内部 CPU 时钟并非精确计时操作的可靠时间源，因为其频率会随电源管理、温度条件和硬件差异而变化，即使是相同型号之间也会如此。这种变化不会影响路由器转发流量或运行服务。如需准确计时，请使用基于网络的时间同步，例如 [NTP](./ntp.md)。
 :::
 
 ## 检查与故障排除 {#check-and-troubleshoot}
@@ -40,7 +40,7 @@ RouterOS 系统时钟为日志条目、[scheduler](/docs/system-information-and-
 
 时钟错误的常见原因：
 
-- 日期为 **1970-01-02**（在 GMT 以西的时区为 1970-01-01）：路由器启动时没有已保存的时间，也没有时间源设置时钟。启用 NTP 客户端并检查其能否连接到服务器，检查路由器能否访问 MikroTik 云（在 [`/ip/cloud`](/docs/network-management/cloud) 中设置 `update-time=yes`；NTP 客户端启用时，云不会设置时钟），或手动设置时间。
+- 日期为 **1970-01-02**（在 GMT 以西的时区为 1970-01-01）：路由器启动时没有已保存的时间，也没有时间源设置时钟。启用 NTP 客户端并检查其能否连接到服务器，检查路由器能否访问 MikroTik 云（在 [`/ip/cloud`](../network-management/cloud.md) 中设置 `update-time=yes`；NTP 客户端启用时，云不会设置时钟），或手动设置时间。
 - 时间正确但时区错误：自动检测使用了路由器公网 IP 地址的位置，而互联网服务提供商有时会将该地址登记在另一地区。请关闭检测，手动设置时区。
 - 重启后时间相差一小时：在 `time-zone-autodetect` 开启时手动设置的 `time-zone-name` 会在启动后不久被检测到的时区替换。自行设置时区时请关闭检测，参见[设置时区](#set-the-time-zone)。
 - 设置日期后时间相差一小时：在一条命令中同时设置 `date` 和 `time` 且跨越夏令时切换时，会使用旧偏移量。请单独再次设置时间，例如 `/system/clock/set time=10:00:00`。
@@ -50,9 +50,9 @@ RouterOS 系统时钟为日志条目、[scheduler](/docs/system-information-and-
 
 路由器可从多种来源获取时间：
 
-- [NTP 客户端](/docs/system-information-and-utilities/ntp)，可精确同步时钟并保持其准确。时钟精度很重要时使用。
-- [MikroTik 云服务](/docs/network-management/cloud)，当 NTP 客户端已禁用且 `/ip/cloud` 中已启用 `update-time` 时，在启动时设置一次时钟。云服务时间仅为近似值。
-- [GPS](/docs/mobile-networking/gps)，在配备 GPS 硬件的设备上，当 `/system/gps` 中已启用 `set-system-time` 时使用。
+- [NTP 客户端](./ntp.md)，可精确同步时钟并保持其准确。时钟精度很重要时使用。
+- [MikroTik 云服务](../network-management/cloud.md)，当 NTP 客户端已禁用且 `/ip/cloud` 中已启用 `update-time` 时，在启动时设置一次时钟。云服务时间仅为近似值。
+- [GPS](../mobile-networking/gps.md)，在配备 GPS 硬件的设备上，当 `/system/gps` 中已启用 `set-system-time` 时使用。
 - 手动设置：
 
 ```ros
@@ -91,7 +91,7 @@ RouterOS 包含 IANA 时区数据库中的大多数时区，名称与之相同�
 
 ## 手动设置时区和夏令时 {#set-a-manual-time-zone-and-daylight-saving}
 
-如果没有匹配的命名时区，或者需要自定义 GMT 偏移，请将 `time-zone-name` 设为 `manual` 并配置 [`/system/clock/manual`](/docs/cli-reference/system/clock/manual) 子菜单。这些设置仅在 `time-zone-name` 为 `manual` 时生效，并且只能配置一个夏令时段。
+如果没有匹配的命名时区，或者需要自定义 GMT 偏移，请将 `time-zone-name` 设为 `manual` 并配置 [`/system/clock/manual`](../cli-reference/system/clock/manual.md) 子菜单。这些设置仅在 `time-zone-name` 为 `manual` 时生效，并且只能配置一个夏令时段。
 
 设置 GMT+02:00 的偏移量，并启用一小时夏令时，时间为 3 月底至 10 月底：
 
@@ -128,6 +128,6 @@ RouterOS 在时间发生变更时、正常重启时以及每天一次保存当�
 
 ### 时区检测 {#time-zone-detection}
 
-检测使用与其它 [MikroTik 云服务](/docs/network-management/cloud/communication-mikrotik-cloud-servers) 相同的到 `cloud2.mikrotik.com` 的连接。检测到的时区存储在配置中，并在 `/system/clock/export` 中显示为 `time-zone-name`。在首次成功检测之前，`time-zone-name` 为 `manual`，GMT 偏移为 +00:00。
+检测使用与其它 [MikroTik 云服务](../network-management/cloud/communication-mikrotik-cloud-servers.md) 相同的到 `cloud2.mikrotik.com` 的连接。检测到的时区存储在配置中，并在 `/system/clock/export` 中显示为 `time-zone-name`。在首次成功检测之前，`time-zone-name` 为 `manual`，GMT 偏移为 +00:00。
 
-所有属性的说明，请参阅 CLI 参考中的 [`/system/clock`](/docs/cli-reference/system/clock) 和 [`/system/clock/manual`](/docs/cli-reference/system/clock/manual)。
+所有属性的说明，请参阅 CLI 参考中的 [`/system/clock`](../cli-reference/system/clock.md) 和 [`/system/clock/manual`](../cli-reference/system/clock/manual.md)。

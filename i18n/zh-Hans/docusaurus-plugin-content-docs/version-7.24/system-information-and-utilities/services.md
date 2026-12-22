@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/services
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "服务"
-translated_at: "2026-12-21T09:52:09.035Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
 IP/Services 列出了各种 MikroTik RouterOS 服务和 Container 所使用的协议与端口，包括用于入站连接的部分。

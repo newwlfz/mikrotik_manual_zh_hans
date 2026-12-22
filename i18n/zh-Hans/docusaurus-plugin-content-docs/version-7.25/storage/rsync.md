@@ -7,14 +7,10 @@ tags:
   - 'file-sync'
 source: https://manual.mikrotik.com/docs/7.25/storage/rsync
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:43:47.904Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 :::info
-此功能需要 [Storage](/docs/storage/rsync) 软件包。
+此功能需要 [Storage](./rsync.md) 软件包。
 :::
 
 `rsync`（Remote Sync）是一款强大的文件同步和文件传输程序。它可以在不同系统之间或同一系统内高效传输和同步文件及目录。

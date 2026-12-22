@@ -7,10 +7,6 @@ tags:
   - 'tls'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/sstp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T07:12:59.075Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Secure Socket Tunneling Protocol（SSTP）将 Point-to-Point Protocol（PPP）流量封装在 Transport Layer Security（TLS）会话中，以便通过互联网提供安全的远程访问。SSTP 在 TCP 端口 443 上使用 HTTPS，使 VPN 流量能够通过大多数防火墙、网络地址转换（NAT）设备和通常允许标准 Web 流量的代理服务器。
@@ -60,7 +56,7 @@ SSTP 隧道现已建立，可以开始进行数据包封装。
 | **user** (*string*; 默认值：) | 用于认证的用户名。 |
 | **certificate** (*string*\|*none*; 默认值：**none**) | 客户端证书的名称 |
 | **http-proxy** (*string*; 默认值：) | 代理地址字段。 |
-| **password** (*string*; 默认值：**""**) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于认证的密码。 |
+| **password** (*string*; 默认值：**""**) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于认证的密码。 |
 | **verify-server-address-from-certificate** (*yes\|no*; 默认值：**no**) | SSTP 客户端将验证证书中的服务器地址。 |
 | **verify-server-certificate** (*yes\|no*; 默认值：**no**) | SSTP 客户端将验证服务器证书。 |
 | **ciphers** (aes256-gcm-sha384 \| aes256-sha; 默认值：**all**) | 允许的加密套件。 |

@@ -6,14 +6,10 @@ tags:
   - 'storage'
 source: https://manual.mikrotik.com/docs/7.25/storage/iscsi
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:14:39.054Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 :::info
-此功能需要 [Storage](/docs/storage/iscsi) 软件包。
+此功能需要 [Storage](./iscsi.md) 软件包。
 :::
 
 iSCSI 允许通过基于 IP 的网络访问存储。在发起端（客户端）上，iSCSI 设备显示为本地块设备。RouterOS 同时支持目标端和发起端模式：目标端导出磁盘或文件（在主机设备上设置 `iscsi-export=yes`），发起端则通过网络将远程目标挂载为新设备。

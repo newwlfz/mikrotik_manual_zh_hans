@@ -9,10 +9,6 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:29:03.467Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "交换芯片功能"
 ---
 
@@ -148,7 +144,7 @@ set switch1 mirror-source=ether2 mirror-target=ether3
 :::
 
 :::warning
-在 **QCA8337** 和 **Atheros8327** 交换芯片上，使用默认的 `vlan-header=leave-as-is`。交换芯片根据 `default-vlan-id` 属性判断哪些端口是 access 端口。仅在 access 端口和 hybrid 端口上使用 `default-vlan-id`，以指定其未打标签的入口流量所属的 VLAN。
+在 **QCA8337** 和 **Atheros8327** 交换芯片上，使用默认的 `vlan-header=leave-as-is`。交换芯片根据 `default-vlan-id` 属性确定哪些端口是 access 端口。仅可在 access 端口和 hybrid 端口上使用 `default-vlan-id`，用于选择其未标记入口流量所属的 VLAN。
 :::
 
 ### VLAN 表 {#vlan-table}
@@ -162,7 +158,7 @@ VLAN 表保存针对具有特定 802.1Q 标签的数据包的转发规则。这�
 [`/interface/ethernet/switch/vlan`](/docs/bridging-and-switching/docs/cli-reference/interface/ethernet/switch/vlan) 菜单描述了各条目的属性。
 
 :::warning
-配备 **MT7621**、**MT7531**、**EN7523**、**RTL8367**、**88E6393X**、**88E6191X** 和 **88E6190** 交换芯片的设备支持[硬件卸载的 VLAN 过滤](../bridging-and-switching.md#bridge-vlan-filtering)。这些设备上不提供 `/interface/ethernet/switch` 菜单中与 VLAN 相关的配置。
+采用 **MT7621**、**MT7531**、**EN7523**、**RTL8367**、**88E6393X**、**88E6191X** 和 **88E6190** 交换芯片的设备支持[硬件卸载 VLAN 过滤](../bridging-and-switching.md#bridge-vlan-filtering)。这些设备上不提供 `/interface/ethernet/switch` 菜单中的 VLAN 相关配置。
 :::
 
 #### VLAN 转发 {#vlan-forwarding}
@@ -307,7 +303,7 @@ add interface=ether3 bridge=bridge1 hw=yes
 ```
 
 :::warning
-默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。在某些设备上，这会禁用硬件卸载，因为其交换芯片不支持该功能。支持的功能请参阅 [网桥硬件卸载](../bridging-and-switching.md#bridge-hardware-offloading)。
+默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。在某些设备上，这会禁用硬件卸载，因为其交换芯片不支持该功能。支持的功能请参阅[网桥硬件卸载](../bridging-and-switching.md#bridge-hardware-offloading)。
 :::
 
 然后覆盖每个必须隔离的交换机端口的出端口（除上联端口外的所有端口）：
@@ -514,7 +510,7 @@ add bridge=bridge1 interface=ether5 hw=yes
 ```
 
 :::warning
-默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。在某些设备上，这会禁用硬件卸载，因为其交换芯片不支持该功能。支持的功能请参阅 [Bridge hardware offloading](../bridging-and-switching.md#bridge-hardware-offloading)。
+默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。在某些设备上，这会禁用硬件卸载，因为其交换芯片不支持该功能。支持的功能请参阅[网桥硬件卸载](../bridging-and-switching.md#bridge-hardware-offloading)。
 :::
 
 添加 VLAN 表项，以允许带有特定 VLAN ID 的帧在端口之间传输：
@@ -542,7 +538,7 @@ set ether5 vlan-mode=secure vlan-header=always-strip default-vlan-id=400
 - `default-vlan-id` 选择添加到接入端口未打标签入站流量的 VLAN ID。
 
 :::warning
-在 **QCA8337** 和 **Atheros8327** 交换机芯片上，使用默认的 `vlan-header=leave-as-is`。交换机芯片根据 `default-vlan-id` 属性确定哪些端口是接入端口。仅在接入端口和混合端口上使用 `default-vlan-id`，以选择其未打标签入站流量的 VLAN。
+在 **QCA8337** 和 **Atheros8327** 交换芯片上，使用默认的 `vlan-header=leave-as-is`。交换芯片根据 `default-vlan-id` 属性确定哪些端口是 access 端口。仅可在 access 端口和 hybrid 端口上使用 `default-vlan-id`，用于选择其未标记入口流量所属的 VLAN。
 :::
 
 ### VLAN 示例 2（trunk 端口和混合端口） {#vlan-example-2-trunk-and-hybrid-ports}
@@ -564,7 +560,7 @@ add bridge=bridge1 interface=ether5 hw=yes
 ```
 
 :::warning
-默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。在某些设备上，这会禁用硬件卸载，因为其交换芯片不支持该功能。支持的功能请参阅 [网桥硬件卸载](../bridging-and-switching.md#bridge-hardware-offloading)。
+默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。在某些设备上，这会禁用硬件卸载，因为其交换芯片不支持该功能。支持的功能请参阅[网桥硬件卸载](../bridging-and-switching.md#bridge-hardware-offloading)。
 :::
 
 添加 VLAN 表项，以允许带有特定 VLAN ID 的帧在端口之间传输：
@@ -669,7 +665,7 @@ add ports=ether1,ether2,switch1-cpu switch=switch1 vlan-id=100
 access（untagged）端口通常与 trunk（tagged）端口一起使用。若要通过 untagged 方式访问 CPU，必须同时指定 access 端口和 trunk 端口，这也会让 trunk 端口获得访问 CPU 的权限。这并不总是所需的，除 VLAN filtering 外，可能还需要配置防火墙。
 :::
 
-配置好 VLAN 表后，启用 `vlan-mode=secure` 以限制对 CPU 的访问：
+配置 VLAN 表后，启用 `vlan-mode=secure` 以限制对 CPU 的访问：
 
 ```ros
 /interface/ethernet/switch/port

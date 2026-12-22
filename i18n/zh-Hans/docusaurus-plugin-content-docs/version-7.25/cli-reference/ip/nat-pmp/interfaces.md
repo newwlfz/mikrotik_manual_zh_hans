@@ -2,18 +2,14 @@
 title: "interfaces"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/nat-pmp/interfaces
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T14:30:49.030Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
 
-## ip/nat-pmp/interfaces
-**类型：** 目录
+## ip/nat-pmp/interfaces 
+**类型：** Directory
 
-NAT-PMP 服务的接口分配：连接 Internet 的接口（`external`）和 NAT-PMP 客户端所连接的接口（`internal`）。该列表仅接受一个外部接口（`only one external interface can be added to the list`）。请参阅 [NAT-PMP 指南页面](/docs/firewall-and-quality-of-service/nat-pmp)。
+Interface assignments for the NAT-PMP service: the interface that connects to the Internet (`external`) and the interfaces the NAT-PMP clients are connected to (`internal`). The list accepts only one external interface (`only one external interface can be added to the list`). See the [NAT-PMP guide page](/docs/firewall-and-quality-of-service/nat-pmp).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled. The interface is not used by NAT-PMP. New entries are created enabled.</ArgTableRow>

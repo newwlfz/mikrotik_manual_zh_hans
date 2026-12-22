@@ -2,9 +2,9 @@
 title: "fetch"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/tool/fetch
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T04:20:15.519Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -15,37 +15,37 @@ translation_source: "llm"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="url" typ="string"></ArgTableRow>
-<ArgTableRow arg="output" typ="enum (none | file | user | user-with-headers)">where to output data, works for all protocols</ArgTableRow>
+<ArgTableRow arg="output" typ="enum (none | file | user | user-with-headers)">数据输出位置，适用于所有协议</ArgTableRow>
 <ArgTableRow arg="http-method" typ="enum (get | post | put | delete | head | patch)"></ArgTableRow>
 <ArgTableRow arg="http-auth-scheme" typ="enum (basic | digest)"></ArgTableRow>
-<ArgTableRow arg="http-data" typ="string">POST or PUT request body data</ArgTableRow>
+<ArgTableRow arg="http-data" typ="string">POST 或 PUT 请求正文数据</ArgTableRow>
 <ArgTableRow arg="http-header-field" typ="multi { array-id, header-field: string
- }">add http header fields</ArgTableRow>
-<ArgTableRow arg="check-certificate" typ="enum (no | yes | yes-without-crl)">https certificate validation</ArgTableRow>
+ }">添加 HTTP 头字段</ArgTableRow>
+<ArgTableRow arg="check-certificate" typ="enum (no | yes | yes-without-crl)">HTTPS 证书验证</ArgTableRow>
 <ArgTableRow arg="certificate" typ="enum"></ArgTableRow>
 <ArgTableRow arg="address" typ="alt { address: address (flags=46vi)
 , address: ipAddr
  }"></ArgTableRow>
 <ArgTableRow arg="src-address" typ="alt { ip: ipAddr
 , ip6: ip6Addr
- }">source address for HTTP, HTTPS only</ArgTableRow>
+ }">仅适用于 HTTP、HTTPS 的源地址</ArgTableRow>
 <ArgTableRow arg="port" typ="num"></ArgTableRow>
 <ArgTableRow arg="mode" typ="enum (http | https | ftp | tftp | sftp)"></ArgTableRow>
-<ArgTableRow arg="http-content-encoding" typ="enum (deflate | gzip)">encode payload and add corresponding Content-Encoding header; for HTTP POST and PUT only</ArgTableRow>
+<ArgTableRow arg="http-content-encoding" typ="enum (deflate | gzip)">编码负载并添加相应的 Content-Encoding 头；仅适用于 HTTP POST 和 PUT</ArgTableRow>
 <ArgTableRow arg="ip-type" typ="enum (any | ipv4 | ipv6)"></ArgTableRow>
 <ArgTableRow arg="src-path" typ="file"></ArgTableRow>
 <ArgTableRow arg="dst-path" typ="file"></ArgTableRow>
 <ArgTableRow arg="user" typ="string"></ArgTableRow>
 <ArgTableRow arg="password" typ="string"></ArgTableRow>
 <ArgTableRow arg="host" typ="string"></ArgTableRow>
-<ArgTableRow arg="ascii" typ="bool">ftp transfer type</ArgTableRow>
-<ArgTableRow arg="upload" typ="bool">ftp and tftp transfer direction</ArgTableRow>
-<ArgTableRow arg="keep-result" typ="bool">depracated, use 'output' argument</ArgTableRow>
+<ArgTableRow arg="ascii" typ="bool">ftp 传输类型</ArgTableRow>
+<ArgTableRow arg="upload" typ="bool">ftp 和 tftp 传输方向</ArgTableRow>
+<ArgTableRow arg="keep-result" typ="bool">已弃用，请使用 'output' 参数</ArgTableRow>
 <ArgTableRow arg="idle-timeout" typ="alt { idle-timeout: time [1 .. 604800]
 , idle-timeout: enum (none) { none:0 }
- }">seconds, default 10</ArgTableRow>
-<ArgTableRow arg="http-max-redirect-count" typ="num">default 0, i.e. no redirects</ArgTableRow>
-<ArgTableRow arg="http-percent-encoding" typ="bool">percent-encodes every character in path except for alphanumeric and the following characters: -._~/?^=:</ArgTableRow>
+ }">秒，默认 10</ArgTableRow>
+<ArgTableRow arg="http-max-redirect-count" typ="num">默认 0，即不进行重定向</ArgTableRow>
+<ArgTableRow arg="http-percent-encoding" typ="bool">对路径中的每个字符进行百分号编码，但字母数字和以下字符除外：-._~/?^=:</ArgTableRow>
 <ArgTableRow arg="http-version" typ="enum (http1_1 | http2 | http2-forced)"></ArgTableRow>
 </ArgTable>
 

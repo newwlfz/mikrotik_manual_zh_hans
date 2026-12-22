@@ -5,10 +5,6 @@ tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/device-mode
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T12:29:03.467Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 ## 描述 {#description}
@@ -68,7 +64,7 @@ translation_source: "llm"
 
 从 RouterOS 7.22 开始，可以配置 **device‑mode**、**protected‑routerboot** 及其他设置。
 
-详情请参阅 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) 和 [FlashFig](/docs/management-tools/flashfig) 文档。
+详情请参阅 [Netinstall](../getting-started/installation-and-upgrade/netinstall.md) 和 [FlashFig](../management-tools/flashfig.md) 文档。
 
 ## Enabling device-mode feature
 
@@ -117,7 +113,7 @@ translation_source: "llm"
 | :-- | :-- |
 | **scheduler, socks, fetch, pptp, l2tp, bandwidth-test, traffic-gen, sniffer, ipsec, romon, proxy, hotspot, smb, email, zerotier, container, install-any-version****, partitions, routerboard** (*yes \| no*) | 可用功能列表，可通过 **device-mode** 选项进行控制。有关各选项含义的更多详细信息，请参阅“功能说明”一节。 |
 | **activation-timeout** (default: **5m**); | 复位按钮或关机激活超时可设置为 00:00:10 .. 1d00:00:00 范围内的值。如果在此时间间隔内未按下复位按钮（或未执行冷重启），则更新将被取消。 |
-| **flagging-enabled** (*yes \| no*; Default: **yes**) | 设备将执行配置分析；如果发现可疑代码的痕迹，将触发 flagged 模式，设置 **flagged=yes**，并启用 **flagged=yes** 中所述的限制。请参阅“[已标记状态](/docs/system-information-and-utilities/device-mode#flagged-status)”段落。 |
+| **flagging-enabled** (*yes \| no*; Default: **yes**) | 设备将执行配置分析；如果发现可疑代码的痕迹，将触发 flagged 模式，设置 **flagged=yes**，并启用 **flagged=yes** 中所述的限制。请参阅“[已标记状态](./device-mode.md#flagged-status)”段落。 |
 | **flagged** (*yes \| no*; Default: **no**) | RouterOS 采用多种机制来检测其系统文件是否被篡改。如果系统检测到对 RouterOS 的未经授权访问，状态“flagged”将设置为 yes。如果“flagged”设置为 yes，为保障安全，将实施某些限制。详情请参阅下文。 |
 | **mode:** (basic, home, advanced, ros; default: **advanced**); | 允许从可用模式中进行选择，这些模式将限制设备功能。默认情况下，<strong>advanced</strong> 模式允许除 <strong>traffic-gen, container, partitions,</strong><strong>install-any-version</strong>**, routerboard.** 之外的选项。因此，要使用这些功能，需要通过执行 device-mode 更新来启用它们。<br/> 默认情况下，<strong>home</strong> 模式禁用以下功能：<strong>scheduler, socks, fetch, bandwidth-test, traffic-gen, sniffer, romon, proxy, hotspot, email, zerotier, container,</strong><strong>install-any-version</strong>**, partitions, routerboard.** |
 
@@ -186,25 +182,25 @@ Columns: NAME, INTERFACE, PROFILE, IDLE-TIMEOUT
 
 | 功能 | 关于哪些菜单将不可更改的说明 |
 | :-- | :-- |
-| [bandwidth-test](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test) | <em><code>/tool/bandwidth-test</code></em><em><code>/tool/bandwidth-server</code></em><br/><em><code>/tool/speed-test</code></em> |
-| [routerboard](/docs/hardware/routerboard) | *`/system/routerboard/settings`*（auto-upgrade 选项除外） |
-| [container](/docs/containers) | 所有 Container 功能 |
+| [bandwidth-test](../diagnostics-monitoring-and-troubleshooting/bandwidth-test.md) | <em><code>/tool/bandwidth-test</code></em><em><code>/tool/bandwidth-server</code></em><br/><em><code>/tool/speed-test</code></em> |
+| [routerboard](../hardware/routerboard.md) | *`/system/routerboard/settings`*（auto-upgrade 选项除外） |
+| [container](../containers.md) | 所有 Container 功能 |
 | install-any-version | RouterOS 将不再允许安装低于“allowed-versions”属性所列版本的 RouterOS 版本。 |
-| [email](/docs/system-information-and-utilities/e-mail) | *`/tool/e-mail`* |
-| [fetch](/docs/system-information-and-utilities/fetch) | *`/tool/fetch`* |
-| [hotspot](/docs/authentication-authorization-accounting/hotspot-captive-portal) | *`/ip/hotspot`* |
-| [ipsec](/docs/virtual-private-networks/ipsec) | *`/ip/ipsec`* |
-| [l2tp](/docs/virtual-private-networks/l2tp) | <em><code>/interface/l2tp-server</code></em><br/><em><code>/interface/l2tp-client</code></em> |
-| [partitions](/docs/system-information-and-utilities/partitions) | <em>/partitions</em><br/> 不允许更改分区数量。如果路由器无法启动，仍可启动到其他分区。崩溃恢复不受限制。 |
-| [pptp](/docs/virtual-private-networks/pptp) | <em><code>/interface/pptp-server</code></em><br/><em><code>/interface/pptp-client</code></em> |
-| [proxy](/docs/network-management/proxy) | *`/ip/proxy`* |
-| [romon](/docs/management-tools/romon) | *`/tool/romon`* |
-| [scheduler](/docs/system-information-and-utilities/scheduler) | *`/system/scheduler`* |
-| [smb](/docs/storage/smb) | *`/ip/smb`* |
-| [sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) | *`/tool/sniffer`* |
-| [socks](/docs/network-management/socks) | *`/ip/socks`* |
-| [traffic-gen](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) | <em><code>/tool/traffic-generator</code></em><br/><em><code>/tool/flood-ping</code></em><br/><em><code>/tool/ping-speed</code></em> |
-| [zerotier](/docs/virtual-private-networks/zerotier) | */zerotier* |
+| [email](./e-mail.md) | *`/tool/e-mail`* |
+| [fetch](./fetch.md) | *`/tool/fetch`* |
+| [hotspot](../authentication-authorization-accounting/hotspot-captive-portal.md) | *`/ip/hotspot`* |
+| [ipsec](../virtual-private-networks/ipsec.md) | *`/ip/ipsec`* |
+| [l2tp](../virtual-private-networks/l2tp.md) | <em><code>/interface/l2tp-server</code></em><br/><em><code>/interface/l2tp-client</code></em> |
+| [partitions](./partitions.md) | <em>/partitions</em><br/> 不允许更改分区数量。如果路由器无法启动，仍可启动到其他分区。崩溃恢复不受限制。 |
+| [pptp](../virtual-private-networks/pptp.md) | <em><code>/interface/pptp-server</code></em><br/><em><code>/interface/pptp-client</code></em> |
+| [proxy](../network-management/proxy.md) | *`/ip/proxy`* |
+| [romon](../management-tools/romon.md) | *`/tool/romon`* |
+| [scheduler](./scheduler.md) | *`/system/scheduler`* |
+| [smb](../storage/smb.md) | *`/ip/smb`* |
+| [sniffer](../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md) | *`/tool/sniffer`* |
+| [socks](../network-management/socks.md) | *`/ip/socks`* |
+| [traffic-gen](../diagnostics-monitoring-and-troubleshooting/traffic-generator.md) | <em><code>/tool/traffic-generator</code></em><br/><em><code>/tool/flood-ping</code></em><br/><em><code>/tool/ping-speed</code></em> |
+| [zerotier](../virtual-private-networks/zerotier.md) | */zerotier* |
 
 ## 允许的版本 {#allowed-versions}
 

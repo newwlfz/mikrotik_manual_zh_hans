@@ -1,5 +1,5 @@
 ---
-title: "使用 Cisco 作为 LAC 配置 LAC 和 LNS"
+title: "以 Cisco 作为 LAC 的 LAC 和 LNS 配置"
 description: "本页介绍如何将 MikroTik RouterOS 设备配置为 L2TP 网络服务器（LNS），以便与充当 LAC 的 Cisco 路由器建立 VPDN 连接。文中包含在 LAC 上配置 PPPoE 客户端、在 LNS 上启用 L2TP 服务器的基础配置示例，以及适用于这两种角色的 RouterOS 命令示例。"
 tags:
   - 'vpdn'
@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "使用 Cisco 作为 LAC 配置 LAC 和 LNS"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 LAC/LNS 设置（也称为虚拟专用拨号网络，Virtual Private DialUp Network，VPDN）可在远程拨号用户与专用网络之间建立长距离点对点连接。

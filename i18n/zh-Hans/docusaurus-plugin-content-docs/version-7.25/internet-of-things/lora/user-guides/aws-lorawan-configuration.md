@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/lora/user-guides/aws-lorawan-configuration
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "AWS LoRaWAN 配置"
-translated_at: "2026-12-17T06:11:13.460Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 :::info
@@ -63,10 +63,10 @@ translation_source: "tm"
 ### 上传和导入证书 {#uploading-and-importing-certificates}
 
 :::info
-默认情况下，**lora** 服务在[证书 **trust-store**](/docs/authentication-authorization-accounting/certificates)中受信任，并且内置存储已包含所需的 AWS 根证书。
+默认情况下，**lora** 服务在[证书 **trust-store**](../../../authentication-authorization-accounting/certificates.md)中受信任，并且内置存储已包含所需的 AWS 根证书。
 如需手动操作，以下步骤说明如何获取并安装 AWS 根证书。
 
-如果 **lora** 服务已在[证书 **trust-store**](/docs/authentication-authorization-accounting/certificates)中启用，请跳过导入 AWS 根 CA。
+如果 **lora** 服务已在[证书 **trust-store**](../../../authentication-authorization-accounting/certificates.md)中启用，请跳过导入 AWS 根 CA。
 仍需导入各设备的唯一证书。
 :::
 

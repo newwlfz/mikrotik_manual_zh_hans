@@ -8,18 +8,18 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/hardware/disks/smart
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "S.M.A.R.T. 信息"
-translated_at: "2026-12-17T05:43:30.311Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-[*S.M.A.R.T. info CLI Reference*](/docs/cli-reference/disk/smart-info)
+[*S.M.A.R.T. info CLI Reference*](../../cli-reference/disk/smart-info.md)
 
 S.M.A.R.T.（Self-Monitoring, Analysis and Reporting Technology）是一种内置于现代存储驱动器的监控系统。通过它可以读取驱动器的诊断信息：整体健康状态、温度、使用情况、错误计数器，对于 NVMe 驱动器，还可读取 SMART/Health 属性。
 
 :::info
-S.M.A.R.T. 信息需要 [Storage](/docs/storage) 软件包。
+S.M.A.R.T. 信息需要 [存储](../../storage.md) 软件包。
 :::
 
 对于任何支持 S.M.A.R.T. 的已连接存储设备，使用 `/disk/smart-info` 命令读取诊断信息：
@@ -107,4 +107,4 @@ No Errors Logged
 
 ## Related
 
-- [磁盘](/docs/hardware)  -  格式化、挂载和管理驱动器。
+- [磁盘](../../hardware.md)  -  格式化、挂载和管理驱动器。

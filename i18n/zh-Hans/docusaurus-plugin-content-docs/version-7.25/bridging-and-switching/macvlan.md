@@ -6,13 +6,9 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/macvlan
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T14:31:44.398Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
 ---
 
-MACVLAN 可用于创建多个虚拟网络接口，每个接口都拥有各自唯一的媒体访问控制（MAC）地址，并依附于物理网络接口。该技术用于满足特定的网络需求，例如获取多个 IP 地址，或从单个物理以太网接口建立不同的 PPPoE 客户端连接，同时使用不同的 MAC 地址。与依赖带有 VLAN 标识的以太网帧的传统 [VLAN](/docs/bridging-and-switching/vlan)（虚拟局域网）接口不同，MACVLAN 在 MAC 地址层面工作，因此是特定网络场景下通用且高效的解决方案。
+MACVLAN 提供了一种创建多个虚拟网络接口的方法，每个接口都有其唯一的媒体访问控制（MAC）地址，并连接到某个物理网络接口。该技术用于满足特定的网络需求，例如从单个物理以太网接口获取多个 IP 地址，或在使用不同 MAC 地址的情况下建立各自独立的 PPPoE 客户端连接。与依赖带有 VLAN 标识符的以太网帧的传统 [VLAN](./vlan.md)（虚拟局域网）接口不同，MACVLAN 在 MAC 地址层面工作，因此对于特定网络场景而言是一种通用且高效的解决方案。
 
 :::info
 MACVLAN 接口只能接收广播数据包、发往其自身 MAC 地址的数据包以及有限数量的组播地址。如果物理接口配置了 VLAN，则 MACVLAN 接口无法接收来自该 VLAN 的数据包。

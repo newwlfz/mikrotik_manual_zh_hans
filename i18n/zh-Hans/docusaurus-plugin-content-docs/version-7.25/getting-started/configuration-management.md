@@ -1,26 +1,21 @@
 ---
-title: "配置管理"
-description: "本页介绍 MikroTik RouterOS 中的配置管理，详细说明如何通过 `/system/history` 接口或 CLI 命令撤销和重做操作，并给出防火墙规则修改示例。"
+title: "Configuration Management"
+description: 'This page explains configuration management in MikroTik RouterOS, detailing how to undo and redo actions using the `/system/history` interface or CLI commands, with examples for firewall rule modifications.'
 tags:
   - 'configuration-management'
   - 'system-backup'
   - 'safe-mode'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management
 captured_at: '2026-12-12T06:33:11.813Z'
-sidebar_label: "配置管理"
-translated_at: "2026-12-16T06:00:35.220Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
-本文介绍用于配置管理的一组命令。
+This article describes a set of commands used for configuration management.
 
-## 配置撤销与重做 {#configuration-undo-and-redo}
+## Configuration Undo and Redo
 
-在 GUI 中执行的任何操作或在 CLI 中执行的任何命令都会记录在 `/system/history` 中。可以通过在 CLI 中运行 undo 或 redo 命令，或在 GUI 中单击 Undo 和 Redo 按钮，来撤销或重做任何操作。
+Any action done in the GUI or any command executed from the CLI is recorded in `/system/history`.  You can undo or redo any action by running undo or redo commands from the CLI or by clicking on Undo and Redo buttons from the GUI.
 
-以下简单示例演示如何添加防火墙规则，以及如何撤销和重做该操作：
+A simple example to demonstrate the addition of the firewall rule and how to undo and redo the action:
 
 ```ros
 [admin@v7_ccr_bgp] /ip/firewall/filter> add chain=forward action=drop 
@@ -41,9 +36,9 @@ U --- write
 [admin@v7_ccr_bgp] /ip/firewall/filter>
 ```
 
-已添加一条防火墙规则，在 `/system/history` 中可以看到执行过的所有操作。
+We have added a firewall rule and in `/system/history` we can see all that was done.
 
-现在撤销全部操作：
+Let's undo everything:
 
 ```ros
 [admin@v7_ccr_bgp] /ip/firewall/filter> /undo 
@@ -55,8 +50,8 @@ log-prefix=""
 [admin@v7_ccr_bgp] /ip/firewall/filter>
 ```
 
-如您所见，防火墙规则已消失。  
-现在重做上一次更改：
+As you can see the firewall rule disappeared.  
+Now redo the last change:
 
 ```ros
 [admin@v7_ccr_bgp] /ip/firewall/filter> /redo 
@@ -70,7 +65,7 @@ log-prefix=""
 [admin@v7_ccr_bgp] /ip/firewall/filter>
 ```
 
-系统历史记录能够显示在执行“Undo”或“Redo”操作期间将要执行的确切 CLI 命令，即使通过 GUI 执行该操作也是如此。例如，从 WinBox 添加一条 TCP accept 规则后的详细历史输出：
+System history is capable of showing exact CLI commands that will be executed during "Undo" or "Redo" actions even if we perform the action from the GUI, for example, detailed history output after adding a TCP accept rule from WinBox:
 
 ```ros
 [admin@v7_ccr_bgp] /system/history> print detail 
@@ -89,11 +84,11 @@ U redo="" undo="" action="---" by="" policy=write time=2019-09-27 13:07:35
 [admin@v7_ccr_bgp] /system/history> 
 ```
 
-## 安全模式 {#safe-mode}
+## Safe Mode
 
-有时，更改路由器配置可能会使路由器无法访问（本地控制台除外）。这通常是误操作造成的，但连接已断开时，无法撤销上一次更改。可使用安全模式将此类风险降至最低。
+It is sometimes possible to change router configuration in a way that will make the router inaccessible (except from the local console). Usually, this is done by accident, but there is no way to undo the last change when the connection to the router is already cut. Safe mode can be used to minimize such risk.
 
-WinBox GUI 中的 **“Safe Mode”** 按钮可用于进入安全模式；在 CLI 中，可通过键盘快捷键 <kbd>F4</kbd> 或按 **[CTRL]+[X]** 进入。若要不保存 CLI 中所做的更改并退出，请按 **[CTRL]+[D]**。
+The **"Safe Mode"** button in the Winbox GUI allows you to enter Safe Mode, while in the CLI, you can access it by either using the keyboard shortcut <kbd>F4</kbd> or pressing **[CTRL]+[X]**. To exit without saving the changes made in CLI, hit **[CTRL]+[D].**
 
 ![](/img/dccbcfe9483d3bf9.webp)
 
@@ -103,7 +98,7 @@ WinBox GUI 中的 **“Safe Mode”** 按钮可用于进入安全模式；在 CL
 [admin@MikroTik] /ip/route<SAFE>
 ```
 
-显示 **Safe Mode taken** 消息，提示符也会随之变化，以表明当前会话已处于安全模式。在路由器处于安全模式期间所做的所有配置更改（包括来自其他登录会话的更改），若安全模式会话异常终止，都会被自动撤销。在系统历史记录中，可以查看所有此类将被自动撤销并带有 **F** 标志的更改：
+The message **Safe Mode taken** is displayed and the prompt changes to reflect that the session is now in safe mode. All configuration changes that are made (also from other login sessions), while the router is in safe mode, are automatically undone if the safe mode session terminates abnormally. You can see all such changes that will be automatically undone and tagged with an **F** flag in the system history:
 
 ```ros
 [admin@MikroTik] /ip/route> 
@@ -116,63 +111,63 @@ Columns:
 F route 0.0.0.0/0 added admin write 
 ```
 
-如果 telnet 连接（或 WinBox 终端）被断开，那么一段时间后（TCP 超时为 **9** 分钟），在安全模式下所做的所有更改都会被撤销。使用 **[Ctrl]+[D]** 退出会话也会撤销所有安全模式更改，而 **/quit** 则不会。
+Now, if the telnet connection (or WinBox terminal) is cut, then after a while (TCP timeout is **9** minutes) all changes that were made while in safe mode will be undone. Exiting the session by **[Ctrl]+[D]** also undoes all safe mode changes, while **/quit** does not.
 
-如果其他用户尝试进入安全模式，系统会显示以下消息：
+If another user tries to enter safe mode, he's given the following message:
 
 ```ros
 [admin@MikroTik] >
 Hijacking Safe Mode from someone - unroll/release/don't take it [u/r/d]:
 ```
 
-- [u] - 撤销安全模式下的所有更改，并将当前会话置于安全模式。
-- [r] - 保留安全模式下的当前所有更改，并将当前会话置于安全模式。安全模式的原持有者会收到相关通知。
+- [u] - undoes all safe mode changes, and puts the current session in safe mode.
+- [r] - keeps all current safe mode changes, and puts the current session in safe mode. The previous owner of safe mode is notified about this.
 
 ```ros
 [admin@MikroTik] >
 [Safe mode released by another user]
 ```
 
-- [d] - 保持一切原样。
+- [d] - leaves everything as-is.
 
-如果在 safe mode 下进行了过多更改，而历史记录中没有足够空间保存全部更改（目前历史记录最多保留最近 100 个操作），则会话将自动退出 safe mode，且不会自动撤销任何更改。因此，在 safe mode 下最好分小步更改配置。连续按两次 **[Ctrl]**+**[X]** 是清空 safe mode 操作列表的简便方法。
+If too many changes are made while in safe mode, and there's no room in history to hold them all (currently history keeps up to the 100 most recent actions), then the session is automatically put out of the safe mode, and no changes are automatically undone. Thus, it is best to change the configuration in small steps, while in safe mode. Pressing **[Ctrl]**+**[X]** twice is an easy way to empty the safe mode action list.
 
-## 系统备份与恢复 {#system-backup-and-restore}
+## System Backup and Restore
 
-[系统备份](/docs/getting-started/configuration-management/backup) 是以二进制格式完全克隆路由器配置的方法。
+[System backup](/docs/7.25/getting-started/configuration-management/backup) is the way to completely clone the router configuration in binary format.
 
-有关备份和恢复的更多信息，请参阅[此处](/docs/getting-started/configuration-management/backup)。
+More information about Backup and Restore is found [here](/docs/7.25/getting-started/configuration-management/backup).
 
-## 配置的导出与导入 {#configuration-export-and-import}
+## Configuration Export and Import
 
-RouterOS 支持以纯文本格式导出和导入部分配置。该方法可用于在不同设备之间复制配置片段，例如将整台路由器的防火墙配置克隆到另一台路由器。
+RouterOS allows exporting and importing parts of the configuration in plain text format. This method can be used to copy bits of configuration between different devices, for example, clone the whole firewall from one router to another.
 
-导出命令可在各个菜单中执行（此时仅导出该菜单及其所有子菜单的配置），也可在根菜单中执行以导出完整配置；该命令仅在 CLI 中可用。
+An export command can be executed from each menu (resulting in configuration export only from this specific menu and all its sub-menus) or from the root menu for complete config export and is available for the CLI only.
 
 :::danger
-Export 命令不会导出系统用户密码、已安装的证书、SSH 密钥、Dude 或 User-manager 数据库。
+The Export command does not export system user passwords, installed certificates, SSH keys, Dude, or a User-manager database.
 
-[已安装的证书](/docs/authentication-authorization-accounting/certificates#export-certificate)、[Dude](/docs/management-tools/dude) 和 [User Manager](/docs/authentication-authorization-accounting/user-manager#database) 数据库必须手动导出，再导入到新设备。
+[Installed certificates](/docs/authentication-authorization-accounting/certificates#export-certificate), [Dude](/docs/management-tools/dude), and [User Manager](/docs/authentication-authorization-accounting/user-manager#database) databases must be manually exported and imported into a new device.
 
-系统用户密码和用户 SSH 密钥无法导出。
+System user passwords and user SSH keys can not be exported.
 
-**警告：** 导入配置时，建议使用与导出配置时相同的 RouterOS 版本，以免某些命令在其中一个 RouterOS 版本中不存在。
+**Warning:** During config import, we suggest using the same RouterOS version used during config export to prevent cases when some of the commands do not exist in one or another RouterOS version.
 :::
 
-### 配置导出 {#configuration-export}
+### Configuration Export
 
-以下命令参数是可接受的：
+The following command parameters are accepted:
 
-| 属性 | 说明 |
+| Property | Description |
 | :-- | :-- |
-| **compact** | 仅输出已修改的配置。自 v6rc1 起，“export compact” 成为默认行为，因此 “export” 与 “export compact” 现在输出相同。 |
-| **file** | 将配置导出到指定文件。未指定文件时，导出输出将打印到终端。 |
-| **path** | 该参数用于在路由器的完整配置中包含或排除特定的配置菜单。 |
-| **show-sensitive** | 显示敏感信息，例如密码、密钥等。敏感信息默认隐藏。[包含敏感参数的菜单列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters) |
-| **terse** | 使用该参数时，export 命令将配置输出为完整命令，每条占一行，并包含对应的菜单路径。 |
-| **verbose** | 使用该参数时，export 命令将输出完整的配置参数和条目，包括默认值。 |
+| **compact** | Outputs only the modified configuration. Starting from v6rc1, "export compact" became the default behavior, so "export" and "export compact" now produce identical output. |
+| **file** | Exports configuration to a specified file. When the file is not specified export output will be printed to the terminal |
+| **path** | The parameter allows including or excluding specific configuration menus from the router's entire configuration |
+| **show-sensitive** | Shows sensitive information, like passwords, keys, etc. By default, sensitive information is hidden. [List of menus with sensitive parameters](/docs/7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters) |
+| **terse** | With this parameter, the export command will output the configuration as full commands on separate lines, each including the corresponding menu path. |
+| **verbose** | With this parameter, the export command will output the whole configuration parameters and items including defaults. |
 
-例如，从 `/ip/address` 菜单导出配置并将其保存到文件：
+For example, export configuration from the `/ip/address` menu and save it to a file:
 
 ```ros
     [admin@MikroTik] > /ip/address/print
@@ -187,9 +182,9 @@ Export 命令不会导出系统用户密码、已安装的证书、SSH 密钥、
     [admin@MikroTik] >
 ```
 
-默认情况下，export 命令仅写入用户修改过的配置，RouterOS 的默认值会被省略。
+By default, the export command writes only user-edited configuration and RouterOS defaults are omitted.
 
-例如，IPSec 默认策略不会被导出；如果修改了某个属性，则只会导出修改的内容：
+For example, the IPSec default policy will not be exported, and if we change one property then only our change will be exported:
 
 ```ros
     [admin@rack1_b4] /ip/ipsec/policy> print
@@ -209,7 +204,7 @@ Export 命令不会导出系统用户密码、已安装的证书、SSH 密钥、
     set 0 protocol=gre
 ```
 
-导出整个 `/ip/firewall` 配置（`/ip/firewall/nat` 除外）的示例
+Example of how to export entire `/ip/firewall` configuration, except `/ip/firewall/nat`
 
 ```routeros
 /export path=/ip/firewall,!/ip/firewall/nat
@@ -229,12 +224,12 @@ add action=accept chain=prerouting dst-address=192.168.88.0/24 in-interface=ethe
 :::info
 Note:
 
-**\*** 标记表示该条目为系统默认，无法手动删除。
+The **\*** flag indicates that the entry is system default and cannot be removed manually.
 :::
 
-以下是包含默认系统条目的所有菜单列表
+Here is the list of all menus containing default system entries
 
-| 菜单 | 默认条目 |
+| Menu | Default Entry |
 | :-- | :-- |
 | `/interface/wireless/security-profiles` | default |
 | `/ppp/profile` | "default", "default-encryption" |
@@ -262,21 +257,21 @@ Note:
 | `/queue/type` | "default", "ethernet-default", "wireless-default", "synchronous-default", "hotspot-default", "only-hardware-queue", "multi-queue-ethernet-default", "default-small" |
 
 :::danger
-如果某个特定菜单无法响应 export 命令，从 RouterOS v7.11 开始，export 命令输出中会在超时后打印一条错误消息（"#error exporting "/xxx" (timeout)"），然后继续处理下一个菜单。
+If some specific menu will not be able to respond to the export command, starting from RouterOS v7.11, an error message will be printed out in the export command output after a timeout ("#error exporting "/xxx" (timeout)") and the process will move on to the next menu.
 :::
 
-从 RouterOS 7.13 开始，可以导出特定菜单的部分内容。例如，可以导出路由器上多个地址列表中的某个特定地址列表。
+Starting from RouterOS 7.13, you can export parts of a specific menu. For instance, it is possible to export a specific address-list among multiple address-lists on your router.
 
 ```
 [admin@MikroTik] > ip firewall address-list export where list=mylist
 
 ```
 
-### 配置导入 {#configuration-import}
+### Configuration Import
 
-根菜单命令 import 可用于从指定文件运行配置脚本。脚本文件（扩展名为“.rsc”）可以包含任意控制台命令，包括复杂脚本。
+Root menu command import allows running a configuration script from the specified file. The script file (with extension ".rsc") can contain any console command including complex scripts.
 
-例如，加载已保存的配置文件
+For example, load a saved configuration file
 
 ```ros
 [admin@MikroTik] > import address.rsc
@@ -286,36 +281,36 @@ Script file loaded and executed successfully
 [admin@MikroTik] >
 ```
 
-`import` 命令允许指定以下参数：
+Import command allows you to specify the following parameters:
 
-| 属性 | 说明 |
+| Property | Description |
 | :-- | :-- |
-| **from-line** | 从指定的行号开始执行脚本。该选项仅在 verbose 模式下可用。 |
-| **file-name** | 要执行的脚本（.rsc）文件名。 |
-| **verbose** | 逐行读取文件并逐行执行，便于更轻松地调试语法或其他错误。 |
-| **dry-run** | 模拟导入而不进行任何配置更改，有助于发现语法错误。该选项仅在 verbose 模式下可用。 |
+| **from-line** | Start executing the script from the specified line number. This option is only available in verbose mode. |
+| **file-name** | Name of the script (.rsc) file to be executed. |
+| **verbose** | Reads each line from the file and executes individually, allowing one to debug syntax or other errors more easily. |
+| **dry-run** | Simulates the import without making any configuration changes. This helps in catching syntax errors. This option is only available in verbose mode. |
 
 :::tip
-如果设备具有需要替换的默认配置或现有配置，则必须执行配置重置。
+If the device has a default or existing configuration that requires replacement, it is necessary to initiate a configuration reset.
 
-这包括使用命令 `/system/reset-configuration` no-defaults=yes 应用干净的空配置，然后重启设备。
+This involves applying a clean, empty configuration using the command `/system/reset-configuration` no-defaults=yes, followed by a device reboot.
 :::
 
-### 自动导入 {#auto-import}
+### Auto Import
 
-也可以通过 FTP 或 SFTP 将脚本上传到路由器后**自动**执行。脚本文件必须使用扩展名 \*.auto.rsc 命名。文件中的命令执行完毕后，会创建新的 \*.auto.log 文件，其中包含导入成功或失败的信息。
+It is also possible to **automatically** execute scripts after uploading to the router with FTP or SFTP. The script file must be named with the extension \*.auto.rsc. Once the commands in the file are executed, a new \*.auto.log file is created which contains import success or failure information.
 
 :::tip
-要使文件自动执行，文件名中必须包含 .auto.rsc。
+".auto.rsc" in the filename is mandatory for a file to be automatically executed.
 :::
 
-### 导入故障排除 {#import-troubleshooting}
+### Import troubleshooting
 
-#### 导出的 .rsc 文件中需要注意的配置部分 {#configuration-parts-to-watch-out-for-in-exported-rsc-files}
+#### Configuration parts to watch out for in exported .rsc files
 
-在尝试导入到新设备之前，应从使用 /export 创建的导出文件中删除以下内容：
+Things that should be removed from export files that were created with "/export", before attempting import on a new device:
 
-- 接口重命名会与默认的 ethernet 命名方案冲突。
+- Interface renaming conflicts with the default ethernet naming scheme.
 
 ```ros
 /interface/ethernet
@@ -329,25 +324,25 @@ set [ find default-name=ether3 ] name=ether7
 set [ find default-name=ether4 ] name=ether8
 ```
 
-- 在较旧版本中，“export”的默认条目可能会以“add”命令而不是“set”命令显示。导入前应先编辑，以避免出错。
-- 检查物理接口的总数是否与新、旧设备一致。如果有缺失，.rsc 导入时将会出错。
+- In older versions "export" default entries might show with "add" instead of the "set" command. That should be edited before import to avoid errors.
+- Check if the total number of physical interfaces matches the new and old devices. If there are some missing that will result in an error during .rsc import.
 
-如果导入出现问题，请尝试以下操作：
+In case of a problematic import, attempt the following:
 
-- 使用 **dry-run** 参数模拟导入，而不做任何配置更改。这有助于发现语法错误。该选项仅在 verbose 模式下可用。
-- 重置该设备的配置。
-- 使用“verbose=yes”参数再次运行导入命令。它会在遇到已出现过的问题时停止导入过程，同时也会显示导出失败的位置。这样就能看出需要在 .rsc 导入文件中修改的地方。
+- Use the **dry-run** parameter to simulate the import without making any configuration changes. This helps in catching syntax errors. This option is only available in verbose mode.
+- Reset the configuration on that device.
+- Run the import command again with the "verbose=yes" argument. It will also stop the import process on a problem that you already encountered, but will also show the place where the export failed. This way shows you the place where things need to be edited in the .rsc import file.
 
-#### 启动延迟 {#startup-delay}
+#### Startup delay
 
-如果您的配置依赖于在执行命令时可能尚未启动的接口，建议引入延迟或监控，直到所有需要的接口都可用。以下示例脚本可让您设置预期需要的接口数量，以及等待这些接口可用的时长：
+If your configuration relies on interfaces that might not yet have started up upon command execution, it is suggested to introduce delays or to monitor until all needed interfaces are available. This example script allows you to set how many interfaces you are expecting, and how long to wait until they become available:
 
 ```ros
 {
 :local i 0
-#接口数量。需要为每个设备重新配置此数量（/interface/print count-only）
+#Number of interfaces. It is necessary to reconfigure this number for each device (/interface/print count-only)
 :local x 10
-#最大等待时间
+#Max time to wait
 :local t 30
 while ($i < $t && [:len [/interface/find]] < $x) do={
 :put $i
@@ -357,48 +352,48 @@ while ($i < $t && [:len [/interface/find]] < $x) do={
 if ($i = $t) do={
 :log warning message="Could not load all physical interfaces"
 } else={
-#脚本的其余部分
+#Rest of your script
 }
 }
 ```
 
-上述脚本将等待直到可见 10 个接口，或等待 30 秒。如果此时没有 10 个接口，它会在日志中写入一条消息。请根据需求修改变量。
+The above script will wait until there are 10 interfaces visible, or 30 seconds. If there are not 10 interfaces at this time, it will put a message in the log. Modify the variables according to your needs.
 
-## 配置重置 {#configuration-reset}
+## Configuration Reset
 
-RouterOS 允许使用 `/system/reset-configuration` 命令重置配置。
+RouterOS allows resetting configuration with the `/system/reset-configuration` command
 
-该命令清除路由器的全部配置，并将其恢复为出厂默认设置，包括登录名和密码（'admin' 和空密码，或某些型号贴纸上注明的用户密码和无线密码）。有关默认配置的详细信息，请参阅[列表](/docs/getting-started/configuration-management/default-configurations)。
+This command clears all configuration of the router and sets it to the factory defaults including the login name and password ('admin' with an empty password or, for some models, the user and wireless passwords on the sticker). For more details on the default configuration [see the list](/docs/7.25/getting-started/configuration-management/default-configurations).
 
-执行配置重置命令后，路由器将重启并加载默认配置。从 7.13 版本开始，重置后将显示许可证提示，并提供查看最终用户许可协议的选项。
+After executing the configuration reset command, the router will reboot and load the default configuration. Starting from version 7.13, following the reset, a license prompt will be displayed with the option to view the end-user license agreement.
 
 :::tip
-重置前会保存现有配置的备份文件。这样误操作重置时，即可轻松恢复先前的配置。
+The backup file of the existing configuration is stored before reset. That way you can easily restore any previous configuration if the reset is done by mistake.
 
-**注意：** 如果路由器使用 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) 安装，且已指定脚本作为初始配置，reset 命令在清除配置后将执行该脚本。若要阻止此操作，必须重新安装路由器。
+**Caution:** If the router was installed using [Netinstall](/docs/7.25/getting-started/installation-and-upgrade/netinstall) and had a script specified as the initial configuration, the reset command executes this script after purging the configuration. To stop it from doing so, you will have to reinstall the router.
 :::
 
-使用以下参数可覆盖默认重置行为：
+It is possible to override the default reset behavior with the parameters below:
 
-| 属性 | 说明 |
+| Property | Description |
 | :-- | :-- |
-| **keep-users** | 不从配置中删除现有用户 |
-| **no-defaults** | 不加载默认配置，仅清除配置 |
-| **skip-backup** | 重置前跳过自动生成备份文件 |
-| **run-after-reset** | 重置后运行指定的 .rsc 文件。这样即可加载自定义配置。<br/><br/><strong>警告：</strong>如果执行特定 .rsc 文件耗时超过 2 分钟，脚本将失败，日志中将包含 <em>"runtime limit exceeded"</em>，或在极少数情况下包含 <em>"std failure: timeout"</em> 错误。<br/> |
-| **caps-mode** | 配置重置后运行 <em>caps-mode</em> 脚本。<br/> |
+| **keep-users** | Do not remove existing users from the configuration |
+| **no-defaults** | Do not load the default configuration, just clear the configuration |
+| **skip-backup** | Skip automatic backup file generation before reset |
+| **run-after-reset** | Run the specified .rsc file after reset. That way you can load your custom configuration. <br/><br/><strong>Warning:</strong> If a specific .rsc file execution takes more than 2 minutes, a script will fail, and LOG will contain <em>"runtime limit exceeded"</em> or in rare cases <em>"std failure: timeout"</em> error. <br/> |
+| **caps-mode** | Run the <em>caps-mode</em> script after configuration reset. <br/> |
 
-例如，在不加载默认配置并跳过备份文件的情况下，执行硬重置配置：
+For example, hard reset configuration without loading default config and skipping backup file:
 
 ```ros
 [admin@MikroTik] > /system/reset-configuration no-defaults=yes skip-backup=yes
 Dangerous! Reset anyway? [y/N]: y
 ```
 
-使用 Winbox 执行相同操作：
+And the same using Winbox:
 
 ![](/img/62a5962444b7942d.webp)
 
-## 相关主题 {#related-topics}
+## Related topics
 
 <DocCardList />

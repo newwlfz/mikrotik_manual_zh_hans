@@ -2,9 +2,9 @@
 title: "dscp-to-dscp"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/dscp-to-dscp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T00:32:47.386Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -21,7 +21,7 @@ translation_source: "llm"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="new-dscp" typ="num">The new value of DSCP for the DSCP to DSCP mapping entry.</ArgTableRow>
+<ArgTableRow arg="new-dscp" typ="num">DSCP 到 DSCP 映射条目的新 DSCP 值。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

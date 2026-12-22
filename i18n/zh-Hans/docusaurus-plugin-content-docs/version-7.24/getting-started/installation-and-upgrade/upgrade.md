@@ -6,11 +6,11 @@ tags:
   - 'release-chains'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/upgrade
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T12:38:02.423Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "升级"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 MikroTik 设备已预装 RouterOS，因此通常无需安装；但在裸机 x86 PC 或虚拟机上通过 CHR 镜像安装 RouterOS 的情况除外。对于已安装的设备，升级过程十分简单。
@@ -39,7 +39,7 @@ RouterOS 版本通过多个“发布链”发布：Long term、Stable、Testing 
 如果安装了自定义软件包，下载器会考虑这一点，并下载所有必需的软件包。
 
 :::warning
-强烈建议在 RouterOS 更新后升级引导加载程序。要升级引导加载程序，请在 CLI 中执行 [`/system/routerboard/upgrade`](/docs/cli-reference/system/routerboard/upgrade) 命令，然后重启。或者，进入 GUI 的 System → RouterBOARD 菜单，单击“Upgrade”按钮，然后重启设备。
+强烈建议在 RouterOS 更新后升级引导加载程序。要升级引导加载程序，请在 CLI 中执行 [`/system/routerboard/upgrade`](../../cli-reference/system/routerboard/upgrade.md) 命令，然后重启。或者，进入 GUI 的 System → RouterBOARD 菜单，单击“Upgrade”按钮，然后重启设备。
 :::
 
 可在系统调度器中运行脚本，以**自动执行**升级过程。该脚本会向 MikroTik 升级服务器查询新版本。如果收到的响应为“New version is available”，脚本随后会执行下面的升级命令。重要提示：如果首次在较旧版本上运行此操作，将不会生效。它可能不会将最新版本视为可用版本；如果运行的是 v6.x，必须先手动选择“Upgrade”通道，以大版本升级方式升级到 v7.12.1 中间版本，之后升级通道中才会显示较新的 v7 版本。
@@ -59,9 +59,9 @@ RouterOS 版本通过多个“发布链”发布：Long term、Stable、Testing 
 - FTP - 将文件上传到根目录。
 
 :::warning
-强烈建议在升级 RouterOS 后升级 bootloader。要升级 bootloader，请在 CLI 中执行 [`/system/routerboard/upgrade`](/docs/cli-reference/system/routerboard/upgrade) 命令，然后重启设备。或者，在 GUI 中导航到 System → RouterBOARD 菜单，点击“Upgrade”按钮，然后重启设备。
+强烈建议在升级 RouterOS 后升级 bootloader。要升级 bootloader，请在 CLI 中执行 [`/system/routerboard/upgrade`](../../cli-reference/system/routerboard/upgrade.md) 命令，然后重启设备。或者，在 GUI 中导航到 System → RouterBOARD 菜单，点击“Upgrade”按钮，然后重启设备。
 
-**警告：** 无法通过串口线升级 RouterOS。使用此方法仅可升级 [RouterBOOT](/docs/getting-started/installation-and-upgrade/routerboot#simple-upgrade)。
+**警告：** 无法通过串口线升级 RouterOS。使用此方法仅可升级 [RouterBOOT](./routerboot.md#simple-upgrade)。
 :::
 
 ### 手动升级过程 {#manual-upgrade-process}
@@ -70,7 +70,7 @@ RouterOS 版本通过多个“发布链”发布：Long term、Stable、Testing 
 - 下载 **routeros *(main)*** 以及设备上已安装的额外软件包。
 - 使用前面提到的任一方法将软件包上传到设备。
 
-如果需要跳过某个特定软件包的升级，或某个软件包文件已不可用，请使用 [`/system/package/update/install ignore-missing`](/docs/cli-reference/system/package/update/install) 跳过缺失的软件包。
+如果需要跳过某个特定软件包的升级，或某个软件包文件已不可用，请使用 [`/system/package/update/install ignore-missing`](../../cli-reference/system/package/update/install.md) 跳过缺失的软件包。
 
 #### 使用 WinBox {#using-winbox}
 
@@ -118,7 +118,7 @@ Reboot, yes? [y/N]: y
 
 ## RouterOS 本地升级 {#routeros-local-upgrade}
 
-你可以通过在一台已具备所有所需软件包的设备上使用 [`/system/package/local-update`](/docs/cli-reference/system/package) 工具，来升级本地网络中的一台或多台 MikroTik 路由器。以下是一个包含 3 台路由器的简单示例（相同方法也适用于路由器数量不受限制的网络）：
+你可以通过在一台已具备所有所需软件包的设备上使用 [`/system/package/local-update`](../../cli-reference/system/package.md) 工具，来升级本地网络中的一台或多台 MikroTik 路由器。以下是一个包含 3 台路由器的简单示例（相同方法也适用于路由器数量不受限制的网络）：
 
 - 在主路由器上，将所需软件包放到 Files 菜单下：
 

@@ -7,11 +7,11 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.25/containers/apps
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T20:40:15.761Z"
+sidebar_label: "应用"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "应用"
+translation_source: "memory"
 ---
 
 #### 摘要 {#summary}
@@ -49,7 +49,7 @@ App 系统与 Container 软件包具有相同的要求：
 | 属性 | 类型 | 默认值 | 说明 |
 | :-- | :-- | :-- | :-- |
 | **auto-update** | *yes* &#124; *no* | *no* | 当有新的 Container 镜像版本可用时，启用或禁用自动更新。 |
-| **check-certificate** | *yes* &#124; *no* | *yes* | 在拉取 Container 镜像之前，根据路由器的[证书存储](/docs/authentication-authorization-accounting/certificates)验证注册表证书。 |
+| **check-certificate** | *yes* &#124; *no* | *yes* | 在拉取 Container 镜像之前，根据路由器的[证书存储](../authentication-authorization-accounting/certificates.md)验证注册表证书。 |
 | **container-command-lines** | *string* | *（空）* | 指定启动 Container 时传递给应用程序的命令行参数。 |
 | **devices** | *string* | *（空）* | 指定要传递给 Container 应用程序的额外硬件设备。 |
 | **environment** | *string* | *（空）* | 定义运行中的应用程序可用的环境变量。以键值对列表形式指定。 |

@@ -2,20 +2,16 @@
 title: "id"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/id
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T19:50:53.837Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## routing/id {#routingid}
-**类型：** 目录
+## routing/id 
+**类型：** Directory
 
-全局 Router ID 选举配置。Router ID 既可显式配置，也可从路由器的某个 IP 地址中选举产生。
+Global Router ID election configuration. The Router ID can be configured explicitly or elected from one of the router's IP addresses.
 
-对于每个 VRF 表，RouterOS 都会添加一个动态 ID 实例，从该 VRF 中的某个 IP 地址中选举 Router ID：
+For each VRF table, RouterOS adds a dynamic ID instance that elects the Router ID from one of the IP addresses in that VRF:
 
 ```text
 [admin@rack1_b33_CCR1036] /routing/id> print

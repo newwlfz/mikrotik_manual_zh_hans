@@ -2,18 +2,14 @@
 title: "group"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/user/group
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T02:11:50.734Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
 
-## user/group
-**类型：** 目录
+## user/group 
+**类型：** Directory
 
-用户组定义授予成员的权限（策略）。内置用户组 `read`、`write` 和 `full` 不可删除。完整指南请参阅 [用户](/docs/authentication-authorization-accounting/user)。
+User groups define the rights (policies) granted to the group members. The built-in groups `read`, `write` and `full` cannot be removed. See [User](/docs/authentication-authorization-accounting/user) for the full guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Group name.</ArgTableRow>

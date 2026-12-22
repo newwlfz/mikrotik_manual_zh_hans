@@ -7,17 +7,13 @@ tags:
   - 'settings'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/tftp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 RouterOS 包含一个 TFTP 服务器。简单文件传输协议（TFTP）是一种基于 UDP 的简单文件传输协议，无需认证，网络设备在启动时使用它：IP 电话和接入点通过它获取配置或固件，网络启动的计算机加载引导程序，交换机上传配置备份。该服务器从路由器的存储中提供文件，并在规则允许时接受上传。
 
-只要 `/ip/tftp` 中至少有一条已启用的访问规则，服务器就会运行。每个请求都会按顺序对照规则进行检查：第一条同时匹配客户端地址和所请求文件名的规则决定结果，没有任何规则匹配的请求则被拒绝。要从另一台 TFTP 服务器下载文件，请使用 [`/tool/fetch`](/docs/system-information-and-utilities/fetch) 并指定 `mode=tftp`。
+只要 `/ip/tftp` 中至少有一条已启用的访问规则，服务器就会运行。每个请求都会按顺序对照规则进行检查：第一条同时匹配客户端地址和所请求文件名的规则决定结果，没有任何规则匹配的请求则被拒绝。要从另一台 TFTP 服务器下载文件，请使用 [`/tool/fetch`](./fetch.md) 并指定 `mode=tftp`。
 
-设备通常通过 DHCP 获知 TFTP 服务器和文件名。在 RouterOS DHCP 服务器上，请在 [`/ip/dhcp-server/network`](/docs/cli-reference/ip/dhcp-server/network) 中设置 `next-server`（TFTP 服务器地址）和 `boot-file-name`；需要 DHCP 选项 66 或 150 的设备可从 [DHCP 选项](/docs/network-management/dhcp/server) 获取。
+设备通常通过 DHCP 获知 TFTP 服务器和文件名。在 RouterOS DHCP 服务器上，请在 [`/ip/dhcp-server/network`](../cli-reference/ip/dhcp-server/network.md) 中设置 `next-server`（TFTP 服务器地址）和 `boot-file-name`；需要 DHCP 选项 66 或 150 的设备可从 [DHCP 选项](../network-management/dhcp/server.md) 获取。
 
 :::warning
 TFTP 没有密码：规则 `ip-addresses` 中的每个客户端都能读取该规则 `req-filename` 所匹配的每个文件名，当 `read-only=no` 时还能写入。请将 `ip-addresses` 限制为确实需要该规则的设备，并让 `req-filename` 只匹配你提供的文件名：在提供文件夹或所请求名称的规则中，诸如 `.*` 的模式或空的 `req-filename` 也会匹配指向所提供文件夹之外的文件名。本页示例使用 `[^/.][^/]*`，即不含斜杠且不以点开头的名称。
@@ -25,7 +21,7 @@ TFTP 没有密码：规则 `ip-addresses` 中的每个客户端都能读取该�
 
 ## 向设备提供文件 {#serve-files-to-devices}
 
-创建一个文件夹（此处为 `tftp`），将文件复制到其中（请参阅 [Files](/docs/system-information-and-utilities/files)），然后将其提供给 LAN。将文件夹用作 `real-filename` 时会置于请求名称之前，因此请求 `phone.cfg` 将返回 `tftp/phone.cfg`；该模式接受带可选前导斜杠的名称（某些客户端会这样发送），且不接受子文件夹：
+创建一个文件夹（此处为 `tftp`），将文件复制到其中（请参阅 [文件](./files.md)），然后将其提供给 LAN。将文件夹用作 `real-filename` 时会置于请求名称之前，因此请求 `phone.cfg` 将返回 `tftp/phone.cfg`；该模式接受带可选前导斜杠的名称（某些客户端会这样发送），且不接受子文件夹：
 
 ```ros
 /file/add name=tftp type=directory
@@ -158,4 +154,4 @@ TFTP 使用 16 位对传输的数据块进行编号，因此一次传输会在 6
 /ip/tftp/set [find real-filename=tftp] allow-rollover=yes
 ```
 
-有关所有属性，请参阅 CLI 参考中的 [`/ip/tftp`](/docs/cli-reference/ip/tftp) 和 [`/ip/tftp/settings`](/docs/cli-reference/ip/tftp/settings)。
+有关所有属性，请参阅 CLI 参考中的 [`/ip/tftp`](../cli-reference/ip/tftp.md) 和 [`/ip/tftp/settings`](../cli-reference/ip/tftp/settings.md)。

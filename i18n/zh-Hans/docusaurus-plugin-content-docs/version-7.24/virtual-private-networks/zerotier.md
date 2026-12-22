@@ -6,10 +6,6 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/zerotier
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T04:00:57.402Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 [ZeroTier](https://docs.zerotier.com/) 网络虚拟机管理程序是一个自包含的网络虚拟化引擎，它在加密安全的全球点对点网络之上实现了类似 VXLAN 的以太网虚拟化层。它提供与企业级 SDN 交换机相当的高级网络虚拟化和管理能力，并且可跨越局域网和广域网，连接几乎任何类型的应用或设备。
@@ -26,7 +22,7 @@ MikroTik 已将 ZeroTier 作为面向 **ARM/ARM64** 架构的独立软件包，�
 :::info
 Important
 
-device-mode 可能会阻止 ZeroTier 功能。配置 ZeroTier 之前，请确保已在 system/device-mode 中启用该功能。([更多信息](/docs/system-information-and-utilities/device-mode)
+device-mode 可能会阻止 ZeroTier 功能。配置 ZeroTier 之前，请确保已在 system/device-mode 中启用该功能。([更多信息](../system-information-and-utilities/device-mode.md)
 :::
 
 ### 视频教程 {#video-tutorial}

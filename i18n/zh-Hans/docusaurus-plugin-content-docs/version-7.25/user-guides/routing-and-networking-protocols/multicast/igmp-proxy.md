@@ -7,10 +7,6 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/multicast/igmp-proxy
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
 ---
 
 Internet Group Management Protocol（IGMP）Proxy 可实现组播路由。它转发 IGMP 帧，通常用于无需 PIM 等更高级协议的场景。
@@ -27,7 +23,7 @@ Internet Group Management Protocol（IGMP）Proxy 可实现组播路由。它转
 默认情况下，IGMP proxy 上游接口会发送 IGMPv3 成员报告，并根据收到的查询检测上游设备（例如组播路由器）使用的 IGMP 版本。如果收到 IGMPv1/v2 查询，上游端口将回退到较低的 IGMP 版本。当 IGMPv1/v2 查询器存在计时器（400s）到期后，它将转换回 IGMPv3。IGMP proxy 的下游接口仅发送 IGMPv2 查询。
 
 :::warning
-RouterOS v7 在主 **system** 软件包中提供 IGMP proxy 配置。较旧的 RouterOS 版本需要安装额外的 **multicast** 软件包才能使用 IGMP proxy。更多详细信息，请参阅[软件包](/docs/getting-started/installation-and-upgrade/packages)。
+RouterOS v7 在主 **system** 软件包中提供 IGMP proxy 配置。较旧的 RouterOS 版本需要安装额外的 **multicast** 软件包才能使用 IGMP proxy。更多详细信息，请参阅[软件包](../../../getting-started/installation-and-upgrade/packages.md)。
 :::
 
 ## 示例 {#examples}

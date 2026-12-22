@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/ip-scan
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "IP 扫描"
-translated_at: "2026-12-13T06:13:20.119Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 IP Scan 工具允许用户根据某个网络前缀进行网络扫描，也可以通过设置要监听的接口来扫描。无论采用哪种方式，该工具都会从网络中收集特定数据：

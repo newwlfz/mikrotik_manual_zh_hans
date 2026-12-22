@@ -6,11 +6,11 @@ tags:
   - 'switching'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/l3-hardware-offloading
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:30:57.057Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "L3 硬件卸载"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 **三层硬件卸载**（**L3HW**，也称为 IP 交换或硬件路由）可将部分路由器功能卸载到交换芯片上。这样在路由数据包时可达到线速，而仅靠 CPU 根本无法实现。
@@ -80,7 +80,7 @@ L3HW 设置菜单用于配置三层硬件卸载驱动的全局参数。
 
 | 属性 | 说明 |
 | :-- | :-- |
-| **autorestart**（*yes \| no*；默认：**no**） | 发生错误时自动重启 l3hw 驱动程序。否则，如果发生错误，`l3-hw-offloading` 将被禁用，错误代码会显示在交换机设置和 [#monitor](/docs/bridging-and-switching/l3-hardware-offloading#monitor) 中。autorestart 不适用于系统故障，例如 OOM（内存不足）。 |
+| **autorestart**（*yes \| no*；默认：**no**） | 发生错误时自动重启 l3hw 驱动程序。否则，如果发生错误，`l3-hw-offloading` 将被禁用，错误代码会显示在交换机设置和 [#monitor](./l3-hardware-offloading.md#monitor) 中。autorestart 不适用于系统故障，例如 OOM（内存不足）。 |
 | **fasttrack-hw**（*yes \| no*；默认：**yes**（如果支持）） | 启用或禁用 FastTrack 硬件卸载。除非需要预留硬件 TCAM 内存（例如用于动态创建交换机 ACL 规则），否则请保持启用。并非所有交换芯片都支持 FastTrack 硬件卸载（参见 **hw-supports-fasttrack**）。 |
 | **ipv6-hw**（*yes \| no*；默认：**no**） | 启用或禁用 IPv6 硬件卸载。由于 IPv6 路由会占用大量硬件内存，仅在 IPv6 流量速度足够高、能从硬件路由中获益时才启用。 |
 | **icmp-reply-on-error**（*yes \| no*；默认：**yes**） | 由于硬件无法发送 ICMP 消息，发生错误时（例如“Time Exceeded”“Fragmentation required”等），必须将数据包重定向到 CPU 才能发送 ICMP 应答。启用 icmp-reply-on-error 有助于网络诊断，但可能带来被 DDoS 攻击利用的潜在漏洞。禁用 icmp-reply-on-error 后，发生错误时会在硬件层面静默丢弃数据包。 |
@@ -402,7 +402,7 @@ H-flag 并不表示该路由实际上已经硬件卸载；它只表示该路由�
 
 ### 路由过滤器 {#routing-filters}
 
-对于 OSPF 和 BGP 等动态路由协议，可以使用[路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)来抑制硬件卸载。例如，要在所有 OSPF 实例路由上抑制硬件卸载，请使用“**`suppress-hw-offload yes`**”属性：
+对于 OSPF 和 BGP 等动态路由协议，可以使用[路由过滤器](../user-guides/routing-and-networking-protocols/route-selection-and-filtering.md)来抑制硬件卸载。例如，要在所有 OSPF 实例路由上抑制硬件卸载，请使用“**`suppress-hw-offload yes`**”属性：
 
 ```ros
 /routing/ospf/instance
@@ -424,7 +424,7 @@ add action=accept chain=forward connection-state=established,related
 
 ### 无状态硬件防火墙 {#stateless-hardware-firewall}
 
-连接跟踪和有状态防火墙只能由 CPU 执行，而硬件可通过 [switch rules (ACL)](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl) 执行无状态防火墙。下一个示例在硬件层面阻止从 ether1 访问 MySQL 服务器，并将来自 ether2 和 ether3 的数据包重定向到 CPU/防火墙：
+连接跟踪和有状态防火墙只能由 CPU 执行，而硬件可通过 [switch rules (ACL)](./marvell-prestera-switch-chip-features.md#switch-rules-acl) 执行无状态防火墙。下一个示例在硬件层面阻止从 ether1 访问 MySQL 服务器，并将来自 ether2 和 ether3 的数据包重定向到 CPU/防火墙：
 
 ```ros
 /interface/ethernet/switch/rule
@@ -434,9 +434,9 @@ add switch=switch1 dst-address=10.0.1.2/32 dst-port=3306 ports=ether2,ether3 red
 
 ### Switch Rules (ACL) 与 Fasttrack HW Offloading 对比 {#switch-rules-acl-vs-fasttrack-hw-offloading}
 
-某些防火墙规则既可通过 [switch rules (ACL)](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl) 实现，也可通过 CPU [Firewall Filter](/docs/firewall-and-quality-of-service/firewall/filter) + Fasttrack HW Offloading 实现。两种方案都能提供接近线速的性能。那么应选择哪一种？
+某些防火墙规则既可通过 [switch rules (ACL)](./marvell-prestera-switch-chip-features.md#switch-rules-acl) 实现，也可通过 CPU [过滤器](../firewall-and-quality-of-service/firewall/filter.md) + Fasttrack HW Offloading 实现。两种方案都能提供接近线速的性能。那么应选择哪一种？
 
-首先，[并非所有设备都支持 Fasttrack 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-device-support)，而如果没有硬件卸载，Firewall Filter 就只能使用软件路由，其速度远低于硬件路由。其次，即使可以使用 Fasttrack 硬件卸载，也有一条经验法则：
+首先，[并非所有设备都支持 Fasttrack 硬件卸载](./l3-hardware-offloading.md#l3hw-device-support)，而如果没有硬件卸载，Firewall Filter 就只能使用软件路由，其速度远低于硬件路由。其次，即使可以使用 Fasttrack 硬件卸载，也有一条经验法则：
 
 :::tip
 只要有可能，就始终使用 Switch Rules (ACL)。
@@ -463,7 +463,7 @@ add switch=switch1 ports=sfp-sfpplus1 vlan-id=10 dst-address=10.0.0.0/8 new-dst-
 
 如果路由位于 VRF 中，且出口接口支持 L3HW，交换芯片将路由该数据包。可以将任何支持 L3HW 的接口（Ethernet、bonding、网桥、VLAN）与 VRF 关联。始终将主接口与 VRF 关联，而不要关联带有 `S`（从属）标志的接口，例如网桥或 bonding 端口。Fasttrack、NAT 和 VXLAN 卸载仅限 `main` 路由表。
 
-VRF 在 `/ip/vrf` 下配置。详情请参阅 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 手册。
+VRF 在 `/ip/vrf` 下配置。详情请参阅 [VRF](../user-guides/routing-and-networking-protocols/vrf.md) 手册。
 
 98DX8208、98DX8212、98DX8332、98DX3257、98DX3255 最多支持 512 个 VRF 表。其他所有受支持的交换芯片最多支持 1024 个 VRF 表。
 
@@ -473,7 +473,7 @@ L3HW 支持使用 ACL 交换机规则为入口流量分配 VRF。`/interface/eth
 
 在不支持 VRF 的交换机（98DX3xxx 和 98DX2xxx 系列）上，将 `new-vrf` 设置为 `main` 以外的任何值都会导致 `redirect-to-cpu=yes`。
 
-有关 ACL 规则的更多详细信息，请参阅[交换机规则（ACL）](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl)。
+有关 ACL 规则的更多详细信息，请参阅[交换机规则（ACL）](./marvell-prestera-switch-chip-features.md#switch-rules-acl)。
 
 ## 配置示例 {#configuration-examples}
 
@@ -687,7 +687,7 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 
 ### 尝试卸载 slow-path 连接 {#trying-to-offload-slow-path-connections}
 
-使用某些配置（例如启用网桥的“**use-ip-firewall**”设置、创建网桥 nat/filter 规则）或运行特定功能（如 sniffer 或 torch）可能会禁用 RouterOS [FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path)，从而影响正确执行 FastTrack 和 HW 卸载连接的能力。如果需要经 HW 卸载的 Fasttrack，请确保没有禁用 FastPath 的设置，并确认连接已获得“H”标志，或使用 L3HW [monitor](/docs/bridging-and-switching/l3-hardware-offloading#monitor) 命令查看 HW 卸载连接的数量。
+使用某些配置（例如启用网桥的“**use-ip-firewall**”设置、创建网桥 nat/filter 规则）或运行特定功能（如 sniffer 或 torch）可能会禁用 RouterOS [FastPath](../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path)，从而影响正确执行 FastTrack 和 HW 卸载连接的能力。如果需要经 HW 卸载的 Fasttrack，请确保没有禁用 FastPath 的设置，并确认连接已获得“H”标志，或使用 L3HW [monitor](./l3-hardware-offloading.md#monitor) 命令查看 HW 卸载连接的数量。
 
 ## L3HW 功能支持 {#l3hw-feature-support}
 
@@ -702,10 +702,10 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 | IPv6 单播路由 | **HW** | <br/><code>/interface/ethernet/switch/l3hw-settings/set ipv6-hw=yes</code><br/> | 7.6 |
 | IPv4 组播路由 | **CPU** |  |  |
 | IPv6 组播路由 | **CPU** |  |  |
-| ECMP | **HW** | 多路径路由。L3HW 使用交换芯片自身的 ECMP 哈希掩码，该掩码包含 TCP/UDP 的 L4 端口；对于硬件转发的 ECMP，所配置的哈希策略会被忽略。FastTrack 卸载的连接遵循内核 FIB 查找，并可能选择不同的下一跳。[FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 按 L3 缓存路由。 | 7.1 |
+| ECMP | **HW** | 多路径路由。L3HW 使用交换芯片自身的 ECMP 哈希掩码，该掩码包含 TCP/UDP 的 L4 端口；对于硬件转发的 ECMP，所配置的哈希策略会被忽略。FastTrack 卸载的连接遵循内核 FIB 查找，并可能选择不同的下一跳。[FastPath](../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path) 按 L3 缓存路由。 | 7.1 |
 | 黑洞路由 | **HW** | <br/><code>/ip/route/add dst-address=10.0.99.0/24 blackhole</code><br/> | 7.1 |
 | `gateway=<interface_name>` | **CPU/HW** | <br/><code>/ip/route/add dst-address=10.0.0.0/24 gateway=ether1</code><br/><br/> 仅适用于直连网络。由于硬件不知道如何发送 ARP 请求，CPU 会发送 ARP 请求并等待回复，以便在连接收到的第一个与目标 IP 地址匹配的数据包上确定目标 MAC 地址。确定目标 MAC 后，会添加硬件条目，后续所有数据包将由交换芯片处理。 | 7.1 |
-| 网桥 | **HW** | 在[硬件卸载的网桥](/docs/bridging-and-switching/l3-hardware-offloading#bridge-hardware-offloading)接口之间进行路由。 | 7.1 |
+| 网桥 | **HW** | 在[硬件卸载的网桥](./l3-hardware-offloading.md#bridge-hardware-offloading)接口之间进行路由。 | 7.1 |
 | VLAN | **HW** | 在启用了 <a href="/docs/bridging-and-switching#bridge-vlan-filtering">vlan-filtering</a> 的硬件卸载网桥接口上创建的 VLAN 接口之间进行路由。 <br/><br/><code>/interface/vlan</code><br/> | 7.1 |
 | Bonding | **HW** | 在 Bonding 接口之间进行路由。 <br/><br/><code>/interface/bonding</code><br/><br/> 只有 <code>802.3ad</code> 和 <code>balance-xor</code> Bonding 模式支持硬件卸载。 | 7.1 |
 | IPv4 防火墙 | **FW** | 用户必须在硬件加速路由和防火墙之间选择。防火墙规则由 CPU 处理。***Fasttrack*** 连接会被卸载到硬件。 | 7.1 |
@@ -714,7 +714,7 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 | VRF | **HW** | [硬件卸载的 VRF](#hardware-offloaded-vrf)。 |  |
 | VRRP | **N/A** |  |  |
 | Controller Bridge 和 Port Extender | **N/A** |  |  |
-| Traffic-Flow | **N/A** | L3HW 卸载的流量不会通过 [Traffic Flow](/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow) 报告。 |  |
+| Traffic-Flow | **N/A** | L3HW 卸载的流量不会通过 [流量走向](../diagnostics-monitoring-and-troubleshooting/traffic-flow.md) 报告。 |  |
 | VXLAN | **HW** | 支持硬件卸载的 <a href="/docs/bridging-and-switching/vxlan">VXLAN</a> 数据平面、VXLAN 封装与解封装。这允许在启用 vlan-filtering 的网桥内建立静态的一对一 VLAN 到 VXLAN 映射。目前，一些已知功能尚未实现。 <br/><strong>底层（对封装的 VXLAN 数据包进行路由）：</strong><br/> 1. VTEP 不支持通过 ECMP <br/> 2. VTEP 不支持通过 Bonding、网桥、VLAN 接口（仅支持独立的路由以太网接口） <br/> 3. VTEP 不支持通过组播 <br/> 4. VXLAN 硬件卸载仅限于 <code>main</code> 路由表。VTEP 无法在 VRF 内运行。 <br/> 5. VTEP 不支持 IPv6 <br/><strong>覆盖层（在以太网与 VXLAN 之间转发）：</strong><br/> 1. 不支持在 VXLAN 上进行 VLAN 标记 <br/> 2. 不支持在不同 VXLAN VNI 之间进行路由 <br/> 3. VTEP 彼此隔离，且没有机制控制它们之间的“水平分割”。 <br/> 4. 桥接的 VXLAN 接口不支持 IGMP 侦听。启用侦听后，VXLAN 上的 MDB 条目不会被卸载，组播流量会在以太网与 VXLAN 之间受到限制。 <br/> 5. MLAG 不支持桥接的 VXLAN 接口。 <br/><br/><code>/interface/vxlan</code><br/> | 7.18 |
 | MTU | **HW** | 硬件最多支持 8 个 MTU 配置文件。 | 7.1 |
 | QinQ 路由 | **CPU** | 堆叠的可路由 VLAN 接口将失去 L3HW 卸载，而直接在网桥接口上创建的可路由 VLAN 接口仍可使用硬件卸载。 |  |
@@ -723,7 +723,7 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 同一流中混合硬件转发的数据包和 FastTrack/CPU 转发的数据包，可能会选择不同的 ECMP 下一跳，从而导致非对称路由和连接重置。
 :::
 
-只有下表列出的设备支持 L3 硬件卸载。
+仅下表列出的设备支持 L3 HW Offloading。
 
 ## L3HW 设备支持 {#l3hw-device-support}
 
@@ -753,7 +753,7 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 
 ---
 
-<sup>1</sup> Since the total number of routes that can be offloaded is limited, prefixes with higher netmask are preferred to be forwarded by hardware (e.g., /32, /30, /29, etc.). Any other prefixes that do not fit in the HW table will be processed by the CPU. Directly connected hosts are offloaded as /32 (IPv4) or /128 (IPv6) route prefixes. The number of hosts is also limited by max-neighbor-entries in [IP Settings](/docs/cli-reference/ip/settings) / [IPv6 Settings](/docs/cli-reference/ipv6/settings).  
+<sup>1</sup> Since the total number of routes that can be offloaded is limited, prefixes with higher netmask are preferred to be forwarded by hardware (e.g., /32, /30, /29, etc.). Any other prefixes that do not fit in the HW table will be processed by the CPU. Directly connected hosts are offloaded as /32 (IPv4) or /128 (IPv6) route prefixes. The number of hosts is also limited by max-neighbor-entries in [IP Settings](../cli-reference/ip/settings.md) / [IPv6 Settings](../cli-reference/ipv6/settings.md).  
 <sup>2</sup> IPv4 and IPv6 routing tables share the same hardware memory.  
 <sup>3</sup> If a route has more paths than the hardware ECMP limit (X), only the first X paths get offloaded.
 
@@ -785,7 +785,7 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 <sup>2</sup> When the HW limit of Fasttrack or NAT entries is reached, other connections will fall back to the CPU. MikroTik's smart connection offload algorithm ensures that the connections with the most traffic are offloaded to the hardware.  
 <sup>3</sup> Fasttrack connections share the same HW memory with ACL rules. Depending on the complexity, one ACL rule may occupy the memory of 3-6 Fasttrack connections.  
 <sup>4</sup> If a Fasttrack connection requires Network Address Translation, a hardware NAT entry is created. The hardware supports both SRCNAT and DSTNAT.  
-<sup>5</sup> DX4000/DX8000 switch chips store directly connected hosts, IPv4 /32, and IPv6 /128 route entries in the FDB table rather than the routing table. The HW memory is shared between regular FDB L2 entries (MAC), IPv4, and IPv6 addresses. The number of hosts is also limited by max-neighbor-entries in [IP Settings](/docs/cli-reference/ip/settings) / [IPv6 Settings](/docs/cli-reference/ipv6/settings).  
+<sup>5</sup> DX4000/DX8000 switch chips store directly connected hosts, IPv4 /32, and IPv6 /128 route entries in the FDB table rather than the routing table. The HW memory is shared between regular FDB L2 entries (MAC), IPv4, and IPv6 addresses. The number of hosts is also limited by max-neighbor-entries in [IP Settings](../cli-reference/ip/settings.md) / [IPv6 Settings](../cli-reference/ipv6/settings.md).  
 <sup>6</sup> The switch chip has a feature set of the DX8000 series.
 
 #### 部分卸载 {#partial-offloading-1}
@@ -900,7 +900,7 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 
 如果硬件内存不足且发生部分卸载，那么作为网络管理员，更好的做法是仅卸载承载流量最多的路由，将负载较低的路由保留在 CPU 上，并避免发生部分卸载。
 
-可以通过多种方式管理这一点。可以按交换机端口进行抑制，也可以抑制静态路由，还可以[使用多种属性过滤动态路由](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)。一种示例是使用 as-path 过滤最占资源的前缀（Google、Meta），而其他所有路由则由 L3HW 抑制。
+可以通过多种方式管理这一点。可以按交换机端口进行抑制，也可以抑制静态路由，还可以[使用多种属性过滤动态路由](../user-guides/routing-and-networking-protocols/route-selection-and-filtering.md)。一种示例是使用 as-path 过滤最占资源的前缀（Google、Meta），而其他所有路由则由 L3HW 抑制。
 
 ### CRS8xx: Switch 98DX7xxx Series
 
@@ -925,4 +925,4 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 ---
 
 <sup>1</sup> Depends on the complexity of the routing table. Whole-byte IP prefixes (/8, /16, /24, etc.) occupy less HW space than others (e.g., /22). When the Routing HW table gets full, only routes with longer subnet prefixes are offloaded (/30, /29, /28, etc.) while the CPU processes the shorter prefixes. Users can fine-tune what routes to offload via routing filters (for dynamic routes) or suppressing hardware offload of static routes. IPv4 and IPv6 routing tables share the same hardware memory.  
-<sup>2</sup> 98DX7xxx switch chips store directly connected hosts, IPv4 /32 route entries, and IPv6 /128 route entries in the FDB table rather than the routing table. The HW memory is shared between regular FDB L2 entries (MAC), IPv4 addresses, and IPv6 addresses. The number of hosts is also limited by max-neighbor-entries in [IP Settings](/docs/cli-reference/ip/settings) / [IPv6 Settings](/docs/cli-reference/ipv6/settings).
+<sup>2</sup> 98DX7xxx switch chips store directly connected hosts, IPv4 /32 route entries, and IPv6 /128 route entries in the FDB table rather than the routing table. The HW memory is shared between regular FDB L2 entries (MAC), IPv4 addresses, and IPv6 addresses. The number of hosts is also limited by max-neighbor-entries in [IP Settings](../cli-reference/ip/settings.md) / [IPv6 Settings](../cli-reference/ipv6/settings.md).

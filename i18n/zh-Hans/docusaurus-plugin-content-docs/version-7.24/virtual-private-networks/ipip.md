@@ -6,10 +6,6 @@ tags:
   - 'tunnel'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/ipip
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:59:31.160Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 IPIP（IP-in-IP）是 RFC 2003 中定义的一种简单隧道协议，它将 IP 数据包封装在另一个 IP 首部中，以便在两个端点之间传输流量。在 RouterOS 中，可使用 IPIP 跨越中间 IP 网络在路由器之间创建点对点隧道。
@@ -29,7 +25,7 @@ IPIP 的典型用例包括：通过互联网为私有网络建立隧道、在远
 | **clamp-tcp-mss** (*yes \| no*; 默认值：**yes**) | 控制是否修改收到的 TCP SYN 数据包的 MSS 大小。启用后，如果当前 MSS 大小超过隧道接口 MTU（考虑 TCP/IP 开销），路由器将修改收到的 TCP SYN 数据包的 MSS 大小。收到的封装数据包仍包含原始 MSS，只有在解封装之后才会修改 MSS。 |
 | **dont-fragment** (*inherit \| no*; 默认值：**no**) | 是否在相关数据包中包含 DF 位：<br/><em>no</em> - 需要时进行分片，<em>inherit</em> - 使用原始数据包的 Don't Fragment 标志。<br/>（未设置 Don't Fragment 时：inherit - 数据包可能被分片。） |
 | **dscp** (*inherit \| integer [0-63]*; 默认值：) | 将 IPIP 报头中的 dscp 值设置为固定值，或继承从隧道流量中获取的 dscp 值。 |
-| **ipsec-secret** (*string*; 默认值：) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 指定 secret 后，路由器会向 remote-address 添加使用预共享密钥的动态 ipsec 对等体，并添加使用默认值的策略（默认情况下 phase2 使用 sha1/aes128cbc）。 |
+| **ipsec-secret** (*string*; 默认值：) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 指定 secret 后，路由器会向 remote-address 添加使用预共享密钥的动态 ipsec 对等体，并添加使用默认值的策略（默认情况下 phase2 使用 sha1/aes128cbc）。 |
 | **local-address** (*IP*; 默认值：) | 路由器上供 IPIP 隧道使用的 IP 地址。 |
 | **mtu** (*integer*; 默认值：**1480**) | 三层最大传输单元。 |
 | **keepalive** (*integer[/time],integer 0..4294967295*; 默认值：**10s,10**) | keepalive 参数用于设置时间间隔，即使隧道远端断开，隧道运行标志在该时间间隔内仍保持置位。如果配置的时间和重试次数失败，则清除接口运行标志。参数按以下格式书写：`KeepaliveInterval,KeepaliveRetries`，其中 KeepaliveInterval 为时间间隔，KeepaliveRetries 为重试次数。默认情况下，keepalive 设置为 10 秒和 10 次重试。要禁用，请设置 `/interface/ipip/set ipip1 keepalive=no`。 |

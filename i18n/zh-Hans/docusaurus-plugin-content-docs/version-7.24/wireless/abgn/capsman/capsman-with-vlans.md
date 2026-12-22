@@ -7,16 +7,16 @@ tags:
   - 'bridging'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/capsman/capsman-with-vlans
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T04:36:41.178Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "CAPsMAN 与 VLAN"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 摘要 {#summary}
 
-可以为家庭或办公环境创建集中式接入点管理方案，并可扩展到多个接入点。此类方案配置起来相当简单，已在[简单的 CAPsMAN 设置](/docs/wireless/abgn/capsman/ap-controller-capsman#simple-setup-of-a-capsman-system)指南中说明；但对于更复杂的方案，可能需要使用 VLAN。CAPsMAN 能够在特定条件下分配特定的 VLAN ID。本指南将举例说明如何根据无线客户端所连接的 AP，为无线数据包分配 VLAN ID。使用 VLAN 的 CAPsMAN 可通过[本地转发模式](/docs/wireless/abgn/capsman/ap-controller-capsman#local-forwarding-mode)或 [CAPsMAN 转发模式](/docs/wireless/abgn/capsman/ap-controller-capsman#manager-forwarding-mode)实现：本地转发模式允许在 AP 与 CAPsMAN 路由器之间使用交换机来交换数据包（以获得更高吞吐量），而当所有流量始终需要转发到 CAPsMAN 路由器时（大多数情况下是为了过滤数据包），则应使用 CAPsMAN 转发模式。
+可以为家庭或办公环境创建集中式接入点管理方案，并可扩展到多个接入点。此类方案配置起来相当简单，已在[简单的 CAPsMAN 设置](./ap-controller-capsman.md#simple-setup-of-a-capsman-system)指南中说明；但对于更复杂的方案，可能需要使用 VLAN。CAPsMAN 能够在特定条件下分配特定的 VLAN ID。本指南将举例说明如何根据无线客户端所连接的 AP，为无线数据包分配 VLAN ID。使用 VLAN 的 CAPsMAN 可通过[本地转发模式](./ap-controller-capsman.md#local-forwarding-mode)或 [CAPsMAN 转发模式](./ap-controller-capsman.md#manager-forwarding-mode)实现：本地转发模式允许在 AP 与 CAPsMAN 路由器之间使用交换机来交换数据包（以获得更高吞吐量），而当所有流量始终需要转发到 CAPsMAN 路由器时（大多数情况下是为了过滤数据包），则应使用 CAPsMAN 转发模式。
 
 在本示例中，如果无线客户端连接到 **WiFi\_WORK**，就将其分配到 **VLAN10**；如果连接到 **WiFi\_GUEST**，则分配到 **VLAN20**。我们将结合使用虚拟 AP 与 CAPsMAN，在单个物理设备上为无线客户端创建多个可供连接的 SSID。还将通过 CAPsMAN 配置规则展示如何为单个物理设备使用单个 SSID 的示例。
 
@@ -86,7 +86,7 @@ add address=192.168.20.0/24 dns-server=8.8.8.8 gateway=192.168.20.1
 
 ### 交换机 {#switch}
 
-在本示例中，将使用 [网桥 VLAN 过滤](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports) 来过滤未知 VLAN，并将其他设备分配到相同网络。部分设备可将此操作卸载到内置交换芯片；如需了解在不同类型设备上的配置方法，请参阅 [基础 VLAN 交换](/docs/bridging-and-switching/user-guides/basic-vlan-switching) 指南。
+在本示例中，将使用 [网桥 VLAN 过滤](../../../bridging-and-switching.md#vlan-example-trunk-and-access-ports) 来过滤未知 VLAN，并将其他设备分配到相同网络。部分设备可将此操作卸载到内置交换芯片；如需了解在不同类型设备上的配置方法，请参阅 [基础 VLAN 交换](../../../bridging-and-switching/user-guides/basic-vlan-switching.md) 指南。
 
 - 配置网桥 VLAN 过滤：
 
@@ -137,7 +137,7 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
  2  D  wlan5                         bridge1                         20     0x80         10                 10       none
 ```
 
-完成！将无线客户端连接到 AP，并检查连通性。
+就这样！将无线客户端连接到 AP，并检查连通性。
 
 ## 使用 CAPsMAN 转发模式 {#using-capsman-forwarding-mode}
 

@@ -3,9 +3,6 @@ title: "Cube Lite60"
 slug: /cube-lite60
 source: https://manual.mikrotik.com/hardware/cube-lite60
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/cube-lite60-4d7ed9c7f2202d7a7a4f5a01d2a625ea.pdf" target="_blank" rel="noopener">PDF 文件</a>。

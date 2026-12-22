@@ -6,10 +6,6 @@ tags:
   - 'profiler'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/profiler
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T06:42:12.400Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Profiler 工具显示 RouterOS 中每个正在运行的进程的 CPU 使用率。它有助于识别哪个进程占用了最多的 CPU 资源。  

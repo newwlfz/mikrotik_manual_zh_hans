@@ -9,10 +9,6 @@ tags:
   - 'settings'
 source: https://manual.mikrotik.com/docs/hardware/routerboard
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T13:09:23.493Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 在 RouterBOARD 设备上，可通过 `/system/routerboard` 菜单查看基本的硬件和固件信息。

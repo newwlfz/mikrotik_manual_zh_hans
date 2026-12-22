@@ -1,5 +1,5 @@
 ---
-title: "链路聚合"
+title: "绑定"
 description: "绑定可将多个以太网接口组合为一条虚拟链路，以实现更高带宽和故障转移；MikroTik RouterOS 支持多种模式，包括 LACP，并支持针对特定芯片的硬件卸载。"
 tags:
   - 'bonding'
@@ -7,11 +7,11 @@ tags:
   - 'arp-monitoring'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/bonding
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 sidebar_label: "链路聚合"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 摘要 {#summary}
@@ -21,17 +21,17 @@ sidebar_label: "链路聚合"
 绑定（Bonding）是一种技术，可将多个类以太网接口聚合为一条虚拟链路，从而提高数据速率并提供故障转移。
 
 :::warning
-接口绑定不会创建具有更高链路速率的接口。接口绑定会创建一个虚拟接口，以便在多个接口上对流量进行负载均衡。更多详情请参阅 [LAG 接口与负载均衡](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#lag-interfaces-and-load-balancing)。
+接口绑定不会创建具有更高链路速率的接口。接口绑定会创建一个虚拟接口，可在多个接口之间对流量进行负载均衡。详情请参阅 [LAG 接口与负载均衡](../bridging-and-switching/user-guides/layer2-misconfiguration.md#lag-interfaces-and-load-balancing) 页面。
 :::
 
 :::info
-配备 Marvell Prestera 交换机和 88E6393X、88E6191X、88E6190 交换芯片的 MikroTik 设备支持绑定接口的网桥硬件卸载。
+配备 Marvell Prestera 交换机以及 88E6393X、88E6191X、88E6190 交换芯片的 MikroTik 设备，支持在绑定接口上进行网桥硬件卸载。
 
-仅 `802.3ad`（LACP）、`balance-xor`（静态 LAG）和 `active-backup` 绑定模式支持硬件卸载；其他绑定模式将使用 CPU 资源。
+仅 `802.3ad`（LACP）、`balance-xor`（静态 LAG）和 `active-backup` 绑定模式支持硬件卸载；其他绑定模式将占用 CPU 资源。
 
-配备 Marvell Prestera 交换机的 MikroTik 设备始终使用 Layer2+Layer3+Layer4 作为发送哈希策略，而 88E6393X、88E6191X、88E6190 交换芯片仅限使用 Layer2 发送哈希。在启用硬件卸载时手动更改发送哈希策略将不会生效。
+配备 Marvell Prestera 交换机的 MikroTik 设备始终使用 Layer2+Layer3+Layer4 作为发送哈希策略，而 88E6393X、88E6191X、88E6190 交换芯片则仅限于 Layer2 发送哈希。在使用硬件卸载时手动更改发送哈希策略将不起作用。
 
-更多详情请参阅 [Marvell Prestera 交换机芯片特性](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)。
+详情请参阅 [Marvell Prestera 交换芯片功能](../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
 :::
 
 ## 快速设置指南 {#quick-setup-guide}
@@ -217,4 +217,4 @@ Flags: A - active, P - partner
 
 ## 另请参阅 {#see-also}
 
-- [Configuration example - VLANs with bonds](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#configuration-example---vlans-with-bonds)
+- [Configuration example - VLANs with bonds](../bridging-and-switching/marvell-prestera-switch-chip-features.md#configuration-example---vlans-with-bonds)

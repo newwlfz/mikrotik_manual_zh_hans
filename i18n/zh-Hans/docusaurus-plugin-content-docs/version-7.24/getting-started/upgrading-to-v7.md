@@ -6,18 +6,18 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/upgrading-to-v7
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T13:08:05.039Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "升级到 v7"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 简介 {#introduction}
 
 本文档介绍将 RouterOS 升级到 v7 大版本的建议步骤，以及升级过程中可能遇到的注意事项。
 
-从 v6 升级到 v7 的方式与在 v6 各版本之间升级相同。详细步骤请参阅[升级手册](/docs/getting-started/installation-and-upgrade/upgrade)。如果当前运行的是 RouterOS v6 或更早版本，建议先升级到 v6 的最新稳定版或长期支持版。
+从 v6 升级到 v7 的方式与在 v6 各版本之间升级相同。详细步骤请参阅[升级手册](./installation-and-upgrade/upgrade.md)。如果当前运行的是 RouterOS v6 或更早版本，建议先升级到 v6 的最新稳定版或长期支持版。
 
 :::info
 在大多数使用上述 v6 版本可正常运行的 RouterOS 环境中，无需额外步骤。升级到 v7 会自动转换配置，设备将立即正常工作。
@@ -91,15 +91,15 @@ RouterOSv7 使用模板将接口与模板进行匹配，并应用所匹配模板
 
 不带 action 的多条规则会堆叠到一条规则中，并像防火墙一样按顺序执行；这是因为 “set” 参数的顺序很重要，每行写一个 “set” 可以更易于自上而下理解已应用了哪些操作。
 
-更多 RouterOSv7 路由过滤器示例请见[此处](/docs/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7#routing-filters)。
+更多 RouterOSv7 路由过滤器示例请见[此处](../user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md#routing-filters)。
 
 ### PIM-SM
 
-将 RouterOS 升级到 v7 不会保留与 PIM 相关的配置。升级后，组播路由配置将在 `/routing/pimsm` 菜单下提供，且不再需要额外的 “multicast” 软件包。更多信息请见[此处](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm)。
+将 RouterOS 升级到 v7 不会保留与 PIM 相关的配置。升级后，组播路由配置将在 `/routing/pimsm` 菜单下提供，且不再需要额外的 “multicast” 软件包。更多信息请见[此处](../user-guides/routing-and-networking-protocols/multicast/pim-sm.md)。
 
 ### User Manager
 
-RouterOSv7 提供了全新且经过重新设计的 User Manager 实现，配置现已集成到 RouterOS WinBox 和控制台（不提供 WEB 管理配置界面），更多信息请见[此处](/docs/authentication-authorization-accounting/user-manager)。无法直接从旧版 User Manager 迁移，但可以从 `/user-manager/database/migrate-legacy-db` 迁移旧数据库。不过，最好从头开始配置。
+RouterOSv7 提供了全新且经过重新设计的 User Manager 实现，配置现已集成到 RouterOS WinBox 和控制台（不提供 WEB 管理配置界面），更多信息请见[此处](../authentication-authorization-accounting/user-manager.md)。无法直接从旧版 User Manager 迁移，但可以从 `/user-manager/database/migrate-legacy-db` 迁移旧数据库。不过，最好从头开始配置。
 
 ### 新功能 {#new-features}
 

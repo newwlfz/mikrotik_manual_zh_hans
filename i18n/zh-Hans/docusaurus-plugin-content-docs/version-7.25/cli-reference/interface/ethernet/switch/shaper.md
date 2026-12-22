@@ -2,19 +2,15 @@
 title: "shaper"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/shaper
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T01:59:12.863Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## interface/ethernet/switch/shaper
+## interface/ethernet/switch/shaper 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
-流量整形（traffic shaping）用于限制从接口发出的数据流的速率和突发大小。整形器通过令牌桶实现。如果数据包超过最大速率或突发大小，即令牌不足以发送该数据包，则该数据包会被缓存在缓冲区中，直到有足够的令牌再将其发送出去。
+Traffic shaping restricts the rate and burst size of the flow which is transmitted out from the interface. The shaper is implemented by a token bucket. If the packet exceeds the maximum rate or the burst size, which means not enough tokens for the packet, the packet is stored in the buffer until there are enough tokens to transmit it.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

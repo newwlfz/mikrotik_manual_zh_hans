@@ -1,5 +1,5 @@
 ---
-title: "VLAN 交换基础"
+title: "基础 VLAN 交换"
 description: "本页概述 MikroTik RouterOS 上的基本 VLAN 交换配置，涵盖搭载 Marvell Prestera 和 RTL8367/CRS 系列交换芯片的设备设置，包括硬件卸载的 VLAN 过滤和端口配置示例。"
 tags:
   - 'vlan'
@@ -7,11 +7,11 @@ tags:
   - 'bridging'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/basic-vlan-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "VLAN 交换基础"
-translated_at: "2026-12-12T13:39:24.476Z"
+sidebar_label: "基本 VLAN 交换"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ---
@@ -43,7 +43,7 @@ add address=192.168.99.1/24 interface=MGMT
 set bridge1 vlan-filtering=yes
 ```
 
-更详细的示例请参见[此处](/docs/bridging-and-switching#bridge-vlan-filtering)。
+更多详细示例请参阅[此处](../../bridging-and-switching.md#bridge-vlan-filtering)。
 
 :::info
 从 RouterOS v7 开始，RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531 和 EN7523 交换芯片可以使用硬件卸载的 VLAN 过滤。
@@ -83,7 +83,7 @@ add address=192.168.99.1/24 interface=MGMT
 set drop-if-invalid-or-src-port-not-member-of-vlan-on-ports=ether1,ether2,ether3
 ```
 
-更详细的示例请参阅[此处](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples#vlan)。
+更多详细示例请参阅[此处](./crs1xx-2xx-series-switches-examples.md#vlan)。
 
 ## 其他带有内置交换芯片的设备 {#other-devices-with-a-built-in-switch-chip}
 
@@ -111,12 +111,12 @@ set ether3 vlan-mode=secure vlan-header=always-strip default-vlan-id=30
 set switch1-cpu vlan-header=leave-as-is vlan-mode=secure
 ```
 
-更详细的示例请参阅[此处](/docs/bridging-and-switching/switch-chip-features#setup-examples)。
+更多详细示例请参阅[此处](../switch-chip-features.md#setup-examples)。
 
 :::info 适用性与范围
 本配置适用于 RouterBOARD 系列设备（RB4xx、RB9xx、RB2011、RB3011、hAP、hEX、cAP 等）。
 
-并非所有带有交换芯片的设备都支持硬件级 VLAN 交换。如果设备支持 `VLAN table`，则可以使用内置交换芯片。使用 `/interface/ethernet/switch/print` 或[兼容性表](/docs/bridging-and-switching/switch-chip-features)检查芯片的能力。
+并非所有带有交换芯片的设备都支持硬件级 VLAN 交换。如果设备支持 `VLAN table`，则可以使用内置交换芯片。使用 `/interface/ethernet/switch/print` 或[兼容性表](../switch-chip-features.md)检查芯片的能力。
 :::
 
 :::warning 硬件限制与配置规则
@@ -151,4 +151,4 @@ add address=192.168.99.1/24 interface=MGMT
 set bridge1 vlan-filtering=yes
 ```
 
-更多详细示例请参阅[此处](/docs/bridging-and-switching#bridge-vlan-filtering)。
+更多详细示例请参阅[此处](../../bridging-and-switching.md#bridge-vlan-filtering)。

@@ -7,6 +7,9 @@ tags:
   - 'traceroute'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traceroute
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 Traceroute 列出数据包在前往远程主机途中经过的路由器，并显示每个路由器响应的探测次数和响应时间。使用该工具可查找连接故障或变慢的位置，包括自身网络、ISP 网关或更远处。若仅需测试单台主机是否响应，使用 [ping](./ping.md)。

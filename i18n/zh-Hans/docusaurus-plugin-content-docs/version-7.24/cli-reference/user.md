@@ -2,9 +2,9 @@
 title: "user"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/user
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:17:48.459Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -22,8 +22,8 @@ translation_source: "llm"
 <ArgTableRow arg="name" typ="string" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="group" typ="enum" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="password" typ="string" mandatory="1"></ArgTableRow>
-<ArgTableRow arg="inactivity-timeout" typ="time">period after which inactivity policy is applied</ArgTableRow>
-<ArgTableRow arg="inactivity-policy" typ="enum (none | logout | lockscreen)">specify action taken after inactivity timeout</ArgTableRow>
+<ArgTableRow arg="inactivity-timeout" typ="time">不活动策略开始生效的时长</ArgTableRow>
+<ArgTableRow arg="inactivity-policy" typ="enum (none | logout | lockscreen)">指定不活动超时后执行的操作</ArgTableRow>
 <ArgTableRow arg="address" typ="object { address: alt { address: ipPrefix
 , address: ip6Prefix
  }

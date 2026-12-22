@@ -7,10 +7,6 @@ tags:
   - 'sshfs'
 source: https://manual.mikrotik.com/docs/7.25/storage/sshfs
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:43:47.904Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 SSHFS（SSH 文件系统）通过 SSH 将远程文件夹挂载为路由器上的本地磁盘。使用 `/disk/add type=sshfs` 进行配置，随后远程目录会像其他已挂载存储一样出现在 `/file` 下，因此可以在本地浏览和复制文件。

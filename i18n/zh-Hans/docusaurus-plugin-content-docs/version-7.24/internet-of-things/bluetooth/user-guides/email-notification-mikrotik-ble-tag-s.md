@@ -1,25 +1,25 @@
 ---
-title: "MikroTik BLE tag 加速度计触发时的电子邮件通知"
+title: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "MikroTik BLE tag 加速度计触发时的电子邮件通知"
-translated_at: "2026-12-21T09:33:50.284Z"
+sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
 ### 简介 {#introduction}
 
 本指南将简要分步演示：如何将 KNOT 设置为在检测到 [TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) 或 [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out) 标签上报的“已触发”状态时，发送电子邮件通知。
 
-两个标签均内置加速度计，可检测自由落体、唤醒/移动以及倾斜状态。当标签配置为广播 [MikroTik format](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats) 数据负载，并启用加速度计触发（通过 MikroTik Beacon Manager 应用）时 → 一旦检测到触发条件，标签将立即广播一个广播数据负载/报告。
+两个标签均内置加速度计，可检测自由落体、唤醒/移动以及倾斜状态。当标签配置为广播 [MikroTik format](../mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md) 数据负载，并启用加速度计触发（通过 MikroTik Beacon Manager 应用）时 → 一旦检测到触发条件，标签将立即广播一个广播数据负载/报告。
 
-对于 [iOS](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices)，触发设置如下所示（处于禁用状态/默认设置）：
+对于 [iOS](../mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md)，触发设置如下所示（处于禁用状态/默认设置）：
 
 ![](/img/bc61dd8531591e00.webp)
 
-对于 [Android](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices)，触发设置如下所示（处于禁用状态/默认设置）：
+对于 [Android](../mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md)，触发设置如下所示（处于禁用状态/默认设置）：
 
 ![](/img/afeda0f2e01597f6.webp)
 
@@ -43,7 +43,7 @@ translation_source: "llm"
 
 在此示例中，我们需要将标签设置为在 **MikroTik 格式** 下工作。在 MikroTik 格式中，每个负载的第 21 个八位字节将指示其被触发的原因。
 
-有关如何启用触发器的说明，可参阅 [iOS](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices) 和/或 [Android](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices) 指南（**“Advertisement”/Beacon settings** 部分）。
+有关如何启用触发器的说明，可参阅 [iOS](../mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md) 和/或 [Android](../mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md) 指南（**“Advertisement”/Beacon settings** 部分）。
 
 为更轻松地“激活”触发器，还可按照 iOS 和/或 Android 指南（**Free Fall Threshold and Duration** 部分）修改触发器的设置。为便于测试，并更快地“触发”检测，可将 **Free Fall Duration** 参数改为“0”秒（这样可确保，任何在所有轴上均处于阈值内的加速度都会被立即检测为“freefalling”事件）。
 
@@ -61,7 +61,7 @@ translation_source: "llm"
 
 #### 蓝牙扫描器 {#bluetooth-scanner}
 
-转到 [IoT>Bluetooth>Scanners](/docs/internet-of-things/bluetooth) 选项卡，并确保其已启用：
+转到 [IoT>Bluetooth>Scanners](../../bluetooth.md) 选项卡，并确保其已启用：
 
 ![](/img/0f166b184bb52a00.webp)
 
@@ -77,7 +77,7 @@ translation_source: "llm"
 
 #### Email
 
-转到 [Tools>Email](/docs/system-information-and-utilities/e-mail) 部分，并设置一个您选择的电子邮件服务器。
+转到 [Tools>Email](../../../system-information-and-utilities/e-mail.md) 部分，并设置一个您选择的电子邮件服务器。
 
 本指南将使用所示的 **GMAIL** 示例。
 
@@ -89,7 +89,7 @@ translation_source: "llm"
 
 ##### 选项 (a) {#option-a}
 
-转到 [System>Scripts](/docs/developer-guides/scripting) 菜单，并在其中添加一个新脚本。
+转到 [System>Scripts](../../../developer-guides/scripting.md) 菜单，并在其中添加一个新脚本。
 
 你可以复制下面的脚本。将下面的脚本复制到“记事本”中，然后再复制到脚本的“**Source:**”字段中。
 
@@ -246,7 +246,7 @@ $messageS
 
 可以将该行中的 `do={/tool e-mail...` 部分改为，例如，`do={/tool fetch...` 或 `do={/iot mqtt publish...`。这样，就可以改为发送 HTTP POST 请求或 MQTT 发布消息。
 
-如果希望在检测到触发器时收到手机通知，还可以使用 IFTTT 服务（向 IFTTT webhook 发送 HTTP POST 请求），具体方法请参阅我们在[此处](/docs/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag)提供的另一篇指南。
+如果希望在检测到触发器时收到手机通知，还可以使用 IFTTT 服务（向 IFTTT webhook 发送 HTTP POST 请求），具体方法请参阅我们在[此处](./ifttt-app-notifications-ble-tag.md)提供的另一篇指南。
 :::
 可以通过命令“**/system script run triggernotification**”手动运行脚本，也可以在 **Script List** 部分下点击“**Run Script**”按钮。
 

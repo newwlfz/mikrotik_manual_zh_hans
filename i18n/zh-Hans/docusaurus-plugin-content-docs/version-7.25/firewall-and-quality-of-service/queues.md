@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/queues
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "队列"
-translated_at: "2026-12-16T05:03:03.322Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本节介绍 RouterOS 的队列和带宽管理。可使用本节配置 HTB、PCQ、突发行为、队列大小以及用于流量整形的队列类型。
@@ -31,12 +31,12 @@ translation_source: "llm"
 - 应用不同的基于时间的限制。
 - 在用户之间平均共享可用流量，或根据信道负载共享。
 
-MikroTik RouterOS 中的队列实现基于 Hierarchical Token Bucket (HTB)。HTB 可创建分层队列结构，并确定队列之间的关系。这些分层结构可在两个不同位置附加。[数据包流向图](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) 展示了 *input* 和 *postrouting* 链。
+MikroTik RouterOS 中的队列实现基于 Hierarchical Token Bucket（HTB）。HTB 允许创建分层队列结构，并确定队列之间的关系。这些分层结构可以挂接到两个不同的位置。[数据包流图](./packet-flow-in-routeros.md) 同时展示了 *input* 和 *postrouting* 两条链。
 
 在 RouterOS 中配置队列有两种不同的方式：
 
-- `/queue/simple` 菜单 — 用于简化简单、日常队列任务的配置（例如单个客户端的上传/下载限制、p2p 流量限制等）。
-- `/queue/tree` 菜单 — 用于实现高级队列任务（例如全局优先级策略和 `/user/group` 限制）。需要来自 [`/ip/firewall/mangle`](/docs/firewall-and-quality-of-service/firewall/mangle) 的已标记数据包流。
+- `/queue/simple` 菜单：用于简化简单的日常队列配置任务（例如单个客户端的上传/下载限制、p2p 流量限制等）。
+- `/queue/tree` 菜单：用于实现高级队列任务（例如全局优先级策略以及 `/user/group` 限制）。需要来自 [`/ip/firewall/mangle`](./firewall/mangle.md) 功能的已标记数据包流。
 
 RouterOS 支持按 8 个级别配置队列：第一级是来自 `/queue/interface` 菜单的接口队列，其余 7 级是可在 Queue Simple 和/或 Queue Tree 中创建的较低级别队列。
 
@@ -88,14 +88,14 @@ Simple queue 的 target 根据 src 和 dst 地址匹配数据包。如果 src �
 
 #### 其他属性 {#other-properties}
 
-- **name** (Text)：唯一队列标识，可用作其他队列的 **parent** 选项值。
-- **direction** (*both* | *upload* | *download*)：指定要限制的方向：
-  - *both* - 限制下载和上传流量。
-  - *upload* - 仅限制到目标的流量。
+- **name**（Text）：唯一的队列标识符，可用作其他队列的 **parent** 选项值。
+- **direction**（*both* | *upload* | *download*）：指定要限制的方向：
+  - *both* - 同时限制下载和上传流量。
+  - *upload* - 仅限制发往目标的流量。
   - *download* - 仅限制来自目标的流量。
-- **time** （*TIME-TIME,sun,mon,tue,wed,thu,fri,sat* - *TIME* 为本地时间，所有星期名称均为可选；默认：未设置）：指定特定队列生效的时间。路由器必须设置正确的时间。
-- **dst-address** (IP address/netmask)：仅选择特定数据流（从目标地址到该目的地址）进行限制，并说明目标、dst 和 upload 的含义及区别。
-- **packet-marks**（逗号分隔的数据包标记名称列表）：使用来自 `/ip/firewall/mangle` 的已标记数据包。请参阅 RouterOS [数据包流转图](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)。必须在简单队列之前（在 *global-in* HTB 队列之前）标记数据包，否则目标的下载限制将无法生效。在 *global-in* 之前唯一的 mangle 链是 *prerouting*。
+- **time**（*TIME-TIME,sun,mon,tue,wed,thu,fri,sat* - *TIME* 为本地时间，所有日期名称均可选；默认值：未设置）：允许指定特定队列生效的时间。路由器必须具有正确的时间设置。
+- **dst-address**（IP 地址/子网掩码）：允许仅对特定流（从目标地址到该目的地址）进行限速，并说明什么是 target、什么是 dst、什么是 upload，以及什么不是。
+- **packet-marks**（以逗号分隔的数据包标记名称列表）：允许使用来自 `/ip/firewall/mangle` 的已标记数据包。请参阅 RouterOS 的[数据包流向图](./packet-flow-in-routeros.md)。必须在简单队列之前（在 *global-in* HTB 队列之前）标记数据包，否则目标的下载限速将无法生效。*global-in* 之前唯一的 mangle 链是 *prerouting*。
 
 #### HTB 属性 {#htb-properties}
 
@@ -362,7 +362,7 @@ CoDel - 带受控延迟（CoDel）的公平队列（FQ）使用随机确定的�
 
 CAKE （Common Applications Kept Enhanced） 集成了主动队列管理、流和主机公平性、可选整形器、DiffServ 处理和链路层开销补偿。
 
-有关配置指导、推荐默认值、方向和队列放置位置，以及各项功能的说明，请参阅 [CAKE](/docs/firewall-and-quality-of-service/queues/queue-types/cake)。有关 RouterOS 属性和可接受值的完整源生成列表，请参阅 [`/queue/type` CLI 参考](/docs/cli-reference/queue/type)。
+有关配置指导、推荐默认值、方向和队列放置位置，以及各项功能的说明，请参阅 [CAKE](./queues/queue-types/cake.md)。有关 RouterOS 属性和可接受值的完整源生成列表，请参阅 [`/queue/type` CLI 参考](../cli-reference/queue/type.md)。
 
 ## 接口队列 {#interface-queue}
 

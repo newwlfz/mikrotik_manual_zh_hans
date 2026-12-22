@@ -1,5 +1,5 @@
 ---
-title: "绘图"
+title: "图表"
 description: "RouterOS 图表：随时间记录 CPU、内存和磁盘使用率以及接口和简单队列流量，在路由器的 /graphs/ 网页或 WinBox 中查看每日、每周、每月和每年的图表，设置可查看的用户，并使其在重启后保留。"
 tags:
   - 'graphing'
@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/graphing
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "绘图"
-translated_at: "2026-12-16T03:36:19.340Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 图形化功能记录路由器的使用情况随时间的变化，并绘制相应的图形：
@@ -55,7 +55,7 @@ translation_source: "llm"
 
 ## 绘制简单队列图表 {#graph-simple-queues}
 
-如果使用[简单队列](/docs/firewall-and-quality-of-service/queues#simple-queue)限制每个客户，则可以绘制每个队列的图形，并让每个客户查看自己队列的图形。例如，客户队列如下：
+如果使用[简单队列](../firewall-and-quality-of-service/queues.md#simple-queue)限制每个客户，则可以绘制每个队列的图形，并让每个客户查看自己队列的图形。例如，客户队列如下：
 
 ```ros
 /queue/simple/add name=customer-12 target=192.168.88.12/32 \
@@ -105,9 +105,9 @@ translation_source: "llm"
 - 已禁用的规则不会显示其图表。
 - 规则的 `interface` 或 `simple-queue` 无法更改：删除该规则并添加新规则。
 
-图表由路由器的 Web 服务器提供：HTTP 通过 `www` 服务提供，HTTPS 通过 `www-ssl` 服务提供，后者需要证书。默认配置的防火墙会丢弃互联网到路由器的连接，因此图表仅能从 LAN 访问。如需限制可访问 Web 服务器的地址（包括 WebFig 和 REST API），请在[服务](/docs/system-information-and-utilities/services)中设置这些服务的 `available-from`。
+图表由路由器的 Web 服务器提供：HTTP 通过 `www` 服务提供，HTTPS 通过 `www-ssl` 服务提供，后者需要证书。默认配置的防火墙会丢弃互联网到路由器的连接，因此图表仅能从 LAN 访问。如需限制可访问 Web 服务器的地址（包括 WebFig 和 REST API），请在[服务](../system-information-and-utilities/services.md)中设置这些服务的 `available-from`。
 
-如需向客户显示图表且不显示 WebFig 登录页面，请在 [`/ip/service/webserver`](/docs/cli-reference/ip/service/webserver) 中关闭 WebFig，并通过 WinBox 或 SSH 管理路由器：
+如需向客户显示图表且不显示 WebFig 登录页面，请在 [`/ip/service/webserver`](../cli-reference/ip/service/webserver.md) 中关闭 WebFig，并通过 WinBox 或 SSH 管理路由器：
 
 ```ros
 /ip/service/webserver/set webfig-plain=no webfig-secure=no
@@ -173,4 +173,4 @@ WinBox 显示相同的图表。打开 **Tools > Graphing**，选择 **Interface 
 - `interface=all` 对每个接口绘图，包括已禁用的接口和回环接口 `lo`。
 - 图表规则没有注释：通过 `add` 给出的 `comment` 不会保留。
 
-有关所有设置，请参阅 CLI 参考中的 [`/tool/graphing`](/docs/cli-reference/tool/graphing)。
+有关所有设置，请参阅 CLI 参考中的 [`/tool/graphing`](../cli-reference/tool/graphing.md)。

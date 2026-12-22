@@ -9,16 +9,19 @@ tags:
   - 'wireless'
 source: https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-cli-example
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "故障转移 PtP CLI 示例"
 ---
 
-## 摘要 {#summary}
+## 摘要
 
 本示例演示如何在 CLI 中配置 5Ghz 自动故障转移（bonding）链路，并与 60Ghz 设备组合使用。  
 当 60Ghz 无线连接断开时，会自动改用 bonding 接口。  
 本示例在空配置状态下使用 [[WinBox](https://mikrotik.com/download)] 工具完成。
 
-## 逐步连接设备 {#connect-to-the-device-step-by-step}
+## 逐步连接设备
 
 - 配置重置后，仅可使用 mac-telnet。
    通过 MAC 地址连接设备，或使用 WinBox 的 New terminal，执行命令查找 W60G 设备的 MAC 地址：
@@ -43,7 +46,7 @@ Trying C4:AD:34:84:EE:5D...
 Connected to C4:AD:34:84:EE:5D
 ```
 
-## 配置网桥 {#configure-bridge}
+## 配置网桥
 
 - 要添加新网桥并为其分配网桥成员，请执行以下命令：
 
@@ -59,11 +62,11 @@ Flags: X - disabled, R - running
  0 R name="bridge" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled arp-timeout=auto mac-address=1A:7F:BB:41:B0:94 protocol-mode=rstp  fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6  vlan-filtering=no dhcp-snooping=no
 ```
 
-## 设置 60Ghz 无线连接 {#set-up-60ghz-wireless-connection}
+## 设置 60Ghz 无线连接
 
 之前说明的所有步骤与 Bridge 和 Station 设备相同。配置无线接口时，需要使用不同的模式。  
 
-### 用于网桥设备 {#for-bridge-device}
+### 用于网桥设备
 
 - 选择 SSID、密码、频率，并选择将作为该配置 **网桥** 的网桥模式选项。请参阅示例。
 - 设置所需参数后，启用 W60G 接口。
@@ -76,7 +79,7 @@ Flags: X - disabled, R - running
 [admin@MikroTik] > /interface/w60g/enable wlan60-1
 ```
 
-### 用于 station 设备 {#for-station-device}
+### 用于 station 设备
 
 - 选择与网桥设备相同的 SSID、密码和频率，并选择 station-bridge 模式选项，该选项将在配置中充当 **station**，请参阅示例。
 - 设置所需参数后，启用 W60G 接口。
@@ -89,9 +92,9 @@ Flags: X - disabled, R - running
 [admin@MikroTik] > /interface/w60g/enable wlan60-1 
 ```
 
-## 设置 5Ghz 无线连接 {#set-up-5ghz-wireless-connection}
+## 设置 5Ghz 无线连接
 
-### 用于网桥设备 {#for-bridge-device-1}
+### 用于网桥设备
 
 - 选择 SSID、密码、频率，并选择将作为该配置 **bridge** 的 bridge 模式选项，请参阅示例。
 - 设置所需参数后，启用 5GHz 接口。
@@ -102,7 +105,7 @@ Flags: X - disabled, R - running
 [admin@MikroTik] > /interface/wireless/enable wlan1 
 ```
 
-### 用于 station 设备 {#for-station-device-1}
+### 用于 station 设备
 
 - 选择与 bridge 设备相同的 SSID、密码和频率，并选择将作为该配置 **station** 的 station-bridge 模式选项。请参阅示例。
 - 设置所需参数后，启用 W60G 接口。
@@ -141,11 +144,11 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
 1     bond1                                  bridge                             yes     1     0x80         10                 10       none |
 ```
 
-## 附加配置 {#configure-bridge-and-bonding}
+## 附加配置
 
 应在完成前面说明的所有步骤后再建立链路。建议在两台设备上都设置管理员密码。
 
-## 故障排除 {#additional-configuration}
+## 故障排除
 
 执行命令检查序列号和型号等设备设置，确保已连接到正确的设备：
 

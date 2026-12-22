@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/l3hw-settings/monitor"
 sidebar_position: 2
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T22:38:40.418Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

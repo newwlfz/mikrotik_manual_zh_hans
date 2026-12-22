@@ -1,16 +1,16 @@
 ---
-title: "Bonding 示例"
+title: "链路聚合示例"
 description: "本页演示如何使用 MikroTik RouterOS 在两条无线链路上绑定 EoIP 隧道，并展示创建绑定接口与验证链路间流量分布的配置步骤。"
 tags:
   - 'bonding'
   - 'eoip'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/user-guides/bonding-examples
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "Bonding 示例"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 在两条无线链路上聚合 EoIP 隧道 {#bonding-eoip-tunnels-over-two-wireless-links}

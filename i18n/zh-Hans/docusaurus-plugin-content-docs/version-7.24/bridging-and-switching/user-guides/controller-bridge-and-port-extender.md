@@ -8,9 +8,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/controller-bridge-and-port-extender
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "网桥控制器与端口扩展器"
-translated_at: "2026-12-13T07:42:56.286Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "memory"
 ---
 
@@ -217,7 +217,7 @@ Flags: I - inactive, X - disabled, R - running, U - upstream-port, C - cascade-p
 | **rate** (*bps*) | 连接的数据速率。 |
 | **status** (*link-ok \| no-link \| unknown*) | PE 端口链路状态。 |
 
-Controller Bridge 可在 port PoE 菜单中监控来自 Port Extenders 的 PoE-out 相关信息。使用 `print` 和 `monitor` 命令查看更多详细信息。有关 PoE-out 的更多信息，请访问 [PoE-out 手册](/docs/hardware/poe-out)。
+Controller Bridge 可在 port PoE 菜单中监控来自 Port Extenders 的 PoE-out 相关信息。使用 `print` 和 `monitor` 命令查看更多详细信息。有关 PoE-out 的更多信息，请访问 [PoE-out 手册](../../hardware/poe-out.md)。
 
 ```ros
 [admin@Controller] > /interface/bridge/port-controller/port/poe/print
@@ -413,7 +413,7 @@ set [find interface=sfp-sfpplus2] frame-types=admit-only-vlan-tagged ingress-fil
 
 ### 级联多个 Port Extender 并使用 bonding 接口 {#cascading-multiple-port-extenders-and-using-bonding-interface}
 
-在此示例中，将两台 PE 设备（CRS328-24P-4S+ 和 CRS326-24G-2S+）添加到 CB（CRS317-1G-16S+）。为提高上游端口和级联端口的吞吐量，将创建 [bonding 接口](/docs/high-availability-solutions/bonding)。请参见下方的网络拓扑图。
+在此示例中，将两台 PE 设备（CRS328-24P-4S+ 和 CRS326-24G-2S+）添加到 CB（CRS317-1G-16S+）。为提高上游端口和级联端口的吞吐量，将创建 [bonding 接口](../../high-availability-solutions/bonding.md)。请参见下方的网络拓扑图。
 
 ![Bonding Cascade](/img/79872d18d20c4e0b.webp)
 

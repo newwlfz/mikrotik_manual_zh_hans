@@ -599,10 +599,24 @@
   },
   {
    "file": "docs/bridging-and-switching.md",
+   "hash": "3a67652adb1278c5",
+   "rule": "heading-exempt",
+   "first_seen": "2026-12-22T01:44:27.875Z",
+   "updated": "2026-12-22T01:44:27.875Z"
+  },
+  {
+   "file": "docs/bridging-and-switching.md",
    "hash": "687d85c311124b2a",
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:02.769Z",
    "updated": "2026-12-20T15:54:02.769Z"
+  },
+  {
+   "file": "docs/bridging-and-switching.md",
+   "hash": "6f844d2fe7765ff3",
+   "rule": "heading-exempt",
+   "first_seen": "2026-12-22T01:44:27.906Z",
+   "updated": "2026-12-22T01:44:27.906Z"
   },
   {
    "file": "docs/bridging-and-switching.md",

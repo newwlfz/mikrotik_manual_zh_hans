@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "邻居关系"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 OSPF 是一种链路状态协议，它将路由器接口视为一条 OSPF 链路。每当启动 OSPF 时，它都会将所有链路的状态添加到本地**链路状态数据库**中。
@@ -83,9 +83,9 @@ flowchart LR
 
 ## 邻居发现 {#neighbor-discovery}
 
-OSPF 通过从已配置的接口定期发送 Hello 数据包来发现潜在的邻居。默认情况下，*Hello 数据包*每隔 10 秒发送一次。可以在 OSPF 接口设置中配置 [`hello-interval`](/docs/cli-reference/routing/ospf/interface-template#hello-interval) 来更改该间隔。当路由器收到邻居返回的、参数匹配的 Hello 数据包时，便得知存在一个邻居路由器。
+OSPF 通过从已配置的接口定期发送 Hello 数据包来发现潜在的邻居。默认情况下，*Hello 数据包*每隔 10 秒发送一次。可以在 OSPF 接口设置中配置 [`hello-interval`](../../../../cli-reference/routing/ospf/interface-template.md#hello-interval) 来更改该间隔。当路由器收到邻居返回的、参数匹配的 Hello 数据包时，便得知存在一个邻居路由器。
 
-Hello 数据包的发送和接收还使路由器能够检测邻居的故障。如果在 [`dead-interval`](/docs/cli-reference/routing/ospf/interface-template#dead-interval)（默认为 40 秒）内未收到 Hello 数据包，路由器会开始绕过该故障进行路由。“Hello”协议确保相邻路由器在 Hello interval 和 Dead interval 参数上保持一致，从而避免因未及时收到 Hello 数据包而误将链路断开的情况。
+Hello 数据包的发送和接收还使路由器能够检测邻居的故障。如果在 [`dead-interval`](../../../../cli-reference/routing/ospf/interface-template.md#dead-interval)（默认为 40 秒）内未收到 Hello 数据包，路由器会开始绕过该故障进行路由。“Hello”协议确保相邻路由器在 Hello interval 和 Dead interval 参数上保持一致，从而避免因未及时收到 Hello 数据包而误将链路断开的情况。
 
 <center>
 ```mermaid
@@ -147,19 +147,19 @@ flowchart LR
 
 ### NBMA 子网上的发现 {#discovery-on-nbma-subnets}
 
-非广播多路访问（NBMA）网段与广播网段类似。它们支持多于两个路由器。唯一的区别是 NBMA 不支持数据链路广播能力。由于这一限制，OSPF 邻居必须首先通过配置来发现。在 RouterOS 中，静态邻居配置在 [`/routing/ospf/static-neighbor`](/docs/cli-reference/routing/ospf/static-neighbor) 菜单中进行设置。为减少 Hello 报文的数量，连接到 NBMA 子网的大多数路由器应将其路由器优先级设为 0（RouterOS 中默认即为 0）。有资格成为指定路由器（DR）的路由器应具有非 0 的优先级值。这可确保在 DR 和 BDR 选举期间，Hello 报文仅发送给有资格的路由器。
+非广播多路访问（NBMA）网段与广播网段类似。它们支持多于两个路由器。唯一的区别是 NBMA 不支持数据链路广播能力。由于这一限制，OSPF 邻居必须首先通过配置来发现。在 RouterOS 中，静态邻居配置在 [`/routing/ospf/static-neighbor`](../../../../cli-reference/routing/ospf/static-neighbor.md) 菜单中进行设置。为减少 Hello 报文的数量，连接到 NBMA 子网的大多数路由器应将其路由器优先级设为 0（RouterOS 中默认即为 0）。有资格成为指定路由器（DR）的路由器应具有非 0 的优先级值。这可确保在 DR 和 BDR 选举期间，Hello 报文仅发送给有资格的路由器。
 
 ### PTMP 子网中的邻居发现 {#discovery-on-ptmp-subnets}
 
 Point-to-MultiPoint 将网络视为点对点链路的集合。
 
-按设计，PTMP 网络不具备广播能力，因此 OSPF 邻居必须首先通过配置来发现，这一点与 NBMA 网络相同。所有通信都通过在邻居之间直接发送单播数据包来完成。在 RouterOS 中，静态邻居配置在 [`/routing/ospf/static-neighbor`](/docs/cli-reference/routing/ospf/static-neighbor) 菜单中进行设置。点对多点子网上不选举指定路由器（DR）和备份指定路由器（BDR）。
+按设计，PTMP 网络不具备广播能力，因此 OSPF 邻居必须首先通过配置来发现，这一点与 NBMA 网络相同。所有通信都通过在邻居之间直接发送单播数据包来完成。在 RouterOS 中，静态邻居配置在 [`/routing/ospf/static-neighbor`](../../../../cli-reference/routing/ospf/static-neighbor.md) 菜单中进行设置。点对多点子网上不选举指定路由器（DR）和备份指定路由器（BDR）。
 
 对于支持广播的 PTMP 网络，可以使用名为“ptmp-broadcast”的混合类型。该网络类型使用组播 Hello 报文自动发现邻居，并检测邻居之间的双向通信。完成邻居检测后，“ptmp-broadcast”直接向已发现的邻居发送单播数据包。该模式与 RouterOS v6 的“ptmp”类型兼容。
 
 ## Master-Slave 关系 {#master-slave-relation}
 
-在开始数据库同步之前，必须先建立用于交换信息的分层顺序，以确定哪台路由器先发送 **Database Descriptor**（**DD**）数据包（**Master**）。Master 路由器是 Router ID 较大的路由器。这是一种基于路由器 [`priority`](/docs/cli-reference/routing/ospf/interface-template#priority) 的关系，用于安排邻居之间的数据交换，不影响 DR/BDR 选举（**DR** 不必始终是 **Master**）。
+在开始数据库同步之前，必须先建立用于交换信息的分层顺序，以确定哪台路由器先发送 **Database Descriptor**（**DD**）数据包（**Master**）。Master 路由器是 Router ID 较大的路由器。这是一种基于路由器 [`priority`](../../../../cli-reference/routing/ospf/interface-template.md#priority) 的关系，用于安排邻居之间的数据交换，不影响 DR/BDR 选举（**DR** 不必始终是 **Master**）。
 
 ## 数据库同步 {#database-synchronization}
 
@@ -191,7 +191,7 @@ OSPF 邻居之间的数据库并不总是同步的。OSPF 根据网段决定数�
 
 #### DR 选举 {#dr-election}
 
-DR 和 BDR 路由器根据 Hello 数据包中收到的数据进行选举。子网上的第一台 OSPF 路由器始终被选举为指定路由器（DR）。当加入第二台路由器时，它成为备份指定路由器（BDR）。当现有的 DR 或 BDR 失效时，将根据配置的路由器 [`priority`](/docs/cli-reference/routing/ospf/interface-template#priority) 选举新的 DR 或 BDR。优先级最高的路由器成为新的 DR 或 BDR。
+DR 和 BDR 路由器根据 Hello 数据包中收到的数据进行选举。子网上的第一台 OSPF 路由器始终被选举为指定路由器（DR）。当加入第二台路由器时，它成为备份指定路由器（BDR）。当现有的 DR 或 BDR 失效时，将根据配置的路由器 [`priority`](../../../../cli-reference/routing/ospf/interface-template.md#priority) 选举新的 DR 或 BDR。优先级最高的路由器成为新的 DR 或 BDR。
 
 担任指定路由器或备份指定路由器会消耗额外的资源。如果将 Router Priority 设置为 0，该路由器不参与选举过程。当某些较慢的路由器无法成为 DR 或 BDR 时，这一点很重要。
 

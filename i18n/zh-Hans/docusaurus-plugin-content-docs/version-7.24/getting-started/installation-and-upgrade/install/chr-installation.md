@@ -7,9 +7,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CHR：安装"
-translated_at: "2026-12-17T07:12:59.075Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -95,11 +95,11 @@ Cloud Hosted Router（CHR）是 RouterOS 的虚拟化版本，专为在 x86_64 �
 
 ### 支持的虚拟化平台 {#supported-virtualization-platforms}
 
-- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-installation/esxi)
+- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md)
 - VMware Fusion
-- [Proxmox VE (KVM/QEMU)](/docs/getting-started/installation-and-upgrade/install/chr-installation/proxmox)
-- [Hyper-V](/docs/getting-started/installation-and-upgrade/install/chr-installation/hyperv)
-- [VirtualBox](/docs/getting-started/installation-and-upgrade/install/chr-installation/virtualbox)
+- [Proxmox VE (KVM/QEMU)](./chr-installation/proxmox.md)
+- [CHR：Hyper-V 安装](./chr-installation/hyperv.md)
+- [VirtualBox](./chr-installation/virtualbox.md)
 - Xen Server
 
 :::warning
@@ -114,7 +114,7 @@ CHR 无法在 **bhyve** 管理程序上运行。CHR 不支持半虚拟化平台�
 
 - Amazon Web Services (AWS)
 - Google Cloud Platform (GCP)
-- [Hetzner Cloud](/docs/getting-started/installation-and-upgrade/install/chr-installation/hetzner)
+- [CHR：Hetzner Cloud 安装](./chr-installation/hetzner.md)
 - Linode
 - Microsoft Azure
-- [Vultr](/docs/getting-started/installation-and-upgrade/install/chr-installation/vultr)
+- [Vultr](./chr-installation/vultr.md)

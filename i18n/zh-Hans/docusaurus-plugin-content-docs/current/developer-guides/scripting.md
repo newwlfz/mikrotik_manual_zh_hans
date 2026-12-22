@@ -7,10 +7,6 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "脚本"
 ---
 
@@ -610,7 +606,7 @@ add name=myLeaseScript policy=\
 
 #### import
 
-`import` 命令可从根菜单中使用，用于从由 [export](./scripting.md#common-commands) 命令创建或手工编写的文件中导入配置。
+import 命令可从根菜单中使用，用于从由 [export](./scripting.md#common-commands) 命令创建或手工编写的文件中导入配置。
 
 ```ros
 [admin@admin] > do { import test.rsc } on-error={ :put "Failure" }

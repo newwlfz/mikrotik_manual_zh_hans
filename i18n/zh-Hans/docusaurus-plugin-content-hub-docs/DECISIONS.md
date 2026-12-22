@@ -1,9 +1,5 @@
 ---
 
-translated_at: "2026-12-20T04:20:40.253Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 # 决策 {#decisions}

@@ -2,10 +2,6 @@
 title: "traceroute"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/traceroute
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T00:41:59.131Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,10 +9,10 @@ translation_source: "llm"
 ## tool/traceroute
 **类型：** 命令
 
-跟踪到目标主机的路径：发送 TTL 递增的探测数据包，并列出作出响应的路由器，提供每一跳的丢包和往返统计信息。该跟踪每秒重复一次，直至手动停止、`count` 轮次完成或 `duration` 结束。有关示例以及如何解读结果，请参阅 [Traceroute](/docs/diagnostics-monitoring-and-troubleshooting/traceroute)。
+跟踪到目标主机的路径：发送 TTL 递增的探测数据包，并列出作出响应的路由器，提供每一跳的丢包和往返统计信息。该跟踪每秒重复一次，直至手动停止、`count` 轮次完成或 `duration` 结束。有关示例以及如何解读结果，请参阅 [Traceroute](../../diagnostics-monitoring-and-troubleshooting/traceroute.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="address" typ="address (flags=46viD)">IP or IPv6 address, or DNS name, of the destination. A name is resolved by the router's DNS resolver. See [address flags](/docs/cli-reference/tool/traceroute#address-flags).</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46viD)">IP or IPv6 address, or DNS name, of the destination. A name is resolved by the router's DNS resolver. See [address flags](./traceroute.md#address-flags).</ArgTableRow>
 <ArgTableRow arg="port" typ="num">Destination UDP port of the probes with `protocol=udp`. Every probe uses the same port. Default: 33434.</ArgTableRow>
 <ArgTableRow arg="size" typ="num">Size of each probe as a whole IP packet, in bytes, including the IP header. Default: 28, which is an IPv4 probe without payload.</ArgTableRow>
 <ArgTableRow arg="dscp" typ="num">DSCP value set in the IP header of the probes.</ArgTableRow>

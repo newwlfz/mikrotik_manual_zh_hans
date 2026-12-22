@@ -2,10 +2,6 @@
 title: "monitor"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T00:32:47.386Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 **系统能力：** rbswitch 和 crs_prestera
 **类型：** 命令
 
-[Monitor](/docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor) 的增强版本，为高级用户提供额外的遥测数据。Advanced Monitor 还包含基础 Monitor 的全部数据。
+[Monitor](../monitor.md) 的增强版本，为高级用户提供额外的遥测数据。Advanced Monitor 还包含基础 Monitor 的全部数据。
 
 ```ros
 /interface/ethernet/switch/l3hw-settings/advanced> monitor once

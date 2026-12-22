@@ -7,11 +7,11 @@ tags:
   - 'syn-flood'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/user-guides/ddos-protection
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:43:16.703Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "DDoS 防护"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 拒绝服务（DoS）或分布式拒绝服务（DDoS）攻击是一种恶意尝试，旨在通过海量互联网流量压垮目标或其周边基础设施，从而扰乱目标服务器、服务或网络的正常流量。DDoS 攻击有多种类型，例如 HTTP 洪水攻击、SYN 洪水攻击、DNS 放大攻击等。

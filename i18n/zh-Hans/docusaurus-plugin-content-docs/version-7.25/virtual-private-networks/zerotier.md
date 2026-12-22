@@ -6,10 +6,6 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/zerotier
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T10:10:18.654Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 [ZeroTier](https://docs.zerotier.com/) 网络虚拟机管理程序是一个自包含的网络虚拟化引擎，它在加密安全的全球点对点网络之上实现了类似 VXLAN 的以太网虚拟化层。它提供与企业级 SDN 交换机相当的高级网络虚拟化和管理能力，并且可跨越局域网和广域网，连接几乎任何类型的应用或设备。
@@ -24,7 +20,7 @@ MikroTik 已将 ZeroTier 作为面向 **ARM/ARM64** 架构的独立软件包，�
 - 通过互联网从任意位置使用本地 Pi-Hole 部署。
 
 :::info
-`device-mode` 可能会阻止 ZeroTier 功能。配置 ZeroTier 之前，请确保已在 `system/device-mode` 中启用该功能。（[更多信息](/docs/system-information-and-utilities/device-mode)）
+`device-mode` 可能会阻止 ZeroTier 功能。配置 ZeroTier 之前，请确保已在 `system/device-mode` 中启用该功能。（[更多信息](../system-information-and-utilities/device-mode.md)）
 :::
 
 ### 视频教程 {#video-tutorial}
@@ -125,7 +121,7 @@ RouterOS 以节点身份实现 ZeroTier 功能，此时大部分网络配置必�
 
 每个 ZeroTier 实例都有一个自托管网络控制器，可用于托管虚拟网络。控制器负责允许成员加入网络，并下发包括证书在内的默认配置信息。理论上，控制器最多可托管 2^24 个网络，并为数百万台设备提供服务，但为了负载均衡和容错，应将大量网络分散到多个控制器上。
 
-控制器在 [`/zerotier/controller`](/docs/cli-reference/zerotier/controller) 菜单中配置。
+控制器在 [`/zerotier/controller`](../cli-reference/zerotier/controller.md) 菜单中配置。
 
 ## 配置示例 {#configuration-example-1}
 

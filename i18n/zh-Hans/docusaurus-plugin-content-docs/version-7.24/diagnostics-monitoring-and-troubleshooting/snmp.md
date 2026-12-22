@@ -7,10 +7,6 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/snmp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T04:43:22.074Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 简单网络管理协议（SNMP）是一种互联网标准协议，用于监视和管理 IP 网络中的设备。可与 Cacti、MRTG 或 The Dude 等监控工具配合使用，以收集、可视化并绘制系统数据图表。
@@ -98,9 +94,9 @@ encryption-password: *****
 | 属性 | 描述 |
 | :-- | :-- |
 | **address** (*IP/IPv6 地址*；默认值：**0.0.0.0/0**) | 允许连接到 SNMP 服务器的地址 |
-| **authentication-password** (*string*；默认值：**""**) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于认证与服务器之间连接的密码（SNMPv3）。密码长度必须至少为 8 个字符。 |
+| **authentication-password** (*string*；默认值：**""**) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于认证与服务器之间连接的密码（SNMPv3）。密码长度必须至少为 8 个字符。 |
 | **authentication-protocol** (*MD5 \| SHA1*；默认值：**MD5**) | 用于认证的协议（SNMPv3） |
-| **encryption-password** (*string*；默认值：**""**) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于加密的密码（SNMPv3）。密码长度必须至少为 8 个字符。 |
+| **encryption-password** (*string*；默认值：**""**) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于加密的密码（SNMPv3）。密码长度必须至少为 8 个字符。 |
 | **encryption-protocol** (*DES \| AES*；默认值：**DES**) | 用于加密通信的协议（SNMPv3）。AES（请参阅 rfc3826）自 v6.16 起可用。 |
 | **name** (*string*；默认值：) | SNMP 团体名称。 |
 | **read-access** (*yes \| no*；默认值：**yes**) | 是否为该团体启用读访问 |
@@ -113,19 +109,19 @@ encryption-password: *****
 
 RouterOS 中使用的 MIB：
 
-MIKROTIK-MIB
-MIB-2
-HOST-RESOURCES-MIB
-IF-MIB
-IP-MIB
-IP-FORWARD-MIB
-IPV6-MIB
-BRIDGE-MIB
-DHCP-SERVER-MIB
-CISCO-AAA-SESSION-MIB
-ENTITY-MIB
-UPS-MIB
-SQUID-MIB
+- MIKROTIK-MIB
+- MIB-2
+- HOST-RESOURCES-MIB
+- IF-MIB
+- IP-MIB
+- IP-FORWARD-MIB
+- IPV6-MIB
+- BRIDGE-MIB
+- DHCP-SERVER-MIB
+- CISCO-AAA-SESSION-MIB
+- ENTITY-MIB
+- UPS-MIB
+- SQUID-MIB
 
 ## 对象标识符（OID） {#object-identifiers-oid}
 
@@ -220,7 +216,7 @@ test,winbox,password,sniff last-started=1970-01-01
 ```
 
 :::danger
-SNMP 仅限 *ftp,reboot,**read,write,test,romon* 脚本策略。如果脚本的策略超出 *ftp,reboot,**read,write,test,romon*，则该脚本不会被执行。请确保脚本未超出上述策略。
+SNMP 仅限于 *ftp,reboot,**read,write,test,romon* 脚本策略。如果脚本的策略多于 *ftp,reboot,**read,write,test,romon*，则不会执行该脚本。请确保脚本未超出上述策略。
 :::
 
 ### 使用 GET 运行脚本 {#running-scripts-with-get}

@@ -3,10 +3,6 @@ sidebar_key: "cli-reference/zerotier/peer"
 title: "peer"
 source: https://manual.mikrotik.com/docs/cli-reference/zerotier/peer
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -28,7 +24,7 @@ Columns: INSTANCE, ZT-ADDRESS, LATENCY, ROLE
 4 zt1       e47058aa3e  15ms     LEAF
 ```
 
-在较宽的终端窗口中，该列表还包含 `PATH` 列：每个 peer 的路径及其标志（例如 `active,preferred`）、peer 的 IP 地址和 UDP 端口（例如 `50.7.73.34/9993`），以及自收到来自该 peer 的数据包和向该 peer 发送数据包以来经过的时间（例如 `recvd:4s526ms,sent:9s766ms`）。
+在更宽的终端中，列表还会显示 `PATH` 列：通往每个节点的路径，包含其标志（例如 `active,preferred`）、节点的 IP 地址和 UDP 端口（例如 `50.7.73.34/9993`），以及自上次从该节点接收数据包和向其发送数据包以来经过的时间（例如 `recvd:4s526ms,sent:9s766ms`）。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="B" typ="bonded">Whether the peer is bonded.</ArgTableRow>

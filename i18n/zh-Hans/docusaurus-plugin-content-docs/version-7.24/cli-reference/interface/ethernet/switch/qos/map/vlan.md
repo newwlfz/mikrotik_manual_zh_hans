@@ -2,9 +2,9 @@
 title: "vlan"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/ethernet/switch/qos/map/vlan
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T17:38:38.221Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -26,6 +26,6 @@ translation_source: "llm"
 <ArgTableRow arg="map" typ="enum"></ArgTableRow>
 <ArgTableRow arg="pcp" typ="multi { pcp-range: range [0 .. 7]
  }" mandatory="1"></ArgTableRow>
-<ArgTableRow arg="dei-only" typ="bool">Map only if DEI/CFI bit is set</ArgTableRow>
+<ArgTableRow arg="dei-only" typ="bool">仅当 DEI/CFI 位已设置时才进行映射</ArgTableRow>
 <ArgTableRow arg="profile" typ="enum" mandatory="1"></ArgTableRow>
 </ArgTable>

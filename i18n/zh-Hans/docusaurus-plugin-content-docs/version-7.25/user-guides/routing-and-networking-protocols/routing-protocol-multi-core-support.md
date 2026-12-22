@@ -6,10 +6,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "路由协议多核支持"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 RouterOS v7 可以将任务拆分到多个进程中。
@@ -35,13 +35,13 @@ RouterOS v7 可以将任务拆分到多个进程中。
 
 ## BGP 子任务 {#bgp-sub-tasks}
 
-BGP 的接收和发送可按特定参数拆分为子任务。例如，可以按对等体运行输入，也可以将所有对等体输入归组并在主进程中运行。可通过 [`input.affinity`](/docs/cli-reference/routing/bgp/connection#input.affinity) 和 [`output.affinity`](/docs/cli-reference/routing/bgp/connection#output.affinity) 参数在 [`/routing/bgp/template`](/docs/cli-reference/routing/bgp/template) 中控制此拆分。在核心较少的设备上，调整 affinity 值可提升性能，因为任务间共享数据比在单个任务内处理相同数据略慢。例如，在单核或双核设备上，在主进程或实例进程中运行输入和输出可提升性能。
+BGP 的接收和发送可按特定参数拆分为子任务。例如，可以按对等体运行输入，也可以将所有对等体输入归组并在主进程中运行。可通过 [`input.affinity`](../../cli-reference/routing/bgp/connection.md#input.affinity) 和 [`output.affinity`](../../cli-reference/routing/bgp/connection.md#output.affinity) 参数在 [`/routing/bgp/template`](../../cli-reference/routing/bgp/template.md) 中控制此拆分。在核心较少的设备上，调整 affinity 值可提升性能，因为任务间共享数据比在单个任务内处理相同数据略慢。例如，在单核或双核设备上，在主进程或实例进程中运行输入和输出可提升性能。
 
 :::warning
 BGP 最多可生成 100 个唯一进程。
 :::
 
-使用 [`/routing/stats/process/print`](/docs/cli-reference/routing/stats/process) 命令可监控所有当前使用的任务及其分配的私有/共享内存。
+使用 [`/routing/stats/process/print`](../../cli-reference/routing/stats/process.md) 命令可监控所有当前使用的任务及其分配的私有/共享内存。
 
 示例输出：
 

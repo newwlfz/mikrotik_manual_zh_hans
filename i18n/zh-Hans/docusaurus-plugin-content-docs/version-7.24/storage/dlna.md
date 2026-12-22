@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/storage/dlna
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "DLNA 媒体服务器"
-translated_at: "2026-12-13T21:38:06.969Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 DLNA（Digital Living Network Alliance）是一组网络协议，可让设备共享视频、照片和音乐等数字媒体。DLNA 构建于 UPnP（Universal Plug and Play）架构之上，该架构提供设备发现与控制能力。

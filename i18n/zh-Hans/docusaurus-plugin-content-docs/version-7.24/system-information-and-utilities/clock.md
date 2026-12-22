@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/clock
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "时钟"
-translated_at: "2026-12-13T22:07:17.937Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 RouterOS 使用 TZ 数据库中的数据。该数据库中的大多数时区均已包含，且名称相同。由于路由器上的本地时间主要用于生成时间戳和执行依赖时间的配置，而不是用于历史日期计算，因此不包含过去年份的时区信息。目前仅包含从 2005 年开始的信息。

@@ -11,10 +11,6 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/management-tools/winbox-legacy
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "WinBox v3（旧版）"
 ---
 
@@ -119,7 +115,7 @@ Fields:
 winbox.exe [<connect-to> [<login> [<password>]] <session|workspace>]
 ```
 
-例如，不带密码：
+例如，无密码时：
 
 ```text
 winbox.exe 192.168.99.1 admin "" "<own>"

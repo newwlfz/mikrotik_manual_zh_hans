@@ -10,10 +10,6 @@ tags:
   - 'api'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/console-inspect
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:19:30.957Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "Console 检查"
 ---
 

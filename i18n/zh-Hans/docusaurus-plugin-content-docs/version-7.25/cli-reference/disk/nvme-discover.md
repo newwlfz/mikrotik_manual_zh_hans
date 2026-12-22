@@ -2,9 +2,9 @@
 title: "nvme-discover"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/disk/nvme-discover
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T19:05:35.972Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -16,11 +16,11 @@ translation_source: "llm"
 **类型：** 命令
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="address" typ="ipAddr">IP address of the NVMe over TCP controller.</ArgTableRow>
-<ArgTableRow arg="port" typ="num">TCP port of the controller's discovery service. Default: 4420.</ArgTableRow>
-<ArgTableRow arg="host-name" typ="string">Host NQN this router presents to the controller, used for identification and host-based access control.</ArgTableRow>
+<ArgTableRow arg="address" typ="ipAddr">NVMe over TCP 控制器的 IP 地址。</ArgTableRow>
+<ArgTableRow arg="port" typ="num">控制器发现服务的 TCP 端口。默认值：4420。</ArgTableRow>
+<ArgTableRow arg="host-name" typ="string">该路由器向控制器提供的 Host NQN，用于标识以及基于主机的访问控制。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="nqn" typ="string">NVMe Qualified Name of a subsystem the controller exposes.</ArgTableRow>
+<ArgTableRow arg="nqn" typ="string">控制器所公开子系统的 NVMe Qualified Name。</ArgTableRow>
 </ArgTable>

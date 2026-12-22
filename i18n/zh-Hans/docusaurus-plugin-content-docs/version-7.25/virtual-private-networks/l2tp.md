@@ -7,10 +7,6 @@ tags:
   - 'ipsec'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/l2tp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T10:10:18.654Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 本节介绍 L2TP 示例。可用其配置 LAC 与 LNS 场景以及相关的 L2TP 互操作案例。
@@ -107,7 +103,7 @@ Flags: X - disabled, R - running, D - dynamic, u - unmanaged
 
 ### 服务器端会话接受 {#server-side-session-acceptance}
 
-服务器是否接受传入的以太网会话，由 `/interface/l2tp-server/server` 中的 L2TP 服务器设置控制。完整属性列表请参阅 [CLI 参考](/docs/cli-reference/interface/l2tp-server/server)。
+服务器是否接受传入的以太网会话，由 `/interface/l2tp-server/server` 中的 L2TP 服务器设置控制。完整属性列表请参阅 [CLI 参考](../cli-reference/interface/l2tp-server/server.md)。
 
 | 设置 | 控制内容 |
 |---|---|
@@ -121,7 +117,7 @@ Flags: X - disabled, R - running, D - dynamic, u - unmanaged
 
 ### 匹配 circuit-id 和 Cookie {#matching-circuit-id-and-cookies}
 
-当服务器设置 `l2tpv3-circuit-id`、`l2tpv3-cookie-length` 或 `l2tpv3-digest-hash` 时，客户端侧 `l2tp-ether` 条目（`circuit-id`、`cookie-length`、`digest-hash`）中应具有对应的值。如果这些值不一致，即使控制连接已建立，会话也可能失败——请检查两端是否一致。有关客户端侧属性，请参阅 [L2TP Ether CLI 参考](/docs/cli-reference/interface/l2tp-ether)。
+当服务器设置 `l2tpv3-circuit-id`、`l2tpv3-cookie-length` 或 `l2tpv3-digest-hash` 时，客户端侧 `l2tp-ether` 条目（`circuit-id`、`cookie-length`、`digest-hash`）中应具有对应的值。如果这些值不一致，即使控制连接已建立，会话也可能失败——请检查两端是否一致。有关客户端侧属性，请参阅 [L2TP Ether CLI 参考](../cli-reference/interface/l2tp-ether.md)。
 
 ### 验证和故障排除 {#verify-and-troubleshoot}
 
@@ -134,7 +130,7 @@ Flags: X - disabled, R - running, D - dynamic, u - unmanaged
 | 被动侧没有动态接口 | 接口列表未覆盖隧道端点 | 检查 `l2tpv3-ether-interface-list` |
 | 会话已建立但没有流量通过 | 客户端与服务器之间的 `circuit-id` / `cookie-length` / `digest-hash` 不一致 | 比较 `l2tp-ether` 和 `l2tp-server` 的设置 |
 
-可随时使用 [monitor](/docs/cli-reference/interface/l2tp-ether/monitor) 命令检查实时会话：
+可随时使用 [monitor](../cli-reference/interface/l2tp-ether/monitor.md) 命令检查实时会话：
 
 ```ros
 /interface/l2tp-ether/monitor l2tp-ether1

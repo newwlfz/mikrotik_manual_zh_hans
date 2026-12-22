@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/user-guides/connection-rate
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "连接速率"
-translated_at: "2026-12-16T05:31:34.796Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 Connection Rate 是一种防火墙匹配器，可根据连接的当前速度捕获流量。

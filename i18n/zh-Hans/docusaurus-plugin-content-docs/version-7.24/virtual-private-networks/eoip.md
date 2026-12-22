@@ -6,10 +6,6 @@ tags:
   - 'bridging'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/eoip
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 Ethernet over IP（EoIP）隧道是 MikroTik RouterOS 的一种协议，用于在 IP 网络上于两台路由器之间建立以太网隧道。它基于 GRE 封装（RFC 1701），可让以太网帧通过路由式 IP 基础设施传输，从而在远程站点之间有效扩展二层网络。
@@ -35,9 +31,9 @@ EoIP 将以太网帧封装在 GRE（IP 协议 47）数据包中，并将其转�
 | **disabled** (*yes \| no*; Default: **no**) | 条目是否被禁用。 |
 | **dont-fragment** (*inherit \| no*; Default: **no**) | 是否在相关数据包中包含 DF 位：<br/><em>no</em> - 如有需要则分片，<em>inherit</em> - 使用原始数据包的“不分片”标志。<br/>（未设置“不分片”标志时：inherit - 数据包可能被分片）。 |
 | **dscp** (*integer: 0-63*; Default: **inherit**) | 数据包的 DSCP 值。inherit 选项表示 dscp 值将从待封装的数据包继承。 |
-| **ipsec-secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 指定 secret 后，路由器会使用预共享密钥和策略向 remote-address 添加动态 IPsec 对等体（默认情况下 phase2 使用 sha1/aes128cbc）。 |
+| **ipsec-secret** (*string*; Default: ) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 指定 secret 后，路由器会使用预共享密钥和策略向 remote-address 添加动态 IPsec 对等体（默认情况下 phase2 使用 sha1/aes128cbc）。 |
 | **keepalive** (*integer[/time],integer 0..4294967295*; Default: **10s,10**) | 隧道 keepalive 参数设置隧道运行标志保持的时间间隔，即使隧道远端关闭也保持不变。如果配置的时间、重试次数失败，则移除接口运行标志。参数按以下格式书写：`KeepaliveInterval,KeepaliveRetries`，其中 `KeepaliveInterval` 是时间间隔，`KeepaliveRetries` 是重试次数。默认情况下，keepalive 设置为 10 秒和 10 次重试。 |
-| **l2mtu** (*integer; read-only*) | 二层最大传输单元。EoIP 不可配置。[RouterOS 中的 MTU](/docs/hardware/mtu-in-routeros) |
+| **l2mtu** (*integer; read-only*) | 二层最大传输单元。EoIP 不可配置。[RouterOS 中的 MTU](../hardware/mtu-in-routeros.md) |
 | **local-address** (*IP*; Default: ) | 隧道数据包的源地址，位于路由器本地。 |
 | **loop-protect** |  |
 | **loop-protect-disable-time** |  |
@@ -76,7 +72,7 @@ EoIP 隧道至少增加 42 字节开销（8 字节 GRE + 14 字节 Ethernet + 20
 /interface/eoip/add name="eoip-remote" tunnel-id=0 remote-address=10.0.0.2 disabled=no
 ```
 
-验证接口是否已创建：
+验证接口已创建：
 
 ```ros
 [admin@AP] > /interface/eoip/print

@@ -7,11 +7,11 @@ tags:
   - 'sub-menu'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/lora/general-properties
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T18:00:20.659Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "常规属性"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 凡带有支持 LTE 调制解调器的 miniPCI-e 插槽的 RouterBOARD，均可通过安装 **R11e-LR8** 或 **R11e-LR9** 卡用作 LoRaWAN 网关。支持 UDP 和 LNS（从 **v7.12rc1** 测试版本开始）两种协议。
@@ -51,7 +51,7 @@ LoRa 软件包不再是必需的，仅出于兼容性原因保留。
 | **spoof-gps** (*bool \| lat \| long \| alt*；默认：) | 设置自定义 GPS 位置。使用 `lat`、`long`、`alt` 指定纬度、经度和海拔值。 |
 
 :::info
-选择服务器并使用 `/iot/lora/enable [find]` 命令启用 LoRa 接口后，设备将开始作为 LoRaWAN 网关运行，并开始将 LoRa 载荷从 [`/iot/lora/traffic`](/docs/internet-of-things/lora/general-properties#traffic) 标签页转发至已配置的服务器。
+选择服务器并使用 `/iot/lora/enable [find]` 命令启用 LoRa 接口后，设备将开始作为 LoRaWAN 网关运行，并开始将 LoRa 载荷从 [`/iot/lora/traffic`](./general-properties.md#traffic) 标签页转发至已配置的服务器。
 :::
 
 ## Channels
@@ -111,7 +111,7 @@ Columns: NAME, TYPE, RADIO, FREQ-OFF, BANDWIDTH, FREQ, SPREAD-FACTOR, DATARATE
 
 网关会将收到的每一个 LoRaWAN 载荷转发到服务器。这也包括相邻 LoRaWAN 节点的载荷。转发所有内容可能并不理想，例如，这会增加所用的数据量（并直接影响 ISP 套餐费用）。
 
-Join EUI 菜单允许你指定 JOIN EUI 的黑名单或白名单范围：若为“白名单”，网关应转发该范围；若为“黑名单”，网关应阻止该范围。添加范围后，请务必将其应用到[服务器](/docs/internet-of-things/lora/general-properties#servers)设置。
+Join EUI 菜单允许你指定 JOIN EUI 的黑名单或白名单范围：若为“白名单”，网关应转发该范围；若为“黑名单”，网关应阻止该范围。添加范围后，请务必将其应用到[服务器](./general-properties.md#servers)设置。
 
 过滤器按以下原则工作：
 
@@ -154,7 +154,7 @@ Join EUI 的示例如下：**E0 E1 E2 01 02 03 04 05**。它由 8 个八位组�
 /iot/lora/disable [find where ]
 ```
 
-将两个范围都应用到正在使用的 LoRa 服务器上，然后再次启用该接口：
+将两个范围都应用到正在使用的 LoRa 服务器，然后再次启用接口：
 
 ```ros
 /iot/lora/servers/set joineui=block_all,allow_my_node [find where address ~ "eu1.cloud.thethings.network"]
@@ -167,7 +167,7 @@ Join EUI 的示例如下：**E0 E1 E2 01 02 03 04 05**。它由 8 个八位组�
 
 网关会将它收到的每一个 LoRaWAN 载荷都转发给服务器。这也包括邻近 LoRaWAN 节点的载荷。转发所有内容可能并不理想，例如，这会增加所使用的数据量（并直接影响 ISP 套餐费用）。
 
-NetID 菜单可用于指定 NetID 的黑名单或白名单范围，网关应转发（若为“白名单”）或应阻止（若为“黑名单”）这些 NetID。添加列表后，请务必将其应用到[服务器](/docs/internet-of-things/lora/general-properties#servers)设置。
+NetID 菜单可用于指定 NetID 的黑名单或白名单范围，网关应转发（若为“白名单”）或应阻止（若为“黑名单”）这些 NetID。添加列表后，请务必将其应用到[服务器](./general-properties.md#servers)设置。
 
 过滤器按以下原则工作：
 
@@ -249,8 +249,8 @@ Columns: NAME, UP-PORT, DOWN-PORT, ADDRESS
 | **netid**（*字符串列表*；默认值：） | 选择 UDP 协议时使用的参数。应用过滤，仅发送与所配置的网络 ID（Net ID）过滤条件匹配的 LoRaWAN 载荷。 |
 | **joineui**（*字符串列表*；默认值：） | 选择 UDP 协议时使用的参数。应用过滤，仅发送与所配置的 Join EUI 过滤条件匹配的 LoRaWAN 载荷。 |
 | **port**（*整数 [0..65535]*；默认值：**8887**） | 选择 LNS 或 CUPS 协议时使用的参数。对于 LNS，定义 WSS（WebSocket）端口；对于 CUPS，定义 HTTPS 端口。 |
-| **key**（*字符串*；默认值：）*[敏感参数](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 选择 LNS 或 CUPS 协议时使用的参数。指定 LoRa Basics Station LNS 认证密钥或 CUPS API 密钥（两者均在服务器上生成）。 |
-| **ssl**（*yes 或 no*；默认值：no） | 选择 LNS 或 CUPS 协议时使用的参数。指定是否使用 SSL（如果服务器支持 TLS 服务器认证）。选择该选项后，必须在 [certificates](/docs/authentication-authorization-accounting/certificates) 菜单下上传根 SSL 证书。 |
+| **key**（*字符串*；默认值：）*[敏感参数](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 选择 LNS 或 CUPS 协议时使用的参数。指定 LoRa Basics Station LNS 认证密钥或 CUPS API 密钥（两者均在服务器上生成）。 |
+| **ssl**（*yes 或 no*；默认值：no） | 选择 LNS 或 CUPS 协议时使用的参数。指定是否使用 SSL（如果服务器支持 TLS 服务器认证）。选择该选项后，必须在 [certificates](../../authentication-authorization-accounting/certificates.md) 菜单下上传根 SSL 证书。 |
 | **certificate**（*字符串列表*；默认值：**none**） | 选择 LNS 或 CUPS 协议时使用的参数。选择已上传的客户端证书（如果服务器要求 TLS 客户端认证）。如果服务器不要求 TLS 客户端认证，请使用默认的 "**none**" 设置。 |
 | **interval**（*整数 [0..65535]*；默认值：） | 选择 CUPS 协议时使用的参数。指定 LoRa Basics Station 向 CUPS 服务器查询配置更新/变更的时间间隔。 |
 
@@ -296,7 +296,7 @@ Columns: TIME, GWID, MSGTYPE, DEVADDR, MVER, FCNT, CRC, TYPE, JOINEUI, DEVEUI
 
 Traffic 选项卡显示“LoRa”有效载荷。一旦使用 `/iot/lora/enable [find]` 命令启用 LoRa 接口，列表中的所有有效载荷都将转换为 TCP/UDP 数据包（取决于使用 UDP 1700 还是 LNS/CUPS 协议），并转发至已配置的服务器。
 
-如果不使用 LoRaWAN 拓扑，而是希望将“原始”LoRa 载荷转发到自己的服务器，也可以这样做：通过 [MQTT](/docs/internet-of-things/mqtt) 或 [Fetch](/docs/system-information-and-utilities/fetch) 按自选的时间间隔运行脚本，持续发送数据。
+如果不使用 LoRaWAN 拓扑，而是希望将“原始”LoRa 载荷转发到自己的服务器，也可以这样做：通过 [MQTT](../mqtt.md) 或 [Fetch](../../system-information-and-utilities/fetch.md) 按自选的时间间隔运行脚本，持续发送数据。
 
 一个基本示例（脚本的第一步），说明如何将流量载荷转换为名为“traffic”的变量：
 
@@ -333,4 +333,4 @@ in=1;mod=LoRa;msgtype=Proprietary;mver=RFU;rfchain=1;rssi=-116.00;rxcrc=3809;siz
  13:50:52 lora,info gateway-0 forwarder is ready
 ```
 
-更多日志信息请参阅 [Log](/docs/diagnostics-monitoring-and-troubleshooting/log) 指南。
+更多日志信息请参阅 [日志](../../diagnostics-monitoring-and-troubleshooting/log.md) 指南。

@@ -1,5 +1,5 @@
 ---
-title: "互通配置文件"
+title: "互通配置模板"
 description: "本页介绍用于无线网络的 MikroTik RouterOS 互通配置文件，使设备能够通过 IEEE 802.11u 和 Hotspot 2.0 标准交换信息。文中详细说明网络类型、ANQP 元素和场所信息等配置属性，以提升客户端设备的选择效果和安全性。"
 tags:
   - 'interworking'
@@ -7,11 +7,11 @@ tags:
   - 'anqp'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/interworking-profiles
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T09:52:09.035Z"
+sidebar_label: "互通配置模板"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
-sidebar_label: "互通配置文件"
+translation_source: "memory"
 ---
 
 ## Interworking
@@ -25,7 +25,7 @@ Hotspot 2.0 是由 Wi-Fi Alliance 制定并拥有的规范。其设计旨在让�
 互通配置文件依据 IEEE 802.11u 和 Hotspot 2.0 Release 1 规范实现。
 
 :::info
-本手册页介绍旧版 `wireless` 软件包（`/interface/wireless`）的互通配置。对于 `wifi` 软件包（`/interface/wifi`），请参阅 [WiFi6 的互通](/docs/wireless/wifi/interworking-for-wifi6)。
+本手册页介绍旧版 `wireless` 软件包（`/interface/wireless`）的互通配置。对于 `wifi` 软件包（`/interface/wifi`），请参阅 [WiFi6 的互通](../wifi/interworking-for-wifi6.md)。
 :::
 
 ## 配置属性 {#configuration-properties}
@@ -171,7 +171,7 @@ Orion Wifi 使用 RADIUS over TLS（RadSec）来确保 AAA 流量的端到端加
 /interface/wireless/security-profiles/add authentication-types=wpa2-eap management-protection=allowed mode=dynamic-keys name=dot1x_profile supplicant-identity="" radius-eap-accounting=yes eap-methods=passthrough
 ```
 
-1) 下一步是配置无线接口并分配已创建的安全配置文件。点击“Advanced mode”查看所有选项：
+1) 下一步是配置无线接口并分配已创建的安全配置文件。单击“Advanced mode”以查看所有选项：
 
 ![](/img/6b80df698a47676c.webp)
 
@@ -181,7 +181,7 @@ Orion Wifi 使用 RADIUS over TLS（RadSec）来确保 AAA 流量的端到端加
 /interface/wireless/set [ find default-name=wlan1 ] mode=ap-bridge security-profile=dot1x_profile wps-mode=disabled
 ```
 
-确保已配置正确的国家/地区配置文件。本示例使用“wlan1”，但同一命令也适用于其他接口，或写作 `/interface/wireless/set wlan1`。
+请确保已配置正确的国家配置文件。本示例使用“wlan1”，但同一命令也适用于其他接口，或可写作 `/interface/wireless/set wlan1`。
 
 1) 配置 interworking 设置（hotspot 2.0）：
 
@@ -191,7 +191,7 @@ Orion Wifi 使用 RADIUS over TLS（RadSec）来确保 AAA 流量的端到端加
 
 ![](/img/42cd3e6d600d6811.webp)
 
-命令行等效方式：
+等效命令行：
 
 ```
 /interface/wireless/interworking-profile/add domain-names=orion.area120.com ipv4-availability=public name=Orion_MikroTik network-type=public-chargeable operator-names=Orion:eng realms=orion.area120.com:eap-tls roaming-ois=f4f5e8f5f4,baa2D00100,baa2d00000 venue=business-unspecified venue-names=Orion:eng wan-downlink=50 wan-uplink=50 wan-status=up
@@ -201,7 +201,7 @@ Orion Wifi 使用 RADIUS over TLS（RadSec）来确保 AAA 流量的端到端加
 请特别注意 “wan-downlink” 和 “wan-uplink”；本场景中 “50” 仅用作占位值，请务必根据实际环境调整这些值。部分客户端设备会用它来判断是否应加入网络。请按需设置 “venue”（场地类型）、“venue-names” 及其他属性。“domain-names” 应为 hotspot 2.0 运营商的域名。
 :::
 
-1) 为接口分配 interworking profile：
+1) 将 interworking 配置文件分配到接口：
 
 ![](/img/9fd765802020f3be.webp)
 
@@ -298,7 +298,7 @@ Orion Wifi 使用 RADIUS over TLS（RadSec）确保 AAA 流量的端到端加密
 要检查 RADIUS 消息的状态，可以使用 radius 菜单。  
 ![](/img/69cd6d8993c7246c.webp)  
 或者，也可以通过命令行运行 `/radius/monitor X`，其中 X 为数字 ID。可以使用 `/radius/print` 查看这些 ID。  
-更多信息：可以在 `/system/logging/add topics=radius,debug,packet` 下配置额外的日志记录。可在 [`/log`](/docs/diagnostics-monitoring-and-troubleshooting/log) 中查看结果。
+更多信息：可以在 `/system/logging/add topics=radius,debug,packet` 下配置额外的日志记录。可在 [`/log`](../../diagnostics-monitoring-and-troubleshooting/log.md) 中查看结果。
 
 要查看活动的无线连接，请查看无线注册表 `/interface/wireless/registration-table/print`：
 

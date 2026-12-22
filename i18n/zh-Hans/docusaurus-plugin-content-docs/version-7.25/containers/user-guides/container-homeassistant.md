@@ -6,10 +6,6 @@ tags:
   - 'homeassistant'
 source: https://manual.mikrotik.com/docs/7.25/containers/user-guides/container-homeassistant
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T02:40:14.265Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 RouterOS 引入 **Container** 功能后，可以直接在路由器上运行各类服务器。对于希望尽量减少网络中设备数量的用户来说，这一点尤其有价值。无需在单独的机器上部署服务器，现在可以将其托管在路由器内部。
@@ -20,7 +16,7 @@ Home‑Assistant 是一个流行的平台，用于从众多传感器收集数据
 
 ## 摘要 {#summary}
 
-在进行配置之前，请确保已阅读 [container](/docs/user-guides) 指南。此外，请参阅 [免责声明](/docs/user-guides#disclaimer) 和 [要求](/docs/user-guides#requirements) 章节，了解所有相关风险及可能需要采取的必要步骤。
+在继续配置之前，请确保已阅读我们的 [Container](/docs/7.25/user-guides) 指南。此外，请查看[免责声明](/docs/7.25/user-guides#disclaimer)和[要求](/docs/7.25/user-guides#requirements)部分，了解所有相关风险以及可能需要采取的必要步骤。
 
 支持的架构请见[链接](https://hub.docker.com/r/homeassistant/home-assistant/tags)。
 

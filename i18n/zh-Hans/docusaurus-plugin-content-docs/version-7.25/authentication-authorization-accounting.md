@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "AAA 和用户管理"
-translated_at: "2026-12-14T14:31:44.398Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本节涵盖 RouterOS 的身份验证、授权、计费与用户管理功能，包括本地用户、证书、RADIUS、802.1X、PPP AAA、User Manager 和 HotSpot 强制门户访问。请使用这些页面配置身份、访问控制与集中式计费服务。

@@ -5,13 +5,9 @@ tags:
   - 'smb'
 source: https://manual.mikrotik.com/docs/7.25/storage/smb
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:43:47.904Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
-RouterOS 内置 **SMB 服务器**，用于与网络客户端共享路由器上的文件夹。此外，[Storage 软件包](/docs) 还增加了 **SMB 客户端**，允许 RouterOS 将远程 SMB 共享挂载为磁盘。
+RouterOS 内置 **SMB 服务器**，用于与网络客户端共享路由器上的文件夹。此外，[Storage 软件包](/docs/7.25) 还增加了 **SMB 客户端**，允许 RouterOS 将远程 SMB 共享挂载为磁盘。
 
 ## SMB 服务器 {#smb-server}
 
@@ -25,19 +21,19 @@ RouterOS 仅支持 SMB2.1、SMB3.0 和 SMB3.1.1。由于存在安全漏洞，不
 SMIPS 设备不支持 SMB。
 :::
 
-添加第一个共享后，服务器会自动启动（`enabled=auto` 为默认值；相关设置请参阅 [`/ip/smb`](/docs/cli-reference/ip/smb)），也可以将其限制为特定接口并重命名。
+添加第一个共享后，服务器会自动启动（`enabled=auto` 为默认值；相关设置请参阅 [`/ip/smb`](../cli-reference/ip/smb.md)），也可以将其限制为特定接口并重命名。
 
 ### Shares
 
-**Sub-menu:** `/ip/smb/shares`
+**子菜单：** `/ip/smb/shares`
 
-[`/ip/smb/shares`](/docs/cli-reference/ip/smb/shares) 用于配置可通过 SMB 访问的共享名称和目录。如果配置中指定的目录不存在，将自动创建。可通过 `valid-users` / `invalid-users` 限制对单个共享的访问，通过 `require-encryption` 强制加密（建议 macOS 客户端使用），并通过 `read-only` 设置只读访问。
+[`/ip/smb/shares`](../cli-reference/ip/smb/shares.md) 用于配置可通过 SMB 访问的共享名称和目录。如果配置中指定的目录不存在，将自动创建。可通过 `valid-users` / `invalid-users` 限制对单个共享的访问，通过 `require-encryption` 强制加密（建议 macOS 客户端使用），并通过 `read-only` 设置只读访问。
 
 ### Users
 
-**Sub-menu:** `/ip/smb/users`
+**子菜单：** `/ip/smb/users`
 
-[`/ip/smb/users`](/docs/cli-reference/ip/smb/users) 用于设置可访问路由器 SMB 共享的用户。每个用户都有一个名称、一个密码，以及一个对所有共享生效的 `read-only` 限制（默认值：yes）。系统会自动创建一个默认的 `guest` 用户，该用户默认处于禁用状态。
+[`/ip/smb/users`](../cli-reference/ip/smb/users.md) 用于设置可访问路由器 SMB 共享的用户。每个用户都有一个名称、一个密码，以及一个对所有共享生效的 `read-only` 限制（默认值：yes）。系统会自动创建一个默认的 `guest` 用户，该用户默认处于禁用状态。
 
 ### 示例 {#example}
 
@@ -102,7 +98,7 @@ Columns: NAME, DIRECTORY, REQUIRE-ENCRYPTION
 
 ## SMB 客户端 {#smb-client}
 
-**子菜单：** `/disk` **所需软件包：** [Storage 软件包](/docs)
+**子菜单：** `/disk` **所需软件包：** [Storage 软件包](/docs/7.25)
 
 Storage 软件包添加了一个 SMB 客户端，可将远程 SMB 共享挂载为路由器上的本地磁盘。该软件包目前支持 SMB2.1、SMB3.0 和 SMB3.1.1 协议版本（由于存在安全漏洞，不支持 SMB1）。
 

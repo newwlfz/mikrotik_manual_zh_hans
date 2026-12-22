@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/packet-sniffer
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "数据包嗅探器"
-translated_at: "2026-12-13T06:13:20.119Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 数据包嗅探器是一种工具，可捕获并分析发往路由器、从路由器发出或经过路由器的数据包。在诊断网络或防御网络攻击时，数据包嗅探非常有用。
@@ -50,7 +50,7 @@ Columns: NAME, TYPE, SIZE, CREATION-TIME
 :::warning
 请注意，嗅探到的数据包仅保留 10 分钟。如需永久保留，请设置 “file-name” 直接保存，或按前述说明执行 “save” 命令。
 
-**重要提示：** 从 RouterOS 7.20 开始，嗅探工具以 PCAPNG 格式保存捕获的数据包。[traffic-generator inject-pcap](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) 功能从 RouterOS 7.21 起支持 PCAPNG 格式。
+**重要提示：** 从 RouterOS 7.20 开始，嗅探工具以 PCAPNG 格式保存捕获的数据包。[流量生成器](./traffic-generator.md) 功能从 RouterOS 7.21 起支持 PCAPNG 格式。
 :::
 
 **子菜单：** `/tool/sniffer`

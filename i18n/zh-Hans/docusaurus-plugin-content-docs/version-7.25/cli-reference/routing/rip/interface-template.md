@@ -2,10 +2,10 @@
 title: "interface-template"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/rip/interface-template
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T20:19:00.164Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -26,8 +26,8 @@ translation_source: "tm"
 <ArgTableRow arg="cost" typ="num"></ArgTableRow>
 <ArgTableRow arg="split-horizon" typ="bool"></ArgTableRow>
 <ArgTableRow arg="poison-reverse" typ="bool"></ArgTableRow>
-<ArgTableRow arg="key-chain" typ="enum" unset="1">Name of the key-chain which contains the MD5 key. Should be set only when MD5 authentication is needed.</ArgTableRow>
-<ArgTableRow arg="password" typ="string" unset="1">Password for plain-text authentication. Should be set only when plain-text authentication is needed.</ArgTableRow>
+<ArgTableRow arg="key-chain" typ="enum" unset="1">包含 MD5 密钥的 key-chain 名称。仅在需要 MD5 认证时设置。</ArgTableRow>
+<ArgTableRow arg="password" typ="string" unset="1">用于明文认证的密码。仅在需要明文认证时设置。</ArgTableRow>
 <ArgTableRow arg="mode" typ="enum (passive | strict)" unset="1"></ArgTableRow>
 <ArgTableRow arg="use-bfd" typ="bool" unset="1"></ArgTableRow>
 </ArgTable>

@@ -9,6 +9,9 @@ tags:
   - 'hap'
 source: https://manual.mikrotik.com/docs/wireless/wifi/first-steps-hap-be3-media
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "hAP be³ Media 入门指南"
 ---
 

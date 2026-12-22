@@ -6,10 +6,6 @@ tags:
   - 'tls'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/openvpn
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 OpenVPN 是一种基于 SSL/TLS 安全模型的 VPN 协议，广泛用于在不可信网络中提供安全的远程访问和站点到站点连接。它同时支持二层和三层隧道模式，可根据部署需求传输以太网帧或路由 IP 流量。
@@ -55,7 +51,7 @@ OpenVPN 用户名最长为 27 个字符，密码最长为 1000 个字符。
 
 ### 创建证书 {#creating-certificates}
 
-所有证书均可通过 certificate manager 在 RouterOS 服务器上创建。[参见示例 >>](/docs/authentication-authorization-accounting/certificates)
+所有证书均可通过 certificate manager 在 RouterOS 服务器上创建。[参见示例 >>](../authentication-authorization-accounting/certificates.md)
 
 最简单的设置只需要 OVPN 服务器证书。
 

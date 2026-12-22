@@ -1,12 +1,12 @@
 ---
-title: "适用于 Android 设备的 MikroTik Beacon Manager"
+title: "MikroTik Beacon Manager：面向 Android 设备"
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+sidebar_label: "适用于 Android 设备的 MikroTik Beacon Manager"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "适用于 Android 设备的 MikroTik Beacon Manager"
+translation_source: "memory"
 ---
 
 ##

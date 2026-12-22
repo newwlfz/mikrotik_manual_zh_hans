@@ -6,11 +6,11 @@ tags:
   - 'system-configuration'
 source: https://manual.mikrotik.com/docs/7.24/hardware/leds
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "LED"
-translated_at: "2026-12-13T14:26:48.006Z"
+sidebar_label: "LED 指示灯"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 摘要 {#summary}

@@ -2,18 +2,14 @@
 title: "packing"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/packing
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T14:58:56.614Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
 
 ## ip/packing 
-**类型：** 目录
+**类型：** Directory
 
-打包规则将接口的出站数据包聚合为更大的数据包，可选压缩，并在接收端解包。两台路由器都需要在该接口上启用邻居发现。路由器通过打包链路发起的 TCP 连接会失败，详情请参阅 [IP Packing](/docs/system-information-and-utilities/ip-packing)。
+Packing rules aggregate the outgoing packets of an interface into larger packets, optionally with compression, and unpack them on the receiving side. Both routers need neighbor discovery on the interface. TCP connections that the router opens over a packed link fail, see [IP Packing](/docs/system-information-and-utilities/ip-packing).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Packing rule is disabled.</ArgTableRow>

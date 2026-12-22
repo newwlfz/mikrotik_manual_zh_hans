@@ -7,10 +7,6 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/is-is
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T01:15:24.423Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 IS-IS（Intermediate System - Intermediate System）协议是一种内部网关协议（IGP），用于在单个自治系统内分发 IP 路由信息。
@@ -32,12 +28,12 @@ IS-IS 属于链路状态协议族，该族协议在直连邻居之间交换拓�
 ## IS-IS 术语 {#is-is-terminology}
 
 - **IS**：中间系统，是能够在相距较远的主机之间转发流量的路由器。
-- **LSP**：链路状态 PDU，包含有关路由器本地状态的信息（可用接口、可达邻居以及接口开销）。请参阅 [`/routing/isis/lsp`](/docs/cli-reference/routing/isis/lsp)。
+- **LSP**：链路状态 PDU，包含有关路由器本地状态的信息（可用接口、可达邻居以及接口开销）。请参阅 [`/routing/isis/lsp`](../../../cli-reference/routing/isis/lsp.md)。
 - **SPF**：最短路径优先算法。
 - **DIS**：指定中间系统。DIS 确保网络中的所有路由器保持数据库同步。L1 和 L2 路由分别选举各自的 DIS。DIS 的选举基于最高接口优先级。
 - **Level-1（L1）路由**：控制 IS-IS 区域内路由信息的分发。L1 路由基于系统 ID。
 - **Level-2（L2）路由**：控制 IS-IS 区域之间路由信息的分发。L2 路由基于区域 ID。
-- **IS-IS 邻接关系**：IS-IS 邻居之间的链路（请参阅 [`/routing/isis/neighbor`](/docs/cli-reference/routing/isis/neighbor)）。形成的邻接关系类型取决于 IS-IS Hello 数据包中交换的参数。每台相邻路由器都会执行 DIS 选举过程，以确定其是否有资格成为广播网络上的 L1 或 L2 DIS。
+- **IS-IS 邻接关系**：IS-IS 邻居之间的链路（请参阅 [`/routing/isis/neighbor`](../../../cli-reference/routing/isis/neighbor.md)）。形成的邻接关系类型取决于 IS-IS Hello 数据包中交换的参数。每台相邻路由器都会执行 DIS 选举过程，以确定其是否有资格成为广播网络上的 L1 或 L2 DIS。
 - **NSAP**：用于标识路由器的网络服务访问点地址。
 - **NET**：网络实体标题，即最后一个字节始终设置为 0 的 NSAP 地址。
 
@@ -53,7 +49,7 @@ NSAP 地址分为三部分：
 +-----+------+-----------+----+
 ```
 
-- **AFI**：最左侧的第一个字节定义 NSAP 地址的含义。IS-IS 的 [`afi`](/docs/cli-reference/routing/isis/instance#afi) 参数控制该实例处理哪个地址族。
+- **AFI**：最左侧的第一个字节定义 NSAP 地址的含义。IS-IS 的 [`afi`](../../../cli-reference/routing/isis/instance.md#afi) 参数控制该实例处理哪个地址族。
 - **Area ID**：2 个八位组。
 - 大多数 IS-IS 实现使用 6 个八位组的 **System-ID**。
 - **NS**（N-selector）：一个字节，且 IS-IS 始终将其设置为 0。
@@ -66,14 +62,14 @@ NSAP 地址分为三部分：
 - 其后是 System ID，它分为 3 组，每组 4 个字符。
 - 最右侧的点必须位于 System ID 和 N-selector 之间。
 
-RouterOS 将 NET 地址拆分为两个配置选项。前 3 个字节（AFI 和 Area）使用 [`areas`](/docs/cli-reference/routing/isis/instance#areas) 参数配置，接下来的 6 个字节是 System ID，使用 [`system-id`](/docs/cli-reference/routing/isis/instance#system-id) 参数配置，而最后一个 NS 字节在任何位置都未显式配置。它始终假定为零。
+RouterOS 将 NET 地址拆分为两个配置选项。前 3 个字节（AFI 和 Area）使用 [`areas`](../../../cli-reference/routing/isis/instance.md#areas) 参数配置，接下来的 6 个字节是 System ID，使用 [`system-id`](../../../cli-reference/routing/isis/instance.md#system-id) 参数配置，而最后一个 NS 字节在任何位置都未显式配置。它始终假定为零。
 
 其他厂商的某些实现可能要求将 AFI 字节设置为特定值，例如 `0x47` 表示经典的 ISO NSAP 地址。
 此外，`0x49` 可用作私有地址空间，类似于 IPv4 私有地址范围（10.0.0.0/8 等）。
 
 ## 基本配置示例 {#basic-configuration-example}
 
-基本配置需要创建一个实例（位于 [`/routing/isis/instance`](/docs/cli-reference/routing/isis/instance) 下），设置 area ID 和 system ID，并通过 [`/routing/isis/interface-template`](/docs/cli-reference/routing/isis/interface-template) 在接口上启用 IS-IS。
+基本配置需要创建一个实例（位于 [`/routing/isis/instance`](../../../cli-reference/routing/isis/instance.md) 下），设置 area ID 和 system ID，并通过 [`/routing/isis/interface-template`](../../../cli-reference/routing/isis/interface-template.md) 在接口上启用 IS-IS。
 
 例如，在三台路由器之间搭建 IS-IS：一台 Cisco，两台 RouterOS。
 

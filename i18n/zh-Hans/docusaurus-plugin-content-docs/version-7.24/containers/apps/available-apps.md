@@ -1,13 +1,13 @@
 ---
-title: "可用 App 列表"
+title: "可用应用列表"
 description: "可在 RouterOS 上运行的 Container 应用参考列表，包含每个应用的简要说明及其适用的 MikroTik 硬件。"
 source: https://manual.mikrotik.com/docs/7.24/containers/apps/available-apps
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "可用 App 列表"
-translated_at: "2026-12-21T10:01:56.280Z"
+sidebar_label: "可用应用列表"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
 | 应用                  | 描述                                                                                                                                                                                                                                                                                                                                                              |

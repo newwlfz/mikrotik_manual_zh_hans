@@ -7,10 +7,6 @@ tags:
   - 'https'
 source: https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-haproxy
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:17:48.459Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 HAProxy 是作为 Container 运行的高性能反向代理和负载均衡器。
@@ -23,7 +19,7 @@ HAProxy 是作为 Container 运行的高性能反向代理和负载均衡器。
 
 :::info
 
-继续操作前，请确保已创建 [Container 网络](/docs/user-guides#networking-examples)。
+继续操作前，请确保已创建 [Container 网络](/docs/7.24/user-guides#networking-examples)。
 :::
 
 1. 创建 HAProxy Container 挂载点。  

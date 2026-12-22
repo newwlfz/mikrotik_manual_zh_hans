@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "防火墙和服务质量"
-translated_at: "2026-12-16T05:31:34.796Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本节涵盖 RouterOS 的防火墙、NAT、连接跟踪、队列、数据包流和 QoS 功能。可用于保护流量、对数据包分类，以及控制带宽或转发行为。

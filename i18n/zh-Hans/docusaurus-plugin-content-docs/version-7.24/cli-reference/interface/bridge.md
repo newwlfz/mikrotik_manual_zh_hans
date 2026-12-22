@@ -2,9 +2,9 @@
 title: "bridge"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/bridge
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T17:10:00.931Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -61,37 +61,11 @@ translation_source: "llm"
 <ArgTableRow arg="frame-types" typ="enum (admit-all | admit-only-vlan-tagged | admit-only-untagged-and-priority-tagged) { admit-all:0, admit-only-vlan-tagged:1, admit-only-untagged-and-priority-tagged:2 }"></ArgTableRow>
 <ArgTableRow arg="ingress-filtering" typ="bool"></ArgTableRow>
 <ArgTableRow arg="dhcp-snooping" typ="bool"></ArgTableRow>
-<ArgTableRow arg="dhcp-agent-circuit-id" typ="string">
-Specify the relay agent circuit-id suboption value of the option 82 to be added to the DHCP messages passing through the bridge.
-The string length is limited to 255 characters with the default value being: $(INTERFACE):$(VID).
-The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign.
-Example: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'.
-The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC.
-For the compatibility with previous versions, where the remote-id value was fixed, the semicolon appearing in the default value expression is not
-included in the remote-id value, in the case when the vlan filtering is not enabled.
-</ArgTableRow>
-<ArgTableRow arg="dhcp-agent-remote-id" typ="string">
-Specify the relay agent remote-id suboption value of the option 82 to be added to the DHCP messages passing through the bridge.
-The string length is limited to 255 characters with the default value being: $(BRIDGEMAC).
-The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign.
-Example: 'some_arbitrary_text $(HOSTNAME) another_piece_of_text $(BRIDGEMAC)'.
-The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC.
-</ArgTableRow>
+<ArgTableRow arg="dhcp-agent-circuit-id" typ="string">指定要添加到通过网桥的 DHCP 消息的 option 82 中的中继代理 circuit-id 子选项值。字符串长度限制为 255 个字符，默认值为：$(INTERFACE):$(VID)。字符串值可以包含变量，变量名必须置于圆括号内，并在前面添加美元符号。示例：'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'。支持以下变量：HOSTNAME、INTERFACE、VID 和 BRIDGEMAC。为兼容 remote-id 值固定的旧版本，在未启用 VLAN 过滤时，默认值表达式中出现的分号不会包含在 remote-id 值中。</ArgTableRow>
+<ArgTableRow arg="dhcp-agent-remote-id" typ="string">指定要添加到通过网桥的 DHCP 消息的 option 82 中的中继代理 remote-id 子选项值。字符串长度限制为 255 个字符，默认值为：$(BRIDGEMAC)。字符串值可以包含变量，变量名必须置于圆括号内，并在前面添加美元符号。示例：'some_arbitrary_text $(HOSTNAME) another_piece_of_text $(BRIDGEMAC)'。支持以下变量：HOSTNAME、INTERFACE、VID 和 BRIDGEMAC。</ArgTableRow>
 <ArgTableRow arg="dhcpv6-snooping" typ="bool"></ArgTableRow>
-<ArgTableRow arg="dhcpv6-agent-circuit-id" typ="string">
-Specify the DHCPv6 option 18 value to be added to the DHCPv6 messages passing through the bridge.
-The string length is limited to 255 characters with the default value being: $(INTERFACE):$(VID).
-The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign.
-Example: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'.
-The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC.
-</ArgTableRow>
-<ArgTableRow arg="dhcpv6-agent-remote-id" typ="string">
-Specify the DHCPv6 option 37 value to be added to the DHCPv6 messages passing through the bridge.
-The string length is limited to 255 characters with the default value being: $(BRIDGEMAC).
-The string value can contain variables, whose names must be enclosed in parentheses and prepended by a dollar sign.
-Example: 'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'.
-The following variables are supported: HOSTNAME, INTERFACE, VID and BRIDGEMAC.
-</ArgTableRow>
+<ArgTableRow arg="dhcpv6-agent-circuit-id" typ="string">指定要添加到通过网桥的 DHCPv6 消息中的 DHCPv6 option 18 值。字符串长度限制为 255 个字符，默认值为：$(INTERFACE):$(VID)。字符串值可以包含变量，变量名必须置于圆括号内，并在前面添加美元符号。示例：'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'。支持以下变量：HOSTNAME、INTERFACE、VID 和 BRIDGEMAC。</ArgTableRow>
+<ArgTableRow arg="dhcpv6-agent-remote-id" typ="string">指定要添加到通过网桥的 DHCPv6 消息中的 DHCPv6 option 37 值。字符串长度限制为 255 个字符，默认值为：$(BRIDGEMAC)。字符串值可以包含变量，变量名必须置于圆括号内，并在前面添加美元符号。示例：'some_arbitrary_text $(VID) another_piece_of_text $(INTERFACE)'。支持以下变量：HOSTNAME、INTERFACE、VID 和 BRIDGEMAC。</ArgTableRow>
 <ArgTableRow arg="ra-guard" typ="bool"></ArgTableRow>
 <ArgTableRow arg="port-cost-mode" typ="enum (short | long)"></ArgTableRow>
 <ArgTableRow arg="mvrp" typ="bool"></ArgTableRow>

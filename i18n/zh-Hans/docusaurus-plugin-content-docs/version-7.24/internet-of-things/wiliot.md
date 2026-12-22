@@ -7,10 +7,6 @@ tags:
   - 'bluetooth'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/wiliot
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T18:29:08.857Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 **[Wiliot](https://www.wiliot.com/company)** 是一家**物联网**公司，以其 [IoT Pixels](https://www.wiliot.com/product/iot-pixels)（标签）等解决方案而闻名。Pixel 的一大优势在于，它是一枚无需电池、标签大小（紧凑）的蓝牙“标签”（通过蓝牙信标广播遥测数据）。
@@ -73,7 +69,7 @@ Wiliot `bridge` 模式负责通过该频率提供能量，并保持 IoT Pixels �
 #### 在 RouterOS 中 {#in-the-routeros}
 
 :::info
-你可以使用不同的工具浏览设置。建议的管理方式是使用 [Winbox](/docs/management-tools/winbox) 软件。[通过此链接下载该工具](https://mikrotik.com/download/winbox)并运行。使用“ethernet”网线将 PC 连接到以 ether2+ 开头的任意端口（避免使用 ether1，因为大多数情况下它被配置为 WAN 端口并受防火墙限制，而其余端口则是开放访问且已启用 DHCP-server 的 LAN 端口），或使用 Wi-Fi 连接（如果设备带有 Wi-Fi 芯片）。
+你可以使用不同的工具浏览设置。建议的管理方式是使用 [Winbox](../management-tools/winbox.md) 软件。[通过此链接下载该工具](https://mikrotik.com/download/winbox)并运行。使用“ethernet”网线将 PC 连接到以 ether2+ 开头的任意端口（避免使用 ether1，因为大多数情况下它被配置为 WAN 端口并受防火墙限制，而其余端口则是开放访问且已启用 DHCP-server 的 LAN 端口），或使用 Wi-Fi 连接（如果设备带有 Wi-Fi 芯片）。
 
 在 Winbox 中，转到“Neighbors”标签页（从 Neighbors 中选择），找到 MikroTik 设备的 MAC-address（印在设备标签上），点击该 MAC-address，输入登录凭据（同样印在标签上），然后“connect”连接。
 
@@ -245,9 +241,9 @@ add topics=wiliot
 
 ### 证书 {#certificates}
 
-Wiliot 功能使用 [/tool/fetch](/docs/system-information-and-utilities/fetch) 发起 HTTP POST 请求，并使用 [/mqtt](/docs/internet-of-things/mqtt) 建立 MQTT 连接。HTTP 和 MQTT 均需要 SSL 证书。RouterOS 具有“内置信任存储”，其中已包含所有必需的证书。
+Wiliot 功能使用 [/tool/fetch](../system-information-and-utilities/fetch.md) 发起 HTTP POST 请求，并使用 [/mqtt](./mqtt.md) 建立 MQTT 连接。HTTP 和 MQTT 均需要 SSL 证书。RouterOS 具有“内置信任存储”，其中已包含所有必需的证书。
 
-**[默认情况下](/docs/authentication-authorization-accounting/certificates#settings)，**“**all**” **服务应被允许使用内置证书存储**，因此无需执行任何操作。但是，如果你决定限制该设置（如果你决定不允许“all”服务访问“存储”），则为了使“wiliot”正常工作，你需要启用“wiliot”、“mqtt”和“fetch”服务（或禁用 builtin-trust-store 并手动上传证书）：
+**[默认情况下](../authentication-authorization-accounting/certificates.md#settings)，**“**all**” **服务应被允许使用内置证书存储**，因此无需执行任何操作。但是，如果你决定限制该设置（如果你决定不允许“all”服务访问“存储”），则为了使“wiliot”正常工作，你需要启用“wiliot”、“mqtt”和“fetch”服务（或禁用 builtin-trust-store 并手动上传证书）：
 
 ```routeros
 [admin@MikroTik] > /certificate/settings/print

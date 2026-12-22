@@ -1,5 +1,5 @@
 ---
-title: "无线 VLAN 主干"
+title: "无线 VLAN Trunk"
 description: "本页介绍如何在 MikroTik RouterOS 上使用网桥 VLAN 过滤配置无线 VLAN 中继，从而在无线 PtP 链路上选择性转发特定 VLAN，同时阻断其他 VLAN。内容涵盖网桥设置、VLAN 表配置、接口访问控制以及硬件卸载的 VLAN 处理。"
 tags:
   - 'bridge-vlan-filtering'
@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/user-guides/wireless-vlan-trunk
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "无线 VLAN 主干"
-translated_at: "2026-12-14T16:02:13.534Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 通过无线点对点（PtP）链路仅转发特定的一组 VLAN 是一项非常常见的任务。这可以通过网桥 VLAN 过滤来实现，并且应使用该方法，而不是任何其他方法（包括通过网桥桥接 VLAN 接口）。假设我们需要通过无线链路转发 2 个不同的 VLAN，并且应丢弃所有其他 VLAN ID。VLAN 10 将用于互联网流量，而 VLAN 99 将用于管理流量。网络拓扑如下：
@@ -103,7 +103,7 @@ set wlan1 band=5ghz-a/n/ac channel-width=20/40/80mhz-Ceee disabled=no mode=stati
 ```
 
 :::info
-每种部署方式的要求不同。PtP 链路通常使用 NV2 无线协议。有关 NV2 的详细信息，请参阅 [NV2 手册](/docs/wireless/abgn/nv2) 页面。
+每种设置类型都有不同的要求。对于 PtP 链路，通常使用 NV2 无线协议。有关 NV2 的更多信息，请参阅 [NV2 手册](../../wireless/abgn/nv2.md) 页面。
 :::
 
 链路建立后，可以在 **AP** 和 **ST** 上启用网桥 VLAN 过滤：

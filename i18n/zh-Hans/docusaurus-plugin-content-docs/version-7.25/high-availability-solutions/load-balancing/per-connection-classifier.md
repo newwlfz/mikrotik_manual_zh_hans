@@ -7,11 +7,11 @@ tags:
   - 'hashing'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/load-balancing/per-connection-classifier
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "每连接分类器"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 PCC 匹配器可用于将流量划分为均等的流，并能够将带有特定选项集的数据包保留在同一个特定流中（可以从 src-address、src-port、dst-address、dst-port 指定这组选项）

@@ -6,11 +6,11 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/software-specifications
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "软件规格"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 硬件支持 {#hardware-support}
@@ -34,23 +34,23 @@ NVMe 存储仅在 CHR、x86、Tile 和 MMIPS 架构上受支持。具体信息�
 
 ## 安装 {#installation}
 
-- [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)：通过支持 PXE 或 EtherBoot 的网卡进行完整的网络安装。
-- [CHR](/docs/getting-started/installation-and-upgrade/install/chr-installation)：用于以虚拟机方式运行的 RouterOS 版本。
+- [Netinstall](./installation-and-upgrade/netinstall.md)：通过支持 PXE 或 EtherBoot 的网卡进行完整的网络安装。
+- [CHR：安装](./installation-and-upgrade/install/chr-installation.md)：用于以虚拟机方式运行的 RouterOS 版本。
 - 基于 CD 的安装。
 
 ## 配置 {#configuration}
 
 - 基于 MAC 地址的访问，用于初始配置。
-- [WinBox](/docs/management-tools/winbox) – 独立的 Windows 图形界面配置工具。
-- [WebFig](/docs/management-tools/webfig) - 基于 Web 的高级配置界面。
-- MikroTik - [基于 Android 和 iOS 的配置工具](/docs/management-tools/mikrotik-mobile-app)。
+- [WinBox](../management-tools/winbox.md) – 独立的 Windows 图形界面配置工具。
+- [WebFig](../management-tools/webfig.md) - 基于 Web 的高级配置界面。
+- MikroTik - [基于 Android 和 iOS 的配置工具](../management-tools/mikrotik-mobile-app.md)。
 - 功能强大的命令行配置接口，集成脚本功能，可通过本地终端、串口控制台、telnet 和 ssh 访问。
 - API - 创建自定义配置和监控应用的方式。
 
 ## Backup/Restore
 
-- 二进制配置[备份](/docs/getting-started/configuration-management/backup)的保存与加载。
-- 以人类可读的文本格式进行[配置导出和导入](/docs/getting-started/configuration-management#configuration-export-and-import)。
+- 二进制配置[备份](./configuration-management/backup.md)的保存和加载。
+- 以人类可读的文本格式进行[配置导出和导入](./configuration-management.md#configuration-export-and-import)。
 
 ## Firewall
 
@@ -86,18 +86,18 @@ NVMe 存储仅在 CHR、x86、Tile 和 MMIPS 架构上受支持。具体信息�
 
 ## VPN
 
-- [IPSec](/docs/virtual-private-networks/ipsec)：支持隧道模式和传输模式、证书或 PSK，以及 AH 和 ESP 安全协议。
+- [IPSec](../virtual-private-networks/ipsec.md)：支持隧道模式和传输模式、证书或 PSK，以及 AH 和 ESP 安全协议。
 - 支持 IKEv2。
 - IPSec 支持 AES-NI 硬件加速。
-- 点对点隧道（[OpenVPN](/docs/virtual-private-networks/openvpn)、[PPTP](/docs/virtual-private-networks/pptp)、[PPPoE](/docs/virtual-private-networks/pppoe)、[L2TP](/docs/virtual-private-networks/l2tp)、[SSTP](/docs/virtual-private-networks/sstp)）。
+- 点对点隧道（[OpenVPN](../virtual-private-networks/openvpn.md)、[PPTP](../virtual-private-networks/pptp.md)、[PPPoE](../virtual-private-networks/pppoe.md)、[L2TP](../virtual-private-networks/l2tp.md)、[SSTP](../virtual-private-networks/sstp.md)）。
 - 高级 PPP 功能（MLPPP、BCP）。
 - sstp、ppp、pptp、l2tp 和 pppoe 均支持 BCP。
-- 简单隧道（[IPIP](/docs/virtual-private-networks/ipip)、[EoIP](/docs/virtual-private-networks/eoip)）支持 IPv4 和 IPv6。
-- [6to4](/docs/virtual-private-networks/6to4) 隧道支持（在 IPv4 网络上承载 IPv6）。
+- 简单隧道（[IPIP](../virtual-private-networks/ipip.md)、[EoIP](../virtual-private-networks/eoip.md)）支持 IPv4 和 IPv6。
+- [6to4](../virtual-private-networks/6to4.md) 隧道支持（在 IPv4 网络上承载 IPv6）。
 - VLAN：支持 IEEE802.1q 虚拟局域网，并支持 Q-in-Q。
 - 基于 MPLS 的 VPN。
-- [WireGuard](/docs/virtual-private-networks/wireguard)。
-- [ZeroTier](/docs/virtual-private-networks/zerotier)。
+- [WireGuard](../virtual-private-networks/wireguard.md)。
+- [ZeroTier](../virtual-private-networks/zerotier.md)。
 
 ## 无线 {#wireless}
 

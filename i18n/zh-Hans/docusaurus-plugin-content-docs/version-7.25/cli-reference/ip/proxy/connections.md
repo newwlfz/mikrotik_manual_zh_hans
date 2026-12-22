@@ -2,10 +2,6 @@
 title: "connections"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/proxy/connections
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T15:28:39.004Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ip/proxy/connections {#ipproxyconnections}
 **类型：** 目录
 
-Web Proxy 已打开的连接。每个来自客户端的连接和每个到服务器的连接各占一行。代理在响应后保持到服务器的连接打开，并将其用于后续请求。概述请参阅 [Web Proxy](/docs/network-management/proxy/web-proxy)。
+Web Proxy 已打开的连接。每个来自客户端的连接和每个到服务器的连接各占一行。代理在响应后保持到服务器的连接打开，并将其用于后续请求。概述请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="S" typ="server">server. A connection from the proxy to a server.</ArgTableRow>

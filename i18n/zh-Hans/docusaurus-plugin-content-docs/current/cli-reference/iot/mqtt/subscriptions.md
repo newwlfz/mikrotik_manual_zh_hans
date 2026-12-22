@@ -3,10 +3,6 @@ sidebar_key: "cli-reference/iot/mqtt/subscriptions"
 title: "subscriptions"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/subscriptions
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------

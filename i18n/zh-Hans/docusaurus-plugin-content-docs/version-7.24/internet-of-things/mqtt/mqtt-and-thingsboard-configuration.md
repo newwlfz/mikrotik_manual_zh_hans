@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/mqtt/mqtt-and-thingsboard-configuration
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "MQTT 和 ThingsBoard 配置"
-translated_at: "2026-12-13T18:00:20.659Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 简介 {#introduction}
@@ -57,7 +57,7 @@ translation_source: "llm"
 
 #### MQTT 基本场景 {#mqtt-basic-scenario}
 
-对于特定设备，可在“**Device Credentials**”部分更改凭据类型：
+可在特定设备的“**Device Credentials**”部分更改凭据类型：
 
 ![](/img/37f2d21a3498da9f.webp)
 
@@ -101,13 +101,13 @@ X.509 场景使用客户端证书进行认证。
 
 ### RouterOS 配置 {#routeros-configuration}
 
-***注意**：要配置 MQTT，请确保事先已安装 **iot** [软件包](/docs/getting-started/installation-and-upgrade/packages)。*
+***注意**：要配置 MQTT，请确保事先已安装 **iot** [软件包](../../getting-started/installation-and-upgrade/packages.md)。*
 
 #### MQTT Broker
 
 ##### 访问令牌场景 {#access-token-scenario-1}
 
-按如下方式添加 MQTT 代理：
+添加 MQTT broker，如下所示：
 
 ```ros
 /iot/mqtt/brokers/add name=tb address=x.x.x.x port=1883 username=access_token
@@ -118,7 +118,7 @@ X.509 场景使用客户端证书进行认证。
 
 ##### MQTT 基础场景 {#mqtt-basic-scenario-1}
 
-按如下方式添加 MQTT 代理：
+添加 MQTT broker，如下所示：
 
 ```ros
 /iot/mqtt/brokers/add name=tb address=x.x.x.x client-id=clientid password=password username=username

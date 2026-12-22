@@ -7,16 +7,16 @@ tags:
   - 'time-interval'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/scheduler
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "调度器"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 调度器按设定时间、按间隔重复、在路由器每次启动时，或在选定的工作日运行 RouterOS 命令或 `/system/script` 中的脚本。可用于夜间备份、按时间段切换接口或带宽限制、通知等任务。`/system/scheduler` 中的每个条目都包含调度计划以及要在 `on-event` 中运行的命令。
 
-当 [device mode](/docs/system-information-and-utilities/device-mode) 为 `home` 时，调度器不可用；设备处于标记状态时，无法创建或启用条目。
+当 [设备模式](./device-mode.md) 为 `home` 时，调度器不可用；设备处于标记状态时，无法创建或启用条目。
 
 ## 每天运行脚本 {#run-a-script-every-day}
 
@@ -51,7 +51,7 @@ sidebar_label: "调度器"
    run-count=0 next-run=2026-09-26 03:00:00
 ```
 
-如需暂停某个条目而不将其删除，请使用 `/system/scheduler/disable nightly-backup` 将其禁用。如需加密备份文件，请在 `/system/backup/save` 中添加 `password=`。有关恢复文件的信息，请参阅[备份](/docs/getting-started/configuration-management/backup)。
+如需暂停某个条目而不将其删除，请使用 `/system/scheduler/disable nightly-backup` 将其禁用。如需加密备份文件，请在 `/system/backup/save` 中添加 `password=`。有关恢复文件的信息，请参阅[备份](../getting-started/configuration-management/backup.md)。
 
 ## 无需脚本运行命令 {#run-commands-without-a-script}
 
@@ -87,7 +87,7 @@ sidebar_label: "调度器"
 /system/scheduler/add name=boot-notify start-time=startup on-event=boot-notify
 ```
 
-本页的电子邮件示例需要在 `/tool/e-mail` 中配置好可用的电子邮件服务器。请参阅 [电子邮件](/docs/system-information-and-utilities/e-mail)。
+本页的电子邮件示例需要在 `/tool/e-mail` 中配置好可用的电子邮件服务器。请参阅 [电子邮件](./e-mail.md)。
 
 当 `interval` 非零时，`startup` 条目本身不会在启动时运行：首次运行发生在启动后经过一个间隔，之后该条目每隔一个间隔运行一次。要在启动时运行脚本并按固定间隔运行，请创建两个条目。
 
@@ -120,7 +120,7 @@ sidebar_label: "调度器"
 ```
 
 :::tip
-如需按时间段允许或阻止流量，请使用 [firewall filter](/docs/cli-reference/ip/firewall/filter) 的 `time` 匹配器，而不要通过 scheduler 启用和禁用规则，例如 `time=08:00:00-18:00:00,mon,tue,wed,thu,fri`。这样规则会自动生效，无需 scheduler 条目。
+如需按时间段允许或阻止流量，请使用 [firewall filter](../cli-reference/ip/firewall/filter.md) 的 `time` 匹配器，而不要通过 scheduler 启用和禁用规则，例如 `time=08:00:00-18:00:00,mon,tue,wed,thu,fri`。这样规则会自动生效，无需 scheduler 条目。
 :::
 
 ## 调度如何计算 {#how-the-schedule-is-calculated}
@@ -145,13 +145,13 @@ sidebar_label: "调度器"
 
 ### 重启与时钟 {#reboots-and-the-clock}
 
-重启会将 `run-count` 重置为 0。计划任务遵循路由器的本地时间和时区，请参阅 [Clock](/docs/system-information-and-utilities/clock)。请保持时钟同步，例如使用 [NTP](/docs/system-information-and-utilities/ntp)；启动后，在时钟同步之前，它可能与实际时间不一致。
+重启会将 `run-count` 重置为 0。计划任务遵循路由器的本地时间和时区，请参阅 [时钟](./clock.md)。请保持时钟同步，例如使用 [NTP](./ntp.md)；启动后，在时钟同步之前，它可能与实际时间不一致。
 
 ## Permissions
 
 每个条目使用 `policy` 中的策略执行其命令。默认情况下，这些策略是添加该条目的用户的策略，并仅限于适用于脚本的策略。`owner` 显示该用户。如果命令需要的策略是该条目所不具备的，该命令会失败，日志中会显示 `not enough permissions (9)` 以及该条目的名称。
 
-当 `on-event` 为脚本名称时，该脚本也会以该条目的策略运行。如果脚本自身的策略包含该条目不具备的权限，RouterOS 会拒绝运行该脚本。若要仅以脚本自身的策略运行脚本，请在 `on-event` 中使用 `/system/script/run <name> use-script-permissions`。请参阅 [Script permissions](/docs/developer-guides/scripting#script-permissions)。
+当 `on-event` 为脚本名称时，该脚本也会以该条目的策略运行。如果脚本自身的策略包含该条目不具备的权限，RouterOS 会拒绝运行该脚本。若要仅以脚本自身的策略运行脚本，请在 `on-event` 中使用 `/system/script/run <name> use-script-permissions`。请参阅 [Script permissions](../developer-guides/scripting.md#script-permissions)。
 
 ## 更多示例 {#more-examples}
 
@@ -194,11 +194,11 @@ sidebar_label: "调度器"
     on-event=update-check
 ```
 
-该脚本仅报告新版本；请在您选择的时间安装，参见 [升级](/docs/getting-started/installation-and-upgrade/upgrade)。
+该脚本仅报告新版本；请在您选择的时间安装，参见 [升级](../getting-started/installation-and-upgrade/upgrade.md)。
 
 ### 每周更改访客 Wi-Fi 密码 {#change-the-guest-wi-fi-password-every-week}
 
-以下脚本每周一 06:00 为 [WiFi](/docs/wireless/wifi) 安全配置文件 `guest` 设置新的随机密码，并通过电子邮件发送，例如发送到前台。字符集排除了容易混淆的字符，如 `0`、`O`、`1` 和 `l`：
+以下脚本每周一 06:00 为 [WiFi](../wireless/wifi.md) 安全配置文件 `guest` 设置新的随机密码，并通过电子邮件发送，例如发送到前台。字符集排除了容易混淆的字符，如 `0`、`O`、`1` 和 `l`：
 
 ```ros
 /system/script/add name=guest-password source={
@@ -216,7 +216,7 @@ sidebar_label: "调度器"
 
 ### 在工作时间限制访客带宽 {#limit-guest-bandwidth-during-business-hours}
 
-以下 [简单队列](/docs/firewall-and-quality-of-service/queues) 将访客网络限制为 50 Mbps。在工作日 08:00 至 18:00，限制降至 10 Mbps，以免访客拖慢办公网络连接：
+以下 [简单队列](../firewall-and-quality-of-service/queues.md) 将访客网络限制为 50 Mbps。在工作日 08:00 至 18:00，限制降至 10 Mbps，以免访客拖慢办公网络连接：
 
 ```ros
 /queue/simple/add name=guest target=10.0.20.0/24 max-limit=50M/50M
@@ -247,4 +247,4 @@ script,error,debug (scheduler:email-backup) failure: error connecting to server 
 
 `/system/scheduler/reset` 会清空 `on-event` 并将 `interval` 设置为 `0s`。它不会重置 `run-count`。
 
-有关全部属性，请参阅 CLI 参考中的 [`/system/scheduler`](/docs/cli-reference/system/scheduler)。
+有关全部属性，请参阅 CLI 参考中的 [`/system/scheduler`](../cli-reference/system/scheduler.md)。

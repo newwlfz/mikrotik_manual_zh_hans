@@ -8,16 +8,16 @@ tags:
   - 'udp'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/bandwidth-test
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T03:36:19.340Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 sidebar_label: "带宽测试"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 带宽测试用于测量两个 MikroTik 路由器之间的吞吐量。一台路由器上的客户端（`/tool/bandwidth-test`）连接到另一台路由器的带宽测试服务器（`/tool/bandwidth-server`），发送或接收 TCP 或 UDP 流量，并每秒显示一次速率。使用该功能可检查无线或 WAN 链路，或查找路径上的瓶颈。
 
-如需在一次运行中同时测量双向延迟、抖动以及 TCP 和 UDP 吞吐量，请使用 [速度测试](/docs/diagnostics-monitoring-and-troubleshooting/speed-test)。
+如需在一次运行中同时测量双向延迟、抖动以及 TCP 和 UDP 吞吐量，请使用 [速度测试](./speed-test.md)。
 
 :::warning
 未设置速率限制的测试将占用路径可提供的全部带宽以及路由器大量的 CPU 时间，导致链路上的其他流量、路由协议和管理访问受到影响。在正在使用的链路上，应设置速率限制，或在链路空闲时进行测试。
@@ -39,7 +39,7 @@ sidebar_label: "带宽测试"
          allowed-addresses6:
   ```
 
-- [Device mode](/docs/system-information-and-utilities/device-mode) 允许在服务器和客户端上进行带宽测试：`/system/device-mode/print` 显示 `bandwidth-test: yes`。大多数随附 RouterOS 7.17 或更高版本交付的路由器默认处于 `home` 或 `basic` 模式，该模式会关闭带宽测试（CCR 和 1100 系列路由器默认处于 `advanced` 模式）。启用带宽测试需要物理访问路由器，因此在远程站点安装路由器之前，先检查此设置。
+- [设备模式](../system-information-and-utilities/device-mode.md) 允许在服务器和客户端上进行带宽测试：`/system/device-mode/print` 显示 `bandwidth-test: yes`。大多数随附 RouterOS 7.17 或更高版本交付的路由器默认处于 `home` 或 `basic` 模式，该模式会关闭带宽测试（CCR 和 1100 系列路由器默认处于 `advanced` 模式）。启用带宽测试需要物理访问路由器，因此在远程站点安装路由器之前，先检查此设置。
 - 服务器上需有一个供客户端登录的用户，该用户属于同时包含 `test` 和 `winbox` 策略的组；服务器会同时检查这两项策略。默认的 `read` 和 `full` 组均包含这两项策略，因此现有的管理员账户也可使用。仅包含这两项策略的组即可：
 
   ```ros
@@ -47,7 +47,7 @@ sidebar_label: "带宽测试"
   /user/add name=btest group=btest password=change-this-password
   ```
 
-- 防火墙接受来自客户端的 TCP 端口 2000 和 UDP 端口 2000-65535。默认防火墙会从 WAN 侧丢弃这些端口；当服务器仅可通过互联网访问时，按 [为通过互联网的测试开启防火墙](/docs/diagnostics-monitoring-and-troubleshooting/speed-test#open-the-firewall-for-a-test-over-the-internet) 为测试添加规则，测试完成后删除这些规则。
+- 防火墙接受来自客户端的 TCP 端口 2000 和 UDP 端口 2000-65535。默认防火墙会从 WAN 侧丢弃这些端口；当服务器仅可通过互联网访问时，按 [为通过互联网的测试开启防火墙](./speed-test.md#open-the-firewall-for-a-test-over-the-internet) 为测试添加规则，测试完成后删除这些规则。
 
 在客户端上，`receive` 和 `both` 方向的 UDP 测试要求服务器的 UDP 数据包能够到达：位于 NAT 或防火墙之后且防火墙会丢弃此类数据包的客户端将无法接收到任何数据。这种情况下请使用 TCP，或在客户端上允许接收来自服务器的 UDP 数据包。
 
@@ -165,7 +165,7 @@ TCP 显示 TCP 应用在该路径上可获得的速率：当数据包丢失或�
 
 ## 测试路由器的转发能力 {#test-a-routers-forwarding-capacity}
 
-生成和接收测试流量会占用客户端和服务器的 CPU 时间。要测量路由器的转发能力，不要从该路由器发起测试，也不要向该路由器发送测试：将三台路由器串联，在一端运行服务器，在另一端运行客户端，通过中间路由器进行测试。通过中间路由器路由两端路由器的子网，并观察 `local-cpu-load` 和 `remote-cpu-load`：当一端路由器接近 100% 时，限制结果的是该端路由器，而不是中间路由器。两端路由器必须能够发送和接收超过中间路由器转发量的流量。使用 1500 字节数据包测量比特率，使用小 UDP 数据包（`local-udp-tx-size=64`）测量数据包速率；数据包速率通常最先成为大多数路由器的瓶颈。当一对路由器无法使被测路由器满载时，使用更多路由器对或 [流量生成器](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator)。
+生成和接收测试流量会占用客户端和服务器的 CPU 时间。要测量路由器的转发能力，不要从该路由器发起测试，也不要向该路由器发送测试：将三台路由器串联，在一端运行服务器，在另一端运行客户端，通过中间路由器进行测试。通过中间路由器路由两端路由器的子网，并观察 `local-cpu-load` 和 `remote-cpu-load`：当一端路由器接近 100% 时，限制结果的是该端路由器，而不是中间路由器。两端路由器必须能够发送和接收超过中间路由器转发量的流量。使用 1500 字节数据包测量比特率，使用小 UDP 数据包（`local-udp-tx-size=64`）测量数据包速率；数据包速率通常最先成为大多数路由器的瓶颈。当一对路由器无法使被测路由器满载时，使用更多路由器对或 [流量生成器](./traffic-generator.md)。
 
 ## 保护服务器 {#secure-the-server}
 
@@ -217,4 +217,4 @@ Columns: PROTOCOL, DIRECTION, USER, TX-CURRENT, RX-CURRENT
 
 `local-udp-tx-size` 和 `remote-udp-tx-size` 设置 IP 数据包大小：1500 bytes 为 1472 bytes 的 UDP 数据。UDP 速率统计 IP 数据包，TCP 速率统计 TCP 数据。接口计数器还包含 Ethernet 报头，因此显示数值略大于测试数值。
 
-所有参数请参阅 [`/tool/bandwidth-test`](/docs/cli-reference/tool/bandwidth-test)、[`/tool/bandwidth-server`](/docs/cli-reference/tool/bandwidth-server) 和 [`/tool/bandwidth-server/session`](/docs/cli-reference/tool/bandwidth-server/session) 的 CLI 参考。
+所有参数请参阅 [`/tool/bandwidth-test`](../cli-reference/tool/bandwidth-test.md)、[`/tool/bandwidth-server`](../cli-reference/tool/bandwidth-server.md) 和 [`/tool/bandwidth-server/session`](../cli-reference/tool/bandwidth-server/session.md) 的 CLI 参考。

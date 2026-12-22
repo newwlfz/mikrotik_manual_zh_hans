@@ -8,10 +8,6 @@ tags:
   - 'transceiver-cooling'
 source: https://manual.mikrotik.com/docs/hardware/s-plus-rj10-general-guidance
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "S+RJ10 通用指南"
 ---
 
@@ -37,7 +33,7 @@ S+RJ10 收发器的发热量高于其他收发器。并排安装时它们可能�
 
 ![Recommended placement: S+RJ10 modules in every second SFP+ port of a CRS309-1G-8S+](/img/2d992e1b7e676ab7.webp)
 
-*推荐的 S+RJ10 安装位置*
+*推荐的 S+RJ10 安装方式*
 
 ![Placement to avoid: four S+RJ10 modules side by side in adjacent SFP+ cages](/img/a6b05df0baa08711.webp)
 

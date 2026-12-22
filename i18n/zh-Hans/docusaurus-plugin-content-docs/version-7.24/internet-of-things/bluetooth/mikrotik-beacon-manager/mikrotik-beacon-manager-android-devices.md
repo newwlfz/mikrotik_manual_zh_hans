@@ -1,12 +1,12 @@
 ---
-title: "适用于 Android 设备的 MikroTik Beacon Manager"
+title: "MikroTik Beacon Manager：面向 Android 设备"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+sidebar_label: "适用于 Android 设备的 MikroTik Beacon Manager"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "适用于 Android 设备的 MikroTik Beacon Manager"
+translation_source: "memory"
 ---
 
 ##
@@ -25,7 +25,7 @@ MikroTik Beacon Manager 应用用于配置蓝牙标签（TG-BT5-XX）。由于�
 
 ![](/img/f58035e23befaa90.webp)
 
-如果列表为空，表示附近的所有标签都处于出厂休眠模式。一旦标签进入广播或配置模式，就会显示在列表中。要将标签从出厂休眠模式唤醒，请将磁铁放在标签上（激活 reed-switch）3-10 秒。
+如果列表为空，表示附近的所有标签都处于出厂休眠模式。标签一旦进入广播或配置模式，就会显示在列表中。要将标签从出厂休眠模式唤醒，请将磁铁放在标签上（激活干簧管开关）并保持 3-10 秒。
 
 :::info
 如果列表没有捕获任何标签，但你确定手机范围内有标签 → 请尝试在手机的 GPS 设置中开启“Location=ON”。
@@ -222,7 +222,7 @@ DeviceName、MikroTik、[Eddystone-TLM](https://play.google.com/store/apps/detai
 
 此菜单可在 2 种模式之间选择：“Low power”和“High power”。在“Low power”模式下，精度较低，但功耗也较低。在“High power”模式下，精度较高，但功耗也较高。
 
-“Data Rate”设置表示 1 秒窗口内的加速度测量次数（测量频率）。每秒发送的数据包越少 → 功耗越低。
+“Data Rate” 设置表示 1 秒窗口内的加速度测量次数（测量频率）。每秒发送的数据包越少 → 功耗越低。
 
 #### 满量程 {#full-scale}
 
@@ -250,13 +250,13 @@ DeviceName、MikroTik、[Eddystone-TLM](https://play.google.com/store/apps/detai
 
 例如，唤醒阈值设置为 1.0g（表示 -1.0g 到 +1.0g 之间的任何加速度都落在所配置的阈值/加速度范围内），唤醒时长设置为 0.12s。因此，一旦设备沿任一轴被推动/抛出（设备开始朝任意方向移动），且加速度超过所配置的阈值（acceleration> +1.0g 或 acceleration&lt; -1.0g）的时间超过 0.12s → 即触发唤醒条件。
 
-#### Free Fall Threshold 和 Free Fall Duration {#free-fall-threshold-and-duration}
+#### Free Fall Threshold 和 Duration {#free-fall-threshold-and-duration}
 
 ![](/img/1b4f6496b95e6782.webp)
 
 “Free Fall Threshold”定义自由落体区/加速度范围。“Free Fall Duration”定义加速度处于所配置自由落体阈值内的时间。当全部 3 个轴（X、Y 和 Z）上的加速度在配置的自由落体时长内始终处于自由落体区/阈值内时，将生成自由落体事件（触发自由落体条件）。为了更好地理解“全部轴（X、Y 和 Z）上的加速度”的含义，请参阅上文“Wakeup Threshold and Duration”部分中的设备图片。
 
-例如，自由落体阈值设为 156.25g（即 -156.25g 至 +156.25g 之间的任何加速度都属于配置的阈值/加速度范围），自由落体持续时间设为 0.2s。因此，一旦设备处于自由落体状态，且所有轴上的加速度在配置阈值 (-156.25g&lt;acceleration&lt;+156.25g) 内持续超过 0.2s → 即触发自由落体条件。
+例如，自由落体阈值设置为 156.25g（表示 -156.25g 至 +156.25g 之间的任何加速度都属于所配置的阈值/加速度范围），自由落体持续时间设置为 0.2s。因此，一旦设备进入自由落体状态，且所有轴上的加速度在超过 0.2s 的时间内均处于所配置阈值（-156.25g&lt;acceleration&lt;+156.25g）内 → 就会触发自由落体条件。
 
 #### 角度阈值 {#angle-threshold}
 

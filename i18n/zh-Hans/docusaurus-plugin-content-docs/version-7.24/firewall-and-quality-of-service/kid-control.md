@@ -5,10 +5,6 @@ tags:
   - 'kid-control'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/kid-control
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T07:42:56.286Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 **子菜单：** `/ip/kid-control`

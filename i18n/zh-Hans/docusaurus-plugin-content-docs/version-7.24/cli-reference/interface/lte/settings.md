@@ -2,9 +2,9 @@
 title: "settings"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/lte/settings
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T18:06:28.864Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -19,8 +19,8 @@ translation_source: "llm"
 <ArgTableRow arg="esim-channel" typ="enum (auto | at)"></ArgTableRow>
 <ArgTableRow arg="firmware-path" typ="string"></ArgTableRow>
 <ArgTableRow arg="log-dir" typ="string" syscap="modemlog"></ArgTableRow>
-<ArgTableRow arg="info-polling-interval" typ="num" syscap="tr069-client">info polling interval in seconds</ArgTableRow>
-<ArgTableRow arg="link-recovery-timer" typ="num">in seconds</ArgTableRow>
+<ArgTableRow arg="info-polling-interval" typ="num" syscap="tr069-client">info 轮询间隔，单位为秒</ArgTableRow>
+<ArgTableRow arg="link-recovery-timer" typ="num">单位为秒</ArgTableRow>
 <ArgTableRow arg="sim-slot" typ="enum" syscap="sim-slot"></ArgTableRow>
 <ArgTableRow arg="sim-link" typ="enum" syscap="sim-link"></ArgTableRow>
 <ArgTableRow arg="external-antenna" typ="enum (auto | main | div | both | none)" syscap="modem-antenna-switch"></ArgTableRow>

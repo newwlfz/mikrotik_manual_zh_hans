@@ -1,9 +1,5 @@
 ---
 
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 # LLM 配置（翻译） {#llm-configuration-translation}

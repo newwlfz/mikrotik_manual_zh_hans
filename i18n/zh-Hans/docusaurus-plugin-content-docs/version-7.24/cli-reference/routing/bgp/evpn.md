@@ -2,9 +2,9 @@
 title: "evpn"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/bgp/evpn
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T01:24:34.196Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -22,13 +22,13 @@ translation_source: "llm"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" unset="1"></ArgTableRow>
-<ArgTableRow arg="instance" typ="enum" mandatory="1">BGP instance this EVPN is assigned to.</ArgTableRow>
-<ArgTableRow arg="vrf" typ="enum" unset="1">Name of the VRF table that this EVPN instance will use.</ArgTableRow>
-<ArgTableRow arg="rd" typ="address (flags=R)" unset="1">Specifies the value that gets attached to route so that receiving routers can distinguish advertisements that may otherwise look the same. Used to distinguish between tenants using overlapping IP ranges. Also can be used to simplify convergence and redundancy within Virtual Network. RDs from MLAG pairs should be unique, too.</ArgTableRow>
+<ArgTableRow arg="instance" typ="enum" mandatory="1">此 EVPN 所分配的 BGP 实例。</ArgTableRow>
+<ArgTableRow arg="vrf" typ="enum" unset="1">此 EVPN 实例将使用的 VRF 表名称。</ArgTableRow>
+<ArgTableRow arg="rd" typ="address (flags=R)" unset="1">指定附加到路由的值，以便接收路由器能够区分否则可能看起来相同的通告。用于区分使用重叠 IP 范围的租户。也可用于简化虚拟网络内的收敛和冗余。MLAG 对中的 RD 也应唯一。</ArgTableRow>
 <ArgTableRow arg="vni" typ="object { range: range
- }" unset="1">Range of Virtual Network Identifiers.</ArgTableRow>
+ }" unset="1">虚拟网络标识符的范围。</ArgTableRow>
 <ArgTableRow arg="import.route-targets" typ="object { route-target: address (flags=R)
- }" unset="1">List of route targets that will be used to import EVPN routes.</ArgTableRow>
+ }" unset="1">用于导入 EVPN 路由的路由目标列表。</ArgTableRow>
 <ArgTableRow arg="export.route-targets" typ="object { route-target: address (flags=R)
- }" unset="1">List of route targets that will be added to EVPN routes when exporting.</ArgTableRow>
+ }" unset="1">导出时将添加到 EVPN 路由的路由目标列表。</ArgTableRow>
 </ArgTable>

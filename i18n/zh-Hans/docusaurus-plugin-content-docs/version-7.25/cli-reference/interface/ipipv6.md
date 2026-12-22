@@ -2,10 +2,6 @@
 title: "ipipv6"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ipipv6
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T01:59:12.863Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## interface/ipipv6
 **类型：** 目录
 
-[IPIP](/docs/virtual-private-networks/ipip)（IP-in-IP）是 RFC 2003 定义的简单隧道协议，通过在另一个 IP 标头中封装 IP 数据包，在两个端点之间传输流量。
+[IPIP](../../virtual-private-networks/ipip.md)（IP-in-IP）是 RFC 2003 定义的简单隧道协议，通过在另一个 IP 标头中封装 IP 数据包，在两个端点之间传输流量。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

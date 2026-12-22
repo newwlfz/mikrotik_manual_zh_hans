@@ -2,10 +2,6 @@
 title: "gre"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/gre
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T01:59:12.863Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## interface/gre
 **类型：** 目录
 
-[Generic Routing Encapsulation (GRE)](/docs/virtual-private-networks/gre) 是一种隧道协议，最初由 Cisco 开发，用于在 IP 网络中封装多种网络层协议。
+[Generic Routing Encapsulation (GRE)](../../virtual-private-networks/gre.md) 是一种隧道协议，最初由 Cisco 开发，用于在 IP 网络中封装多种网络层协议。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

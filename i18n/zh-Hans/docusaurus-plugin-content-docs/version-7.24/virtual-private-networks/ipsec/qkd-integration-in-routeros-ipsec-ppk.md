@@ -1,5 +1,5 @@
 ---
-title: "RouterOS IPsec（PPK）中的 QKD 集成"
+title: "RouterOS IPsec 中的 QKD 集成（PPK）"
 description: "本页介绍 RouterOS IPsec 的后量子预共享密钥（PPK）功能，详细说明其与量子密钥分发（QKD）的集成、支持的密钥来源（static、PSK、QKD）、安全建议，以及双设备配置示例。"
 tags:
   - 'ipsec'
@@ -7,11 +7,11 @@ tags:
   - 'ppk'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T12:29:03.467Z"
+sidebar_label: "RouterOS IPsec 中的 QKD 集成（PPK）"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "RouterOS IPsec（PPK）中的 QKD 集成"
+translation_source: "memory"
 ---
 
 ### 1. 简介 {#1-introduction}

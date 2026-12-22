@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "路由泄漏防范"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 当 BGP 发言者向对等体通告路由，而根据已配置的业务关系，该对等体本不应收到这些路由时，就会发生路由泄漏。例如，中转客户将从一家提供商学到的路由重新通告给另一家提供商，可能导致流量经由该客户的网络转发，从而可能绕过预期路径，并形成路由环路或导致流量被拦截。
@@ -61,9 +61,9 @@ translation_source: "llm"
 
 ## 配置 {#configuration}
 
-`local.role` 参数在 [`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection) 菜单中配置。
+`local.role` 参数在 [`/routing/bgp/connection`](../../../../cli-reference/routing/bgp/connection.md) 菜单中配置。
 
-如果会话已建立，可在 [`/rouring/bgp/session`](/docs/cli-reference/routing/bgp/session) 菜单中监控协商后的能力和选定的角色。
+如果会话已建立，可在 [`/rouring/bgp/session`](../../../../cli-reference/routing/bgp/session.md) 菜单中监控协商后的能力和选定的角色。
 
 当远端对等体支持 BGP Role 能力时，`remote.capabilities` 字段会包含 `role`。`remote.role` 字段显示从远端对等体实际收到的角色。
 

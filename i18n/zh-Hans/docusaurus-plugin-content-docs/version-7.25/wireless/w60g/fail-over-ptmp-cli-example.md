@@ -1,5 +1,5 @@
 ---
-title: "故障转移 PtMP CLI 示例"
+title: "PtMP CLI 故障切换示例"
 description: "本页提供分步 CLI 指南，介绍如何使用 MikroTik RouterOS 在 60GHz 和 5GHz 无线链路之间配置自动故障转移，包括网桥设置、接口绑定以及 W60G 设备连接说明。"
 tags:
   - 'bridging'
@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wireless/w60g/fail-over-ptmp-cli-example
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "故障转移 PtMP CLI 示例"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 摘要 {#summary}

@@ -2,10 +2,6 @@
 title: "dns-update"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/dns-update
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T23:13:02.196Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## tool/dns-update
 **类型：** 命令
 
-向区域的权威 DNS 服务器发送一次动态 DNS 更新（RFC 2136），该更新使用 TSIG hmac-md5 密钥签名，并将该区域中的名称指向一个 IPv4 地址。该更新替换该名称的 A 记录。服务器接受更新时，该命令不输出任何内容。请参阅 [DNS 更新](/docs/diagnostics-monitoring-and-troubleshooting/dynamic-dns)。
+向区域的权威 DNS 服务器发送一次动态 DNS 更新（RFC 2136），该更新使用 TSIG hmac-md5 密钥签名，并将该区域中的名称指向一个 IPv4 地址。该更新替换该名称的 A 记录。服务器接受更新时，该命令不输出任何内容。请参阅 [DNS 更新](../../diagnostics-monitoring-and-troubleshooting/dynamic-dns.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="dns-server" typ="ipAddr">IPv4 address of the DNS server that is authoritative for `zone`. The update goes to its TCP port 53.</ArgTableRow>

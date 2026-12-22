@@ -6,18 +6,18 @@ tags:
   - 'packet-generation'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/traffic-generator
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T07:42:56.286Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "流量生成器"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 Traffic Generator 是一种工具，可用于评估 DUT（被测设备）或 SUT（被测系统）的性能。
 
 该工具可以在指定端口上生成并发送 RAW 数据包。它还会收集延迟和抖动值、TX/RX 速率，统计丢失的数据包数量，并检测乱序（OOO）数据包。
 
-Traffic Generator 的用法与 [bandwidth test](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test) 工具类似，也可生成会被路由回数据包生成器的数据包，以便进行高级状态收集。
+Traffic Generator 的用法与 [带宽测试](./bandwidth-test.md) 工具类似，也可生成会被路由回数据包生成器的数据包，以便进行高级状态收集。
 
 :::info
 在生成数据包的设备上，无法使用嗅探工具、Torch 或出接口上的防火墙捕获 traffic-generator 生成的数据包。
@@ -25,7 +25,7 @@ Traffic Generator 的用法与 [bandwidth test](/docs/diagnostics-monitoring-and
 由于此工具可能被恶意使用，可以通过输入命令 '/system/device-mode/update traffic-gen=no' 并在之后按住复位按钮来锁定此功能。
 :::
 
-## 通用 {#general}
+## 常规 {#general}
 
 **子菜单：** `/tool/traffic-generator`
 

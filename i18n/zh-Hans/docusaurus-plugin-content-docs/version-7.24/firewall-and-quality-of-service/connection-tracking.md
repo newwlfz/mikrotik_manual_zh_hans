@@ -7,11 +7,11 @@ tags:
   - 'fasttrack'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/connection-tracking
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T07:12:47.148Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "连接跟踪"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 连接跟踪使内核能够跟踪所有逻辑网络连接或会话，从而将可能组成该连接的所有数据包关联起来。

@@ -7,13 +7,9 @@ tags:
   - 'authentication'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/dot1x
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T03:02:28.119Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
-Dot1X 是 IEEE 802.1X 标准在 RouterOS 中的实现。其主要目的是通过 EAP over LAN（也称为 EAPOL）提供基于端口的网络访问控制。802.1X 由申请者（supplicant，客户端）、认证者（authenticator，服务器）和认证服务器（RADIUS 服务器）组成。RouterOS 同时支持认证者侧和申请者侧，并且在安装 [User Manager](/docs/authentication-authorization-accounting/user-manager) 软件包后也支持认证服务器。申请者支持的 EAP 方法包括 EAP-TLS、EAP-TTLS、EAP-MSCHAPv2 和 PEAPv0/EAP-MSCHAPv2。
+Dot1X 是 IEEE 802.1X 标准在 RouterOS 中的实现。其主要目的是通过 EAP over LAN（也称为 EAPOL）提供基于端口的网络访问控制。802.1X 由申请者（supplicant，客户端）、认证者（authenticator，服务器）和认证服务器（RADIUS 服务器）组成。RouterOS 同时支持认证者侧和申请者侧，并且在安装 [用户管理器](./user-manager.md) 软件包后也支持认证服务器。申请者支持的 EAP 方法包括 EAP-TLS、EAP-TTLS、EAP-MSCHAPv2 和 PEAPv0/EAP-MSCHAPv2。
 
 :::warning
 该功能不支持 SMIPS 设备（hAP lite、hAP lite TC 和 hAP mini）。
@@ -25,16 +21,16 @@ Dot1X 是 IEEE 802.1X 标准在 RouterOS 中的实现。其主要目的是通过
 
 **子菜单：** `/interface/dot1x/client`
 
-| 属性 | 说明 |
+| 属性 | 描述 |
 | :-- | :-- |
-| **anon-identity** (*string*; Default: ) | 外层 EAP 认证所用的身份标识。仅用于 `eap-ttls` 和 `eap-peap` 方法。若未设置，外层 EAP 认证将使用 `identity` 参数的值。 |
-| **client-certificate** (*string*; Default: ) | 在 [System/Certificates](/docs/authentication-authorization-accounting/certificates) 中列出的证书名称。使用 `eap-tls` 方法时必需。 |
-| **comment** (*string*; Default: ) | 条目的简短说明。 |
-| **disabled** (*yes \| no*; Default: **no**) | 客户端是否已禁用。 |
-| **eap-methods** (*eap-tls \| eap-ttls \| eap-peap \| eap-mschapv2*; Default: ) | 用于认证的 EAP 方法的有序列表。 |
-| **identity** (*string*; Default: ) | 用于 EAP 认证的请求方身份标识。 |
-| **interface** (*string*; Default: ) | 客户端运行所在的接口名称。 |
-| **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 请求方的明文密码。 |
+| **anon-identity** (*string*；默认值：) | 用于外层 EAP 认证的身份标识。仅与 `eap-ttls` 和 `eap-peap` 方法一起使用。如果未设置，则外层 EAP 认证将使用 `identity` 参数的值。 |
+| **client-certificate** (*string*；默认值：) | [System/Certificates](./certificates.md) 中列出的证书名称。使用 `eap-tls` 方法时必需。 |
+| **comment** (*string*；默认值：) | 条目的简短描述。 |
+| **disabled** (*yes \| no*；默认值：**no**) | 客户端是否启用。 |
+| **eap-methods** (*eap-tls \| eap-ttls \| eap-peap \| eap-mschapv2*；默认值：) | 用于认证的 EAP 方法的有序列表。 |
+| **identity** (*string*；默认值：) | 用于 EAP 认证的请求方身份。 |
+| **interface** (*string*；默认值：) | 客户端将在其上运行的接口名称。 |
+| **password** (*string*；默认值：) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 请求方的明文密码。 |
 
 ### 只读属性 {#read-only-properties}
 
@@ -46,7 +42,7 @@ Dot1X 是 IEEE 802.1X 标准在 RouterOS 中的实现。其主要目的是通过
 
 ---
 
-RouterOS dot1x 服务器充当认证器。启用 dot1x 服务器的接口将阻止除用于认证的 EAPOL 数据包之外的所有流量。客户端成功认证后，接口将接受该端口上接收到的所有流量。如果接口连接到具有多台主机的共享介质，则只要至少有一个客户端成功认证，就会接受来自所有主机的流量。但是，可以[配置动态交换机规则](/docs/authentication-authorization-accounting/dot1x#dynamic-switch-rule-configuration)以仅接受已认证用户的源 MAC 地址，并丢弃所有其他源 MAC 地址。如果认证失败，可以通过专用的端口 VLAN ID 接受流量。
+RouterOS 的 dot1x 服务器充当认证器。启用 dot1x 服务器的接口会阻断所有流量，仅放行用于认证的 EAPOL 数据包。客户端认证成功后，接口将接受该端口上收到的所有流量。如果接口连接到存在多台主机的共享介质，则只要至少有一个客户端认证成功，就会接受来自所有主机的流量。不过，也可以[配置动态交换机规则](./dot1x.md#dynamic-switch-rule-configuration)，仅接受已认证用户的源 MAC 地址，并丢弃其他所有源 MAC 地址。如果认证失败，也可以通过专用的端口 VLAN ID 来接受流量。
 
 :::warning
 在网桥端口上创建 dot1x 服务器时，网桥应运行 (R/M)STP，否则来自客户端的 EAP 数据包将无法被正确接受。网桥接口默认以 `protocol-mode=rstp` 创建。如果网桥端口不应发送任何 BPDU，或应忽略收到的任何 BPDU，请在网桥端口上使用 `edge=yes` 配置。
@@ -109,7 +105,7 @@ add address=10.1.2.3 secret=radiussecret service=dot1x
 ```
 
 :::warning
-如果 RADIUS 通信通过公共网络进行，建议使用 RadSec 进行 RADIUS 通信。更多信息：[RADIUS](/docs/authentication-authorization-accounting/radius)
+如果 RADIUS 通信通过公共网络进行，建议使用 RadSec 进行 RADIUS 通信。更多信息：[RADIUS](./radius.md)
 :::
 
 添加新的 dot1x 服务器实例。
@@ -173,7 +169,7 @@ Flags: X - disabled, D - dynamic
 
 #### 动态交换机规则配置 {#dynamic-switch-rule-configuration}
 
-在某些网络配置中，特定申请者需要额外的访问规则，以限制或允许某些网络服务。这可以通过 Mikrotik-Switching-Filter 属性完成，请参阅 [RADIUS 供应商字典](/docs/authentication-authorization-accounting/radius)。当客户端通过认证服务器成功认证后，服务器可以回传 Mikrotik-Switching-Filter 属性。认证器根据收到的信息，将在客户端所在的交换机端口上创建动态访问规则。只要客户端会话处于活动状态且接口正在运行，这些规则就会保持生效。要正确实施交换机规则，需要遵循一定的顺序和限制：
+在某些网络配置中，需要为特定请求方（supplicant）添加额外的访问规则，以限制或允许特定的网络服务。这可以通过 Mikrotik-Switching-Filter 属性实现，请参阅 [RADIUS 厂商字典](./radius.md)。当客户端由认证服务器成功完成认证后，服务器可以回传 Mikrotik-Switching-Filter 属性。根据收到的信息，认证方会在客户端所在的交换机端口上创建动态访问规则。只要客户端会话处于活动状态且接口正常运行，这些规则就会保持生效。正确实施交换机规则存在特定的顺序与限制：
 
 - 支持 `mac-protocol`、`src-mac-address`（仅从 RouterOS 7.2 版本开始可用）、`src-address`（IPv4/掩码，仅从 RouterOS 7.2 版本开始可用）、`dst-address`（IPv4/掩码）、`protocol`（IPv4）、`src-port`（L4，仅从 RouterOS 7.2 版本开始可用）、`dst-port`（L4）条件参数。
 - `mac-protocol` 和 `protocol` 参数可使用十六进制或十进制表示（例如 `protocol 17` 或 `protocol 0x11`）。
@@ -249,12 +245,12 @@ Flags: X - disabled, I - invalid; D - dynamic
 ```
 
 :::warning
-动态 switch rule 仅适用于支持 switch rule 的 RouterBOARD 设备，即配备 Marvell Prestera 交换芯片的 MikroTik 设备，以及使用 QCA8337、Atheros8327 和 Atheros8316 交换芯片的设备。CRS1xx/2xx 系列交换机不支持此功能。请注意每台设备的最大规则数，参见 [配备 Marvell Prestera 交换芯片的 MikroTik 设备](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models) 和 [交换机芯片基础表](/docs/bridging-and-switching/switch-chip-features)
+动态 switch 规则仅适用于支持 switch rule 的 RouterBOARD 设备，即配备 Marvell Prestera 交换芯片的 MikroTik 设备，以及配备 QCA8337、Atheros8327 和 Atheros8316 交换芯片的设备。CRS1xx/2xx 系列交换机不支持此功能。请留意每台设备的最大规则数，参见 [配备 Marvell Prestera 交换芯片的 MikroTik 设备](../bridging-and-switching/marvell-prestera-switch-chip-features.md#models) 和 [基础交换芯片表](../bridging-and-switching/switch-chip-features.md)。
 :::
 
 ### RouterOS Supplicant 配置 {#routeros-supplicant-configuration}
 
-使用 `eap-tls, eap-ttls` 和 `eap-peap` 认证方法时需要 CA 证书。此外，`eap-tls` 方法还需要客户端证书。本示例中，已导入包含自签名客户端证书和 CA 证书的 P12 证书包。有关如何在 RouterOS 中导入证书的详情，请访问 [System/Certificates](/docs/authentication-authorization-accounting/certificates)。
+`eap-tls, eap-ttls` 和 `eap-peap` 身份验证方法需要 CA 证书。此外，`eap-tls` 方法还需要客户端证书。本示例中已导入包含自签名客户端证书和 CA 证书的 P12 证书包。有关如何在 RouterOS 中导入证书的详细信息，请访问 [System/Certificates](./certificates.md)。
 
 ```ros
 /certificate/print 

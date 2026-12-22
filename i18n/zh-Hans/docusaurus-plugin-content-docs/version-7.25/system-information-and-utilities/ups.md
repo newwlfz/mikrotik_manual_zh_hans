@@ -5,10 +5,6 @@ tags:
   - 'ups'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/ups
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:14:55.594Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 ### 摘要 {#summary}
@@ -29,11 +25,11 @@ MikroTik RouterOS 上的 UPS 监控功能支持：
 
 带串口的 APC UPS（BackUPS Pro 或 SmartUPS）需要专用串口线（除非通过 USB 连接）。如果 UPS 未附带线缆，可向 APC 订购，也可“自行”制作。请使用下图：
 
-| Router Side (DB9f) | Signal | Direction | UPS Side (DB9m) |
+| 路由器侧（DB9f） | 信号 | 方向 | UPS 侧（DB9m） |
 | --: | :-- | :-- | --: |
-| 2 | Receive | IN | 2 |
-| 3 | Send | OUT | 1 |
-| 5 | Ground |  | 4 |
+| 2 | 接收 | IN | 2 |
+| 3 | 发送 | OUT | 1 |
+| 5 | 接地 |  | 4 |
 | 7 | CTS | IN | 6 |
 
 如果使用 RouterBOARD 设备，请务必将“RouterBOOT setup key”设置为 *Delete*，而不是默认的 *Any key*。这样做是为了避免在 RouterBOARD 启动期间，因 UPS 设备向串口发送数据而意外打开设置菜单。可在启动时通过 RouterBOOT 选项完成此设置，也可通过 Winbox 中的 RouterBoard Settings 完成：
@@ -90,7 +86,7 @@ Flags: X - disabled, I - invalid
 
 ### 运行时间校准 {#runtime-calibration}
 
-**Command:**  `/system/ups/rtc/<id>`
+**命令：**  `/system/ups/rtc/<id>`
 
 rtc 命令会使 UPS 启动运行时间校准，直至电池电量降至满容量的 25% 以下。该命令用于校准返回的运行时间值。
 
@@ -100,7 +96,7 @@ rtc 命令会使 UPS 启动运行时间校准，直至电池电量降至满容�
 
 ### 监控 {#monitoring}
 
-**Command:**  `/system/ups/monitor <id>`
+**命令：**  `/system/ups/monitor <id>`
 
 | 属性 | 说明 |
 | :-- | :-- |

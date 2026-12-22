@@ -2,9 +2,9 @@
 title: "import"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/certificate/import
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T15:42:38.565Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -17,11 +17,11 @@ translation_source: "llm"
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="file-name" typ="file"></ArgTableRow>
 <ArgTableRow arg="passphrase" typ="string"></ArgTableRow>
-<ArgTableRow arg="trusted" typ="bool">mark as trusted</ArgTableRow>
+<ArgTableRow arg="trusted" typ="bool">标记为受信任</ArgTableRow>
 <ArgTableRow arg="trust-store" typ="alt { all: enum (all)
 , component: ubit (ipsec, wpa-eap, capsman, fetch, sstp, ovpn, mqtt, email, netwatch, radius, container, userman, lora, wiliot, openflow, tr069, dot1x, dns, www, api, reverse-proxy, logging)
  }"></ArgTableRow>
-<ArgTableRow arg="no-key-export" typ="bool">disallow private key export</ArgTableRow>
+<ArgTableRow arg="no-key-export" typ="bool">禁止导出私钥</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

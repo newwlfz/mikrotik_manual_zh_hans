@@ -7,11 +7,11 @@ tags:
   - 'hotspot-20'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi/interworking-for-wifi6
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T09:52:09.035Z"
+sidebar_label: "WiFi6 互通"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
-sidebar_label: "WiFi6 互通"
+translation_source: "memory"
 ---
 
 ## Interworking
@@ -229,6 +229,6 @@ Orion 用于区分网络的 NAS-id 与 system identity 相同。要调整 nas-id
 要检查 RADIUS 消息的状态，可以使用 radius 菜单。  
 ![](/img/69cd6d8993c7246c.webp)  
 或者，也可以在命令行中运行 "/radius/monitor X"，其中 X 为数字 ID，可通过 `/radius/print` 查看这些 ID。  
-如需了解更多信息，可在 "/system/logging/add topics=radius,debug,packet" 下配置额外的日志记录。可在 ["/log"](/docs/diagnostics-monitoring-and-troubleshooting/log) 中查看结果。
+如需了解更多信息，可在 "/system/logging/add topics=radius,debug,packet" 下配置额外的日志记录。可在 ["/log"](../../diagnostics-monitoring-and-troubleshooting/log.md) 中查看结果。
 
 要查看活动的无线连接，请检查 WiFi 注册表（*`/interface/wifi/registration-table/print`*）。

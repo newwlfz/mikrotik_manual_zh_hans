@@ -4,6 +4,9 @@ sidebar_position: 4
 title: "当 BLE 标签出现在 KNOT 范围内时发送 IFTTT 应用通知"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "当 BLE 标签出现在 KNOT 范围内时发送 IFTTT 应用通知"
 ---
 

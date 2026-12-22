@@ -2,9 +2,9 @@
 title: "profile"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/ethernet/switch/qos/profile
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T17:38:38.221Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -23,11 +23,11 @@ translation_source: "llm"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string" mandatory="1">QoS Profile name</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">QoS Profile 名称</ArgTableRow>
 <ArgTableRow arg="pcp" typ="num"></ArgTableRow>
 <ArgTableRow arg="dscp" typ="num"></ArgTableRow>
 <ArgTableRow arg="traffic-class" typ="num"></ArgTableRow>
-<ArgTableRow arg="automap" typ="bool">Should DSCP and PCP values be automatically mapped to the profile?</ArgTableRow>
+<ArgTableRow arg="automap" typ="bool">DSCP 和 PCP 值是否应自动映射到该配置文件？</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

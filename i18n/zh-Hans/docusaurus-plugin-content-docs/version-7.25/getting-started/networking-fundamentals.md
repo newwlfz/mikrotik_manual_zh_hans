@@ -11,10 +11,10 @@ source: https://manual.mikrotik.com/docs/7.25/getting-started/networking-fundame
 captured_at: '2026-12-12T06:33:11.813Z'
 pagination_prev: null
 sidebar_label: "网络基础"
-translated_at: "2026-12-21T12:29:03.467Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
 计算机网络由多个不同组件和协议共同组成。为理解节点间通信的概念，**OSI 模型**和 **TCP/IP 模型**有助于直观理解节点间的通信方式。
@@ -202,7 +202,7 @@ add address=172.16.1.1/32 interface=ether1 network=10.1.1.1
 /ip address add address=10.155.101.217/24 interface=ether1
 ```
 
-运行 [`/tool/sniffer`](/docs/cli-reference/tool/sniffer)，将数据包转储保存到文件，并在 **主机 A** 上运行 Ping 命令：
+运行 [`/tool/sniffer`](../cli-reference/tool/sniffer.md)，将数据包转储保存到文件，并在 **主机 A** 上运行 Ping 命令：
 
 ```ros
 /tool sniffer
@@ -220,7 +220,7 @@ add address=172.16.1.1/32 interface=ether1 network=10.1.1.1
 - **主机 C** 回应称，10.155.101.217 可通过 MAC 地址 08:00:27:3C:79:3A 访问
 - **主机 A** 和 **主机 C** 现在都已更新各自的 **ARP** 表，并且可以发送 ICMP（ping）数据包
 
-运行 [`/ip/arp/print`](/docs/cli-reference/ip/arp) 查看两台主机的 ARP 表，应能看到相关条目：
+运行 [`/ip/arp/print`](../cli-reference/ip/arp.md) 查看两台主机的 ARP 表，应能看到相关条目：
 
 ```routeros
 [admin@host_a] /ip arp> print 
@@ -363,7 +363,7 @@ MAC 表更新后，**Host A** 将所有发往 **Host D**（172.16.2.3）的数�
 
 ### 免费 ARP {#gratuitous-arp}
 
-在 RouterOS 中可以创建 Gratuitous ARP 请求。必须使用 [`/tool/traffic-generator/inject`](/docs/cli-reference/tool/traffic-generator/inject) 工具。以下示例说明如何生成 Gratuitous ARP 请求，以更新远程设备上的 ARP 表：
+在 RouterOS 中可以创建 Gratuitous ARP 请求。必须使用 [`/tool/traffic-generator/inject`](../cli-reference/tool/traffic-generator/inject.md) 工具。以下示例说明如何生成 Gratuitous ARP 请求，以更新远程设备上的 ARP 表：
 
 ```ros
 /tool/traffic-generator/inject interface=ether2 \

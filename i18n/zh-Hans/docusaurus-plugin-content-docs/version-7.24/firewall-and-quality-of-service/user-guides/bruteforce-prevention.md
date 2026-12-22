@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/user-guides/bruteforce-prevention
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "暴力破解防护"
-translated_at: "2026-12-13T08:12:36.587Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本示例演示如何防护针对 SSH 端口的暴力破解攻击。注意，SSH 每个连接允许 3 次登录尝试，且登录成功后地址列表不会被清空。这意味着一旦触发该防护，可能会误将自己加入黑名单。

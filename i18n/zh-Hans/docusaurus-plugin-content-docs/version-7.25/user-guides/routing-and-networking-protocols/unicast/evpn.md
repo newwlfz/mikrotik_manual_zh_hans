@@ -8,10 +8,6 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/unicast/evpn
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
 ---
 
 以太网虚拟专用网络（EVPN）是一种在不同网段之间扩展二层和三层连通性的技术。MPLS 或 VXLAN 封装通过 MPLS 或基于 IP 的网络传输以太网帧。
@@ -26,9 +22,9 @@ RFC7432 是最初的 EVPN 标准，它将 BGP 定义为 MPLS 数据平面的控�
 - NVE：网络虚拟化端点，是 NVO 环境中的提供商边缘（PE）节点。它负责 VPN 流量的封装/解封装。对于 VXLAN，它定义 VTEP（虚拟隧道端点）。
 - VNI：虚拟网络标识符
 - EVI：EVPN 实例
-- RD：[路由区分符](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target#route-distinguisher) 是追加到 IP 前缀的 64 位前缀，用于使其唯一；多个租户可以使用重叠的 IP 范围。
-- RT：[路由目标](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target#route-targets) 是用于控制路由导入和导出的 BGP 扩展团体。通常，RT 基于 AS 号和 MAC-VRF 的 VNI。
-- MAC-VRF：PE（VTEP）上用于 MAC 地址的 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 表。需要 RD 和 RT。
+- RD：[路由区分符](../route-distinguisher-and-route-target.md#route-distinguisher) 是追加到 IP 前缀的 64 位前缀，用于使其唯一；多个租户可以使用重叠的 IP 范围。
+- RT：[路由目标](../route-distinguisher-and-route-target.md#route-targets) 是用于控制路由导入和导出的 BGP 扩展团体。通常，RT 基于 AS 号和 MAC-VRF 的 VNI。
+- MAC-VRF：PE（VTEP）上用于 MAC 地址的 [VRF](../vrf.md) 表。需要 RD 和 RT。
 - BUM：广播、未知单播和组播流量是 VXLAN 网络中的多目的地二层流量。
 - Ingress replication：处理 BUM 流量的单播方法。它使用 IMET 路由自动发现远端对等体。入口设备将 BUM 流量复制到与二层 VNI 关联的所有 VTEP。
 - ESI：以太网段标识符
@@ -41,7 +37,7 @@ EVPN 有五种路由类型：
 - Type‑2：（MAC 通告 / MACIP）通告特定 EVI 学习到的 MAC/IP 绑定中的 MAC 地址。
 - Type‑3：（包含性组播 IMET）通告二层域的成员关系，从而允许自动发现 VTEP。
 - Type‑4：（以太网段）用于为 EVPN 多归属模型（active‑active 或 active‑standby 转发）发现接入同一共享以太网段的 VTEP。
-- Type‑5：（IP 前缀）将 IP 前缀通告到 EVPN 域中，可创建经典的三层 VPN（参见 [`/routing/bgp/vpn`](/docs/cli-reference/routing/bgp/vpn)）。
+- Type‑5：（IP 前缀）将 IP 前缀通告到 EVPN 域中，可创建经典的三层 VPN（参见 [`/routing/bgp/vpn`](../../../cli-reference/routing/bgp/vpn.md)）。
 
 数据平面封装由封装扩展团体值定义：
 
@@ -50,11 +46,11 @@ EVPN 有五种路由类型：
 - 10 - MPLS
 - 11 - MPLSoGRE
 
-使用 EVPN 支持子网间路由有两种方法：对称集成路由与桥接（IRB）和非对称集成路由与桥接（IRB）。两种方法的主要区别在于，对称方法在入口和出口 VTEP 上同时支持路由和桥接，而非对称方法在入口 VTEP 上支持路由，但在出口 VTEP 上仅支持桥接。对称 IRB 需要为 L3VNI 提供一个 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 实例。
+使用 EVPN 支持子网间路由有两种方法：对称集成路由与桥接（IRB）和非对称集成路由与桥接（IRB）。两种方法的主要区别在于，对称方法在入口和出口 VTEP 上同时支持路由和桥接，而非对称方法在入口 VTEP 上支持路由，但在出口 VTEP 上仅支持桥接。对称 IRB 需要为 L3VNI 提供一个 [VRF](../vrf.md) 实例。
 
 ## 路由列表 {#route-list}
 
-RouterOS 将在 [`/routing/route`](/docs/cli-reference/routing/route) 列表中显示本地和接收到的 EVPN 路由
+RouterOS 将在 [`/routing/route`](../../../cli-reference/routing/route.md) 列表中显示本地和接收到的 EVPN 路由
 
 本地生成的路由将带有 **e-evpn** 标志。例如：
 
@@ -108,10 +104,10 @@ add afi=evpn instance=evpn-inst local.address=203.0.113.1 .role=ebgp multihop=ye
 add instance=evpn-inst name=bgp-evpn-1o vni=100040
 ```
 
-对于仅有一个 VNI 的简单部署，无需设置路由区分符或 [`import.route-targets`](/docs/cli-reference/routing/bgp/evpn#import.route-targets)/[`export.route-targets`](/docs/cli-reference/routing/bgp/evpn#export.route-targets)。
+对于仅有一个 VNI 的简单部署，无需设置路由区分符或 [`import.route-targets`](../../../cli-reference/routing/bgp/evpn.md#import.route-targets)/[`export.route-targets`](../../../cli-reference/routing/bgp/evpn.md#export.route-targets)。
 
 :::info
-当未指定 [RTs](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target#route-targets) 或 [RD](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target#route-distinguisher) 时，值会自动推导。路由目标设置为 `<PE ASN>:<VNI>`，路由区分符为 `<PE address>:<num derived from config id>`）。
+当未指定 [RTs](../route-distinguisher-and-route-target.md#route-targets) 或 [RD](../route-distinguisher-and-route-target.md#route-distinguisher) 时，值会自动推导。路由目标设置为 `<PE ASN>:<VNI>`，路由区分符为 `<PE address>:<num derived from config id>`）。
 :::
 
 EVPN 配置直接映射到具有匹配 VNI 的 VXLAN 配置。
@@ -131,7 +127,7 @@ EVPN 配置直接映射到具有匹配 VNI 的 VXLAN 配置。
 
 #### 底层配置 {#underlay-configuration}
 
-底层连通性取决于现有网络；可使用 eBGP、[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links)、ISIS，甚至静态路由。本示例使用 OSPF 作为底层路由协议，以通告环回接口地址的路由。
+底层连通性取决于现有网络；可使用 eBGP、[OSPF](./ospf/areas-and-virtual-links.md)、ISIS，甚至静态路由。本示例使用 OSPF 作为底层路由协议，以通告环回接口地址的路由。
 
 **Ros\_Spine**
 
@@ -191,13 +187,13 @@ router ospf 100
 
 #### BGP EVPN Overlay
 
-对于 [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp) 覆盖网络，使用带环回地址的 [`multihop`](/docs/cli-reference/routing/bgp/connection#multihop) eBGP。
+对于 [BGP](./bgp/understanding-bgp.md) 覆盖网络，使用带环回地址的 [`multihop`](../../../cli-reference/routing/bgp/connection.md#multihop) eBGP。
 
-为简化配置，可使用 BGP [`/routing/bgp/template`](/docs/cli-reference/routing/bgp/template) 设置通用参数，并配置 [`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection) 监听整个环回地址范围。该方法的扩展性良好：增加更多 Leaf 路由器无需在 Spine 路由器上做任何更改。
+为简化配置，可使用 BGP [`/routing/bgp/template`](../../../cli-reference/routing/bgp/template.md) 设置通用参数，并配置 [`/routing/bgp/connection`](../../../cli-reference/routing/bgp/connection.md) 监听整个环回地址范围。该方法的扩展性良好：增加更多 Leaf 路由器无需在 Spine 路由器上做任何更改。
 
-此外，建议将 [`nexthop-choice`](/docs/cli-reference/routing/bgp/connection#nexthop-choice) 设置为 propagate，尤其是在有多个 Spine 时。如果使用 iBGP 作为覆盖网络，则 Spine 应作为路由反射器，并且默认会进行下一跳传播。
+此外，建议将 [`nexthop-choice`](../../../cli-reference/routing/bgp/connection.md#nexthop-choice) 设置为 propagate，尤其是在有多个 Spine 时。如果使用 iBGP 作为覆盖网络，则 Spine 应作为路由反射器，并且默认会进行下一跳传播。
 
-**Ros\_Spine** — [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance)
+**Ros\_Spine** — [`/routing/bgp/instance`](../../../cli-reference/routing/bgp/instance.md)
 
 ```routeros
 /routing/bgp/instance
@@ -209,7 +205,7 @@ add instance=bgp-instance-1 local.address=203.0.255.138 .role=ebgp name=evpn_lea
     203.0.255.0/24 templates=default
 ```
 
-**Ros\_Leaf\_3** — [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance), [`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection)
+**Ros\_Leaf\_3** — [`/routing/bgp/instance`](../../../cli-reference/routing/bgp/instance.md)、[`/routing/bgp/connection`](../../../cli-reference/routing/bgp/connection.md)
 
 ```routeros
 /routing/bgp/instance
@@ -239,7 +235,7 @@ router bgp 65005
 
 ##### 验证 BGP 连通性 {#verify-bgp-connectivity}
 
-检查 [`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session)，以验证 BGP 对等体状态。
+检查 [`/routing/bgp/session`](../../../cli-reference/routing/bgp/session.md)，以验证 BGP 对等体状态。
 
 **Eos\_Leaf**
 
@@ -273,7 +269,7 @@ Flags: E - established
 
 仅用于演示：在 RouterOS leaf 上向主机发送带 VLAN 标记的流量。
 
-应禁用 VXLAN 学习，因为发现过程使用 [BGP EVPN](/docs/cli-reference/routing/bgp/evpn)。EVPN 配置在 [`/routing/bgp/evpn`](/docs/cli-reference/routing/bgp/evpn) 菜单下完成。
+应禁用 VXLAN 学习，因为发现过程使用 [BGP EVPN](../../../cli-reference/routing/bgp/evpn.md)。EVPN 配置在 [`/routing/bgp/evpn`](../../../cli-reference/routing/bgp/evpn.md) 菜单下完成。
 
 ```routeros
 /interface/bridge

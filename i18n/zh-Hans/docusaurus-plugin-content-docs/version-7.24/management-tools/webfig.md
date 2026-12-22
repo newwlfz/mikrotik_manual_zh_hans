@@ -7,10 +7,6 @@ tags:
   - 'terminal'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/webfig
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:31:18.731Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ## 简介 {#introduction}
@@ -27,7 +23,7 @@ WebFig 支持三项主要功能：
 
 ## 连接到路由器 {#connecting-to-a-router}
 
-如[首次配置](/docs/getting-started/first-time-configuration)部分所述，默认情况下可使用用户名 **admin** 访问设备，密码为空，或使用设备标签上提供的默认密码（取决于型号）。打开 Web 浏览器，在地址栏中输入设备 IP 地址；默认地址为 `192.168.88.1`。确保管理设备配置了同一子网内的 IP 地址（例如 `192.168.88.2`），否则将无法建立三层连通性。
+如[首次配置](../getting-started/first-time-configuration.md)部分所述，默认情况下可使用用户名 **admin** 访问设备，密码为空，或使用设备标签上提供的默认密码（取决于型号）。打开 Web 浏览器，在地址栏中输入设备 IP 地址；默认地址为 `192.168.88.1`。确保管理设备配置了同一子网内的 IP 地址（例如 `192.168.88.2`），否则将无法建立三层连通性。
 
  只需打开 Web 浏览器，在搜索栏中输入设备 IP 地址，该地址默认为 **192.168.88.1.** 请确保设备具有来自同一网络的 IP 地址，例如 192.168.88.2，否则三层通信将无法正常工作。
 
@@ -97,13 +93,13 @@ set www-ssl certificate=WebFig disabled=no
 
 ### 使用公开受信任的证书（Let's Encrypt） {#use-a-publicly-trusted-certificate-lets-encrypt}
 
-如果通过真实的公共域名（而不是 LAN IP）访问路由器，则可以使用来自 [Let's Encrypt](https://letsencrypt.org/) 的浏览器信任的证书，并跳过分发根 CA。RouterOS 为此内置了 [ACME 客户端](/docs/authentication-authorization-accounting/certificates#acme-client)。
+如果通过真实的公共域名（而不是 LAN IP）访问路由器，则可以使用来自 [Let's Encrypt](https://letsencrypt.org/) 的浏览器信任的证书，并跳过分发根 CA。RouterOS 为此内置了 [ACME 客户端](../authentication-authorization-accounting/certificates.md#acme-client)。
 
 在选择此选项之前，请注意它与仅限 LAN 的部署如何相互影响：
 
 - 公共 CA 不会为私有 IP 地址签发证书，因此当您在 `https://192.168.88.1` 打开 WebFig 时，这**不会**消除警告。
 - 证书仅对其域名有效，因此您必须通过该域名访问 WebFig。要让该名称在 LAN 内解析到路由器，通常需要一条本地（split-horizon）DNS 记录，将其指向 LAN 地址。
-- DNS-01 质询——用于 [IP Cloud](/docs/network-management/cloud#ddns) `<id>.sn.mynetname.net` 名称——无需入站 WAN 端口，因此即使防火墙阻止从 WAN 访问 WebFig，它仍然可用。
+- DNS-01 质询——用于 [云](../network-management/cloud.md#ddns) `<id>.sn.mynetname.net` 名称——无需入站 WAN 端口，因此即使防火墙阻止从 WAN 访问 WebFig，它仍然可用。
 
 为路由器的 IP Cloud DDNS 名称申请证书：
 

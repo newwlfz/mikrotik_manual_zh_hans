@@ -1,16 +1,16 @@
 ---
-title: "LED 指示灯"
+title: "LED"
 description: "RouterOS 支持在受支持的设备上自定义 LED 行为，用于指示无线信号强度、接口流量活动及其他状态。用户可为无线信号强度、以太网活动或调制解调器信号等特定功能配置单个 LED，但需留意有关硬件限制的警告。"
 tags:
   - 'leds'
   - 'system-configuration'
 source: https://manual.mikrotik.com/docs/7.25/hardware/leds
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "LED 指示灯"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 摘要 {#summary}

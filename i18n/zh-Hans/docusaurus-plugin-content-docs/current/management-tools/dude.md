@@ -7,6 +7,9 @@ tags:
   - 'dude'
 source: https://manual.mikrotik.com/docs/management-tools/dude
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 请注意，Dude 的开发已正式停止，该软件现已被归为旧版（legacy）。软件按“原样”提供，在可预见的未来不再计划任何更新或功能增强。建议用户在使用该软件时自行判断并承担相应风险。

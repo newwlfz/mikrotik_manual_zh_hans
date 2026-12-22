@@ -3,9 +3,6 @@ title: "hAP lite"
 slug: /hap-lite
 source: https://manual.mikrotik.com/hardware/hap-lite
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/hap-lite-16ccdf979e8fafb1f474cdc528fc303e.pdf" target="_blank" rel="noopener">PDF 文件</a>。

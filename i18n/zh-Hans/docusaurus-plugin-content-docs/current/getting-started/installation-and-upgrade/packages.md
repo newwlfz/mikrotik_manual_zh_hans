@@ -8,10 +8,6 @@ tags:
   - 'system-packages'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T11:13:19.686Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "软件包"
 ---
 

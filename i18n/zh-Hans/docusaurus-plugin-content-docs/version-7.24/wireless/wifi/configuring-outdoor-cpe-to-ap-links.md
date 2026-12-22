@@ -1,16 +1,16 @@
 ---
-title: "配置室外 CPE 至 AP 链路"
+title: "配置室外 CPE 到 AP 链路"
 description: "本指南介绍如何使用 MikroTik RouterOS 的 `wifi-qcom` 软件包配置室外 CPE 到 AP 的 Wi-Fi 链路，涵盖频率选择、国家/地区法规、AP 模式设置、安全性以及远距离连接的距离考量。"
 tags:
   - 'wifi'
   - 'ap-configuration'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi/configuring-outdoor-cpe-to-ap-links
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+sidebar_label: "配置室外 CPE 到 AP 的链路"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "配置室外 CPE 至 AP 链路"
+translation_source: "memory"
 ---
 
 **软件包：** `wifi-qcom`
@@ -24,7 +24,7 @@ sidebar_label: "配置室外 CPE 至 AP 链路"
 长距离连接需要一台运行在“AP”模式的设备，以及一台运行在“station”模式的客户端设备。单个 AP 可以连接多个 station。
 
 :::info
-本指南适用于运行 `wifi-qcom` 软件包/驱动的 802.11 AX 设备。
+本指南适用于运行 `wifi-qcom` 软件包/驱动程序的 802.11 AX 设备。
 :::
 
 ## AP 设置 {#ap-setup}
@@ -89,9 +89,9 @@ set [ find default-name=wifi1 ] channel.frequency=5500 configuration.country=Lat
 
 ![](/img/fbef14d774a94c76.webp)
 
-1. 确保 AP 已添加[网桥接口](/docs/bridging-and-switching#example)，并且所有 Ethernet 和 WiFi 端口[都属于该接口](/docs/bridging-and-switching#example-1)。
-2. 在该网桥上配置 [DHCP 客户端](/docs/network-management/dhcp#dhcp-client)，或者改为静态添加 [IP 地址](/docs/getting-started/networking-fundamentals#address-configuration) 和 [默认路由](/docs/user-guides/routing-and-networking-protocols/routing-decision#default-route)。
-3. 如有需要，更改[接口列表成员](/docs/system-information-and-utilities/interface-lists)的角色。
+1. 确保 AP 已添加[网桥接口](../../bridging-and-switching.md#example)，并且所有 Ethernet 和 WiFi 端口[都属于该接口](../../bridging-and-switching.md#example-1)。
+2. 在该网桥上配置 [DHCP 客户端](../../network-management/dhcp.md#dhcp-client)，或者改为静态添加 [IP 地址](../../getting-started/networking-fundamentals.md#address-configuration) 和 [默认路由](../../user-guides/routing-and-networking-protocols/routing-decision.md#default-route)。
+3. 如有需要，更改[接口列表成员](../../system-information-and-utilities/interface-lists.md)的角色。
 
 #### 场景 #2 {#scenario-2}
 
@@ -99,8 +99,8 @@ set [ find default-name=wifi1 ] channel.frequency=5500 configuration.country=Lat
 
 ![](/img/9114f213f2546935.webp)
 
-1. 将以太网端口配置为上行链路/WAN 端口，即为以太网接口设置 [DHCP-client](/docs/network-management/dhcp#dhcp-client) 或 [静态 IP](/docs/getting-started/networking-fundamentals#address-configuration)，设置默认[路由](/docs/user-guides/routing-and-networking-protocols/routing-decision)，并在 [interface list](/docs/system-information-and-utilities/interface-lists) 设置中将该端口归类为“WAN”端口。
-2. 在 WiFi 接口（或 WiFi 端口所属的网桥）上设置 [DHCP-server](/docs/network-management/dhcp#dhcp-server)，并为该接口添加相应的 [IP 地址](/docs/getting-started/networking-fundamentals#address-configuration)。
+1. 将以太网端口配置为上行链路/WAN 端口，即为以太网接口设置 [DHCP-client](../../network-management/dhcp.md#dhcp-client) 或 [静态 IP](../../getting-started/networking-fundamentals.md#address-configuration)，设置默认[路由](../../user-guides/routing-and-networking-protocols/routing-decision.md)，并在 [interface list](../../system-information-and-utilities/interface-lists.md) 设置中将该端口归类为“WAN”端口。
+2. 在 WiFi 接口（或 WiFi 端口所属的网桥）上设置 [DHCP-server](../../network-management/dhcp.md#dhcp-server)，并为该接口添加相应的 [IP 地址](../../getting-started/networking-fundamentals.md#address-configuration)。
 
 ## 站点设置 {#station-setup}
 
@@ -130,18 +130,18 @@ set [ find default-name=wifi1 ] channel.frequency=5500 configuration.country=Lat
 
 #### 场景 #1 {#scenario-1-1}
 
-场景：将 Station 的 WiFi 接口归类为“WAN”接口，从而使 Station 的客户端隐藏在 [NAT](/docs/firewall-and-quality-of-service/firewall/nat) 之后。这是应用于大多数 CPE 设备的出厂配置。
+场景：将 Station 的 WiFi 接口归类为“WAN”接口，从而使 Station 的客户端隐藏在 [NAT](../../firewall-and-quality-of-service/firewall/nat.md) 之后。这是应用于大多数 CPE 设备的出厂配置。
 
-此类拓扑的示例：
+此类拓扑的示例如下：
 
 ![](/img/f962c200f2e841f3.webp)
 
-这种部署要求 CPE 具备：
+此类设置要求 CPE 满足以下条件：
 
-1. 在 [interface list members](/docs/system-information-and-utilities/interface-lists) 菜单中，将 WiFi 接口归类为“WAN”端口。
-2. 在“other/ethernet”接口上运行 [DHCP-server](/docs/network-management/dhcp#dhcp-server)（建议确保 AP 的 DHCP server 与 Station 的 DHCP server 网络不使用同一子网，否则可能导致三层/路由问题）。
-3. 为 WiFi 接口配置 [DHCP-client](/docs/network-management/dhcp#dhcp-client) 或 [静态 IP](/docs/getting-started/networking-fundamentals#address-configuration)，并配置[默认路由](/docs/user-guides/routing-and-networking-protocols/routing-decision)。
-4. 在 WiFi 设置中配置 [`mode=station`](/docs/wireless/user-guides/wireless-station-modes#mode-station)。
+1. 在 [interface list members](../../system-information-and-utilities/interface-lists.md) 菜单中，将 WiFi 接口归类为“WAN”端口。
+2. 在“other/ethernet”接口上运行 [DHCP-server](../../network-management/dhcp.md#dhcp-server)（建议确保 AP 的 DHCP server 与 Station 的 DHCP server 网络不使用同一子网，否则可能导致三层/路由问题）。
+3. 为 WiFi 接口配置 [DHCP-client](../../network-management/dhcp.md#dhcp-client) 或 [静态 IP](../../getting-started/networking-fundamentals.md#address-configuration)，并配置[默认路由](../../user-guides/routing-and-networking-protocols/routing-decision.md)。
+4. 在 WiFi 设置中配置 [`mode=station`](../user-guides/wireless-station-modes.md#mode-station)。
 
 #### 场景 #2 {#scenario-2-1}
 
@@ -153,11 +153,11 @@ set [ find default-name=wifi1 ] channel.frequency=5500 configuration.country=Lat
 
 此类设置要求 CPE 满足以下条件：
 
-1. 将所有端口（WiFi 和 Ethernet）加入同一个[网桥接口](/docs/bridging-and-switching#example)。
-2. 在[接口列表成员](/docs/system-information-and-utilities/interface-lists)菜单中，将网桥归类为“LAN”接口。
-3. 禁用 [DHCP-server](/docs/network-management/dhcp#dhcp-server)。
-4. 在网桥接口上应用 [DHCP-client](/docs/network-management/dhcp#dhcp-client) 或 [静态 IP](/docs/getting-started/networking-fundamentals#address-configuration)。
-5. 在 WiFi 设置中配置 [`mode=station-bridge`](/docs/wireless/user-guides/wireless-station-modes#mode-station-bridge)：
+1. 将所有端口（WiFi 和 Ethernet）加入同一个[网桥接口](../../bridging-and-switching.md#example)。
+2. 在[接口列表成员](../../system-information-and-utilities/interface-lists.md)菜单中，将网桥归类为“LAN”接口。
+3. 禁用 [DHCP-server](../../network-management/dhcp.md#dhcp-server)。
+4. 在网桥接口上应用 [DHCP-client](../../network-management/dhcp.md#dhcp-client) 或 [静态 IP](../../getting-started/networking-fundamentals.md#address-configuration)。
+5. 在 WiFi 设置中配置 [`mode=station-bridge`](../user-guides/wireless-station-modes.md#mode-station-bridge)：
 
 ```ros
 /interface/wifi

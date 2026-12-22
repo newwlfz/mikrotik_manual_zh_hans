@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/packages
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "软件包"
-translated_at: "2026-12-21T09:52:09.035Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
 ## 摘要 {#summary}
@@ -27,7 +27,7 @@ RouterOS 在最低限度下仅需系统包即可运行，但对于大多数设�
   1. 802.11ax WiFi AP 需要无线驱动，由 ***wifi-qcom*** 软件包提供（在 7.13 之前的 RouterOS 版本中称为 *wifiwave2* 软件包）。
   2. 上一代 WiFi AP 需要 ***wireless*** 软件包。
 
-有关应使用哪个无线软件包的更多信息，请参阅 [无线手册](/docs/wireless)。
+有关应使用哪个无线软件包的更多信息，请参阅[无线手册](../../wireless.md)。
 
 其他软件包均为可选，家庭路由器并不需要。只有在明确其用途时才安装。
 
@@ -70,28 +70,28 @@ RouterOS 在最低限度下仅需系统包即可运行，但对于大多数设�
 
 ### 额外软件包 {#extra-packages}
 
-| 软件包（支持的架构） | 说明 |
+| 软件包（支持的架构） | 描述 |
 | :--- | :--- |
-| **calea** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | 符合美国 “Communications Assistance for Law Enforcement Act” 要求的专用数据收集工具。 |
-| **container** (*arm, arm64, x86, CHR*) | [Container](/docs/containers) 是 Linux 容器的实现，允许用户在 RouterOS 中运行容器化环境。 |
-| **dude** (*arm, arm64, mmips, tile, x86, CHR*) | [Dude](/docs/management-tools/dude) 工具，用于监控网络环境。 |
-| **extra-nic** (*arm64*) | 支持 ARM64 CPU 架构的网络接口卡（NIC），建议在非 MikroTik 板卡上进行 UEFI 安装时使用。 |
-| **gps** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | [全球定位系统](/docs/mobile-networking/gps) 设备支持。 |
-| **iot** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | 启用以下功能：<br/><ul><li><a href="/docs/internet-of-things/mqtt" rel="nofollow">MQTT</a></li><li><a href="/docs/internet-of-things/lora/general-properties" rel="nofollow">LoRa</a> （适用于配备 LR8/9/2 miniPCIe 卡的设备）</li><li><a href="/docs/internet-of-things/bluetooth" rel="nofollow">Bluetooth</a> （适用于配备 Bluetooth 芯片的设备）</li><li><a href="/docs/internet-of-things/gpio" rel="nofollow">GPIO</a> （适用于配备 GPIO 引脚的设备）</li><li><a href="https://help.mikrotik.com/docs/pages/viewpage.action?pageId=61046813" rel="nofollow">Modbus</a> （适用于配备 RS485 端口的设备）</li></ul> |
-| **iot-bt-extra** (*arm, arm64*) | 适用于 ARM 和 ARM64 设备的软件包，启用 USB Bluetooth 适配器（须支持 LE 4.0+）。 <br/> *<strong>注意：</strong>并非所有适配器都经过测试。无法预先保证特定适配器可用。 |
-| **lora** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | 用于支持 [LoRa](/docs/internet-of-things/lora/general-properties) 的占位软件包。LoRa 软件包已不再必需，仅为兼容性保留。LoRa 功能已移至 iot 软件包。 |
-| **lte** (*mipsbe*) | 仅适用于 SXT LTE （RBSXTLTE3-7）的必需软件包，包含内置 LTE 接口的驱动程序。 |
-| **rose-storage** (*arm, arm64, tile, x86, CHR*) | RouterOS 中附加的[企业数据中心功能](/docs/storage)，支持磁盘监控、改进的格式化、RAID、rsync、iSCSI、NVMe over TCP、NFS 和改进的 SMB。 |
-| **switch-marvell** (*arm64*) | CRS8xx 系列交换机所需的驱动软件包。 |
-| **tr069-client** (*arm, arm64, mipsbe, mmips, smips, tile, ppc, x86, CHR*) | [TR069 客户端](/docs/management-tools/tr-069) 软件包。 |
-| **ups** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | [APC UPS 管理](/docs/system-information-and-utilities/ups)接口。 |
-| **user-manager** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | [MikroTik 用户管理器](/docs/authentication-authorization-accounting/user-manager) 服务器，用于控制 Hotspot 和其他服务用户。 |
-| **wifi-mediatek** (*arm*) | 受支持的 MediaTek 无线硬件所需的 MediaTek WiFi 驱动程序。 |
-| **wifi-qcom** (*arm, arm64*) | 802.11ax 接口所需的驱动软件包。已在 7.13 中引入。[WiFi CAPsMAN](/docs/wireless/wifi#wifi-capsman) 支持随系统软件包提供。 |
-| **wifi-qcom-ac** (*arm*) | 兼容 802.11ac 接口的可选 [WiFi](/docs/wireless/wifi) 驱动软件包。已在 7.13 中引入。 |
-| **wifi-qcom-be** (*arm64*) | WiFi-7 802.11be 硬件所需的驱动软件包。 |
-| **wireless** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | 用于管理 WiFi（最高支持 802.11ac）和 60GHz 无线接口的实用程序和驱动程序。在 7.12 及更早版本中，该软件包随 RouterOS 一同提供。自 7.13 起，该软件包为独立软件包。 <br/> <strong>wireless</strong> 软件包与 <strong>wifi-qcom</strong> 和 <strong>wifi-qcom-ac</strong> 软件包冲突，不能同时启用。 |
-| **zerotier** (*arm, arm64*) | 启用 [ZeroTier](/docs/virtual-private-networks/zerotier) 功能。 |
+| **calea** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | 用于美国《通信协助执法法案》所规定特定用途的数据采集工具。 |
+| **container** (*arm, arm64, x86, CHR*) | [Container](../../containers.md) 是 Linux 容器的实现，允许用户在 RouterOS 中运行容器化环境。 |
+| **dude** (*arm, arm64, mmips, tile, x86, CHR*) | [Dude](../../management-tools/dude.md) 工具，可用于监控网络环境。 |
+| **extra-nic** (*arm64*) | 支持 ARM64 CPU 架构的网络接口卡（NIC），推荐用于非 MikroTik 主板上的 UEFI 安装。 |
+| **gps** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | 支持[全球定位系统](../../mobile-networking/gps.md)设备。 |
+| **iot** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | 启用以下功能：<br/><ul><li><a href="/docs/internet-of-things/mqtt" rel="nofollow">MQTT</a></li><li><a href="/docs/internet-of-things/lora/general-properties" rel="nofollow">LoRa</a>（适用于配有 LR8/9/2 miniPCIe 卡的设备）</li><li><a href="/docs/internet-of-things/bluetooth" rel="nofollow">Bluetooth</a>（适用于配有 Bluetooth 芯片的设备）</li><li><a href="/docs/internet-of-things/gpio" rel="nofollow">GPIO</a>（适用于具有 GPIO 引脚的设备）</li><li><a href="https://help.mikrotik.com/docs/pages/viewpage.action?pageId=61046813" rel="nofollow">Modbus</a>（适用于具有 RS485 端口的设备）</li></ul> |
+| **iot-bt-extra** (*arm, arm64*) | 适用于 ARM 和 ARM64 设备的软件包，可启用 USB Bluetooth 适配器（必须支持 LE 4.0+）。<br/> *<strong>注意：</strong>并非所有适配器都经过测试。无法预先保证特定适配器可正常工作。 |
+| **lora** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | 用于支持 [LoRa](../../internet-of-things/lora/general-properties.md) 的占位软件包。LoRa 软件包已不再必需，仅出于兼容性原因保留。LoRa 功能已移至 iot 软件包。 |
+| **lte** (*mipsbe*) | 仅 SXT LTE (RBSXTLTE3-7) 需要的软件包，包含内置 LTE 接口的驱动程序。 |
+| **rose-storage** (*arm, arm64, tile, x86, CHR*) | RouterOS 中附加的[企业数据中心功能](../../storage.md)，支持磁盘监控、改进的格式化、RAID、rsync、iSCSI、NVMe over TCP、NFS 以及改进的 SMB。 |
+| **switch-marvell** (*arm64*) | CRS8xx 系列交换机所需的驱动程序包。 |
+| **tr069-client** (*arm, arm64, mipsbe, mmips, smips, tile, ppc, x86, CHR*) | [TR069 客户端](../../management-tools/tr-069.md)软件包。 |
+| **ups** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | [APC UPS 管理](../../system-information-and-utilities/ups.md)接口。 |
+| **user-manager** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | [用户管理器](../../authentication-authorization-accounting/user-manager.md) 服务器，用于控制 Hotspot 和其他服务用户。 |
+| **wifi-mediatek** (*arm*) | 支持的 MediaTek 无线硬件所需的 MediaTek WiFi 驱动程序。 |
+| **wifi-qcom** (*arm, arm64*) | 802.11ax 接口所需的驱动程序包。于 7.13 引入。[WiFi CAPsMAN](../../wireless/wifi.md#wifi-capsman) 支持随系统软件包提供。 |
+| **wifi-qcom-ac** (*arm*) | 兼容 802.11ac 接口的可选 [WiFi](../../wireless/wifi.md) 驱动程序包。于 7.13 引入。 |
+| **wifi-qcom-be** (*arm64*) | WiFi-7 802.11be 硬件所需的驱动程序包。 |
+| **wireless** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | 用于管理 WiFi（最高 802.11ac）和 60GHz 无线接口的工具与驱动程序。此软件包在 7.12 及更早版本中捆绑于 RouterOS。从 7.13 开始，它成为单独的软件包。<br/> <strong>wireless</strong> 软件包与 <strong>wifi-qcom</strong> 和 <strong>wifi-qcom-ac</strong> 软件包冲突，二者不能同时处于活动状态。 |
+| **zerotier** (*arm, arm64*) | 启用 [ZeroTier](../../virtual-private-networks/zerotier.md) 功能。 |
 
 ## 自动安装 {#auto-install}
 

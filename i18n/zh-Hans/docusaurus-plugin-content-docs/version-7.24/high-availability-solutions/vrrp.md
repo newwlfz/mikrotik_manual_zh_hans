@@ -6,10 +6,6 @@ tags:
   - 'routing-redundancy'
 source: https://manual.mikrotik.com/docs/7.24/high-availability-solutions/vrrp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T16:30:16.705Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ## 摘要 {#summary}
@@ -173,7 +169,7 @@ RouterOS 不能配置为 Owner。VRRP 地址与真实 IP 地址不应相同。
 
 与其他高可用性功能类似，RouterOS v7 支持 VRRP 连接跟踪同步。
 
-VRRP 连接跟踪同步要求 RouterOS [连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking) 处于运行状态。默认情况下，连接跟踪以 `auto` 模式运行。如果 VRRP 设备不包含任何防火墙规则，则需要手动启用连接跟踪：
+VRRP 连接跟踪同步要求 RouterOS [连接跟踪](../firewall-and-quality-of-service/connection-tracking.md) 处于运行状态。默认情况下，连接跟踪以 `auto` 模式运行。如果 VRRP 设备不包含任何防火墙规则，则需要手动启用连接跟踪：
 
 ```ros
 /ip/firewall/connection/tracking/set enabled=yes
@@ -263,7 +259,7 @@ VRRP 接口参数。
 | **on-backup**（*string*；默认值：） | 节点切换为 backup 状态时执行的脚本。 |
 | **on-master**（*string*；默认值：） | 节点切换为 master 状态时执行的脚本。 |
 | **on-fail**（*string*；默认值：） | 节点发生故障时执行的脚本。 |
-| **password**（*string*；默认值：）*[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 身份验证所需的密码。如果不使用身份验证，可以忽略。 |
+| **password**（*string*；默认值：）*[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 身份验证所需的密码。如果不使用身份验证，可以忽略。 |
 | **preemption-mode**（*yes \| no*；默认值：**yes**） | 决定 master 节点是否始终拥有优先级。设为“no”时，即使 backup 节点的优先级高于当前 master，也不会被选为 master，直到当前 master 发生故障。如果 owner 路由器重新可用，该设置将被忽略。 |
 | **priority**（*integer: 1..254*；默认值：**100**） | VRRP 节点在 Master 选举算法中使用的优先级。数值越大优先级越高。“255”保留给拥有 VR IP 的路由器，“0”保留给 Master 路由器，表示其正在放弃职责。 |
 | **remote-address**（*IPv4；*默认值：） | 指定用于连接跟踪同步的另一台 VRRP 路由器的远端地址。如果未设置，系统会通过 VRRP 自动探测远端地址。仅在 <code>sync-connection-tracking=yes</code> 时使用远端地址。显式设置远端地址有以下好处：<br/>- 连接跟踪同步启动更快，因为无需等待 VRRP 的初始消息交换来探测远端地址。<br/>- VRRP Master 选举更快。<br/>- 连接跟踪数据可以通过不同的网络接口发送，例如两台路由器之间的专用安全线路。<br/>同步连接跟踪使用 UDP 端口 8275。 |
@@ -271,7 +267,7 @@ VRRP 接口参数。
 | **v3-protocol**（*ipv4 \| ipv6*；默认值：**ipv4**） | VRRPv3 将使用的协议。仅在 **version** 为 3 时有效。 |
 | **version**（*integer [2, 3]*；默认值：**3**） | 要使用的 VRRP 版本。 |
 | **vrid**（*integer: 1..255*；默认值：**1**） | 虚拟路由器标识符。每个虚拟路由器都必须有唯一的 ID 号。 |
-| **sync-connection-tracking**（*string*；默认值：**no**） | 将连接跟踪条目从 Master 同步到 Backup 设备。VRRP 连接跟踪同步要求 RouterOS 的[连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking)正在运行。 |
+| **sync-connection-tracking**（*string*；默认值：**no**） | 将连接跟踪条目从 Master 同步到 Backup 设备。VRRP 连接跟踪同步要求 RouterOS 的[连接跟踪](../firewall-and-quality-of-service/connection-tracking.md)正在运行。 |
 
 ##### 只读标志 {#read-only-flags}
 

@@ -7,11 +7,11 @@ tags:
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-thingsboard-mqtt-http-server
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:30:57.057Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "Container - ThingsBoard MQTT/HTTP 服务器"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 RouterOS 引入 Container 功能后，就可以在路由器内部运行各种服务器来执行各类任务。对于希望减少网络中设备数量的人来说，这一点尤为重要。与其在单独的设备或机器上运行服务器，何不在路由器内部运行？
@@ -20,9 +20,9 @@ RouterOS 引入 Container 功能后，就可以在路由器内部运行各种服
 
 它主要定位为 IoT 平台，你可以在[链接](https://thingsboard.io/iot-use-cases/)中找到其展示的各种用例。
 
-从 RouterOS 用户的角度来看，最吸引人的一点是，它可以用作 MQTT 服务器（MQTT broker）或 HTTP 服务器；这意味着，你可以使用 [MQTT 发布](/docs/internet-of-things/mqtt) 或 [HTTP POST](/docs/system-information-and-utilities/fetch) 来提交数据。ThingsBoard MQTT API 指南见[此处](https://thingsboard.io/docs/reference/mqtt-api/)，HTTP API 见[此处](https://thingsboard.io/docs/reference/http-api/)。
+从 RouterOS 用户的角度来看，最吸引人的一点是，它可以用作 MQTT 服务器（MQTT broker）或 HTTP 服务器；这意味着，你可以使用 [MQTT 发布](../../internet-of-things/mqtt.md) 或 [HTTP POST](../../system-information-and-utilities/fetch.md) 来提交数据。ThingsBoard MQTT API 指南见[此处](https://thingsboard.io/docs/reference/mqtt-api/)，HTTP API 见[此处](https://thingsboard.io/docs/reference/http-api/)。
 
-简而言之，你可以利用[脚本](/docs/developer-guides/scripting)来收集 RouterOS 统计数据（例如运行时间、GPS 坐标、数据包统计，以及几乎任何你打印到终端的内容），然后将这些信息存入变量，并据此构建一条 JSON 消息。之后，你可以通过[调度器](/docs/system-information-and-utilities/scheduler)（在你需要时会运行此脚本）使用 MQTT 或 HTTP post 将该消息发送到 ThingsBoard。你可以在[本指南](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)中找到实现此操作的基本脚本示例。
+简而言之，你可以利用[脚本](../../developer-guides/scripting.md)来收集 RouterOS 统计数据（例如运行时间、GPS 坐标、数据包统计，以及几乎任何你打印到终端的内容），然后将这些信息存入变量，并据此构建一条 JSON 消息。之后，你可以通过[调度器](../../system-information-and-utilities/scheduler.md)（在你需要时会运行此脚本）使用 MQTT 或 HTTP post 将该消息发送到 ThingsBoard。你可以在[本指南](../../internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md)中找到实现此操作的基本脚本示例。
 
 ThingsBoard 将借助[小部件](https://thingsboard.io/docs/user-guide/ui/widget-library/)存储并显示数据，你可以使用这些小部件来搭建仪表板，以图表、表格、地图和其他方式可视化数据。
 
@@ -47,7 +47,7 @@ ThingsBoard 将借助[小部件](https://thingsboard.io/docs/user-guide/ui/widge
 
 请务必先研读 [container](/docs/user-guides) 指南，然后再继续配置。请务必查看[免责声明](/docs/user-guides#disclaimer)和[要求](/docs/user-guides#requirements)章节，了解所有风险以及可能需要执行的必要步骤。
 
-本示例将在 [Cloud Hosted Router, CHR](/docs/getting-started/routeros-licensing/chr) 上运行它。
+本示例将在 [云托管路由器，CHR](../../getting-started/routeros-licensing/chr.md) 上运行它。
 
 在本指南发布时，**thingsboard/tb-postgres** 镜像**仅**可用于 linux/**arm64** 和 linux/**amd64** 操作系统/架构。这意味着你无法在采用 arm32-bit 架构的 RouterOS 设备上运行此场景。
 
@@ -216,7 +216,7 @@ ThingsBoard 将借助[小部件](https://thingsboard.io/docs/user-guide/ui/widge
 
 ![](/img/467d0a4699b4dba5.webp)
 
-完成这些步骤后，转到 RouterOS 设置（返回 CHR 设置），并创建一个新的 [MQTT 代理](/docs/internet-of-things/mqtt)（**确保已安装 IoT 软件包**，否则将看不到此菜单）：
+完成这些步骤后，转到 RouterOS 设置（返回 CHR 设置），并创建一个新的 [MQTT 代理](../../internet-of-things/mqtt.md)（**确保已安装 IoT 软件包**，否则将看不到此菜单）：
 
 ```ros
 /iot/mqtt/brokers/add name=tb address=172.18.0.2 port=1883 username=YOUR_TOKEN
@@ -242,7 +242,7 @@ ThingsBoard 将借助[小部件](https://thingsboard.io/docs/user-guide/ui/widge
 
 简而言之，本节将演示如何生成用于 HTTPS 和 SSL MQTT 的自签名证书。随后，你需要将这些证书上传到 ThingsBoard 安装目录中的正确文件夹，并相应修改 ThingsBoard 配置文件。
 
-本指南将使用 RouterOS 生成这两种[证书](/docs/authentication-authorization-accounting/certificates)（也可使用 OpenSSL 或其他所需工具）。
+本指南将使用 RouterOS 生成这两种[证书](../../authentication-authorization-accounting/certificates.md)（也可使用 OpenSSL 或其他所需工具）。
 
 ### 创建证书 {#create-certificates}
 
@@ -280,7 +280,7 @@ Columns: NAME, COMMON-NAME, FINGERPRINT
 
 使用你自己的 `export-passphrase` 并牢记它。
 
-上述命令的输出将生成证书文件 **keystore.p12** 和 **mqttserver.p12**，可从“[File List](/docs/system-information-and-utilities/files)”菜单下载：
+上述命令的输出将生成证书文件 **keystore.p12** 和 **mqttserver.p12**，可从“[File List](../../system-information-and-utilities/files.md)”菜单下载：
 
 ```ros
 [admin@MikroTik] > /file/print 
@@ -319,7 +319,7 @@ Directory of C:\Users\Admin\Desktop\ThingsBoard
                2 Dir(s)  51 380 154 368 bytes free
 ```
 
-在此目录下，需要通过 SFTP 连接到路由器的 IP（SFTP 允许使用 SSH 协议传输文件，因此请事先确认 [SSH 服务](/docs/system-information-and-utilities/services) 已启用）：
+在此目录下，需要通过 SFTP 连接到路由器的 IP（SFTP 允许使用 SSH 协议传输文件，因此请事先确认 [SSH 服务](../../system-information-and-utilities/services.md) 已启用）：
 
 ```powershell
 c:\Users\Admin\Desktop\ThingsBoard>sftp admin@192.168.88.1
@@ -499,7 +499,7 @@ thingsboard.conf    thingsboard.yml
 **别忘了修改“Networking”部分所示的端口转发规则**，将 **`dst-port`** 和 **`to-ports`** 从 1883（标准非 SSL MQTT 端口）**改为 8883**（**SSL MQTT 端口**）。
 :::
 
-本示例将测试[单向 SSL 通信访问令牌场景](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#one-way-ssl-communication-scenario)。
+本示例将测试[单向 SSL 通信访问令牌场景](../../internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md#one-way-ssl-communication-scenario)。
 
 #### 使用运行 Container 的设备进行测试 {#testing-with-the-device-that-is-running-the-container}
 

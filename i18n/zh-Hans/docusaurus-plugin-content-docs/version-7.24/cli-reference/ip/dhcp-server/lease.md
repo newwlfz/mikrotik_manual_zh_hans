@@ -2,9 +2,9 @@
 title: "lease"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/dhcp-server/lease
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T21:04:52.066Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -33,7 +33,7 @@ translation_source: "llm"
 , distance: [ num [1 .. 255]]
  }]
  }
- }">Routes that appear on the server when the client is connected</ArgTableRow>
+ }">客户端连接时在服务器上出现的路由</ArgTableRow>
 <ArgTableRow arg="insert-queue-before" typ="enum (bottom | first) { bottom:0xffffffff, first:0 }"></ArgTableRow>
 <ArgTableRow arg="parent-queue" typ="enum (none) { none:0 }"></ArgTableRow>
 <ArgTableRow arg="queue-type" typ="enum"></ArgTableRow>
@@ -47,8 +47,8 @@ translation_source: "llm"
 <ArgTableRow arg="dhcp-option" typ="multi { array-id, option: enum
  }"></ArgTableRow>
 <ArgTableRow arg="dhcp-option-set" typ="enum (none)"></ArgTableRow>
-<ArgTableRow arg="agent-circuit-id" typ="string">If non-empty, use it to match lease by Option 82 even if MAC or client-id differ</ArgTableRow>
-<ArgTableRow arg="agent-remote-id" typ="string">If non-empty, use it to match lease by Option 82 even if MAC or client-id differ</ArgTableRow>
+<ArgTableRow arg="agent-circuit-id" typ="string">若非空，则即使 MAC 或 client-id 不同，也使用它按 Option 82 匹配租约</ArgTableRow>
+<ArgTableRow arg="agent-remote-id" typ="string">若非空，则即使 MAC 或 client-id 不同，也使用它按 Option 82 匹配租约</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
@@ -65,7 +65,7 @@ translation_source: "llm"
 <ArgTableRow arg="active-agent-circuit-id" typ="string"></ArgTableRow>
 <ArgTableRow arg="active-agent-remote-id" typ="string"></ArgTableRow>
 <ArgTableRow arg="host-name" typ="string"></ArgTableRow>
-<ArgTableRow arg="class-id" typ="string">DHCP option 60 from last received DHCP request</ArgTableRow>
+<ArgTableRow arg="class-id" typ="string">最近一次收到的 DHCP 请求中的 DHCP option 60</ArgTableRow>
 <ArgTableRow arg="src-mac-address" typ="macAddr"></ArgTableRow>
 <ArgTableRow arg="reconfigure-key" typ="string"></ArgTableRow>
 <ArgTableRow arg="reconfigure-last-sent" typ="string"></ArgTableRow>

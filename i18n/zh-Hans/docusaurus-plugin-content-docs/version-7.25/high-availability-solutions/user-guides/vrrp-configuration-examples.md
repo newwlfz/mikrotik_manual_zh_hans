@@ -5,11 +5,11 @@ tags:
   - 'vrrp'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/user-guides/vrrp-configuration-examples
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+sidebar_label: "VRRP 配置示例"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "VRRP 配置示例"
+translation_source: "memory"
 ---
 
 ## 基本设置 {#basic-setup}

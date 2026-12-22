@@ -7,24 +7,24 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "对等会话"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 **eBGP** 会话用于在自治系统（AS）之间交换路由信息。通常，eBGP 会话建立在网络出口点处的直连物理或逻辑网络（单跳链路）上；使用默认参数时，如果对端相隔多跳，将无法建立连接。  
-在 EVPN 环境中，运维人员通常会在由 IGP 路由的环回地址上运行 eBGP 会话。这意味着连接不再位于直连网络上，除非配置 [`multihop`](/docs/cli-reference/routing/bgp/connection#multihop)`=yes`，否则将失败。
+在 EVPN 环境中，运维人员通常会在由 IGP 路由的环回地址上运行 eBGP 会话。这意味着连接不再位于直连网络上，除非配置 [`multihop`](../../../../cli-reference/routing/bgp/connection.md#multihop)`=yes`，否则将失败。
 
-AS_PATH 属性用于防止路由环路。如果该列表中包含自身的 AS 号（ASN），则该路由会被丢弃；但在某些特定部署中，这并不是期望的行为。例如，MPLS L3VPN 部署需要通过 [`input.allow-as`](/docs/cli-reference/routing/bgp/connection#input.allow-as) 参数覆盖默认的防环机制，以允许 CE 路由器接受来自多归属或互连站点、且包含其自身 ASN 的路由。
+AS_PATH 属性用于防止路由环路。如果该列表中包含自身的 AS 号（ASN），则该路由会被丢弃；但在某些特定部署中，这并不是期望的行为。例如，MPLS L3VPN 部署需要通过 [`input.allow-as`](../../../../cli-reference/routing/bgp/connection.md#input.allow-as) 参数覆盖默认的防环机制，以允许 CE 路由器接受来自多归属或互连站点、且包含其自身 ASN 的路由。
 
-默认情况下，出于显而易见的原因，下一跳会被改为自身；但同样，在某些部署（例如 EVPN 覆盖网络）中，这种行为并不可取。要覆盖默认行为，请将 [`nexthop-choice`](/docs/cli-reference/routing/bgp/connection#nexthop-choice) 参数设置为 `propagate`。
+默认情况下，出于显而易见的原因，下一跳会被改为自身；但同样，在某些部署（例如 EVPN 覆盖网络）中，这种行为并不可取。要覆盖默认行为，请将 [`nexthop-choice`](../../../../cli-reference/routing/bgp/connection.md#nexthop-choice) 参数设置为 `propagate`。
 
 ## 内部 BGP（iBGP）对等 {#internal-bgp-ibgp-peering}
 
 与 **eBGP** 不同，**iBGP** 用于在自治系统内部交换路由信息。它会将学自 eBGP 对等体的外部路由传播到内部网络。
 
-默认情况下，**iBGP** 会话被视为多跳，并运行在内部网关协议（IGP）之上，例如 [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links) 或 ISIS，由 IGP 提供环回地址之间的可达性。外部路由的下一跳会被传播，并由 IGP 负责下一跳解析。在较小规模的部署中，为降低配置复杂度，可将 [`nexthop-choice`](/docs/cli-reference/routing/bgp/connection#nexthop-choice) 参数设置为 `force-self`，并在直连网络上运行 iBGP 会话，从而在不依赖底层 IGP 的情况下使用 iBGP。
+默认情况下，**iBGP** 会话被视为多跳，并运行在内部网关协议（IGP）之上，例如 [OSPF](../ospf/areas-and-virtual-links.md) 或 ISIS，由 IGP 提供环回地址之间的可达性。外部路由的下一跳会被传播，并由 IGP 负责下一跳解析。在较小规模的部署中，为降低配置复杂度，可将 [`nexthop-choice`](../../../../cli-reference/routing/bgp/connection.md#nexthop-choice) 参数设置为 `force-self`，并在直连网络上运行 iBGP 会话，从而在不依赖底层 IGP 的情况下使用 iBGP。
 
 在 iBGP 对等体之间传播路由时，自身的 AS 号不会添加到 AS Path 列表中；而是使用水平分割进行环路防护，即从某个 iBGP 对等体学到的路由不会再通告给另一个 iBGP 对等体。为克服水平分割的限制，每台 iBGP 路由器都必须与其他所有 iBGP 路由器建立连接，从而形成**全互联**。
 
@@ -47,7 +47,7 @@ graph TB
 
 ## 会话配置 {#session-configuration}
 
-[`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection) 菜单定义 BGP 出站连接，同时充当入站 BGP 连接的模板匹配器。
+[`/routing/bgp/connection`](../../../../cli-reference/routing/bgp/connection.md) 菜单定义 BGP 出站连接，同时充当入站 BGP 连接的模板匹配器。
 
 下面是一个非常基础的 BGP 配置示例。假设 Router1 的 IP 为 192.168.1.1，AS 为 65531；Router2 的 IP 为 192.168.1.2，AS 为 65532：
 
@@ -69,11 +69,11 @@ add name=myInstance as=65532
 add name=toR1 remote.address=192.168.1.1 instance=myInstance local.role=ebgp
 ```
 
-[`local.role`](/docs/cli-reference/routing/bgp/connection#local.role) 是必选参数，用于描述会话的性质：是 **eBGP** 会话（如本例）、[**iBGP**](#internal-bgp-ibgp-peering) 会话，还是充当 iBGP **route-reflector**。此外，还有用于**路由泄漏防范与检测**的其他模式，这些模式来自 [RFC 9234](https://datatracker.ietf.org/doc/rfc9234/)。
+[`local.role`](../../../../cli-reference/routing/bgp/connection.md#local.role) 是必选参数，用于描述会话的性质：是 **eBGP** 会话（如本例）、[**iBGP**](#internal-bgp-ibgp-peering) 会话，还是充当 iBGP **route-reflector**。此外，还有用于**路由泄漏防范与检测**的其他模式，这些模式来自 [RFC 9234](https://datatracker.ietf.org/doc/rfc9234/)。
 
 连接不需要指定远端 AS 号；RouterOS 会根据收到的第一条 **OPEN** 报文动态确定它。
 
-与其他厂商及旧版 RouterOS 的 `update-source` 等效的参数是 [`local.address`](/docs/cli-reference/routing/bgp/connection#local.address)。多数情况下，可以不配置该参数，路由器会自行确定地址。
+与其他厂商及旧版 RouterOS 的 `update-source` 等效的参数是 [`local.address`](../../../../cli-reference/routing/bgp/connection.md#local.address)。多数情况下，可以不配置该参数，路由器会自行确定地址。
 
 未指定本地地址时，BGP 会尝试根据当前配置进行推断：
 
@@ -104,12 +104,12 @@ add name=toR1 remote.address=192.168.1.1 instance=myInstance local.role=ebgp
 :::warning
 不应在不安全的环境中启用子网监听；此类配置可能导致拒绝服务（DoS）。  
 必须配置防火墙以保护路由器。  
-详情请参阅 [`listen`](/docs/cli-reference/routing/bgp/connection#listen) 参数。
+详情请参阅 [`listen`](../../../../cli-reference/routing/bgp/connection.md#listen) 参数。
 :::
 
 ### 活动会话列表 {#active-session-list}
 
-检查 [`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session) 菜单，查看会话是否已建立：
+检查 [`/routing/bgp/session`](../../../../cli-reference/routing/bgp/session.md) 菜单，查看会话是否已建立：
 
 ```ros
 [admin@MikroTik] /routing/bgp/session> print 
@@ -136,7 +136,7 @@ Flags: E - established
 您可能已经注意到，大多数参数都分组在 `output`、`input`、`local` 和 `remote` 部分中，这使配置更易读，也更容易理解该选项是应用于 `input` 还是 `output`，或者它影响的是路由器本地的值，还是尝试匹配远端对等体的参数。  
 例如：
 
-- 要指定输出选择链，请设置 [`output.filter-chain`](/docs/cli-reference/routing/bgp/connection#output.filter-chain)`=myBgpChain`。
+- 要指定输出选择链，请设置 [`output.filter-chain`](../../../../cli-reference/routing/bgp/connection.md#output.filter-chain)`=myBgpChain`。
 - 会话列表中的 `local.bytes` 表示已发送的字节数。
 - `remote.messages` 表示远端对等体已发送的数据包数。
 - 以此类推。
@@ -145,7 +145,7 @@ Flags: E - established
 
 RouterOS 能够动态建立 BGP 会话，无需接口上存在全局 IPv6 地址，也无需指定远端链路本地地址（BGP Unnumbered 连接）。该机制依赖 IPv6 邻居发现（[RFC 4861](https://datatracker.ietf.org/doc/html/rfc4861)）获取邻居的链路本地地址，并依赖 [RFC5549](https://datatracker.ietf.org/doc/html/rfc5549) 通告带 IPv6 下一跳的 IPv4 NLRI。
 
-当 [`remote.address`](/docs/cli-reference/routing/bgp/connection#remote.address) 为空且 [`local.address`](/docs/cli-reference/routing/bgp/connection#local.address) 为接口时，配置的是无编号连接。在此模式下，每个接口只接受一个连接。
+当 [`remote.address`](../../../../cli-reference/routing/bgp/connection.md#remote.address) 为空且 [`local.address`](../../../../cli-reference/routing/bgp/connection.md#local.address) 为接口时，配置的是无编号连接。在此模式下，每个接口只接受一个连接。
 在包含大量点对点链路的部署中，这很有用，例如将 eBGP 用作 EVPN 底层网络时。
 
 对于未配置全局地址来发送 RA 响应的路由器，请应用以下 ND 配置：
@@ -265,4 +265,4 @@ add as=65000 name=bgp_inst
 add instance=bgp_inst local.role=ibgp name=to_rr remote.address=203.0.255.1
 ```
 
-更多用例请参阅 EVPN，该方法用于 [EVPN Overlay](/docs/user-guides/routing-and-networking-protocols/unicast/evpn#bgp-evpn-overlay) 配置。
+更多用例请参阅 EVPN，该方法用于 [EVPN Overlay](../evpn.md#bgp-evpn-overlay) 配置。

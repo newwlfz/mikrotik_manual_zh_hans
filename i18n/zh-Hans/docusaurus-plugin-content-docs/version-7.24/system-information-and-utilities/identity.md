@@ -7,11 +7,11 @@ tags:
   - 'configuration'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/identity
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "身份"
-translated_at: "2026-12-13T22:36:41.953Z"
+sidebar_label: "标识"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 设置 System Identity 可为系统提供一个唯一的标识名称，用于系统在网络中向其他路由器标识自身时，以及在访问 DHCP、Neighbour Discovery 和默认无线 SSID 等服务时使用。默认的 System Identity 为 'MikroTik'。

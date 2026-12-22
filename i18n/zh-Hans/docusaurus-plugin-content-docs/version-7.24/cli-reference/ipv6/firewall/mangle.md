@@ -2,16 +2,12 @@
 title: "mangle"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ipv6/firewall/mangle
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T23:00:21.465Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 -----------
 
-## ipv6/firewall/mangle
-**类型：** 目录
+## ipv6/firewall/mangle 
+**类型：** Directory
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="chain" typ="enum" mandatory="1">Specifies to which chain the rule will be added. If the input does not match the name of an already defined chain, a new chain will be created.</ArgTableRow>

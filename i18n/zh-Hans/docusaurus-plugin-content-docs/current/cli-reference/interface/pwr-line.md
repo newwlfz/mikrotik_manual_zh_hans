@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/pwr-line"
 title: "pwr-line"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pwr-line
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T01:48:10.691Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -34,15 +30,20 @@ translation_source: "tm"
 , arp-timeout: time
  }"></ArgTableRow>
 <ArgTableRow arg="arp-accept" typ="bool">Whether to accept gratuitous ARP replies.</ArgTableRow>
-<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }"></ArgTableRow>
-<ArgTableRow arg="loop-protect-send-interval" typ="time"></ArgTableRow>
-<ArgTableRow arg="loop-protect-disable-time" typ="time"></ArgTableRow>
+<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables or disables [loop protect](../../bridging-and-switching/user-guides/loop-protect.md) on the interface. `default` works as `off`. Default: `default`.</ArgTableRow>
+<ArgTableRow arg="loop-protect-send-interval" typ="time">How often loop protect packets are sent on the interface. Default: `5s`.</ArgTableRow>
+<ArgTableRow arg="loop-protect-disable-time" typ="time">How long the interface is disabled when a loop is detected. `0` disables it forever. Default: `5m`.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="default-name" typ="string"></ArgTableRow>
 <ArgTableRow arg="switch" typ="enum" syscap="switch"></ArgTableRow>
-<ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }"></ArgTableRow>
+<ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">
+Loop protect state of the interface.
+- `on` - Loop protect is on: the interface sends and listens for loop protect packets.
+- `off` - Loop protect is off.
+- `disabled` - Loop protect is on, and the interface has received a loop protect packet and disabled itself to prevent a loop.
+</ArgTableRow>
 <ArgTableRow arg="driver-rx-byte" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="driver-rx-packet" typ="multi { counter: num

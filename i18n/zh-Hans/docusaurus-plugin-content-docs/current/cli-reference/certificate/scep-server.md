@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/certificate/scep-server"
 title: "scep-server"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/scep-server
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T17:41:13.860Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------

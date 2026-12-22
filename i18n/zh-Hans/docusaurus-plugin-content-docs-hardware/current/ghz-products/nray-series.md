@@ -3,9 +3,6 @@ title: "nRAY 系列"
 slug: /nray-series
 source: https://manual.mikrotik.com/hardware/nray-series
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 sidebar_label: "nRAY 系列"
 ---
 

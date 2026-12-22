@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/ptp/port"
 sidebar_position: 2
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/system/ptp/port
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T21:51:58.417Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **Conditions:** !smips
 **系统能力：** ptp
 **类型：** Directory
-PTP 端口：加入 [`/system/ptp`](/docs/cli-reference/system/ptp) 配置文件实例的接口。
+PTP 端口：加入 [`/system/ptp`](../ptp.md) 配置文件实例的接口。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="inactive">inactive; the `about` property says why (for example `no ports added`, `ports are not running`)</ArgTableRow>
@@ -24,9 +20,9 @@ PTP 端口：加入 [`/system/ptp`](/docs/cli-reference/system/ptp) 配置文件
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="ptp" typ="enum" mandatory="1">The [`/system/ptp`](/docs/cli-reference/system/ptp) profile instance this port joins</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">Interface used for PTP (the hardware must support PTP timestamping — see the supported device list in the [guide](/docs/system-information-and-utilities/precision-time-protocol))</ArgTableRow>
-<ArgTableRow arg="role" typ="enum (bmca | master | slave)">Port role selection: `bmca` (best master clock algorithm decides between master and slave), or a fixed `master` or `slave`</ArgTableRow>
+<ArgTableRow arg="ptp" typ="enum" mandatory="1">The [`/system/ptp`](../ptp.md) profile instance this port joins</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">Interface used for PTP (the hardware must support PTP timestamping — see the supported device list in the [guide](../../../system-information-and-utilities/precision-time-protocol.md))</ArgTableRow>
+<ArgTableRow arg="role" typ="enum (bmca | master | slave)">Port role selection: `bmca` (best master clock algorithm decides between master and slave), or a fixed `master` or `slave`, default `bmca`. See [static port roles](../../../system-information-and-utilities/precision-time-protocol.md#static-port-roles)</ArgTableRow>
 <ArgTableRow arg="announce-interval" typ="num">Log2 interval between announce messages in seconds. Range -6 to 1 (-6: 1/64 s, 0: 1 s, 1: 2 s), or `default` (the value the profile defines). The range is the same for every profile</ArgTableRow>
 <ArgTableRow arg="sync-interval" typ="num">Log2 interval between sync messages in seconds. Range -6 to 1 (-6: 1/64 s, 0: 1 s, 1: 2 s), or `default` (the value the profile defines). The range is the same for every profile</ArgTableRow>
 <ArgTableRow arg="delay-interval" typ="num">Log2 interval between delay request messages in seconds (E2E mode). Range -6 to 1 (-6: 1/64 s, 0: 1 s, 1: 2 s), or `default` (the value the profile defines). The range is the same for every profile</ArgTableRow>

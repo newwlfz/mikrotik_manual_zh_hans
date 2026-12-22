@@ -1,9 +1,5 @@
 ---
 
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 # 添加新语言：维护者操作手册 {#adding-a-new-language-maintainer-runbook}

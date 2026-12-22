@@ -3,9 +3,6 @@ title: "RB4011iGS+RM"
 slug: /rb4011igs-plus-rm
 source: https://manual.mikrotik.com/hardware/rb4011igs-plus-rm
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/rb4011igs-plus-rm-dc6d54426d19387266a22ea717f6244e.pdf" target="_blank" rel="noopener">PDF 文件</a>。

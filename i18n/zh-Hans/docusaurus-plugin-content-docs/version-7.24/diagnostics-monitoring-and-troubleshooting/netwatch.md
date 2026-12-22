@@ -7,13 +7,9 @@ tags:
   - 'scripting'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/netwatch
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T06:13:20.119Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
-[*Netwatch CLI References*](/docs/cli-reference/tool/netwatch)
+[*Netwatch CLI References*](../cli-reference/tool/netwatch.md)
 
 Netwatch 监控网络中主机的状态。监控可通过以下探测类型完成：  
 1) [**Simple**](#simple-probe) - 使用 ping，不使用高级指标  
@@ -27,30 +23,30 @@ Netwatch 监控网络中主机的状态。监控可通过以下探测类型完�
 
 本节介绍适用于所有 Netwatch 探测类型的信息。
 
-* 始终使用 Netwatch 的默认值，**即使用户未定义这些值**。可配置变量列表（含默认值）以及只读/统计变量可在 [Netwatch CLI 参考页面](/docs/cli-reference/tool/netwatch) 中查看。请务必检查默认变量是否适合你的使用场景。
+* 始终使用 Netwatch 的默认值，**即使用户未定义这些值**。可配置变量列表（含默认值）以及只读/统计变量可在 [Netwatch CLI 参考页面](../cli-reference/tool/netwatch.md) 中查看。请务必检查默认变量是否适合你的使用场景。
 
 * 对于所有探测类型，`host` 变量都是必填项，因为它定义了应监控设备的地址。
 
-* Netwatch 探测可根据探测状态变化执行脚本，使 RouterOS 能够动态调整路由器配置或发送通知（*详情请参阅 [脚本文档](/docs/developer-guides/scripting)*）。Netwatch 支持三种脚本类型，每种类型在不同条件下执行：
+* Netwatch 探测可根据探测状态变化执行脚本，使 RouterOS 能够动态调整路由器配置或发送通知（*详情请参阅 [脚本文档](../developer-guides/scripting.md)*）。Netwatch 支持三种脚本类型，每种类型在不同条件下执行：
 
-  * 当状态从 **Unknown**（*取决于 `ignore-initial-up` 变量；详情请参阅 [CLI 参考](/docs/cli-reference/tool/netwatch)*）或 **Down** 变为 **Up** 时，执行 `up-script`；
-  * 当状态从 **Unknown**（*取决于 `ignore-initial-down` 变量；详情请参阅 [CLI 参考](/docs/cli-reference/tool/netwatch)*）或 **Up** 变为 **Down** 时，执行 `down-script`；
+  * 当状态从 **Unknown**（*取决于 `ignore-initial-up` 变量；详情请参阅 [CLI 参考](../cli-reference/tool/netwatch.md)*）或 **Down** 变为 **Up** 时，执行 `up-script`；
+  * 当状态从 **Unknown**（*取决于 `ignore-initial-down` 变量；详情请参阅 [CLI 参考](../cli-reference/tool/netwatch.md)*）或 **Up** 变为 **Down** 时，执行 `down-script`；
   * 每次探测测试时都会执行 `test-script`。
 
-* 如果未为探测指定任何脚本，仍可在日志中观察探测状态变化。启用 `info` 主题的[日志](/docs/diagnostics-monitoring-and-troubleshooting/log)后，探测标识信息和状态变化会输出到日志。详细的探测统计信息和配置会输出到 `debug` 主题级别。
+* 如果未为探测指定任何脚本，仍可在日志中观察探测状态变化。启用 `info` 主题的[日志](./log.md)后，探测标识信息和状态变化会输出到日志。详细的探测统计信息和配置会输出到 `debug` 主题级别。
 
 * 可以查看统计信息，并在脚本编写中使用这些变量。请注意，包含“-”的变量必须按如下方式书写，例如，"done-tests" 应写作 $"done-tests"
 
-* Netwatch 以 *sys 用户身份执行脚本，因此，例如 [scheduler](/docs/system-information-and-utilities/scheduler) 或其他用户将无法读取 Netwatch 脚本中定义的任何全局变量。
+* Netwatch 以 *sys 用户身份执行脚本，因此，例如 [scheduler](../system-information-and-utilities/scheduler.md) 或其他用户将无法读取 Netwatch 脚本中定义的任何全局变量。
 
-* Netwatch 仅限于 *read,write,test,reboot* [脚本策略](/docs/developer-guides/scripting)。如果脚本所有者没有足够权限执行脚本中的某条命令，则该脚本不会被执行。如果脚本的策略超出 *read,write,test,reboot*，则脚本同样不会被执行。请确保脚本未超出上述策略。
+* Netwatch 仅限于 *read,write,test,reboot* [脚本策略](../developer-guides/scripting.md)。如果脚本所有者没有足够权限执行脚本中的某条命令，则该脚本不会被执行。如果脚本的策略超出 *read,write,test,reboot*，则脚本同样不会被执行。请确保脚本未超出上述策略。
 
-* 可以在 *`/system/scripts`* 菜单下禁用对 RouterOS 脚本的权限检查（[脚本编写文档](/docs/developer-guides/scripting)）。当 Netwatch 没有足够权限执行脚本时，这很有用，但会降低整体安全性。建议改为为脚本分配适当的权限。
+* 可以在 *`/system/scripts`* 菜单下禁用对 RouterOS 脚本的权限检查（[脚本编写文档](../developer-guides/scripting.md)）。当 Netwatch 没有足够权限执行脚本时，这很有用，但会降低整体安全性。建议改为为脚本分配适当的权限。
 
-* Simple、ICMP、HTTP 和 TCP-connect 探测在发送时均设置了“不分片”（DF）标志。使用 ICMP 探测时，可以设置 `packet-size`，配合 DF 标志，可用于辅助[路径 MTU 发现](/docs/hardware/mtu-in-routeros)。
+* Simple、ICMP、HTTP 和 TCP-connect 探测在发送时均设置了“不分片”（DF）标志。使用 ICMP 探测时，可以设置 `packet-size`，配合 DF 标志，可用于辅助[路径 MTU 发现](../hardware/mtu-in-routeros.md)。
 
 :::warning
-Netwatch 脚本仅限使用 `read`、`write`、`test` 和 `reboot` 策略。详情请参阅[脚本权限](/docs/developer-guides/scripting#script-permissions)。
+Netwatch 脚本仅限使用 `read`、`write`、`test` 和 `reboot` 策略。详情请参阅[脚本权限](../developer-guides/scripting.md#script-permissions)。
 :::
 
 ## Simple 探测 {#simple-probe}
@@ -67,7 +63,7 @@ Netwatch 脚本仅限使用 `read`、`write`、`test` 和 `reboot` 策略。详�
 
 在本示例中，配置一个简单探测，以检查 8.8.8.8 是否可通过 ping 访问。探测状态发生变化时，将根据状态变化的类型创建日志条目。
 
-下面展示的是同一配置示例，但显示在 [WinBox](/docs/management-tools/winbox) 视图中，而不是 CLI。
+下面展示同一配置示例在 [WinBox](../management-tools/winbox.md) 视图而非 CLI 中的样子。
 
 ![netwatch_01_simple_probe_example_winbox](/img/35c3e779718b3382.webp)
 
@@ -96,7 +92,7 @@ Netwatch 脚本仅限使用 `read`、`write`、`test` 和 `reboot` 策略。详�
 
 探测通过 ping 检查 8.8.8.8 是否可达，并额外验证 `rtt-avg` 值小于 10 ms。`up-script` 和 `down-script` 在执行时都会记录 `rtt-avg` 值，但当 `down-script` 由 85% 或更高的丢包触发时除外。这样可区分因丢包导致的探测失败与因未满足配置阈值而导致的失败。
 
-下面展示的是同一配置示例，但显示在 [WinBox](/docs/management-tools/winbox) 视图中，而不是 CLI 中。
+下面展示同一配置示例在 [WinBox](../management-tools/winbox.md) 视图而非 CLI 中的样子。
 
 ![netwatch_02_ICMP_probe_example_winbox](/img/fc9860af2c64f65d.webp)
 
@@ -121,7 +117,7 @@ Netwatch 脚本仅限使用 `read`、`write`、`test` 和 `reboot` 策略。详�
 
 `tcp-conn` 探测专门检查 TCP 端口 53（DNS 端口）能否与路由器完成 TCP 握手。
 
-下面是在 [WinBox](/docs/management-tools/winbox) 视图中显示的同一配置示例，而非 CLI。
+下面展示同一配置示例在 [WinBox](../management-tools/winbox.md) 视图而非 CLI 中的样子。
 
 ![netwatch_03_TCP_probe_example_winbox](/img/79980d58ff16c187.webp)
 
@@ -137,7 +133,7 @@ Netwatch 脚本仅限使用 `read`、`write`、`test` 和 `reboot` 策略。详�
  /tool/netwatch/add host=159.148.172.205 type=http-get down-script=":log info \"Probe down, response code: \$\"http-status-code\"\"" up-script=":log info \"Probe up, response code: \$\"http-status-code\"\""
  ```
 
-下面展示同一配置示例在 [WinBox](/docs/management-tools/winbox) 视图中的效果，而非 CLI。
+下面展示同一配置示例在 [WinBox](../management-tools/winbox.md) 视图而非 CLI 中的样子。
 
 ![netwatch_04_httpget_probe_example_winbox](/img/34194a20300b4f6c.webp)
 
@@ -150,19 +146,19 @@ Netwatch 脚本仅限使用 `read`、`write`、`test` 和 `reboot` 策略。详�
 
 ## HTTPS-GET 探测 {#https-get-probe}
 
-`https-get` 探测类型与 `http-get` 探测类型相同，唯一区别是它使用 HTTPS 而不是 HTTP。例如，这样可让探测执行额外的 [TLS/SSL 证书](/docs/authentication-authorization-accounting/certificates) 校验。
+`https-get` 探测类型与 `http-get` 探测类型相同，唯一区别是它使用 HTTPS 而不是 HTTP。例如，这样可让探测执行额外的 [TLS/SSL 证书](../authentication-authorization-accounting/certificates.md) 校验。
 
 ### 配置示例 {#configuration-example-4}
 
-在本示例中，探测监视路由器自身的 `www-ssl` 服务。`www-ssl` 服务用于通过 [WebFig](/docs/management-tools/webfig) 提供对路由器的 HTTPS 访问。（[更多信息](/docs/system-information-and-utilities/services)）
+在本示例中，探测监视路由器自身的 `www-ssl` 服务。`www-ssl` 服务用于通过 [WebFig](../management-tools/webfig.md) 提供对路由器的 HTTPS 访问。（[更多信息](../system-information-and-utilities/services.md)）
 
 ```ros
  /tool/netwatch/add host=127.0.0.1 type=https-get down-script=":log info \"HTTPS WebFig is disabled\"" up-script=":log info \"HTTPS WebFig is enabled\""
 ```
 
-探测会尝试从路由器的本地地址（`127.0.0.1`）获取 HTTPS 响应。为确保此探测正常工作，请确认 `www-ssl` 服务已配置有效的 [TLS/SSL 证书](/docs/authentication-authorization-accounting/certificates)。
+探测会尝试从路由器的本地地址（`127.0.0.1`）获取 HTTPS 响应。为确保此探测正常工作，请确认 `www-ssl` 服务已配置有效的 [TLS/SSL 证书](../authentication-authorization-accounting/certificates.md)。
 
-下方展示的是在 [WinBox](/docs/management-tools/winbox) 视图中显示的同一配置示例，而非 CLI。
+下面展示同一配置示例在 [WinBox](../management-tools/winbox.md) 视图而非 CLI 中的样子。
 
 ![netwatch_05_httpsget_probe_example_winbox](/img/1e6b20cef194e69a.webp)
 
@@ -178,9 +174,9 @@ Netwatch 脚本仅限使用 `read`、`write`、`test` 和 `reboot` 策略。详�
  /tool/netwatch/add host=mikrotik.com type=dns dns-server=8.8.8.8 record-type=A down-script=":log info \"No A type record found\"" up-script=":log info \"A type record found: \$ip\""
 ```
 
-如图所示，`host` 设置为 `mikrotik.com`，`dns-server` 配置为 `8.8.8.8`，以覆盖在 [`/ip/dns`](/docs/network-management/dns) 中配置的 DNS 服务器，并将 `record-type` 设置为 `A`，用于查询 IPv4 地址记录。
+如图所示，`host` 设置为 `mikrotik.com`，`dns-server` 配置为 `8.8.8.8`，以覆盖在 [`/ip/dns`](../network-management/dns.md) 中配置的 DNS 服务器，并将 `record-type` 设置为 `A`，用于查询 IPv4 地址记录。
 
-下面展示同一配置示例在 [WinBox](/docs/management-tools/winbox) 视图而非 CLI 中的样子。
+下面展示同一配置示例在 [WinBox](../management-tools/winbox.md) 视图而非 CLI 中的样子。
 
 ![netwatch_06_dns_probe_example_winbox](/img/65b91b0c127c4543.webp)
 

@@ -7,14 +7,10 @@ tags:
   - 'tcp'
 source: https://manual.mikrotik.com/docs/7.24/storage/nvme-over-tcp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:07:17.937Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 :::info
-此功能需要 [Storage](/docs/storage/nvme-over-tcp) 软件包。
+此功能需要 [Storage](./nvme-over-tcp.md) 软件包。
 :::
 
 nvme-tcp 允许在发起端通过网络访问存储，将其作为 NVMe 块设备使用。在目标端，该设备可以是 hdd/ssd/nvme，甚至可以是 RAID 阵列。
@@ -27,17 +23,17 @@ nvme-tcp 允许在发起端通过网络访问存储，将其作为 NVMe 块设�
 | **nvme-tcp-export** | 在主机设备上禁用/启用 NVMe over TCP |
 | **nvme-tcp-host-name** | 该属性指定 NVMe over TCP 发起端的主机名，可用于标识和认证。 |
 | **nvme-tcp-name** | 该属性指定 NVMe over TCP 目标的名称或连接名称，以供参考（必须与主机槽位名称相同）。 |
-| **nvme-tcp-password** *[s](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)**[ensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 该属性用于指定认证 NVMe over TCP 连接的密码，确保安全访问。 |
+| **nvme-tcp-password** *[s](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)**[ensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 该属性用于指定认证 NVMe over TCP 连接的密码，确保安全访问。 |
 | **nvme-tcp-port** | 该属性指定 NVMe over TCP 目标用于监听发起端传入连接的网络端口。NVMe over TCP 流量的默认端口为 4420。 |
 | **nvme-tcp-server-allow-host-name** | 该属性指定 NVMe over TCP 服务器是否允许来自特定主机名的连接，提供了一种基于主机的访问控制机制。 |
-| **nvme-tcp-server-password** *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 该属性指定 NVMe over TCP 服务器的密码，用于认证连接到该目标的发起端。 |
+| **nvme-tcp-server-password** *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 该属性指定 NVMe over TCP 服务器的密码，用于认证连接到该目标的发起端。 |
 | **nvme-tcp-server-port** | 该属性指定 NVMe over TCP 服务器用于接受发起端连接的网络端口。 |
 
 ## 示例 {#examples}
 
 ### 挂载磁盘 {#mount-a-disk}
 
-在本示例中，一台 RouterOS 设备用作存储服务器（**Host**），另一台 RouterOS 设备需要通过挂载网络上的存储设备（**Client**）。
+在本示例中，一台 RouterOS 设备用作存储服务器（**主机**），另一台 RouterOS 设备需要通过网络挂载存储设备（**客户端**）。
 
 1. 在 **Host** 上执行以下命令：  
 
@@ -138,14 +134,14 @@ nvme disconnect -d /dev/nvme0
 
 :::tip
 
-如果要将块设备挂载到 Linux **客户端**上，请参阅 [Linux 客户端](#linux-client) 部分。
+如果要在 Linux **客户端** 上挂载块设备，请参阅 [Linux 客户端](#linux-client) 小节。
 :::
 
 ### 挂载 RAID 阵列 {#mount-a-raid-array}
 
 在本示例中，一台 RouterOS 设备用作存储服务器（**Host**），另一台 RouterOS 设备（**Client**）需要通过网络挂载存储设备，同时还要提供数据冗余。
 
-1. 在 **Host** 上设置 [RAID](/docs/storage/raid)，例如：  
+1. 在 **Host** 上设置 [RAID](./raid.md)，例如：  
 
    ```routeros
    /disk/add raid-device-count=8 raid-type=6 slot=RAID6_array type=raid

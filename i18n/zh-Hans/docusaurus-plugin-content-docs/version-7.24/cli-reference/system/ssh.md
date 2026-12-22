@@ -2,9 +2,9 @@
 title: "ssh"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/system/ssh
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T03:51:37.313Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -26,5 +26,5 @@ translation_source: "llm"
 , ip6: ip6Addr
  }"></ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum"></ArgTableRow>
-<ArgTableRow arg="output-to-file" typ="string">this output method does not accept password input, use key authentication</ArgTableRow>
+<ArgTableRow arg="output-to-file" typ="string">此输出方式不接受密码输入，请使用密钥认证。</ArgTableRow>
 </ArgTable>

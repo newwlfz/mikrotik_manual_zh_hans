@@ -7,10 +7,6 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/vlan
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T16:02:13.534Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "memory"
 ---
 
 **子菜单：** `/interface/vlan`
@@ -59,9 +55,9 @@ add name=vlan2 vlan-id=12 interface=vlan1
 | **arp-timeout**（*auto \| integer*；默认值：**auto**） | ARP 记录在未从 IP 收到数据包后在 ARP 表中保留的时间。值 `auto` 等于 IP/Settings 中的 `arp-timeout` 值，默认为 30s。 |
 | **arp-accept**（*yes \| no*；默认值：**no**） | 定义是否接受来自尚未存在于 ARP 表中的设备的免费 ARP（GARP）帧：<ul><li><span className="ros-icon-success"><code>no</code></span> - 不在 ARP 表中新建条目</li><li><span className="ros-icon-success"><code>yes</code></span> - 在 ARP 表中新建条目</li></ul> 该设置自 RouterOS 7.25.1 起可用。 |
 | **disabled**（*yes \| no*；默认值：**no**） | 更改接口是否禁用。 |
-| **interface**（*name*；默认值：） | VLAN 所依附的接口名称。<br/><br/><strong>重要</strong>：将 VLAN 接口添加到<a href="/docs/bridging-and-switching#bridge-vlan-filtering">启用了 vlan-filtering 的网桥</a>，系统会自动将网桥接口标记为成员端口。在 <code>/interface/bridge/vlan</code> 菜单下将出现一条带有注释 “added by vlan on bridge” 的动态条目。 <br/> |
-| **l3-hw-offloading**（*yes \| no*；默认值：**yes**） | 在单个 VLAN 接口上启用或禁用 [L3HW](/docs/bridging-and-switching/l3-hardware-offloading)。该设置仅适用于支持 L3HW 卸载的设备，自 RouterOS v7.21 起可用。详情请参阅[按 VLAN 卸载](/docs/bridging-and-switching/l3-hardware-offloading#per-vlan-offloading)。 |
-| **mvrp**（*yes \| no*；默认值：**no**） | 指定该 VLAN 是否应通过多 VLAN 注册协议（MVRP）以申请者身份声明其属性。其主要用例是下述 VLAN：该 VLAN 创建在以太网接口上，且该接口连接至支持 [MVRP](/docs/bridging-and-switching/vlan#mvrp) 的网桥（例如“router on a stick”组网）。在已属于启用了 MVRP 的网桥的 VLAN 接口上启用该选项无效，因为此时由网桥管理 MVRP。该属性仅在 `use-service-tag` 禁用时生效。 |
+| **interface**（*name*；默认值：） | VLAN 所依附的接口名称。<br/><br/><strong>重要</strong>：将 VLAN 接口添加到<a href="/docs/7.25/bridging-and-switching#bridge-vlan-filtering">启用了 vlan-filtering 的网桥</a>，系统会自动将网桥接口标记为成员端口。在 <code>/interface/bridge/vlan</code> 菜单下将出现一条带有注释 “added by vlan on bridge” 的动态条目。 <br/> |
+| **l3-hw-offloading**（*yes \| no*；默认值：**yes**） | 在单个 VLAN 接口上启用或禁用 [L3HW](./l3-hardware-offloading.md)。该设置仅适用于支持 L3HW 卸载的设备，自 RouterOS v7.21 起可用。详情请参阅[按 VLAN 卸载](./l3-hardware-offloading.md#per-vlan-offloading)。 |
+| **mvrp**（*yes \| no*；默认值：**no**） | 指定该 VLAN 是否应通过多 VLAN 注册协议（MVRP）以申请者身份声明其属性。其主要用例是下述 VLAN：该 VLAN 创建在以太网接口上，且该接口连接至支持 [MVRP](./vlan.md#mvrp) 的网桥（例如“router on a stick”组网）。在已属于启用了 MVRP 的网桥的 VLAN 接口上启用该选项无效，因为此时由网桥管理 MVRP。该属性仅在 `use-service-tag` 禁用时生效。 |
 | **mtu**（*integer： 68..65535*；默认值：**1500**） | 三层最大传输单元 |
 | **name**（*string*；默认值：） | 接口名称 |
 | **use-service-tag**（*yes \| no*；默认值：） | 与 IEEE 802.1ad 兼容的 Service Tag |
@@ -81,9 +77,9 @@ MTU 应设置为 1500 字节，与以太网接口上的设置相同。但某些�
 
 ### 二层 VLAN 示例 {#layer2-vlan-examples}
 
-有多种可行的配置可供使用，但每种配置类型都是为特定的一组设备而设计的，因为某些配置方法可以发挥内置交换芯片的优势并获得更高的吞吐量。请查看 [基本 VLAN 交换](/docs/bridging-and-switching/user-guides/basic-vlan-switching) 指南，了解针对每种设备类型应使用哪种配置，以获得最大可能的吞吐量和兼容性。该指南展示了如何设置非常基础的 VLAN Trunk/接入端口配置。
+有多种可行的配置可供使用，但每种配置类型都是为特定的一组设备而设计的，因为某些配置方法可以发挥内置交换芯片的优势并获得更高的吞吐量。请查看 [基本 VLAN 交换](./user-guides/basic-vlan-switching.md) 指南，了解针对每种设备类型应使用哪种配置，以获得最大可能的吞吐量和兼容性。该指南展示了如何设置非常基础的 VLAN Trunk/接入端口配置。
 
-还有其他方法可以设置 VLAN 标记或 VLAN 交换，但推荐的方式是使用 [Bridge VLAN Filtering](/docs/bridging-and-switching/vlan#bridge-vlan-filtering)。确保未使用任何[已知的二层错误配置](/docs/bridging-and-switching/user-guides/layer2-misconfiguration)。
+还有其他方法可以设置 VLAN 标记或 VLAN 交换，但推荐的方式是使用 [Bridge VLAN Filtering](./vlan.md#bridge-vlan-filtering)。确保未使用任何[已知的二层错误配置](./user-guides/layer2-misconfiguration.md)。
 
 ### 三层 VLAN 示例 {#layer3-vlan-examples}
 

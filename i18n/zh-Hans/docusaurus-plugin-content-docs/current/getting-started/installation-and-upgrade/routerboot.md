@@ -9,10 +9,6 @@ tags:
   - 'firmware-upgrade'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/routerboot
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
 ---
 
 RouterBOOT 是 MikroTik 硬件（路由器、交换机、接入点及其他设备）的引导加载程序。它用于启动 RouterOS，也可以从网络启动设备以进行 [Netinstall](./netinstall.md)。本页中的 RouterBOARD 一词指所有运行 RouterOS 的 MikroTik 硬件。x86 计算机和 Cloud Hosted Router 不使用 RouterBOOT。
@@ -31,7 +27,7 @@ RouterBOARD 设备有两个引导加载程序：默认使用的主（常规）�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮在设备启动时有三种功能：
+reset 按钮在设备启动时有三种功能：
 
 - 按住按钮，直到 LED 开始闪烁后松开，即可重置 RouterOS 配置（约 5 秒）。
 - 继续按住约 5 秒，直到 LED 变为常亮后松开，即可启用 CAPs 模式（约 10 秒）。

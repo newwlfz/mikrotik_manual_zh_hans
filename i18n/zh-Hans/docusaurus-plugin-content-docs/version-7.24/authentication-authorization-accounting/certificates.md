@@ -9,10 +9,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/certificates
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "证书"
-translated_at: "2026-12-21T12:19:30.957Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
 ## 概述 {#overview}
@@ -146,7 +146,7 @@ Columns: NAME, COMMON-name, FINGERPRINT
 
 | 属性 | 说明 |
 | :-- | :-- |
-| **export-passphrase**（*string*，默认：**none**）*[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于加密导出的证书私钥的密码短语。 |
+| **export-passphrase**（*string*，默认：**none**）*[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于加密导出的证书私钥的密码短语。 |
 | **file-name**（*string*，默认：**cert\_export\_[certificate name].crt/key/pkcs12**） | 导出的证书文件名。 |
 | **type**（*pem \| pkcs12*，默认：**pem**） | 导出的证书类型。 <br/> 对于 PEM，证书将以 CRT 扩展名导出；如果指定了 export-passphrase，还会导出一个加密的私钥 KEY 文件。 <br/> 对于 PKCS12，证书将以 P12 扩展名导出；如果指定了 export-passphrase，导出的证书将包含加密的私钥。PKCS12 文件使用 AES 加密。 |
 
@@ -189,7 +189,7 @@ Columns: NAME, TYPE, SIZE, CREATION-TIME
 | :-- | :-- |
 | **name** (*string* 默认：**file-name\_number**) | 将显示在证书管理器中的证书名称 |
 | **file-name** (*string*) | 要导入的文件名 |
-| **passphrase** (*string* 默认：**none**) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 文件口令（如果有） |
+| **passphrase** (*string* 默认：**none**) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 文件口令（如果有） |
 | **trusted** (*yes \| no* 默认：yes) | 为导入的证书添加 *trusted* 标记 |
 | **trust-store**(*all* \| *capsman* \| *dns* \| *email* \| *ipsec* \| *mqtt* \| *openflow* \| *radius* \| *sstp* \| *userman* \| *www* \| *api* \| *container* \| *dot1x* \| *fetch* \| *lora* \| *netwatch* \| *ovpn* \| *tr069* \| *wpa-eap* \| *wiliot* \| *logging*  默认：**all**) | 指定可将特定证书用于证书验证或信任链创建的服务（www、sstp）。 |
 
@@ -298,7 +298,7 @@ ACME 客户端通过 ACME 自动完成多个 TLS 证书的获取与续订。
 /certificate/add-acme domain-names=router.example.com
 ```
 
-要为 [IP Cloud](/docs/network-management/cloud#ddns) 名称（例如 `example.sn.mynetname.net`）生成 Let's Encrypt 证书，请将 `/ip/cloud` 菜单中的 `dns-name` 作为域名提供，或使用 `[/ip/cloud/get dns-name]` 直接读取：
+要为 [云](../network-management/cloud.md#ddns) 名称（例如 `example.sn.mynetname.net`）生成 Let's Encrypt 证书，请将 `/ip/cloud` 菜单中的 `dns-name` 作为域名提供，或使用 `[/ip/cloud/get dns-name]` 直接读取：
 
 ```ros
 /certificate/add-acme domain-names=[/ip/cloud/get dns-name]
@@ -343,7 +343,7 @@ SMIPS 设备具有[精简的内置 CA 信任存储](#smips-built-in-cas)。
 
 可使用内置根证书颁发机构的服务列表见[设置](#settings)章节。
 
-可以使用带证书验证的 [DoH](/docs/network-management/dns)，无需手动导入相关根证书。
+可以使用带证书验证的 [DoH](../network-management/dns.md)，无需手动导入相关根证书。
 
 内置根证书颁发机构列表可在 System → Certificates → Built In CA 中查看，也可通过 `/certificate/builtin/` 访问。
 

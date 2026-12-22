@@ -2,10 +2,6 @@
 title: "static"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dns/static
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T13:33:27.554Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ip/dns/static 
 **类型：** 目录
 
-静态 DNS 条目。路由器自行应答对这些名称的查询，无需向上游服务器查询，也将这些条目应用于上游 CNAME 应答的目标。对于已有静态条目的名称，其他记录类型的查询会发送至上游服务器，路由器转发该应答；当上游服务器无此记录时，路由器以 NOERROR 应答且不包含任何记录。每个名称和记录类型仅创建一个匹配条目：当多个条目匹配时，列表顺序不决定由哪个条目应答。示例请参阅 [DNS](/docs/network-management/dns)。
+静态 DNS 条目。路由器自行应答对这些名称的查询，无需向上游服务器查询，也将这些条目应用于上游 CNAME 应答的目标。对于已有静态条目的名称，其他记录类型的查询会发送至上游服务器，路由器转发该应答；当上游服务器无此记录时，路由器以 NOERROR 应答且不包含任何记录。每个名称和记录类型仅创建一个匹配条目：当多个条目匹配时，列表顺序不决定由哪个条目应答。示例请参阅 [DNS](../../../network-management/dns.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The entry was added by another service, not by a user.</ArgTableRow>
@@ -39,7 +35,7 @@ Type of the entry.
 , ip: ipAddr
 , ipv6: ip6Addr
 , host: string
- }">Where the router forwards queries of a `FWD` entry: an IPv4 or IPv6 address or a DNS name of a server, or the name of a forwarder in [`/ip/dns/forwarders`](/docs/cli-reference/ip/dns/forwarders). Without `forward-to`, the query goes to the normal servers (`servers`, `dynamic-servers` or the DoH server), and the name is exempt from adlists. When the server does not answer within `query-total-timeout`, the client gets a SERVFAIL answer.</ArgTableRow>
+ }">Where the router forwards queries of a `FWD` entry: an IPv4 or IPv6 address or a DNS name of a server, or the name of a forwarder in [`/ip/dns/forwarders`](./forwarders.md). Without `forward-to`, the query goes to the normal servers (`servers`, `dynamic-servers` or the DoH server), and the name is exempt from adlists. When the server does not answer within `query-total-timeout`, the client gets a SERVFAIL answer.</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { ip: ipAddr
 , ipv6: ip6Addr
  }">IPv4 address of an `A` entry or IPv6 address of an `AAAA` entry. For entries with `name`, the router also answers reverse (PTR) queries for the address.</ArgTableRow>
@@ -52,7 +48,7 @@ Type of the entry.
 <ArgTableRow arg="srv-weight" typ="num">Weight of an `SRV` entry among entries with the same priority.</ArgTableRow>
 <ArgTableRow arg="srv-port" typ="num">TCP or UDP port of the service of an `SRV` entry.</ArgTableRow>
 <ArgTableRow arg="srv-target" typ="string">Host name that provides the service of an `SRV` entry.</ArgTableRow>
-<ArgTableRow arg="ttl" typ="time">Time to live in the answers for this entry. `cache-max-ttl` in [`/ip/dns`](/docs/cli-reference/ip) does not shorten it. Default: 1d.</ArgTableRow>
+<ArgTableRow arg="ttl" typ="time">Time to live in the answers for this entry. `cache-max-ttl` in [`/ip/dns`](/docs/7.25/cli-reference/ip) does not shorten it. Default: 1d.</ArgTableRow>
 <ArgTableRow arg="match-subdomain" typ="bool">Whether the entry also matches every name below `name`, at any depth. With `yes`, an entry for `example.com` also answers `www.example.com` and `a.b.example.com`. Default: no.</ArgTableRow>
-<ArgTableRow arg="address-list" typ="string">Firewall address list the router adds the answered addresses to, as dynamic entries with the comment `created for <name>.`. For a `FWD` entry, these are the addresses in the upstream answer. The router removes an entry when the TTL of the answer and `address-list-extra-time` in [`/ip/dns`](/docs/cli-reference/ip) have passed.</ArgTableRow>
+<ArgTableRow arg="address-list" typ="string">Firewall address list the router adds the answered addresses to, as dynamic entries with the comment `created for <name>.`. For a `FWD` entry, these are the addresses in the upstream answer. The router removes an entry when the TTL of the answer and `address-list-extra-time` in [`/ip/dns`](/docs/7.25/cli-reference/ip) have passed.</ArgTableRow>
 </ArgTable>

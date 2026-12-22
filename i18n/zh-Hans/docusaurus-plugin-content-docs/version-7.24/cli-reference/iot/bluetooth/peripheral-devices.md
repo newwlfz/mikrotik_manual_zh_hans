@@ -2,9 +2,9 @@
 title: "peripheral-devices"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/iot/bluetooth/peripheral-devices
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T20:35:22.190Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -24,7 +24,7 @@ translation_source: "llm"
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="rssi" typ="num"></ArgTableRow>
-<ArgTableRow arg="last-data" typ="string">Advertisement data in hex format</ArgTableRow>
+<ArgTableRow arg="last-data" typ="string">十六进制格式的广播数据</ArgTableRow>
 <ArgTableRow arg="last-seen" typ="date"></ArgTableRow>
 <ArgTableRow arg="beacon-types" typ="multi { array-id, beacon-types: enum (unknown | mikrotik | ibeacon | eddystone-uid | eddystone-url | eddystone-tlm | eddystone-eid) { unknown:0, mikrotik:1, ibeacon:2, eddystone-uid:3, eddystone-url:4, eddystone-tlm:5, eddystone-eid:6 }
  }"></ArgTableRow>

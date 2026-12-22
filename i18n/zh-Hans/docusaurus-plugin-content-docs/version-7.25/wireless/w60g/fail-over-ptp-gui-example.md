@@ -1,5 +1,5 @@
 ---
-title: "故障转移 PtP GUI 示例"
+title: "故障切换 PtP GUI 示例"
 description: "本指南演示如何使用 MikroTik RouterOS 图形界面，在 60GHz 无线网桥与绑定的 5GHz 接口之间配置自动故障转移，包括网桥设置、无线模式选择以及创建安全配置文件以实现无缝冗余。"
 tags:
   - 'bonding'
@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wireless/w60g/fail-over-ptp-gui-example
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "故障转移 PtP GUI 示例"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 摘要 {#summary}

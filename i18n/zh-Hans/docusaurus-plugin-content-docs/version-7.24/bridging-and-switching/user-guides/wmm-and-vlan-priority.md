@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/wmm-and-vlan-priority
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "WMM 和 VLAN 优先级"
-translated_at: "2026-12-12T14:41:38.524Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## WMM 的工作原理 {#how-wmm-works}
@@ -133,7 +133,7 @@ add action=set-priority chain=forward new-priority=from-dscp out-interface=wlan2
 ```
 
 :::info
-当数据包通过网桥转发时，可以在网桥设置中使用 `use-ip-firewall=yes`，让数据包经过 IP mangle 规则处理。
+当数据包通过网桥转发时，可以在网桥设置下配置 `use-ip-firewall=yes`，让数据包经过 IP mangle 规则。
 :::
 
 ## 根据优先级设置 DSCP {#dscp-from-priority}
@@ -173,6 +173,6 @@ add action=change-dscp chain=prerouting in-interface=wlan2 new-dscp=from-priorit
 
 ---
 
-- [Packet Flow in RouterOS](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)
-- [IP mangle](/docs/firewall-and-quality-of-service/firewall/mangle)
+- [RouterOS 中的数据包流程](../../firewall-and-quality-of-service/packet-flow-in-routeros.md)
+- [IP mangle](../../firewall-and-quality-of-service/firewall/mangle.md)
 - [Bridge firewall](/docs/user-guides#bridge-firewall)

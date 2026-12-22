@@ -6,11 +6,11 @@ tags:
   - 'firewall'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/first-time-configuration
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:30:57.057Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "首次配置"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 开始之前 {#before-you-begin}
@@ -37,7 +37,7 @@ sidebar_label: "首次配置"
 
 本指南介绍如何使用以下任一方式配置 RouterOS：
 
-- 使用 [WinBox](/docs/management-tools/winbox) 或 [WebFig](/docs/management-tools/webfig) 的图形界面
+- 使用 [WinBox](../management-tools/winbox.md) 或 [WebFig](../management-tools/webfig.md) 的图形界面
 - 命令行界面（CLI）
 
 选择哪种方式：
@@ -65,7 +65,7 @@ sidebar_label: "首次配置"
 
 ## 访问路由器 {#accessing-the-router}
 
-大多数 MikroTik 路由器出厂时带有默认配置，可立即访问。不过，部分专业设备（如 CCR 系列）可能只附带最小配置，甚至没有默认配置。此时，请先手动配置网络——参见[手动网络设置](/docs/getting-started/manual-network-setup)。
+大多数 MikroTik 路由器出厂时带有默认配置，可立即访问。不过，部分专业设备（如 CCR 系列）可能只附带最小配置，甚至没有默认配置。此时，请先手动配置网络——参见[手动网络设置](./manual-network-setup.md)。
 
 ### 步骤 1：物理连接 {#step-1-physical-connection}
 
@@ -99,7 +99,7 @@ Internet ─── [ISP] ─── [ether1] MikroTik Router [ether2-ether5] ─�
    - Linux：为二进制文件添加可执行权限并运行
    - macOS：打开 `.dmg` 并启动 WinBox
 
-无需安装。详情请参阅 [WinBox 手册](/docs/management-tools/winbox)。
+无需安装。详情请参阅 [WinBox 手册](../management-tools/winbox.md)。
 
 ### 步骤 3：通过邻居发现查找路由器 {#step-3-find-your-router-using-neighbor-discovery}
 
@@ -160,7 +160,7 @@ confirm-new-password: ****************************
 
 ## 了解默认配置 {#understanding-default-configuration}
 
-首次连接 MikroTik 路由器时，可能会看到有关[默认配置](/docs/getting-started/configuration-management/default-configurations)的提示。以下是需要了解的内容：
+首次连接 MikroTik 路由器时，可能会看到有关[默认配置](./configuration-management/default-configurations.md)的提示。以下是需要了解的内容：
 
 - **面向初学者：** 建议保留默认配置，因为它提供基本的安全性和必要功能。
 - **默认设置包括：** 基本防火墙、DHCP Server 和默认无线安全设置（如适用）。
@@ -172,7 +172,7 @@ confirm-new-password: ****************************
 删除默认配置会移除所有内置的安全规则和服务。仅建议计划手动配置路由器的高级用户执行此操作。
 :::
 
-如果设备**没有默认配置**，或将其重置为初始状态，则必须手动设置网桥、LAN IP 地址和 DHCP Server——继续操作前，请参阅**[手动网络设置](/docs/getting-started/manual-network-setup)**。
+如果设备**没有默认配置**，或将其重置为初始状态，则必须手动设置网桥、LAN IP 地址和 DHCP Server——继续操作前，请参阅**[手动网络设置](./manual-network-setup.md)**。
 
 ## 配置互联网连接（WAN） {#configuring-the-internet-connection-wan}
 
@@ -336,7 +336,7 @@ add chain=srcnat out-interface-list=WAN ipsec-policy=out,none action=masquerade
 - **现代 WiFi**（`/interface wifi`）——采用全新 WiFi 协议栈的 RouterOS v7 设备。
 - **传统无线**（`/interface wireless`）——RouterOS v6 及旧版 v7 软件包。
 
-本指南演示如何设置一个基础的安全接入点（SSID + WPA2/WPA3 密码）。有关高级主题——Wi-Fi 6/7、MLD / 多链路、多射频、CAPsMAN、中继器以及针对各设备系列的指导——请参阅[无线](/docs/wireless)章节。
+本指南演示如何设置一个基础的安全接入点（SSID + WPA2/WPA3 密码）。有关高级主题——Wi-Fi 6/7、MLD / 多链路、多射频、CAPsMAN、中继器以及针对各设备系列的指导——请参阅[无线](../wireless.md)章节。
 
 :::note
 以下示例假定：country = `Latvia`，SSID = `MikroTik-12345`，在支持的情况下启用 WPA2/WPA3，WPS 已禁用。
@@ -353,7 +353,7 @@ add name=myProfile authentication-types=wpa2-psk,wpa3-psk \
   passphrase="YOUR_STRONG_PASSWORD"
 ```
 
-配置射频：
+配置无线射频：
 
 ```ros
 /interface wifi
@@ -434,7 +434,7 @@ add interface=wifi2 bridge=bridge1
 
 路由器现已上线。在将其投入使用之前，请加固以防止未经授权的访问：设置强密码和唯一的用户名，保留默认防火墙规则，限制管理服务，并禁用不使用的功能。
 
-有关完整的加固检查清单，请参阅 **[保护路由器的安全](/docs/getting-started/securing-your-router)**，其中包括公共接口的防火墙规则、MAC 访问和 Neighbor Discovery 限制、服务端口加固以及 SSH 强加密。
+有关完整的加固检查清单，请参阅 **[保护路由器的安全](./securing-your-router.md)**，其中包括公共接口的防火墙规则、MAC 访问和 Neighbor Discovery 限制、服务端口加固以及 SSH 强加密。
 
 ## 故障排除 {#troubleshooting}
 

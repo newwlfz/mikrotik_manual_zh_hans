@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/radius"
 title: "radius"
 source: https://manual.mikrotik.com/docs/cli-reference/radius
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T15:46:33.646Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## radius 
 **类型：** 目录
 
-路由器服务用于认证和计费的 RADIUS 服务器。条目按列表顺序使用。完整指南请参阅 [RADIUS](/docs/cli-reference/radius)。
+路由器服务用于认证和计费的 RADIUS 服务器。条目按列表顺序使用。完整指南请参阅 [RADIUS](./radius.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The entry is disabled and is not used.</ArgTableRow>
@@ -34,7 +30,7 @@ Router services that use this server. Each service also has its own setting that
 <ArgTableRow arg="called-id" typ="string">The entry is used only for requests with this Called-Station-Id. For PPPoE it is the service name, for PPTP and L2TP the IP address of the server. An empty value matches every request. Default: empty.</ArgTableRow>
 <ArgTableRow arg="domain" typ="string">The entry is used only for users with this domain in the login name (`DOMAIN\name` or `name@domain`). An empty value matches every user. Default: empty.</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46v)" mandatory="1">IPv4 or IPv6 address of the RADIUS server. With an IPv6 address the router sends NAS-IPv6-Address in place of NAS-IP-Address. To reach the server in a VRF, add the VRF name: `address@vrf`.</ArgTableRow>
-<ArgTableRow arg="secret" typ="string">Shared secret of the router and the server. Not used with `protocol=radsec`. This is a [sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters) parameter.</ArgTableRow>
+<ArgTableRow arg="secret" typ="string">Shared secret of the router and the server. Not used with `protocol=radsec`. This is a [sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md) parameter.</ArgTableRow>
 <ArgTableRow arg="authentication-port" typ="num">UDP port of the server for authentication requests. Not used with `protocol=radsec`. Range: 1..65535. Default: 1812.</ArgTableRow>
 <ArgTableRow arg="accounting-port" typ="num">UDP port of the server for accounting requests. Not used with `protocol=radsec`. Range: 1..65535. Default: 1813.</ArgTableRow>
 <ArgTableRow arg="timeout" typ="time">Time to wait for an answer before the request is sent again. Default: 1100ms.</ArgTableRow>

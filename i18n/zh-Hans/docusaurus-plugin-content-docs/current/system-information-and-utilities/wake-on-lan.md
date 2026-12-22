@@ -9,6 +9,9 @@ tags:
   - 'mac'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/wake-on-lan
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 Wake on LAN（WoL）通过向已关机或休眠的计算机发送魔术数据包来将其唤醒：该数据包含 6 个 `FF` 字节，其后是计算机的 MAC 地址重复 16 次。路由器始终开机并连接至 LAN，因此即使您不在现场，或按设定的时间，也能唤醒计算机。

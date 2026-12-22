@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "虚拟专用网络"
-translated_at: "2026-12-17T10:10:18.654Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 VPN 文档涵盖 RouterOS 的隧道与 VPN 技术，包括 IPsec、L2TP、PPPoE、PPTP、SSTP、OpenVPN、WireGuard、GRE、EoIP、IPIP、6to4 和 ZeroTier。使用本节可配置安全连接或封装连接。

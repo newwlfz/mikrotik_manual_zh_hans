@@ -6,10 +6,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/netinstall/netinstall-windows
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "Windows 版 Netinstall"
-translated_at: "2026-12-13T09:10:41.076Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本指南介绍如何在 Windows 计算机上使用 Netinstall 工具，将 RouterOS 安装到 MikroTik 设备上。
@@ -55,7 +55,7 @@ translation_source: "llm"
 | **Mode Script** | 指定一个一次性自定义脚本，该脚本在安装后设备首次启动时运行。使用此脚本可在设备部署期间配置 **device‑mode**、**protected‑routerboot** 及其他设置。该 mode 脚本会在任何自定义或默认配置脚本之前执行。执行完成后，该脚本会自动从设备中移除。如果脚本修改了 device-mode，设备会在执行后立即重启。**此功能需要 RouterOS 和 Netinstall 版本 7.22 或更高版本。** |
 | **IP Address / Gateway / Baudrate** | Netinstall 会自动创建一个 Configure 脚本，其中包含用于通过 IPv4 连接或串口控制台进行设备初始配置的指定参数。此参数仅在安装到空配置时可用，也就是说，未指定其他配置选项。 |
 
->Configure 和 Mode 脚本是[常规/导入文件](/docs/getting-started/configuration-management#configuration-export-and-import)，可接受有效的 MikroTik RouterOS CLI 命令。
+>Configure 和 Mode 脚本是[常规/导入文件](../../configuration-management.md#configuration-export-and-import)，可接受有效的 MikroTik RouterOS CLI 命令。
 
 ## 准备计算机网络 {#prepare-your-computer-network}
 
@@ -120,7 +120,7 @@ Netinstall 也可以在本地网络中运行。在这种情况下，可以跳过
 1. 使用以太网线将设备直接连接到计算机（中间不要经过任何其他设备）。
 2. 将以太网线插入设备的 **Ether1** 端口或标有 **BOOT** 的端口。
    :::danger
-   某些计算机（尤其是 USB 以太网适配器）可能会产生额外的链路抖动，导致 Netinstall 无法检测到处于 Etherboot 模式的设备。如果出现这种情况，请在设备与计算机之间使用交换机，或使用一台处于网桥模式、运行 RouterOS 的路由器。如果使用处于网桥模式的路由器，请禁用网桥接口上的任何 DHCP Client，并禁用 [Detect Internet](/docs/diagnostics-monitoring-and-troubleshooting/detect-internet) 功能。
+   某些计算机（尤其是 USB 以太网适配器）可能会产生额外的链路抖动，导致 Netinstall 无法检测到处于 Etherboot 模式的设备。如果出现这种情况，请在设备与计算机之间使用交换机，或使用一台处于网桥模式、运行 RouterOS 的路由器。如果使用处于网桥模式的路由器，请禁用网桥接口上的任何 DHCP Client，并禁用 [检测互联网](../../../diagnostics-monitoring-and-troubleshooting/detect-internet.md) 功能。
 
    Netinstall 使用 BOOTP 数据包，其使用的端口号与 DHCP 数据包相同。如果使用交换机，请确保网桥端口未被其他网络设备阻塞。如果启用了 DHCP snooping，请在面向 Netinstall PC 的网桥端口上启用“trusted”。
    :::
@@ -144,7 +144,7 @@ Netinstall 也可以在本地网络中运行。在这种情况下，可以跳过
    ![](/img/a9503edb1445efa4.png)
 
    :::tip
-   使用 **Configure script** 选项时，建议在执行配置前添加[延迟](/docs/getting-started/configuration-management#startup-delay)。
+   使用 **Configure script** 选项时，建议在执行配置前添加[延迟](../../configuration-management.md#startup-delay)。
    :::
 
 5. 选择所需的 RouterOS 软件包，然后按 **Install**。
@@ -162,14 +162,14 @@ Netinstall 也可以在本地网络中运行。在这种情况下，可以跳过
 
 ## Post-Installation
 
-使用 Netinstall 后，设备会恢复为默认设置（除非指定不应用默认配置，或选择 Keep old configuration）。出于安全原因，使用默认配置时，某些设备无法通过 **Ether1** 端口访问。详情请参阅[默认配置](/docs/getting-started/configuration-management/default-configurations)。
+使用 Netinstall 后，设备会恢复为默认设置（除非指定不应用默认配置，或选择 Keep old configuration）。出于安全原因，使用默认配置时，某些设备无法通过 **Ether1** 端口访问。详情请参阅[默认配置](../../configuration-management/default-configurations.md)。
 
 ## 完成设置 {#complete-setup}
 
 设备现已就绪。请按需配置设备，然后将其重新连接到网络。
 
-[First Time Configuration](/docs/getting-started/first-time-configuration)
+[首次配置](../../first-time-configuration.md)
 
 :::tip
-需要其他安装方式？请参阅 [**Linux**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux) 或 [**Netinstall Package**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package) 的说明。
+需要其他安装方式？请参阅 [**Linux**](./netinstall-linux.md) 或 [Netinstall 安装包](./netinstall-package.md) 的说明。
 :::

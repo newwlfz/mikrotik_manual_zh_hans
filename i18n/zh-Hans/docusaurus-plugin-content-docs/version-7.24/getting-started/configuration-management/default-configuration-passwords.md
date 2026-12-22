@@ -4,10 +4,10 @@ description: "查找刚出厂或完全重置后的 MikroTik RouterOS 设备的�
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management/default-configuration-passwords
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "默认配置密码"
-translated_at: "2026-12-17T04:43:22.074Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 MikroTik 设备出厂时带有默认配置，其中包含预设密码。执行标准系统重置后，同一密码会重新应用。首次访问设备时，必须了解如何找到该密码。
@@ -19,7 +19,7 @@ MikroTik 设备出厂时带有默认配置，其中包含预设密码。执行�
 较早的 MikroTik 型号通常使用用户名 `admin`，且没有密码——登录时输入 `admin`，在提示时按 **Enter**。较新的型号在制造时为每台设备设置了唯一的默认密码。
 
 :::note[定制品牌设备]
-定制品牌或 OEM 设备的默认密码可能不同。如果找不到标准标签，仍可使用 **[Netinstall 工具](/docs/getting-started/installation-and-upgrade/netinstall)** 重置设备。
+定制品牌或 OEM 设备的默认密码可能不同。如果找不到标准标签，仍可使用 **[Netinstall 工具](../installation-and-upgrade/netinstall.md)** 重置设备。
 :::
 
 ## 在哪里找到密码 {#where-to-find-the-password}
@@ -46,7 +46,7 @@ MikroTik 设备出厂时带有默认配置，其中包含预设密码。执行�
 观看视频指南：[用于无缝配置的机密 CSV 密码文件](https://www.youtube.com/watch?v=q9F871KkGBw) ——了解如何使用 CSV 密码文件自动完成设备设置。
 :::
 
-如果无法联系经销商，或无法找回密码，仍可使用 **[Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)** **重新安装 RouterOS**，或执行**[完整配置重置](/docs/getting-started/configuration-management/routeros-configuration-reset)**来恢复访问权限。
+如果无法联系经销商，或无法找回密码，仍可使用 **[Netinstall](../installation-and-upgrade/netinstall.md)** **重新安装 RouterOS**，或执行**[完整配置重置](./routeros-configuration-reset.md)**来恢复访问权限。
 
 :::tip[使用 FlashFig 批量配置]
 

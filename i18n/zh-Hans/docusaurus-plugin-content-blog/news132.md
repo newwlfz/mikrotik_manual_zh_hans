@@ -7,9 +7,6 @@ captured_at: '2026-12-21T10:05:07.179Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 sidebar_label: "新闻简报 2026 年 4 月"
 ---
 

@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "用户指南"
-translated_at: "2026-12-12T14:41:38.524Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 这些案例研究展示了常见的 RouterOS 网桥和交换设计，包括 VLAN 交换、IGMP 和 MLD 侦听、生成树、环路保护以及交换芯片行为。可将它们用作二层部署和故障排查的实用示例。

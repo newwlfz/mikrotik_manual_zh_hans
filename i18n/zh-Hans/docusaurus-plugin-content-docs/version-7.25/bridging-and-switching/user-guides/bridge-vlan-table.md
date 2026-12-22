@@ -7,15 +7,15 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/user-guides/bridge-vlan-table
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "网桥 VLAN 表"
-translated_at: "2026-12-14T15:33:58.663Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ---
 
-可以使用网桥过滤网络中的 VLAN。为实现此目的，应使用 [网桥 VLAN 过滤](/docs/bridging-and-switching#bridge-vlan-filtering) 功能。应使用该功能替代多种已知的 VLAN 错误配置；这些错误配置很可能导致性能问题或连接问题。最常见的错误配置之一详见 [带物理接口的网桥中的 VLAN](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#vlan-in-a-bridge-with-a-physical-interface) 章节。网桥 VLAN 过滤功能最重要的部分是网桥 VLAN 表，该表指定每个端口允许通过的 VLAN。如果要构建更高级的设置，配置该表可能会变得相当复杂。对于通用设置，使用 [Trunk 和 Access 端口](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports) 示例即可配置设备。但本指南旨在详细说明网桥 VLAN 过滤，并指出其部分行为特性。
+可以使用网桥来过滤网络中的 VLAN。为此，应使用[网桥 VLAN 过滤](../../bridging-and-switching.md#bridge-vlan-filtering)功能。应使用该功能，而不是许多已知的 VLAN 错误配置，这些错误配置很可能导致性能问题或连接问题。可以在[带物理接口的网桥中的 VLAN](./layer2-misconfiguration.md#vlan-in-a-bridge-with-a-physical-interface)一节中了解一种最常见的错误配置。网桥 VLAN 过滤功能最重要的部分是网桥 VLAN 表，它指定每个端口上允许哪些 VLAN；但如果要构建更高级的设置，配置它可能会变得相当复杂。对于通用设置，应能使用 [Trunk 和 Access 端口](../../bridging-and-switching.md#vlan-example-trunk-and-access-ports)示例来配置设备；不过，本指南旨在提供深入说明，并指出使用网桥 VLAN 过滤时的一些行为特征。
 
 ## Background
 

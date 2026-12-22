@@ -7,10 +7,6 @@ tags:
   - 'qos'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/nv2
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T06:42:12.084Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Nv2 是 MikroTik 开发的专有无线协议，用于 Atheros 802.11 无线芯片。它基于 TDMA（时分多址）媒体访问技术，与普通 802.11 设备所用的 CSMA（载波侦听多路访问）技术不同。TDMA 解决了隐藏节点问题并提升媒体利用率，从而带来更好的吞吐量和时延——在 PtMP 网络中尤为明显。
@@ -203,8 +199,8 @@ Nv2 网络中的 QoS 策略由 AP 控制，客户端从 AP 沿用该策略。在
 
 在此模式下，QoS 队列根据帧优先级字段选择。请注意，帧优先级字段并不是报头中的某个字段，因此仅在数据包由给定设备处理期间有效。帧优先级字段必须由防火墙规则显式设置，或由帧转发过程根据入站优先级隐式设置，例如根据 MPLS EXP 位设置。有关帧优先级字段的更多信息，请参阅：
 
-* [EXP bit and MPLS Queuing](/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing)
-* [WMM and VLAN priority](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)
+* [EXP 位与 MPLS 队列](../../user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing.md)
+* [WMM 和 VLAN 优先级](../../bridging-and-switching/user-guides/wmm-and-vlan-priority.md)
 
 队列根据帧优先级选择，映射遵循 802.1D 建议的用户优先级到流量类别映射。映射取决于可用队列数（**Nv2-queue-count** 参数）。例如，如果队列数为 4，则映射如下（请注意此映射与 WMM 所用映射的相似之处）：
 

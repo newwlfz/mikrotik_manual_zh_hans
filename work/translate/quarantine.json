@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:12",
- "updated_at": "2026-12-21T15:37:32.065Z",
+ "updated_at": "2026-12-22T02:11:11.231Z",
  "entries": {
   "docs-7.24/wireless/abgn/capsman.md:3dac7872486c64ac": {
    "file": "docs-7.24/wireless/abgn/capsman.md",
@@ -28,6 +28,69 @@
    "first_failure_at": "2026-12-21T15:21:59.225Z",
    "last_failure_at": "2026-12-21T15:21:59.225Z",
    "reason": "echo",
+   "until": 0
+  },
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md:76a5580801d62234": {
+   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+   "block_hash": "76a5580801d62234",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T01:49:21.004Z",
+   "last_failure_at": "2026-12-22T01:49:21.004Z",
+   "reason": "model-kept-english-after-retry",
+   "until": 0
+  },
+  "docs-7.24/cli-reference/routing/gmp.md:eb91ede766715d02": {
+   "file": "docs-7.24/cli-reference/routing/gmp.md",
+   "block_hash": "eb91ede766715d02",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T01:50:24.136Z",
+   "last_failure_at": "2026-12-22T01:50:24.136Z",
+   "reason": "length_ratio",
+   "until": 0
+  },
+  "docs-7.24/cli-reference/task/add.md:6a4b28cbb9dc3a58": {
+   "file": "docs-7.24/cli-reference/task/add.md",
+   "block_hash": "6a4b28cbb9dc3a58",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T01:52:14.372Z",
+   "last_failure_at": "2026-12-22T01:52:14.372Z",
+   "reason": "length_ratio",
+   "until": 0
+  },
+  "docs-7.24/cli-reference/routing/igmp-proxy/interface.md:fd3ae86b821cb0a0": {
+   "file": "docs-7.24/cli-reference/routing/igmp-proxy/interface.md",
+   "block_hash": "fd3ae86b821cb0a0",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T01:52:33.149Z",
+   "last_failure_at": "2026-12-22T01:52:33.149Z",
+   "reason": "length_ratio",
+   "until": 0
+  },
+  "docs-7.24/cli-reference/app/settings.md:f28d31bfc5f62d91": {
+   "file": "docs-7.24/cli-reference/app/settings.md",
+   "block_hash": "f28d31bfc5f62d91",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T01:52:53.454Z",
+   "last_failure_at": "2026-12-22T01:52:53.454Z",
+   "reason": "length_ratio",
+   "until": 0
+  },
+  "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md:76a5580801d62234": {
+   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
+   "block_hash": "76a5580801d62234",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T02:09:15.505Z",
+   "last_failure_at": "2026-12-22T02:09:15.505Z",
+   "reason": "model-kept-english-after-retry",
+   "until": 0
+  },
+  "docs-7.25/cli-reference/tool/graphing/interface.md:824b5a3af0d99f9f": {
+   "file": "docs-7.25/cli-reference/tool/graphing/interface.md",
+   "block_hash": "824b5a3af0d99f9f",
+   "failures": 1,
+   "first_failure_at": "2026-12-22T02:11:11.210Z",
+   "last_failure_at": "2026-12-22T02:11:11.210Z",
+   "reason": "page-mdx-invalid",
    "until": 0
   }
  }

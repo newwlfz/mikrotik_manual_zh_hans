@@ -8,10 +8,6 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "网桥与交换案例研究"
 ---
 

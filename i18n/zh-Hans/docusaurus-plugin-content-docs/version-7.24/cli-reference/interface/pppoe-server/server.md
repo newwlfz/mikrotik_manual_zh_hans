@@ -2,9 +2,9 @@
 title: "server"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/pppoe-server/server
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T18:34:49.558Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -30,7 +30,7 @@ translation_source: "llm"
 <ArgTableRow arg="max-sessions" typ="num"></ArgTableRow>
 <ArgTableRow arg="pado-delay" typ="num"></ArgTableRow>
 <ArgTableRow arg="default-profile" typ="enum"></ArgTableRow>
-<ArgTableRow arg="accept-empty-service" typ="bool">Accept PADI with empty service name if no matching pppoe service is available</ArgTableRow>
+<ArgTableRow arg="accept-empty-service" typ="bool">如果没有匹配的 pppoe 服务可用，则接受服务名称为空的 PADI</ArgTableRow>
 <ArgTableRow arg="pppoe-over-vlan-range" typ="multi { vlan-range: range [1 .. 4094]
  }"></ArgTableRow>
 <ArgTableRow arg="accept-untagged" typ="bool"></ArgTableRow>

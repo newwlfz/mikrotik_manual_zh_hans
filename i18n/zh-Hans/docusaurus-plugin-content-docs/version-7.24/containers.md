@@ -6,11 +6,11 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.24/containers
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T06:13:20.119Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "Container"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本节介绍 RouterOS 的 Container 支持，涵盖 Container 配置、虚拟以太网接口、存储和应用示例。可通过本节在 RouterOS 设备上运行受支持的容器化服务。
@@ -118,7 +118,7 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
 | **memory-high** | RAM 使用上限，单位为字节；1 表示不限制 |
 | **memory-max** | 每个 Container 的最大 RAM 使用上限，单位为字节。如果 memory-max 的值小于 Container 的 memory-current，则 Container 进程会被终止 |
 | **username** | 指定用于认证的用户名（从 ROS 7.8 开始） |
-| **password** *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 指定用于认证的密码（从 ROS 7.8 开始） |
+| **password** *[敏感](./getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 指定用于认证的密码（从 ROS 7.8 开始） |
 
 ### 只读属性 {#read-only-properties}
 
@@ -133,20 +133,20 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
 
 #### 前提条件 {#prerequisites}
 
-   1. 运行 RouterOS v7.4beta 或更高版本的 RouterOS 设备，且**已安装 Container 软件包**：[如何安装软件包](/docs/getting-started/installation-and-upgrade/packages)
+   1. 运行 RouterOS v7.4beta 或更高版本的 RouterOS 设备，且**已安装 Container 软件包**：[如何安装软件包](./getting-started/installation-and-upgrade/packages.md)
    2. 对设备具有物理访问权限，以启用 Container 模式——下文将说明
-   3. 已连接用于存储的 HDD、SSD 或 USB 驱动器，并使用 RouterOS 支持的文件系统格式化：[如何格式化/管理磁盘](/docs/hardware/disks)
+   3. 已连接用于存储的 HDD、SSD 或 USB 驱动器，并使用 RouterOS 支持的文件系统格式化：[如何格式化/管理磁盘](./hardware/disks.md)
 
 #### 运行 Pi-hole 的步骤 {#steps-to-run-pi-hole}
 
-1. 启用 Container 模式，并按照该命令给出的说明操作（详情请参阅 [Device-mode](/docs/system-information-and-utilities/device-mode)。你需要按下[复位按钮](/docs/getting-started/configuration-management/routeros-configuration-reset)，或执行冷重启（如果在 x86 上使用 Container），以确认 device-mode）：  
+1. 启用 Container 模式，并按照该命令给出的说明操作（详情请参阅 [Device-mode](./system-information-and-utilities/device-mode.md)。你需要按下[复位按钮](./getting-started/configuration-management/routeros-configuration-reset.md)，或执行冷重启（如果在 x86 上使用 Container），以确认 device-mode）：  
 
    ```routeros
    /system/device-mode/update container=yes 
    ```
 
    :::danger
-   [Device-mode](/docs/system-information-and-utilities/device-mode) 默认会限制 Container 的使用；在授予 Container 模式访问权限之前，请确保设备已具备充分的安全防护。
+   [Device-mode](./system-information-and-utilities/device-mode.md) 默认会限制 Container 的使用；在授予 Container 模式访问权限之前，请确保设备已具备充分的安全防护。
    :::
 2. 创建一个新的 veth 接口，并分配一个 IP 地址，确保该地址所在的地址段在你的网络中唯一：  
 
@@ -157,9 +157,9 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
    :::info
    以下配置等同于 Docker 等其他 Container 引擎中的“bridge”网络模式。也可以创建“host”等效配置。
 
-   **重要：** 一个 veth 接口可供多个 Container 使用。你可以创建多个 veth 接口，为不同的 Container 创建[隔离](/docs/containers#isolated-containers)网络。
+   **重要：** 一个 veth 接口可供多个 Container 使用。你可以创建多个 veth 接口，为不同的 Container 创建[隔离](./containers.md#isolated-containers)网络。
    :::
-3. 创建将用于 Container 的新[网桥](/docs/bridging-and-switching)，并分配与 veth 接口网关相同的 IP 地址：  
+3. 创建将用于 Container 的新[网桥](./bridging-and-switching.md)，并分配与 veth 接口网关相同的 IP 地址：  
 
    ```routeros
    /interface/bridge/add name=containers
@@ -215,7 +215,7 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
    :::tip
    如果希望在 `/log/print` 中查看 Container 输出，则在创建 Container 时添加 `logging=yes`，root-dir 应指向外部驱动器。不建议将内部存储用于 Container。
 
-   **重要：** 获取 Container 镜像的方式有多种，如需其他添加 Container 镜像的方式，请参阅[添加 Container 镜像](/docs/containers#adding-a-container-image)小节。
+   **重要：** 获取 Container 镜像的方式有多种，如需其他添加 Container 镜像的方式，请参阅[添加 Container 镜像](./containers.md#adding-a-container-image)小节。
 
    **重要：** 添加 Container 会开始下载或解压它；添加后 Container 本身不会启动，首次下载/解压完成后需要手动启动。
    :::
@@ -518,7 +518,7 @@ Linux 系统上的镜像和对象可以被 `pruned`。
 
 ### Container 的 IPv4 和 IPv6 {#ipv4-and-ipv6-for-container}
 
-在此网络设置中，Container 将能够通过 IPv4 和 IPv6 进行通信。该解决方案基于 [带 NAT 的网桥](/docs/containers#bridge-with-nat) 网络设置。
+在此网络设置中，Container 将能够通过 IPv4 和 IPv6 进行通信。该解决方案基于 [带 NAT 的网桥](./containers.md#bridge-with-nat) 网络设置。
 
 - 网络配置。  
 
@@ -567,9 +567,9 @@ Linux 系统上的镜像和对象可以被 `pruned`。
 
 本示例将搭建一个 HomeAssistant Container，并为其配置一个简单的健康检查。
 
-有关搭建 HomeAssistant Container 的指南，请参阅 [HomeAssistant 设置指南](/docs/containers/user-guides/container-homeassistant)
+有关搭建 HomeAssistant Container 的指南，请参阅 [HomeAssistant 设置指南](./containers/user-guides/container-homeassistant.md)
 
-要设置 E-mail 工具，请参阅我们的 [E-mail 文档页面](/docs/system-information-and-utilities/e-mail)
+要设置 E-mail 工具，请参阅我们的 [E-mail 文档页面](./system-information-and-utilities/e-mail.md)
 
 1. 检查 Container 名称
 

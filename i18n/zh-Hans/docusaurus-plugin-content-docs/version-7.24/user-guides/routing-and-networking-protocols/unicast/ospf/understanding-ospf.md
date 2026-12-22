@@ -6,11 +6,11 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:22:59.878Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "了解 OSPF"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 OSPF 是一种内部网关协议（IGP），旨在同一自治系统（AS）内的路由器之间分发路由信息。
@@ -39,15 +39,15 @@ OSPF 是一种内部网关协议（IGP），旨在同一自治系统（AS）内�
 - **LSA**：链路状态通告（Link State Advertisement），一种携带链路状态和路由信息、在 OSPF 邻居之间共享的数据包。
 - **DR**：指定路由器（Designated Router），为尽量减少所建立的邻接关系数量而选出的路由器。OSPF 在广播网络中使用该选项。
 - **BDR**：备份指定路由器（Backup Designated Router），DR 的热备份。BDR 接收来自相邻路由器的全部路由更新，但不泛洪 LSA 更新。
-- **[Area](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links)**：用于构建分层网络的逻辑分组。
+- **[Area](./areas-and-virtual-links.md)**：用于构建分层网络的逻辑分组。
 - **ABR**：区域边界路由器（Area Border Router），连接多个区域的路由器。ABR 负责所连区域之间的汇总和更新抑制。
 - **ASBR**：自治系统边界路由器（Autonomous System Boundary Router），连接到外部网络（位于不同 AS）的路由器。当在该路由器上将其他协议的路由导入 OSPF 时，该路由器即成为 ASBR。
 - **NBMA**：非广播多路访问网络（Non-broadcast multi-access networks）。这类网络允许多路访问，但不具备广播能力。在这类网络上必须手动配置 OSPF 邻居。
 - **Broadcast**：具备广播能力的网络，例如以太网。
 - **Point-to-point**：无需 DR 和 BDR 的网络类型。
-- **Router-ID**：用于标识 OSPF 路由器的 IP 地址。如果未手动配置 OSPF 的 [`router-id`](/docs/cli-reference/routing/ospf/instance#router-id)，路由器将使用其已分配 IP 地址之一作为 Router-ID。
+- **Router-ID**：用于标识 OSPF 路由器的 IP 地址。如果未手动配置 OSPF 的 [`router-id`](../../../../cli-reference/routing/ospf/instance.md#router-id)，路由器将使用其已分配 IP 地址之一作为 Router-ID。
 - **Link State**：两台路由器之间链路的状态，用于确定路由器接口与其相邻路由器之间的关系。
-- **Cost**：链路状态协议为每条链路分配的值。[`cost`](/docs/cli-reference/routing/ospf/interface-template#cost) 值取决于介质的速率。每个路由器接口在出方向都有一个关联的 cost，称为接口输出 cost。
+- **Cost**：链路状态协议为每条链路分配的值。[`cost`](../../../../cli-reference/routing/ospf/interface-template.md#cost) 值取决于介质的速率。每个路由器接口在出方向都有一个关联的 cost，称为接口输出 cost。
 - **Autonomous System**：使用同一路由协议交换路由信息的一组路由器。
 
 ## 支持的标准 {#supported-standards}

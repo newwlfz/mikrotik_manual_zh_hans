@@ -2,17 +2,13 @@
 title: "hw-info"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/wireless/info/hw-info
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T19:36:49.669Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 -----------
 
-## interface/wireless/info/hw-info 
+## interface/wireless/info/hw-info
 **软件包：** wireless-rep
-**类型：** Command
+**类型：** 命令
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="iface_enum"></ArgTableRow>

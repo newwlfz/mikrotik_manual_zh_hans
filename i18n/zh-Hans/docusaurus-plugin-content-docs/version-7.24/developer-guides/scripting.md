@@ -6,18 +6,18 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/scripting
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-20T18:06:36.569Z"
+sidebar_label: "脚本"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "脚本"
+translation_source: "memory"
 ---
 
 RouterOS 包含强大的脚本语言，可用于自动化维护任务。创建用户自定义脚本，并将其绑定到事件。
 
 脚本可存放在脚本存储库中，也可直接在 CLI 中编写。常见触发器包括 System Scheduler、Traffic Monitoring Tool 和 Netwatch Tool 事件。
 
-如果已熟悉 RouterOS 中的脚本编写，可参阅[提示与技巧](/docs/developer-guides/scripting/scripting-tips-and-tricks)。
+如果已熟悉 RouterOS 中的脚本编写，可参阅[提示与技巧](./scripting/scripting-tips-and-tricks.md)。
 
 ## 行结构 {#line-structure}
 
@@ -551,7 +551,7 @@ add name=myLeaseScript policy=\
 | **grep**        | `:grep script=[str] pattern=[expression] after=[num] before=[num] filename=[str]` | 在终端中执行所给的 `script`，并打印与给定 `pattern` 匹配的行。参数 `after` 和 `before` 设置额外打印匹配行之前和之后的行数。结果可以通过 `filename` 参数直接保存到文件中。 | `:grep script="/interface print" pattern="ether" after=1 before=1 filename=results.txt` |
 | **jobname**     | :jobname   | 返回当前脚本名称。 | **将脚本执行限制为单个实例**  ` :if ([/system script job print count-only as-value where script=[:jobname] ] > 1) do={  :error "script instance already running"  }`|
 | **len**         | `:len <expression>` | 返回字符串长度或数组元素数量。 | `:put [:len "length=8"];` |
-| **log**         | `:log <topic> <message>` | 将消息写入 [系统日志](/docs/diagnostics-monitoring-and-troubleshooting/log)。可用主题为 `debug`、`error`、`info` 和 `warning`。 | `:log info "Hello from script";` |
+| **log**         | `:log <topic> <message>` | 将消息写入 [系统日志](../diagnostics-monitoring-and-troubleshooting/log.md)。可用主题为 `debug`、`error`、`info` 和 `warning`。 | `:log info "Hello from script";` |
 | **onerror** | `:onerror <var_name> in={<command>} do={<expression>}` | 捕获错误并获取错误详情。当 <strong><code>in=&#123;...&#125;</code></strong> 块出现错误时，会执行 <strong><code>do=&#123;...&#125;</code></strong> 块，并将错误详情写入 <code>&lt;var_name&gt;</code> 变量。 <br/> 参数顺序很重要。<code>error</code> 参数必须在 <code>do</code> 块之前设置，否则 <code>do</code> 块将看不到该局部变量。 <br/><code>:onerror</code> 会返回 <code>false</code>（如果没有错误）或 <code>true</code>（如果有错误），除非另有指定（例如通过 <code>:return</code> 或 <code>:error</code> 命令），因此可用于 <strong><code>:if</code></strong> 条件语句脚本中。 | `:onerror errorName in={ :error "failure" } do={ :put "Critical $errorName" }` |
 | **parse**       | `:parse <expression>` | 解析字符串并返回解析后的控制台命令。可作为函数使用。 | `:global myFunc [:parse ":put hello!"]; $myFunc;` |
 | **pick** | `:pick <var> <start> [<end>]` | 返回元素或子字符串的范围。如果未指定结束索引，则仅从数组返回一个元素。 <br/><ul><li><code>var</code> - 要从中提取元素的值。</li><li><code>start</code> - 开始提取的起始元素（第一个元素索引为 0）。</li><li><code>end</code> - 结束索引（不包含该索引处的元素）。</li></ul> | <code>[admin@MikroTik] &gt; :put [:pick "abcde" 1 3]</code><br/><code>bc</code> |
@@ -898,5 +898,5 @@ add interval=10s name=run-script-scheduler-perms on-event="/system script run ad
 
 ## 另请参阅 {#see-also}
 
-- [Scripting Examples](/docs/developer-guides/scripting/scripting-examples)
-- [Scripting Tips and Tricks](/docs/developer-guides/scripting/scripting-tips-and-tricks)
+- [脚本示例](./scripting/scripting-examples.md)
+- [脚本编写技巧与提示](./scripting/scripting-tips-and-tricks.md)

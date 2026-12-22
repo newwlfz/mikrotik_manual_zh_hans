@@ -7,10 +7,6 @@ tags:
   - 'adlist'
 source: https://manual.mikrotik.com/docs/7.24/network-management/dns
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T07:12:59.075Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ## 简介 {#introduction}
@@ -170,7 +166,7 @@ RouterOS 支持 DNS over HTTPS（DoH）。DoH 使用 HTTPS 协议发送和接收
 ```
 
 :::info
-可使用[内置证书颁发机构存储](/docs/authentication-authorization-accounting/certificates#built-in-trust-store-authorities)验证 DoH 服务器证书，无需手动导入相关的根证书。
+可使用[内置证书颁发机构存储](../authentication-authorization-accounting/certificates.md#built-in-trust-store-authorities)验证 DoH 服务器证书，无需手动导入相关的根证书。
 :::
 
 :::info

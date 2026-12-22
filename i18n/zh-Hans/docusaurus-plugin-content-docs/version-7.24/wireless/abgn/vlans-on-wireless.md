@@ -7,11 +7,11 @@ tags:
   - 'wireless'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/vlans-on-wireless
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T05:44:35.541Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "无线网络上的 VLAN"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 摘要 {#summary}
@@ -22,7 +22,7 @@ VLAN 可将设备隔离到不同的 Layer2 网段中，同时仍使用相同的 
 
 ![](/img/24db0ec92d966c8b.webp)
 
-[网桥 VLAN 过滤](/docs/bridging-and-switching#bridge-vlan-filtering) 在网桥内提供 VLAN 感知的二层转发和 VLAN 标签修改。
+[网桥 VLAN 过滤](../../bridging-and-switching.md#bridge-vlan-filtering) 在网桥内提供 VLAN 感知的二层转发和 VLAN 标签修改。
 
 ### R1
 
@@ -73,7 +73,7 @@ add bridge=bridge1 tagged=ether2,wlan2 vlan-ids=222
 ```
 
 :::warning
-部分设备内置交换芯片，可在以太网端口之间以线速转发数据包。网桥 VLAN 过滤会禁用某些设备的[硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)，从而导致数据包无法被交换。这不影响无线接口，因为无论是否启用过滤，经过无线接口的流量都无法卸载到交换芯片。
+部分设备内置交换芯片，可在以太网端口之间以线速转发数据包。网桥 VLAN 过滤会禁用某些设备的[硬件卸载](../../bridging-and-switching.md#bridge-hardware-offloading)，从而导致数据包无法被交换。这不影响无线接口，因为无论是否启用过滤，经过无线接口的流量都无法卸载到交换芯片。
 :::
 
 :::tip

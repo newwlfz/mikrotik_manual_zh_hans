@@ -3,9 +3,6 @@ title: "CCR1036-12G-4S-series"
 slug: /ccr1036-12g-4s-series
 source: https://manual.mikrotik.com/hardware/ccr1036-12g-4s-series
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/ccr1036-12g-4s-series-45294314584f5b1c636144d26416bd5c.pdf" target="_blank" rel="noopener">PDF 文件</a>。

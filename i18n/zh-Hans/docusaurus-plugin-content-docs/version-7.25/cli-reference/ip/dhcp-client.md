@@ -2,10 +2,6 @@
 title: "dhcp-client"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dhcp-client
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T12:36:08.961Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ip/dhcp-client
 **类型：** 目录
 
-DHCP Client 从 DHCP Server 获取接口的 IPv4 地址和网络设置。概述和配置示例请参阅 [DHCP Client](/docs/network-management/dhcp/client)。DHCP 的工作原理请参阅 [DHCP](/docs/network-management/dhcp)。
+DHCP Client 从 DHCP Server 获取接口的 IPv4 地址和网络设置。概述和配置示例请参阅 [DHCP Client](../../network-management/dhcp/client.md)。DHCP 的工作原理请参阅 [DHCP](../../network-management/dhcp.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The DHCP client is disabled.</ArgTableRow>
@@ -41,7 +37,7 @@ Which routes received from the DHCP server to add to the routing table.
  }
  }
  }">Routing tables to add the routes to, as `table` or `table:distance` entries. A distance given here overrides `default-route-distance` for that table. `default` is the main routing table, or the VRF routing table when the client interface belongs to a VRF. Default: default.</ArgTableRow>
-<ArgTableRow arg="check-gateway" typ="enum (none | arp | ping | bfd)">Gateway check set on the routes the client adds (`none`, `arp`, `ping` or `bfd`), so a route is only used while its gateway responds. See [gateway reachability](/docs/user-guides/routing-and-networking-protocols/routing-decision). Default: none.</ArgTableRow>
+<ArgTableRow arg="check-gateway" typ="enum (none | arp | ping | bfd)">Gateway check set on the routes the client adds (`none`, `arp`, `ping` or `bfd`), so a route is only used while its gateway responds. See [gateway reachability](../../user-guides/routing-and-networking-protocols/routing-decision.md). Default: none.</ArgTableRow>
 <ArgTableRow arg="use-peer-dns" typ="bool">Whether to use the DNS servers received from the DHCP server. They are added to the dynamic servers of the DNS resolver (`/ip/dns`). Default: yes.</ArgTableRow>
 <ArgTableRow arg="use-peer-ntp" typ="bool">Whether to use the NTP servers received from the DHCP server. They are added as dynamic entries to the NTP client servers (`/system/ntp/client/servers`). Default: yes.</ArgTableRow>
 <ArgTableRow arg="allow-reconfigure" typ="bool">Whether to accept Reconfigure (FORCERENEW) messages from the DHCP server. When enabled, the client asks for a reconfigure key when it binds, and the server sends the key in its reply. The key authenticates the server's Reconfigure messages (RFC 6704, HMAC-MD5). On a Reconfigure message, the client renews its lease immediately. The server can only send Reconfigure messages to clients that bound with this setting enabled. Default: no.</ArgTableRow>

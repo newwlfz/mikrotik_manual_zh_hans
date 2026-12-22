@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "Hotspot 自定义"
-translated_at: "2026-12-13T15:30:57.057Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 #### 简介 {#introduction}
@@ -310,7 +310,7 @@ HTTP\_HEADER\_VALUE 和 HTTP\_STATUS\_MESSAGE 中的所有变量和条件表达�
 
 ```
 
-修改为以下行：
+改为以下行：
 
 ```
 <input type="hidden" name="password" value="hspass">
@@ -330,7 +330,7 @@ https://www.example.com/register.html?mac=$(mac)
 
 ```
 
-（应将链接改为指向您自己的服务器）
+（应将链接更正为指向你自己的服务器）
 
 - 要在用户登录后显示横幅，请在 alogin.html 中相应位置之后添加。
 

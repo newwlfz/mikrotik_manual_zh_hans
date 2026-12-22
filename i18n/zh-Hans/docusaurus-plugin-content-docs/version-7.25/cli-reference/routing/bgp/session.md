@@ -2,10 +2,6 @@
 title: "session"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/bgp/session
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T19:22:38.834Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -42,8 +38,8 @@ translation_source: "tm"
 <ArgTableRow arg="remote.gr-afi" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6)"></ArgTableRow>
 <ArgTableRow arg="remote.gr-afi-fwp" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6)"></ArgTableRow>
 <ArgTableRow arg="remote.eor" typ="ubit (ip, ipv6, l2vpn, l2vpn-cisco, vpnv4, vpnv6, evpn)">List of address families that received end-of-rib from remote peer.</ArgTableRow>
-<ArgTableRow arg="remote.role" typ="enum (provider | route-server | route-server-client | customer | peer)">Role received from the remote peer. See [Route Leak Prevention](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention).</ArgTableRow>
-<ArgTableRow arg="local.role" typ="enum (ibgp | ibgp-rr | ebgp | ebgp-provider | ebgp-rs | ebgp-rs-client | ebgp-customer | ebgp-peer)">Locally configured role. See [Route Leak Prevention](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention).</ArgTableRow>
+<ArgTableRow arg="remote.role" typ="enum (provider | route-server | route-server-client | customer | peer)">Role received from the remote peer. See [路由泄漏防范](../../../user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md).</ArgTableRow>
+<ArgTableRow arg="local.role" typ="enum (ibgp | ibgp-rr | ebgp | ebgp-provider | ebgp-rs | ebgp-rs-client | ebgp-customer | ebgp-peer)">Locally configured role. See [路由泄漏防范](../../../user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md).</ArgTableRow>
 <ArgTableRow arg="local.address" typ="address (flags=46iv:)"></ArgTableRow>
 <ArgTableRow arg="local.port" typ="num"></ArgTableRow>
 <ArgTableRow arg="local.as" typ="super { as: as

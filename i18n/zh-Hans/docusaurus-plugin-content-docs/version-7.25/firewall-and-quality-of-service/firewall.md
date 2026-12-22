@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/firewall
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "防火墙"
-translated_at: "2026-12-16T04:34:40.398Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ![Firewall fundamentals](/img/f4625aee0e2b1d17.webp)
@@ -61,7 +61,7 @@ add chain=mychain protocol=tcp dst-port=23 action=accept
 add action=jump chain=input src-address=1.1.1.2/32 jump-target="mychain"
 ```
 
-处理链时，按从上到下的顺序依次处理链中列出的规则。如果数据包符合规则的条件，则对该数据包执行指定的操作，且不再处理该链中的后续规则（**passthrough** 操作和某些 [Mangle](/docs/firewall-and-quality-of-service/firewall/mangle) 操作除外）。
+处理链时，按从上到下的顺序依次处理链中列出的规则。如果数据包符合规则的条件，则对该数据包执行指定的操作，且不再处理该链中的后续规则（**passthrough** 操作和某些 [Mangle](./firewall/mangle.md) 操作除外）。
 
 如果数据包未匹配该链中的任何规则，则接受该数据包。
 
@@ -86,4 +86,4 @@ add action=jump chain=input src-address=1.1.1.2/32 jump-target="mychain"
   - input（输入）
   - output（输出）
 
-RouterOS 中更详细的数据包处理过程详见 [RouterOS 数据包流程](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) 图。
+RouterOS 中更详细的数据包处理过程请参见 [RouterOS 中的数据包流](./packet-flow-in-routeros.md) 示意图。

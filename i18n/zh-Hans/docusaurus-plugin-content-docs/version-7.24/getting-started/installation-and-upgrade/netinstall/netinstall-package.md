@@ -1,15 +1,15 @@
 ---
-title: "Netinstall 安装包"
+title: "Netinstall 软件包"
 description: "本页介绍 RouterOS Netinstall 软件包：该软件包支持从运行 RouterOS 7.24beta1 或更高版本的另一个路由器，远程在 MikroTik 设备上重新安装 RouterOS；内容涵盖前提条件、`/tool/netinstall` 菜单和参数、缓存，以及 Preboot Etherboot 恢复用例。"
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/netinstall/netinstall-package
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "Netinstall 安装包"
-translated_at: "2026-12-13T09:10:41.076Z"
+sidebar_label: "Netinstall 软件包"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 **Netinstall 软件包**是一个额外的软件包，适用于所有运行 RouterOS 7.24beta1 及更高版本的设备，并且适用于除 SMIPS 以外的所有架构。
@@ -62,7 +62,7 @@ translation_source: "llm"
 | 参数 | 说明 |
 | :-- | :-- |
 | **allow-etherboot**（yes / no；默认：**yes**） | 允许在所选接口上接收 BOOTP 请求。若设置为 no，将忽略该设备。 |
-| **allow-flashfig**（yes / no；默认：**yes**） | 启用 [FlashFig](/docs/management-tools/flashfig) 功能。 |
+| **allow-flashfig**（yes / no；默认：**yes**） | 启用 [FlashFig](../../../management-tools/flashfig.md) 功能。 |
 | **apply-default-configuration**（yes / no；默认：**no**） | 若启用，设备将在安装并重启后应用默认配置脚本。请参阅 `/system/default-configuration/script/print`。 |
 | **auto-reboot**（none / reboot / shutdown；默认：**reboot**） | 定义设备成功完成安装后执行的操作。 |
 | **etherboot-image** | 用于选择先前缓存的待安装软件包。 |
@@ -114,7 +114,7 @@ translation_source: "llm"
 
 ## 使用场景 {#use-cases}
 
-当某台已安装 Netinstall 软件包的 MikroTik 路由器专用于远程恢复时，**Netinstall 软件包**可用于 [Preboot Etherboot](/docs/hardware/routerboard#preboot-etherboot) 场景。设置 Netinstall 服务器的 `preboot-etherboot-server=ip_address`，并在目标设备出现任何问题时远程重新安装 RouterOS。
+当某台已安装 Netinstall 软件包的 MikroTik 路由器专用于远程恢复时，**Netinstall 软件包**可用于 [Preboot Etherboot](../../../hardware/routerboard.md#preboot-etherboot) 场景。设置 Netinstall 服务器的 `preboot-etherboot-server=ip_address`，并在目标设备出现任何问题时远程重新安装 RouterOS。
 
 :::danger
 切记禁用或严格过滤已创建的规则，以免在每次重启时意外重新安装系统。
@@ -150,5 +150,5 @@ Columns: MAC-ADDRESS, INTERFACE, STATE, LAST-STATE-UPDATE, EXTRA-PACKAGES, VERSI
 ```
 
 :::tip
-需要其他安装方式？请参阅 [**Windows**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows) 或 [**Linux**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux) 的安装说明。
+需要其他安装方式？请参阅 [**Windows**](./netinstall-windows.md) 或 [**Linux**](./netinstall-linux.md) 的安装说明。
 :::

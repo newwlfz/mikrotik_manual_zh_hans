@@ -8,6 +8,9 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/macvlan
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 MACVLAN 接口在现有接口之上添加一个带有自身 MAC 地址的虚拟接口。它与父接口共享二层网段，且其帧不带标签。可用它让一个端口表现为多个主机：为每个 MAC 分配一个地址的 ISP、同一条链路上的两个 DHCP Client 会话，或各自具有独立 MAC 地址的多个 PPPoE 客户端会话。若要在同一端口上承载多个 VLAN，请使用 [VLAN](./vlan.md)；若要在二层连接网段，请使用[网桥](../bridging-and-switching.md)。

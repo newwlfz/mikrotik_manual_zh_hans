@@ -2,10 +2,6 @@
 title: "ssh-exec"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/system/ssh-exec
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T22:13:56.282Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## system/ssh-exec
 **类型：** 命令
 
-[`ssh-exec`](/docs/management-tools/ssh#run-remote-commands-from-scripts) 命令是一种非交互式 SSH 命令，可通过脚本和调度器在远程设备上执行命令。
+[`ssh-exec`](../../management-tools/ssh.md#run-remote-commands-from-scripts) 命令是一种非交互式 SSH 命令，可通过脚本和调度器在远程设备上执行命令。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="alt { ip: ipAddr

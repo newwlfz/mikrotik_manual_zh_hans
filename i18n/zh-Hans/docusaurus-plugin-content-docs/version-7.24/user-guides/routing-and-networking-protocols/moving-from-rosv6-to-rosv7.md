@@ -8,17 +8,17 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T00:15:52.874Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "从 ROSv6 迁移到 ROSv7"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 默认情况下，所有路由都会像以前一样添加到“main”路由表。从配置角度来看，最大的区别在于路由表上限提高、路由表监控方式不同，以及路由如何添加到特定路由表（请参阅下一个示例）。
 V7 引入了新的菜单 `/routing/route`，该菜单会显示所有地址族路由以及所有已过滤路由，并列出所有可能的路由属性。`/ip/route` 和 `/ipv6/route` 菜单用于添加静态路由，为简单起见，仅显示基本路由属性。
 
-有关路由的更深入信息，请参阅这篇文章（[IP 路由](/docs/getting-started/networking-fundamentals)）。
+有关路由的更深入信息，请参阅这篇文章（[IP 路由](../../getting-started/networking-fundamentals.md)）。
 
 另一项新变化是，最常见的路由打印请求由路由进程处理，与 v6 相比，这显著提升了速度。
 
@@ -386,7 +386,7 @@ add chain=bgp_in rule="set bgp-ext-communities rt:327824:20 "
 
 RouterOS 实现了 RTR 客户端。连接到服务器，该服务器将发送路由有效性信息。随后，该信息可用于在路由过滤器中使用“rpki-validate”针对组验证路由，还可进一步在过滤器中使用“match-rpki”匹配确切状态。
 
-更多信息请参阅 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) 文档。
+更多信息请参阅 [RPKI](./unicast/rpki.md) 文档。
 
 ## RIP 配置 {#rip-configuration}
 

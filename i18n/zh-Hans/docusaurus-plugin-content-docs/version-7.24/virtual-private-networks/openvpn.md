@@ -6,10 +6,6 @@ tags:
   - 'tls'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/openvpn
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-15T16:54:16.866Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 OpenVPN 是一种基于 SSL/TLS 安全模型的 VPN 协议，广泛用于在不可信网络中提供安全的远程访问和站点到站点连接。它同时支持二层和三层隧道模式，可根据部署需求传输以太网帧或路由 IP 流量。
@@ -46,7 +42,7 @@ OpenVPN 用户名限制为 27 个字符，密码限制为 233 个字符。从版
 | **max-mtu** (*integer*; Default: **1500**) | 最大传输单元。OVPN 接口在不进行数据包分片的情况下能够发送的最大数据包大小。 |
 | **mode** (*ip* \| *ethernet*; Default: **ip**) | 三层或二层隧道模式（也可称为 tun、tap）。 |
 | **name** (*string*; Default: ) | 接口的描述性名称。 |
-| **password** (*string*; Default: **""**) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于认证的密码。密码长度不应超过 1000 个字符。 |
+| **password** (*string*; Default: **""**) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于认证的密码。密码长度不应超过 1000 个字符。 |
 | **port** (*integer*; Default: **1194**) | 要连接的端口。 |
 | **profile** (*name*; Default: **default**) | 指定建立隧道时使用哪个 PPP 配置文件。 |
 | **protocol** (*tcp*\| *udp*; Default: **tcp**) | 指示与远端端点建立连接时使用的协议。 |
@@ -167,7 +163,7 @@ xport_rw-client.crt  client-cert-key=cert_export_rw-client.key server-address=1.
 
 ### 创建证书 {#creating-certificates}
 
-所有证书均可使用证书管理器在 RouterOS 服务器上创建。[参见示例 >>](/docs/authentication-authorization-accounting/certificates)
+所有证书均可使用证书管理器在 RouterOS 服务器上创建。[参见示例 >>](../authentication-authorization-accounting/certificates.md)
 
 最简单的设置只需要 OVPN 服务器证书。
 

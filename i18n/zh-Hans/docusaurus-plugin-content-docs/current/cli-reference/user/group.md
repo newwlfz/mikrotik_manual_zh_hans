@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/user/group"
 sidebar_position: 4
 title: "group"
 source: https://manual.mikrotik.com/docs/cli-reference/user/group
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:52:23.961Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## user/group
 **类型：** 目录
 
-用户组定义授予成员的权限（策略）。内置用户组 `read`、`write` 和 `full` 不可删除。完整指南请参阅 [用户](/docs/authentication-authorization-accounting)。
+用户组定义授予成员的权限（策略）。内置用户组 `read`、`write` 和 `full` 不可删除。完整指南请参阅 [用户](../../authentication-authorization-accounting.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Group name.</ArgTableRow>

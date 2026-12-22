@@ -2,9 +2,9 @@
 title: "interface"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/igmp-proxy/interface
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T01:53:18.099Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -35,20 +35,20 @@ Flags: X - disabled, I - inactive, D - dynamic; U - upstream
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="interface" typ="iface_enum { all:0 }">Name of the interface.</ArgTableRow>
-<ArgTableRow arg="threshold" typ="num">Minimal TTL. Packets received with a lower TTL value are ignored</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum { all:0 }">接口名称。</ArgTableRow>
+<ArgTableRow arg="threshold" typ="num">最小 TTL。接收到的 TTL 值低于此值的数据包将被忽略</ArgTableRow>
 <ArgTableRow arg="alternative-subnets" typ="multi { numbers: super { as: ipAddr
 , [netmask] /num
  }
- }">By default, only packets from directly attached subnets are accepted. This parameter can be used to specify a list of alternative valid packet source subnets, both for data and IGMP packets. Has an effect only on the upstream interface. Should be used when the source of multicast data often is in a different IP network.</ArgTableRow>
-<ArgTableRow arg="upstream" typ="bool">The interface is called "upstream" if it's in the direction of the root of the multicast tree. An IGMP forwarding router must have exactly one upstream interface configured. The upstream interface is used to send out IGMP membership requests.</ArgTableRow>
+ }">默认情况下，仅接受来自直连子网的数据包。该参数可用于指定其他有效的数据包源子网列表，同时适用于数据和 IGMP 数据包。仅对上联接口生效。当组播数据源经常位于不同的 IP 网络时，应使用该参数。</ArgTableRow>
+<ArgTableRow arg="upstream" typ="bool">如果接口朝向组播树的根，则称为“上游”接口。IGMP 转发路由器必须恰好配置一个上游接口。上游接口用于发送 IGMP 成员关系请求。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="querier" typ="bool">Whether the interface is acting as an IGMP querier.</ArgTableRow>
-<ArgTableRow arg="source-ip-address" typ="ipAddr">The detected source IP for the interface.</ArgTableRow>
-<ArgTableRow arg="rx-bytes" typ="num">The total amount of received multicast traffic on the interface.</ArgTableRow>
-<ArgTableRow arg="rx-packets" typ="num">The total amount of received multicast packets on the interface.</ArgTableRow>
+<ArgTableRow arg="querier" typ="bool">接口是否充当 IGMP 查询器。</ArgTableRow>
+<ArgTableRow arg="source-ip-address" typ="ipAddr">接口检测到的源 IP。</ArgTableRow>
+<ArgTableRow arg="rx-bytes" typ="num">接口上接收到的组播流量总量。</ArgTableRow>
+<ArgTableRow arg="rx-packets" typ="num">接口上接收到的组播数据包总量。</ArgTableRow>
 <ArgTableRow arg="tx-bytes" typ="num">The total amount of transmitted multicast traffic on the interface.</ArgTableRow>
-<ArgTableRow arg="tx-packets" typ="num">The total amount of transmitted multicast packets on the interface.</ArgTableRow>
+<ArgTableRow arg="tx-packets" typ="num">接口上发送的多播数据包总量。</ArgTableRow>
 </ArgTable>

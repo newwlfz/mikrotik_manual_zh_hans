@@ -2,10 +2,10 @@
 title: "monitor"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/file/sync/monitor
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T20:12:47.252Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -15,5 +15,5 @@ translation_source: "tm"
 **类型：** 命令
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="status" typ="string">Synchronization status of the monitored entry, for example `in sync`, `making control connection to <ip>` or `initializing transfer`.</ArgTableRow>
+<ArgTableRow arg="status" typ="string">被监控条目的同步状态，例如 `in sync`、`making control connection to <ip>` 或 `initializing transfer`。</ArgTableRow>
 </ArgTable>

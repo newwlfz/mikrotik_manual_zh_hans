@@ -7,10 +7,6 @@ tags:
   - 'settings'
 source: https://manual.mikrotik.com/docs/7.24/hardware/routerboard
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T06:13:47.018Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 在 RouterBOARD 设备上，可通过 `/system/routerboard` 菜单查看基本的硬件和固件信息。
@@ -281,7 +277,7 @@ Protected RouterBOOT 功能通过禁用 Etherboot 并限制对引导加载程序
 
 ### RouterOS v7 — 升级步骤 {#routeros-v7--upgrade-steps}
 
-1. 将设备[升级或降级](/docs/getting-started/installation-and-upgrade/upgrade#manual-upgrade)至 RouterOS **7.19.3** 这一特定版本。可在 [MikroTik 下载页面](https://mikrotik.com/download)找到该版本。
+1. 将设备[升级或降级](../getting-started/installation-and-upgrade/upgrade.md#manual-upgrade)至 RouterOS **7.19.3** 这一特定版本。可在 [MikroTik 下载页面](https://mikrotik.com/download)找到该版本。
 
 2. 运行 `/system/routerboard/upgrade` 升级 RouterBOOT 固件，然后重启设备。重启后，请确认 `/system/routerboard/print` 中显示的 **current-firmware** 值与 `/system/resource/print` 中显示的已安装 RouterOS 版本一致，两者均应为 **7.19.3**。
 
@@ -301,7 +297,7 @@ Protected RouterBOOT 功能通过禁用 Etherboot 并限制对引导加载程序
 所有运行 RouterOS 的 MikroTik 设备均支持 **Reset** 按钮的附加功能。部分 RouterBOARD 设备还带有 **Mode** 按钮，可配置为在按下时运行自定义脚本。
 
 :::warning
-由 Mode 或 Reset 按钮触发的脚本以 `ftp`、`reboot`、`read`、`write`、`test` 和 `romon` 策略运行。详情请参阅[脚本权限](/docs/developer-guides/scripting#script-permissions)。
+由 Mode 或 Reset 按钮触发的脚本以 `ftp`、`reboot`、`read`、`write`、`test` 和 `romon` 策略运行。详情请参阅[脚本权限](../developer-guides/scripting.md#script-permissions)。
 :::
 
 ---
@@ -345,7 +341,7 @@ Protected RouterBOOT 功能通过禁用 Etherboot 并限制对引导加载程序
 | :--- | :--- |
 | **enabled**（*no \| yes*；默认值：**no**） | 启用或禁用按钮功能。 |
 | **hold-time**（*时间间隔 Min..Max*；默认值：—） | 仅当按钮按住的时长在指定范围内时，才触发按钮操作。`Min` 和 `Max` 均接受从 `0s` 到 `1m` 的值。*（自 RouterOS 6.47beta60 及更高版本起可用。）* |
-| **on-event**（*字符串*；默认值：—） | 按下按钮时要运行的脚本名称。该脚本必须在 [Script](/docs/developer-guides/scripting) 菜单中创建并命名。 |
+| **on-event**（*字符串*；默认值：—） | 按下按钮时要运行的脚本名称。该脚本必须在 [Script](../developer-guides/scripting.md) 菜单中创建并命名。 |
 
 :::info
 Mode、Reset 和 WPS 按钮的 on-event 脚本使用 `read,write,reboot,ftp,romon,test` 权限执行。
@@ -392,7 +388,7 @@ Reset 按钮的配置方式与 Mode 按钮相同，但使用的菜单路径不�
 
 ### 示例：使用 Mode 按钮切换 LED 深色模式 {#example-toggle-led-dark-mode-with-the-mode-button}
 
-以下脚本在每次按下 Mode 按钮时切换 [LED 深色模式](/docs/hardware/leds#led-settings) 的开启与关闭：
+以下脚本在每次按下 Mode 按钮时切换 [LED 深色模式](./leds.md#led-settings) 的开启与关闭：
 
 ```ros
 /system/script/add name=dark-mode source={

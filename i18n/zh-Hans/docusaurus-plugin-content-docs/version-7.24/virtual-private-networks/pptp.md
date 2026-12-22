@@ -6,10 +6,6 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/pptp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T03:30:40.001Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Point-to-Point Tunneling Protocol（PPTP）是一种旧式 VPN 协议，用于为远程访问连接封装 PPP 流量。许多操作系统和网络设备都广泛支持 PPTP，因此在以兼容性为先的环境中，部署和配置都非常简单。
@@ -39,7 +35,7 @@ PPTP 为每个客户端会话支持 PPP 认证、加密和计费机制。认证�
 | **max-mtu** (*integer*; Default: **1450**) | 最大传输单元。PPTP 接口在不进行数据包分片的情况下能够发送的最大数据包大小。 |
 | **mrru** (*disabled \| integer*; Default: **disabled**) | 链路上能够接收的最大数据包大小。如果数据包大于隧道 MTU，它将被拆分为多个数据包，从而允许通过隧道发送完整大小的 IP 或以太网数据包。 |
 | **name** (*string*; Default: ) | 接口的描述性名称。 |
-| **password** (*string*; Default: **""**) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于认证的密码。 |
+| **password** (*string*; Default: **""**) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于认证的密码。 |
 | **profile** (*name*; Default: **default-encryption**) |  |
 | **user** (*string*; Default: ) | 用于认证的用户名。 |
 

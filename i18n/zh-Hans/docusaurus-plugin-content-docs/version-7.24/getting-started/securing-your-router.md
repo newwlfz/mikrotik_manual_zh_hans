@@ -7,14 +7,14 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/securing-your-router
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "保护路由器安全"
-translated_at: "2026-12-13T13:08:05.039Z"
+sidebar_label: "保护您的路由器"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-以下步骤为建议，介绍如何利用已配置的[强防火墙规则](/docs/firewall-and-quality-of-service/firewall/filter)进一步保护设备。
+以下步骤为建议，介绍如何利用已配置的[强防火墙规则](../firewall-and-quality-of-service/firewall/filter.md)进一步保护设备。
 
 ## RouterOS 版本 {#routeros-version}
 
@@ -50,7 +50,7 @@ MikroTik 路由器需要配置密码。建议使用密码生成工具创建安�
 
 如果需要开放对设备的远程访问，建议使用 WireGuard 等虚拟专用网络（VPN）来保护连接。
 
-有关 [WireGuard VPN](/docs/virtual-private-networks/wireguard) 的配置指南可在此处获取。
+有关 [WireGuard VPN](../virtual-private-networks/wireguard.md) 的配置指南可在此处获取。
 
 ### 管理访问的防火墙规则 {#firewall-rules-for-management-access}
 

@@ -2,18 +2,14 @@
 sidebar_key: "cli-reference/tool/traffic-generator"
 title: "traffic-generator"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T01:52:23.961Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
 
 ## tool/traffic-generator
 **类型：** Settings Directory
-流量生成器的整体设置和命令。请参阅[流量生成器](/docs/cli-reference/tool/traffic-generator)指南。
+流量生成器的整体设置和命令。请参阅[流量生成器](./traffic-generator.md)指南。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="test-id" typ="num">ID of the test session. The `start` and `quick` commands accept `test-id` to override it. Default: 0.</ArgTableRow>

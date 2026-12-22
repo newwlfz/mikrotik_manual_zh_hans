@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/spectral-scan
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "频谱扫描"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 频谱扫描可以扫描无线网卡支持的所有频率，并直接在控制台中绘制。具体的频率跨度取决于网卡。r52n 上允许的范围：[4790; 6085]、[2182; 2549]。
@@ -66,12 +66,12 @@ translation_source: "llm"
 
 可能归类的干扰类型：
 
-- Bluetooth-headset
-- Bluetooth-stereo
-- cordless-phone
-- microwave-oven
+- 蓝牙耳机
+- 蓝牙立体声
+- 无绳电话
+- 微波炉
 - CWA
-- video-bridge
+- 视频桥接
 - wifi
 
 ## The Dude

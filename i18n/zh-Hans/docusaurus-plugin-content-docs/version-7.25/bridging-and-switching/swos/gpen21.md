@@ -4,10 +4,10 @@ description: "MikroTik GPEN21 智能 PoE 供电注入器和中继器的 SwOS Lit
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/swos/gpen21
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "GPEN21 系列手册"
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
 ## 摘要 {#summary}
@@ -41,7 +41,7 @@ SwOS Lite 是专为管理 MikroTik GPEN21 产品而设计的操作系统。GPEN2
 
 SwOS 默认 IP 地址：**192.168.88.1**，用户名：**admin**，无密码。
 
-[MikroTik Neighbor Discovery](/docs/system-information-and-utilities/neighbor-discovery) 可用于发现 MikroTik 交换机的 IP 地址。不支持 LLDP。
+[邻居发现](../../system-information-and-utilities/neighbor-discovery.md) 可用于发现 MikroTik 交换机的 IP 地址。不支持 LLDP。
 
 ---
 

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/disk/btrfs/filesystem/balance-start"
 sidebar_position: 3
 title: "balance-start"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/btrfs/filesystem/balance-start
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T19:10:16.741Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -18,7 +14,7 @@ translation_source: "tm"
 **类型：** 命令
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="data-profile" typ="enum (single | dup | raid0 | raid1 | raid1c3 | raid1c4 | raid10)">Profile to convert the `data` chunks to: `single` stores chunks once (only sensible with a single device), `dup` stores them twice on the same device, the `raid*` profiles spread them across multiple devices. Change the profiles after [`add-device`](/docs/cli-reference/disk/btrfs/filesystem/add-device) to turn a single-disk file system into a Btrfs RAID, for example `data-profile=raid1`.</ArgTableRow>
+<ArgTableRow arg="data-profile" typ="enum (single | dup | raid0 | raid1 | raid1c3 | raid1c4 | raid10)">Profile to convert the `data` chunks to: `single` stores chunks once (only sensible with a single device), `dup` stores them twice on the same device, the `raid*` profiles spread them across multiple devices. Change the profiles after [`add-device`](./add-device.md) to turn a single-disk file system into a Btrfs RAID, for example `data-profile=raid1`.</ArgTableRow>
 <ArgTableRow arg="metadata-profile" typ="enum (single | dup | raid0 | raid1 | raid1c3 | raid1c4 | raid10)">Profile to convert the `meta` (metadata) chunks to. Metadata is small compared to data, so `dup` (default for a single device) or `raid1` are the common choices.</ArgTableRow>
 <ArgTableRow arg="system-profile" typ="enum (single | dup | raid0 | raid1 | raid1c3 | raid1c4 | raid10)">Profile to convert the `system` chunks to; keep it the same as `metadata-profile`.</ArgTableRow>
 <ArgTableRow arg="data-usage" typ="range">Only relocate data chunks that are at most this percentage full, for example `data-usage=50` skips chunks that are more than half full. Balancing is faster but incomplete with a lower value.</ArgTableRow>

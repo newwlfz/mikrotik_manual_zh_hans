@@ -3,10 +3,10 @@ title: "无法升级 SwOS"
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/swos/troubleshooting
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "无法升级 SwOS"
-translated_at: "2026-12-14T15:33:58.663Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ---

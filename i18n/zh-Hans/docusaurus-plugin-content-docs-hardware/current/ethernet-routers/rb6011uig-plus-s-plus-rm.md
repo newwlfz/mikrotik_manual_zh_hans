@@ -3,10 +3,6 @@ title: "RB6011UiG+S+RM"
 slug: /rb6011uig-plus-s-plus-rm
 source: https://manual.mikrotik.com/hardware/rb6011uig-plus-s-plus-rm
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/rb6011uig-plus-s-plus-rm-e84aea82b52b3a34bf0c9d52dcc46a72.pdf" target="_blank" rel="noopener">PDF 文件</a>。

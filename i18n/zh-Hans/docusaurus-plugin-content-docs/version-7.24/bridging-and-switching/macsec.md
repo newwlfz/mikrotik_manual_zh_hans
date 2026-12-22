@@ -5,10 +5,6 @@ tags:
   - 'macsec'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/macsec
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T12:34:41.336Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 MACsec（Media Access Control Security）协议是 Ethernet 网络中采用的一种标准安全技术，用于确保通过物理介质传输的数据的机密性、完整性和真实性。MACsec 由 IEEE 802.1AE 标准定义。
@@ -16,7 +12,7 @@ MACsec（Media Access Control Security）协议是 Ethernet 网络中采用的�
 MACsec 在以太网上使用 GCM-AES-128 加密，并保护所有 LAN 流量，包括 DHCP、ARP、LLDP 和更高层协议。
 
 :::warning
-RouterOS 的 MACsec 实现尚处于早期阶段；它**不支持**通过 [Dot1x](/docs/authentication-authorization-accounting/dot1x) 进行动态密钥管理（需要手动配置密钥），并且硬件加速加密仅在部分产品上逐步推出。
+RouterOS 的 MACsec 实现尚处于早期阶段；它**不支持**通过 [Dot1x](../authentication-authorization-accounting/dot1x.md) 进行动态密钥管理（需要手动配置密钥），并且硬件加速加密仅在部分产品上逐步推出。
 :::
 
 ## 基本配置示例 {#basic-configuration-example}
@@ -98,7 +94,7 @@ MACsec 接口的配置设置。
 
 | 属性 | 说明 |
 | :-- | :-- |
-| **cak** (*string*; Default: ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 16 字节的预共享连接关联密钥（CAK）。要启用 MACsec，请在链路两端配置匹配的 CAK 和 CKN。未指定时，RouterOS 将自动生成随机值。 |
+| **cak** (*string*; Default: ) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 16 字节的预共享连接关联密钥（CAK）。要启用 MACsec，请在链路两端配置匹配的 CAK 和 CKN。未指定时，RouterOS 将自动生成随机值。 |
 | **ckn**(*string*; Default: ) | 32 字节的连接关联名称（CKN）。要启用 MACsec，请在链路两端配置匹配的 CAK 和 CKN。未指定时，RouterOS 将自动生成随机值。 |
 | **comment** (*string*; Default: ) | 接口的简短描述。 |
 | **disabled** (*yes \| no*; Default: **no**) | 更改接口是否禁用。 |

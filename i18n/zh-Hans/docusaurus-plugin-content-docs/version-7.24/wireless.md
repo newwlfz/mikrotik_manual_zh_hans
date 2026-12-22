@@ -5,11 +5,11 @@ tags:
   - 'wireless'
 source: https://manual.mikrotik.com/docs/7.24/wireless
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T08:08:18.642Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "无线"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 本节将介绍 802.11 无线协议的配置以及最佳使用示例。
@@ -23,11 +23,11 @@ MikroTik 无线设备分为多个产品系列，每个系列均通过特定的 R
 | 产品系列 | RouterOS 菜单 | 驱动软件包 |
 | :-- | :-- | :-- |
 | [Wi-Fi 6 / 7 (802.11 ax/be)](/docs/wifi) | `/interface/wifi` | `wifi-qcom`, `wifi-qcom-be`, `wifi-mediatek` |
-| [Wi-Fi 5 (802.11ac)](/docs/wireless/wifi-ac) | `/interface/wifi` *或* `/interface/wireless` | `wifi-qcom-ac` *或* `wireless` |
-| [802.11 a/b/g/n](/docs/wireless/abgn) | `/interface/wireless` | `wireless` |
+| [Wi-Fi 5 (802.11ac)](./wireless/wifi-ac.md) | `/interface/wifi` *或* `/interface/wireless` | `wifi-qcom-ac` *或* `wireless` |
+| [802.11 a/b/g/n](./wireless/abgn.md) | `/interface/wireless` | `wireless` |
 | [60 GHz (W60G)](/docs/w60g) | `/interface/w60g` *或* `/interface/wifi` | `wireless` |
 
-802.11ac 设备是唯一可以选择菜单的设备，具体选择方法请参阅 [Wi-Fi 5 (802.11ac)](/docs/wireless/wifi-ac) 章节。下文的软件包表格对此提供了更详细的说明。
+802.11ac 设备是唯一可以选择菜单的设备，具体选择方法请参阅 [Wi-Fi 5 (802.11ac)](./wireless/wifi-ac.md) 章节。下文的软件包表格对此提供了更详细的说明。
 
 :::tip[不确定您的设备属于哪个产品系列？]
 无线标准通常体现在型号名称中。例如，**wAP ax** 和 **hAP ax³** 是 802.11ax (Wi-Fi 6)，**hAP be lite** 是 802.11be (Wi-Fi 7)，**hAP ac²** 和 **wAP ac** 是 802.11ac (Wi-Fi 5)，而 Cube **60Pro** 是 60 GHz (W60G) 设备。
@@ -138,4 +138,4 @@ PtP 和 PtMP 链路在某些方面有所不同。对于 PtMP，你很可能需�
 
 #### Note
 
-要控制大型接入点网络，可以使用 CAPsMAN —— 一个可以从一处配置众多接入点的控制器。请使用与设备菜单相匹配的控制器：对于 `/interface/wifi` 设备（`wifi-qcom` / `wifi-qcom-ac`），使用 [WiFi CAPsMAN](/docs/wifi/capsman)；对于旧版 `/interface/wireless` 设备，使用 [CAPsMAN](/docs/wireless/abgn/capsman)。要控制数百个接入点，我们建议使用 CCR 系列设备。要控制数千个接入点，你可以尝试使用 CHR 或 x86 机器。
+要控制大型接入点网络，可以使用 CAPsMAN —— 一个可以从一处配置众多接入点的控制器。请使用与设备菜单相匹配的控制器：对于 `/interface/wifi` 设备（`wifi-qcom` / `wifi-qcom-ac`），使用 [WiFi CAPsMAN](/docs/wifi/capsman)；对于旧版 `/interface/wireless` 设备，使用 [CAPsMAN](./wireless/abgn/capsman.md)。要控制数百个接入点，我们建议使用 CCR 系列设备。要控制数千个接入点，你可以尝试使用 CHR 或 x86 机器。

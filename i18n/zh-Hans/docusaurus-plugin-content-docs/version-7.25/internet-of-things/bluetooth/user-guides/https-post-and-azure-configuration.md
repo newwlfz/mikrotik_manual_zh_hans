@@ -1,12 +1,12 @@
 ---
-title: "HTTPS POST 和 Azure 配置"
+title: "HTTPS post 与 Azure 配置"
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "HTTPS POST 和 Azure 配置"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 简介 {#introduction}
@@ -75,7 +75,7 @@ Azure 提供许多不同的选项和服务，其中许多选项和服务都有�
 
 #### 使用脚本进行 HTTPS POST {#https-post-with-a-script}
 
-HTTPS POST 可通过 [fetch 工具](/docs/system-information-and-utilities/fetch) 实现。为了将蓝牙标签（本示例中为 TG-BT5-XX）的数据以 POST 方式发送到 Azure，需使用脚本。脚本示例如下。
+HTTPS POST 可通过 [fetch 工具](../../../system-information-and-utilities/fetch.md) 实现。为了将蓝牙标签（本示例中为 TG-BT5-XX）的数据以 POST 方式发送到 Azure，需使用脚本。脚本示例如下。
 
 以符号 `#` 开头的每一行都是说明性内容，用于描述将在该行下方配置的参数。请修改引号 `""` 内适用于你具体情况的参数。
 

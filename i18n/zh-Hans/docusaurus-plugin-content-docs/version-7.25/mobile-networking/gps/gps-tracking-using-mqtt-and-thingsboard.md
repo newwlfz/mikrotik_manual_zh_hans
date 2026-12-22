@@ -8,19 +8,19 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "使用 MQTT 和 ThingsBoard 进行 GPS 跟踪"
-translated_at: "2026-12-17T07:12:59.075Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-许多 RouterOS 设备支持 [GPS](/docs/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard)。该功能使 RouterOS 能够确定其 GPS 接收器的精确位置。GPS 坐标会给出当前位置的纬度与经度值（以及其他参数）。
+许多 RouterOS 设备支持 [GPS](./gps-tracking-using-mqtt-and-thingsboard.md)。该功能使 RouterOS 能够确定其 GPS 接收器的精确位置。GPS 坐标会给出当前位置的纬度与经度值（以及其他参数）。
 
 假设你有一台 [LTAP](https://mikrotik.com/product/ltap)（或任何其他支持 GPS 的 RouterOS 设备），并希望跟踪其位置。你希望路由器将此数据发送到服务器，数据将在那里存储并集成到地图中，因为这样更便于监控。本指南将展示如何实现这一点。此场景将使用 MQTT 协议与名为 [ThingsBoard](https://thingsboard.io/) 的平台进行通信。
 
 ThingsBoard 提供云解决方案以及不同的本地安装选项（适用于不同操作系统）。
 
-由于新增了 [Container](/docs/containers) 功能，现在也可以在 RouterOS 内运行该平台。这意味着，您可以完全基于 RouterOS 设备构建此场景 → 您希望跟踪的、支持 GPS 的设备（例如，配备 [LTAP](https://mikrotik.com/product/ltap) 的车辆 → 充当 **MQTT 发布者** 的 RouterOS 设备），以及在性能更强的 RouterOS 设备中运行的 ThingsBoard 服务器（例如 [CHR](/docs/getting-started/routeros-licensing/chr) 机器 → 充当 **MQTT 代理** 的 RouterOS 设备）。
+由于已新增 [Container](../../containers.md) 功能，现在也可以在 RouterOS 内运行该平台。这意味着，你可以仅使用 RouterOS 设备构建此场景 → 即你希望跟踪的、支持 GPS 的设备（例如，配备 [LTAP](https://mikrotik.com/product/ltap) 的车辆 → 充当 **MQTT 发布者** 的 RouterOS 设备），以及运行在更强大的 RouterOS 设备内的 ThingsBoard 服务器（例如，[CHR](../../getting-started/routeros-licensing/chr.md) 机器 → 充当 **MQTT 代理** 的 RouterOS 设备）。
 
 如果你要选择此路由（Container 路由），请务必谨慎选择计划用作“服务器”的设备，因为此实现可能占用大量 RAM（建议使用至少具有 **2 GB** **RAM** 或 **1 GB RAM** **且负载极低**，并且架构为 **ARM64** 或 **AMD64** 的设备）。
 
@@ -28,14 +28,14 @@ ThingsBoard 提供云解决方案以及不同的本地安装选项（适用于�
 
 本指南将演示如何配置 GPS 接收器（MQTT 发布者）以及如何设置 ThingsBoard。
 
-如果要使用 container 功能运行 ThingsBoard 实例（MQTT broker），请参阅[此处](/docs/containers/user-guides/container-thingsboard-mqtt-http-server)的指南。有关 ThingsBoard 和 MQTT 配置的通用指南，请参阅[此处](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)。请务必浏览这两篇指南，其中包含更多有用信息。
+如果要使用 Container 功能运行 ThingsBoard 实例（MQTT 代理），请参阅[此处](../../containers/user-guides/container-thingsboard-mqtt-http-server.md)的指南。有关 ThingsBoard 和 MQTT 配置的一般性说明，可参阅[此处](../../internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md)的指南。请务必阅读这两篇指南，其中包含更多有用信息。
 
 继续操作之前，请确保 ThingsBoard 已启动并运行，且能够访问其 WEB 管理门户。确认 MQTT 端口已开放和/或已正确进行端口转发。
 
 ### ThingsBoard 准备工作 {#thingsboard-preparation}
 
 :::info
-为简便起见，本示例将展示 [access-token](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#access-token-scenario-1) 和 [通过 access-token 进行单向 SSL 通信](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#one-way-ssl-communication-scenario) 两种场景，但你也可以使用其他可用选项。
+为简便起见，本示例将展示 [access-token](../../internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md#access-token-scenario-1) 与 [通过 access-token 进行单向 SSL 通信](../../internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md#one-way-ssl-communication-scenario) 两种场景，但你也可以使用其他可用选项。
 :::
 
 进入“**Devices**”菜单，通过“**Add new device**”按钮添加新设备 → 为其命名并创建（例如 LTAP）：
@@ -149,7 +149,7 @@ Where:
 [*] Sending message to MQTT broker...
 ```
 
-要自动执行该过程，请添加一个 [调度器](/docs/system-information-and-utilities/scheduler)（例如每 30 秒运行一次脚本）：
+要自动执行该过程，请添加一个 [调度器](../../system-information-and-utilities/scheduler.md)（例如每 30 秒运行一次脚本）：
 
 ```ros
 /system/scheduler/add name=mqttgpsscheduler interval=30s on-event="/system/script/run mqttgps"

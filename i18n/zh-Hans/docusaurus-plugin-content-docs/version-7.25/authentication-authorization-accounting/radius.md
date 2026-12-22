@@ -7,13 +7,9 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/radius
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T13:01:00.499Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
-RADIUS 是 Remote Authentication Dial-In User Service 的缩写，它是一种远程服务器，为各种网络设备提供认证和计费功能。RADIUS 认证和计费使 ISP 或网络管理员能够通过一台服务器在整个大型网络中管理 PPP 用户的访问和计费。MikroTik RouterOS 具有 RADIUS 客户端，可对[路由器的本地](/docs/authentication-authorization-accounting/user) [用户](/docs/authentication-authorization-accounting/user)、[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal)、[PPP](/docs/mobile-networking/ppp) 和 ISDN 连接进行认证。从 RADIUS 服务器收到的属性会覆盖默认配置文件中设置的属性，但如果未收到某些参数，则从相应的默认配置文件中获取。
+RADIUS 是 Remote Authentication Dial-In User Service 的缩写，它是一种远程服务器，为各种网络设备提供认证和计费功能。RADIUS 认证和计费使 ISP 或网络管理员能够通过一台服务器在整个大型网络中管理 PPP 用户的访问和计费。MikroTik RouterOS 具有 RADIUS 客户端，可对[路由器的本地](./user.md) [用户](./user.md)、[HotSpot](./hotspot-captive-portal.md)、[PPP](../mobile-networking/ppp.md) 和 ISDN 连接进行认证。从 RADIUS 服务器收到的属性会覆盖默认配置文件中设置的属性，但如果未收到某些参数，则从相应的默认配置文件中获取。
 
 仅当在路由器本地数据库中找不到匹配的用户接入记录时，才查询 RADIUS 服务器数据库。
 
@@ -38,7 +34,7 @@ RADIUS 是 Remote Authentication Dial-In User Service 的缩写，它是一种�
 | **address** (*IPv4/IPv6 address*; Default: **0.0.0.0**) | RADIUS 服务器的 IPv4 或 IPv6 地址。<br/> 接受以下格式：<br/> - <em>ipv4</em> - <em>ipv4</em><code>@</code><em>vrf</em> - <em>ipv6</em> - <em>ipv6</em><code>@</code><em>vrf</em> |
 | **authentication-port** (*integer [1..65535]*; Default: **1812**) | 用于认证的 RADIUS 服务器端口。 |
 | **called-id** (*string*; Default: ) | 该值取决于点对点协议：PPPoE - 服务名，PPTP - 服务器 IP 地址，L2TP - 服务器 IP 地址。 |
-| **certificate** (*string*; Default: ) | [证书存储中的证书](/docs/authentication-authorization-accounting/certificates)，用于在启用 RadSec 时与 RADIUS 服务器通信。 |
+| **certificate** (*string*; Default: ) | [证书存储中的证书](./certificates.md)，用于在启用 RadSec 时与 RADIUS 服务器通信。 |
 | **comment** (*string*; Default: ) |  |
 | **disabled** (*yes \| no*; Default: **no**) |  |
 | **domain** (*string*; Default: ) | 客户端的 Microsoft Windows 域，传递给要求进行域验证的 RADIUS 服务器。 |
@@ -46,7 +42,7 @@ RADIUS 是 Remote Authentication Dial-In User Service 的缩写，它是一种�
 | **radsec-timeout**(*time,* Default: **3300ms**) | 超时时间，超过该时间后应通过 RadSec 协议重新发送请求。 |
 | **require-message-auth** (*no \| yes-for-request-resp* Default: **yes-for-request-resp**) | 指定是否需要 Message-Authenticator 属性。 |
 | **realm** (*string*; Default: ) | 显式声明的 realm（用户域），这样用户就不必在用户名中提供正确的 ISP 域名。 |
-| **secret** (*string*; Default: ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于访问 RADIUS 服务器的共享密钥。 |
+| **secret** (*string*; Default: ) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于访问 RADIUS 服务器的共享密钥。 |
 | **service** (*ppp\|login\|hotspot\|wireless\|dhcp\|ipsec\|dot1x*; Default: ) | 将使用此 RADIUS 服务器的路由器服务：<ul><li>hotspot - HotSpot 认证服务</li><li>login - 路由器本地用户认证</li><li>ppp - 点对点客户端认证</li><li>wireless - 无线客户端认证</li><li>dhcp - DHCP 协议客户端认证（客户端的 MAC 地址作为 User-Name 发送）</li><li>ipsec - ipsec 客户端认证</li><li>dot1x - dot1x 认证</li></ul> |
 | **src-address** (*ipv4/ipv6 address*; Default: **0.0.0.0**) | 发送到 RADIUS 服务器的数据包的源 IP/IPv6 地址 |
 | **timeout** (*time*; Default: **1100ms**) | 超时时间，超过该时间后应重新发送请求。 |

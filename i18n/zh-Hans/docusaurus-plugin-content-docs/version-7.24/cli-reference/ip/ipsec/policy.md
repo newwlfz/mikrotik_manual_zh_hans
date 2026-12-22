@@ -2,9 +2,9 @@
 title: "policy"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/ipsec/policy
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T22:02:39.812Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -25,7 +25,7 @@ translation_source: "llm"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="peer" typ="multi { array-id, peer: enum
- }">auto activates peer establishes connection, use with shunt policy</ArgTableRow>
+ }">auto 会激活对等体并建立连接，与分流策略配合使用</ArgTableRow>
 <ArgTableRow arg="tunnel" typ="bool"></ArgTableRow>
 <ArgTableRow arg="group" typ="enum ()"></ArgTableRow>
 <ArgTableRow arg="src-address" typ="alt { prefix6: ip6Prefix
@@ -39,13 +39,13 @@ translation_source: "llm"
 <ArgTableRow arg="protocol" typ="enum (all) { all:255 }"></ArgTableRow>
 <ArgTableRow arg="action" typ="enum (encrypt | discard | none) { encrypt:2, discard:0, none:1 }"></ArgTableRow>
 <ArgTableRow arg="level" typ="enum (require | use | unique) { require:2, use:1, unique:3 }"></ArgTableRow>
-<ArgTableRow arg="ipsec-protocols" typ="enum (ah | esp) { ah:1, esp:2 }">which ipsec protocol to use</ArgTableRow>
+<ArgTableRow arg="ipsec-protocols" typ="enum (ah | esp) { ah:1, esp:2 }">要使用的 IPsec 协议</ArgTableRow>
 <ArgTableRow arg="sa-src-address" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
- }">endpoint address</ArgTableRow>
+ }">端点地址</ArgTableRow>
 <ArgTableRow arg="sa-dst-address" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
- }">endpoint address</ArgTableRow>
+ }">端点地址</ArgTableRow>
 <ArgTableRow arg="proposal" typ="enum"></ArgTableRow>
 <ArgTableRow arg="template" typ="bool"></ArgTableRow>
 </ArgTable>

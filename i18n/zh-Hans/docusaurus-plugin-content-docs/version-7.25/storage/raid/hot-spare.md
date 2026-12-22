@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/storage/raid/hot-spare
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "设置热备磁盘"
-translated_at: "2026-12-17T08:14:39.054Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 可以为 RAID 阵列分配热备磁盘。磁盘发生故障时，重建会立即在已分配的热备磁盘上开始。热备磁盘是阵列的成员，并在其上配置了 `raid-role=spare`。

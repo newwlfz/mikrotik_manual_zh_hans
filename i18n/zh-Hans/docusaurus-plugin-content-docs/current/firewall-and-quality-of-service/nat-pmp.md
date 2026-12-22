@@ -7,6 +7,9 @@ tags:
   - 'nat-pmp'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/nat-pmp
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 NAT Port Mapping Protocol（NAT-PMP，[RFC 6886](https://www.rfc-editor.org/rfc/rfc6886)）允许局域网中的应用程序获取路由器的外部 IPv4 地址并请求端口映射，从而使接受传入连接的应用程序（例如游戏、对等客户端以及语音或视频通话）无需手动进行端口转发即可在 NAT 后正常工作。NAT-PMP 常见于 Apple 设备。RouterOS 还支持 [UPnP](./upnp.md)，这是一种用途相同的替代协议。

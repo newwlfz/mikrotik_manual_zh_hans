@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/high-availability-solutions/multi-chassis-link-aggregation-group
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "多机箱链路聚合组"
-translated_at: "2026-12-13T15:59:39.321Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 简介 {#introduction}
@@ -25,7 +25,7 @@ RouterOS 中的 MLAG（Multi-chassis Link Aggregation Group，多机箱链路聚
 :::info
 从 **RouterOS 7.22 版**开始，MLAG 改为按网桥接口配置，而不再使用专用的 MLAG 子菜单。由于这一变化，任何 RouterOS 设备（包括虚拟 CHR 实例）都可以用作 MLAG 节点。
 
-硬件卸载的 MLAG 仅在[支持 Marvell Prestera 交换芯片的 MikroTik 设备](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)上可用。其他所有设备仅支持软件实现的 MLAG。
+硬件卸载的 MLAG 仅在[支持 Marvell Prestera 交换芯片的 MikroTik 设备](../bridging-and-switching/marvell-prestera-switch-chip-features.md)上可用。其他所有设备仅支持软件实现的 MLAG。
 
 配置语法和监控属性有哪些变化？
 
@@ -46,9 +46,9 @@ RouterOS 中的 MLAG（Multi-chassis Link Aggregation Group，多机箱链路聚
 :::
 
 :::info
-MLAG 与 [L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading) 不兼容。使用 MLAG 时，必须禁用 L3 硬件卸载。
+MLAG 与 [L3 硬件卸载](../bridging-and-switching/l3-hardware-offloading.md) 不兼容。使用 MLAG 时，必须禁用 L3 硬件卸载。
 
-MLAG 与 [Multiple VLAN Registration protocol (MVRP)](/docs/bridging-and-switching#mvrp) 不兼容。双连接 bond 上已注册的 VLAN 不会同步到另一个 MLAG 节点。
+MLAG 与 [Multiple VLAN Registration protocol (MVRP)](../bridging-and-switching.md#mvrp) 不兼容。双连接 bond 上已注册的 VLAN 不会同步到另一个 MLAG 节点。
 :::
 
 :::danger
@@ -202,7 +202,7 @@ add bridge=bridge1 tagged=sfp-sfpplus1,client-bond vlan-ids=20
 
 ```
 
-如果 **客户端**设备运行 RouterOS，以下是创建常规 [LACP bonding](/docs/high-availability-solutions/bonding#8023ad) 的配置命令。为加快 LACP 链路建立，请使用 1 秒的 LACPDU 发送速率：
+如果 **客户端**设备运行 RouterOS，以下是创建常规 [Bonding（链路聚合）](./bonding.md#8023ad) 的配置命令。为加快 LACP 链路建立，请使用 1 秒的 LACPDU 发送速率：
 
 ```ros
 /interface/bonding
@@ -248,4 +248,4 @@ add mode=802.3ad name=bond1 slaves=sfp-sfpplus1,sfp-sfpplus2 lacp-rate=1sec
 | :-- | :-- |
 | **mlag-id** (*integer: 0..4294967295*; Default: ) | 更改 bonding 接口的 MLAG ID。两台对端设备应使用相同的 MLAG ID，才能为客户端设备成功创建一个 LAG。`mlag-peer-port` 不应配置该 MLAG ID。 |
 
-可以使用 `monitor` 和 `monitor-slaves` 命令监控 LACP bonding 接口和 bonding 从端口。详情请参阅 [Bonding monitoring](/docs/high-availability-solutions/bonding#bonding-monitoring)。
+可以使用 `monitor` 和 `monitor-slaves` 命令监控 LACP bonding 接口和 bonding 从端口。详情请参阅 [Bonding（链路聚合）](./bonding.md#bonding-monitoring)。

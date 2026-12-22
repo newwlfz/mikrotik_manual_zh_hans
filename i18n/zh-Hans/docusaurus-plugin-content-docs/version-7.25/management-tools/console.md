@@ -1,6 +1,6 @@
 ---
-title: "控制台"
-description: "控制台通过文本终端以文本方式访问 MikroTik RouterOS 的配置和管理功能：既可远程使用串口、telnet、SSH 或 WinBox 中的控制台窗口，也可直接使用显示器和键盘。内容涵盖在层级菜单中执行命令、登录选项、终端自定义、banner 消息、快速输入、安全模式以及脚本。"
+title: "Console"
+description: 'The console provides text-based access to MikroTik RouterOS configuration and management features using text terminals, either remotely by using a serial port, telnet, SSH, or console screen within WinBox, or directly by using a monitor and keyboard. It covers command execution in hierarchical menu levels, login options, terminal customization, banner messages, quick typing, safe mode, and scripting.'
 tags:
   - 'cli'
   - 'console'
@@ -9,22 +9,17 @@ tags:
   - 'terminal'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/console
 captured_at: '2026-12-12T06:33:11.813Z'
-sidebar_label: "控制台"
-translated_at: "2026-12-17T06:44:48.351Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
-## 概述 {#overview}
+## Overview
 
-控制台用于通过文本终端访问 MikroTik 路由器的配置与管理功能，既可远程使用串口、telnet、SSH 或 [WinBox](/docs/management-tools/winbox) 中的控制台终端，也可直接使用显示器和键盘访问。控制台同样用于编写脚本。本手册介绍控制台的一般操作原理。有关部分高级控制台命令以及如何编写脚本，请参阅[脚本手册](/docs/developer-guides/scripting)。
+The console is used for accessing the MikroTik Router's configuration and management features by using text terminals, either remotely by using a serial port, telnet, SSH, or console screen within [WinBox](/docs/7.25/management-tools/winbox), or directly by using a monitor and keyboard. The console is also used for writing scripts. This manual describes the general console operation principles. Consult the [Scripting Manual](/docs/developer-guides/scripting) on some advanced console commands and on how to write scripts.
 
-## 登录选项 {#login-options}
+## Login Options
 
-控制台登录选项可启用或禁用各种控制台功能，例如颜色、终端检测以及许多其他功能。
+Console login options enable or disable various console features like color, terminal detection, and many others.
 
-可以在登录名后通过“+”号附加额外的登录参数。
+Additional login parameters can be appended to the login name after the '+' sign.
 
 ```
     login_name ::= user_name [ '+' parameters ]
@@ -33,21 +28,21 @@ translation_source: "tm"
     number ::= '0'..'9' [ number ]
 ```
 
-如果未提供参数，则使用默认值。如果未提供数字，则使用该参数的隐式值。
+If the parameter is not present, then the default value is used. If the number is not present, then the implicit value of the parameter is used.
 
-示例：`admin+ct80w`，禁用控制台颜色、禁用自动检测，然后将终端宽度设置为 80。
+Example: `admin+ct80w` - disables console colors, disables auto detection, and then sets terminal width to 80.
 
-| 参数 | 默认值 | 隐式值 | 说明 |
+| Param | Default | Implicit | Description |
 | :-- | :-- | :-- | :-- |
-| **"w"** | auto | auto | 设置终端宽度 |
-| **"h"** | auto | auto | 设置终端高度 |
-| **"c"** | on | off | 禁用/启用控制台颜色 |
-| **"t"** | off | on | 禁用终端能力自动检测 |
-| **"e"** | on | off | 启用“哑”终端模式 |
+| **"w"** | auto | auto | Set terminal width |
+| **"h"** | auto | auto | Set terminal height |
+| **"c"** | on | off | Disable/enable console colors |
+| **"t"** | off | on | Disable auto-detection of terminal capabilities |
+| **"e"** | on | off | Enables "dumb" terminal mode |
 
-## 横幅和消息 {#banner-and-messages}
+## Banner and Messages
 
-登录过程在验证用户名和密码后会显示 MikroTik 横幅和简短帮助信息。
+The login process displays the MikroTik banner and short help after validating the user name and password.
 
 ```ros
   MMM      MMM       KKK                          TTTTTTTTTTT      KKK
@@ -62,9 +57,9 @@ translation_source: "tm"
 Press F1 for help
 ```
 
-在横幅之后，还可以输出其他重要信息，例如由其他管理员设置的 [`/system/note`](/docs/cli-reference/system/note)、最近几条关键日志消息、演示版本升级提醒以及默认配置说明。
+After the banner, other important information can be printed, like [`/system/note`](/docs/cli-reference/system/note) set by another admin, the last few critical log messages, demo version upgrade reminder, and default configuration description.
 
-例如，会打印演示许可证提示和最近的关键消息：
+For example, the demo license prompt and the last critical messages are printed:
 
 ```ros
 UPGRADE NOW FOR FULL SUPPORT
@@ -86,13 +81,13 @@ Please press "Enter" to continue!
 2007-12-10 10:40:09 system,error,critical login failure for user test from 10.0.0.1 via telnet
 ```
 
-## 命令提示符 {#command-prompt}
+## Command Prompt
 
-成功登录流程结束时，登录进程会打印一个显示命令提示符的横幅，并将控制权交给用户。
+At the end of the successful login sequence, the login process prints a banner that shows the command prompt, and hands over control to the user.
 
-默认命令提示符由用户名、系统标识和当前命令路径组成。
+The default command prompt consists of user name, system identity, and current command path.
 
-例如，将当前路径从根路径切换到 interface，然后再返回根路径：
+For example, change the current path from the root to the interface, then go back to the root:
 
 ```ros
   [admin@MikroTik] > interface [enter]
@@ -100,11 +95,11 @@ Please press "Enter" to continue!
   [admin@MikroTik] >
 ```
 
-使用 <kbd>↑</kbd> 可从命令历史中调出之前的命令（添加过密码等敏感数据的命令不会保留在历史中）。如果调出的是多行命令，按 <kbd>F8</kbd> 展开。使用 <kbd>Tab</kbd> 可自动补全命令并查看可用选项 —— 连按两次 <kbd>Tab</kbd> 会显示所有可能的补全项。按 <kbd>Enter</kbd> 执行命令，按 <kbd>Control</kbd>+<kbd>C</kbd> 中断当前正在运行的命令并返回提示符，按 <kbd>F1</kbd> 显示内置帮助。
+Use <kbd>↑</kbd> to recall previous commands from command history (commands that added sensitive data, like passwords, are not available in the history). If a multiline command is recalled, press <kbd>F8</kbd> to expand it. Use <kbd>Tab</kbd> to autocomplete commands and see available options — pressing <kbd>Tab</kbd> twice shows all possible completions. Press <kbd>Enter</kbd> to execute the command, <kbd>Control</kbd>+<kbd>C</kbd> to interrupt the currently running command and return to the prompt, and <kbd>F1</kbd> to display built-in help.
 
-退出控制台最简单的方法是在命令行内容为空时，于命令提示符处按 <kbd>Control</kbd>+<kbd>D</kbd>（可用 **Control-C** 取消当前命令并得到空行，因此在多数情况下，先按 **Control-C** 再按 <kbd>Control</kbd>+<kbd>D</kbd> 即可退出登录）。
+The easiest way to log out of the console is to press <kbd>Control</kbd>+<kbd>D</kbd> at the command prompt while the command line is empty (you can cancel the current command and get an empty line with **Control-C**, so **Control-C** followed by <kbd>Control</kbd>+<kbd>D</kbd> logs you out in most cases).
 
-可以编写由多行组成的命令。当输入的行不是完整命令且还需要更多输入时，控制台会显示续行提示符，其中列出所有未闭合的圆括号、花括号、方括号和引号；如果上一行以**反斜杠**加空白结尾，还会显示一个结尾反斜杠。
+It is possible to write commands that consist of multiple lines. When the entered line is not a complete command and more input is expected, the console shows a continuation prompt that lists all open parentheses, braces, brackets, and quotes, and also a trailing backslash if the previous line ended with **backslash**-white-space.
 
 ```ros
     [admin@MikroTik] > {
@@ -113,13 +108,13 @@ Please press "Enter" to continue!
     3
 ```
 
-编辑此类多行输入时，提示符显示的是当前行数和总行数，而不是通常的用户名和系统名称。
+When you are editing such multiple line entries, the prompt shows the number of current lines and total line count instead of the usual username and system name.
 
 ```
 line 2 of 3> :put (\
 ```
 
-有时命令会要求用户提供额外输入。例如，命令 `/password` 会要求输入旧密码和新密码。此时，提示符会显示所请求值的名称，后跟一个冒号和一个空格。
+Sometimes commands ask for additional input from the user. For example, the command `/password` asks for old and new passwords. In such cases, the prompt shows the name of the requested value, followed by a colon and a space.
 
 ```ros
     [admin@MikroTik] > /password
@@ -130,9 +125,9 @@ line 2 of 3> :put (\
 
 ## Hierarchy
 
-控制台允许使用文本命令配置路由器的设置。由于可用命令众多，这些命令被划分为若干组，并按层级菜单结构组织。菜单层级的名称反映了相应部分中可访问的配置信息。
+The console allows the configuration of the router's settings using text commands. Since there are a lot of available commands, they are split into groups organized into hierarchical menu levels. The name of a menu level reflects the configuration information accessible in the relevant section.
 
-例如，可以执行 `/ip/route/print` 命令：
+For example, you can issue the `/ip/route/print` command:
 
 ```ros
 [admin@MikroTik] > /ip/route/print 
@@ -148,7 +143,7 @@ B - blackhole, U - unreachable, P - prohibit
 [admin@MikroTik] >
 ```
 
-不必在每条命令前都输入 `/ip/route` 路径，只需输入一次该路径，即可进入菜单层级中的这个分支。因此，上一个示例也可以这样执行：
+Instead of typing `/ip/route` path before each command, the path can be typed only once to move into this particular branch of the menu hierarchy. Thus, the previous example could also be executed like this:
 
 ```ros
 [admin@MikroTik] > /ip/route 
@@ -165,9 +160,9 @@ DST-ADDRESS PREF-SRC G GATEWAY DIS INTE...
 [admin@MikroTik] /ip/route>
 ```
 
-路径中的每个单词可用**空格**或 `/` 分隔。
+Each word in the path can be separated by a **space** or by `/`.
 
-请注意，提示符会随您在菜单层级中的位置而变化。要再次返回顶层，请键入 `/`。
+Notice that the prompt changes to reflect where you are located in the menu hierarchy. To move to the top level again, type `/`
 
 ```ros
 [admin@MikroTik] > /ip/route 
@@ -175,14 +170,14 @@ DST-ADDRESS PREF-SRC G GATEWAY DIS INTE...
 [admin@MikroTik] >
 ```
 
-要上移一个命令层级，请输入 `..`。
+To move up one command level, type `..`
 
 ```ros
 [admin@MikroTik] /ip/route> .. 
 [admin@MikroTik] /ip>
 ```
 
-您也可以使用 `/` 和 `..` 从其他菜单层级执行命令，而无需切换当前层级：
+You can also use `/` and `..` to execute commands from other menu levels without changing the current level:
 
 ```ros
 [admin@MikroTik] /ip/route> /ping 10.0.0.1 
@@ -200,25 +195,25 @@ Flags: X - disabled, I - invalid
 [admin@MikroTik] /ip/firewall/nat>
 ```
 
-## 条目名称和编号 {#item-names-and-numbers}
+## Item Names and Numbers
 
-许多命令级别使用条目数组进行操作：接口、路由、用户等。这类数组显示为外观相似的列表。列表中的所有条目都带有条目编号，编号之后是标志和参数值。
+Many of the command levels operate with arrays of items: interfaces, routes, users, and so on. Such arrays are displayed in similar-looking lists. All items in the list have an item number followed by flags and parameter values.
 
-要修改条目的属性，必须使用 **set** 命令并指定条目的名称或编号。
+To change the properties of an item, you have to use the **set** command and specify the name or number of the item.
 
-### 条目名称 {#item-names}
+### Item Names
 
-某些列表中的条目带有各自指定的名称，例如 `/interface` 或 `/user` 层级。在这些层级中，可以使用条目名称代替条目编号。
+Some lists have items with specific names assigned to each of them. Examples are `/interface` or `/user` levels. There you can use item names instead of item numbers.
 
-无需先使用 **print** 命令即可按名称访问项目；与编号不同，名称并非由控制台内部指派，而是项目自身的属性。因此，它们不会自行变化。不过，当多个用户同时更改路由器配置时，可能出现各种不常见的情况。通常，项目名称比编号更“稳定”，也更具说明性，因此在编写控制台脚本时应优先使用名称而非编号。
+You do not have to use the **print** command before accessing items by their names, which, as opposed to numbers, are not assigned by the console internally, but are properties of the items. Thus, they would not change on their own. However, there are all kinds of obscure situations possible when several users are changing the router's configuration at the same time. Generally, item names are more "stable" than the numbers, and also more informative, so you should prefer them to numbers when writing console scripts.
 
-### 项目编号 {#item-numbers}
+### Item Numbers
 
-条目编号由 print 命令分配，且并非固定不变：连续执行两次 print 命令时，条目的排序可能不同。不过，最近几次 print 命令的结果会被记住，因此编号一旦分配，即使在执行 **add**、**remove** 和 **move** 操作之后也仍然可以使用。条目编号按会话分配；在你退出控制台或执行下一条 print 命令之前，它们保持不变。此外，每个条目列表的编号都是独立分配的，例如 `/ip/address/print` 不会改变 `/interface` 列表的编号。
+Item numbers are assigned by the print command and are not constant - two successive print commands may order items differently. But the results of the last print commands are memorized and, thus, once assigned, item numbers can be used even after **add**, **remove,** and **move** operations. Item numbers are assigned on a per-session basis; they remain the same until you quit the console or until the next print command is executed. Also, numbers are assigned separately for every item list, so for example, the `/ip/address/print` does not change the numbering of the `/interface` list.
 
-即使不运行 **print** 命令，也可以使用条目编号。编号的分配方式与执行了 **print** 命令时完全相同。
+It is possible to use item numbers without running the **print** command. Numbers are assigned just as if the **print** command was executed.
 
-对于某些命令，可以将多个项目指定为目标。几乎所有能填写项目编号的地方，都可以填写编号列表。
+You can specify multiple items as targets for some commands. Almost everywhere, where you can write the number of an item, you can also write a list of numbers.
 
 ```ros
 [admin@MikroTik] > /interface/print 
@@ -240,45 +235,46 @@ Flags: X - disabled, D - dynamic, R - running
 ```
 
 :::warning
-不要在脚本中使用项目编号。在 **scheduler**、**scripts** 等中编辑项目时，这种方式并不可靠。请改用 **find** 命令。详情请参阅[脚本编写文档](/docs/developer-guides/scripting)。另请参阅[脚本示例](/docs/developer-guides/scripting/scripting-examples)。
+Do not use item numbers in scripts. It is not a reliable way to edit items in the **scheduler**, **scripts**, and so on. Instead, use the **find** command. More info in the [scripting documentation](/docs/developer-guides/scripting). Also look at [scripting examples](/docs/developer-guides/scripting/scripting-examples).
 :::
 
-## 通用命令 {#general-commands}
+## General Commands
 
-有些命令几乎在所有菜单层级中通用，即：**add**、**edit**、**find**、**move**、**print**、**remove**、**set**、**reset**、**export**、**get**、**enable**、**disable** 和 **comment**。这些命令在不同菜单层级中的行为类似。有关详细说明和参数，请参阅 [脚本命令](/docs/developer-guides/scripting#commands) 参考文档。
+Some commands are common to nearly all menu levels, namely: **add**, **edit**, **find**, **move**, **print**, **remove**, **set**, **reset**, **export**, **get**, **enable**, **disable**, and **comment**. These commands have similar behavior throughout different menu levels. For detailed descriptions and parameters, see the [Scripting Commands](/docs/developer-guides/scripting#commands) reference.
 
 :::info
-命令可以组合使用。以下是同一命令的两个变体，它们通过查找注释来插入新的防火墙过滤条目：
+You can combine commands. Here are two variants of the same command that place a new firewall filter entry, by looking up the comment:
 
 ```ros
 /ip/firewall/filter/add chain=forward place-before=[find where comment=CommentX]
 /ip/firewall/filter/add chain=forward place-before="CommentX"
 ```
+
 :::
 
-## 编辑模式 {#edit-modes}
+## Edit Modes
 
-控制台行编辑器可以在多行模式或单行模式下工作。
+The console line editor works either in multiline mode or in single-line mode.
 
-在多行模式下，行编辑器会显示完整的输入行，即使它超过单个终端行的长度。它还使用全屏编辑器来编辑大型文本值，例如脚本。
+In multiline mode, the line editor displays the complete input line, even if it is longer than a single terminal line. It also uses a full-screen editor for editing large text values, such as scripts.
 
-在单行模式下，行编辑只使用一个终端行，长行会在光标附近截断显示。该模式下不使用全屏编辑器。
+In single-line mode, only one terminal line is used for line editing, and long lines are shown truncated around the cursor. A full-screen editor is not used in this mode.
 
-模式的选择取决于检测到的终端能力。
+The choice of modes depends on detected terminal capabilities.
 
-## 输入模式 {#input-modes}
+## Input Modes
 
-可以在多种输入模式之间切换：
+It is possible to switch between several input modes:
 
-- **普通模式**：由普通命令提示符表示。
-- **安全模式**：由命令提示符后的 SAFE 字样表示。
-- **Hot-lock 模式**：由额外的黄色 > 表示。可自动补全命令。
+- **Normal mode** - indicated by a normal command prompt.
+- **Safe mode** - indicated by the word SAFE after the command prompt.
+- **Hot-lock mode** - indicated by an additional yellow >. Autocompletes commands.
 
-### 安全模式 {#safe-mode}
+### Safe Mode
 
-有时，对路由器配置的更改会导致路由器无法访问（本地控制台除外）。这通常是无意造成的，但一旦与路由器的连接已经断开，就无法撤销上一次更改。安全模式可用于将此类风险降到最低。
+It is sometimes possible to change the router configuration in a way that makes the router inaccessible (except from the local console). Usually, this is done by accident, but there is no way to undo the last change when the connection to the router is already cut. Safe mode can be used to minimize such risk.
 
-WinBox 图形界面中的“**Safe Mode**”按钮可用于进入安全模式；在 CLI 中，可使用键盘快捷键 <kbd>F4</kbd> 或按 <kbd>Control</kbd>+<kbd>X</kbd> 进入。若不保存 CLI 中所做的修改并退出，请按 <kbd>Control</kbd>+<kbd>D</kbd>。
+The **"Safe Mode"** button in the WinBox GUI allows you to enter Safe Mode, while in the CLI, you can access it by either using the keyboard shortcut <kbd>F4</kbd> or pressing <kbd>Control</kbd>+<kbd>X</kbd>. To exit without saving the changes made in CLI, hit <kbd>Control</kbd>+<kbd>D</kbd>.
 
 ```ros
 [admin@MikroTik] /ip/route>[CTRL]+[X] 
@@ -288,7 +284,7 @@ WinBox 图形界面中的“**Safe Mode**”按钮可用于进入安全模式；
 
 ![](/img/12123ac32556cc95.png)
 
-显示 **Safe Mode taken** 消息，提示符会随之变化，表明该会话现已处于安全模式。路由器处于安全模式期间所做的所有配置更改（包括来自其他登录会话的更改），如果安全模式会话异常终止，都会被自动撤销。可以在系统历史记录中查看所有这类被自动撤销的更改，它们会带有 **F** 标记：
+Message **Safe Mode taken** is displayed and the prompt changes to reflect that session is now in safe mode. All configuration changes that are made (also from other login sessions), while the router is in safe mode, are automatically undone if the safe mode session terminates abnormally. You can see all such changes that are automatically undone, tagged with an **F** flag in the system history:
 
 ```ros
 [admin@MikroTik] /ip/route> 
@@ -301,36 +297,36 @@ Columns: ACTION, BY, POLICY
 F route 0.0.0.0/0 added  admin  write
 ```
 
-现在，如果 telnet 连接（或 WinBox 终端）被切断，那么一段时间后（TCP 超时为 **9** 分钟），在安全模式期间所做的所有更改都会被撤销。通过 <kbd>Control</kbd>+<kbd>D</kbd> 退出会话也会撤销所有安全模式更改，而 **/quit** 则不会。
+Now, if the telnet connection (or WinBox terminal) is cut, then after a while (TCP timeout is **9** minutes) all changes that were made while in safe mode are undone. Exiting the session by <kbd>Control</kbd>+<kbd>D</kbd> also undoes all safe mode changes, while **/quit** does not.
 
-如果其他用户尝试进入安全模式，将收到以下消息：
+If another user tries to enter safe mode, they are given the following message:
 
 ```ros
 [admin@MikroTik] > 
 Hijacking Safe Mode from someone - unroll/release/don't take it [u/r/d]:
 ```
 
-- [u] - 撤销所有安全模式更改，并将当前会话置于安全模式。
-- [r] - 保留当前所有安全模式更改，并将当前会话置于安全模式。安全模式的原所有者会收到有关此操作的通知：
+- [u] - undoes all safe mode changes, and puts the current session in safe mode.
+- [r] - keeps all current safe mode changes, and puts the current session in safe mode. The previous owner of safe mode is notified about this:
 
 ```ros
 [admin@MikroTik] /ip/firewall/rule/input 
 [Safe mode released by another user]
 ```
 
-- [d] - 保持一切原样。
+- [d] - leaves everything as-is.
 
-如果在安全模式下进行了过多更改，且历史记录中没有足够空间保存全部更改（当前历史记录最多保留 100 个最近的操作），则会话会自动退出安全模式，且不会自动撤销任何更改。因此，在安全模式下最好分小步修改配置。连续按两次 <kbd>Control</kbd>+<kbd>X</kbd> 是清空安全模式操作列表的简便方法。
+If too many changes are made while in safe mode, and there's no room in history to hold them all (currently history keeps up to the 100 most recent actions), then the session is automatically put out of safe mode, and no changes are automatically undone. Thus, it is best to change the configuration in small steps, while in safe mode. Pressing <kbd>Control</kbd>+<kbd>X</kbd> twice is an easy way to empty the safe mode action list.
 
 :::warning
-由于“Safe Mode”在用户会话中运行并保存配置更改，因此对于需要重启的命令（例如重置配置或从备份恢复），它会被忽略。
+As "Safe Mode" operates within the user's session and stores configuration changes, it is ignored for commands requiring a reboot, such as resetting configuration or restoring from a backup.
 :::
 
-### HotLock 模式 {#hotlock-mode}
+### HotLock Mode
 
-启用 HotLock 模式后，命令会自动补全。
+When HotLock mode is enabled, commands are auto-completed.
 
-按 <kbd>F7</kbd> 进入或退出 HotLock 模式。
+To enter/exit HotLock mode press <kbd>F7</kbd>.
 
 ```ros
 [admin@MikroTik] /ip/address> [F7]
@@ -338,15 +334,15 @@ Hijacking Safe Mode from someone - unroll/release/don't take it [u/r/d]:
 
 ```
 
-双 `>>` 表示已启用 HotLock 模式。例如，输入 "`/in et"` 时，会自动补全为：
+Double `>>` is an indication that HotLock mode is enabled. For example, if you type "`/in et"`, it is auto-completed to:
 
 ```ros
 [admin@MikroTik] /ip/address>> /interface/ethernet/
 ```
 
-### 锁定模式 {#lock-mode}
+### Lock Mode
 
-**:lock** 命令用于锁定屏幕。
+The **:lock** command locks the screen.
 
 ```ros
 [admin@MikroTik] > :lock
@@ -365,17 +361,17 @@ Session is locked       (Ctrl-D to Quit)
  password for admin: 
 ```
 
-## 快速输入 {#quick-typing}
+## Quick Typing
 
-控制台中有两项功能可让命令输入更快、更轻松：<kbd>Tab</kbd> 键补全和命令名称缩写。补全的工作方式与 UNIX 中的 bash shell 类似。在输入单词的一部分后按 <kbd>Tab</kbd> 键，控制台会在当前上下文中查找以该单词开头的命令。如果只有一个匹配项，它会自动补全该命令，并追加一个空格：
+Two features in the console help entering commands much quicker and easier - the <kbd>Tab</kbd> key completions, and abbreviations of command names. Completions work similarly to the bash shell in UNIX. If you press the <kbd>Tab</kbd> key after a part of a word, the console tries to find the command within the current context that begins with this word. If there is only one match, it is automatically appended, followed by a space:
 
-`/inte` <kbd>Tab</kbd> 变为 `/interface/`
+`/inte` <kbd>Tab</kbd> becomes `/interface/`
 
-如果有多个匹配项，但它们都有一个共同的起始部分，且该部分比你已输入的内容更长，则单词会补全到这一共同部分，且不追加空格：
+If there is more than one match, but they all have a common beginning, which is longer than that of what you have typed, then the word is completed to this common part, and no space is appended:
 
-`/interface/set e` <kbd>Tab</kbd> 变为 `/interface/set ether`
+`/interface/set e` <kbd>Tab</kbd> becomes `/interface/set ether`
 
-如果只输入了公共部分，按一次 <kbd>Tab</kbd> 不会有任何效果。不过，第二次按下时会以紧凑形式显示所有可能的补全项：
+If you've typed just the common part, pressing <kbd>Tab</kbd> once has no effect. However, pressing it for the second time shows all possible completions in compact form:
 
 ```ros
 [admin@MikroTik] > /interface/set e[Tab]_ 
@@ -385,9 +381,9 @@ ether1 ether5
 [admin@MikroTik] > interface set ether_
 ```
 
-<kbd>Tab</kbd> 键几乎可用于控制台可能知道可能值的任何上下文——命令名、参数名、只有几个可能值的参数（例如某些列表中的条目名称，或防火墙和 NAT 规则中的协议名称）。无法补全数字、IP 地址和类似值。
+The <kbd>Tab</kbd> key can be used in almost any context where the console might have a clue about possible values - command names, argument names, arguments that have only several possible values (like names of items in some lists or names of protocols in firewall and NAT rules). You cannot complete numbers, IP addresses, and similar values.
 
-输入时减少按键次数的另一种方法是缩写命令名和参数名。只需输入命令名的开头部分，若无歧义，控制台会将其视为完整名称。因此，输入：
+Another way to press fewer keys while typing is to abbreviate command and argument names. You can type only the beginning of the command name, and, if it is not ambiguous, the console accepts it as a full name. So typing:
 
 ```ros
 [admin@MikroTik] > pin 10.1 c 3 si 100
@@ -399,7 +395,7 @@ equals:
 [admin@MikroTik] > ping 10.0.0.1 count 3 size 100
 ```
 
-不仅可以补全名称的开头，还可以补全名称中任意有辨识度的子串：如果没有精确匹配，控制台会开始查找这样的词——以正在补全的字符串作为多词名称各单词首字母的词，或仅按相同顺序包含该字符串中字母的词。如果只找到这样一个词，就会在光标位置补全。例如：
+It is possible to complete not only the beginning, but also any distinctive substring of a name: if there is no exact match, the console starts looking for words that have the string being completed as the first letters of a multiple-word name, or that simply contain letters of this string in the same order. If a single such word is found, it is completed at the cursor position. For example:
 
 ```ros
 [admin@MikroTik] > /interface/x[TAB][TAB]_ 
@@ -409,13 +405,13 @@ dot1x  vxlan  export
 
 ```
 
-## 控制台搜索 {#console-search}
+## Console Search
 
-控制台搜索允许在 RouterOS 菜单列表和历史记录中执行关键字搜索。可通过 <kbd>Control</kbd>+<kbd>R</kbd> 快捷键打开搜索提示符。
+Console search allows performing keyword search through the list of RouterOS menus and the history. The search prompt is accessible with the <kbd>Control</kbd>+<kbd>R</kbd> shortcut.
 
-## 内部聊天系统 {#internal-chat-system}
+## Internal Chat System
 
-RouterOS 控制台内置了内部聊天系统。远程管理员可以直接在 RouterOS CLI 中相互交谈。要开始对话，请在要发送的消息前加上 # 符号。发送消息时，所有已登录的用户都能看到该消息。
+RouterOS console has a built-in internal chat system. This allows remotely located admins to talk to each other directly in RouterOS CLI. To start the conversation, prefix the intended message with the # symbol. Anyone who is logged in at the time of sending the message sees it.
 
 ```ros
 [admin@MikroTik] > # ready to break internet?
@@ -431,42 +427,42 @@ admin: ready to break internet?
 [fake_admin@MikroTik] > 
 ```
 
-## 设置 {#settings}
+## Settings
 
-在 [`/console/settings`](/docs/cli-reference/console/settings) 菜单中，可以启用一个选项，将文件名中的保留字符替换为下划线。
+In the [`/console/settings`](/docs/cli-reference/console/settings) menu, it is possible to enable an option for replacing reserved characters with underscores for file names.
 
-## 内置帮助 {#built-in-help}
+## Built-in Help
 
-控制台提供内置帮助。按 <kbd>F1</kbd> 可获取控制台通用用法帮助。一般规则是：帮助会显示在按下 <kbd>F1</kbd> 的位置可以输入的内容（类似于连按两次 <kbd>Tab</kbd> 键，但以详细形式呈现并附带说明）。
+The console has built-in help. Press <kbd>F1</kbd> for general console usage help. The general rule is that help shows what you can type in a position where <kbd>F1</kbd> was pressed (similarly to pressing <kbd>Tab</kbd> key twice, but in verbose form and with explanations).
 
-## 按键列表 {#list-of-keys}
+## List of Keys
 
-| 按键 | 说明 |
+| Key | Description |
 | :-- | :-- |
-| <kbd>F1</kbd> | 显示上下文相关帮助 |
-| <kbd>F3</kbd> or <kbd>Control</kbd>+<kbd>R</kbd> | 搜索命令历史记录 |
-| <kbd>F4</kbd> or <kbd>Control</kbd>+<kbd>X</kbd> | 切换安全模式 |
-| <kbd>F5</kbd> or <kbd>Control</kbd>+<kbd>L</kbd> | 重置终端并重绘屏幕 |
-| <kbd>F7</kbd> | 切换热锁模式 |
-| <kbd>F8</kbd> | 打印完整的多行输入 |
-| <kbd>Tab</kbd> | 执行行补全。再次按下时，显示可能的补全项。 |
-| <kbd>Control</kbd>+<kbd>C</kbd> | 中断当前操作 |
-| <kbd>Control</kbd>+<kbd>D</kbd> | 终止会话（在空提示符下） |
-| <kbd>Control</kbd>+<kbd>K</kbd> | 删除到行尾 |
-| <kbd>Control</kbd>+<kbd>U</kbd> | 删除到行首 |
-| <kbd>Control</kbd>+<kbd>T</kbd> | 切换到后台任务 |
-| <kbd>Control</kbd>+<kbd>\\</kbd> | 在光标处拆分行。在光标位置插入换行符。 |
-| <kbd>Control</kbd>+<kbd>B</kbd> or <kbd>←</kbd> | 光标向后移动一个字符 |
-| <kbd>Control</kbd>+<kbd>F</kbd> or <kbd>→</kbd> | 光标向前移动一个字符 |
-| <kbd>Control</kbd>+<kbd>P</kbd> or <kbd>↑</kbd> | 转到上一行。如果这是输入的第一行，则从历史记录中调出上一条输入。 |
-| <kbd>Control</kbd>+<kbd>N</kbd> or <kbd>↓</kbd> | 转到下一行。如果这是输入的最后一行，则从历史记录中调出下一条输入。 |
-| <kbd>Control</kbd>+<kbd>A</kbd> or <kbd>Home</kbd> | 将光标移到行首。如果光标已在行首，则转到当前输入第一行的开头。 |
-| <kbd>Control</kbd>+<kbd>E</kbd> or <kbd>End</kbd> | 将光标移到行尾。如果光标已在行尾，则将其移到当前输入最后一行的末尾。 |
-| <kbd>Delete</kbd> | 删除光标处的字符 |
-| <kbd>Control</kbd>+<kbd>H</kbd> or <kbd>Backspace</kbd> | 删除光标前的字符并将光标后退一个位置 |
-| <kbd>#</kbd> | 向内部聊天系统发送消息 |
-| **/** | 上移到基础层级 |
-| **..** | 上移一级 |
-| **/command** | 在基础层级使用命令 |
+| <kbd>F1</kbd> | Show context-sensitive help |
+| <kbd>F3</kbd> or <kbd>Control</kbd>+<kbd>R</kbd> | Search command history |
+| <kbd>F4</kbd> or <kbd>Control</kbd>+<kbd>X</kbd> | Toggle safe mode |
+| <kbd>F5</kbd> or <kbd>Control</kbd>+<kbd>L</kbd> | Reset terminal and repaint screen |
+| <kbd>F7</kbd> | Toggle hot-lock mode |
+| <kbd>F8</kbd> | Print entire multiline input |
+| <kbd>Tab</kbd> | Perform line completion. When pressed a second time, show possible completions. |
+| <kbd>Control</kbd>+<kbd>C</kbd> | Interrupt current action |
+| <kbd>Control</kbd>+<kbd>D</kbd> | Terminate session (on empty prompt) |
+| <kbd>Control</kbd>+<kbd>K</kbd> | Delete to the end of the line |
+| <kbd>Control</kbd>+<kbd>U</kbd> | Delete to the beginning of the line |
+| <kbd>Control</kbd>+<kbd>T</kbd> | Switch to a background task |
+| <kbd>Control</kbd>+<kbd>\\</kbd> | Split line at cursor. Insert newline at the cursor position. |
+| <kbd>Control</kbd>+<kbd>B</kbd> or <kbd>←</kbd> | Move cursor backward one character |
+| <kbd>Control</kbd>+<kbd>F</kbd> or <kbd>→</kbd> | Move cursor forward one character |
+| <kbd>Control</kbd>+<kbd>P</kbd> or <kbd>↑</kbd> | Go to the previous line. If this is the first line of input, recall previous input from history. |
+| <kbd>Control</kbd>+<kbd>N</kbd> or <kbd>↓</kbd> | Go to the next line. If this is the last line of input, recall the next input from history. |
+| <kbd>Control</kbd>+<kbd>A</kbd> or <kbd>Home</kbd> | Move the cursor to the beginning of the line. If the cursor is already at the beginning, go to the beginning of the first line of the current input. |
+| <kbd>Control</kbd>+<kbd>E</kbd> or <kbd>End</kbd> | Move the cursor to the end of the line. If the cursor is already at the end, move it to the end of the last line of the current input. |
+| <kbd>Delete</kbd> | Remove character at the cursor |
+| <kbd>Control</kbd>+<kbd>H</kbd> or <kbd>Backspace</kbd> | Remove character before cursor and move the cursor back one position |
+| <kbd>#</kbd> | Send a message to the internal chat system |
+| **/** | Move up to base level |
+| **..** | Move up one level |
+| **/command** | Use command at the base level |
 
 <kbd>Up</kbd>, <kbd>Down</kbd> and split keys leave the cursor at the end of the line.

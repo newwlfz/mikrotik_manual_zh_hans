@@ -3,11 +3,11 @@ title: "MQTT 和 Azure 配置"
 description: "将 MikroTik MQTT 数据发布到 Microsoft Azure IoT，涵盖 Azure 账户设置、设备凭据和 MQTT 代理配置。"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T17:00:18.755Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "MQTT 和 Azure 配置"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 简介 {#introduction}
@@ -75,9 +75,9 @@ Azure 提供许多不同的选项和服务，其中许多选项和服务都有�
 ### RouterOS 配置 {#routeros-configuration}
 
 :::info
-要配置 MQTT，请先确保已安装 **iot** 软件包。
+配置 MQTT 之前，请确保已预先安装 **iot** 软件包。
 :::
-本示例使用 [KNOT](https://mikrotik.com/product/knot) 作为网关，并通过专门为 KNOT 创建的脚本发布数据。在实际应用场景中，你可以使用任意已安装 iot 软件包的 RouterOS 设备发布所需数据。
+在本示例中，使用 [KNOT](https://mikrotik.com/product/knot) 作为网关，并使用一个（专为 KNOT 创建的）脚本来发布数据。在您的具体应用场景中，可使用任意 RouterOS 设备（已安装 iot 软件包）发布所需的数据。
 
 #### 证书 {#certificates-1}
 
@@ -87,7 +87,7 @@ Azure 提供许多不同的选项和服务，其中许多选项和服务都有�
 
 ![](/img/436f4a58da3dbccc.webp)
 
-转到 System>Certificates，并导入全部 3 个文件（通过“Import”按钮逐个导入）：
+转到 System>Certificates 并导入全部 3 个文件（通过“Import”按钮，逐个导入）：
 
 ![](/img/7063592cc6f64e86.webp)
 
@@ -115,7 +115,7 @@ Azure 提供许多不同的选项和服务，其中许多选项和服务都有�
 
 有关所需设置的更多信息，请参阅[此处](https://learn.microsoft.com/en-us/azure/iot-hub/iot-mqtt-connect-to-iot-hub#using-the-mqtt-protocol-directly-as-a-device)。
 
-单击“Apply”和“OK”，完成 broker 配置。
+单击“Apply”和“OK”，完成 broker 的设置。
 
 #### 使用脚本发布 MQTT 消息 {#mqtt-publish-with-a-script}
 

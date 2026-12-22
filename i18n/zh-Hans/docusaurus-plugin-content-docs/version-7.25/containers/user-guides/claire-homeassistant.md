@@ -1,5 +1,5 @@
 ---
-title: "将 Claire 与 hAP be³ Media 上的 Home Assistant 配对"
+title: "在 hAP be³ Media 上将 Claire 与 Home Assistant 配对"
 description: "在 hAP be³ Media 上安装支持 Thread 的 Home Assistant 应用，并使用 Home Assistant Companion 应用配对 Claire 空气质量传感器。"
 tags:
   - 'container'
@@ -8,11 +8,11 @@ tags:
   - 'thread'
 source: https://manual.mikrotik.com/docs/7.25/containers/user-guides/claire-homeassistant
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T03:08:17.167Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 sidebar_label: "Claire 和 Home Assistant"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 将 Claire 或 Claire Lite 空气质量传感器与 **hAP be³ Media** 上的 Home Assistant 配对，即可在手机或网页浏览器中查看传感器读数，并将其用于自动化和警报。
@@ -30,18 +30,18 @@ Claire 通过 **Matter over Thread** 连接。路由器内置的 Thread 无线�
 准备以下内容：
 
 - 一台 hAP be³ Media，可接入互联网。
-- 一个连接至路由器的 USB 存储设备，用于存储应用。如果该存储设备尚未在 RouterOS 中就绪，请参阅[磁盘设置说明](/docs/storage)。
+- 一个连接至路由器的 USB 存储设备，用于存储应用。如果该存储设备尚未在 RouterOS 中就绪，请参阅[磁盘设置说明](../../storage.md)。
 - 一台已通电且位于路由器覆盖范围内的 Claire 或 Claire Lite。
 - 一部已安装 Home Assistant Companion 应用、已启用 Bluetooth 且可接入路由器 Wi-Fi 网络的手机。
 
 将计算机和手机连接到路由器的本地网络，以进行设置和配对。
 
-如果已重新安装 RouterOS 或重置设备，检查是否已安装 `container` 软件包，并在 [device-mode](/docs/system-information-and-utilities/device-mode) 中启用 Container 支持。必要时恢复这些设置。确认 device-mode 变更需要物理访问路由器。如缺少应用配置，运行 Apps 设置向导。
+如果已重新安装 RouterOS 或重置设备，检查是否已安装 `container` 软件包，并在 [device-mode](../../system-information-and-utilities/device-mode.md) 中启用 Container 支持。必要时恢复这些设置。确认 device-mode 变更需要物理访问路由器。如缺少应用配置，运行 Apps 设置向导。
 
 ## 安装 Home Assistant 应用 {#install-the-home-assistant-app}
 
 1. 使用 WinBox 或 WebFig 连接到 hAP be³ Media，并打开 **App** 菜单。
-2. 若尚未配置应用存储和网络，选择 **Setup**。选择 USB 存储设备、LAN 网桥和路由器的 LAN IP 地址。详情请参阅 [Apps 设置向导](/docs/containers/apps#setup-wizard)。
+2. 若尚未配置应用存储和网络，选择 **Setup**。选择 USB 存储设备、LAN 网桥和路由器的 LAN IP 地址。详情请参阅 [Apps 设置向导](../apps.md#setup-wizard)。
 
    ![WinBox App setup wizard with usb1 selected as the Apps Disk.](/img/5a42992dfe165dd4.webp)
 

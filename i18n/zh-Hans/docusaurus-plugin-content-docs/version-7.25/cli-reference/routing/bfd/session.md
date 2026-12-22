@@ -2,10 +2,10 @@
 title: "session"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/bfd/session
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T19:22:38.834Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -27,7 +27,7 @@ translation_source: "tm"
 <ArgTableRow arg="state-changes" typ="num"></ArgTableRow>
 <ArgTableRow arg="uptime" typ="time"></ArgTableRow>
 <ArgTableRow arg="desired-tx-interval" typ="time"></ArgTableRow>
-<ArgTableRow arg="actual-tx-interval" typ="time">real-time frequency at which the device currently sends BFD control packets.</ArgTableRow>
+<ArgTableRow arg="actual-tx-interval" typ="time">设备当前发送 BFD 控制数据包的实时频率。</ArgTableRow>
 <ArgTableRow arg="required-min-rx" typ="time"></ArgTableRow>
 <ArgTableRow arg="remote-min-rx" typ="time"></ArgTableRow>
 <ArgTableRow arg="remote-min-tx" typ="time"></ArgTableRow>

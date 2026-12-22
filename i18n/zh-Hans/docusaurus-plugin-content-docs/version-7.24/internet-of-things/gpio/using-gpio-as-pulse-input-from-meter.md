@@ -1,13 +1,13 @@
 ---
-title: "使用 GPIO 作为仪表设备的脉冲输入"
+title: "将 GPIO 用作计量设备的脉冲输入"
 description: "使用 MikroTik 设备的 GPIO 作为脉冲输入，读取水表、电表或其他仪表，并通过 RouterOS 脚本对脉冲进行计数。"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "使用 GPIO 作为仪表设备的脉冲输入"
-translated_at: "2026-12-13T17:29:37.943Z"
+sidebar_label: "使用 GPIO 作为来自计量设备的脉冲输入"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 有些水表、电能表或其他仪表具有脉冲输出。仪表规格说明中会描述多少个脉冲代表一个整数计量单位。例如，用于编写本手册的电能表每 1kWh 产生 1000 个脉冲，因此每个脉冲为 1Wh。可以使用 KNOT 的数字 GPIO 输入（pin5）读取这些脉冲，并统计电能表后端的电能消耗。为此，需要绘制一个简单的 MOSFET 电路图，并按下图连接所有部件：

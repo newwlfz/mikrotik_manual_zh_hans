@@ -2,18 +2,14 @@
 title: "option"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dhcp-client/option
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T12:36:08.961Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
 
 ## ip/dhcp-client/option 
-**类型：** 目录
+**类型：** Directory
 
-DHCP Client 可向 DHCP Server 发送的选项。客户端发送其 `dhcp-options` 属性中列出的选项。详情请参阅 [DHCP Client](/docs/network-management/dhcp/client)。
+Options the DHCP client can send to the DHCP server. A client sends the options listed in its `dhcp-options` property. For details, see [DHCP Client](/docs/network-management/dhcp/client).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">Predefined option.</ArgTableRow>

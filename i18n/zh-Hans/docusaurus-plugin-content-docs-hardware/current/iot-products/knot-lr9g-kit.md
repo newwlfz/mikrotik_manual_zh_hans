@@ -3,6 +3,9 @@ title: "KNOT LR9G kit"
 slug: /knot-lr9g-kit
 source: https://manual.mikrotik.com/hardware/knot-lr9g-kit
 captured_at: '2026-12-21T10:04:38.427Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/knot-lr9g-kit-b74fa0b50265ed036c2a40802b068492.pdf" target="_blank" rel="noopener">PDF 文件</a>。

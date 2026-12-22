@@ -8,11 +8,7 @@ tags:
   - 'iot'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T13:09:23.493Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 sidebar_label: "用户指南"
-translation_source: "llm"
 ---
 
 本节介绍 LoRa 用户指南和设置示例。可通过本节将 RouterOS LoRa 网关连接到 AWS LoRaWAN、The Things Stack 及相关部署，或设置 MikroTik LoRa 传感器设备。

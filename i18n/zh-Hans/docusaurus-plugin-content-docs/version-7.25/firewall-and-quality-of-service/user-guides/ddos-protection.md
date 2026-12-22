@@ -7,11 +7,11 @@ tags:
   - 'syn-flood'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/user-guides/ddos-protection
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:00:35.220Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 sidebar_label: "DDoS 防护"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 拒绝服务（DoS）攻击或分布式拒绝服务（DDoS）攻击是一种恶意行为：攻击者以大量 Internet 流量淹没目标或其周边基础设施，从而中断目标服务器、服务或网络的正常流量。DDoS 攻击有多种类型，例如 HTTP 泛洪、SYN 泛洪和 DNS 放大。
@@ -22,7 +22,7 @@ sidebar_label: "DDoS 防护"
 
 路由器上的任何规则都无法应对占满 Internet 连接本身的攻击：流量抵达时带宽已被占用。此类攻击必须由 ISP 在上游进行过滤。
 
-这些规则是正确配置的防火墙的补充，不能替代防火墙。基本配置请参阅 [保护路由器安全](/docs/getting-started/securing-your-router)。
+这些规则是正确配置的防火墙的补充，不能替代防火墙。基本配置请参阅 [保护路由器安全](../../getting-started/securing-your-router.md)。
 
 ## 检测并丢弃连接洪泛 {#detect-and-drop-connection-floods}
 
@@ -113,8 +113,8 @@ SYN-ACK 洪水攻击是向目标服务器以高速率发送伪造 SYN-ACK 数据
 
 ## 相关主题 {#related-topics}
 
-- [SSH 防暴力破解](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention) 通过地址列表采用相同方式，保护路由器自身的 SSH 服务免受密码猜测攻击。
-- [端口敲门](/docs/firewall-and-quality-of-service/user-guides/port-knocking) 在客户端发送正确的连接尝试序列之前，保持管理端口关闭。
-- [连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking) 说明规则所匹配的连接状态。
+- [SSH 防暴力破解](./bruteforce-prevention.md) 通过地址列表采用相同方式，保护路由器自身的 SSH 服务免受密码猜测攻击。
+- [端口敲门](./port-knocking.md) 在客户端发送正确的连接尝试序列之前，保持管理端口关闭。
+- [连接跟踪](../connection-tracking.md) 说明规则所匹配的连接状态。
 
-所有规则属性，请参阅 CLI 参考中的 [`/ip/firewall/filter`](/docs/cli-reference/ip/firewall/filter)、[`/ip/firewall/raw`](/docs/cli-reference/ip/firewall/raw) 和 [`/ip/settings`](/docs/cli-reference/ip/settings)。
+所有规则属性，请参阅 CLI 参考中的 [`/ip/firewall/filter`](../../cli-reference/ip/firewall/filter.md)、[`/ip/firewall/raw`](../../cli-reference/ip/firewall/raw.md) 和 [`/ip/settings`](../../cli-reference/ip/settings.md)。

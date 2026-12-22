@@ -2,9 +2,9 @@
 title: "member"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/list/member
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T02:27:47.223Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -20,15 +20,15 @@ translation_source: "llm"
 :::
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Member entry is disabled.</ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic">Dynamically added member.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">成员条目已禁用。</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">动态添加的成员。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="list" typ="enum" mandatory="1">Name of the interface list to which the member belongs.</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">Name of the interface that is a member of the list.</ArgTableRow>
+<ArgTableRow arg="list" typ="enum" mandatory="1">成员所属接口列表的名称。</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">作为该列表成员的接口名称。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="dynamic" typ="bool">Whether the member was added dynamically.</ArgTableRow>
+<ArgTableRow arg="dynamic" typ="bool">成员是否为动态添加。</ArgTableRow>
 </ArgTable>

@@ -2,9 +2,9 @@
 title: "static-neighbor"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/ospf/static-neighbor
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T01:53:18.099Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -21,8 +21,8 @@ OSPF 邻居的静态配置。在非广播多路访问网络中为必需项。
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="area" typ="enum" mandatory="1">Name of the area the neighbor belongs to.</ArgTableRow>
-<ArgTableRow arg="address" typ="address (flags=46i)" mandatory="1">The unicast IP address and an interface that can be used to reach the IP of the neighbor. For example, `address=1.2.3.4%ether1` indicates that a neighbor with IP `1.2.3.4` is reachable on the `ether1` interface.</ArgTableRow>
+<ArgTableRow arg="area" typ="enum" mandatory="1">邻居所属区域的名称。</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46i)" mandatory="1">单播 IP 地址以及可用于到达邻居 IP 的接口。例如，`address=1.2.3.4%ether1` 表示 IP 为 `1.2.3.4` 的邻居可通过 `ether1` 接口到达。</ArgTableRow>
 <ArgTableRow arg="instance-id" typ="num"></ArgTableRow>
-<ArgTableRow arg="poll-interval" typ="time">How often to send hello messages to the neighbors that are in a `down` state (i.e., there is no traffic from them).</ArgTableRow>
+<ArgTableRow arg="poll-interval" typ="time">向处于 `down` 状态（即没有来自它们的流量）的邻居发送 hello 消息的频率。</ArgTableRow>
 </ArgTable>

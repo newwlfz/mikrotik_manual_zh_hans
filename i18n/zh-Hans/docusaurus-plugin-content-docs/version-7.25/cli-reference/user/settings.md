@@ -2,9 +2,9 @@
 title: "settings"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/user/settings
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T02:11:50.734Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -13,9 +13,9 @@ translation_source: "llm"
 ## user/settings
 **类型：** 设置目录
 
-在 [`/user`](/docs/cli-reference) 中添加用户或使用 `/password` 更改密码时，将强制执行密码复杂度策略。完整指南请参阅 [用户](/docs/authentication-authorization-accounting/user)。
+在 [`/user`](../../cli-reference.md) 中添加用户或使用 `/password` 更改密码时，将强制执行密码复杂度策略。完整指南请参阅 [用户](../../authentication-authorization-accounting/user.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="minimum-password-length" typ="num">Shortest accepted password length, in characters. A shorter password is rejected with "password is too short - must be at least N characters". Range 0 to 4294967295. Default: 0.</ArgTableRow>
-<ArgTableRow arg="minimum-categories" typ="num">Number of character categories a password must use, out of four: digits, lowercase letters, uppercase letters and symbols. A weaker password is rejected with "password is too weak - it must contain characters from at least N categories (digits, lower and upper case letters, symbols)". Range 0 to 4. Default: 0.</ArgTableRow>
+<ArgTableRow arg="minimum-password-length" typ="num">密码最短可接受长度，以字符为单位。较短的密码会被拒绝，并提示 "password is too short - must be at least N characters"。取值范围 0 到 4294967295。默认值：0。</ArgTableRow>
+<ArgTableRow arg="minimum-categories" typ="num">密码必须使用的字符类别数量，共四类：数字、小写字母、大写字母和符号。较弱的密码会被拒绝，并提示 "password is too weak - it must contain characters from at least N categories (digits, lower and upper case letters, symbols)"。取值范围 0 到 4。默认值：0。</ArgTableRow>
 </ArgTable>

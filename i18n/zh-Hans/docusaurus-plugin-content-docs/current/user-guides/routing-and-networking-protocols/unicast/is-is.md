@@ -8,6 +8,9 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/is-is
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 IS-IS（Intermediate System to Intermediate System）是一种内部网关协议（IGP），用于在一个自治系统内分发 IP 路由信息。它最初针对 CLNP 设计，后来扩展至支持 IP（Integrated IS-IS）。RouterOS 将其用于 IPv4 和 IPv6。

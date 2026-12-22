@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/ip-packing
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "IP 打包"
-translated_at: "2026-12-13T22:36:41.953Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 IP Packing 在网络链路上提供数据包封装服务。它支持将简单数据包聚合为更大的数据包，并压缩数据包内容。
@@ -48,13 +48,13 @@ IP Packing 在网络链路上提供数据包封装服务。它支持将简单数
 
 Router-A 和 Router-B 通过线缆连接，Router-A 上的接口为 ether1，Router-B 上的接口为 ether3。本示例将聚合来自 Router-A 的数据包，但会保持来自 Router-B 的数据包不变。在 Router-A 上：
 
-确保 discovery 已启用：
+确保已启用发现功能：
 
 ```ros
  /ip/neighbor/discovery/set ether1 discover=yes 
 ```
 
-为接口添加 packing 规则：
+为接口添加打包规则：
 
 ```ros
  /ip/packing/add interface=ether1 aggregated-size=1500 packing=simple unpacking=none 

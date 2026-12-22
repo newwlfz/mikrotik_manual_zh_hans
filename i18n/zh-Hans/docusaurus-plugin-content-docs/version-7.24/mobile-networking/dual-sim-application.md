@@ -1,5 +1,5 @@
 ---
-title: "双 SIM 卡应用"
+title: "双 SIM 应用"
 description: "本页介绍如何在 MikroTik RouterOS 中为双 SIM LTE 设备配置并自动切换 SIM 卡，包括初始设置步骤、漫游状态检查，以及根据 LTE 连接状态在归属网络与漫游网络之间切换的示例脚本。"
 tags:
   - 'ltm'
@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/dual-sim-application
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "双 SIM 卡应用"
-translated_at: "2026-12-13T19:31:18.731Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 摘要 {#summary}
@@ -23,7 +23,7 @@ translation_source: "llm"
 
 ### 初始设置 {#initial-settings}
 
-首先，请确保已为每张 SIM 卡正确设置 LTE 网络参数（由移动网络运营商提供）。可以使用默认 APN 配置文件，也可以创建两个单独的配置文件，请参阅此链接 - [LTE/5G#Quicksetupexample](/docs/mobile-networking/lte-5g#quick-setup-example)。本示例使用默认 APN 配置文件。
+首先，请确保已为每张 SIM 卡正确设置 LTE 网络参数（由移动网络运营商提供）。可以使用默认 APN 配置文件，也可以创建两个单独的配置文件，请参阅此链接 - [LTE/5G#Quicksetupexample](./lte-5g.md#quick-setup-example)。本示例使用默认 APN 配置文件。
 
 之后，使用以下命令启用数据漫游，以便连接到其他国家的数据提供商。这样可以跟踪漫游状态。
 
@@ -52,7 +52,7 @@ translation_source: "llm"
 
 ### 漫游脚本示例 {#roaming-script-example}
 
-现在创建一个将由调度器运行的脚本。该脚本将处理几个关键点：
+现在创建一个由调度器运行的脚本。该脚本将涵盖几个关键点：
 
 - 检查 LTE 接口是否已初始化（显示在 `/interface/lte` 中），否则尝试执行电源重置。
 - 检查是否已建立 LTE 连接（接口处于“running”状态），否则创建一条日志记录，并等待下一次调度器。

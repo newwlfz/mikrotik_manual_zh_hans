@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/map/ip"
 sidebar_position: 1
 title: "ip"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map/ip
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T23:07:38.462Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-21T10:04:37.938Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "tm"
 **系统能力：** rbswitch 和 crs_prestera
 **类型：** 目录
 
-将 DSCP 值与 QoS 配置文件进行匹配。
+Matches DSCP values to QoS profiles. A profile with `automap=yes` adds a dynamic entry (`D` flag) for its DSCP value; a static entry for the same value replaces it.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>

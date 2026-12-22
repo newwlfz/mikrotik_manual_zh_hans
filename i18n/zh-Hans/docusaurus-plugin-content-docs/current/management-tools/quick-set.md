@@ -9,10 +9,13 @@ tags:
   - 'wireless'
 source: https://manual.mikrotik.com/docs/management-tools/quick-set
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "快速设置"
 ---
 
-## 摘要 {#summary}
+## 摘要
 
 **Quick Set** 将家庭路由器的主要设置集中在一页。在 WinBox 中，连接到路由器，然后在左侧菜单中选择 **Quick Set**。还可以通过路由器的 IP 地址在 Web 界面中使用 Quick Set，在默认配置下通常为 `192.168.88.1`。
 

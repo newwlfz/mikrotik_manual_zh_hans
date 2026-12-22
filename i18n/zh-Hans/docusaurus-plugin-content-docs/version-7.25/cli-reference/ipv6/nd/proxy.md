@@ -2,10 +2,10 @@
 title: "proxy"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ipv6/nd/proxy
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T16:54:16.866Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -20,6 +20,6 @@ IPv6 邻居发现代理允许路由器或主机代表其他节点响应邻居发
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="address" typ="ip6Addr">IPv6 address the proxy takes ownership of.</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum">Interface on which the proxy operates for this IPv6 address.</ArgTableRow>
+<ArgTableRow arg="address" typ="ip6Addr">代理接管所有权的 IPv6 地址。</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum">该 IPv6 地址所用代理运行的接口。</ArgTableRow>
 </ArgTable>

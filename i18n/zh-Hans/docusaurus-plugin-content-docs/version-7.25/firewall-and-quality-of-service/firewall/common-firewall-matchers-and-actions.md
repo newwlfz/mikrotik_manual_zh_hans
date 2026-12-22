@@ -1,5 +1,5 @@
 ---
-title: "常用防火墙匹配器和操作"
+title: "常用防火墙匹配器与动作"
 description: "本页介绍 MikroTik RouterOS 防火墙统计信息和命令，详细说明如何查看 IPv4/IPv6 规则的匹配统计信息、重置计数器，并列出防火墙过滤中使用的常见匹配项，如 MAC 地址、接口、IP 范围和端口。"
 tags:
   - 'firewall'
@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "常用防火墙匹配器和操作"
-translated_at: "2026-12-16T04:34:40.398Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ## 统计信息 {#stats}

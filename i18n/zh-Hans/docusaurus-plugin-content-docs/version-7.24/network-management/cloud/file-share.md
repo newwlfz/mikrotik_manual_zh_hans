@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/network-management/cloud/file-share
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "文件共享"
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
 文件共享功能允许您使用路由器的外部存储，与互联网上的任何人共享文件。只需将 USB、nVME 或任何受支持的驱动器连接到设备，然后将完整的目录路径添加到 fileshare 菜单。路由器会使用 MikroTik 云服务，为您的路由器签发 HTTPS 证书和域名。随后可在 file-share 菜单中看到可分发给他人的 URL。您还可以启用允许任何人向路由器上传文件的功能。该 URL 是随机生成的，因此虽然知道链接的人都能使用，但只要您妥善保管，就只有持有链接的人才能使用。

@@ -8,13 +8,13 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/hardware/disks
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "磁盘"
-translated_at: "2026-12-13T15:30:57.057Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
-本节介绍 RouterOS 上的物理磁盘处理，包括磁盘检测、格式化、交换分区和 S.M.A.R.T.。有关网络存储协议（iSCSI、NFS、SMB、NVMe over TCP）、RAID、文件系统（Btrfs）以及 ROSE 软件包添加的其他功能，请参阅[存储](/docs/storage)部分。
+本节介绍 RouterOS 上的物理磁盘处理，包括磁盘检测、格式化、交换分区和 S.M.A.R.T.。有关网络存储协议（iSCSI、NFS、SMB、NVMe over TCP）、RAID、文件系统（Btrfs）以及 ROSE 软件包添加的其他功能，请参阅[存储](../storage.md)部分。
 
 ## 摘要 {#summary}
 
@@ -27,7 +27,7 @@ translation_source: "llm"
 磁盘根据物理连接位置命名。
 
 :::info
-**[Storage](/docs/storage)** 软件包增加了磁盘监控、高级文件系统、RAID、rsync、iSCSI、NVMe over TCP、NFS 和 SMB 客户端。详情请参阅 [Storage](/docs/storage) 部分。
+**[存储](../storage.md)** 软件包增加了磁盘监控、高级文件系统、RAID、rsync、iSCSI、NVMe over TCP、NFS 和 SMB 客户端。详情请参阅 [存储](../storage.md) 部分。
 :::
 
 :::danger
@@ -57,7 +57,7 @@ translation_source: "llm"
 | **M - mounted** | 已挂载的分区 |
 | **F - formatting** | 设备当前正在格式化 |
 | **p - partition** | 设备具有分区 |
-| **f - raid-member-failed** | 这些选项与 [ROSE](/docs/storage) 软件包配合使用。 |
+| **f - raid-member-failed** | 这些选项与 [ROSE](../storage.md) 软件包配合使用。 |
 | **r - raid-member** |  |
 | **c - encrypted** |  |
 | **g - guid-partition-table** |  |
@@ -262,7 +262,7 @@ TOT  255.7Mbps    7 806  usb2  device  sequential  write   4096        4
 
 ### 交换空间 {#swap-space}
 
-可以为 RouterOS 设备添加交换空间。在 RouterOS 上使用 [containers](/docs/containers) 时，若需要运行所需 RAM 远超 RouterOS 设备自身内存的 containers，该功能很有用。你可以将磁盘（或分区）用作交换空间，也可以将文件用作交换空间。
+可以为 RouterOS 设备添加交换空间。在 RouterOS 上使用 [containers](../containers.md) 时，若需要运行所需 RAM 远超 RouterOS 设备自身内存的 containers，该功能很有用。你可以将磁盘（或分区）用作交换空间，也可以将文件用作交换空间。
 
 #### 交换分区 {#swap-partition}
 
@@ -278,7 +278,7 @@ TOT  255.7Mbps    7 806  usb2  device  sequential  write   4096        4
 
 #### 交换文件 {#swap-file}
 
-使用交换文件要求磁盘已使用文件系统格式化，例如 [Btrfs](/docs/storage/btrfs)。与交换分区选项相比，整个磁盘（或分区）不会用作交换空间，只会在磁盘（或分区）上占用交换文件大小的空间。使用交换文件的性能低于使用交换分区。
+使用交换文件要求磁盘已使用文件系统格式化，例如 [Btrfs](../storage/btrfs.md)。与交换分区选项相比，整个磁盘（或分区）不会用作交换空间，只会在磁盘（或分区）上占用交换文件大小的空间。使用交换文件的性能低于使用交换分区。
 
 要在现有文件系统上创建交换文件，可以使用以下命令：
 

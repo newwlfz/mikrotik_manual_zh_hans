@@ -4,14 +4,14 @@ description: "本页介绍 MikroTik RouterOS 对自加密硬盘（SED）的支�
 source: https://manual.mikrotik.com/docs/7.24/storage/self-encrypting-drives
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "自加密硬盘（SED）"
-translated_at: "2026-12-13T22:07:17.937Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 :::info
-此功能需要 [Storage](/docs/storage/self-encrypting-drives) 包。
+此功能需要 [Storage](./self-encrypting-drives.md) 软件包。
 :::
 
 使用 SED 时，驱动器必须符合 [Opal](https://en.wikipedia.org/wiki/Opal_Storage_Specification) 规范。购买驱动器前，请查阅驱动器制造商的文档，以确认特定驱动器是否支持此功能。

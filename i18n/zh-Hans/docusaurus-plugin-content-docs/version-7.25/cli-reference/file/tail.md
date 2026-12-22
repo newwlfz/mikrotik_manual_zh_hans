@@ -2,9 +2,9 @@
 title: "tail"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/file/tail
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T20:43:45.184Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -13,14 +13,14 @@ translation_source: "llm"
 ## file/tail
 **类型：** 命令
 
-打印文件内容的最后几行。使用 `as-value` 时，各行以字符串数组形式在 `lines` 中返回。详见 [文件](/docs/system-information-and-utilities/files#head-or-tail-a-file) 指南。
+打印文件内容的最后几行。使用 `as-value` 时，各行以字符串数组形式在 `lines` 中返回。详见 [文件](../../system-information-and-utilities/files.md#head-or-tail-a-file) 指南。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="n" typ="num" unset="1">Number of lines to output from the end of the file. Range: 1..1000. Default: 10.</ArgTableRow>
-<ArgTableRow arg="numbered" typ="switch">Show line numbers in front of each line.</ArgTableRow>
+<ArgTableRow arg="n" typ="num" unset="1">从文件末尾输出的行数。范围：1..1000。默认：10。</ArgTableRow>
+<ArgTableRow arg="numbered" typ="switch">在每行前面显示行号。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="lines" typ="object { line: string
- }">The output lines returned as an array of strings.</ArgTableRow>
+ }">返回的输出行以字符串数组形式给出。</ArgTableRow>
 </ArgTable>

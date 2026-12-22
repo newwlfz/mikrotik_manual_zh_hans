@@ -2,10 +2,6 @@
 title: "dhcp-server"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ipv6/dhcp-server
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T16:25:01.593Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ipv6/dhcp-server
 **类型：** 目录
 
-DHCPv6 Server 向客户端委派 IPv6 前缀（DHCPv6-PD）并分配 IPv6 地址。前缀和地址来自 IPv6 地址池或静态绑定（`/ipv6/dhcp-server/binding`）。有关概述和配置示例，请参阅 [DHCPv6 Server](/docs/network-management/dhcp/dhcpv6-server)。
+DHCPv6 Server 向客户端委派 IPv6 前缀（DHCPv6-PD）并分配 IPv6 地址。前缀和地址来自 IPv6 地址池或静态绑定（`/ipv6/dhcp-server/binding`）。有关概述和配置示例，请参阅 [DHCPv6 Server](../../network-management/dhcp/dhcpv6-server.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The DHCPv6 server was created dynamically.</ArgTableRow>

@@ -7,10 +7,6 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/romon
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T06:44:48.351Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ## 摘要 {#summary}
@@ -31,9 +27,9 @@ RoMON 协议不提供加密服务。加密由“应用”层提供，例如使�
 
 ## 配置 {#configuration}
 
-要让设备加入 RoMON 网络，必须启用 RoMON 功能，并指定加入 RoMON 网络的端口。
+要让设备参与 RoMON 网络，必须启用 RoMON 功能，并指定参与 RoMON 网络的端口。
 
-RoMON 通过 [`/tool/romon`](/docs/cli-reference/tool/romon) 菜单进行配置。
+RoMON 通过 [`/tool/romon`](../cli-reference/tool/romon.md) 菜单进行配置。
 
 启用 RoMON 但未指定 ID 时，将自动选择 ID：
 
@@ -45,7 +41,7 @@ RoMON 通过 [`/tool/romon`](/docs/cli-reference/tool/romon) 菜单进行配置�
   current-id: DC:2C:6E:9E:11:27
 ```
 
-参与 RoMON 网络的端口在 [`/tool/romon/port`](/docs/cli-reference/tool/romon/port) 菜单中配置。端口列表由多个条目组成，每个条目匹配特定接口或 interface-list。每个条目定义匹配的接口是允许还是禁止参与 RoMON 网络。如果允许参与，该条目还会指定端口的开销。
+参与 RoMON 网络的端口在 [`/tool/romon/port`](../cli-reference/tool/romon/port.md) 菜单中配置。端口列表由多个条目组成，每个条目匹配特定接口或 interface-list。每个条目定义匹配的接口是允许还是禁止参与 RoMON 网络。如果允许参与，该条目还会指定端口的开销。
 
 :::info
 已预配置一个 interface-list 为“all”的默认条目。这意味着启用 RoMON 服务后，默认允许所有接口参与 RoMON 网络。该默认条目无法删除，也无法启用或禁用，但仍可修改其 `cost`、将其设置为 `forbid` 以禁止参与，或配置 `secrets`。
@@ -68,7 +64,7 @@ RoMON 协议使用密钥（secret）进行消息认证、完整性校验和防�
 
 ## 对等体发现 {#peer-discovery}
 
-要发现 RoMON 网络中的所有路由器，必须使用 [`/tool/romon/discover`](/docs/cli-reference/tool/romon/discover) 命令：
+要发现 RoMON 网络中的所有路由器，必须使用 [`/tool/romon/discover`](../cli-reference/tool/romon/discover.md) 命令：
 
 ```ros
 [admin@MikroTik] > /tool/romon/discover 

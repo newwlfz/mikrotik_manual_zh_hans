@@ -7,11 +7,11 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/networking-fundamentals/ipv6-addresses
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+sidebar_label: "IPv6 地址"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "IPv6 地址"
+translation_source: "memory"
 ---
 
 Internet Protocol version 6 (IPv6) 是 Internet Protocol (IP) 的新版本。IPv6 最初预计将在较短时间内取代 IPv4，但从目前情况看，这两个版本将在可预见的未来于互联网共存。尽管如此，随着未分配的 IPv4 地址池耗尽的日期临近，IPv6 愈发重要。
@@ -274,7 +274,7 @@ HOST                                     SIZE TTL TIME  STATUS
 
 ### SLAAC IPv6 地址 {#slaac-ipv6-address}
 
-若在 [`/ipv6/settings`](/docs/cli-reference/ipv6/settings) 菜单中启用了 `accept-router-advertisements` 选项，且路由器接收到 Router Advertisement 数据包，则系统会自动将 SLAAC IPv6 地址分配到接收通告的接口。该地址带有 DG 标志，表示其为动态地址和全局地址。此类地址会显示 valid 和 lifetime 参数。
+若在 [`/ipv6/settings`](../../cli-reference/ipv6/settings.md) 菜单中启用了 `accept-router-advertisements` 选项，且路由器接收到 Router Advertisement 数据包，则系统会自动将 SLAAC IPv6 地址分配到接收通告的接口。该地址带有 DG 标志，表示其为动态地址和全局地址。此类地址会显示 valid 和 lifetime 参数。
 
 ```text
 [admin@R1] /ipv6/address/print detail where dynamic && global 

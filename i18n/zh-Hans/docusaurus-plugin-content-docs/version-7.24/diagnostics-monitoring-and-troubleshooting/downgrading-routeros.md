@@ -3,11 +3,11 @@ title: "RouterOS 降级"
 description: "了解如何将 RouterOS 降级到先前的版本，包括降级前检查、架构验证以及分步操作说明。"
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/downgrading-routeros
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "RouterOS 降级"
-translated_at: "2026-12-13T05:45:38.120Z"
+sidebar_label: "降级 RouterOS"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 可以降级 RouterOS，**但只能降到出厂预装版本**，可用以下命令查看该版本：
@@ -27,7 +27,7 @@ factory-software: 7.20.8
 
 ## 降级前检查清单 {#pre-downgrade-checklist}
 
-- **备份所有内容。** 主版本之间配置语法会发生变化。直接降级可能损坏设置。在继续操作前，务必生成[二进制备份（`.backup`）](/docs/getting-started/configuration-management/backup)和[导出文件（`.rsc`）](/docs/getting-started/configuration-management#configuration-export)。
+- **备份所有内容。** 主版本之间配置语法会发生变化。直接降级可能损坏设置。在继续操作前，务必生成[二进制备份（`.backup`）](../getting-started/configuration-management/backup.md)和[导出文件（`.rsc`）](../getting-started/configuration-management.md#configuration-export)。
 - **安全性与稳定性。** 请注意，回退到旧版本会使路由器面临旧版软件缺陷和已修复的安全漏洞。
 
 ## 分步降级步骤 {#step-by-step-downgrade-procedure}

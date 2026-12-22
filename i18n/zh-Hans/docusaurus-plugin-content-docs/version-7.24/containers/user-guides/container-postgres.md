@@ -7,17 +7,13 @@ tags:
   - 'container'
 source: https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-postgres
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:17:48.459Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 PostgreSQL 是一款功能强大且广泛使用的 SQL 数据库引擎，为众多应用提供核心支撑，涵盖从小型 Web 项目到企业级系统。本指南将引导你完成在 RouterOS 上安装并运行 PostgreSQL 所需的关键步骤。此外，本指南还提供设置 pgAdmin 所需的说明——pgAdmin 是一个功能丰富、基于 Web 的界面，可让你轻松管理 PostgreSQL 数据库。
 
 ## 配置 {#configuration}
 
-本节提供在 MikroTik RouterOS 设备上设置 PostgreSQL Container 的分步说明。PostgreSQL 是一个强大的开源关系型数据库系统，支持 SQL 标准，并提供事务、子查询和用户自定义类型等高级功能。继续操作之前，请确保已按 [Container network](/docs/user-guides#networking-examples) 文档所述创建好 Container 网络。
+本节提供在 MikroTik RouterOS 设备上设置 PostgreSQL Container 的分步说明。PostgreSQL 是一个强大的开源关系型数据库系统，支持 SQL 标准，并提供事务、子查询和用户自定义类型等高级功能。继续操作之前，请确保已按 [Container network](/docs/7.24/user-guides#networking-examples) 文档所述创建好 Container 网络。
 
 ### 步骤 1：为 PostgreSQL Container 创建挂载点 {#step-1-create-mount-point-for-postgresql-container}
 

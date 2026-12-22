@@ -9,6 +9,9 @@ tags:
   - 'scripting'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 Netwatch 监控网络中主机的状态，并在主机状态发生变化时运行脚本。每个探测项监控一台主机，具有状态（在首次测试完成前为 `unknown`，之后为 `up` 或 `down`）、测试统计信息以及自身的 interval 和 timeout。

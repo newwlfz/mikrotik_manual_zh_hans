@@ -1,15 +1,15 @@
 ---
-title: "EXP 位和 MPLS 队列"
+title: "EXP 位与 MPLS 队列"
 description: "本页介绍 MPLS 数据包中的 EXP 位，以及 RouterOS 如何在 QoS 中处理该位，包括优先级标记、队列策略和 MPLS mangle 规则。文中详细说明了在数据包交换、倒数第二跳弹出和本地处理过程中如何处理 EXP 位，并提供了在 RouterOS 中配置 MPLS mangle 规则的示例。"
 tags:
   - 'mpls'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing
 captured_at: '2026-12-12T06:36:03.410Z'
-sidebar_label: "EXP 位和 MPLS 队列"
-translated_at: "2026-12-13T23:46:09.377Z"
+sidebar_label: "EXP 位与 MPLS 队列"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 当 MPLS 标签附加到数据包时，会使数据包长度增加 32 位（4 字节）。这 32 位按如下方式划分：
@@ -25,7 +25,7 @@ MPLS 标准未规定“实验性”位的用途，但最常见的用途是承载
 
 当 RouterOS 收到 MPLS 数据包时，会将数据包的“ingress priority”值设置为栈顶标签内携带的值。“ingress priority”不是数据包头部中的字段，而是 RouterOS 在处理数据包时为其分配的附加标记。当 RouterOS 为 MPLS 数据包添加标签时，会将 EXP 位设置为分配给该数据包的“priority”（而不是“ingress priority”）。当 RouterOS 交换 MPLS 数据包时，会自动将“ingress priority”复制到“priority”。这样，常规 MPLS 交换即可在整个标签交换路径上传递优先级信息。
 
-有关“ingress priority”和“priority”处理的更多信息，另请参阅 [WMM 和 VLAN 优先级](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)。
+有关“ingress priority”和“priority”处理的更多信息，另请参阅 [WMM 和 VLAN 优先级](../../../bridging-and-switching/user-guides/wmm-and-vlan-priority.md)。
 
 EXP 字段的行为取决于对数据包执行的操作：
 

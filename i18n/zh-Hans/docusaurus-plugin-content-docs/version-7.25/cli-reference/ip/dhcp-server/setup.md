@@ -2,10 +2,6 @@
 title: "setup"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dhcp-server/setup
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T13:04:27.579Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ip/dhcp-server/setup 
 **类型：** 命令
 
-交互式设置可一步创建 IP 地址池、DHCP 网络和 DHCP Server。它依次提示输入各个值，并根据接口地址建议网络、网关和地址范围，租期时间则根据服务器默认值建议。示例请参阅 [DHCP Server](/docs/network-management/dhcp/server)。
+交互式设置可一步创建 IP 地址池、DHCP 网络和 DHCP Server。它依次提示输入各个值，并根据接口地址建议网络、网关和地址范围，租期时间则根据服务器默认值建议。示例请参阅 [DHCP Server](../../../network-management/dhcp/server.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="iface_enum">Interface to run the DHCP server on.</ArgTableRow>

@@ -6,11 +6,11 @@ tags:
   - 'transceiver-cooling'
 source: https://manual.mikrotik.com/docs/7.25/hardware/s-plus-rj10-general-guidance
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "S+RJ10 通用指南"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 ### 摘要 {#summary}
@@ -25,7 +25,7 @@ sidebar_label: "S+RJ10 通用指南"
 
 #### S+RJ10 在设备中的位置 {#srj10-positioning-in-devices}
 
-由于工作温度较高，建议在使用 S+RJ10 收发器时，在其之间保留一个光模块或未使用的 SFP+ 接口。请参阅收发器支持距离的[对比表](/docs/wired-connections/mikrotik-wired-interface-compatibility#srj10)。
+由于工作温度较高，建议在使用 S+RJ10 收发器时，在其之间保留一个光模块或未使用的 SFP+ 接口。请参阅收发器支持距离的[对比表](../wired-connections/mikrotik-wired-interface-compatibility.md#srj10)。
 
 如前所述，S+RJ10 的发热量高于普通收发器，将它们并排使用可能导致过热，尤其是在具有 4 个线性排列的 SFP 插槽的设备中。建议每隔一个接口安装一个 S+RJ10，并在它们之间保留一个光模块或空端口。
 

@@ -7,11 +7,11 @@ tags:
   - 'monitoring'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/spectral-scan
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T06:42:12.084Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "频谱扫描"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 频谱扫描可以扫描无线网卡支持的所有频率，并直接在控制台中绘制。具体的频率跨度取决于网卡。r52n 上允许的范围：[4790; 6085]、[2182; 2549]。

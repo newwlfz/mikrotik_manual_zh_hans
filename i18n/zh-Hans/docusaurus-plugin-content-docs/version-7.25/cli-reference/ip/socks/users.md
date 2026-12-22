@@ -2,9 +2,9 @@
 title: "users"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/socks/users
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T15:56:52.809Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -13,15 +13,15 @@ translation_source: "llm"
 ## ip/socks/users 
 **类型：** 目录
 
-SOCKS5 用户名/密码认证用户，适用于 [`/ip/socks`](/docs/cli-reference/ip) 的 `auth-method=password` 设置。新建用户默认启用。详情请参阅 [SOCKS](/docs/network-management/socks)。
+SOCKS5 用户名/密码认证用户，适用于 [`/ip/socks`](/docs/cli-reference/ip) 的 `auth-method=password` 设置。新建用户默认启用。详情请参阅 [SOCKS](../../../network-management/socks.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">disabled. The user cannot authenticate. New users are created enabled.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">禁用。用户无法通过身份验证。新建用户默认启用。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string" mandatory="1">Username for SOCKS5 authentication.</ArgTableRow>
-<ArgTableRow arg="password" typ="string" mandatory="1">Password for SOCKS5 authentication. Not shown in `print` output.</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">用于 SOCKS5 身份验证的用户名。</ArgTableRow>
+<ArgTableRow arg="password" typ="string" mandatory="1">用于 SOCKS5 身份验证的密码。不在 `print` 输出中显示。</ArgTableRow>
 <ArgTableRow arg="only-one" typ="bool"></ArgTableRow>
-<ArgTableRow arg="rate-limit" typ="string">Rate limit applied to the user's proxied connections, in bits per second, for example `64000`.</ArgTableRow>
+<ArgTableRow arg="rate-limit" typ="string">应用于该用户代理连接的速率限制，单位为 bit/s，例如 `64000`。</ArgTableRow>
 </ArgTable>

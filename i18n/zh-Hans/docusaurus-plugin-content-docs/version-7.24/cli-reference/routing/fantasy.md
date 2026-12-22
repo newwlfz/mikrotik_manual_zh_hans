@@ -2,9 +2,9 @@
 title: "fantasy"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/fantasy
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T01:53:18.099Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -24,16 +24,16 @@ Fantasy 使用基于哈希后的路由序列号、种子和其他参数的随机
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
-<ArgTableRow arg="dst-address" typ="address (flags=46it/)">Prefix from which route will be generated.</ArgTableRow>
-<ArgTableRow arg="prefix-length" typ="range">Prefix length for generated route (can be specified as integer range). For example `dst-address=192.168.0.0/16` and `prefix-length=24` will generate /24 routes from `192.168.0.0/16` subnet.</ArgTableRow>
+<ArgTableRow arg="dst-address" typ="address (flags=46it/)">将生成路由所依据的前缀。</ArgTableRow>
+<ArgTableRow arg="prefix-length" typ="range">生成路由的前缀长度（可指定为整数范围）。例如，`dst-address=192.168.0.0/16` 和 `prefix-length=24` 将从 `192.168.0.0/16` 子网中生成 /24 路由。</ArgTableRow>
 <ArgTableRow arg="gateway" typ="address (flags=46iv/)"></ArgTableRow>
-<ArgTableRow arg="scope" typ="range">Scope to be set; can be set as range.</ArgTableRow>
-<ArgTableRow arg="target-scope" typ="range">Target scope to be set; can be set as range.</ArgTableRow>
+<ArgTableRow arg="scope" typ="range">要设置的 scope；可设置为范围。</ArgTableRow>
+<ArgTableRow arg="target-scope" typ="range">要设置的目标 scope；可设置为范围。</ArgTableRow>
 <ArgTableRow arg="instance-id" typ="range"></ArgTableRow>
 <ArgTableRow arg="dealer-id" typ="range"></ArgTableRow>
-<ArgTableRow arg="seed" typ="string">Random generator seed.</ArgTableRow>
+<ArgTableRow arg="seed" typ="string">随机生成器种子。</ArgTableRow>
 <ArgTableRow arg="count" typ="num"></ArgTableRow>
-<ArgTableRow arg="offset" typ="num">Route sequence number offset.</ArgTableRow>
+<ArgTableRow arg="offset" typ="num">路由序列号偏移。</ArgTableRow>
 <ArgTableRow arg="priv-offs" typ="range"></ArgTableRow>
 <ArgTableRow arg="priv-size" typ="range"></ArgTableRow>
 <ArgTableRow arg="use-hold" typ="bool"></ArgTableRow>

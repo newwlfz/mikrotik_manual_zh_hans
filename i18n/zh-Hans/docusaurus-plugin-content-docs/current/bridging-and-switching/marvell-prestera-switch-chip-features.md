@@ -11,10 +11,6 @@ tags:
   - 'prestera'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/marvell-prestera-switch-chip-features
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "Marvell Prestera 交换芯片功能"
 ---
 
@@ -727,7 +723,7 @@ add mirror=yes ports=ether1 switch=switch1 src-address=192.168.88.0/24
 add mirror=yes ports=ether1 switch=switch1 dst-address=192.168.88.0/24
 ```
 
-有关所有可用于匹配数据包的参数，请参阅 [交换机规则（ACL）](./marvell-prestera-switch-chip-features.md#switch-rules-acl)。
+有关所有可匹配数据包的参数，请参阅[交换机规则（ACL）](./marvell-prestera-switch-chip-features.md#switch-rules-acl)。
 
 #### 远程交换机端口分析器 {#remote-switch-port-analyzer}
 

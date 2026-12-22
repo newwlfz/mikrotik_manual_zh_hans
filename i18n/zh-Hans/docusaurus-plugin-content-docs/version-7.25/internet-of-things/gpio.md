@@ -6,13 +6,9 @@ tags:
   - 'iot'
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/gpio
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T06:44:48.351Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
-***说明**：访问 GPIO 设置前，请确认已提前安装 **iot** [软件包](/docs/getting-started/installation-and-upgrade/packages)。*
+***说明**：访问 GPIO 设置前，请确认已提前安装 **iot** [软件包](../getting-started/installation-and-upgrade/packages.md)。*
 
 有关 GPIO 的更多信息，请参阅[此链接](https://en.wikipedia.org/wiki/General-purpose_input/output)。
 
@@ -34,7 +30,7 @@ GPIO 即通用输入/输出（General-Purpose Input/Output）。它是 RouterBOA
 
 **GPIO 设置仅可通过 CLI 进行配置。**
 
-**Sub-menu:** `/iot/gpio`
+**子菜单：** `/iot/gpio`
 
 GPIO 设置分为：
 
@@ -47,7 +43,7 @@ GPIO 设置分为：
 
 #### 模拟引脚 {#analog-pin}
 
-**Sub-menu:** `/iot/gpio/analog`
+**子菜单：** `/iot/gpio/analog`
 
 ***注意**：*请检查产品页面，确认硬件是否支持模拟输入。
 
@@ -79,7 +75,7 @@ Offset ::= [-]Num[mV]
 
 #### 数字引脚 {#digital-pin}
 
-**Sub-menu:** `/iot/gpio/digital`
+**子菜单：** `/iot/gpio/digital`
 
 在“digital”部分，可以使用数字输出/输入引脚发送/接收逻辑 0 或 1 信号（输出引脚为“开漏”）：
 
@@ -131,9 +127,9 @@ Flags: X - disabled
 
 #### 控制继电器 {#controlling-relays}
 
-GPIO 实现的一个场景是使用数字输出引脚“控制其他继电器”。基本上，就是向连接到该引脚的设备发送“0”或“1”信号。要自动执行该过程，可以使用 [scheduler](/docs/system-information-and-utilities/scheduler)，它会在特定时间运行脚本。
+GPIO 实现的一个场景是使用数字输出引脚“控制其他继电器”。基本上，就是向连接到该引脚的设备发送“0”或“1”信号。要自动执行该过程，可以使用 [scheduler](../system-information-and-utilities/scheduler.md)，它会在特定时间运行脚本。
 
-例如，可以添加第一个 [script](/docs/developer-guides/scripting)（如下所示的一行），并将其命名为“output=0”：
+例如，可以添加第一个 [script](../developer-guides/scripting.md)（如下所示的一行），并将其命名为“output=0”：
 
 ```ros
 /iot/gpio/digital set pin4 output=0
@@ -189,7 +185,7 @@ Flags: X - disabled
 
 因此，每当输入值发生变化（从 0 变为 1 或从 1 变为 0）时，脚本会自动触发电子邮件通知，并在邮件正文中显示该输入值。
 
-不要忘记修改脚本行，并相应配置电子邮件设置（[/tool/e-mail](/docs/system-information-and-utilities/e-mail)）：
+不要忘记修改脚本行，并相应配置电子邮件设置（[/tool/e-mail](../system-information-and-utilities/e-mail.md)）：
 
 ```ros
 /tool/e-mail/send to="config@mydomain.com" subject="$[/system/identity/get name]"  body="$[/iot/gpio/digital/get pin5 input]"
@@ -267,7 +263,7 @@ if (!$gpioscriptrunning) do=\{:set $gpioscriptrunning true;
 
 主题也应更改。主题本身在服务器端配置，因此请确保使用正确的主题。
 
-保存脚本并为其命名，例如“voltagepublish”。要自动化此过程，可以使用 [scheduler](/docs/system-information-and-utilities/scheduler)。
+保存脚本并为其命名，例如“voltagepublish”。要自动化此过程，可以使用 [scheduler](../system-information-and-utilities/scheduler.md)。
 
 ```ros
 [admin@device] /system/scheduler> add name=run-45s interval=45s on-event="voltagepublish"

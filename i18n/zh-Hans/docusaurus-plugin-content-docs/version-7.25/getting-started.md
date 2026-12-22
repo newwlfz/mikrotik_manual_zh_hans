@@ -1,15 +1,15 @@
 ---
-title: "开始使用"
+title: "入门"
 description: "入门部分提供 RouterOS 初始设置的基本说明，包括连接方式、管理界面访问以及使 MikroTik 路由器投入使用的基础安全任务。"
 tags:
   - 'first-time-configuration'
 source: https://manual.mikrotik.com/docs/7.25/getting-started
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "开始使用"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 入门指南涵盖 RouterOS 的初始设置、配置管理、安装、许可、升级、备份以及首次安全任务。使用本节内容可将路由器投入运行，并维护基础系统。
@@ -26,6 +26,6 @@ sidebar_label: "开始使用"
    - **MikroTik 移动应用**（iOS / Android）
 4. 以用户 **`admin`** 身份登录。设备专用密码印在**路由器上的贴纸**上（设备包装盒上也有）。
 
-已登录。准备实际配置互联网访问、Wi-Fi、防火墙规则等内容时，请遵循完整的[首次配置](/docs/getting-started/first-time-configuration)指南。
+已登录。当您准备实际配置互联网访问、Wi-Fi、防火墙规则等内容时，请参阅完整的[首次配置](./getting-started/first-time-configuration.md)指南。
 
 <DocCardList />

@@ -2,10 +2,6 @@
 title: "action"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/system/logging/action
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T21:45:56.639Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## system/logging/action 
 **类型：** 目录
 
-用于存储或发送 [`/system/logging`](/docs/cli-reference/system) 中规则所选消息的动作。默认动作为 `memory`（`/log` 显示的缓冲区）、`disk`（名为 `log` 的文件）、`echo`（已打开的终端会话）和 `remote`（syslog 服务器，未设置地址）。每个 memory 动作都有各自的缓冲区，[`clear`](/docs/cli-reference/system/logging/action/clear) 可清空该缓冲区。详情请参阅 [日志](/docs/diagnostics-monitoring-and-troubleshooting/log)。
+用于存储或发送 [`/system/logging`](/docs/7.25/cli-reference/system) 中规则所选消息的动作。默认动作为 `memory`（`/log` 显示的缓冲区）、`disk`（名为 `log` 的文件）、`echo`（已打开的终端会话）和 `remote`（syslog 服务器，未设置地址）。每个 memory 动作都有各自的缓冲区，[`clear`](./action/clear.md) 可清空该缓冲区。详情请参阅 [日志](../../../diagnostics-monitoring-and-troubleshooting/log.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">One of the default actions: `memory`, `disk`, `echo` and `remote`.</ArgTableRow>
@@ -21,7 +17,7 @@ translation_source: "llm"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string" mandatory="1">Name of the action, letters and digits only. Rules refer to the action by this name, and for `target=memory` it is also the buffer name shown in the `buffer` field of [`/log`](/docs/log).</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">Name of the action, letters and digits only. Rules refer to the action by this name, and for `target=memory` it is also the buffer name shown in the `buffer` field of [`/log`](/docs/7.25/log).</ArgTableRow>
 <ArgTableRow arg="target" typ="enum (memory | disk | echo | remote | email | script) { memory:0, disk:1, echo:2, remote:3, email:4, script:5 }" mandatory="1">
 Where the messages go:
 - `memory` - Keep them in a memory buffer named after the action, shown by `/log/print`. The buffer is empty after a reboot.
@@ -32,7 +28,7 @@ Where the messages go:
 - `script` - Run a script for each message (`script`).
 </ArgTableRow>
 <ArgTableRow arg="memory-lines" typ="num">Number of entries the buffer keeps, `1..65535`. When the buffer is full, each new entry drops the oldest one, unless `memory-stop-on-full` is set. Default: 1000.</ArgTableRow>
-<ArgTableRow arg="memory-stop-on-full" typ="bool">When `yes`, the buffer keeps its first `memory-lines` entries and drops new ones until it is emptied with [`clear`](/docs/cli-reference/system/logging/action/clear). Default: no.</ArgTableRow>
+<ArgTableRow arg="memory-stop-on-full" typ="bool">When `yes`, the buffer keeps its first `memory-lines` entries and drops new ones until it is emptied with [`clear`](./action/clear.md). Default: no.</ArgTableRow>
 <ArgTableRow arg="disk-file-name" typ="string">Name of the log files, without the extension. The action writes to `<name>.0.txt`; when that file is full, it becomes `<name>.1.txt` and a new `<name>.0.txt` starts. To write to another disk or folder, put its name first, for example `usb1/log`. The folder must exist, otherwise the action is refused with `bad disk file name`. Two disk actions cannot use the same file name. Default: log.</ArgTableRow>
 <ArgTableRow arg="disk-lines-per-file" typ="num">Number of lines in each file before the action starts a new file, `1..65535`. Default: 1000.</ArgTableRow>
 <ArgTableRow arg="disk-file-count" typ="num">Number of files the action keeps, `1..65535`. When a new file starts and the count is reached, the oldest file and its entries are dropped. Default: 2.</ArgTableRow>
@@ -57,7 +53,7 @@ Transport to the syslog server. Every format works with every transport, and act
 - `tcp` - A TCP connection. Up to 1000 messages logged while the server is unreachable, for all remote actions together, are kept in memory and sent when the connection is back; newer ones are dropped when the buffer is full. `default` and `syslog` messages have no delimiter in the stream; use `cef` over TCP.
 - `tls` - The same as `tcp`, encrypted with TLS (`check-certificate`).
 </ArgTableRow>
-<ArgTableRow arg="check-certificate" typ="bool">For `remote-protocol=tls`: whether to verify the server certificate against the trusted certificates in [`/certificate`](/docs/cli-reference/certificate). When the verification fails, the router does not send, logs `ssld,error client session, logging, remote IP: <address>, ssl: no trusted CA certificate found` and tries again later. The name in the certificate is not compared with the server address, so trust only the CA of your log servers. Default: no.</ArgTableRow>
+<ArgTableRow arg="check-certificate" typ="bool">For `remote-protocol=tls`: whether to verify the server certificate against the trusted certificates in [`/certificate`](../../certificate.md). When the verification fails, the router does not send, logs `ssld,error client session, logging, remote IP: <address>, ssl: no trusted CA certificate found` and tries again later. The name in the certificate is not compared with the server address, so trust only the CA of your log servers. Default: no.</ArgTableRow>
 <ArgTableRow arg="cef-event-delimiter" typ="string">Characters added at the end of every `cef` message, also over UDP. Default: `\r\n`.</ArgTableRow>
 <ArgTableRow arg="syslog-time-format" typ="enum (bsd-syslog | iso8601)">
 Time format of `syslog` messages:
@@ -93,12 +89,12 @@ Severity in the `<PRI>` of `syslog` messages. A value other than `auto` sends ev
 - `info` (6) - Informational message.
 - `debug` (7) - Debug message.
 </ArgTableRow>
-<ArgTableRow arg="email-to" typ="string">Address the email action sends to. Each matching message is sent as its own email, with `<topics> <message>` as the subject and the body, through the SMTP server, port, TLS mode and sender set in [`/tool/e-mail`](/docs/cli-reference/tool/e-mail). See [Email](/docs/system-information-and-utilities/e-mail).</ArgTableRow>
+<ArgTableRow arg="email-to" typ="string">Address the email action sends to. Each matching message is sent as its own email, with `<topics> <message>` as the subject and the body, through the SMTP server, port, TLS mode and sender set in [`/tool/e-mail`](../../tool/e-mail.md). See [电子邮件](../../../system-information-and-utilities/e-mail.md).</ArgTableRow>
 <ArgTableRow arg="email-cc" typ="multi { array-id, cc: string
  }">Additional recipients of the email action, in the CC header. Several addresses are allowed.</ArgTableRow>
-<ArgTableRow arg="email-start-tls" typ="bool">Not used by the email action: STARTTLS follows the `tls` setting in [`/tool/e-mail`](/docs/cli-reference/tool/e-mail). Default: no.</ArgTableRow>
+<ArgTableRow arg="email-start-tls" typ="bool">Not used by the email action: STARTTLS follows the `tls` setting in [`/tool/e-mail`](../../tool/e-mail.md). Default: no.</ArgTableRow>
 <ArgTableRow arg="remember" typ="bool">For `target=echo`: keep the messages logged while no terminal session is open and print them at the next login, once. Default: yes.</ArgTableRow>
 <ArgTableRow arg="add-topics-string" typ="bool">For `remote-log-format=syslog`: put the topics in front of the message, `<PRI><time> <identity> <topics> <message>`. The `default` format always contains the topics. Default: no.</ArgTableRow>
-<ArgTableRow arg="script" typ="enum ()">For `target=script`: the script from [`/system/script`](/docs/cli-reference/script) to run for each matching message. The script gets the variables `$topics` (the topics as text, for example `system,error,critical`) and `$message`. Messages that match while the script is still running are skipped, and a message the script logs itself does not run it again.</ArgTableRow>
+<ArgTableRow arg="script" typ="enum ()">For `target=script`: the script from [`/system/script`](/docs/7.25/cli-reference/script) to run for each matching message. The script gets the variables `$topics` (the topics as text, for example `system,error,critical`) and `$message`. Messages that match while the script is still running are skipped, and a message the script logs itself does not run it again.</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum ()">VRF the remote action connects from. Default: main.</ArgTableRow>
 </ArgTable>

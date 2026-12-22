@@ -7,10 +7,6 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/romon
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:00:22.695Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ## 摘要 {#summary}
@@ -31,7 +27,7 @@ RoMON 协议不提供加密服务。加密由“应用”层提供，例如使�
 
 ## 配置 {#configuration}
 
-设备要加入 RoMON 网络，必须启用 RoMON 功能，并指定加入 RoMON 网络的端口。
+设备要加入 RoMON 网络，必须先启用 RoMON 功能，并指定参与 RoMON 网络的端口。
 
 **子菜单：** `/tool/romon`
 
@@ -39,7 +35,7 @@ RoMON 协议不提供加密服务。加密由“应用”层提供，例如使�
 | :-- | :-- |
 | **enabled**（*yes \| no*；默认值：**no**） | 启用或禁用 RoMON 功能。 |
 | **id**（*MAC 地址*；默认值：**00:00:00:00:00:00**） | 用作此路由器 ID 的 MAC 地址。 |
-| **secrets**（*字符串*；默认值：） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于 RoMON 消息哈希的全局密钥列表。 |
+| **secrets**（*字符串*；默认值：） *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于 RoMON 消息哈希的全局密钥列表。 |
 
 启用 RoMON 但未指定 ID 时，将自动选择 ID：
 
@@ -61,7 +57,7 @@ RoMON 协议不提供加密服务。加密由“应用”层提供，例如使�
 | **cost**（*integer: 0..4294967295*；默认值：**100**） | 更改端口的开销。 |
 | **disabled**（*yes \| no*；默认值：**no**） | 更改该条目是否禁用。 |
 | **interface**（*name*；默认值：） | 用于 RoMON 的接口名称或 interface-list。 |
-| **secrets**（*string*；默认值：） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于 RoMON 消息哈希的各个端口密钥列表。 |
+| **secrets**（*string*；默认值：） *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于 RoMON 消息哈希的各个端口密钥列表。 |
 | **forbid**（*yes \| no*；默认值：**no**） | 更改匹配的接口是允许还是禁止参与 RoMON 网络。|
 
 :::info

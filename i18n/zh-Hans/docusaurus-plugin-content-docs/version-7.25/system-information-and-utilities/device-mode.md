@@ -5,18 +5,18 @@ tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/device-mode
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T12:29:03.467Z"
+sidebar_label: "设备模式"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
-sidebar_label: "设备模式"
+translation_source: "memory"
 ---
 
 **device-mode** 是一项功能，用于对设备设置特定限制，或限制对特定配置选项的访问。它有助于保护您的路由器和网络，防止攻击者获得未经授权的访问并将其用作攻击其他网络的网关。
 
 可用的 Device-mode 为 `advanced`、`home`、`basic` 和 `rose`。Device-mode 配置在路由器上出厂预装（适用于运行 MikroTik RouterOS v7.17 或更高版本的设备）。`Advanced`（以前称为 `enterprise`）模式用于 CCR 和 1100 系列设备，`home` 模式用于家用路由器，`basic` 模式用于任何其他类型的设备。对于运行 RouterOS 7.17 之前版本的设备，所有设备均使用 *advanced/enterprise* 模式。
 
-Device-mode 通过 [`/system/device-mode`](/docs/cli-reference/system/device-mode) 菜单配置。
+Device-mode 通过 [`/system/device-mode`](../cli-reference/system/device-mode.md) 菜单配置。
 
 ```ros
 [admin@MikroTik] > /system/device-mode/print 
@@ -62,7 +62,7 @@ Device-mode 通过 [`/system/device-mode`](/docs/cli-reference/system/device-mod
 
 ## 更改 device-mode {#changing-device-mode}
 
-可使用 [`update`](/docs/cli-reference/system/device-mode/update) 命令更改可用模式或特定功能。
+可使用 [`update`](../cli-reference/system/device-mode/update.md) 命令更改可用模式或特定功能。
 
 例如，将 mode 更改为 `home`：
 
@@ -140,7 +140,7 @@ Columns: NAME, INTERFACE, PROFILE, IDLE-TIMEOUT
 
 从 RouterOS 7.22 起，可以配置 **device-mode**、**protected-routerboot** 及其他设置。
 
-详情请参阅 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) 和 [FlashFig](/docs/management-tools/flashfig) 文档。
+详情请参阅 [Netinstall](../getting-started/installation-and-upgrade/netinstall.md) 和 [FlashFig](../management-tools/flashfig.md) 文档。
 
 ## 可用的 device-mode 模式 {#available-device-mode-modes}
 
@@ -148,25 +148,25 @@ Columns: NAME, INTERFACE, PROFILE, IDLE-TIMEOUT
 
 | 功能/属性 | 操作/不可用的菜单 | 主页 | 基础 | 高级 | ROSE |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| [**带宽测试**](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test) | `/tool/bandwidth-test`, `/tool/bandwidth-server`, `/tool/speed-test` | 否 | 否 | 是 | 是 |
-| [**Container**](/docs/containers) | 所有 Container 功能。 | 否 | 否 | 否 | 是 |
-| [**电子邮件**](/docs/system-information-and-utilities/e-mail) | `/tool/e-mail` | 否 | 是 | 是 | 是 |
-| [**Fetch**](/docs/system-information-and-utilities/fetch) | `/tool/fetch` | 否 | 是 | 是 | 是 |
-| [**Hotspot**](/docs/authentication-authorization-accounting/hotspot-captive-portal) | `/ip/hotspot` | 否 | 否 | 是 | 是 |
+| [**带宽测试**](../diagnostics-monitoring-and-troubleshooting/bandwidth-test.md) | `/tool/bandwidth-test`, `/tool/bandwidth-server`, `/tool/speed-test` | 否 | 否 | 是 | 是 |
+| [**Container**](../containers.md) | 所有 Container 功能。 | 否 | 否 | 否 | 是 |
+| [**电子邮件**](./e-mail.md) | `/tool/e-mail` | 否 | 是 | 是 | 是 |
+| [**Fetch**](./fetch.md) | `/tool/fetch` | 否 | 是 | 是 | 是 |
+| [**Hotspot**](../authentication-authorization-accounting/hotspot-captive-portal.md) | `/ip/hotspot` | 否 | 否 | 是 | 是 |
 | **安装任意版本** | RouterOS 将不再允许安装版本号低于 **allowed-versions** 列表的版本。 | 否 | 否 | 否 | 否 |
-| [**IPsec**](/docs/virtual-private-networks/ipsec) | `/ip/ipsec` | 是 | 是 | 是 | 是 |
-| [**L2TP**](/docs/virtual-private-networks/l2tp) | `/interface/l2tp-server`, `/interface/l2tp-client` | 是 | 是 | 是 | 是 |
-| [**分区**](/docs/system-information-and-utilities/partitions) | `/partitions` —— 不允许更改分区数量。如果路由器无法启动，仍可引导进入其他分区。崩溃恢复不受限制。 | 否 | 否 | 否 | 否 |
-| [**PPTP**](/docs/virtual-private-networks/pptp) | `/interface/pptp-server`, `/interface/pptp-client` | 是 | 是 | 是 | 是 |
-| [**代理**](/docs/network-management/proxy/web-proxy) | `/ip/proxy` | 否 | 否 | 是 | 是 |
-| [**RoMon**](/docs/management-tools/romon) | `/tool/romon` | 否 | 是 | 是 | 是 |
-| [**RouterBOARD 设置**](/docs/hardware/routerboard) | `/system/routerboard/settings`（auto-upgrade 选项除外） | 否 | 否 | 否 | 否 |
-| [**调度器**](/docs/system-information-and-utilities/scheduler) | `/system/scheduler` | 否 | 是 | 是 | 是 |
-| [**SMB**](/docs/storage/smb) | `/ip/smb` | 是 | 是 | 是 | 是 |
-| [**数据包嗅探器**](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) | `/tool/sniffer` | 否 | 否 | 是 | 是 |
-| [**SOCKS 代理**](/docs/network-management/socks) | `/ip/socks` | 否 | 否 | 是 | 是 |
-| [**流量生成器**](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) | `/tool/traffic-generator`, `/tool/flood-ping`, `/tool/ping-speed` | 否 | 否 | 否 | 否 |
-| [**ZeroTier**](/docs/virtual-private-networks/zerotier) | `/zerotier` | 否 | 否 | 是 | 是 |
+| [**IPsec**](../virtual-private-networks/ipsec.md) | `/ip/ipsec` | 是 | 是 | 是 | 是 |
+| [**L2TP**](../virtual-private-networks/l2tp.md) | `/interface/l2tp-server`, `/interface/l2tp-client` | 是 | 是 | 是 | 是 |
+| [**分区**](./partitions.md) | `/partitions` —— 不允许更改分区数量。如果路由器无法启动，仍可引导进入其他分区。崩溃恢复不受限制。 | 否 | 否 | 否 | 否 |
+| [**PPTP**](../virtual-private-networks/pptp.md) | `/interface/pptp-server`, `/interface/pptp-client` | 是 | 是 | 是 | 是 |
+| [**代理**](../network-management/proxy/web-proxy.md) | `/ip/proxy` | 否 | 否 | 是 | 是 |
+| [**RoMon**](../management-tools/romon.md) | `/tool/romon` | 否 | 是 | 是 | 是 |
+| [**RouterBOARD 设置**](../hardware/routerboard.md) | `/system/routerboard/settings`（auto-upgrade 选项除外） | 否 | 否 | 否 | 否 |
+| [**调度器**](./scheduler.md) | `/system/scheduler` | 否 | 是 | 是 | 是 |
+| [**SMB**](../storage/smb.md) | `/ip/smb` | 是 | 是 | 是 | 是 |
+| [**数据包嗅探器**](../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md) | `/tool/sniffer` | 否 | 否 | 是 | 是 |
+| [**SOCKS 代理**](../network-management/socks.md) | `/ip/socks` | 否 | 否 | 是 | 是 |
+| [**流量生成器**](../diagnostics-monitoring-and-troubleshooting/traffic-generator.md) | `/tool/traffic-generator`, `/tool/flood-ping`, `/tool/ping-speed` | 否 | 否 | 否 | 否 |
+| [**ZeroTier**](../virtual-private-networks/zerotier.md) | `/zerotier` | 否 | 否 | 是 | 是 |
 
 可以对可用功能进行更具体的控制。device-mode 控制的每个功能都可以单独开启或关闭。
 

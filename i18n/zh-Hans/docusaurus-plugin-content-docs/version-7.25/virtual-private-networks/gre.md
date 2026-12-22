@@ -5,10 +5,6 @@ tags:
   - 'gre'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/gre
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Generic Routing Encapsulation（GRE）是一种隧道协议，最初由 Cisco 开发，用于在 IP 网络上封装多种网络层协议。它在隧道端点之间创建虚拟点对点链路，使不同协议的流量能够跨路由基础设施传输。
@@ -23,7 +19,7 @@ GRE 以无状态隧道的方式运行，其行为与 IPIP 和 EoIP 类似。由�
 GRE 隧道会增加 24 字节开销（4 字节 GRE 头 + 20 字节 IP 头）。GRE 隧道只能转发 IP 和 IPv6 数据包（EtherType 0x0800 和 0x86DD）。当 GRE 隧道用作路由网关时，请勿使用“Check gateway”选项的“arp”。
 :::
 
-GRE 在 [`/interface/gre`](/docs/cli-reference/interface/gre) 和 [`/interface/gre6`](/docs/cli-reference/interface/gre6) 菜单中配置。
+GRE 在 [`/interface/gre`](../cli-reference/interface/gre.md) 和 [`/interface/gre6`](../cli-reference/interface/gre6.md) 菜单中配置。
 
 ## 配置示例 {#setup-example}
 

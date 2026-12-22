@@ -7,10 +7,6 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/winbox
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T06:42:12.084Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 ## 摘要 {#summary}
@@ -55,10 +51,10 @@ WinBox 加载器可从 [MikroTik 下载页面](https://www.mikrotik.com/download
 邻居发现还会显示与 WinBox 不兼容的设备，例如 Cisco 路由器或任何使用 CDP（Cisco Discovery Protocol）的其他设备。如果尝试连接到 SwOS 设备，则连接将通过 Web 浏览器建立
 :::
 
-#### 按钮/复选框和其他字段 {#buttonscheck-boxes-and-other-fields}
+#### 按钮/复选框及其他字段 {#buttonscheck-boxes-and-other-fields}
 
 - **Connect** - 连接到路由器。
-- **Connect To RoMON** - 连接到 [RoMON](/docs/management-tools/romon) 代理。
+- **Connect To RoMON** - 连接到 [RoMON](./romon.md) 代理。
 - **Add/set** - 保存/编辑 **Managed** 选项卡中的任何已保存路由器条目。
 - **Open In New Window** - 使加载器在后台保持打开，并为每个已建立连接的设备打开新窗口。
 - **Connect To:** - 路由器的目标 IP 或 MAC 地址。
@@ -117,7 +113,7 @@ winbox.exe [<connect-to> [<login> [<password>]] <session|workspace>]
 
 ```
 
-例如（无密码）：
+例如（不设密码）：
 
 ```
 winbox.exe 10.5.101.1 admin "" "<own>"
@@ -195,7 +191,7 @@ WinBox 界面经过设计，对大多数用户而言足够直观。界面由以�
 - **安全模式**
 - 当前已加载的会话
 
-有关安全模式和撤销已执行操作的更多信息，请参阅[本文](/docs/getting-started/configuration-management)。
+有关安全模式和撤销已执行操作的更多信息，请参阅[本文](../getting-started/configuration-management.md)。
 
 位于右侧的是：
 

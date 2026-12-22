@@ -6,10 +6,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/routing-decision
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "路由决策"
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
 路由是在网络中为将数据包从一台主机移动到另一台主机而选择路径的过程。路径选择也称为路由决策，它依赖于路由信息表。该表包含路由条目，每个条目指定一个目的地以及用于到达该目的地的下一跳。当数据包从一个网段传递到另一个网段时，就发生一次*跳*。
@@ -36,7 +36,7 @@ RIB 不仅仅存储路由：它会对路由信息进行过滤，为每个目标�
 
 * 直连路由的 `dst-address` 中的 **address** 部分等于 IP 地址条目的网络。
 * 直连路由的 `dst-address` 中的 **netmask** 部分等于 IP 地址条目的地址中的 netmask 部分。
-* 直连路由的 **gateway** 等于 IP 地址条目的 [`actual-interface`](/docs/cli-reference/ip/address#actual-interface)（与接口相同，但网桥接口端口除外），表示可访问特定三层网络中直连主机的接口。
+* 直连路由的 **gateway** 等于 IP 地址条目的 [`actual-interface`](../../cli-reference/ip/address.md#actual-interface)（与接口相同，但网桥接口端口除外），表示可访问特定三层网络中直连主机的接口。
 
 直连网络示例：
 
@@ -66,7 +66,7 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
 
 ### 硬件卸载路由 {#hardware-offloaded-route}
 
-支持[三层硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading)（L3HW，也称为 IP 交换或硬件路由）的设备可以将数据包转发卸载到交换芯片。启用 L3HW 后，符合条件的路由会显示 **H** 标志：
+支持[三层硬件卸载](../../bridging-and-switching/l3-hardware-offloading.md)（L3HW，也称为 IP 交换或硬件路由）的设备可以将数据包转发卸载到交换芯片。启用 L3HW 后，符合条件的路由会显示 **H** 标志：
 
 ```text
 [admin@MikroTik] > /ip/route print where static
@@ -78,7 +78,7 @@ Columns: DST-ADDRESS, GATEWAY, DISTANCE
 2 AsH 192.168.3.0/24    172.16.2.1      1
 ```
 
-默认情况下，所有路由都是硬件卸载的候选对象。可以通过在单条 IPv4 或 IPv6 静态路由上启用或禁用 [`suppress-hw-offload`](/docs/cli-reference/ip/route#suppress-hw-offload) 选项来微调卸载行为。
+默认情况下，所有路由都是硬件卸载的候选对象。可以通过在单条 IPv4 或 IPv6 静态路由上启用或禁用 [`suppress-hw-offload`](../../cli-reference/ip/route.md#suppress-hw-offload) 选项来微调卸载行为。
 例如，如果大部分流量都发往某个服务器网络，则只为该目标启用卸载：
 
 ```ros
@@ -130,7 +130,7 @@ Columns: DST-ADDRESS, GATEWAY, DISTANCE
 | L4       | srcIPv4, dstIPv4, srcPort, dstPort, IP proto | srcIPv6, dstIPv6, srcPort, dstPort, IP Proto |
 | L3-Inner | <ul><li>srcIPv4, dstIPv4（内部为 IPv4 时）</li><li>srcIPv6, dstIPv6, 流标签, IP proto（内部为 IPv6 时）</li><li>如果不存在内部头部，则与 L3 相同。</li></ul> | <ul><li>srcIPv4, dstIPv4（内部为 IPv4 时）</li><li>srcIPv6, dstIPv6, 流标签, IP proto（内部为 IPv6 时）</li><li>如果不存在内部头部，则与 L3 相同。</li></ul> |
 
-当 ECMP 通过 [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading) 卸载到硬件时，交换芯片使用自身的哈希掩码，其中包含用于 TCP/UDP 的 L4 端口；对于由硬件转发的 ECMP，配置的哈希策略会被忽略。[FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 按目标地址缓存路由，因此 **Layer4** 和 **inner Layer3** 策略不会为 FastPath 缓存的流量提供按流分发。
+当 ECMP 通过 [L3 硬件卸载](../../bridging-and-switching/l3-hardware-offloading.md) 卸载到硬件时，交换芯片使用自身的哈希掩码，其中包含用于 TCP/UDP 的 L4 端口；对于由硬件转发的 ECMP，配置的哈希策略会被忽略。[FastPath](../../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path) 按目标地址缓存路由，因此 **Layer4** 和 **inner Layer3** 策略不会为 FastPath 缓存的流量提供按流分发。
 
 ### 路由选择 {#route-selection}
 
@@ -331,7 +331,7 @@ FIB 使用数据包中的以下信息来确定其目的地：
 * 丢弃该数据包（可以静默丢弃，也可以向发送方发送 ICMP 消息）
 * 将数据包发送到特定接口上的特定 IP 地址
 
-路由决策操作由 [/routing/settings](/docs/cli-reference/routing/settings) 中通过 `policy-rules` 参数定义的策略规则决定。  
+路由决策操作由 [/routing/settings](../../cli-reference/routing/settings.md) 中通过 `policy-rules` 参数定义的策略规则决定。  
 默认情况下：
 
 ```ros
@@ -352,7 +352,7 @@ FIB 使用数据包中的以下信息来确定其目的地：
 * 如果接口属于 VRF，或者数据包被引导到 VRF，则尝试在 VRF 表中查找。
 * 如果 VRF 查找失败，则拒绝该数据包。
 * 检查数据包是否必须本地递送（目标地址为路由器的地址）。
-* 处理用户定义的 [路由规则](/docs/cli-reference/routing/rule)（来自 “user” 链）
+* 处理用户定义的 [路由规则](../../cli-reference/routing/rule.md)（来自 “user” 链）
 * 在 `main` 路由表中查找目标地址。
 
 根据所需任务的复杂程度，可以更改默认规则的顺序，或通过添加自定义规则来微调设置。

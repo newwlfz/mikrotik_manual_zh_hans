@@ -6,10 +6,6 @@ tags:
   - 'homeassistant'
 source: https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-homeassistant
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:17:48.459Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 RouterOS 引入 **Container** 功能后，可以直接在路由器上运行各类服务器。对于希望尽量减少网络中设备数量的用户来说，这一点尤其有价值。无需在单独的机器上部署服务器，现在可以将其托管在路由器内部。
@@ -20,7 +16,7 @@ Home‑Assistant 是一个流行的平台，用于从众多传感器收集数据
 
 ## 摘要 {#summary}
 
-在继续配置之前，请确保已阅读我们的 [Container](/docs/user-guides) 指南。此外，请查看[免责声明](/docs/user-guides#disclaimer)和[要求](/docs/user-guides#requirements)部分，了解所有相关风险以及可能需要采取的必要步骤。
+在继续配置之前，请确保已阅读我们的 [Container](/docs/7.24/user-guides) 指南。此外，请查看[免责声明](/docs/7.24/user-guides#disclaimer)和[要求](/docs/7.24/user-guides#requirements)部分，了解所有相关风险以及可能需要采取的必要步骤。
 
 支持的架构请见[链接](https://hub.docker.com/r/homeassistant/home-assistant/tags)。
 
@@ -47,7 +43,7 @@ Home‑Assistant 是一个流行的平台，用于从众多传感器收集数据
 /system/device-mode/update container=yes
 ```
 
-如果在 X86 上使用 Container，需要按下复位按钮或执行冷重启来确认 device-mode。
+在 X86 上使用 Container 时，需要通过按下复位按钮或执行冷重启来确认 device-mode。
 
 ### 网络 {#networking}
 

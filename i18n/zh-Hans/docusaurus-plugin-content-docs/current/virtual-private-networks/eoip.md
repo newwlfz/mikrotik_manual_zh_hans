@@ -8,6 +8,9 @@ tags:
   - 'bridging'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/eoip
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 EoIP（Ethernet over IP）是一种 MikroTik RouterOS 协议，用于在两台路由器之间通过 IP 网络创建以太网隧道。它基于 GRE 封装（RFC 1701 和 RFC 1702），通过路由式 IP 基础设施传输完整的以太网帧，从而在远程站点之间有效地扩展一个二层网络。EoIP 使用其自己的 GRE 协议类型，因此 EoIP 隧道不会与通用 GRE 或 Ethernet-over-GRE 隧道互通。EoIP 是 MikroTik 的协议，未发布规范。其他一些系统包含各自非官方的实现，例如 OpenBSD 中的 `eoip` 接口；MikroTik 不维护这些实现，也不保证与之兼容。

@@ -2,10 +2,10 @@
 title: "pwr-line"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/pwr-line
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T04:52:59.481Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -39,7 +39,7 @@ translation_source: "tm"
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }"></ArgTableRow>
-<ArgTableRow arg="arp-accept" typ="bool">Whether to accept gratuitous ARP replies.</ArgTableRow>
+<ArgTableRow arg="arp-accept" typ="bool">是否接受免费 ARP 应答。</ArgTableRow>
 <ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }"></ArgTableRow>
 <ArgTableRow arg="loop-protect-send-interval" typ="time"></ArgTableRow>
 <ArgTableRow arg="loop-protect-disable-time" typ="time"></ArgTableRow>

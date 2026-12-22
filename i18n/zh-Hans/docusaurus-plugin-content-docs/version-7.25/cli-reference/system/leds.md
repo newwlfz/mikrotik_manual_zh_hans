@@ -2,10 +2,10 @@
 title: "leds"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/system/leds
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T21:17:38.691Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -24,7 +24,7 @@ translation_source: "tm"
  }" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="interface" typ="object { iface: iface_enum
  }"></ArgTableRow>
-<ArgTableRow arg="modem-signal-threshold" typ="num">RSSI threshold</ArgTableRow>
+<ArgTableRow arg="modem-signal-threshold" typ="num">RSSI 阈值</ArgTableRow>
 <ArgTableRow arg="color" typ="alt { color-name: enum (none | red | orange | yellow | green-yellow | green | green-cyan | cyan | blue-cyan | blue | blue-magenta | magenta | red-magenta) { none:0, red:0xff0000, orange:0xff7f00, yellow:0xffff00, green-yellow:0x7fff00, green:0x00ff00, green-cyan:0x00ff7f, cyan:0x00ffff, blue-cyan:0x007fff, blue:0x0000ff, blue-magenta:0x7f00ff, magenta:0xff00ff, red-magenta:0xff007f }
 , color-number: num [0 .. 0xffffff]
  }"></ArgTableRow>

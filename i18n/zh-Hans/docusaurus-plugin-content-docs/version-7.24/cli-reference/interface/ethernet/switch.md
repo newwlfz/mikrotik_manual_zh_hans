@@ -2,9 +2,9 @@
 title: "switch"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/ethernet/switch
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T18:06:28.864Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -84,8 +84,8 @@ translation_source: "llm"
 <ArgTableRow arg="rspan-egress-vlan-id" typ="num" syscap="switch-mirror-prestera"></ArgTableRow>
 <ArgTableRow arg="switch-all-ports" typ="bool"></ArgTableRow>
 <ArgTableRow arg="cpu-flow-control" typ="bool" syscap="switch-mv88e6xxx"></ArgTableRow>
-<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">Layer 3 hardware offloading</ArgTableRow>
-<ArgTableRow arg="qos-hw-offloading" typ="bool" syscap="crs_prestera">Quality of Service hardware offloading</ArgTableRow>
+<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">第 3 层硬件卸载</ArgTableRow>
+<ArgTableRow arg="qos-hw-offloading" typ="bool" syscap="crs_prestera">服务质量硬件卸载</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

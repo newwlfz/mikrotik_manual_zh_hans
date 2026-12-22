@@ -2,18 +2,14 @@
 title: "state"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/detect-internet/state
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T23:34:36.889Z"
-translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "llm"
 ---
 
 -----------
 
-## interface/detect-internet/state {#interfacedetect-internetstate}
-**类型：** 目录
+## interface/detect-internet/state 
+**类型：** Directory
 
-Detect Internet 监视的每个接口的只读状态（[`/interface/detect-internet`](/docs/cli-reference/interface) 中 `detect-interface-list` 的接口）。详情请参阅 [Detect Internet](/docs/diagnostics-monitoring-and-troubleshooting/detect-internet)。
+Read-only state of each interface that Detect Internet watches (the interfaces of `detect-interface-list` in [`/interface/detect-internet`](/docs/7.25/cli-reference/interface)). See [Detect Internet](/docs/diagnostics-monitoring-and-troubleshooting/detect-internet).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="iface_enum">The watched interface.</ArgTableRow>

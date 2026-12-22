@@ -6,11 +6,11 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/introduction
 captured_at: '2026-12-12T06:36:03.410Z'
 pagination_prev: null
-translated_at: "2026-12-13T18:29:08.857Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "简介"
+translated_at: "2026-12-22T01:43:17.375Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "memory"
 ---
 
 MikroTik RouterOS 是为 MikroTik 路由器、交换机和无线设备提供支持的网络操作系统。它将路由、防火墙、VPN、无线管理、服务质量、自动化和监控工具集成于单一平台，用于构建和运维各种规模的网络。
@@ -39,7 +39,7 @@ MikroTik RouterOS 是为 MikroTik 路由器、交换机和无线设备提供支�
 
 ## CLI 参考 {#the-cli-reference}
 
-[CLI 参考](/docs/cli-reference) 按控制台路径整理 RouterOS 的命令菜单和属性。按菜单查找功能，例如 `/ip/address` 或 `/routing/bgp`，即可找到可用的命令、配置对象，以及每个属性及其类型和默认值。
+[CLI 参考](./cli-reference.md) 按控制台路径整理 RouterOS 的命令菜单和属性。按菜单查找功能，例如 `/ip/address` 或 `/routing/bgp`，即可找到可用的命令、配置对象，以及每个属性及其类型和默认值。
 
 本节内容由 RouterOS 系统本身自动生成，而非手工编写。菜单、命令和参数类型均从软件中提取，因此该参考反映系统实际提供的内容。每个参数都会列出参数类型，解释这些类型的图例位于 CLI 参考起始页。由于本节是自动生成的，请按控制台路径查找内容并善用搜索，不要指望每个主题都有手工编辑的文章。
 

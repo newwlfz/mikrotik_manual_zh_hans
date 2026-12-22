@@ -5,10 +5,6 @@ tags:
   - 'gre'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/gre
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:22:59.878Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Generic Routing Encapsulation（GRE）是一种隧道协议，最初由 Cisco 开发，用于在 IP 网络上封装多种网络层协议。它在隧道端点之间创建虚拟点对点链路，使不同协议的流量能够跨路由基础设施传输。
@@ -34,7 +30,7 @@ GRE 隧道会增加 24 字节开销（4 字节 GRE 头 + 20 字节 IP 头）。G
 | **disabled** (*yes \| no*；默认：**no**) | 启用或禁用隧道。 |
 | **dont-fragment** (*inherit \| no*；默认：**no**) | 是否在相关数据包中包含 DF 位：<br/><em>no</em> - 如有需要则分片，<em>inherit</em> - 使用原始数据包的 Don't Fragment 标志。<br/>（不使用 Don't Fragment：inherit - 数据包可能被分片）。 |
 | **dscp** (*inherit \| integer [0-63]*；默认：) | 将 Gre 头中的 dscp 值设置为固定值，或继承取自隧道流量的 dscp 值 |
-| **ipsec-secret** (*string*；默认：) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 指定密钥后，路由器会使用预共享密钥和策略，向 remote-address 添加动态 IPsec 对等体（默认情况下，phase2 使用 sha1/aes128cbc）。 |
+| **ipsec-secret** (*string*；默认：) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 指定密钥后，路由器会使用预共享密钥和策略，向 remote-address 添加动态 IPsec 对等体（默认情况下，phase2 使用 sha1/aes128cbc）。 |
 | **keepalive** (*integer[/time],integer 0..4294967295*；默认：**10s,10**) | 隧道 keepalive 参数设置隧道运行标志保持的时间间隔，即使隧道远端失效。如果配置的时间和重试次数失败，则移除接口运行标志。参数按以下格式书写：`KeepaliveInterval,KeepaliveRetries`，其中 KeepaliveInterval 是时间间隔，KeepaliveRetries 是重试次数。默认情况下，keepalive 设置为 10 秒和 10 次重试。 |
 | **l2mtu** (*integer [0..65536]*；默认：**65535**) | 二层最大传输单元。 |
 | **local-address** (*IP*；默认：**0.0.0.0**) | 用于本地隧道端的 IP 地址。如果设置为 0.0.0.0，则使用出接口的 IP 地址。 |

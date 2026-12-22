@@ -2,10 +2,10 @@
 title: "ra"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/certificate/scep-server/ra
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T18:06:26.256Z"
+translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -27,7 +27,7 @@ translation_source: "tm"
 <ArgTableRow arg="fingerprint-algorithm" typ="enum (sha256 | sha1 | md5)"></ArgTableRow>
 <ArgTableRow arg="ra-path" typ="string"></ArgTableRow>
 <ArgTableRow arg="ra-transaction-lifetime" typ="time"></ArgTableRow>
-<ArgTableRow arg="on-smart-card" typ="bool">stores private key on smart card</ArgTableRow>
+<ArgTableRow arg="on-smart-card" typ="bool">将私钥存储在智能卡上</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
