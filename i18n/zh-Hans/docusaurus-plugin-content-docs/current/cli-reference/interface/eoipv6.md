@@ -4,17 +4,14 @@ sidebar_position: 8
 title: "eoipv6"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/eoipv6
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/eoipv6
-**类型：** 目录
+## interface/eoipv6 
+**类型：** Directory
 
-[Ethernet over IP (EoIP)](./eoip.md) 隧道是一种 MikroTik RouterOS 协议，用于通过 IP 网络在两台路由器之间创建以太网隧道。
+[Ethernet over IP (EoIP)](/docs/cli-reference/interface/eoip) Tunneling is a MikroTik RouterOS protocol designed to create an Ethernet tunnel between two routers over an IP network.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>
@@ -44,19 +41,19 @@ Whether to include the DF bit in related packets. Default: `no`.
 - `inherit` - use the DF flag of the original packet.
 </ArgTableRow>
 <ArgTableRow arg="ipsec-secret" typ="string" syscap="security">When a secret is specified, the router adds a dynamic IPsec peer to remote-address with a pre-shared key and policy (by default phase2 uses sha1/aes128cbc). This menu has no `allow-fast-path` property, so IPsec does not compete with fast path here.</ArgTableRow>
-<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[Address Resolution Protocol](../../getting-started/networking-fundamentals.md#arp-and-tying-it-all-together) mode.</ArgTableRow>
+<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[Address Resolution Protocol](/docs/getting-started/networking-fundamentals#arp-and-tying-it-all-together) mode.</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }">Time interval in which ARP entries time out.</ArgTableRow>
 <ArgTableRow arg="arp-accept" typ="bool">Whether to accept gratuitous ARP replies.</ArgTableRow>
-<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables or disables [loop protect](../../bridging-and-switching/user-guides/loop-protect.md) on the interface. `default` works as `off`. Default: `default`.</ArgTableRow>
+<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables or disables [loop protect](/docs/bridging-and-switching/user-guides/loop-protect) on the interface. `default` works as `off`. Default: `default`.</ArgTableRow>
 <ArgTableRow arg="loop-protect-send-interval" typ="time">How often loop protect packets are sent on the interface. Default: `5s`.</ArgTableRow>
 <ArgTableRow arg="loop-protect-disable-time" typ="time">How long the interface is disabled when a loop is detected. `0` disables it forever. Default: `5m`.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="actual-mtu" typ="num">Actual maximum transmission unit of the tunnel.</ArgTableRow>
-<ArgTableRow arg="l2mtu" typ="num">[Layer2 maximum transmission unit](../../hardware/mtu-in-routeros.md). Not configurable for EoIP; reports 65535.</ArgTableRow>
+<ArgTableRow arg="l2mtu" typ="num">[Layer2 maximum transmission unit](/docs/hardware/mtu-in-routeros). Not configurable for EoIP; reports 65535.</ArgTableRow>
 <ArgTableRow arg="current-remote-address" typ="ip6Addr">IPv6 address the tunnel sends to. When `remote-address` is a DNS name, this is the address the name resolved to.</ArgTableRow>
 <ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">
 Loop protect state of the interface.

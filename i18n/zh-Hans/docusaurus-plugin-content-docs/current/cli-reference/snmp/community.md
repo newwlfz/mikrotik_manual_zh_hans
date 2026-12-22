@@ -4,17 +4,14 @@ sidebar_position: 1
 title: "community"
 source: https://manual.mikrotik.com/docs/cli-reference/snmp/community
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## snmp/community
-**类型：** 目录
+## snmp/community 
+**类型：** Directory
 
-`/snmp/community` 菜单用于定义 SNMP 团体（community）：每个团体可读写哪些内容、允许来自哪些地址，以及处于哪个安全级别。团体名称在 SNMPv1 和 v2c 中用作密码，在 SNMPv3 中用作安全名称。与任何团体都不匹配的请求（名称错误或源地址错误）不会收到任何应答。代理设置请参阅 [`/snmp`](/docs/cli-reference/snmp/docs/cli-reference/snmp) 参考文档，示例请参阅 [SNMP 指南](../../diagnostics-monitoring-and-troubleshooting.md)。
+The `/snmp/community` menu defines the SNMP communities: what each of them may read or write, from which addresses, and under which security level. The community name works as the password for SNMPv1 and v2c and as the security name for SNMPv3. A request that does not match a community (wrong name or wrong source address) gets no reply at all. See the [`/snmp`](/docs/cli-reference/snmp/docs/cli-reference/snmp) reference for the agent settings and the [SNMP guide](/docs/diagnostics-monitoring-and-troubleshooting) for examples.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">Default community. The router is created with one community, `public`, with read access from any address, until you change or remove it.</ArgTableRow>
@@ -51,6 +48,6 @@ Encryption protocol for SNMPv3 with `security=private`.
 - `AES` - AES-128, defined in RFC 3826.
 - `AES256` - AES-256.
 </ArgTableRow>
-<ArgTableRow arg="authentication-password" typ="string">Password for SNMPv3 authentication, at least 8 characters. Sensitive; see the [带敏感参数的菜单列表](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md).</ArgTableRow>
-<ArgTableRow arg="encryption-password" typ="string">Password for SNMPv3 encryption, at least 8 characters. Sensitive; see the [带敏感参数的菜单列表](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md).</ArgTableRow>
+<ArgTableRow arg="authentication-password" typ="string">Password for SNMPv3 authentication, at least 8 characters. Sensitive; see the [list of menus with sensitive parameters](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters).</ArgTableRow>
+<ArgTableRow arg="encryption-password" typ="string">Password for SNMPv3 encryption, at least 8 characters. Sensitive; see the [list of menus with sensitive parameters](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters).</ArgTableRow>
 </ArgTable>

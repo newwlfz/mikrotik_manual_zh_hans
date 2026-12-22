@@ -7,8 +7,8 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## ip/firewall/calea
-**类型：** 目录
+## ip/firewall/calea 
+**类型：** Directory
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="filter" typ="alt { all: enum (all) { all:0 }

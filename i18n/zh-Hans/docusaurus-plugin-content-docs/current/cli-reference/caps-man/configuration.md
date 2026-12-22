@@ -8,9 +8,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## caps-man/configuration
+## caps-man/configuration 
 **软件包：** wireless-rep
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" mandatory="1">A descriptive name for the Channel Group Profile</ArgTableRow>

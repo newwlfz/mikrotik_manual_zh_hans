@@ -3,17 +3,14 @@ sidebar_key: "cli-reference/ip/ipsec/installed-sa"
 title: "installed-sa"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/installed-sa
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## ip/ipsec/installed-sa
-**类型：** 目录
+## ip/ipsec/installed-sa 
+**类型：** Directory
 
-该菜单提供已安装的安全关联的信息，包括密钥。
+This menu provides information about installed security associations including the keys.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="S" typ="seen-traffic">Whether traffic has passed through the SA.</ArgTableRow>

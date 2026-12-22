@@ -4,17 +4,14 @@ sidebar_position: 1
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/monitor
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/pppoe-client/monitor
-**类型：** 命令
+## interface/pppoe-client/monitor 
+**类型：** Command
 
-该命令将显示当前 PPPoE 状态。
+Command will display current PPPoE status.
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="status" typ="string">

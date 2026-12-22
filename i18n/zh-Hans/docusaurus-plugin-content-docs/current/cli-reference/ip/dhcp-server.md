@@ -8,9 +8,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 -----------
 
 ## ip/dhcp-server 
-**类型：** 目录
+**类型：** Directory
 
-DHCP Server 为客户端分配 IPv4 地址和网络设置。它从 IP 地址池租出地址，发送 `/ip/dhcp-server/network` 中匹配条目的设置，还可分配静态租约（`/ip/dhcp-server/lease`）。有关概述和配置示例，请参阅 [DHCP Server](/docs/cli-reference/ip/docs/network-management/dhcp/server)。有关 DHCP 的工作原理，请参阅 [DHCP](../../network-management/dhcp.md)。
+The DHCP server assigns IPv4 addresses and network settings to clients. It leases addresses from an IP pool, sends the settings of the matching entry in `/ip/dhcp-server/network`, and can also hand out static leases (`/ip/dhcp-server/lease`). For an overview and configuration examples, see [DHCP Server](/docs/cli-reference/ip/docs/network-management/dhcp/server). For how DHCP works, see [DHCP](/docs/network-management/dhcp).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The DHCP server was created dynamically.</ArgTableRow>

@@ -8,9 +8,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## interface/ethernet/switch/vlan
+## interface/ethernet/switch/vlan 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
@@ -33,10 +33,10 @@ FDB lookup mode for lookup in UFDB and MFDB.
 </ArgTable>
 
 ## interface/ethernet/switch/vlan 
-**系统能力：** rbswitch 和 oldswitch
+**系统能力：** rbswitch and oldswitch
 **类型：** Directory
 
-The VLAN table of switch chips that keep it in this menu (QCA8337, Atheros8327, Atheros8316, Atheros8227, Atheros7240). Each entry maps a VLAN ID to the ports that may carry it. The `vlan-mode` and `vlan-header` properties in `/interface/ethernet/switch/port` decide how ports use the table. Other switch chips use bridge VLAN filtering instead. See the VLAN table section of [交换芯片功能](../../../../bridging-and-switching/switch-chip-features.md).
+The VLAN table of switch chips that keep it in this menu (QCA8337, Atheros8327, Atheros8316, Atheros8227, Atheros7240). Each entry maps a VLAN ID to the ports that may carry it. The `vlan-mode` and `vlan-header` properties in `/interface/ethernet/switch/port` decide how ports use the table. Other switch chips use bridge VLAN filtering instead. See the VLAN table section of [Switch chip features](/docs/bridging-and-switching/switch-chip-features).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled: the entry is not used.</ArgTableRow>

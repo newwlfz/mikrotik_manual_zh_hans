@@ -3,23 +3,20 @@ sidebar_key: "cli-reference/tool/sniffer"
 title: "sniffer"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## tool/sniffer 
-**类型：** 设置目录
+**类型：** Settings Directory
 
-数据包嗅探器设置：捕获的数据包（`filter-*` 设置）、保存位置（内存和文件），以及是否流式传输到 TZSP 接收器。[`start`](./sniffer/start.md) 和 [`quick`](./sniffer/quick.md) 未指定过滤参数时，使用已保存的过滤条件。指定过滤参数时，仅使用本次运行指定的过滤条件；已保存的过滤条件不适用，且不会更改。详情请参阅 [数据包嗅探器](../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
+Settings of the packet sniffer: which packets it captures (the `filter-*` settings), where it keeps them (memory and a file) and whether it streams them to a TZSP receiver. [`start`](/docs/cli-reference/tool/sniffer/start) and [`quick`](/docs/cli-reference/tool/sniffer/quick) without filter arguments use the saved filters. With filter arguments, they use only the filters given, for that run; the saved filters do not apply and do not change. See [Packet sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="only-headers" typ="bool">Store and save only the packet headers, not the payload. The packet list still shows the original packet size. Default: no.</ArgTableRow>
 <ArgTableRow arg="memory-limit" typ="num">Memory for the captured packets, in KiB (10..4294967295). What does not fit is handled as `memory-scroll` says. Default: 100KiB.</ArgTableRow>
 <ArgTableRow arg="memory-scroll" typ="bool">What happens when `memory-limit` is reached: `yes` replaces the oldest packets with new ones, so the memory holds the latest packets; `no` keeps the first packets and stores no more. Default: yes.</ArgTableRow>
-<ArgTableRow arg="file-name" typ="file">File that the captured packets are written to while the sniffer runs, in pcapng format. Each start overwrites the file. A path on another disk, such as `usb1/capture.pcap`, writes the file there. Empty (default) keeps the packets only in memory; write them to a file later with [`save`](./sniffer/save.md).</ArgTableRow>
+<ArgTableRow arg="file-name" typ="file">File that the captured packets are written to while the sniffer runs, in pcapng format. Each start overwrites the file. A path on another disk, such as `usb1/capture.pcap`, writes the file there. Empty (default) keeps the packets only in memory; write them to a file later with [`save`](/docs/cli-reference/tool/sniffer/save).</ArgTableRow>
 <ArgTableRow arg="file-limit" typ="num">Size limit of `file-name`, in KiB (10..4294967295). When the file reaches the limit, the sniffer stops writing to it but keeps running. Default: 1000KiB.</ArgTableRow>
 <ArgTableRow arg="streaming-enabled" typ="bool">Send every captured packet to `streaming-server` as TZSP (version 1, Ethernet encapsulation, the whole frame) over UDP, for example to Wireshark. Default: no.</ArgTableRow>
 <ArgTableRow arg="streaming-server" typ="composite { ip: ipAddr
@@ -122,8 +119,8 @@ How the entries of one filter are combined. Different filters always combine: a 
 - `or` (default) - A packet matches a filter when it matches any of the filter's entries.
 - `and` - A packet matches a filter only when it matches all of the filter's entries, for example both addresses of `filter-ip-address=192.168.88.10/32,192.168.88.1/32`.
 </ArgTableRow>
-<ArgTableRow arg="quick-rows" typ="num">Number of packets that [`quick`](./sniffer/quick.md) shows when its `rows` argument is not given. Default: 20.</ArgTableRow>
-<ArgTableRow arg="quick-show-frame" typ="bool">Whether [`quick`](./sniffer/quick.md) shows the frame content when its `show-frame` argument is not given. Default: no.</ArgTableRow>
+<ArgTableRow arg="quick-rows" typ="num">Number of packets that [`quick`](/docs/cli-reference/tool/sniffer/quick) shows when its `rows` argument is not given. Default: 20.</ArgTableRow>
+<ArgTableRow arg="quick-show-frame" typ="bool">Whether [`quick`](/docs/cli-reference/tool/sniffer/quick) shows the frame content when its `show-frame` argument is not given. Default: no.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

@@ -6,6 +6,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -14,20 +15,20 @@ translation_model: "deepseek-v4.1-flash"
 **类型：** 目录
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic">Whether the server interface was created dynamically.</ArgTableRow>
-<ArgTableRow arg="R" typ="running">Whether the interface is running.</ArgTableRow>
-<ArgTableRow arg="H" typ="hw-crypto">Whether hardware encryption is active.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">服务器接口是否为动态创建。</ArgTableRow>
+<ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
+<ArgTableRow arg="H" typ="hw-crypto">硬件加密是否已启用。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Interface name.</ArgTableRow>
-<ArgTableRow arg="user" typ="string" mandatory="1">User name used for authentication.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
+<ArgTableRow arg="user" typ="string" mandatory="1">用于认证的用户名。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="mtu" typ="num">Current MTU of the connection.</ArgTableRow>
-<ArgTableRow arg="client-address" typ="string">IP address of the connected client.</ArgTableRow>
-<ArgTableRow arg="uptime" typ="time">Connection uptime.</ArgTableRow>
-<ArgTableRow arg="encoding" typ="string">Encryption encoding used.</ArgTableRow>
+<ArgTableRow arg="mtu" typ="num">连接的当前 MTU。</ArgTableRow>
+<ArgTableRow arg="client-address" typ="string">已连接客户端的 IP 地址。</ArgTableRow>
+<ArgTableRow arg="uptime" typ="time">连接持续时间。</ArgTableRow>
+<ArgTableRow arg="encoding" typ="string">使用的加密编码。</ArgTableRow>
 </ArgTable>

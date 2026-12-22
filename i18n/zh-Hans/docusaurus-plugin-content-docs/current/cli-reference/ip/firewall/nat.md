@@ -8,7 +8,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 -----------
 
 ## ip/firewall/nat 
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="all" typ="switch">Switch of `print`: list the static and the dynamic rules. This is what `print` does without a switch.</ArgTableRow>
@@ -31,7 +31,7 @@ Action to take if a packet is matched by the rule:
 - `same` - gives a particular client the same source/destination IP address from a supplied range for each connection. This is most frequently used for services that expect the same client address for multiple connections from the same client.
 - `netmap` - creates a static 1:1 mapping of one set of IP addresses to another one. Often used to distribute public IP addresses to hosts on private networks.
 - `endpoint-independent-nat` - uses endpoint-independent mapping and filtering. Works only with UDP protocol.
-- `socksify` - routes traffic specified by firewall rules through SOCKS proxy server. Requires `socks5-server` and `socks5-port` parameters or `socksify-service` parameter. [relevant socksify information](../socksify.md)
+- `socksify` - routes traffic specified by firewall rules through SOCKS proxy server. Requires `socks5-server` and `socks5-port` parameters or `socksify-service` parameter. [relevant socksify information](/docs/cli-reference/ip/socksify)
 </ArgTableRow>
 <ArgTableRow arg="jump-target" typ="enum ()">Name of the target chain to jump to. Applicable only if `action=jump`.</ArgTableRow>
 <ArgTableRow arg="to-addresses" typ="super { min: ipRange

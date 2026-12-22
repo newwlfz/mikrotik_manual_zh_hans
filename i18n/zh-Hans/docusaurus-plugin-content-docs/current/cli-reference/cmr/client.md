@@ -3,18 +3,15 @@ sidebar_key: "cli-reference/cmr/client"
 title: "client"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/client
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## cmr/client 
-**条件：** !smips
-**类型：** 设置目录
+**Conditions:** !smips
+**类型：** Settings Directory
 
-有关 CMR-Client 及其用法的概述，请参阅 [CMR-Client](./client.md) 文档。
+For an overview of the CMR-client and its usage, see the [CMR-Client](/docs/cli-reference/cmr/client) documentation.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">Whether CMR client is enabled or not. Default: no.</ArgTableRow>
@@ -24,7 +21,7 @@ translation_model: "deepseek-v4.1-flash"
 Defines what the remote device must do before this device accepts the pairing:
 - **none** - this device accepts pairing automatically, without additional checks
 - **password** (default) - the remote device may approve pairing by giving the username and password of a RouterOS user on this device; CMR has no separate pairing password
-- **confirm** - pairing must be approved locally with [`/cmr/client/pair`](./client/pair.md) on this device; approval from the remote side is not possible
+- **confirm** - pairing must be approved locally with [`/cmr/client/pair`](/docs/cli-reference/cmr/client/pair) on this device; approval from the remote side is not possible
 </ArgTableRow>
 <ArgTableRow arg="controller-addresses" typ="multi { array-id, address: address (flags=46Dv)
  }" unset="1">Specifies the controller IP addresses to use. This setting is optional when the client can discover the controller automatically through neighbor discovery or DNS (`_cmr._tcp.lan`, or `_cmr._tcp.` followed by the domain name from DHCP), but must be configured when the controller address cannot be determined automatically.</ArgTableRow>

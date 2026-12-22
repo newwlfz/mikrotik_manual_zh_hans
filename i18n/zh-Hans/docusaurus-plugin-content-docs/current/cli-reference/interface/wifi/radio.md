@@ -3,17 +3,14 @@ sidebar_key: "cli-reference/interface/wifi/radio"
 title: "radio"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/radio
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/wifi/radio 
-**类型：** 目录
+**类型：** Directory
 
-此路由器（以及 CAPsMAN 上 CAP）的射频及其能力：频段、信道、链、加密方式和限制。应用的国家/地区会改变信道列表。使用 `print detail` 可查看全部内容。请参阅 [WiFi](../wireless.md)。
+Radios of this router (and of CAPs on a CAPsMAN) and their capabilities: bands, channels, chains, ciphers and limits. The applied country changes the channel lists. Use `print detail` to see them all. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="L" typ="local">local</ArgTableRow>

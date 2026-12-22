@@ -4,17 +4,14 @@ sidebar_position: 13
 title: "ipipv6"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ipipv6
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/ipipv6
-**类型：** 目录
+## interface/ipipv6 
+**类型：** Directory
 
-[IPIP](./ipip.md)（IP-in-IP）将 IPv4 数据包封装在外层 IPv6 报头中。外层报头使用 next header 4（IPIP），内层数据包仍为 IPv4。
+[IPIP](/docs/cli-reference/interface/ipip) (IP-in-IP) carries IPv4 packets inside an outer IPv6 header. The outer header uses next header 4 (IPIP), and the inner packet is still IPv4.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

@@ -9,9 +9,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 -----------
 
 ## interface/vlan 
-**类型：** 目录
+**类型：** Directory
 
-VLAN 接口在父接口上发送和接收 IEEE 802.1Q 标记帧（或在使用 `use-service-tag=yes` 时接收 IEEE 802.1ad 帧）。每个 VLAN 接口在地址、路由和防火墙方面都是独立的接口。有关示例和 Q-in-Q，请参阅 [VLAN](/docs/cli-reference/interface/docs/bridging-and-switching/vlan)。
+VLAN interfaces send and receive IEEE 802.1Q tagged frames (or IEEE 802.1ad frames with `use-service-tag=yes`) on a parent interface. Each VLAN interface is a separate interface for addresses, routing and the firewall. See [VLAN](/docs/cli-reference/interface/docs/bridging-and-switching/vlan) for examples and Q-in-Q.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The interface is disabled.</ArgTableRow>
@@ -27,11 +27,11 @@ VLAN 接口在父接口上发送和接收 IEEE 802.1Q 标记帧（或在使用 `
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">
 Parent interface on top of which the VLAN works. A VLAN interface on another VLAN interface adds a second tag (Q-in-Q).
 
-When the parent is a bridge with `vlan-filtering=yes`, RouterOS adds the bridge interface as a tagged member of this VLAN ID with a dynamic `/interface/bridge/vlan` entry with the comment `added by vlan on bridge`, and removes the entry together with the VLAN interface. Use the bridge, not a bridge port, as the parent: a VLAN interface on a bridge port is marked `VLAN interface can not be set on slave interface`, see [第 2 层配置错误](../../bridging-and-switching/user-guides/layer2-misconfiguration.md#vlan-interface-on-a-slave-interface).
+When the parent is a bridge with `vlan-filtering=yes`, RouterOS adds the bridge interface as a tagged member of this VLAN ID with a dynamic `/interface/bridge/vlan` entry with the comment `added by vlan on bridge`, and removes the entry together with the VLAN interface. Use the bridge, not a bridge port, as the parent: a VLAN interface on a bridge port is marked `VLAN interface can not be set on slave interface`, see [Layer2 misconfiguration](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#vlan-interface-on-a-slave-interface).
 </ArgTableRow>
 <ArgTableRow arg="use-service-tag" typ="bool">Use the IEEE 802.1ad service tag (EtherType `0x88a8`) instead of the IEEE 802.1Q customer tag (EtherType `0x8100`). Default: no.</ArgTableRow>
-<ArgTableRow arg="mvrp" typ="bool">Specifies whether this VLAN declares its attributes through the Multiple VLAN Registration Protocol (MVRP) as an applicant. Its main use case is a VLAN created on an Ethernet interface (such as a router-on-a-stick setup) that is connected to a bridge with [MVRP](../../bridging-and-switching.md#mvrp) enabled: the bridge registers the VLAN on that port and adds a dynamic VLAN entry with the comment `added by mvrp`. Enabling this option on a VLAN interface that is already part of an MVRP-enabled bridge has no effect, as the bridge manages MVRP in that case. It cannot be enabled together with `use-service-tag=yes` (`mvrp is not supported on service vlans`). Default: no.</ArgTableRow>
-<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">Layer 3 hardware offloading. Enables or disables [L3HW](../../bridging-and-switching/l3-hardware-offloading.md) for this VLAN interface, see [Per-VLAN offloading](../../bridging-and-switching/l3-hardware-offloading.md#per-vlan-offloading). Only applicable to devices that support L3HW offloading. Default: yes.</ArgTableRow>
+<ArgTableRow arg="mvrp" typ="bool">Specifies whether this VLAN declares its attributes through the Multiple VLAN Registration Protocol (MVRP) as an applicant. Its main use case is a VLAN created on an Ethernet interface (such as a router-on-a-stick setup) that is connected to a bridge with [MVRP](/docs/bridging-and-switching#mvrp) enabled: the bridge registers the VLAN on that port and adds a dynamic VLAN entry with the comment `added by mvrp`. Enabling this option on a VLAN interface that is already part of an MVRP-enabled bridge has no effect, as the bridge manages MVRP in that case. It cannot be enabled together with `use-service-tag=yes` (`mvrp is not supported on service vlans`). Default: no.</ArgTableRow>
+<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">Layer 3 hardware offloading. Enables or disables [L3HW](/docs/bridging-and-switching/l3-hardware-offloading) for this VLAN interface, see [Per-VLAN offloading](/docs/bridging-and-switching/l3-hardware-offloading#per-vlan-offloading). Only applicable to devices that support L3HW offloading. Default: yes.</ArgTableRow>
 <ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">
 Address Resolution Protocol mode.
 
@@ -46,13 +46,13 @@ Address Resolution Protocol mode.
 , arp-timeout: time
  }">How long an ARP record is kept in the ARP table after no packets are received from that IP address. `auto` uses the `arp-timeout` value from `/ip/settings`, which is 30s by default. Default: `auto`.</ArgTableRow>
 <ArgTableRow arg="arp-accept" typ="bool">Whether to accept gratuitous ARP (GARP) frames from devices that are not in the ARP table yet. With `no`, they create no new ARP entries; with `yes`, they do. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables or disables [loop protect](../../bridging-and-switching/user-guides/loop-protect.md) on the interface. `default` works as `off`. Default: `default`.</ArgTableRow>
+<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables or disables [loop protect](/docs/bridging-and-switching/user-guides/loop-protect) on the interface. `default` works as `off`. Default: `default`.</ArgTableRow>
 <ArgTableRow arg="loop-protect-send-interval" typ="time">How often loop protect packets are sent on the interface. Default: `5s`.</ArgTableRow>
 <ArgTableRow arg="loop-protect-disable-time" typ="time">How long the interface is disabled when a loop is detected. `0` disables it forever. Default: `5m`.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="l2mtu" typ="num">Layer 2 MTU of the VLAN interface: the `l2mtu` of the parent interface minus 4 bytes for the VLAN tag. See [RouterOS 中的 MTU](../../hardware/mtu-in-routeros.md).</ArgTableRow>
+<ArgTableRow arg="l2mtu" typ="num">Layer 2 MTU of the VLAN interface: the `l2mtu` of the parent interface minus 4 bytes for the VLAN tag. See [MTU in RouterOS](/docs/hardware/mtu-in-routeros).</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">MAC address of the interface: the MAC address of the parent interface, or `forced-mac-address` when it is set.</ArgTableRow>
 <ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">
 Loop protect state of the interface.

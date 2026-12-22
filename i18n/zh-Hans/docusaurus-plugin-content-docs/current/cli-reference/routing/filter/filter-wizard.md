@@ -4,17 +4,14 @@ sidebar_position: 5
 title: "filter-wizard"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/filter-wizard
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## routing/filter/filter-wizard 
-**类型：** 命令
+**类型：** Command
 
-根据参数构建路由过滤规则，并以注释 `added by filter-wizard` 将其添加到链的末尾。该命令会打印它添加的规则，或打印错误，错误还会以 `route` 和 `error` 主题记录到日志中。值前面的 `!` 会对匹配条件取反，例如 `dst=!192.0.2.0/24` 得到 `dst != 192.0.2.0/24`。请参阅[路由选择与过滤](../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering.md)。
+Builds a routing filter rule from parameters and adds it at the end of the chain with the comment `added by filter-wizard`. The command prints the rule it added, or the error, which is also logged with the `route` and `error` topics. A `!` before a value negates the matcher, for example `dst=!192.0.2.0/24` gives `dst != 192.0.2.0/24`. See [Route Selection and Filtering](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="chain" typ="enum">Chain the rule is added to.</ArgTableRow>

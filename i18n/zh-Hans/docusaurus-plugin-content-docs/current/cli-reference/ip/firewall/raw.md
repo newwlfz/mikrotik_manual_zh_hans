@@ -7,8 +7,8 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## ip/firewall/raw
-**类型：** 目录
+## ip/firewall/raw 
+**类型：** Directory
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="all" typ="switch">Switch of `print`: list the static and the dynamic rules. This is what `print` does without a switch.</ArgTableRow>

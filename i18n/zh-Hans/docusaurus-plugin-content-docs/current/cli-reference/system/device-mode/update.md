@@ -4,17 +4,14 @@ sidebar_position: 1
 title: "update"
 source: https://manual.mikrotik.com/docs/cli-reference/system/device-mode/update
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## system/device-mode/update 
-**类型：** 命令
+**类型：** Command
 
-启动 device-mode 配置更改。该更改会在按下按钮或重新上电后生效，并重启设备；如果在 `activation-timeout` 内未确认，则会被取消。普通重启也会取消该更改。不带参数运行 `update` 会取消待处理的更新；当已有更新待处理时，带参数运行 `update` 会取消该待处理更新，且自身不会应用。请参阅 [Device mode](../../../system-information-and-utilities.md) 指南。
+Starts a device-mode configuration change. The change activates after a button press or power cycle and reboots the device; if it is not confirmed within `activation-timeout`, it is canceled. A regular reboot also cancels it. Running `update` without parameters cancels a pending update; an `update` with parameters while another is pending cancels the pending one and is not applied itself. See the [Device mode](/docs/system-information-and-utilities) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="mode" typ="enum">

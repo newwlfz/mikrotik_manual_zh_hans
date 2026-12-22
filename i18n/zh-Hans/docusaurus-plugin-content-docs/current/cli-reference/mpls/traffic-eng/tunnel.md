@@ -3,9 +3,10 @@ sidebar_key: "cli-reference/mpls/traffic-eng/tunnel"
 title: "tunnel"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/traffic-eng/tunnel
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:51:25.099Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -19,18 +20,18 @@ translation_model: "deepseek-v4.1-flash"
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
-<ArgTableRow arg="F" typ="forwarding">The tunnel forwards traffic.</ArgTableRow>
+<ArgTableRow arg="F" typ="forwarding">隧道转发流量。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string" mandatory="1">Name of the tunnel.</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">隧道名称。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum" unset="1"></ArgTableRow>
-<ArgTableRow arg="from-address" typ="address (flags=46)" unset="1">Source address of the tunnel, usually the loopback address of the head end.</ArgTableRow>
-<ArgTableRow arg="to-address" typ="address (flags=46)" mandatory="1">Address of the tail-end router, usually its loopback address.</ArgTableRow>
-<ArgTableRow arg="bandwidth" typ="num" unset="1">Bandwidth the tunnel reserves along its path, in bits per second.</ArgTableRow>
-<ArgTableRow arg="primary-path" typ="enum" unset="1">Name of the path from `/mpls/traffic-eng/path` that the tunnel uses first.</ArgTableRow>
+<ArgTableRow arg="from-address" typ="address (flags=46)" unset="1">隧道源地址，通常为头端设备的环回地址。</ArgTableRow>
+<ArgTableRow arg="to-address" typ="address (flags=46)" mandatory="1">尾端路由器的地址，通常为其环回地址。</ArgTableRow>
+<ArgTableRow arg="bandwidth" typ="num" unset="1">隧道沿路径预留的带宽，单位为 bit/s。</ArgTableRow>
+<ArgTableRow arg="primary-path" typ="enum" unset="1">隧道优先使用的路径名称，该路径来自 `/mpls/traffic-eng/path`。</ArgTableRow>
 <ArgTableRow arg="secondary-paths" typ="multi { array-id, primary-path: enum
- }" unset="1">Other paths from `/mpls/traffic-eng/path` configured for the tunnel besides `primary-path`.</ArgTableRow>
+ }" unset="1">除 `primary-path` 之外，为隧道在 `/mpls/traffic-eng/path` 中配置的其他路径。</ArgTableRow>
 <ArgTableRow arg="primary-retry-interval" typ="time" unset="1"></ArgTableRow>
 <ArgTableRow arg="secondary-standby" typ="bool" unset="1"></ArgTableRow>
 <ArgTableRow arg="bandwidth-limit" typ="num" unset="1"></ArgTableRow>
@@ -50,9 +51,9 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="session" typ="string">RSVP session of the tunnel: destination, tunnel ID and source.</ArgTableRow>
-<ArgTableRow arg="forwarding-on" typ="string">Path in use, outgoing interface, next hop and label.</ArgTableRow>
-<ArgTableRow arg="primary" typ="string">State of the primary path: the path name, the reserved bandwidth in bytes per second, the signalled explicit route and the recorded route with the label of each hop.</ArgTableRow>
+<ArgTableRow arg="session" typ="string">隧道的 RSVP 会话：目的地址、隧道 ID 和源地址。</ArgTableRow>
+<ArgTableRow arg="forwarding-on" typ="string">正在使用的路径、出接口、下一跳和标签。</ArgTableRow>
+<ArgTableRow arg="primary" typ="string">主路径的状态：路径名称、预留带宽（字节/秒）、信令显式路由以及记录了每一跳标签的记录路由。</ArgTableRow>
 <ArgTableRow arg="primary-pending" typ="string"></ArgTableRow>
 <ArgTableRow arg="secondary" typ="string"></ArgTableRow>
 <ArgTableRow arg="secondary-pending" typ="string"></ArgTableRow>

@@ -4,9 +4,10 @@ sidebar_position: 20
 title: "registration-table"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/registration-table
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:51:25.099Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -17,55 +18,55 @@ translation_model: "deepseek-v4.1-flash"
 与 Wi-Fi 接口关联的客户端，包含信号、速率和计数器。删除条目会解除该客户端的认证，随后客户端会重新关联。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="A" typ="authorized">The client has authenticated successfully.</ArgTableRow>
+<ArgTableRow arg="A" typ="authorized">客户端已成功通过认证。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="interface" typ="iface_enum">Interface the client is associated with.</ArgTableRow>
-<ArgTableRow arg="ssid" typ="string">SSID the client is connected to.</ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr">MAC address of the client.</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum">客户端关联的接口。</ArgTableRow>
+<ArgTableRow arg="ssid" typ="string">客户端所连接的 SSID。</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">客户端的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="dhcp-address" typ="address"></ArgTableRow>
 <ArgTableRow arg="dhcp-hostname" typ="string"></ArgTableRow>
-<ArgTableRow arg="uptime" typ="time">Time since association.</ArgTableRow>
-<ArgTableRow arg="last-activity" typ="time">Time since the last data the interface sent to or received from the client.</ArgTableRow>
-<ArgTableRow arg="signal" typ="num">Signal strength (dBm) received from the client.</ArgTableRow>
+<ArgTableRow arg="uptime" typ="time">自关联以来经过的时间。</ArgTableRow>
+<ArgTableRow arg="last-activity" typ="time">接口向客户端发送或从客户端接收最后一份数据以来经过的时间。</ArgTableRow>
+<ArgTableRow arg="signal" typ="num">从客户端接收到的信号强度（dBm）。</ArgTableRow>
 <ArgTableRow arg="signal-per-link" typ="multi { array-id, signal-l: num
  }"></ArgTableRow>
-<ArgTableRow arg="auth-type" typ="enum (wpa2-eap | wpa2-psk | ft-eap | ft-wpa2-psk | wpa3-eap | wpa2-psk-sha2 | wpa3-psk | wpa3-psk-gd | ft-wpa3-psk | ft-wpa3-psk-gd | wpa3-eap-192 | ft-wpa3-eap-192 | owe | wpa-eap | wpa-psk | dpp)">Authentication type the client uses.</ArgTableRow>
+<ArgTableRow arg="auth-type" typ="enum (wpa2-eap | wpa2-psk | ft-eap | ft-wpa2-psk | wpa3-eap | wpa2-psk-sha2 | wpa3-psk | wpa3-psk-gd | ft-wpa3-psk | ft-wpa3-psk-gd | wpa3-eap-192 | ft-wpa3-eap-192 | owe | wpa-eap | wpa-psk | dpp)">客户端使用的认证类型。</ArgTableRow>
 <ArgTableRow arg="mfp" typ="bool"></ArgTableRow>
 <ArgTableRow arg="band" typ="multi { array-id, band: enum ()
- }">Band of each link of the client, for example `6ghz-be,2ghz-be,5ghz-be` for a Multi-Link Operation client on three bands.</ArgTableRow>
+ }">客户端各链路的频段，例如三个频段上的 Multi-Link Operation 客户端为 `6ghz-be,2ghz-be,5ghz-be`。</ArgTableRow>
 <ArgTableRow arg="mld-interfaces" typ="multi { array-id, iface: iface_enum
- }">Radio interfaces of the links of a Multi-Link Operation client; its `interface` is then the MLD interface.</ArgTableRow>
+ }">Multi-Link Operation 客户端各链路的无线接口；此时其 `interface` 为 MLD 接口。</ArgTableRow>
 <ArgTableRow arg="mld-link-addresses" typ="multi { array-id, addr: macAddr
- }">MAC address of a Multi-Link Operation client on each of its links.</ArgTableRow>
-<ArgTableRow arg="tx-rate" typ="num">Bitrate for transmitting to the client.</ArgTableRow>
-<ArgTableRow arg="rx-rate" typ="num">Bitrate of transmissions received from the client.</ArgTableRow>
+ }">Multi-Link Operation 客户端在各链路上的 MAC 地址。</ArgTableRow>
+<ArgTableRow arg="tx-rate" typ="num">向客户端发送的比特率。</ArgTableRow>
+<ArgTableRow arg="rx-rate" typ="num">从客户端接收的传输比特率。</ArgTableRow>
 <ArgTableRow arg="tx-rate-per-link" typ="multi { array-id, tx-l-rate: num
  }"></ArgTableRow>
 <ArgTableRow arg="rx-rate-per-link" typ="multi { array-id, rx-l-rate: num
  }"></ArgTableRow>
 <ArgTableRow arg="packets" typ="composite { tx: num
 , rx: num
- }">Packets transmitted to and received from the client.</ArgTableRow>
+ }">发送到客户端及从客户端接收的数据包。</ArgTableRow>
 <ArgTableRow arg="tx-packets-per-link" typ="multi { array-id, tx-l-packets: num
  }"></ArgTableRow>
 <ArgTableRow arg="rx-packets-per-link" typ="multi { array-id, rx-l-packets: num
  }"></ArgTableRow>
 <ArgTableRow arg="bytes" typ="composite { tx: num
 , rx: num
- }">Bytes transmitted to and received from the client.</ArgTableRow>
+ }">发送到客户端及从客户端接收的字节。</ArgTableRow>
 <ArgTableRow arg="tx-bytes-per-link" typ="multi { array-id, tx-l-bytes: num
  }"></ArgTableRow>
 <ArgTableRow arg="rx-bytes-per-link" typ="multi { array-id, rx-l-bytes: num
  }"></ArgTableRow>
-<ArgTableRow arg="tx-bits-per-second" typ="num">Current rate of data sent to the client.</ArgTableRow>
-<ArgTableRow arg="rx-bits-per-second" typ="num">Current rate of data received from the client.</ArgTableRow>
+<ArgTableRow arg="tx-bits-per-second" typ="num">当前向客户端发送数据的速率。</ArgTableRow>
+<ArgTableRow arg="rx-bits-per-second" typ="num">从客户端接收数据的当前速率。</ArgTableRow>
 <ArgTableRow arg="tx-bits-per-second-per-link" typ="multi { array-id, tx-l-bps: num
  }"></ArgTableRow>
 <ArgTableRow arg="rx-bits-per-second-per-link" typ="multi { array-id, rx-l-bps: num
  }"></ArgTableRow>
-<ArgTableRow arg="vlan-id" typ="num">VLAN of the client's traffic, assigned by the AP or by RADIUS.</ArgTableRow>
+<ArgTableRow arg="vlan-id" typ="num">客户端流量的 VLAN，由 AP 或 RADIUS 分配。</ArgTableRow>
 <ArgTableRow arg="eap-identity" typ="string"></ArgTableRow>
 <ArgTableRow arg="eap-username" typ="string"></ArgTableRow>
 </ArgTable>

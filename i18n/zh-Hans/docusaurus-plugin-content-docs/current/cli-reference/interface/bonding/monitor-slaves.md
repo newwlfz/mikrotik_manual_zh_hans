@@ -4,17 +4,14 @@ sidebar_position: 1
 title: "monitor-slaves"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bonding/monitor-slaves
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/bonding/monitor-slaves
-**类型：** 命令
+## interface/bonding/monitor-slaves 
+**类型：** Command
 
-命令用于监控各个 bonding 端口。
+Command is used to monitor individual bonding ports.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="active">active</ArgTableRow>

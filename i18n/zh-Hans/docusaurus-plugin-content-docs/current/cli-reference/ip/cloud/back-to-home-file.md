@@ -3,6 +3,10 @@ sidebar_key: "cli-reference/ip/cloud/back-to-home-file"
 title: "back-to-home-file"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/cloud/back-to-home-file
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T02:51:25.099Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -14,23 +18,23 @@ captured_at: '2026-12-21T10:04:37.938Z'
 通过 File Share 共享的目录和文件。每个共享都会在 `<serial>.routingthecloud.net` 下获得一个秘密链接，并且只要至少存在一个共享，该服务就会运行。示例请参阅 [文件共享](../../../network-management/cloud/file-share.md)。服务状态位于 [`settings`](./back-to-home-file/settings.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">The share is disabled, and its link returns HTTP 404.</ArgTableRow>
-<ArgTableRow arg="I" typ="invalid">The share cannot be served yet, for example while the router requests the certificate. A comment line shows the reason, such as `getting cert status: requesting SSL certificate`.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">共享已禁用，其链接返回 HTTP 404。</ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">共享暂时无法提供，例如路由器正在请求证书时。注释行会显示原因，例如 `getting cert status: requesting SSL certificate`。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="path" typ="file">Directory or file to share, as `/file/print` shows it, for example `usb1/photos`. The router shows it with a leading `/`.</ArgTableRow>
-<ArgTableRow arg="allow-uploads" typ="bool">Whether visitors of a directory share can upload files and create folders in it. Without it, the router refuses uploads with HTTP 403. Default: no.</ArgTableRow>
+<ArgTableRow arg="path" typ="file">要共享的目录或文件，按 `/file/print` 中的显示方式填写，例如 `usb1/photos`。路由器会以开头的 `/` 显示它。</ArgTableRow>
+<ArgTableRow arg="allow-uploads" typ="bool">目录共享的访客是否可以在其中上传文件并创建文件夹。未启用时，路由器会以 HTTP 403 拒绝上传。默认：否。</ArgTableRow>
 <ArgTableRow arg="expires" typ="alt { expires: enum (never) { never:0xFFFFFFFF }
 , interval: time
 , date-time: date
- }">When the share stops working: `never`, a date and time such as `"2026-10-01 00:00:00"`, or a time interval such as `1h`. The router converts an interval to a date. `never` keeps the share until you remove it.</ArgTableRow>
+ }">共享停止工作的时间：`never`、日期和时间（例如 `"2026-10-01 00:00:00"`）或时间间隔（例如 `1h`）。路由器会将时间间隔转换为日期。`never` 会保留共享，直到你将其移除。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="key" typ="string">Random key of the share, the last part of `url`.</ArgTableRow>
-<ArgTableRow arg="url" typ="string">Link to the share page, `https://<serial>.routingthecloud.net/s/<key>`. A directory share lists its files; anyone who has the link can open it.</ArgTableRow>
-<ArgTableRow arg="direct-url" typ="string">`url` with `?dl`. It downloads the shared file, or the whole directory as `download.zip`.</ArgTableRow>
-<ArgTableRow arg="downloads" typ="num">Number of direct downloads of the share. Opening the share page does not count.</ArgTableRow>
+<ArgTableRow arg="key" typ="string">共享的随机密钥，即 `url` 的最后一部分。</ArgTableRow>
+<ArgTableRow arg="url" typ="string">共享页面的链接：`https://<serial>.routingthecloud.net/s/<key>`。目录共享会列出其文件；任何拥有该链接的人都可以打开它。</ArgTableRow>
+<ArgTableRow arg="direct-url" typ="string">带 `?dl` 的 `url`。它会下载共享文件，或将整个目录下载为 `download.zip`。</ArgTableRow>
+<ArgTableRow arg="downloads" typ="num">该共享的直接下载次数。打开共享页面不计入。</ArgTableRow>
 </ArgTable>

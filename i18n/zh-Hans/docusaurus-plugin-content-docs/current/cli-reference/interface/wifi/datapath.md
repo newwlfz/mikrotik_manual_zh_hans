@@ -4,17 +4,14 @@ sidebar_position: 8
 title: "datapath"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/datapath
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/wifi/datapath 
-**类型：** 目录
+**类型：** Directory
 
-数据路径配置：Wi-Fi 接口的流量去向（网桥、VLAN、接口列表），以及使用 CAPsMAN 时的处理位置。请参阅 [WiFi](../wireless.md)。
+Datapath profiles: where the traffic of a Wi-Fi interface goes (bridge, VLAN, interface list) and, with CAPsMAN, where it is processed. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

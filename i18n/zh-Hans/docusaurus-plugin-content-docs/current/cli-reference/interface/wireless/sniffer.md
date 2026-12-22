@@ -3,9 +3,10 @@ sidebar_key: "cli-reference/interface/wireless/sniffer"
 title: "sniffer"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/sniffer
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:51:25.099Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -15,16 +16,16 @@ translation_model: "deepseek-v4.1-flash"
 **类型：** 设置目录
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="multiple-channels" typ="bool">Whether to sniff multiple channels or a single channel. **No** means that all channel settings will be taken from **/interface/wireless**. **Yes** means that all channel settings will be taken from **scan-list** under **/interface/wireless**. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="channel-time" typ="time">How long to sniff each channel. Used only if **multiple-channels=yes**. Default: `200ms`.</ArgTableRow>
-<ArgTableRow arg="only-headers" typ="bool">If set to yes, then the sniffer will capture only information stored in frame headers. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="receive-errors" typ="bool">Whether to process packets which have been received with errors as judged by their FCS. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="memory-limit" typ="num">Allocated memory buffer in kilobytes used to store captured data. Default: `10`.</ArgTableRow>
-<ArgTableRow arg="file-name" typ="string">Name of the file where to store captured data. Default: `""`.</ArgTableRow>
-<ArgTableRow arg="file-limit" typ="num">Allocated file size in bytes which will be used to store captured data. Applicable if **file-name** is specified. Default: `10`.</ArgTableRow>
-<ArgTableRow arg="streaming-enabled" typ="bool">Whether to stream captured data to the specified streaming server. Default: `no`.</ArgTableRow>
+<ArgTableRow arg="multiple-channels" typ="bool">是嗅探多个信道还是单个信道。**No** 表示所有信道设置均取自 **/interface/wireless**。**Yes** 表示所有信道设置均取自 **/interface/wireless** 下的 **scan-list**。默认值：`no`。</ArgTableRow>
+<ArgTableRow arg="channel-time" typ="time">每个信道的嗅探时长。仅在 **multiple-channels=yes** 时使用。默认值：`200ms`。</ArgTableRow>
+<ArgTableRow arg="only-headers" typ="bool">如果设置为 yes，则嗅探器仅捕获存储在帧头中的信息。默认值：`no`。</ArgTableRow>
+<ArgTableRow arg="receive-errors" typ="bool">是否处理根据 FCS 判断为接收时存在错误的数据包。默认值：`no`。</ArgTableRow>
+<ArgTableRow arg="memory-limit" typ="num">用于存储捕获数据的内存缓冲区，以千字节为单位。默认：`10`。</ArgTableRow>
+<ArgTableRow arg="file-name" typ="string">用于存储捕获数据的文件名。默认：`""`。</ArgTableRow>
+<ArgTableRow arg="file-limit" typ="num">用于存储捕获数据的已分配文件大小，以字节为单位。仅在指定 **file-name** 时适用。默认：`10`。</ArgTableRow>
+<ArgTableRow arg="streaming-enabled" typ="bool">是否将捕获的数据流式传输到指定的流式服务器。默认：`no`。</ArgTableRow>
 <ArgTableRow arg="streaming-server" typ="super { ip: ipAddr
 , [port] [ :num [1 .. 65535]]
- }">IP address of the streaming server. Default: `0.0.0.0`.</ArgTableRow>
-<ArgTableRow arg="streaming-max-rate" typ="num">Maximum packets per second allowed. **0** equals unlimited. Default: `0`.</ArgTableRow>
+ }">流媒体服务器的 IP 地址。默认值：`0.0.0.0`。</ArgTableRow>
+<ArgTableRow arg="streaming-max-rate" typ="num">每秒允许的最大数据包数。**0** 表示不限制。默认值：`0`。</ArgTableRow>
 </ArgTable>

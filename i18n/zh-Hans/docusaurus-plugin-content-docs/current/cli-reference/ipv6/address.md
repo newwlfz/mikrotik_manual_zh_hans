@@ -4,15 +4,12 @@ sidebar_position: 1
 title: "address"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/address
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## ipv6/address
-**类型：** 目录
+## ipv6/address 
+**类型：** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

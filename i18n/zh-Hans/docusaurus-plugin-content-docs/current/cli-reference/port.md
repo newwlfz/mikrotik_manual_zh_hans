@@ -7,10 +7,10 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## port
-**类型：** 目录
+## port 
+**类型：** Directory
 
-路由器的串行端口和 USB 串行端口。RouterOS 会自动维护该列表；仅当没有服务使用端口时，才能更改端口设置。详情请参阅 [端口](../hardware/ports.md)。
+Serial and USB serial ports of the router. RouterOS maintains the list automatically; you can change the settings of a port only while no service uses it. See [Ports](/docs/hardware/ports).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="inactive">The device the port was previously connected to is no longer present.</ArgTableRow>

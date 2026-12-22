@@ -3,15 +3,12 @@ sidebar_key: "cli-reference/ipv6/firewall/raw"
 title: "raw"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/raw
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## ipv6/firewall/raw
-**类型：** 目录
+## ipv6/firewall/raw 
+**类型：** Directory
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="chain" typ="enum" mandatory="1">Specifies to which chain the rule will be added. If the input does not match the name of an already defined chain, a new chain will be created.</ArgTableRow>

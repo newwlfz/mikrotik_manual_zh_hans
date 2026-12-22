@@ -4,27 +4,24 @@ sidebar_position: 1
 title: "queue"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/ethernet/switch/qos/tx-manager/queue
-**系统能力：** rbswitch 和 crs_prestera
+## interface/ethernet/switch/qos/tx-manager/queue 
+**系统能力：** rbswitch and crs_prestera
 **类型：** Directory
 
-每个端口有八个 Tx 队列。指定的 Tx Manager 控制数据包入队并调度发送顺序。每个队列可设为严格优先级（流量类别最高的数据包始终优先发送），也可与其他队列组合，采用加权轮询 Tx 调度。
+Each port has eight Tx queues. The assigned Tx Manager controls packet enqueuing and schedules transmission orders. Each queue can have either strict priority (where packets with the highest traffic class are always transmitted first) or be grouped together for a weighted round-robin tx schedule.
 
-创建 Tx Manager 会自动创建全部八个对应的队列调度器。
+Creating a Tx Manager automatically creates all eight respective queue schedulers.
 
 :::danger
-在 offload 过程中，更改 Tx Manager 或队列的任何属性都会完全停止流量入队和发送。设备转发流量期间预计会出现临时丢包。
+Changing any properties of Tx manager or queues completely halts traffic enqueueing and transmission during the offload process. Temporary packet loss is expected while the device is forwarding traffic.
 :::
 
 :::danger
-在某些设备型号上，受硬件限制，在一个队列上启用 ECN 会同时打开所有队列上支持 ECN 的数据包的 CE 标记。此时，尽管 `ecn=no`，仍为 `ecn-actual=yes`。
+On some device models, due to hardware limitations, enabling ECN on one queue turns on CE marking of ECN-capable packets on all queues. In such cases, `ecn-actual=yes` despite `ecn=no`.
 :::
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
@@ -44,9 +41,9 @@ Schedule tx either by strict priority of the traffic class or round-robin within
 <ArgTableRow arg="queue-buffers" typ="alt { queue-buffers-pct: num [ .. 100]
 , queue-buffers-byte: num [1536 .. 67108864]
  }" syscap="!switch-marvell">The number of hardware Tx buffers allocated to this queue. Any value but **auto** is NOT scaled by the number of ports, i.e., the value gets split on ports linked to the Tx Manager. When given in percent, it means percentage of the tx-manager's queue-buffers value.</ArgTableRow>
-<ArgTableRow arg="use-shared-buffers" typ="bool" syscap="!switch-marvell">Allow the queue to use the shared buffer pool when **queue-buffers**are full. If the queue is full and the shared buffers are disabled, the packet gets dropped. If the shared buffers are enabled, the queue may use up to **shared-packet-cap** packets, or the pool capacity (`lossy-pool-packet-cap`, `lossless-pool-packet-cap`, see the [QoS monitor](../monitor.md)), from the shared pool.</ArgTableRow>
-<ArgTableRow arg="wred" typ="bool" syscap="!prestera-ac3">Enables/disables [Weighted Random Early Detection](../../../../../../bridging-and-switching/quality-of-service.md#weighted-random-early-detection-wred) for the given queue. On switch chips without Dynamic Buffers, enabling it lowers the queue's shared cap (`queueX-shared-byte-cap` in `/interface/ethernet/switch/qos/port/print usage`) by a margin that `wred-threshold` in [QoS Settings](../settings.md) sets.</ArgTableRow>
-<ArgTableRow arg="ecn" typ="bool" syscap="!prestera-ac3">Enables/disables ECN marking of the transmitted packets. The switch treats non-ECT packets of this queue as lossy, also in a lossless traffic class, and drops them under congestion before PFC pauses the senders. ECN marking uses the WRED mechanism and `wred-threshold` in [QoS Settings](../settings.md): the switch marks a packet where WRED would drop it. It does not need `wred=yes`. On switch chips without Dynamic Buffers, enabling it lowers the queue's shared cap, as WRED does.</ArgTableRow>
+<ArgTableRow arg="use-shared-buffers" typ="bool" syscap="!switch-marvell">Allow the queue to use the shared buffer pool when **queue-buffers**are full. If the queue is full and the shared buffers are disabled, the packet gets dropped. If the shared buffers are enabled, the queue may use up to **shared-packet-cap** packets, or the pool capacity (`lossy-pool-packet-cap`, `lossless-pool-packet-cap`, see the [QoS monitor](/docs/cli-reference/interface/ethernet/switch/qos/monitor)), from the shared pool.</ArgTableRow>
+<ArgTableRow arg="wred" typ="bool" syscap="!prestera-ac3">Enables/disables [Weighted Random Early Detection](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred) for the given queue. On switch chips without Dynamic Buffers, enabling it lowers the queue's shared cap (`queueX-shared-byte-cap` in `/interface/ethernet/switch/qos/port/print usage`) by a margin that `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings) sets.</ArgTableRow>
+<ArgTableRow arg="ecn" typ="bool" syscap="!prestera-ac3">Enables/disables ECN marking of the transmitted packets. The switch treats non-ECT packets of this queue as lossy, also in a lossless traffic class, and drops them under congestion before PFC pauses the senders. ECN marking uses the WRED mechanism and `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings): the switch marks a packet where WRED would drop it. It does not need `wred=yes`. On switch chips without Dynamic Buffers, enabling it lowers the queue's shared cap, as WRED does.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

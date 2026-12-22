@@ -6,6 +6,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -20,17 +21,17 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="file" mandatory="1">Name of the file or directory, including the path. A leading `/` is optional.</ArgTableRow>
-<ArgTableRow arg="type" typ="enum (file | directory)">Type of the entry. Default: file.</ArgTableRow>
-<ArgTableRow arg="contents" typ="string">The actual content of the file. Limited to just under 60 KiB (61439 bytes): creating a file with longer contents fails, and files larger than that return nothing here. Use [`/file/read`](./file/read.md) to read larger files.</ArgTableRow>
+<ArgTableRow arg="name" typ="file" mandatory="1">文件或目录的名称，包括路径。开头的 `/` 可以省略。</ArgTableRow>
+<ArgTableRow arg="type" typ="enum (file | directory)">条目的类型。默认：file。</ArgTableRow>
+<ArgTableRow arg="contents" typ="string">文件的实际内容。上限略低于 60 KiB（61439 字节）：创建内容更长的文件会失败，而大于该限制的文件在此处不返回任何内容。要读取更大的文件，请使用 [`/file/read`](./file/read.md)。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="size" typ="num">File size in bytes.</ArgTableRow>
-<ArgTableRow arg="last-modified" typ="date">Time when the file was created or last modified.</ArgTableRow>
-<ArgTableRow arg="package-name" typ="string">Name of the installable package. Applies only to RouterOS .npk files.</ArgTableRow>
-<ArgTableRow arg="package-version" typ="string">Version of the installable package. Applies only to RouterOS .npk files.</ArgTableRow>
-<ArgTableRow arg="package-build-time" typ="date">Time when the package was built. Applies only to RouterOS .npk files.</ArgTableRow>
-<ArgTableRow arg="package-architecture" typ="string">Architecture that the package is built for. Applies only to RouterOS .npk files.</ArgTableRow>
+<ArgTableRow arg="size" typ="num">文件大小，以字节为单位。</ArgTableRow>
+<ArgTableRow arg="last-modified" typ="date">文件创建或最后修改的时间。</ArgTableRow>
+<ArgTableRow arg="package-name" typ="string">可安装软件包的名称。仅适用于 RouterOS .npk 文件。</ArgTableRow>
+<ArgTableRow arg="package-version" typ="string">可安装软件包的版本。仅适用于 RouterOS .npk 文件。</ArgTableRow>
+<ArgTableRow arg="package-build-time" typ="date">软件包的构建时间。仅适用于 RouterOS .npk 文件。</ArgTableRow>
+<ArgTableRow arg="package-architecture" typ="string">软件包所针对的架构。仅适用于 RouterOS .npk 文件。</ArgTableRow>
 <ArgTableRow arg="url" typ="string" syscap="cloud-vpn">URL for cloud VPN file sharing. Shown for files and directories shared through [文件共享](../network-management/cloud/file-share.md) (Back To Home).</ArgTableRow>
 </ArgTable>

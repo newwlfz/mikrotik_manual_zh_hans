@@ -3,6 +3,10 @@ sidebar_key: "cli-reference/disk/btrfs/filesystem"
 title: "filesystem"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/btrfs/filesystem
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-22T02:51:25.099Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -13,37 +17,37 @@ captured_at: '2026-12-21T10:04:37.938Z'
 **类型：** 目录
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="I" typ="missing-devs">One or more devices of the file system are missing, so the file system is degraded.</ArgTableRow>
-<ArgTableRow arg="b" typ="balancing">A balance operation is running on the file system.</ArgTableRow>
-<ArgTableRow arg="r" typ="replacing">A device replace operation is running on the file system.</ArgTableRow>
-<ArgTableRow arg="s" typ="scrubbing">A scrub operation is running on the file system.</ArgTableRow>
+<ArgTableRow arg="I" typ="missing-devs">文件系统的一个或多个设备缺失，因此文件系统处于降级状态。</ArgTableRow>
+<ArgTableRow arg="b" typ="balancing">文件系统上正在运行平衡操作。</ArgTableRow>
+<ArgTableRow arg="r" typ="replacing">文件系统上正在运行设备更换操作。</ArgTableRow>
+<ArgTableRow arg="s" typ="scrubbing">文件系统上正在运行 scrub 操作。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="label" typ="string">Label of the Btrfs file system, used to address the file system in the btrfs menus, for example `btrfsdisk`.</ArgTableRow>
-<ArgTableRow arg="default-subvolume" typ="enum">Subvolume that is presented as the root folder of the file system in `/file`. `<FS_ROOT>` (default) is the root of the Btrfs file system itself.</ArgTableRow>
+<ArgTableRow arg="label" typ="string">Btrfs 文件系统的标签，用于在 btrfs 菜单中指定该文件系统，例如 `btrfsdisk`。</ArgTableRow>
+<ArgTableRow arg="default-subvolume" typ="enum">在 `/file` 中作为文件系统根文件夹呈现的子卷。`<FS_ROOT>`（默认）是 Btrfs 文件系统本身的根。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="uuid" typ="string">UUID of the Btrfs file system.</ArgTableRow>
-<ArgTableRow arg="total-devs" typ="num">Number of devices in the file system.</ArgTableRow>
+<ArgTableRow arg="uuid" typ="string">Btrfs 文件系统的 UUID。</ArgTableRow>
+<ArgTableRow arg="total-devs" typ="num">文件系统中的设备数量。</ArgTableRow>
 <ArgTableRow arg="dev-ids" typ="multi { array-id, devid: num
- }">Numeric device IDs of the devices in the file system; needed by [`replace-device`](./filesystem/replace-device.md) when a device is missing.</ArgTableRow>
+ }">文件系统中设备的数字设备 ID；当设备缺失时，[`replace-device`](./filesystem/replace-device.md) 需要该 ID。</ArgTableRow>
 <ArgTableRow arg="devs" typ="multi { array-id, dev: enum
- }">Disk slots of the devices in the file system, for example `nvme8,nvme9`.</ArgTableRow>
+ }">文件系统中设备的磁盘插槽，例如 `nvme8,nvme9`。</ArgTableRow>
 <ArgTableRow arg="spaces" typ="multi { array-id, space: string
- }">Space allocation of the file system, per device and per storage profile (`data`, `system`, `meta`, `global-reserve`), for example `data,raid1:1.07GB nvme8:1.07GB nvme9:1.07GB, used:1%`.</ArgTableRow>
-<ArgTableRow arg="balance-status" typ="string">Status of the balance operation, for example `done`, or an error message such as `BTRFS_IOC_BALANCE_V2 failed: ...`.</ArgTableRow>
-<ArgTableRow arg="replace-status" typ="string">Status of the replace or device removal operation, for example `done`, or an error message such as `BTRFS_IOC_DEV_REPLACE failed: File exists` or `BTRFS_IOC_RM_DEV_V2 failed: Resource temporarily unavailable`.</ArgTableRow>
-<ArgTableRow arg="scrub-status" typ="string">Status of the scrub operation, for example `done`.</ArgTableRow>
+ }">文件系统的空间分配情况，按设备和存储配置文件（`data`、`system`、`meta`、`global-reserve`）列出，例如 `data,raid1:1.07GB nvme8:1.07GB nvme9:1.07GB, used:1%`。</ArgTableRow>
+<ArgTableRow arg="balance-status" typ="string">balance 操作的状态，例如 `done`，或错误消息，例如 `BTRFS_IOC_BALANCE_V2 failed: ...`。</ArgTableRow>
+<ArgTableRow arg="replace-status" typ="string">替换或移除设备操作的状态，例如 `done`，或错误消息，例如 `BTRFS_IOC_DEV_REPLACE failed: File exists` 或 `BTRFS_IOC_RM_DEV_V2 failed: Resource temporarily unavailable`。</ArgTableRow>
+<ArgTableRow arg="scrub-status" typ="string">scrub 操作的状态，例如 `done`。</ArgTableRow>
 <ArgTableRow arg="write-errors" typ="multi { snapshot: num
- }">Write error counters, one value per device in the file system. Reset with [`reset-counters`](./filesystem/reset-counters.md).</ArgTableRow>
+ }">写入错误计数器，文件系统中每个设备对应一个值。使用 [`reset-counters`](./filesystem/reset-counters.md) 重置。</ArgTableRow>
 <ArgTableRow arg="read-errors" typ="multi { snapshot: num
- }">Read error counters, one value per device.</ArgTableRow>
+ }">读取错误计数器，每个设备对应一个值。</ArgTableRow>
 <ArgTableRow arg="flush-errors" typ="multi { snapshot: num
- }">Flush error counters, one value per device.</ArgTableRow>
+ }">刷新错误计数器，每台设备一个值。</ArgTableRow>
 <ArgTableRow arg="corruption-errors" typ="multi { snapshot: num
- }">Data corruption error counters, one value per device.</ArgTableRow>
+ }">数据损坏错误计数器，每台设备一个值。</ArgTableRow>
 <ArgTableRow arg="generation-errors" typ="multi { snapshot: num
- }">Generation mismatch error counters, one value per device.</ArgTableRow>
+ }">代际不匹配错误计数器，每台设备一个值。</ArgTableRow>
 </ArgTable>

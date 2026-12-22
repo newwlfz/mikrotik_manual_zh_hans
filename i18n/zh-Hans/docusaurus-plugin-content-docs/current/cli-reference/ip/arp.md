@@ -4,20 +4,17 @@ sidebar_position: 2
 title: "arp"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/arp
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## ip/arp
-**类型：** 目录
+## ip/arp 
+**类型：** Directory
 
-尽管 IP 数据包使用 IP 地址寻址，仍必须使用硬件地址在主机之间传输数据。地址解析协议（ARP）用于将 OSI 第 3 层 IP 地址映射到 OSI 第 2 层 MAC 地址。路由器维护一张当前使用的 ARP 条目表。该表通常动态生成；为提高网络安全性，可通过添加静态条目部分或全部静态构建该表。如需了解 ARP 的工作原理，请参阅[网络基础](../../getting-started/networking-fundamentals.md#arp-and-tying-it-all-together)。
+Even though IP packets are addressed using IP addresses, hardware addresses must be used to transport data from one host to another. Address Resolution Protocol is used to map OSI level 3 IP addresses to OSI level 2 MAC addresses. A router has a table of currently used ARP entries. Normally the table is built dynamically, but to increase network security, it can be partially or completely built statically by adding static entries. To know more on how ARP works, read [networking fundamentals](/docs/getting-started/networking-fundamentals#arp-and-tying-it-all-together).
 
 :::info
-ARP 条目的默认最大数量取决于设备中安装的 RAM 大小。可使用命令 “`/ip/settings/set max-neighbor-entries=`x” 调整该值，详情请参阅 [IPv4 设置](/docs/cli-reference/ip/docs/cli-reference/ip/settings)。
+The default maximum number of ARP entries depends on the installed amount of RAM. It can be adjusted with the command "`/ip/settings/set max-neighbor-entries=`x", see more details on [IPv4 Settings](/docs/cli-reference/ip/docs/cli-reference/ip/settings).
 :::
 
 <ArgTable c1="Flag" c2="Name" c3="Description">

@@ -3,17 +3,14 @@ sidebar_key: "cli-reference/interface/vxlan"
 title: "vxlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vxlan
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/vxlan 
-**类型：** 目录
+**类型：** Directory
 
-创建并配置 Virtual eXtensible Local Area Network (VXLAN) 接口，用于在路由式 IPv4 或 IPv6 底层网络之上构建二层覆盖网络。接口可携带 `comment`。有关转发、配置示例和硬件卸载的信息，请参阅 [VXLAN 指南](./vxlan.md)。
+Create and configure Virtual eXtensible Local Area Network (VXLAN) interfaces for Layer 2 overlays over routed IPv4 or IPv6 underlays. Interfaces can carry a `comment`. See the [VXLAN guide](/docs/cli-reference/interface/vxlan) for forwarding, configuration examples, and hardware offload.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether the VXLAN interface is disabled. New interfaces are enabled by default.</ArgTableRow>
@@ -89,7 +86,7 @@ Default: `enabled`.
 , arp-timeout: time
  }">How long an ARP entry is kept after no packets are received from the address. `auto` uses the `arp-timeout` value from `/ip/settings`, which is 30s by default. Default: `auto`.</ArgTableRow>
 <ArgTableRow arg="arp-accept" typ="bool">Whether to accept gratuitous ARP replies and create new ARP entries for addresses not already present in `/ip/arp`. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables or disables [loop protect](../../bridging-and-switching/user-guides/loop-protect.md) on the interface. `default` works as `off`. Default: `default`.</ArgTableRow>
+<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables or disables [loop protect](/docs/bridging-and-switching/user-guides/loop-protect) on the interface. `default` works as `off`. Default: `default`.</ArgTableRow>
 <ArgTableRow arg="loop-protect-send-interval" typ="time">How often loop protect packets are sent on the interface. Default: `5s`.</ArgTableRow>
 <ArgTableRow arg="loop-protect-disable-time" typ="time">How long the interface is disabled when a loop is detected. `0` disables it forever. Default: `5m`.</ArgTableRow>
 </ArgTable>

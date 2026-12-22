@@ -4,9 +4,10 @@ sidebar_position: 6
 title: "raw-packet-template"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/raw-packet-template
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:51:25.099Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -20,34 +21,34 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Descriptive name of the RAW packet template.</ArgTableRow>
-<ArgTableRow arg="port" typ="enum">Name of the port (from the port menu) the packets are sent out through.</ArgTableRow>
-<ArgTableRow arg="header" typ="string">RAW packet header as a hexadecimal string; it fully defines the header stack.</ArgTableRow>
-<ArgTableRow arg="data" typ="enum (uninitialized | random | specific-byte | incrementing) { uninitialized:0, random:1, specific-byte:2, incrementing:3 }">How the packet payload (after the header) is filled: uninitialized (not zeroed; fastest), specific-byte (with data-byte), incrementing (bytes 00 01 02 ...), random (random bytes; slowest).</ArgTableRow>
-<ArgTableRow arg="data-byte" typ="num">Byte used to fill the payload when data=specific-byte.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">RAW 数据包模板的描述性名称。</ArgTableRow>
+<ArgTableRow arg="port" typ="enum">数据包发出时经过的端口（来自 port 菜单）的名称。</ArgTableRow>
+<ArgTableRow arg="header" typ="string">以十六进制字符串表示的 RAW 数据包头；它完整定义头部栈。</ArgTableRow>
+<ArgTableRow arg="data" typ="enum (uninitialized | random | specific-byte | incrementing) { uninitialized:0, random:1, specific-byte:2, incrementing:3 }">数据包有效载荷（头部之后的部分）的填充方式：uninitialized（不进行零填充；速度最快）、specific-byte（配合 data-byte）、incrementing（字节依次为 00 01 02 ...）、random（随机字节；速度最慢）。</ArgTableRow>
+<ArgTableRow arg="data-byte" typ="num">当 data=specific-byte 时，用于填充载荷的字节。</ArgTableRow>
 <ArgTableRow arg="random-byte-offsets-and-masks" typ="multi { array-id, array-id, offset-and-mask: composite { offset: num [ .. 256]
 , mask: num [ .. 255]
  }
- }">Byte offsets in the packet, each with a bit mask, that are filled with random values.</ArgTableRow>
+ }">数据包中的字节偏移，每个都带有一个位掩码，在这些字节偏移处填充随机值。</ArgTableRow>
 <ArgTableRow arg="random-ranges" typ="object { random-range: super { offset: num [ .. 256]
 , [width] :enum (8 | 16 | 32) { 8:8, 16:16, 32:32 }
 , [range] :range
  }
- }">Fields at given byte offsets that are filled with random values: `width` sets the field size (8, 16 or 32 bits) and `range` the range of the values.</ArgTableRow>
+ }">给定字节偏移处的字段用随机值填充：`width` 设置字段大小（8、16 或 32 位），`range` 设置值的范围。</ArgTableRow>
 <ArgTableRow arg="ip-header-offset" typ="multi { ip-header-offset: num [ .. 65535]
- }">Byte offset of the IPv4 header within the packet, so the generator can locate and parse it.</ArgTableRow>
+ }">IPv4 头部在数据包中的字节偏移，以便生成器能够定位并解析它。</ArgTableRow>
 <ArgTableRow arg="ipv6-header-offset" typ="multi { ipv6-header-offset: num [ .. 65535]
- }">Byte offset of the IPv6 header within the packet.</ArgTableRow>
+ }">数据包内 IPv6 头的字节偏移量。</ArgTableRow>
 <ArgTableRow arg="udp-header-offset" typ="multi { udp-header-offset: num [ .. 65535]
- }">Byte offset of the UDP header within the packet.</ArgTableRow>
+ }">数据包内 UDP 头的字节偏移量。</ArgTableRow>
 <ArgTableRow arg="udp-compute-checksum" typ="multi { udp-compute-checksum: bool
- }">Whether the UDP checksum is computed by the generator.</ArgTableRow>
+ }">是否由生成器计算 UDP 校验和。</ArgTableRow>
 <ArgTableRow arg="tcp-header-offset" typ="multi { tcp-header-offset: num [ .. 65535]
- }">Byte offset of the TCP header within the packet.</ArgTableRow>
-<ArgTableRow arg="special-footer" typ="bool">Whether a special footer is appended to the generated packets.</ArgTableRow>
-<ArgTableRow arg="compute-checksum-from-offset" typ="num">Byte offset from which the 2-byte checksum is calculated; for example 14 skips the Ethernet header. no-checksum disables the checksum.</ArgTableRow>
+ }">数据包内 TCP 头的字节偏移量。</ArgTableRow>
+<ArgTableRow arg="special-footer" typ="bool">是否在生成的数据包后附加特殊尾部。</ArgTableRow>
+<ArgTableRow arg="compute-checksum-from-offset" typ="num">计算 2 字节校验和的起始字节偏移量；例如 14 表示跳过以太网头。no-checksum 用于禁用校验和。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="header-length" typ="num">Total length of the packet header in bytes.</ArgTableRow>
+<ArgTableRow arg="header-length" typ="num">数据包头部的总长度，单位为字节。</ArgTableRow>
 </ArgTable>

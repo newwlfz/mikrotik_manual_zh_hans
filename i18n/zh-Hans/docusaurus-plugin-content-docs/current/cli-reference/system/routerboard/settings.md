@@ -9,10 +9,10 @@ captured_at: '2026-12-21T10:04:37.938Z'
 -----------
 
 ## system/routerboard/settings 
-**条件：** !i386
-**类型：** 设置目录
+**Conditions:** !i386
+**类型：** Settings Directory
 
-该子菜单用于配置 RouterBOOT 固件设置。这些设置控制设备在硬件层面的启动和运行方式。
+This sub-menu configures RouterBOOT firmware settings. These settings control how the device starts and operates at the hardware level.
 
 ```ros
 [admin@MikroTik] /system/routerboard/settings> print 
@@ -34,12 +34,12 @@ captured_at: '2026-12-21T10:04:37.938Z'
 ```
 
 :::info
-Device-mode 会保护以下设置：除非在 device-mode 中启用了 `routerboard` 功能，否则更改会失败并提示 `not allowed by device-mode`；只有 `auto-upgrade` 可以在未启用该功能的情况下更改。device-mode 设置还会限制双启动设备的 SwOS/RouterOS 切换。启用该功能，请运行：
+Device mode protects these settings: unless the `routerboard` feature is enabled in device mode, a change fails with `not allowed by device-mode`; only `auto-upgrade` can be changed without it. The device-mode setting also restricts SwOS/RouterOS transitions for dual-boot devices. To enable it, run:
 `/system/device-mode/update routerboard=yes`
 :::
 
 :::danger
-对 CPU 或内存进行超频不在保修范围内。如果怀疑超频导致性能问题，请在联系支持前将两个频率恢复为标称值。
+Overclocking the CPU or memory is not covered by warranty. If you suspect overclocking causes performance issues, return both frequencies to their nominal values before contacting support.
 :::
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

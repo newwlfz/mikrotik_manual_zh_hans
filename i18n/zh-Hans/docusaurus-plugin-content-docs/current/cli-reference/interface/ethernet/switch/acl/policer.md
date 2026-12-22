@@ -10,7 +10,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 ## interface/ethernet/switch/acl/policer 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>

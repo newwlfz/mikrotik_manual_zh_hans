@@ -3,19 +3,17 @@ sidebar_key: "cli-reference/interface/bridge"
 title: "bridge"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/bridge 
-**类型：** 目录
+**类型：** Directory
 
 :::warning
 
-更改某些属性会重启网桥生成树，因此非边缘端口可能会被阻塞一段时间，直到拓扑重新计算完成，在此期间数据包会被丢弃。在生产网络中请考虑这一点。此类属性包括 [`vlan-filtering`](./bridge.md#vlan-filtering)、[`protocol-mode`](./bridge.md#protocol-mode)、[`igmp-snooping`](./bridge.md#igmp-snooping)、[`fast-forward`](./bridge.md#fast-forward) 等。
+Changing certain properties restarts the bridge spanning tree, so non-edge ports can be blocked for a while until the topology is recalculated and packets are dropped in the meantime. Take this into account on production networks. Such properties include [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering), [`protocol-mode`](/docs/cli-reference/interface/bridge#protocol-mode), [`igmp-snooping`](/docs/cli-reference/interface/bridge#igmp-snooping), [`fast-forward`](/docs/cli-reference/interface/bridge#fast-forward) and others.
+
 :::
 
 <ArgTable c1="Flag" c2="Name" c3="Description">

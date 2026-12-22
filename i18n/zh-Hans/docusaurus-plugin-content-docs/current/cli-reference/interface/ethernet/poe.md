@@ -8,10 +8,10 @@ captured_at: '2026-12-21T10:04:37.938Z'
 -----------
 
 ## interface/ethernet/poe 
-**系统能力：**（poe 或 poe-in）
+**系统能力：** (poe or poe-in)
 **类型：** Directory
 
-PoE settings of each PoE port. Each port is controlled independently. Changed settings are exported in the `/interface ethernet poe` section. See [PoE](../../../hardware/poe-out.md).
+PoE settings of each PoE port. Each port is controlled independently. Changed settings are exported in the `/interface ethernet poe` section. See [PoE](/docs/hardware/poe-out).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Name of the interface.</ArgTableRow>

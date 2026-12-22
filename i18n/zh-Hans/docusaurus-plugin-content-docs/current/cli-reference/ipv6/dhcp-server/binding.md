@@ -3,17 +3,14 @@ sidebar_key: "cli-reference/ipv6/dhcp-server/binding"
 title: "binding"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/dhcp-server/binding
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## ipv6/dhcp-server/binding
-**类型：** 目录
+## ipv6/dhcp-server/binding 
+**类型：** Directory
 
-DHCPv6 Server 的绑定：分配给客户端的前缀和地址。动态绑定从服务器的地址池中创建；静态绑定为通过 DUID 和 IAID 标识的客户端分配固定前缀或地址。详情请参阅 [DHCPv6 Server](../../../network-management/dhcp/dhcpv6-server.md)。
+Bindings of the DHCPv6 servers: the prefixes and addresses given to clients. Dynamic bindings are created from the server's pools; static bindings give a client, identified by its DUID and IAID, a fixed prefix or address. For details, see [DHCPv6 Server](/docs/network-management/dhcp/dhcpv6-server).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid">The binding is invalid.</ArgTableRow>

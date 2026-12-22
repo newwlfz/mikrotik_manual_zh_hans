@@ -4,9 +4,10 @@ sidebar_position: 1
 title: "advertisements"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/advertisements
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:51:25.099Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -18,20 +19,20 @@ translation_model: "deepseek-v4.1-flash"
 路由器向其 BGP 对等体发送的路由（只读），每条路由和每个会话各占一个条目。`print` 显示前缀、会话和下一跳，`print detail` 还会显示已发送的属性。该列表不需要 `output.keep-sent-attributes`。请参阅[对等会话](../../../user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="peer" typ="enum">Session the route is sent to, for example `toR2-1`.</ArgTableRow>
-<ArgTableRow arg="dst" typ="address (flags=46/R)">Destination prefix.</ArgTableRow>
-<ArgTableRow arg="afi" typ="enum (ip | ipv6 | l2vpn | l2vpn-cisco | vpnv4 | vpnv6)">Address family of the route.</ArgTableRow>
-<ArgTableRow arg="local-pref" typ="num">LOCAL_PREF sent. Only iBGP sessions get it.</ArgTableRow>
+<ArgTableRow arg="peer" typ="enum">路由发送到的会话，例如 `toR2-1`。</ArgTableRow>
+<ArgTableRow arg="dst" typ="address (flags=46/R)">目标前缀。</ArgTableRow>
+<ArgTableRow arg="afi" typ="enum (ip | ipv6 | l2vpn | l2vpn-cisco | vpnv4 | vpnv6)">路由的地址族。</ArgTableRow>
+<ArgTableRow arg="local-pref" typ="num">发送的 LOCAL_PREF。仅 iBGP 会话会收到该值。</ArgTableRow>
 <ArgTableRow arg="med" typ="num"></ArgTableRow>
 <ArgTableRow arg="nexthop" typ="multi { prefix: address (flags=46)
- }">NEXT_HOP sent to the peer.</ArgTableRow>
+ }">发送到对等体的 NEXT_HOP。</ArgTableRow>
 <ArgTableRow arg="nlri" typ="multi { prefix: address (flags=46i/SR)
  }"></ArgTableRow>
 <ArgTableRow arg="withdrawn" typ="multi { prefix: address (flags=46i/SR)
  }"></ArgTableRow>
-<ArgTableRow arg="origin" typ="num">ORIGIN sent: 0 (IGP), 1 (EGP) or 2 (incomplete).</ArgTableRow>
+<ArgTableRow arg="origin" typ="num">发送的 ORIGIN：0（IGP）、1（EGP）或 2（incomplete）。</ArgTableRow>
 <ArgTableRow arg="as-path" typ="multi { value: string
- }">AS_PATH sent, for example `sequence 65531`.</ArgTableRow>
+ }">发送的 AS_PATH，例如 `sequence 65531`。</ArgTableRow>
 <ArgTableRow arg="as4-path" typ="multi { value: string
  }"></ArgTableRow>
 <ArgTableRow arg="communities" typ="multi { value: string
@@ -43,9 +44,9 @@ translation_model: "deepseek-v4.1-flash"
 <ArgTableRow arg="atomic-aggregate" typ="bool"></ArgTableRow>
 <ArgTableRow arg="aggregator" typ="string"></ArgTableRow>
 <ArgTableRow arg="as4-aggregator" typ="string"></ArgTableRow>
-<ArgTableRow arg="originator-id" typ="ipAddr">ORIGINATOR_ID sent on reflected routes.</ArgTableRow>
+<ArgTableRow arg="originator-id" typ="ipAddr">在反射路由上发送的 ORIGINATOR_ID。</ArgTableRow>
 <ArgTableRow arg="cluster-list" typ="multi { value: ipAddr
- }">CLUSTER_LIST sent on reflected routes.</ArgTableRow>
+ }">反射路由上发送的 CLUSTER_LIST。</ArgTableRow>
 <ArgTableRow arg="igp-metric" typ="num"></ArgTableRow>
-<ArgTableRow arg="otc" typ="num">Only to Customer (OTC) attribute sent (RFC 9234): the local AS number when the router added it on this session (towards a customer, a lateral peer or a route server client), otherwise the value the route already had.</ArgTableRow>
+<ArgTableRow arg="otc" typ="num">发送 Only to Customer (OTC) 属性（RFC 9234）：如果路由器在此会话上添加了本地 AS 号（面向客户、横向对等体或路由服务器客户端），则发送该本地 AS 号；否则发送该路由原有的值。</ArgTableRow>
 </ArgTable>

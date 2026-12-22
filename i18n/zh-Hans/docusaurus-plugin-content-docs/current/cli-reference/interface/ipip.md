@@ -4,17 +4,14 @@ sidebar_position: 12
 title: "ipip"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ipip
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/ipip
-**类型：** 目录
+## interface/ipip 
+**类型：** Directory
 
-[IPIP](./ipip.md)（IP-in-IP）是 RFC 2003 中定义的隧道协议，用于在外层 IPv4 报头中封装 IPv4 数据包。外层报头使用 IP 协议号 4，防火墙通过 `protocol=ipencap` 匹配该协议。
+[IPIP](/docs/cli-reference/interface/ipip) (IP-in-IP) is a tunneling protocol defined in RFC 2003 that carries IPv4 packets inside an outer IPv4 header. The outer header uses IP protocol 4, which the firewall matches as `protocol=ipencap`.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

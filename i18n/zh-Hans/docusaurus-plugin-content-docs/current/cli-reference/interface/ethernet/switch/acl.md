@@ -3,21 +3,18 @@ sidebar_key: "cli-reference/interface/ethernet/switch/acl"
 title: "acl"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/acl
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/ethernet/switch/acl 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
-访问控制列表由入向策略和出向策略引擎组成，最多可配置 128 条策略规则（受 RouterOS 限制）。它是一种高级工具，可基于 Layer2、Layer3 和 Layer4 协议头部字段条件，以线速完成数据包过滤、转发、整形和修改。
+Access Control List consists of ingress policy and egress policy engines and allows configuration of up to 128 policy rules (limited by RouterOS). It is an advanced tool for wire-speed packet filtering, forwarding, shaping, and modifying based on Layer2, Layer3, and Layer4 protocol header field conditions.
 
 :::note
-受硬件限制，无法在特定端口上匹配广播/多播流量。请使用端口隔离、在入站端口丢弃流量，或使用 VLAN 过滤，以防止转发某些广播/多播流量。
+Due to hardware limitations, it is not possible to match broadcast/multicast traffic on specific ports. You should use port isolation, drop traffic on ingress ports, or use VLAN filtering to prevent certain broadcast/multicast traffic from being forwarded.
 :::
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
@@ -86,12 +83,12 @@ Ethernet payload type (MAC-level protocol).
 - `mpls-unicast` - MPLS unicast (0x8847)
 - `mvrp` - Multiple VLAN Registration protocol (0x88F5)
 - `non-ip` - Not Internet Protocol version 4 (not 0x0800)
-- `packing-compr` - Encapsulated packets with compressed [IP packing](../../../ip/packing.md) (0x9001)
-- `packing-simple` - Encapsulated packets with simple [IP packing](../../../ip/packing.md) (0x9000)
+- `packing-compr` - Encapsulated packets with compressed [IP packing](/docs/cli-reference/ip/packing) (0x9001)
+- `packing-simple` - Encapsulated packets with simple [IP packing](/docs/cli-reference/ip/packing) (0x9000)
 - `pppoe` - PPPoE Session Stage (0x8864)
 - `pppoe-discovery` - PPPoE Discovery Stage (0x8863)
 - `rarp` - Reverse Address Resolution Protocol (0x8035)
-- `romon` - Router Management Overlay Network [RoMON](../../../tool/romon.md) (0x88BF)
+- `romon` - Router Management Overlay Network [RoMON](/docs/cli-reference/tool/romon) (0x88BF)
 - `service-vlan` - Provider Bridging IEEE 802.1ad and Shortest Path Bridging IEEE 802.1aq (0x88A8)
 - `vlan` - VLAN-tagged frame IEEE 802.1Q and Shortest Path Bridging IEEE 802.1aq with NNI compatibility (0x8100)
 </ArgTableRow>

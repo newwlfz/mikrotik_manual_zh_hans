@@ -3,17 +3,14 @@ sidebar_key: "cli-reference/snmp"
 title: "snmp"
 source: https://manual.mikrotik.com/docs/cli-reference/snmp
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## snmp
-**类型：** 设置目录
+## snmp 
+**类型：** Settings Directory
 
-`/snmp` 菜单用于启用 SNMP 代理并设置其常规行为：用于向 SNMPv3 客户端标识路由器的引擎 ID、代理应答所使用的地址和 VRF，以及 Trap 的发送方式。该代理默认关闭。实际可进行读写的团体（community）在 `/snmp/community` 菜单中定义。配置示例请参阅 [SNMP 指南](./snmp.md)。
+The `/snmp` menu turns the SNMP agent on and sets its general behavior: the engine ID that identifies the router to SNMPv3 clients, the address and VRF it answers on, and how traps are sent. The agent is off by default. The communities that may actually read or write are defined in the `/snmp/community` menu. See the [SNMP guide](/docs/cli-reference/snmp) for configuration examples.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Whether the SNMP agent answers queries and sends traps. Default: no.</ArgTableRow>

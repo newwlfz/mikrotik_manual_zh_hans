@@ -4,17 +4,14 @@ sidebar_position: 1
 title: "session"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/bandwidth-server/session
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## tool/bandwidth-server/session 
-**类型：** 目录
+**类型：** Directory
 
-在本路由器的带宽测试服务器（[`/tool/bandwidth-server`](../bandwidth-server.md)）上运行的测试，从服务器角度看：`send` 表示服务器发送。测试结束时，会话即消失。详见 [带宽测试](../bandwidth-test.md)。
+Tests that are running on this router's bandwidth test server ([`/tool/bandwidth-server`](/docs/cli-reference/tool/bandwidth-server)), from the server's point of view: `send` means that the server sends. A session disappears when its test ends. See [Bandwidth test](/docs/cli-reference/tool/bandwidth-test).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="client" typ="alt { ip: ipAddr

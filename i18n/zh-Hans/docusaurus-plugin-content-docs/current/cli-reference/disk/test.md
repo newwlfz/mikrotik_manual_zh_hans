@@ -4,16 +4,13 @@ sidebar_position: 16
 title: "test"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/test
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## disk/test
-**条件：** !smips
-**类型：** 命令
+## disk/test 
+**Conditions:** !smips
+**类型：** Command
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="N" typ="initializing">The test is initializing (preparing, clearing the caches) and has not started reading or writing yet.</ArgTableRow>

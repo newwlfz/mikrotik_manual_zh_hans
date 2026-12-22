@@ -4,9 +4,10 @@ sidebar_position: 12
 title: "frequency-scan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/frequency-scan
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:51:25.099Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -18,23 +19,23 @@ translation_model: "deepseek-v4.1-flash"
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="R" typ="radar">radar</ArgTableRow>
-<ArgTableRow arg="P" typ="primary">The channel is in use as the primary (control) channel of an AP.</ArgTableRow>
-<ArgTableRow arg="S" typ="secondary">The channel is in use as a secondary (extension) channel of an AP.</ArgTableRow>
+<ArgTableRow arg="P" typ="primary">该信道已被用作 AP 的主（控制）信道。</ArgTableRow>
+<ArgTableRow arg="S" typ="secondary">该信道已被用作 AP 的辅助（扩展）信道。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="rounds" typ="num">Number of passes over the scanned frequencies before the command exits.</ArgTableRow>
-<ArgTableRow arg="save-file" typ="string">Name of a file to save the output to.</ArgTableRow>
-<ArgTableRow arg="frequency" typ="object" unset="1">Frequencies to scan, in the same format as `frequency` of the [channel profile](./channel.md). Default: all supported frequencies.</ArgTableRow>
+<ArgTableRow arg="rounds" typ="num">命令退出前对扫描频率的遍历次数。</ArgTableRow>
+<ArgTableRow arg="save-file" typ="string">用于保存输出内容的文件名。</ArgTableRow>
+<ArgTableRow arg="frequency" typ="object" unset="1">要扫描的频率，格式与[信道配置](./channel.md)中的 `frequency` 相同。默认值：所有支持的频率。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="channel" typ="string">Frequency (MHz) of the scanned channel.</ArgTableRow>
-<ArgTableRow arg="networks" typ="num">Number of APs found on the channel.</ArgTableRow>
-<ArgTableRow arg="load" typ="num">Percentage of time the channel was busy during the scan.</ArgTableRow>
-<ArgTableRow arg="nf" typ="num">Noise floor of the channel in dBm.</ArgTableRow>
-<ArgTableRow arg="max-signal" typ="num">Strongest signal (dBm) of the APs on the channel.</ArgTableRow>
-<ArgTableRow arg="min-signal" typ="num">Weakest signal (dBm) of the APs on the channel.</ArgTableRow>
+<ArgTableRow arg="channel" typ="string">被扫描信道的频率（MHz）。</ArgTableRow>
+<ArgTableRow arg="networks" typ="num">该信道上发现的 AP 数量。</ArgTableRow>
+<ArgTableRow arg="load" typ="num">扫描期间该信道处于忙碌状态的时间百分比。</ArgTableRow>
+<ArgTableRow arg="nf" typ="num">信道底噪，单位为 dBm。</ArgTableRow>
+<ArgTableRow arg="max-signal" typ="num">信道上 AP 的最强信号（dBm）。</ArgTableRow>
+<ArgTableRow arg="min-signal" typ="num">信道上 AP 的最弱信号（dBm）。</ArgTableRow>
 <ArgTableRow arg="srp-networks" typ="num"></ArgTableRow>
 <ArgTableRow arg="srp-load" typ="num"></ArgTableRow>
 </ArgTable>

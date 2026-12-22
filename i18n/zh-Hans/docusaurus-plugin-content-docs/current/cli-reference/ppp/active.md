@@ -4,9 +4,10 @@ sidebar_position: 2
 title: "active"
 source: https://manual.mikrotik.com/docs/cli-reference/ppp/active
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:51:25.099Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -17,17 +18,17 @@ translation_model: "deepseek-v4.1-flash"
 已连接的 PPP 用户。删除条目即可断开该用户的连接。完整指南请参阅 [PPP AAA](../../authentication-authorization-accounting/ppp-aaa.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="R" typ="radius">A RADIUS server authenticated the user.</ArgTableRow>
+<ArgTableRow arg="R" typ="radius">由 RADIUS 服务器对用户进行身份验证。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">User name given at the login.</ArgTableRow>
-<ArgTableRow arg="service" typ="enum (any | async | pptp | pppoe | l2tp | ovpn | sstp) { any:0, async:1, pptp:2, pppoe:3, l2tp:5, ovpn:6, sstp:7 }">PPP server the user is connected to.</ArgTableRow>
-<ArgTableRow arg="caller-id" typ="string">Address the user connected from: an IP address for L2TP and PPTP, a MAC address for PPPoE.</ArgTableRow>
-<ArgTableRow arg="address" typ="ipAddr">Address the user got from the router.</ArgTableRow>
-<ArgTableRow arg="uptime" typ="time">Time since the user connected.</ArgTableRow>
-<ArgTableRow arg="encoding" typ="string">Encryption and compression of the link, for example `MPPE128 stateless`.</ArgTableRow>
-<ArgTableRow arg="session-id" typ="num">ID of the session.</ArgTableRow>
-<ArgTableRow arg="limit-bytes-in" typ="num">Number of bytes the user can upload in this session. 0 means no limit.</ArgTableRow>
-<ArgTableRow arg="limit-bytes-out" typ="num">Number of bytes the user can download in this session. 0 means no limit.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">登录时提供的用户名。</ArgTableRow>
+<ArgTableRow arg="service" typ="enum (any | async | pptp | pppoe | l2tp | ovpn | sstp) { any:0, async:1, pptp:2, pppoe:3, l2tp:5, ovpn:6, sstp:7 }">用户所连接的 PPP 服务器。</ArgTableRow>
+<ArgTableRow arg="caller-id" typ="string">用户连接所用的地址：L2TP 和 PPTP 为 IP 地址，PPPoE 为 MAC 地址。</ArgTableRow>
+<ArgTableRow arg="address" typ="ipAddr">用户从路由器获取的地址。</ArgTableRow>
+<ArgTableRow arg="uptime" typ="time">自用户连接以来经过的时间。</ArgTableRow>
+<ArgTableRow arg="encoding" typ="string">链路的加密和压缩，例如 `MPPE128 stateless`。</ArgTableRow>
+<ArgTableRow arg="session-id" typ="num">会话 ID。</ArgTableRow>
+<ArgTableRow arg="limit-bytes-in" typ="num">用户在此会话中可上传的字节数。0 表示无限制。</ArgTableRow>
+<ArgTableRow arg="limit-bytes-out" typ="num">用户在此会话中可下载的字节数。0 表示无限制。</ArgTableRow>
 </ArgTable>

@@ -10,9 +10,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 ## interface/ethernet/switch/port-leakage 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
-端口泄漏允许绕过端口上的出站 VLAN 过滤。允许泄漏端口访问其他端口，以用于安全、网络控制和管理等各类应用。注意：当同一端口同时应用隔离和泄漏时，该端口将被隔离。
+Port leakage allows bypassing egress VLAN filtering on the port. A leaky port is allowed to access other ports for various applications such as security, network control, and management. Note: When both isolation and leakage are applied to the same port, the port is isolated.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

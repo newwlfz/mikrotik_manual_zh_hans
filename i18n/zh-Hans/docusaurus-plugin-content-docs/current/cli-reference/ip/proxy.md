@@ -3,17 +3,14 @@ sidebar_key: "cli-reference/ip/proxy"
 title: "proxy"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## ip/proxy 
-**类型：** 设置目录
+**类型：** Settings Directory
 
-Web Proxy 设置。该代理转发其客户端的 HTTP、HTTPS（`CONNECT`）和 FTP 请求，以及通过 destination NAT 重定向至该代理的连接请求，并缓存 HTTP 响应。修改此菜单中的任何设置都会清除缓存。概要和示例请参阅 [Web Proxy](../../network-management/proxy/web-proxy.md)。
+Settings of the web proxy. The proxy forwards the requests of its clients, HTTP, HTTPS (`CONNECT`) and FTP, and of connections redirected to it with destination NAT, and it caches HTTP responses. Changing any setting in this menu clears the cache. For an overview and examples, see [Web Proxy](/docs/network-management/proxy/web-proxy).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Whether the web proxy runs. Default: no.</ArgTableRow>
@@ -30,9 +27,9 @@ Whether the proxy tells the server about the client.
 </ArgTableRow>
 <ArgTableRow arg="parent-proxy" typ="alt { host: ipAddr
 , host6: ip6Addr
- }">IPv4 or IPv6 address of another proxy that receives the requests, HTTPS (`CONNECT`) requests included, except those that [`/ip/proxy/direct`](./proxy/direct.md) sends directly to the server. The parent proxy is used only when `parent-proxy-port` is not 0. When the parent proxy cannot be reached, the client gets an error page; the router does not fall back to a direct connection. Default: `::` (none).</ArgTableRow>
+ }">IPv4 or IPv6 address of another proxy that receives the requests, HTTPS (`CONNECT`) requests included, except those that [`/ip/proxy/direct`](/docs/cli-reference/ip/proxy/direct) sends directly to the server. The parent proxy is used only when `parent-proxy-port` is not 0. When the parent proxy cannot be reached, the client gets an error page; the router does not fall back to a direct connection. Default: `::` (none).</ArgTableRow>
 <ArgTableRow arg="parent-proxy-port" typ="num">TCP port of the parent proxy. With 0, no parent proxy is used, even when `parent-proxy` is set. Default: 0.</ArgTableRow>
-<ArgTableRow arg="cache-administrator" typ="string">Name or email address shown on the error pages of the proxy as a `mailto:` link, the `$(admin)` variable of the error page template (see [`reset-html`](./proxy/reset-html.md)). Default: webmaster.</ArgTableRow>
+<ArgTableRow arg="cache-administrator" typ="string">Name or email address shown on the error pages of the proxy as a `mailto:` link, the `$(admin)` variable of the error page template (see [`reset-html`](/docs/cli-reference/ip/proxy/reset-html)). Default: webmaster.</ArgTableRow>
 <ArgTableRow arg="max-cache-size" typ="alt { special: enum (none | unlimited) { none:0, unlimited:0xffffffff }
 , value: num
  }">

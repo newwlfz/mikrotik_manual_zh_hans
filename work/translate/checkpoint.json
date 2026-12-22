@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261222T021707Z-066212",
- "started_at": "2026-12-22T02:17:07.654Z",
- "started_ms": 1797905827654,
+ "run_id": "20261222T025127Z-96420c",
+ "started_at": "2026-12-22T02:51:27.556Z",
+ "started_ms": 1797907887556,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797907627654,
- "deadline": "2026-12-22T02:47:07.654Z",
+ "deadline_ms": 1797909687556,
+ "deadline": "2026-12-22T03:21:27.556Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-22T02:46:07.654Z",
- "stopped_ms": 1797907567654,
- "elapsed_ms": 1740000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-22T03:20:28.339Z",
+ "stopped_ms": 1797909628339,
+ "elapsed_ms": 1740783,
+ "headroom_ms": 59217,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/routing/bgp/evpn.md",
-  "page_index": 701
+  "file_rel": "bridging-and-switching.md",
+  "page_index": 527
  },
  "completed": [
   "docs-7.24/cli-reference/routing/filter/community-ext-list.md",
@@ -31,25 +31,22 @@
   "docs-7.24/cli-reference/ipv6/address.md",
   "docs-7.24/cli-reference/ipv6/nd.md",
   "docs-7.24/cli-reference/routing/ospf/interface-template.md",
+  "docs-7.24/cli-reference/ipv6/settings.md",
+  "docs-7.24/cli-reference/ip/settings.md",
   "docs-7.24/cli-reference/ipv6/firewall/raw.md",
-  "docs-7.24/cli-reference/system/routerboard/settings.md",
   "docs-7.24/cli-reference/ip/firewall/raw.md",
+  "docs-7.24/cli-reference/system/routerboard/settings.md",
   "docs-7.24/cli-reference/ipv6/firewall/nat.md",
   "docs-7.24/cli-reference/ipv6/firewall/filter.md",
   "docs-7.24/cli-reference/tool/netwatch.md",
   "docs-7.24/cli-reference/ip/firewall/calea.md",
+  "docs-7.24/cli-reference/ip/firewall/filter.md",
   "docs-7.24/cli-reference/ip/firewall/nat.md",
   "docs-7.24/cli-reference/ipv6/firewall/mangle.md",
   "docs-7.24/cli-reference/ip/firewall/mangle.md",
-  "docs-7.24/cli-reference/ip/firewall/filter.md",
-  "docs-7.24/cli-reference/routing/gmp.md",
   "docs-7.24/cli-reference/app/settings.md",
-  "docs-7.24/cli-reference/routing/igmp-proxy/interface.md",
   "docs-7.24/cli-reference/task/add.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/cli-reference/ip/settings.md",
-  "docs-7.24/cli-reference/ipv6/settings.md",
-  "docs-7.25/cli-reference/routing/pimsm/uib-sg.md",
   "docs-7.25/cli-reference/routing/filter/community-ext-list.md",
   "docs-7.25/cli-reference/routing/filter/community-list.md",
   "docs-7.25/cli-reference/routing/ospf/interface.md",
@@ -60,685 +57,514 @@
   "docs-7.25/cli-reference/ip/nat-pmp/interfaces.md",
   "docs-7.25/cli-reference/ip/smb.md",
   "docs-7.25/cli-reference/ip/upnp/interfaces.md",
-  "docs-7.25/cli-reference/routing/rip/instance.md",
-  "docs-7.25/cli-reference/system/backup/cloud/download-file.md",
-  "docs-7.25/cli-reference/user/aaa.md",
-  "docs-7.25/cli-reference/disk/btrfs/filesystem/balance-start.md",
-  "docs-7.25/cli-reference/tool/graphing/queue.md",
-  "docs-7.25/cli-reference/disk/copy.md",
-  "docs-7.25/cli-reference/interface/bonding/monitor.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/multicast-fdb.md",
+  "docs-7.25/cli-reference/tool/graphing/interface.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/reserved-fdb.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/shaper.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/qos-group.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/policer-qos-map.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
-  "docs-7.25/cli-reference/interface/ovpn-client/monitor.md",
-  "docs-7.25/cli-reference/interface/vpls/monitor.md",
   "docs-7.25/cli-reference/ip/dhcp-client/option.md",
-  "docs-7.25/cli-reference/interface/list.md",
   "docs-7.25/cli-reference/ip/dhcp-server/option.md",
   "docs-7.25/cli-reference/ip/packing.md",
-  "docs-7.25/cli-reference/interface/ovpn-client/import-ovpn-configuration.md",
-  "docs-7.25/cli-reference/interface/ovpn-server/server/export-client-configuration.md",
-  "docs-7.25/cli-reference/ip/socks/access.md",
-  "docs-7.25/cli-reference/ip/socks/connections.md",
-  "docs-7.25/cli-reference/mpls/ldp/interface.md",
-  "docs-7.25/cli-reference/routing/bgp/evpn.md",
-  "docs-7.25/cli-reference/routing/fantasy.md",
-  "docs-7.25/cli-reference/routing/ospf/lsa.md",
-  "docs-7.25/cli-reference/ip/reverse-proxy.md",
-  "docs-7.25/cli-reference/ipv6/dhcp-relay/option.md",
-  "docs-7.25/cli-reference/system/backup/cloud/upload-file.md",
-  "docs-7.25/cli-reference/system/backup/cloud.md",
-  "docs-7.25/cli-reference/system/package.md",
-  "docs-7.25/cli-reference/system/package/local-update.md",
-  "docs-7.25/cli-reference/system/clock.md",
-  "docs-7.25/cli-reference/tool/bandwidth-server.md",
-  "docs-7.25/cli-reference/tool/sniffer/connection.md",
-  "docs-7.25/cli-reference/system/logging.md",
-  "docs-7.25/cli-reference/tool/sniffer/protocol.md",
-  "docs-7.25/cli-reference/user/ssh-keys.md",
-  "docs-7.25/cli-reference/interface/lte/esim/provision.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/qos/settings.md",
-  "docs-7.25/cli-reference/interface/pptp-server/server.md",
-  "docs-7.25/cli-reference/ip/dhcp-server/alert.md",
-  "docs-7.25/cli-reference/ip/ipsec/proposal.md",
-  "docs-7.25/cli-reference/ip/smb/users.md",
-  "docs-7.25/cli-reference/ip/firewall/address-list.md",
-  "docs-7.25/cli-reference/ipv6/neighbor.md",
+  "docs-7.25/cli-reference/system/backup/cloud/download-file.md",
+  "docs-7.25/cli-reference/tool/graphing/queue.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/multicast-fdb.md",
   "docs-7.25/cli-reference/ip/dns/adlist.md",
-  "docs-7.25/cli-reference/openflow/port.md",
-  "docs-7.25/cli-reference/routing/bgp/instance.md",
+  "docs-7.25/cli-reference/ip/socks/connections.md",
+  "docs-7.25/cli-reference/ipv6/neighbor.md",
   "docs-7.25/cli-reference/routing/id.md",
   "docs-7.25/cli-reference/routing/ospf/area.md",
-  "docs-7.25/cli-reference/routing/ospf/neighbor.md",
+  "docs-7.25/cli-reference/system/backup/cloud/upload-file.md",
   "docs-7.25/cli-reference/ip/socks.md",
-  "docs-7.25/cli-reference/system/package/local-update/mirror.md",
-  "docs-7.25/cli-reference/system/package/update.md",
-  "docs-7.25/cli-reference/routing/pimsm/igmp-interface-template.md",
-  "docs-7.25/cli-reference/openflow/meter.md",
-  "docs-7.25/cli-reference/system/ssh.md",
-  "docs-7.25/cli-reference/system/routerboard.md",
-  "docs-7.25/cli-reference/ipv6/firewall/address-list.md",
-  "docs-7.25/cli-reference/tool/dns-update.md",
-  "docs-7.25/cli-reference/interface/sstp-client/monitor.md",
-  "docs-7.25/cli-reference/interface/ovpn-server/monitor.md",
-  "docs-7.25/cli-reference/zerotier/peer.md",
-  "docs-7.25/cli-reference/interface/wireguard.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/unicast-fdb.md",
-  "docs-7.25/cli-reference/ip/dhcp-server/setup.md",
-  "docs-7.25/cli-reference/ip/proxy/connections.md",
-  "docs-7.25/cli-reference/ipv6/nd/prefix.md",
-  "docs-7.25/cli-reference/mpls/ldp/local-mapping.md",
-  "docs-7.25/cli-reference/routing/bfd/configuration.md",
-  "docs-7.25/cli-reference/routing/bgp/vpn.md",
-  "docs-7.25/cli-reference/routing/igmp-proxy/mfc.md",
-  "docs-7.25/cli-reference/routing/pimsm/interface-template.md",
-  "docs-7.25/cli-reference/routing/pimsm/neighbor.md",
-  "docs-7.25/cli-reference/routing/rpki.md",
+  "docs-7.25/cli-reference/routing/ospf/neighbor.md",
   "docs-7.25/cli-reference/routing/rule.md",
-  "docs-7.25/cli-reference/system/keymat-provider.md",
-  "docs-7.25/cli-reference/ip/socksify.md",
-  "docs-7.25/cli-reference/tool/ip-scan.md",
-  "docs-7.25/cli-reference/ip/dhcp-server/matcher.md",
-  "docs-7.25/cli-reference/user/active.md",
-  "docs-7.25/cli-reference/file.md",
-  "docs-7.25/cli-reference/ip/media.md",
-  "docs-7.25/cli-reference/system/ntp/client/servers.md",
   "docs-7.25/cli-reference/interface/bridge.md",
-  "docs-7.25/cli-reference/interface/bonding/monitor-slaves.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/host.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/port-isolation.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/port-leakage.md",
-  "docs-7.25/cli-reference/iot/bluetooth/scanners/advertisements.md",
-  "docs-7.25/cli-reference/iot/lora/send.md",
-  "docs-7.25/cli-reference/interface/l2tp-client/monitor.md",
-  "docs-7.25/cli-reference/interface/pptp-client/monitor.md",
-  "docs-7.25/cli-reference/interface/gre6.md",
-  "docs-7.25/cli-reference/openflow/flow.md",
-  "docs-7.25/cli-reference/ip/cloud/back-to-home-file.md",
-  "docs-7.25/cli-reference/ipv6/dhcp-relay.md",
-  "docs-7.25/cli-reference/task/add.md",
-  "docs-7.25/cli-reference/system/ntp/server.md",
-  "docs-7.25/cli-reference/system/ntp/client.md",
-  "docs-7.25/cli-reference/system/watchdog.md",
-  "docs-7.25/cli-reference/tool/flood-ping.md",
-  "docs-7.25/cli-reference/user.md",
-  "docs-7.25/cli-reference/disk/btrfs/transfer.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/unicast-fdb.md",
+  "docs-7.25/cli-reference/ip/dhcp-server/matcher.md",
+  "docs-7.25/cli-reference/ip/proxy/connections.md",
   "docs-7.25/cli-reference/file/sync.md",
+  "docs-7.25/cli-reference/interface/bonding/monitor-slaves.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/ingress-port-policer.md",
-  "docs-7.25/cli-reference/interface/l2tp-server.md",
-  "docs-7.25/cli-reference/interface/ovpn-server.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
-  "docs-7.25/cli-reference/interface/pptp-server.md",
-  "docs-7.25/cli-reference/interface/sstp-server.md",
-  "docs-7.25/cli-reference/interface/sstp-server/monitor.md",
-  "docs-7.25/cli-reference/interface/veth.md",
-  "docs-7.25/cli-reference/ip/proxy/cache.md",
-  "docs-7.25/cli-reference/ip/proxy/monitor.md",
-  "docs-7.25/cli-reference/mpls/ldp.md",
-  "docs-7.25/cli-reference/openflow.md",
-  "docs-7.25/cli-reference/ip/ssh.md",
-  "docs-7.25/cli-reference/ip/proxy/direct.md",
-  "docs-7.25/cli-reference/openflow/group.md",
-  "docs-7.25/cli-reference/ip/tftp.md",
-  "docs-7.25/cli-reference/system/license.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/port-leakage.md",
+  "docs-7.25/cli-reference/interface/gre6.md",
+  "docs-7.25/cli-reference/system/ntp/client.md",
+  "docs-7.25/cli-reference/user.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/vlan.md",
-  "docs-7.25/cli-reference/interface/l2tp-ether/monitor.md",
-  "docs-7.25/cli-reference/interface/l2tp-server/monitor.md",
+  "docs-7.25/cli-reference/ip/proxy/cache.md",
+  "docs-7.25/cli-reference/ip/proxy/direct.md",
+  "docs-7.25/cli-reference/ip/proxy/monitor.md",
+  "docs-7.25/cli-reference/ip/tftp.md",
+  "docs-7.25/cli-reference/ipv6/address.md",
   "docs-7.25/cli-reference/tool/e-mail.md",
-  "docs-7.25/cli-reference/interface/pptp-server/monitor.md",
-  "docs-7.25/cli-reference/ip/arp.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
   "docs-7.25/cli-reference/ip/cloud/back-to-home-file/settings.md",
   "docs-7.25/cli-reference/ip/proxy/access.md",
-  "docs-7.25/cli-reference/ip/dhcp-relay.md",
-  "docs-7.25/cli-reference/ipv6/address.md",
-  "docs-7.25/cli-reference/routing/ospf/instance.md",
-  "docs-7.25/cli-reference/routing/pimsm/instance.md",
-  "docs-7.25/cli-reference/ip/service/webserver.md",
-  "docs-7.25/cli-reference/ip/smb/shares.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
-  "docs-7.25/cli-reference/system/ssh-exec.md",
-  "docs-7.25/cli-reference/routing/bgp/vpls.md",
-  "docs-7.25/cli-reference/ip/dns/cache/all.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
-  "docs-7.25/cli-reference/system/ntp/monitor-peers.md",
-  "docs-7.25/cli-reference/tool/e-mail/send.md",
-  "docs-7.25/cli-reference/app/settings.md",
-  "docs-7.25/cli-reference/interface/pppoe-client/monitor.md",
-  "docs-7.25/cli-reference/interface/6to4.md",
-  "docs-7.25/cli-reference/interface/pppoe-server.md",
-  "docs-7.25/cli-reference/interface/ipipv6.md",
-  "docs-7.25/cli-reference/interface/pppoe-server/monitor.md",
-  "docs-7.25/cli-reference/interface/sstp-server/server.md",
-  "docs-7.25/cli-reference/ip/cloud/back-to-home-user.md",
-  "docs-7.25/cli-reference/routing/bgp/session.md",
-  "docs-7.25/cli-reference/routing/filter/filter-wizard.md",
-  "docs-7.25/cli-reference/ip/ipsec/profile.md",
-  "docs-7.25/cli-reference/zerotier.md",
-  "docs-7.25/cli-reference/zerotier/controller/member.md",
-  "docs-7.25/cli-reference/ip/ipsec/mode-config.md",
-  "docs-7.25/cli-reference/interface/gre.md",
   "docs-7.25/cli-reference/system/scheduler.md",
-  "docs-7.25/cli-reference/ip/ipsec/peer.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-  "docs-7.25/cli-reference/ip/dhcp-server/network.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
+  "docs-7.25/cli-reference/ip/arp.md",
+  "docs-7.25/cli-reference/tool/e-mail/send.md",
+  "docs-7.25/cli-reference/interface/6to4.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
+  "docs-7.25/cli-reference/interface/ipipv6.md",
+  "docs-7.25/cli-reference/interface/pppoe-client/monitor.md",
+  "docs-7.25/cli-reference/ip/cloud/back-to-home-user.md",
+  "docs-7.25/cli-reference/ip/ipsec/profile.md",
+  "docs-7.25/cli-reference/interface/gre.md",
   "docs-7.25/cli-reference/tool/speed-test.md",
-  "docs-7.25/cli-reference/interface/ipip.md",
-  "docs-7.25/cli-reference/ipv6/nd.md",
-  "docs-7.25/cli-reference/mpls/ldp/neighbor.md",
-  "docs-7.25/cli-reference/routing/ospf/interface-template.md",
-  "docs-7.25/cli-reference/ip/neighbor/lldp.md",
-  "docs-7.25/cli-reference/ip/neighbor/discovery-settings.md",
-  "docs-7.25/cli-reference/zerotier/controller.md",
-  "docs-7.25/cli-reference/tr069-client.md",
-  "docs-7.25/cli-reference/ip/proxy.md",
-  "docs-7.25/cli-reference/interface/pptp-client.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/acl/policer.md",
-  "docs-7.25/cli-reference/routing/igmp-proxy/interface.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
-  "docs-7.25/cli-reference/routing/pimsm/interface.md",
-  "docs-7.25/cli-reference/interface/vpls.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/port-isolation.md",
+  "docs-7.25/cli-reference/ip/proxy.md",
+  "docs-7.25/cli-reference/ipv6/nd.md",
+  "docs-7.25/cli-reference/routing/ospf/interface-template.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
   "docs-7.25/cli-reference/ip/service.md",
-  "docs-7.25/cli-reference/interface/pppoe-server/server.md",
   "docs-7.25/cli-reference/tool/bandwidth-server/session.md",
-  "docs-7.25/cli-reference/zerotier/interface.md",
-  "docs-7.25/cli-reference/interface/l2tp-server/server.md",
-  "docs-7.25/cli-reference/disk/btrfs/filesystem.md",
-  "docs-7.25/cli-reference/ip/ipsec/active-peers.md",
-  "docs-7.25/cli-reference/ip/dns.md",
-  "docs-7.25/cli-reference/ipv6/settings.md",
-  "docs-7.25/cli-reference/ip/neighbor.md",
-  "docs-7.25/cli-reference/ip/dns/static.md",
-  "docs-7.25/cli-reference/interface/pppoe-client.md",
+  "docs-7.25/cli-reference/ip/ipsec/identity.md",
+  "docs-7.25/cli-reference/disk/test.md",
   "docs-7.25/cli-reference/ip/ipsec/installed-sa.md",
   "docs-7.25/cli-reference/tool/sniffer/start.md",
-  "docs-7.25/cli-reference/ip/settings.md",
-  "docs-7.25/cli-reference/disk/test.md",
   "docs-7.25/cli-reference/interface/eoipv6.md",
-  "docs-7.25/cli-reference/tool/sniffer/packet.md",
+  "docs-7.25/cli-reference/ipv6/settings.md",
   "docs-7.25/cli-reference/tool/traceroute.md",
-  "docs-7.25/cli-reference/disk/monitor-traffic.md",
+  "docs-7.25/cli-reference/interface/bonding.md",
+  "docs-7.25/cli-reference/ip/settings.md",
   "docs-7.25/cli-reference/ipv6/dhcp-server.md",
   "docs-7.25/cli-reference/interface/eoip.md",
-  "docs-7.25/cli-reference/interface/l2tp-ether.md",
-  "docs-7.25/cli-reference/interface/ovpn-client.md",
-  "docs-7.25/cli-reference/interface/wireguard/peers.md",
-  "docs-7.25/cli-reference/system/device-mode.md",
-  "docs-7.25/cli-reference/system/device-mode/update.md",
-  "docs-7.25/cli-reference/ip/ipsec/identity.md",
-  "docs-7.25/cli-reference/tool/torch.md",
-  "docs-7.25/cli-reference/interface/bonding.md",
-  "docs-7.25/cli-reference/disk/btrfs/subvolume.md",
   "docs-7.25/cli-reference/tool/ping.md",
-  "docs-7.25/cli-reference/interface/ovpn-server/server.md",
   "docs-7.25/cli-reference/ip/ipsec/policy.md",
-  "docs-7.25/cli-reference/system/routerboard/settings.md",
-  "docs-7.25/cli-reference/ip/ipsec/statistics.md",
-  "docs-7.25/cli-reference/interface/l2tp-client.md",
-  "docs-7.25/cli-reference/interface/sstp-client.md",
-  "docs-7.25/cli-reference/ip/firewall/connection.md",
-  "docs-7.25/cli-reference/ipv6/firewall/connection.md",
   "docs-7.25/cli-reference/ip/cloud.md",
   "docs-7.25/cli-reference/ipv6/dhcp-server/binding.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/rule.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/qos/monitor.md",
-  "docs-7.25/cli-reference/system/logging/action.md",
+  "docs-7.25/cli-reference/system/routerboard/settings.md",
   "docs-7.25/cli-reference/tool/bandwidth-test.md",
-  "docs-7.25/cli-reference/ip/dhcp-client.md",
-  "docs-7.25/cli-reference/ipv6/dhcp-client.md",
-  "docs-7.25/cli-reference/ip/dhcp-server.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
-  "docs-7.25/cli-reference/tool/sniffer.md",
-  "docs-7.25/cli-reference/routing/route.md",
-  "docs-7.25/cli-reference/routing/bgp/template.md",
-  "docs-7.25/cli-reference/tool/fetch.md",
   "docs-7.25/cli-reference/interface/vrrp.md",
-  "docs-7.25/cli-reference/ipv6/firewall/raw.md",
-  "docs-7.25/cli-reference/routing/bgp/connection.md",
-  "docs-7.25/cli-reference/ip/firewall/raw.md",
+  "docs-7.25/cli-reference/ip/dhcp-server.md",
+  "docs-7.25/cli-reference/ipv6/dhcp-client.md",
+  "docs-7.25/cli-reference/ip/dhcp-client.md",
+  "docs-7.25/cli-reference/tool/sniffer.md",
+  "docs-7.25/cli-reference/tool/fetch.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch.md",
   "docs-7.25/cli-reference/ip/dhcp-server/lease.md",
+  "docs-7.25/cli-reference/ipv6/firewall/raw.md",
+  "docs-7.25/cli-reference/tool/sniffer/quick.md",
+  "docs-7.25/cli-reference/ip/firewall/raw.md",
   "docs-7.25/cli-reference/ipv6/firewall/nat.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/acl.md",
   "docs-7.25/cli-reference/ipv6/firewall/filter.md",
   "docs-7.25/cli-reference/tool/netwatch.md",
-  "docs-7.25/cli-reference/tool/sniffer/quick.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/port.md",
   "docs-7.25/cli-reference/ip/firewall/calea.md",
   "docs-7.25/cli-reference/ip/firewall/filter.md",
   "docs-7.25/cli-reference/ip/firewall/nat.md",
   "docs-7.25/cli-reference/ipv6/firewall/mangle.md",
-  "docs-7.25/getting-started/configuration-management.md",
   "docs-7.25/cli-reference/ip/firewall/mangle.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/acl.md",
-  "docs-7.25/management-tools/console.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch.md",
-  "docs-7.25/cli-reference/tool/graphing/interface.md",
+  "docs-7.25/cli-reference/ip/media.md",
+  "docs-7.25/cli-reference/ip/socks/access.md",
+  "docs-7.25/cli-reference/app/settings.md",
+  "docs-7.25/cli-reference/interface/ipip.md",
+  "docs-7.25/cli-reference/task/add.md",
+  "docs-7.25/cli-reference/system/logging/action.md",
+  "docs-7.25/cli-reference/ip/dns/static.md",
   "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/port.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/qos/port.md",
   "docs-7.25/cli-reference/disk.md",
-  "docs/cli-reference/blink.md",
-  "docs/cli-reference/certificate/scep-server/ra.md",
-  "docs/cli-reference/cmr/device/apptraffic.md",
-  "docs/cli-reference/cmr/device/dashboard.md",
-  "docs/cli-reference/disk/blink.md",
-  "docs/cli-reference/disk/btrfs/filesystem/add-device.md",
-  "docs/cli-reference/disk/check.md",
-  "docs/cli-reference/disk/repair.md",
-  "docs/cli-reference/disk/smart-info.md",
-  "docs/cli-reference/file/copy.md",
-  "docs/cli-reference/file/rsync-daemon.md",
-  "docs/cli-reference/file/sync/monitor.md",
-  "docs/cli-reference/cmr/device/reboot.md",
-  "docs/cli-reference/interface/ethernet/switch/dscp-to-dscp.md",
-  "docs/cli-reference/caps-man/rates.md",
-  "docs/cli-reference/interface/lte/esim/delete.md",
-  "docs/cli-reference/interface/ppp-client/at-chat.md",
-  "docs/cli-reference/cmr/upgrade/job/show-devices.md",
-  "docs/cli-reference/interface/wifi/capsman/remote-cap/set-identity.md",
-  "docs/cli-reference/interface/wireguard/wg-export.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md",
-  "docs/cli-reference/iot/bluetooth/advertisers.md",
-  "docs/cli-reference/iot/bluetooth/peripheral-devices.md",
-  "docs/cli-reference/interface/wifi/flat-snoop.md",
   "docs/cli-reference/interface/dot1x/server/state.md",
-  "docs/cli-reference/ip/cloud/advanced.md",
-  "docs/cli-reference/ip/dns/adlist/pause.md",
-  "docs/cli-reference/ip/nat-pmp.md",
-  "docs/cli-reference/interface/wireless/manual-tx-power-table.md",
-  "docs/cli-reference/iot/mqtt/connect.md",
-  "docs/cli-reference/routing/bgp/session/clear.md",
-  "docs/cli-reference/routing/bgp/session/dump-saved-advertisements.md",
-  "docs/cli-reference/routing/bgp/session/refresh.md",
-  "docs/cli-reference/routing/bgp/session/resend.md",
-  "docs/cli-reference/iot/mqtt/disconnect.md",
-  "docs/cli-reference/system/backup/cloud/remove-file.md",
-  "docs/cli-reference/partitions/repartition.md",
-  "docs/cli-reference/partitions/restore-config-from.md",
-  "docs/cli-reference/routing/filter/chain.md",
-  "docs/cli-reference/system/identity.md",
-  "docs/cli-reference/system/keymat-provider/qkd-get-status.md",
-  "docs/cli-reference/system/default-configuration/custom-script.md",
-  "docs/cli-reference/system/logging/action/clear.md",
-  "docs/cli-reference/system/package/apply-changes.md",
-  "docs/cli-reference/system/package/update/download.md",
-  "docs/cli-reference/system/package/update/install.md",
-  "docs/cli-reference/system/default-configuration/caps-mode-script.md",
-  "docs/cli-reference/system/default-configuration/script.md",
-  "docs/cli-reference/tool/mac-server.md",
-  "docs/cli-reference/tool/mac-server/mac-winbox.md",
-  "docs/cli-reference/tool/mac-server/ping.md",
-  "docs/cli-reference/tool/sniffer/save.md",
-  "docs/cli-reference/system/resource/hardware/authorize.md",
-  "docs/cli-reference/user-manager/database/load.md",
-  "docs/cli-reference/user-manager/monitor.md",
-  "docs/cli-reference/beep.md",
-  "docs/cli-reference/system/resource/hardware/usb-settings.md",
+  "docs/cli-reference/interface/wifi/flat-snoop.md",
   "docs/cli-reference/system/leds/settings.md",
-  "docs/cli-reference/user-manager/user/generate-voucher.md",
-  "docs/cli-reference/caps-man/interface/hw-info.md",
-  "docs/cli-reference/caps-man/radio/hw-info.md",
-  "docs/cli-reference/caps-man/interface/scan.md",
-  "docs/cli-reference/certificate/create-certificate-request.md",
-  "docs/cli-reference/certificate/scep-server.md",
-  "docs/cli-reference/certificate/scep-server/otp/generate.md",
-  "docs/cli-reference/certificate/sign-certificate-request.md",
-  "docs/cli-reference/disk/btrfs/filesystem/remove-device.md",
-  "docs/cli-reference/cmr/layout/rebuild-links.md",
-  "docs/cli-reference/cmr/layout/add-devices.md",
-  "docs/cli-reference/interface/ethernet/switch/egress-vlan-tag.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/tx-manager.md",
-  "docs/cli-reference/interface/ethernet/switch/trunk.md",
-  "docs/cli-reference/interface/lte/at-chat.md",
-  "docs/cli-reference/cmr/upgrade/version-check.md",
-  "docs/cli-reference/interface/ethernet/cable-test.md",
-  "docs/cli-reference/interface/wireguard/wg-import.md",
-  "docs/cli-reference/iot/bluetooth/scanners.md",
-  "docs/cli-reference/iot/lora/traffic/options.md",
-  "docs/cli-reference/interface/ethernet/poe/power-cycle.md",
-  "docs/cli-reference/iot/wiliot.md",
-  "docs/cli-reference/iot/wiliot/bluetooth-traffic.md",
-  "docs/cli-reference/iot/wiliot/options.md",
-  "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md",
-  "docs/cli-reference/ip/dhcp-relay/monitor.md",
-  "docs/cli-reference/ip/dhcp-server/option/sets.md",
-  "docs/cli-reference/interface/wifi/wps-client.md",
-  "docs/cli-reference/ip/firewall/layer7-protocol.md",
-  "docs/cli-reference/ip/ipsec/key/rsa/export-pub-key.md",
-  "docs/cli-reference/ip/ipsec/key/rsa/generate-key.md",
-  "docs/cli-reference/ip/proxy/inserts.md",
-  "docs/cli-reference/ip/proxy/refreshes.md",
-  "docs/cli-reference/ip/hotspot/host/make-binding.md",
-  "docs/cli-reference/iot/mqtt/unsubscribe.md",
-  "docs/cli-reference/ip/tftp/settings.md",
-  "docs/cli-reference/ipv6/dhcp-relay/monitor.md",
-  "docs/cli-reference/ipv6/dhcp-server/option/sets.md",
-  "docs/cli-reference/ipv6/nd/proxy.md",
-  "docs/cli-reference/ip/ssh/export-host-key.md",
-  "docs/cli-reference/ip/ssh/import-host-key.md",
-  "docs/cli-reference/ipv6/nd/settings.md",
-  "docs/cli-reference/ppp/l2tp-secret.md",
-  "docs/cli-reference/mpls/interface.md",
-  "docs/cli-reference/routing/filter/num-list.md",
-  "docs/cli-reference/routing/filter/rule.md",
-  "docs/cli-reference/routing/table.md",
-  "docs/cli-reference/system/keymat-provider/qkd-get-key.md",
-  "docs/cli-reference/system/ntp/key.md",
-  "docs/cli-reference/routing/filter/test-as-path-regexp.md",
-  "docs/cli-reference/system/package/update/check-for-updates.md",
-  "docs/cli-reference/system/package/local-update/download-all.md",
-  "docs/cli-reference/routing/rip/static-neighbor.md",
-  "docs/cli-reference/interface/macsec/monitor.md",
-  "docs/cli-reference/tool/graphing.md",
-  "docs/cli-reference/tool/mac-telnet.md",
-  "docs/cli-reference/tool/wol.md",
-  "docs/cli-reference/system/resource/irq/rps.md",
-  "docs/cli-reference/system/routerboard/usb/power-reset.md",
-  "docs/cli-reference/system/routerboard/usb.md",
-  "docs/cli-reference/user/settings.md",
-  "docs/cli-reference/app/setup.md",
-  "docs/cli-reference/user-manager/database/migrate-legacy-db.md",
-  "docs/cli-reference/user-manager/database/save.md",
-  "docs/cli-reference/user-manager/generate-report.md",
-  "docs/cli-reference/certificate/add-acme.md",
-  "docs/cli-reference/certificate/sign.md",
-  "docs/cli-reference/certificate/crl.md",
-  "docs/cli-reference/certificate/scep-server/otp.md",
   "docs/cli-reference/certificate/export-certificate.md",
-  "docs/cli-reference/cmr/layout.md",
-  "docs/cli-reference/disk/btrfs/filesystem/replace-device.md",
-  "docs/cli-reference/disk/format.md",
-  "docs/cli-reference/file/head.md",
-  "docs/cli-reference/file/tail.md",
-  "docs/cli-reference/interface/ethernet/switch/mac-based-vlan.md",
-  "docs/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
-  "docs/cli-reference/console/settings.md",
-  "docs/cli-reference/interface/lte/firmware-upgrade.md",
-  "docs/cli-reference/interface/ppp-client/firmware-upgrade.md",
-  "docs/cli-reference/container/log.md",
-  "docs/cli-reference/container/save.md",
-  "docs/cli-reference/interface/wireguard/peers/show-client-config.md",
-  "docs/cli-reference/interface/vxlan/fdb.md",
-  "docs/cli-reference/ip/ipsec/key/psk.md",
-  "docs/cli-reference/ip/ipsec/key/psk/generate.md",
-  "docs/cli-reference/ip/ipsec/key/rsa/import.md",
-  "docs/cli-reference/ip/ipsec/policy/group.md",
-  "docs/cli-reference/ip/pool.md",
-  "docs/cli-reference/ip/upnp.md",
-  "docs/cli-reference/mpls/ldp/accept-filter.md",
-  "docs/cli-reference/ip/hotspot/service-port.md",
-  "docs/cli-reference/interface/wifi/radio/settings.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/map.md",
-  "docs/cli-reference/mpls/ldp/advertise-filter.md",
-  "docs/cli-reference/mpls/settings.md",
-  "docs/cli-reference/radius/incoming.md",
+  "docs/cli-reference/interface/macsec/monitor.md",
   "docs/cli-reference/routing/filter/community-ext-list.md",
-  "docs/cli-reference/routing/filter/community-large-list.md",
   "docs/cli-reference/routing/filter/community-list.md",
-  "docs/cli-reference/routing/ospf/static-neighbor.md",
-  "docs/cli-reference/routing/pimsm/static-rp.md",
-  "docs/cli-reference/routing/filter/select-rule.md",
-  "docs/cli-reference/system/note.md",
+  "docs/cli-reference/tool/graphing.md",
+  "docs/cli-reference/interface/wifi/radio/settings.md",
   "docs/cli-reference/snmp/send-trap.md",
-  "docs/cli-reference/system/backup/load.md",
-  "docs/cli-reference/system/default-configuration.md",
-  "docs/cli-reference/system/package/local-update/update-package-source.md",
-  "docs/cli-reference/system/resource/hardware/usb-power-reset.md",
-  "docs/cli-reference/system/resource/monitor.md",
-  "docs/cli-reference/system/serial-terminal.md",
-  "docs/cli-reference/system/sup-output.md",
   "docs/cli-reference/tool/graphing/resource.md",
-  "docs/cli-reference/tool/mac-server/sessions.md",
-  "docs/cli-reference/tool/sms.md",
-  "docs/cli-reference/system/routerboard/mode-button.md",
-  "docs/cli-reference/system/routerboard/reset-button.md",
   "docs/cli-reference/user/group.md",
-  "docs/cli-reference/user/ssh-keys/import.md",
-  "docs/cli-reference/system/routerboard/wps-button.md",
-  "docs/cli-reference/tool/traffic-generator/inject.md",
-  "docs/cli-reference/cmr/client/pair.md",
-  "docs/cli-reference/tool/traffic-generator/port.md",
-  "docs/cli-reference/caps-man/manager/interface.md",
-  "docs/cli-reference/disk/nvme-discover.md",
-  "docs/cli-reference/file/read.md",
-  "docs/cli-reference/cmr/layout/link.md",
   "docs/cli-reference/interface/detect-internet/state.md",
-  "docs/cli-reference/interface/ethernet/switch/dscp-qos-map.md",
-  "docs/cli-reference/container/envs.md",
-  "docs/cli-reference/interface/lte/apn.md",
-  "docs/cli-reference/interface/lte/settings.md",
-  "docs/cli-reference/interface/pppoe-client/scan.md",
-  "docs/cli-reference/interface/xfrm.md",
-  "docs/cli-reference/container/mounts.md",
-  "docs/cli-reference/import.md",
-  "docs/cli-reference/iot/mqtt/subscribe.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/map/ip.md",
-  "docs/cli-reference/ip/dhcp-server/config.md",
-  "docs/cli-reference/ip/firewall/service-port.md",
-  "docs/cli-reference/ip/ipsec/key/rsa.md",
-  "docs/cli-reference/ip/ipsec/settings.md",
+  "docs/cli-reference/interface/pwr-line.md",
   "docs/cli-reference/ip/nat-pmp/interfaces.md",
-  "docs/cli-reference/ip/pool/used.md",
-  "docs/cli-reference/ip/proxy/cache-contents.md",
-  "docs/cli-reference/ip/socks/users.md",
-  "docs/cli-reference/iot/mqtt/subscriptions/monitor-data.md",
-  "docs/cli-reference/iot/mqtt/subscriptions/recv.md",
+  "docs/cli-reference/ip/smb.md",
   "docs/cli-reference/ip/upnp/interfaces.md",
-  "docs/cli-reference/iot/mqtt/subscriptions.md",
-  "docs/cli-reference/ip/traffic-flow/monitor.md",
-  "docs/cli-reference/ipv6/dhcp-server/option.md",
-  "docs/cli-reference/ip/ssh/known-hosts.md",
-  "docs/cli-reference/ipv6/pool/used.md",
-  "docs/cli-reference/ip/vrf.md",
-  "docs/cli-reference/ipv6/nd/prefix/default.md",
-  "docs/cli-reference/ipv6/pool.md",
-  "docs/cli-reference/mpls/traffic-eng/interface.md",
-  "docs/cli-reference/radius/incoming/monitor.md",
-  "docs/cli-reference/routing/igmp-proxy.md",
-  "docs/cli-reference/ppp/aaa.md",
-  "docs/cli-reference/routing/ospf/area/range.md",
-  "docs/cli-reference/safe-mode.md",
-  "docs/cli-reference/routing/rip/interface.md",
-  "docs/cli-reference/system/clock/manual.md",
-  "docs/cli-reference/system/license/renew.md",
-  "docs/cli-reference/routing/rpki/rpki-query.md",
-  "docs/cli-reference/tool/graphing/interface.md",
-  "docs/cli-reference/tool/mac-scan.md",
-  "docs/cli-reference/system/resource/cpu.md",
-  "docs/cli-reference/tool/romon.md",
-  "docs/cli-reference/tool/profile.md",
+  "docs/cli-reference/routing/rpki/rpki-check.md",
   "docs/cli-reference/system/backup/save.md",
-  "docs/cli-reference/tool/sniffer/host.md",
-  "docs/cli-reference/tool/romon/port.md",
-  "docs/cli-reference/tool/romon/ssh.md",
+  "docs/cli-reference/tool/graphing/interface.md",
   "docs/cli-reference/user-manager/user-profile.md",
-  "docs/cli-reference/user/ssh-keys/private/import.md",
-  "docs/cli-reference/zerotier/peer/hint.md",
-  "docs/cli-reference/user-manager/database.md",
-  "docs/cli-reference/user/ssh-keys/private.md",
-  "docs/cli-reference/certificate/enable-ssl-certificate.md",
-  "docs/cli-reference/certificate/add-scep.md",
-  "docs/cli-reference/certificate/settings.md",
   "docs/cli-reference/caps-man/aaa.md",
-  "docs/cli-reference/cmr/client/push-button.md",
-  "docs/cli-reference/cmr/device/pair.md",
-  "docs/cli-reference/disk/settings.md",
-  "docs/cli-reference/cmr/push-button.md",
-  "docs/cli-reference/interface/detect-internet.md",
-  "docs/cli-reference/interface/bridge/mdb.md",
-  "docs/cli-reference/interface/ethernet/switch/l3hw-settings.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md",
+  "docs/cli-reference/cmr/vlan.md",
+  "docs/cli-reference/interface/bridge/vlan/mvrp.md",
   "docs/cli-reference/interface/ethernet/switch/reserved-fdb.md",
   "docs/cli-reference/interface/ethernet/switch/shaper.md",
-  "docs/cli-reference/interface/list/member.md",
-  "docs/cli-reference/interface/lte.md",
-  "docs/cli-reference/routing/rpki/rpki-check.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/profile.md",
-  "docs/cli-reference/cmr/vlan.md",
-  "docs/cli-reference/interface/vxlan/vteps.md",
-  "docs/cli-reference/ip/address.md",
-  "docs/cli-reference/ip/dhcp-client/option.md",
-  "docs/cli-reference/interface/pwr-line.md",
-  "docs/cli-reference/ip/dns/cache.md",
-  "docs/cli-reference/ip/dns/forwarders.md",
-  "docs/cli-reference/ip/dhcp-server/option.md",
-  "docs/cli-reference/interface/wifi/sniffer.md",
-  "docs/cli-reference/ip/packing.md",
-  "docs/cli-reference/ip/proxy/lookups.md",
-  "docs/cli-reference/ip/smb.md",
-  "docs/cli-reference/ipv6/dhcp-client/option.md",
-  "docs/cli-reference/ipv6/dhcp-relay/routes.md",
-  "docs/cli-reference/ipv6/neighbor.md",
-  "docs/cli-reference/log.md",
-  "docs/cli-reference/mpls/ldp/remote-mapping.md",
-  "docs/cli-reference/ip/hotspot/active/login.md",
-  "docs/cli-reference/ip/hotspot/cookie.md",
-  "docs/cli-reference/mpls/mangle.md",
-  "docs/cli-reference/mpls/traffic-eng/path.md",
-  "docs/cli-reference/routing/id.md",
-  "docs/cli-reference/routing/pimsm/bsr/rp-set.md",
-  "docs/cli-reference/routing/pimsm/uib-g.md",
-  "docs/cli-reference/routing/gmp.md",
-  "docs/cli-reference/routing/rip/keys.md",
-  "docs/cli-reference/routing/bgp/evpn/esi.md",
-  "docs/cli-reference/routing/stats/process.md",
-  "docs/cli-reference/system/backup/cloud/download-file.md",
   "docs/cli-reference/interface/macsec/profile.md",
-  "docs/cli-reference/user-manager/profile-limitation.md",
-  "docs/cli-reference/user-manager/router.md",
-  "docs/cli-reference/caps-man/radio.md",
-  "docs/cli-reference/tool/graphing/queue.md",
-  "docs/cli-reference/user/aaa.md",
-  "docs/cli-reference/cmr/layout/node.md",
-  "docs/cli-reference/disk/btrfs/filesystem/balance-start.md",
-  "docs/cli-reference/disk/copy.md",
-  "docs/cli-reference/interface/bonding/monitor.md",
-  "docs/cli-reference/interface/bridge/port/mst-override.md",
-  "docs/cli-reference/interface/bridge/msti.md",
-  "docs/cli-reference/interface/dot1x/server/active.md",
-  "docs/cli-reference/interface/ethernet/switch/multicast-fdb.md",
-  "docs/cli-reference/interface/ethernet/switch/policer-qos-map.md",
-  "docs/cli-reference/interface/ethernet/switch/qos-group.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
-  "docs/cli-reference/interface/list.md",
-  "docs/cli-reference/interface/ovpn-client/import-ovpn-configuration.md",
-  "docs/cli-reference/interface/mesh/port.md",
-  "docs/cli-reference/interface/vpls/monitor.md",
-  "docs/cli-reference/interface/ovpn-client/monitor.md",
-  "docs/cli-reference/interface/ovpn-server/server/export-client-configuration.md",
   "docs/cli-reference/interface/wireless/nstreme.md",
-  "docs/cli-reference/ip/socks/connections.md",
-  "docs/cli-reference/ip/socks/access.md",
-  "docs/cli-reference/interface/bridge/vlan/mvrp.md",
-  "docs/cli-reference/ip/traffic-flow/target.md",
-  "docs/cli-reference/mpls/ldp/interface.md",
-  "docs/cli-reference/routing/fantasy.md",
-  "docs/cli-reference/ipv6/dhcp-relay/option.md",
-  "docs/cli-reference/mpls/traffic-eng/flow.md",
-  "docs/cli-reference/routing/pimsm/uib-sg.md",
-  "docs/cli-reference/routing/isis/neighbor.md",
-  "docs/cli-reference/routing/rip/neighbor.md",
-  "docs/cli-reference/system/backup/cloud.md",
-  "docs/cli-reference/system/package/local-update.md",
-  "docs/cli-reference/system/backup/cloud/upload-file.md",
-  "docs/cli-reference/system/clock.md",
-  "docs/cli-reference/system/reset-configuration.md",
-  "docs/cli-reference/system/ptp/status.md",
-  "docs/cli-reference/tool/sniffer/connection.md",
-  "docs/cli-reference/system/swos.md",
-  "docs/cli-reference/tool/sniffer/protocol.md",
-  "docs/cli-reference/tool/bandwidth-server.md",
-  "docs/cli-reference/tool/traffic-monitor.md",
-  "docs/cli-reference/user-manager/user/group.md",
-  "docs/cli-reference/user-manager/profile.md",
+  "docs/cli-reference/ip/dhcp-client/option.md",
+  "docs/cli-reference/ip/dhcp-server/option.md",
+  "docs/cli-reference/ip/packing.md",
+  "docs/cli-reference/mpls/mangle.md",
+  "docs/cli-reference/routing/bgp/evpn/esi.md",
+  "docs/cli-reference/routing/gmp.md",
+  "docs/cli-reference/system/backup/cloud/download-file.md",
+  "docs/cli-reference/tool/graphing/queue.md",
+  "docs/cli-reference/interface/ethernet/switch/multicast-fdb.md",
+  "docs/cli-reference/interface/mesh/port.md",
   "docs/cli-reference/ip/dns/adlist.md",
-  "docs/cli-reference/user-manager/user/monitor.md",
-  "docs/cli-reference/user/ssh-keys.md",
-  "docs/cli-reference/caps-man/registration-table.md",
-  "docs/cli-reference/certificate/import.md",
-  "docs/cli-reference/cmr/device/wifi-logs.md",
-  "docs/cli-reference/cmr/alert/show-devices.md",
-  "docs/cli-reference/cmr/upgrade/show-devices.md",
-  "docs/cli-reference/interface/lte/esim/provision.md",
-  "docs/cli-reference/interface/pptp-server/server.md",
-  "docs/cli-reference/ip/dhcp-server/alert.md",
-  "docs/cli-reference/interface/wifi/security/multi-passphrase.md",
-  "docs/cli-reference/ip/ipsec/proposal.md",
-  "docs/cli-reference/iot/mqtt/publish.md",
-  "docs/cli-reference/ip/smb/users.md",
-  "docs/cli-reference/ip/reverse-proxy.md",
-  "docs/cli-reference/ip/firewall/address-list.md",
-  "docs/cli-reference/ipv6/firewall/address-list.md",
-  "docs/cli-reference/ip/socks.md",
-  "docs/cli-reference/mpls/forwarding-table.md",
-  "docs/cli-reference/routing/isis/lsp.md",
-  "docs/cli-reference/routing/pimsm/bsr.md",
-  "docs/cli-reference/routing/pimsm/bsr/rp-candidate.md",
-  "docs/cli-reference/routing/pimsm/igmp-interface-template.md",
-  "docs/cli-reference/routing/settings.md",
-  "docs/cli-reference/system/package/local-update/mirror.md",
-  "docs/cli-reference/system/package/update.md",
-  "docs/cli-reference/system/resource/irq.md",
-  "docs/cli-reference/system/ssh.md",
-  "docs/cli-reference/tool/dns-update.md",
-  "docs/cli-reference/tool/traffic-generator.md",
+  "docs/cli-reference/ip/socks/access.md",
+  "docs/cli-reference/ip/socks/connections.md",
+  "docs/cli-reference/ipv6/neighbor.md",
+  "docs/cli-reference/routing/id.md",
   "docs/cli-reference/routing/ospf/area.md",
-  "docs/cli-reference/tool/traffic-generator/inject-pcap.md",
-  "docs/cli-reference/tool/traffic-generator/stats/latency-distribution.md",
-  "docs/cli-reference/user-manager.md",
-  "docs/cli-reference/zerotier/peer.md",
-  "docs/cli-reference/cmr/device/upgrade.md",
-  "docs/cli-reference/caps-man/manager.md",
-  "docs/cli-reference/system/leds.md",
-  "docs/cli-reference/system/logging.md",
-  "docs/cli-reference/interface/ovpn-server/monitor.md",
-  "docs/cli-reference/interface/mesh/fdb.md",
-  "docs/cli-reference/interface/sstp-client/monitor.md",
-  "docs/cli-reference/interface/wireguard.md",
-  "docs/cli-reference/interface/ethernet/switch/unicast-fdb.md",
-  "docs/cli-reference/ip/dhcp-server/setup.md",
-  "docs/cli-reference/interface/wireless/connect-list.md",
-  "docs/cli-reference/ip/hotspot/ip-binding.md",
-  "docs/cli-reference/interface/dot1x/client.md",
-  "docs/cli-reference/ip/proxy/connections.md",
-  "docs/cli-reference/ip/media.md",
-  "docs/cli-reference/ipv6/nd/prefix.md",
-  "docs/cli-reference/mpls/ldp/local-mapping.md",
-  "docs/cli-reference/ip/socksify.md",
-  "docs/cli-reference/openflow/meter.md",
-  "docs/cli-reference/ip/traffic-flow.md",
-  "docs/cli-reference/routing/igmp-proxy/mfc.md",
-  "docs/cli-reference/ip/dhcp-server/matcher.md",
-  "docs/cli-reference/routing/bfd/configuration.md",
-  "docs/cli-reference/routing/pimsm/interface-template.md",
-  "docs/cli-reference/routing/pimsm/neighbor.md",
-  "docs/cli-reference/routing/pimsm/bsr/candidate.md",
+  "docs/cli-reference/routing/pimsm/uib-sg.md",
+  "docs/cli-reference/system/backup/cloud/upload-file.md",
+  "docs/cli-reference/user-manager/profile.md",
+  "docs/cli-reference/iot/mqtt/publish.md",
+  "docs/cli-reference/ip/socks.md",
+  "docs/cli-reference/routing/pimsm/bsr.md",
   "docs/cli-reference/routing/rule.md",
-  "docs/cli-reference/system/keymat-provider.md",
-  "docs/cli-reference/routing/rpki/session.md",
-  "docs/cli-reference/system/ntp/client/servers.md",
-  "docs/cli-reference/system/package.md",
+  "docs/cli-reference/system/leds.md",
+  "docs/cli-reference/system/swos.md",
+  "docs/cli-reference/tool/ip-scan.md",
+  "docs/cli-reference/user-manager/advanced.md",
+  "docs/cli-reference/system/routerboard/usb.md",
+  "docs/cli-reference/user/active.md",
+  "docs/cli-reference/caps-man/manager.md",
+  "docs/cli-reference/user-manager/payment.md",
+  "docs/cli-reference/user-manager/attribute.md",
+  "docs/cli-reference/user-manager/user.md",
+  "docs/cli-reference/file.md",
+  "docs/cli-reference/interface/bonding/monitor-slaves.md",
+  "docs/cli-reference/caps-man/remote-cap.md",
+  "docs/cli-reference/cmr/upgrade.md",
+  "docs/cli-reference/interface/dot1x/client.md",
+  "docs/cli-reference/interface/ethernet/switch/port-leakage.md",
+  "docs/cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
+  "docs/cli-reference/cmr/device/run-script.md",
+  "docs/cli-reference/interface/ethernet/switch/unicast-fdb.md",
+  "docs/cli-reference/interface/l2tp-client/monitor.md",
+  "docs/cli-reference/interface/mesh/fdb.md",
+  "docs/cli-reference/interface/pptp-client/monitor.md",
+  "docs/cli-reference/interface/bridge/settings.md",
+  "docs/cli-reference/interface/bridge/vlan.md",
+  "docs/cli-reference/interface/wifi/aaa.md",
+  "docs/cli-reference/interface/wifi/datapath.md",
+  "docs/cli-reference/interface/wireless/connect-list.md",
+  "docs/cli-reference/iot/bluetooth/scanners/advertisements.md",
+  "docs/cli-reference/ip/cloud/back-to-home-file.md",
+  "docs/cli-reference/ip/dhcp-server/matcher.md",
+  "docs/cli-reference/ip/hotspot/ip-binding.md",
+  "docs/cli-reference/ip/proxy/connections.md",
+  "docs/cli-reference/ipv6/dhcp-relay.md",
+  "docs/cli-reference/interface/wireless/align.md",
+  "docs/cli-reference/interface/wifi/capsman.md",
   "docs/cli-reference/routing/rip/interface-template.md",
-  "docs/cli-reference/routing/bgp/evpn.md"
+  "docs/cli-reference/radius/monitor.md",
+  "docs/cli-reference/routing/rpki/session.md",
+  "docs/cli-reference/system/ntp/client.md",
+  "docs/cli-reference/system/ntp/server.md",
+  "docs/cli-reference/routing/bgp/instance.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/settings.md",
+  "docs/cli-reference/routing/rpki.md",
+  "docs/cli-reference/system/watchdog.md",
+  "docs/cli-reference/system/routerboard.md",
+  "docs/cli-reference/tool/flood-ping.md",
+  "docs/cli-reference/task/add.md",
+  "docs/cli-reference/user.md",
+  "docs/cli-reference/system/ptp/port.md",
+  "docs/cli-reference/system/ptp.md",
+  "docs/cli-reference/tool/romon/discover.md",
+  "docs/cli-reference/app/network.md",
+  "docs/cli-reference/disk/btrfs/transfer.md",
+  "docs/cli-reference/file/sync.md",
+  "docs/cli-reference/caps-man/channel.md",
+  "docs/cli-reference/interface/ethernet/switch/ingress-port-policer.md",
+  "docs/cli-reference/cmr/client.md",
+  "docs/cli-reference/interface/l2tp-server.md",
+  "docs/cli-reference/interface/ovpn-server.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
+  "docs/cli-reference/interface/sstp-server.md",
+  "docs/cli-reference/interface/sstp-server/monitor.md",
+  "docs/cli-reference/interface/veth.md",
+  "docs/cli-reference/caps-man/provisioning.md",
+  "docs/cli-reference/interface/pptp-server.md",
+  "docs/cli-reference/interface/wifi/capsman/remote-cap.md",
+  "docs/cli-reference/ip/proxy/cache.md",
+  "docs/cli-reference/ip/proxy/direct.md",
+  "docs/cli-reference/ip/proxy/monitor.md",
+  "docs/cli-reference/interface/wifi/scan.md",
+  "docs/cli-reference/ip/tftp.md",
+  "docs/cli-reference/ip/ssh.md",
+  "docs/cli-reference/openflow/flow.md",
+  "docs/cli-reference/interface/wireless/sniffer.md",
+  "docs/cli-reference/openflow/port.md",
+  "docs/cli-reference/mpls/traffic-eng/tunnel.md",
+  "docs/cli-reference/interface/ethernet/poe.md",
+  "docs/cli-reference/ppp/active.md",
+  "docs/cli-reference/routing/bgp/advertisements.md",
+  "docs/cli-reference/routing/bgp/vpn.md",
+  "docs/cli-reference/system/license.md",
+  "docs/cli-reference/system/history.md",
+  "docs/cli-reference/tool/traffic-generator/stream.md",
+  "docs/cli-reference/snmp/community.md",
+  "docs/cli-reference/caps-man/security.md",
+  "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
+  "docs/cli-reference/interface/bridge/msti/monitor.md",
+  "docs/cli-reference/interface/l2tp-ether/monitor.md",
+  "docs/cli-reference/interface/l2tp-server/monitor.md",
+  "docs/cli-reference/interface/pptp-server/monitor.md",
+  "docs/cli-reference/container/config.md",
+  "docs/cli-reference/interface/gre6.md",
+  "docs/cli-reference/routing/isis/instance.md",
+  "docs/cli-reference/interface/wifi/frequency-scan.md",
+  "docs/cli-reference/ip/arp.md",
+  "docs/cli-reference/ip/cloud/back-to-home-file/settings.md",
+  "docs/cli-reference/ip/dhcp-relay.md",
+  "docs/cli-reference/interface/wifi/spectral-scan.md",
+  "docs/cli-reference/ip/hotspot/walled-garden.md",
+  "docs/cli-reference/ip/proxy/access.md",
+  "docs/cli-reference/ip/service/webserver.md",
+  "docs/cli-reference/ip/smb/shares.md",
+  "docs/cli-reference/interface/wifi/channel.md",
+  "docs/cli-reference/interface/wifi/steering.md",
+  "docs/cli-reference/ip/hotspot/walled-garden/ip.md",
+  "docs/cli-reference/openflow/group.md",
+  "docs/cli-reference/openflow.md",
+  "docs/cli-reference/ipv6/address.md",
+  "docs/cli-reference/mpls/ldp.md",
+  "docs/cli-reference/routing/bgp/vpls.md",
+  "docs/cli-reference/system/scheduler.md",
+  "docs/cli-reference/system/ssh-exec.md",
+  "docs/cli-reference/routing/pimsm/instance.md",
+  "docs/cli-reference/tool/e-mail.md",
+  "docs/cli-reference/routing/ospf/lsa.md",
+  "docs/cli-reference/user-manager/router/monitor.md",
+  "docs/cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
+  "docs/cli-reference/routing/rip/instance.md",
+  "docs/cli-reference/ip/dns/cache/all.md",
+  "docs/cli-reference/ip/hotspot/setup.md",
+  "docs/cli-reference/interface/wifi/provisioning.md",
+  "docs/cli-reference/system/ntp/monitor-peers.md",
+  "docs/cli-reference/interface/ethernet/poe/monitor.md",
+  "docs/cli-reference/tool/traffic-generator/start.md",
+  "docs/cli-reference/snmp.md",
+  "docs/cli-reference/user-manager/user/add-batch-users.md",
+  "docs/cli-reference/interface/6to4.md",
+  "docs/cli-reference/caps-man/datapath.md",
+  "docs/cli-reference/interface/ethernet/switch/host.md",
+  "docs/cli-reference/interface/pppoe-client/monitor.md",
+  "docs/cli-reference/interface/pppoe-server.md",
+  "docs/cli-reference/interface/pppoe-server/monitor.md",
+  "docs/cli-reference/interface/sstp-server/server.md",
+  "docs/cli-reference/ip/cloud/back-to-home-user.md",
+  "docs/cli-reference/cmr.md",
+  "docs/cli-reference/ip/ipsec/peer.md",
+  "docs/cli-reference/ip/ipsec/profile.md",
+  "docs/cli-reference/ip/hotspot.md",
+  "docs/cli-reference/ip/kid-control/device.md",
+  "docs/cli-reference/interface/ipipv6.md",
+  "docs/cli-reference/routing/ospf/neighbor.md",
+  "docs/cli-reference/tool/e-mail/send.md",
+  "docs/cli-reference/interface/dot1x/server.md",
+  "docs/cli-reference/zerotier/controller/member.md",
+  "docs/cli-reference/system/ptp/monitor.md",
+  "docs/cli-reference/zerotier.md",
+  "docs/cli-reference/interface/gre.md",
+  "docs/cli-reference/interface/ethernet/switch/vlan.md",
+  "docs/cli-reference/interface/wireless/access-list.md",
+  "docs/cli-reference/routing/ospf/instance.md",
+  "docs/cli-reference/tool/speed-test.md",
+  "docs/cli-reference/port/remote-access.md",
+  "docs/cli-reference/port.md",
+  "docs/cli-reference/system/health/settings.md",
+  "docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
+  "docs/cli-reference/app/settings.md",
+  "docs/cli-reference/caps-man/access-list.md",
+  "docs/cli-reference/cmr/upgrade/job.md",
+  "docs/cli-reference/interface/ethernet/switch/port-isolation.md",
+  "docs/cli-reference/interface/macvlan.md",
+  "docs/cli-reference/interface/ipip.md",
+  "docs/cli-reference/interface/monitor-traffic.md",
+  "docs/cli-reference/ip/neighbor/lldp.md",
+  "docs/cli-reference/ip/proxy.md",
+  "docs/cli-reference/interface/wifi/access-list.md",
+  "docs/cli-reference/interface/wifi/cap.md",
+  "docs/cli-reference/tool/romon/ping.md",
+  "docs/cli-reference/interface/wireless/nstreme-dual.md",
+  "docs/cli-reference/tool/snmp-walk.md",
+  "docs/cli-reference/tool/traffic-generator/raw-packet-template.md",
+  "docs/cli-reference/interface/ethernet/switch/acl/policer.md",
+  "docs/cli-reference/zerotier/controller.md",
+  "docs/cli-reference/interface/pppoe-server/server.md",
+  "docs/cli-reference/interface/mesh.md",
+  "docs/cli-reference/interface/pptp-client.md",
+  "docs/cli-reference/ip/ipsec/mode-config.md",
+  "docs/cli-reference/ipv6/nd.md",
+  "docs/cli-reference/tr069-client.md",
+  "docs/cli-reference/ip/neighbor/discovery-settings.md",
+  "docs/cli-reference/mpls/ldp/neighbor.md",
+  "docs/cli-reference/routing/igmp-proxy/interface.md",
+  "docs/cli-reference/iot/mqtt/brokers.md",
+  "docs/cli-reference/tool/snmp-get.md",
+  "docs/cli-reference/ppp/secret.md",
+  "docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
+  "docs/cli-reference/interface/bridge/host.md",
+  "docs/cli-reference/console/inspect.md",
+  "docs/cli-reference/ip/dhcp-server/network.md",
+  "docs/cli-reference/ip/service.md",
+  "docs/cli-reference/routing/ospf/interface-template.md",
+  "docs/cli-reference/routing/pimsm/interface.md",
+  "docs/cli-reference/tool/bandwidth-server/session.md",
+  "docs/cli-reference/interface/wifi/radio.md",
+  "docs/cli-reference/interface/vpls.md",
+  "docs/cli-reference/radius.md",
+  "docs/cli-reference/interface/vlan.md",
+  "docs/cli-reference/user-manager/session.md",
+  "docs/cli-reference/interface/wifi/registration-table.md",
+  "docs/cli-reference/routing/bfd/session.md",
+  "docs/cli-reference/tool/traffic-generator/stats/stream.md",
+  "docs/cli-reference/disk/btrfs/filesystem.md",
+  "docs/cli-reference/interface/l2tp-server/server.md",
+  "docs/cli-reference/ip/dns.md",
+  "docs/cli-reference/zerotier/interface.md",
+  "docs/cli-reference/ip/ipsec/active-peers.md",
+  "docs/cli-reference/ip/ipsec/identity.md",
+  "docs/cli-reference/ip/dns/static.md",
+  "docs/cli-reference/ip/neighbor.md",
+  "docs/cli-reference/system/resource.md",
+  "docs/cli-reference/ipv6/settings.md",
+  "docs/cli-reference/user-manager/limitation.md",
+  "docs/cli-reference/interface/pppoe-client.md",
+  "docs/cli-reference/ip/ipsec/installed-sa.md",
+  "docs/cli-reference/tool/traffic-generator/stats/raw.md",
+  "docs/cli-reference/cmr/wifi/radio.md",
+  "docs/cli-reference/ip/kid-control.md",
+  "docs/cli-reference/tool/sniffer/start.md",
+  "docs/cli-reference/disk/test.md",
+  "docs/cli-reference/system/resource/hardware.md",
+  "docs/cli-reference/queue/tree.md",
+  "docs/cli-reference/ip/hotspot/active.md",
+  "docs/cli-reference/ip/hotspot/user.md",
+  "docs/cli-reference/interface/wifi/network/radio.md",
+  "docs/cli-reference/interface/bridge/port/mst-override/monitor.md",
+  "docs/cli-reference/ip/settings.md",
+  "docs/cli-reference/tool/traffic-generator/stats/port.md",
+  "docs/cli-reference/tool/sniffer/packet.md",
+  "docs/cli-reference/tool/traceroute.md",
+  "docs/cli-reference/ip/hotspot/host.md",
+  "docs/cli-reference/routing/isis/interface.md",
+  "docs/cli-reference/disk/monitor-traffic.md",
+  "docs/cli-reference/interface/eoipv6.md",
+  "docs/cli-reference/routing/ospf/interface.md",
+  "docs/cli-reference/interface/l2tp-ether.md",
+  "docs/cli-reference/interface/ovpn-client.md",
+  "docs/cli-reference/interface/wireguard/peers.md",
+  "docs/cli-reference/ip/firewall/connection/tracking.md",
+  "docs/cli-reference/ipv6/dhcp-server.md",
+  "docs/cli-reference/interface/bridge/monitor.md",
+  "docs/cli-reference/interface/eoip.md",
+  "docs/cli-reference/tool/torch.md",
+  "docs/cli-reference/tool/ping.md",
+  "docs/cli-reference/disk/btrfs/subvolume.md",
+  "docs/cli-reference/system/device-mode.md",
+  "docs/cli-reference/interface/l2tp-client.md",
+  "docs/cli-reference/interface/ovpn-server/server.md",
+  "docs/cli-reference/ip/ipsec/policy.md",
+  "docs/cli-reference/ip/ipsec/statistics.md",
+  "docs/cli-reference/interface/bonding.md",
+  "docs/cli-reference/system/routerboard/settings.md",
+  "docs/cli-reference/system/device-mode/update.md",
+  "docs/cli-reference/interface/sstp-client.md",
+  "docs/cli-reference/ip/cloud.md",
+  "docs/cli-reference/ipv6/dhcp-server/binding.md",
+  "docs/cli-reference/certificate.md",
+  "docs/cli-reference/interface/ethernet/poe/settings.md",
+  "docs/cli-reference/system/logging/action.md",
+  "docs/cli-reference/caps-man/actual-interface-configuration.md",
+  "docs/cli-reference/ip/hotspot/profile.md",
+  "docs/cli-reference/ip/hotspot/user/profile.md",
+  "docs/cli-reference/tool/bandwidth-test.md",
+  "docs/cli-reference/interface.md",
+  "docs/cli-reference/routing/isis/interface-template.md",
+  "docs/cli-reference/system/health.md",
+  "docs/cli-reference/tool/traffic-generator/quick.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/monitor.md",
+  "docs/cli-reference/cmr/device.md",
+  "docs/cli-reference/caps-man/interface.md",
+  "docs/cli-reference/interface/wireless/interworking-profiles.md",
+  "docs/cli-reference/interface/vxlan.md",
+  "docs/cli-reference/ip/dhcp-server.md",
+  "docs/cli-reference/ipv6/dhcp-client.md",
+  "docs/cli-reference/ip/dhcp-client.md",
+  "docs/cli-reference/tool/sniffer.md",
+  "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
+  "docs/cli-reference/interface/wifi/interworking.md",
+  "docs/cli-reference/interface/wireless/security-profiles.md",
+  "docs/cli-reference/interface/bridge/port/monitor.md",
+  "docs/cli-reference/interface/wifi/security.md",
+  "docs/cli-reference/interface/ethernet/switch/rule.md",
+  "docs/cli-reference/tool/fetch.md",
+  "docs/cli-reference/ip/traffic-flow/ipfix.md",
+  "docs/cli-reference/interface/ethernet/switch.md",
+  "docs/cli-reference/ip/firewall/connection.md",
+  "docs/cli-reference/interface/vrrp.md",
+  "docs/cli-reference/ppp/profile.md",
+  "docs/cli-reference/ipv6/firewall/connection.md",
+  "docs/cli-reference/routing/route.md",
+  "docs/cli-reference/routing/bgp/session.md",
+  "docs/cli-reference/routing/bgp/template.md",
+  "docs/cli-reference/ip/dhcp-server/lease.md",
+  "docs/cli-reference/interface/wireless/registration-table.md",
+  "docs/cli-reference/queue/simple.md",
+  "docs/cli-reference/interface/macsec.md",
+  "docs/cli-reference/tool/sniffer/quick.md",
+  "docs/cli-reference/interface/ethernet/monitor.md",
+  "docs/cli-reference/ipv6/firewall/raw.md",
+  "docs/cli-reference/caps-man/configuration.md",
+  "docs/cli-reference/cmr/wifi.md",
+  "docs/cli-reference/queue/type.md",
+  "docs/cli-reference/interface/ethernet/switch/acl.md",
+  "docs/cli-reference/routing/bgp/connection.md",
+  "docs/cli-reference/ipv6/firewall/filter.md",
+  "docs/cli-reference/routing/filter/filter-wizard.md",
+  "docs/cli-reference/ipv6/firewall/nat.md",
+  "docs/cli-reference/ip/firewall/raw.md",
+  "docs/cli-reference/tool/netwatch.md",
+  "docs/cli-reference/ip/firewall/calea.md",
+  "docs/cli-reference/interface/ethernet/switch/port.md",
+  "docs/cli-reference/cmr/alert.md",
+  "docs/cli-reference/interface/bridge/calea.md",
+  "docs/cli-reference/interface/bridge/filter.md",
+  "docs/cli-reference/ip/firewall/filter.md",
+  "docs/cli-reference/ip/firewall/nat.md",
+  "docs/cli-reference/ipv6/firewall/mangle.md",
+  "docs/cli-reference/ip/firewall/mangle.md",
+  "docs/cli-reference/tool/traffic-generator/packet-template.md",
+  "docs/cli-reference/interface/bridge.md",
+  "docs/management-tools/console.md",
+  "docs/cli-reference/interface/bridge/nat.md",
+  "docs/cli-reference/container.md",
+  "docs/cli-reference/interface/wifi/network.md",
+  "docs/cli-reference/interface/ethernet.md",
+  "docs/cli-reference/disk.md",
+  "docs/cli-reference/interface/bridge/port.md",
+  "docs/cli-reference/interface/wireless.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/port.md",
+  "docs/cli-reference/ip/media.md",
+  "docs/cli-reference/system/reset-configuration.md",
+  "docs/cli-reference/interface/wifi.md",
+  "docs/cli-reference/interface/wifi/configuration.md",
+  "docs/bridging-and-switching.md"
  ],
- "completed_pages": 701,
+ "completed_pages": 527,
  "pending": {
-  "blocks": 11060,
-  "titles": 1,
+  "blocks": 8479,
+  "titles": 0,
   "labels": 0,
-  "descriptions": 1,
-  "pages": 527,
-  "units": 11062,
+  "descriptions": 0,
+  "pages": 362,
+  "units": 8479,
   "bySection": {
    "docs": {
-    "blocks": 7870,
-    "titles": 1,
+    "blocks": 5282,
+    "titles": 0,
     "sidebar_labels": 0,
-    "descriptions": 1
+    "descriptions": 0
    },
    "docs-7.25": {
-    "blocks": 2429,
+    "blocks": 2436,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -754,23 +580,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching.md",
-    "blocks": 238,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/network.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/settings.md",
-    "blocks": 15,
+    "blocks": 170,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -785,24 +595,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/caps-man/access-list.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/caps-man/actual-interface-configuration.md",
-    "blocks": 25,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/channel.md",
-    "blocks": 10,
+    "blocks": 26,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -810,7 +604,7 @@
    {
     "section": "docs",
     "path": "cli-reference/caps-man/configuration.md",
-    "blocks": 44,
+    "blocks": 45,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -818,7 +612,7 @@
    {
     "section": "docs",
     "path": "cli-reference/caps-man/datapath.md",
-    "blocks": 13,
+    "blocks": 15,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -826,7 +620,7 @@
    {
     "section": "docs",
     "path": "cli-reference/caps-man/interface.md",
-    "blocks": 29,
+    "blocks": 30,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -842,15 +636,7 @@
    {
     "section": "docs",
     "path": "cli-reference/caps-man/provisioning.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/remote-cap.md",
-    "blocks": 9,
+    "blocks": 12,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -858,7 +644,7 @@
    {
     "section": "docs",
     "path": "cli-reference/caps-man/security.md",
-    "blocks": 11,
+    "blocks": 13,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -873,16 +659,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/certificate.md",
-    "blocks": 26,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/cmr/alert.md",
-    "blocks": 39,
+    "blocks": 41,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -890,39 +668,7 @@
    {
     "section": "docs",
     "path": "cli-reference/cmr/client.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/run-script.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device.md",
-    "blocks": 29,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/job.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade.md",
-    "blocks": 9,
+    "blocks": 12,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -937,40 +683,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/cmr/wifi/radio.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/wifi.md",
-    "blocks": 46,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/cmr.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/console/inspect.md",
-    "blocks": 17,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/config.md",
-    "blocks": 11,
+    "blocks": 15,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -978,39 +692,7 @@
    {
     "section": "docs",
     "path": "cli-reference/container.md",
-    "blocks": 77,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/subvolume.md",
-    "blocks": 25,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/transfer.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/monitor-traffic.md",
-    "blocks": 24,
+    "blocks": 79,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1018,7 +700,7 @@
    {
     "section": "docs",
     "path": "cli-reference/disk/test.md",
-    "blocks": 21,
+    "blocks": 22,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1026,7 +708,7 @@
    {
     "section": "docs",
     "path": "cli-reference/disk.md",
-    "blocks": 135,
+    "blocks": 145,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1034,78 +716,6 @@
    {
     "section": "docs",
     "path": "cli-reference/file/sync.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/file.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/6to4.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bonding/monitor-slaves.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bonding.md",
-    "blocks": 25,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/calea.md",
-    "blocks": 58,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/filter.md",
-    "blocks": 59,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/host.md",
-    "blocks": 17,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/monitor.md",
-    "blocks": 24,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/msti/monitor.md",
     "blocks": 11,
     "title": false,
     "sidebar_label": false,
@@ -1113,8 +723,48 @@
    },
    {
     "section": "docs",
+    "path": "cli-reference/interface/6to4.md",
+    "blocks": 15,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/interface/bonding/monitor-slaves.md",
+    "blocks": 11,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/interface/bonding.md",
+    "blocks": 27,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/interface/bridge/calea.md",
+    "blocks": 60,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/interface/bridge/filter.md",
+    "blocks": 60,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
     "path": "cli-reference/interface/bridge/nat.md",
-    "blocks": 62,
+    "blocks": 63,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1122,7 +772,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/bridge/port/monitor.md",
-    "blocks": 32,
+    "blocks": 33,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1130,7 +780,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/bridge/port/mst-override/monitor.md",
-    "blocks": 20,
+    "blocks": 21,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1138,15 +788,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/bridge/port.md",
-    "blocks": 62,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/settings.md",
-    "blocks": 9,
+    "blocks": 63,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1161,16 +803,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/interface/bridge/vlan.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/interface/bridge.md",
-    "blocks": 59,
+    "blocks": 61,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1202,7 +836,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/dot1x/server.md",
-    "blocks": 12,
+    "blocks": 14,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1210,38 +844,6 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/eoip.md",
-    "blocks": 24,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/eoipv6.md",
-    "blocks": 23,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/monitor.md",
-    "blocks": 41,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/poe/monitor.md",
-    "blocks": 12,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/poe/settings.md",
     "blocks": 26,
     "title": false,
     "sidebar_label": false,
@@ -1249,8 +851,32 @@
    },
    {
     "section": "docs",
+    "path": "cli-reference/interface/eoipv6.md",
+    "blocks": 25,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/interface/ethernet/monitor.md",
+    "blocks": 43,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/interface/ethernet/poe/monitor.md",
+    "blocks": 13,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
     "path": "cli-reference/interface/ethernet/poe.md",
-    "blocks": 10,
+    "blocks": 11,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1258,7 +884,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/acl/policer.md",
-    "blocks": 16,
+    "blocks": 17,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1266,7 +892,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/acl.md",
-    "blocks": 52,
+    "blocks": 55,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1274,14 +900,6 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
-    "blocks": 12,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/host.md",
     "blocks": 13,
     "title": false,
     "sidebar_label": false,
@@ -1290,30 +908,6 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/ingress-port-policer.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
-    "blocks": 33,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
     "blocks": 11,
     "title": false,
     "sidebar_label": false,
@@ -1321,8 +915,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
-    "blocks": 17,
+    "path": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
+    "blocks": 18,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1338,7 +932,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/port-isolation.md",
-    "blocks": 15,
+    "blocks": 25,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1346,7 +940,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/port-leakage.md",
-    "blocks": 9,
+    "blocks": 11,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1354,23 +948,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/port.md",
-    "blocks": 58,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/monitor.md",
-    "blocks": 31,
+    "blocks": 62,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1378,7 +956,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/qos/port.md",
-    "blocks": 151,
+    "blocks": 157,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1386,7 +964,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/qos/settings.md",
-    "blocks": 9,
+    "blocks": 10,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1394,7 +972,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
-    "blocks": 10,
+    "blocks": 15,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1410,7 +988,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/rule.md",
-    "blocks": 35,
+    "blocks": 37,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1434,7 +1012,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/vlan.md",
-    "blocks": 14,
+    "blocks": 16,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1442,7 +1020,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch.md",
-    "blocks": 37,
+    "blocks": 42,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1450,7 +1028,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet.md",
-    "blocks": 127,
+    "blocks": 130,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1458,7 +1036,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/gre.md",
-    "blocks": 14,
+    "blocks": 16,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1466,22 +1044,6 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/gre6.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ipip.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ipipv6.md",
     "blocks": 13,
     "title": false,
     "sidebar_label": false,
@@ -1489,56 +1051,16 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/interface/l2tp-client/monitor.md",
-    "blocks": 9,
+    "path": "cli-reference/interface/ipip.md",
+    "blocks": 17,
     "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs",
-    "path": "cli-reference/interface/l2tp-client.md",
-    "blocks": 25,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/l2tp-ether/monitor.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/l2tp-ether.md",
-    "blocks": 24,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/l2tp-server/monitor.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/l2tp-server/server.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/l2tp-server.md",
-    "blocks": 10,
+    "path": "cli-reference/interface/ipipv6.md",
+    "blocks": 15,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1562,7 +1084,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/macsec.md",
-    "blocks": 40,
+    "blocks": 42,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1570,7 +1092,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/macvlan.md",
-    "blocks": 15,
+    "blocks": 17,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1593,112 +1115,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/interface/mesh.md",
-    "blocks": 16,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/monitor-traffic.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ovpn-client.md",
-    "blocks": 24,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ovpn-server/server.md",
-    "blocks": 25,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ovpn-server.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/interface/pppoe-client/monitor.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pppoe-client.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pppoe-server/monitor.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pppoe-server/server.md",
-    "blocks": 16,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pppoe-server.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-client/monitor.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-client.md",
-    "blocks": 16,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-server/monitor.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-server.md",
-    "blocks": 10,
+    "blocks": 15,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1713,48 +1131,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/interface/sstp-client.md",
-    "blocks": 26,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/sstp-server/monitor.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/sstp-server/server.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/sstp-server.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/veth.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/interface/vlan.md",
-    "blocks": 17,
+    "blocks": 21,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1762,7 +1140,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/vpls.md",
-    "blocks": 18,
+    "blocks": 20,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1770,7 +1148,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/vrrp.md",
-    "blocks": 33,
+    "blocks": 34,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1778,15 +1156,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/vxlan.md",
-    "blocks": 31,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/aaa.md",
-    "blocks": 9,
+    "blocks": 33,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1794,7 +1164,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wifi/access-list.md",
-    "blocks": 15,
+    "blocks": 17,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1802,15 +1172,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wifi/cap.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/capsman/remote-cap.md",
-    "blocks": 10,
+    "blocks": 17,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1818,14 +1180,6 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wifi/capsman.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/channel.md",
     "blocks": 11,
     "title": false,
     "sidebar_label": false,
@@ -1833,8 +1187,16 @@
    },
    {
     "section": "docs",
+    "path": "cli-reference/interface/wifi/channel.md",
+    "blocks": 13,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
     "path": "cli-reference/interface/wifi/configuration.md",
-    "blocks": 129,
+    "blocks": 131,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1842,7 +1204,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wifi/datapath.md",
-    "blocks": 9,
+    "blocks": 11,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1857,24 +1219,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/interface/wifi/frequency-scan.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/interface/wifi/interworking.md",
-    "blocks": 31,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/network/radio.md",
-    "blocks": 21,
+    "blocks": 33,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1882,7 +1228,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wifi/network.md",
-    "blocks": 98,
+    "blocks": 101,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1890,7 +1236,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wifi/provisioning.md",
-    "blocks": 12,
+    "blocks": 14,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1906,23 +1252,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wifi/radio.md",
-    "blocks": 17,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/registration-table.md",
-    "blocks": 18,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/scan.md",
-    "blocks": 10,
+    "blocks": 19,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1930,7 +1260,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wifi/security.md",
-    "blocks": 34,
+    "blocks": 36,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1938,7 +1268,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wifi/spectral-scan.md",
-    "blocks": 11,
+    "blocks": 13,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1946,7 +1276,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wifi/steering.md",
-    "blocks": 11,
+    "blocks": 13,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1954,15 +1284,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wifi.md",
-    "blocks": 139,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireguard/peers.md",
-    "blocks": 24,
+    "blocks": 142,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1970,15 +1292,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wireless/access-list.md",
-    "blocks": 14,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/align.md",
-    "blocks": 9,
+    "blocks": 16,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1994,7 +1308,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wireless/interworking-profiles.md",
-    "blocks": 29,
+    "blocks": 31,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2002,7 +1316,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wireless/nstreme-dual.md",
-    "blocks": 15,
+    "blocks": 16,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2017,24 +1331,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/interface/wireless/registration-table.md",
-    "blocks": 39,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/interface/wireless/security-profiles.md",
-    "blocks": 31,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/sniffer.md",
-    "blocks": 10,
+    "blocks": 33,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2042,31 +1340,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/wireless.md",
-    "blocks": 85,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface.md",
-    "blocks": 28,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/scanners/advertisements.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt/brokers.md",
-    "blocks": 16,
+    "blocks": 88,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2082,7 +1356,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/arp.md",
-    "blocks": 11,
+    "blocks": 14,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2090,22 +1364,6 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/cloud/back-to-home-file/settings.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/cloud/back-to-home-file.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/cloud/back-to-home-user.md",
     "blocks": 13,
     "title": false,
     "sidebar_label": false,
@@ -2113,8 +1371,16 @@
    },
    {
     "section": "docs",
+    "path": "cli-reference/ip/cloud/back-to-home-user.md",
+    "blocks": 15,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
     "path": "cli-reference/ip/cloud.md",
-    "blocks": 26,
+    "blocks": 28,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2130,15 +1396,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/dhcp-client.md",
-    "blocks": 32,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dhcp-relay.md",
-    "blocks": 11,
+    "blocks": 34,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2146,7 +1404,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/dhcp-server/lease.md",
-    "blocks": 40,
+    "blocks": 42,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2155,14 +1413,6 @@
     "section": "docs",
     "path": "cli-reference/ip/dhcp-server/matcher.md",
     "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dhcp-server/network.md",
-    "blocks": 17,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2178,7 +1428,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/dhcp-server.md",
-    "blocks": 31,
+    "blocks": 33,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2193,87 +1443,7 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/ip/dns/cache/all.md",
-    "blocks": 12,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/ip/dns/static.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/calea.md",
-    "blocks": 58,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/connection/tracking.md",
-    "blocks": 23,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/connection.md",
-    "blocks": 38,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/filter.md",
-    "blocks": 63,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/mangle.md",
-    "blocks": 74,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/nat.md",
-    "blocks": 64,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/raw.md",
-    "blocks": 52,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/active.md",
     "blocks": 21,
     "title": false,
     "sidebar_label": false,
@@ -2281,8 +1451,48 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/ip/hotspot/host.md",
-    "blocks": 22,
+    "path": "cli-reference/ip/firewall/calea.md",
+    "blocks": 59,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/ip/firewall/connection/tracking.md",
+    "blocks": 25,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/ip/firewall/filter.md",
+    "blocks": 65,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/ip/firewall/mangle.md",
+    "blocks": 75,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/ip/firewall/nat.md",
+    "blocks": 65,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/ip/firewall/raw.md",
+    "blocks": 53,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2298,63 +1508,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/hotspot/profile.md",
-    "blocks": 27,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/setup.md",
-    "blocks": 12,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/user/profile.md",
-    "blocks": 27,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/user.md",
-    "blocks": 21,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/walled-garden/ip.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/walled-garden.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/active-peers.md",
-    "blocks": 19,
+    "blocks": 29,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2362,7 +1516,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/ipsec/identity.md",
-    "blocks": 19,
+    "blocks": 21,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2370,23 +1524,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/ipsec/installed-sa.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/mode-config.md",
-    "blocks": 16,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/peer.md",
-    "blocks": 13,
+    "blocks": 22,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2394,7 +1532,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/ipsec/policy.md",
-    "blocks": 25,
+    "blocks": 27,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2402,31 +1540,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/ipsec/profile.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/statistics.md",
-    "blocks": 25,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/kid-control/device.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/kid-control.md",
-    "blocks": 20,
+    "blocks": 15,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2434,7 +1548,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/media.md",
-    "blocks": 1,
+    "blocks": 10,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2443,30 +1557,6 @@
     "section": "docs",
     "path": "cli-reference/ip/nat-pmp/interfaces.md",
     "blocks": 6,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/neighbor/discovery-settings.md",
-    "blocks": 16,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/neighbor/lldp.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/neighbor.md",
-    "blocks": 19,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2482,7 +1572,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/proxy/access.md",
-    "blocks": 11,
+    "blocks": 13,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2490,7 +1580,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/proxy/cache.md",
-    "blocks": 10,
+    "blocks": 12,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2506,7 +1596,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/proxy/direct.md",
-    "blocks": 10,
+    "blocks": 12,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2514,7 +1604,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/proxy/monitor.md",
-    "blocks": 10,
+    "blocks": 12,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2522,22 +1612,6 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/proxy.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/service/webserver.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/service.md",
     "blocks": 17,
     "title": false,
     "sidebar_label": false,
@@ -2545,16 +1619,16 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/ip/settings.md",
-    "blocks": 22,
+    "path": "cli-reference/ip/service.md",
+    "blocks": 19,
     "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs",
-    "path": "cli-reference/ip/smb/shares.md",
-    "blocks": 11,
+    "path": "cli-reference/ip/settings.md",
+    "blocks": 25,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2593,16 +1667,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/ip/ssh.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/ip/tftp.md",
-    "blocks": 10,
+    "blocks": 12,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2610,7 +1676,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ip/traffic-flow/ipfix.md",
-    "blocks": 36,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2626,7 +1692,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ipv6/address.md",
-    "blocks": 11,
+    "blocks": 12,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2634,15 +1700,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ipv6/dhcp-client.md",
-    "blocks": 31,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-relay.md",
-    "blocks": 9,
+    "blocks": 33,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2650,7 +1708,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ipv6/dhcp-server/binding.md",
-    "blocks": 26,
+    "blocks": 28,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2658,15 +1716,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ipv6/dhcp-server.md",
-    "blocks": 24,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/connection.md",
-    "blocks": 38,
+    "blocks": 26,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2674,22 +1724,6 @@
    {
     "section": "docs",
     "path": "cli-reference/ipv6/firewall/filter.md",
-    "blocks": 54,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/mangle.md",
-    "blocks": 66,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/nat.md",
     "blocks": 55,
     "title": false,
     "sidebar_label": false,
@@ -2697,8 +1731,24 @@
    },
    {
     "section": "docs",
+    "path": "cli-reference/ipv6/firewall/mangle.md",
+    "blocks": 67,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/ipv6/firewall/nat.md",
+    "blocks": 56,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
     "path": "cli-reference/ipv6/firewall/raw.md",
-    "blocks": 46,
+    "blocks": 47,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2706,7 +1756,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ipv6/nd.md",
-    "blocks": 15,
+    "blocks": 17,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2722,23 +1772,7 @@
    {
     "section": "docs",
     "path": "cli-reference/ipv6/settings.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/ldp/neighbor.md",
-    "blocks": 16,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/ldp.md",
-    "blocks": 11,
+    "blocks": 23,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2753,40 +1787,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/mpls/traffic-eng/tunnel.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow/flow.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow/group.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow/port.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/openflow.md",
-    "blocks": 11,
+    "blocks": 13,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2794,38 +1796,6 @@
    {
     "section": "docs",
     "path": "cli-reference/port/remote-access.md",
-    "blocks": 14,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/port.md",
-    "blocks": 14,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/active.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/profile.md",
-    "blocks": 36,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/secret.md",
     "blocks": 16,
     "title": false,
     "sidebar_label": false,
@@ -2833,32 +1803,16 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/queue/simple.md",
-    "blocks": 40,
+    "path": "cli-reference/port.md",
+    "blocks": 16,
     "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs",
-    "path": "cli-reference/queue/tree.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/type.md",
-    "blocks": 49,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/radius/monitor.md",
-    "blocks": 9,
+    "path": "cli-reference/ppp/profile.md",
+    "blocks": 39,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2866,7 +1820,7 @@
    {
     "section": "docs",
     "path": "cli-reference/radius.md",
-    "blocks": 17,
+    "blocks": 19,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2874,23 +1828,7 @@
    {
     "section": "docs",
     "path": "cli-reference/routing/bfd/session.md",
-    "blocks": 18,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/advertisements.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/connection.md",
-    "blocks": 50,
+    "blocks": 20,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2905,32 +1843,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/routing/bgp/instance.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session.md",
-    "blocks": 38,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/template.md",
-    "blocks": 38,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/routing/bgp/vpls.md",
-    "blocks": 11,
+    "blocks": 16,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2938,7 +1852,7 @@
    {
     "section": "docs",
     "path": "cli-reference/routing/bgp/vpn.md",
-    "blocks": 10,
+    "blocks": 14,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2962,7 +1876,7 @@
    {
     "section": "docs",
     "path": "cli-reference/routing/filter/filter-wizard.md",
-    "blocks": 49,
+    "blocks": 51,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -2985,32 +1899,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/routing/igmp-proxy/interface.md",
-    "blocks": 16,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/routing/isis/instance.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/isis/interface-template.md",
-    "blocks": 28,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/isis/interface.md",
-    "blocks": 22,
+    "blocks": 12,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3026,14 +1916,6 @@
    {
     "section": "docs",
     "path": "cli-reference/routing/ospf/instance.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/interface-template.md",
     "blocks": 16,
     "title": false,
     "sidebar_label": false,
@@ -3041,8 +1923,16 @@
    },
    {
     "section": "docs",
+    "path": "cli-reference/routing/ospf/interface-template.md",
+    "blocks": 18,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
     "path": "cli-reference/routing/ospf/interface.md",
-    "blocks": 21,
+    "blocks": 23,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3050,7 +1940,7 @@
    {
     "section": "docs",
     "path": "cli-reference/routing/ospf/lsa.md",
-    "blocks": 11,
+    "blocks": 12,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3058,7 +1948,7 @@
    {
     "section": "docs",
     "path": "cli-reference/routing/ospf/neighbor.md",
-    "blocks": 13,
+    "blocks": 15,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3074,15 +1964,7 @@
    {
     "section": "docs",
     "path": "cli-reference/routing/pimsm/instance.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/interface.md",
-    "blocks": 17,
+    "blocks": 13,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3098,7 +1980,7 @@
    {
     "section": "docs",
     "path": "cli-reference/routing/rip/instance.md",
-    "blocks": 11,
+    "blocks": 14,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3107,14 +1989,6 @@
     "section": "docs",
     "path": "cli-reference/routing/rip/interface-template.md",
     "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/route.md",
-    "blocks": 38,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3137,14 +2011,6 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/routing/rpki.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/routing/rule.md",
     "blocks": 9,
     "title": false,
@@ -3154,7 +2020,7 @@
    {
     "section": "docs",
     "path": "cli-reference/snmp/community.md",
-    "blocks": 10,
+    "blocks": 14,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3170,7 +2036,7 @@
    {
     "section": "docs",
     "path": "cli-reference/snmp.md",
-    "blocks": 12,
+    "blocks": 14,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3202,7 +2068,7 @@
    {
     "section": "docs",
     "path": "cli-reference/system/device-mode/update.md",
-    "blocks": 24,
+    "blocks": 26,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3210,31 +2076,7 @@
    {
     "section": "docs",
     "path": "cli-reference/system/device-mode.md",
-    "blocks": 24,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/health/settings.md",
-    "blocks": 14,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/health.md",
-    "blocks": 28,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/history.md",
-    "blocks": 10,
+    "blocks": 26,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3257,16 +2099,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/system/license.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/system/logging/action.md",
-    "blocks": 26,
+    "blocks": 28,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3274,47 +2108,7 @@
    {
     "section": "docs",
     "path": "cli-reference/system/ntp/client.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ntp/monitor-peers.md",
-    "blocks": 12,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ntp/server.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ptp/monitor.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ptp/port.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ptp.md",
-    "blocks": 9,
+    "blocks": 11,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3329,24 +2123,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/system/resource/hardware.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource.md",
-    "blocks": 18,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/system/routerboard/settings.md",
-    "blocks": 25,
+    "blocks": 29,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3361,24 +2139,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/system/routerboard.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/system/scheduler.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ssh-exec.md",
-    "blocks": 11,
+    "blocks": 13,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3393,16 +2155,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/system/watchdog.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/task/add.md",
-    "blocks": 9,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3410,7 +2164,7 @@
    {
     "section": "docs",
     "path": "cli-reference/tool/bandwidth-server/session.md",
-    "blocks": 17,
+    "blocks": 19,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3418,7 +2172,7 @@
    {
     "section": "docs",
     "path": "cli-reference/tool/bandwidth-test.md",
-    "blocks": 28,
+    "blocks": 30,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3426,7 +2180,7 @@
    {
     "section": "docs",
     "path": "cli-reference/tool/e-mail/send.md",
-    "blocks": 13,
+    "blocks": 15,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3434,7 +2188,7 @@
    {
     "section": "docs",
     "path": "cli-reference/tool/e-mail.md",
-    "blocks": 11,
+    "blocks": 13,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3442,15 +2196,7 @@
    {
     "section": "docs",
     "path": "cli-reference/tool/fetch.md",
-    "blocks": 36,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/flood-ping.md",
-    "blocks": 9,
+    "blocks": 38,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3489,16 +2235,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/tool/ip-scan.md",
-    "blocks": 8,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/tool/netwatch.md",
-    "blocks": 54,
+    "blocks": 56,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3506,31 +2244,7 @@
    {
     "section": "docs",
     "path": "cli-reference/tool/ping.md",
-    "blocks": 24,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/romon/discover.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/romon/ping.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sniffer/packet.md",
-    "blocks": 22,
+    "blocks": 26,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3538,7 +2252,7 @@
    {
     "section": "docs",
     "path": "cli-reference/tool/sniffer/quick.md",
-    "blocks": 44,
+    "blocks": 46,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3546,54 +2260,6 @@
    {
     "section": "docs",
     "path": "cli-reference/tool/sniffer/start.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sniffer.md",
-    "blocks": 32,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/snmp-get.md",
-    "blocks": 16,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/snmp-walk.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/speed-test.md",
-    "blocks": 14,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/torch.md",
-    "blocks": 24,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traceroute.md",
     "blocks": 22,
     "title": false,
     "sidebar_label": false,
@@ -3601,64 +2267,24 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/packet-template.md",
-    "blocks": 76,
+    "path": "cli-reference/tool/sniffer.md",
+    "blocks": 34,
     "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/quick.md",
-    "blocks": 28,
+    "path": "cli-reference/tool/speed-test.md",
+    "blocks": 16,
     "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/raw-packet-template.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/start.md",
-    "blocks": 12,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/stats/port.md",
-    "blocks": 21,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/stats/raw.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/stats/stream.md",
-    "blocks": 18,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/stream.md",
-    "blocks": 10,
+    "path": "cli-reference/tool/traceroute.md",
+    "blocks": 24,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3666,15 +2292,7 @@
    {
     "section": "docs",
     "path": "cli-reference/tr069-client.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user/active.md",
-    "blocks": 8,
+    "blocks": 17,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3689,64 +2307,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/user-manager/advanced.md",
-    "blocks": 8,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/attribute.md",
-    "blocks": 8,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/limitation.md",
-    "blocks": 18,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/payment.md",
-    "blocks": 8,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/user-manager/profile.md",
     "blocks": 8,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/router/monitor.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/session.md",
-    "blocks": 17,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/user/add-batch-users.md",
-    "blocks": 12,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3761,32 +2323,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/user-manager/user.md",
-    "blocks": 8,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/user.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier/controller/member.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier/controller.md",
-    "blocks": 15,
+    "blocks": 11,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -3794,26 +2332,10 @@
    {
     "section": "docs",
     "path": "cli-reference/zerotier/interface.md",
-    "blocks": 18,
+    "blocks": 20,
     "title": false,
     "sidebar_label": false,
     "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/console.md",
-    "blocks": 81,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
    },
    {
     "section": "docs-7.25",
@@ -3873,14 +2395,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/interface/bridge.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/interface/detect-internet/state.md",
     "blocks": 6,
     "title": false,
@@ -3939,14 +2453,6 @@
     "section": "docs-7.25",
     "path": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
     "blocks": 18,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
-    "blocks": 14,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -4058,7 +2564,7 @@
    {
     "section": "docs-7.25",
     "path": "cli-reference/interface/ipip.md",
-    "blocks": 2,
+    "blocks": 17,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -4258,7 +2764,7 @@
    {
     "section": "docs-7.25",
     "path": "cli-reference/ip/media.md",
-    "blocks": 1,
+    "blocks": 10,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -4354,7 +2860,7 @@
    {
     "section": "docs-7.25",
     "path": "cli-reference/ip/socks/access.md",
-    "blocks": 1,
+    "blocks": 8,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -4971,27 +3477,27 @@
   "pageListTruncated": false
  },
  "tm": {
-  "baseline_entries": 57011,
-  "shard_files": 1872,
-  "shard_entries": 63065,
-  "merged_entries": 61674
+  "baseline_entries": 61674,
+  "shard_files": 1886,
+  "shard_entries": 69105,
+  "merged_entries": 67381
  },
  "counts": {
-  "translated": 6700,
-  "llm_translated": 3923,
-  "tm_reused": 2777,
-  "titles": 2,
-  "labels": 2,
+  "translated": 10557,
+  "llm_translated": 3716,
+  "tm_reused": 6841,
+  "titles": 1,
+  "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261222T014319Z-14f203",
+  "run_id": "20261222T021707Z-066212",
   "locale": "zh-Hans",
-  "started_at": "2026-12-22T01:43:19.051Z",
-  "finished_at": "2026-12-22T02:12:19.052Z",
+  "started_at": "2026-12-22T02:17:07.654Z",
+  "finished_at": "2026-12-22T02:46:07.654Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 2244,
-  "tm_merged_entries": 57011
+  "translated": 6700,
+  "tm_merged_entries": 61674
  }
 }

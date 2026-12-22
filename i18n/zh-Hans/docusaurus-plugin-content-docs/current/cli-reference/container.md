@@ -3,18 +3,15 @@ sidebar_key: "cli-reference/container"
 title: "container"
 source: https://manual.mikrotik.com/docs/cli-reference/container
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## container
+## container 
 **软件包：** container
-**类型：** 目录
+**类型：** Directory
 
-Container 用于在路由器上运行 Linux 容器镜像（OCI）。必须安装 `container` 软件包，并在 device-mode 中启用 Container 功能。请参阅 [Container](../containers.md)。
+Containers run Linux container images (OCI) on the router. The `container` package must be installed and the container feature enabled in device-mode. See [Container](/docs/containers).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="S" typ="stopped">The container is stopped.</ArgTableRow>
@@ -37,7 +34,7 @@ Container 用于在路由器上运行 Linux 容器镜像（OCI）。必须安装
 <ArgTableRow arg="name" typ="string">Name of the container.</ArgTableRow>
 <ArgTableRow arg="privileged" typ="bool"></ArgTableRow>
 <ArgTableRow arg="interface" typ="multi { interface: iface_enum
- }" mandatory="1">veth interface of the container (see [veth](./interface/veth.md)).</ArgTableRow>
+ }" mandatory="1">veth interface of the container (see [veth](/docs/cli-reference/interface/veth)).</ArgTableRow>
 <ArgTableRow arg="env" typ="object { key-and-value-element: super { !
 , key-and-value: composite { key: string
 , value: string
@@ -98,7 +95,7 @@ When the router restarts the container:
  }">CPU cores the container may run on.</ArgTableRow>
 <ArgTableRow arg="memory-high" typ="num">Soft memory limit in bytes: above it, the container's processes are throttled and put under memory reclaim pressure. If both this and the global value are set, the lower one applies. Default: `unlimited`.</ArgTableRow>
 <ArgTableRow arg="memory-max" typ="num">Hard memory limit in bytes. A container that exceeds it is killed; `/container/print` then shows the comment `killed due to out of memory`. Values below 1 MB are refused. If both this and the global value in `/container/config` are set, the lower one applies. Default: `unlimited`.</ArgTableRow>
-<ArgTableRow arg="swap-max" typ="num">Maximum swap space in bytes for the container. Requires swap on the router (see [Swap space](../hardware/disks.md)). Default: `unlimited`.</ArgTableRow>
+<ArgTableRow arg="swap-max" typ="num">Maximum swap space in bytes for the container. Requires swap on the router (see [Swap space](/docs/hardware/disks)). Default: `unlimited`.</ArgTableRow>
 <ArgTableRow arg="devices" typ="object { dst-size-mode: composite { device: enum
 , container-dev-name: string
  }

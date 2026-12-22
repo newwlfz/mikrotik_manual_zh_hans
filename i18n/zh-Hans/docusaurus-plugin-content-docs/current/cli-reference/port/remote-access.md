@@ -8,10 +8,10 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## port/remote-access
-**类型：** 目录
+## port/remote-access 
+**类型：** Directory
 
-通过网络远程访问串行设备：RouterOS 将 `/port` 列表中的某个端口与网络中的对端连接。该端口必须空闲；请先从串行控制台释放 `serial0`。请参阅[端口](../../hardware/ports.md#access-a-serial-device-remotely)。
+Remote access to a serial device over the network: RouterOS connects a port from the `/port` list with a peer in the network. The port must be free; release `serial0` from the serial console first. See [Ports](/docs/hardware/ports#access-a-serial-device-remotely).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The entry is disabled.</ArgTableRow>

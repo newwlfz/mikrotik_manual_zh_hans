@@ -7,26 +7,26 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## interface/ethernet
-**类型：** 目录
+## interface/ethernet 
+**类型：** Directory
 
-以太网接口：链路模式、流量控制、SFP 设置、PoE 输出、ARP 和 Loop Protect。指南：[以太网](./ethernet.md)。
+Ethernet interfaces: link modes, flow control, SFP settings, PoE out, ARP and loop protect. Guide: [Ethernet](/docs/cli-reference/interface/ethernet).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The interface is disabled.</ArgTableRow>
 <ArgTableRow arg="R" typ="running">The interface is running. Some interfaces have no running check and are always reported as running.</ArgTableRow>
-<ArgTableRow arg="S" typ="slave">The interface is a slave of another interface, for example a port of a [bridge](../../bridging-and-switching.md) or [bonding](./bonding.md) interface.</ArgTableRow>
+<ArgTableRow arg="S" typ="slave">The interface is a slave of another interface, for example a port of a [bridge](/docs/bridging-and-switching) or [bonding](/docs/cli-reference/interface/bonding) interface.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Name of the interface.</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">Layer 3 maximum transmission unit. A value above `l2mtu` is lowered to `l2mtu`, so raise `l2mtu` first. Default: `1500`.</ArgTableRow>
-<ArgTableRow arg="l2mtu" typ="num">Layer 2 maximum transmission unit: the largest frame without the MAC header, up to `max-l2mtu` in `/interface`. Changing it can reload all interfaces of the device (link down and up), see [RouterOS 中的 MTU](../../hardware/mtu-in-routeros.md).</ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr">MAC address of the interface. [`reset-mac-address`](./ethernet/reset-mac-address.md) sets it back to `orig-mac-address`.</ArgTableRow>
+<ArgTableRow arg="l2mtu" typ="num">Layer 2 maximum transmission unit: the largest frame without the MAC header, up to `max-l2mtu` in `/interface`. Changing it can reload all interfaces of the device (link down and up), see [MTU in RouterOS](/docs/hardware/mtu-in-routeros).</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">MAC address of the interface. [`reset-mac-address`](/docs/cli-reference/interface/ethernet/reset-mac-address) sets it back to `orig-mac-address`.</ArgTableRow>
 <ArgTableRow arg="orig-mac-address" typ="macAddr">Original MAC address of the interface, set by the manufacturer.</ArgTableRow>
 <ArgTableRow arg="disable-running-check" typ="bool" syscap="uefi">Whether to skip link detection. With `no`, the router detects whether the interface is connected to a device in the network. Only on CHR and x86. Default: `yes`, because older network cards do not support the detection.</ArgTableRow>
-<ArgTableRow arg="auto-negotiation" typ="bool">Whether the interface agrees on a link mode with the other end from the modes in `advertise`. When disabled (forced mode), the interface uses only the link mode in `speed` and the FEC mode in `fec-mode`: set the same on both ends. How the two ends agree depends on the interface and the cable or module, see [Auto-negotiation and forced link mode](./ethernet.md#auto-negotiation-and-forced-link-mode). Do not disable auto-negotiation on one end only, otherwise the Ethernet interfaces may not work properly. For example, with a forced `100M-baseT-full` on one end, the negotiating end runs in half duplex. Gigabit and NBASE-T twisted-pair links are not supported with auto-negotiation disabled. Default: `yes`.</ArgTableRow>
-<ArgTableRow arg="advertise" typ="multi { array-id }">The link modes that the interface offers with auto-negotiation, see [Advertise](./ethernet.md#advertise). More than one link mode is allowed. Advertising link modes faster than the interface supports can result in undefined behavior.</ArgTableRow>
+<ArgTableRow arg="auto-negotiation" typ="bool">Whether the interface agrees on a link mode with the other end from the modes in `advertise`. When disabled (forced mode), the interface uses only the link mode in `speed` and the FEC mode in `fec-mode`: set the same on both ends. How the two ends agree depends on the interface and the cable or module, see [Auto-negotiation and forced link mode](/docs/cli-reference/interface/ethernet#auto-negotiation-and-forced-link-mode). Do not disable auto-negotiation on one end only, otherwise the Ethernet interfaces may not work properly. For example, with a forced `100M-baseT-full` on one end, the negotiating end runs in half duplex. Gigabit and NBASE-T twisted-pair links are not supported with auto-negotiation disabled. Default: `yes`.</ArgTableRow>
+<ArgTableRow arg="advertise" typ="multi { array-id }">The link modes that the interface offers with auto-negotiation, see [Advertise](/docs/cli-reference/interface/ethernet#advertise). More than one link mode is allowed. Advertising link modes faster than the interface supports can result in undefined behavior.</ArgTableRow>
 <ArgTableRow arg="tx-flow-control" typ="enum (off | on | auto) { off:0, on:1, auto:2 }">
 Whether the port sends pause frames to the other end to stop its transmission for a while. Pause frames are sent only when an output interface of the router is congested and packets cannot be transmitted.
 - `off` (default) - The port does not send pause frames.
@@ -41,22 +41,22 @@ Whether the port processes received pause frames and suspends its transmission w
 </ArgTableRow>
 <ArgTableRow arg="cable-settings" typ="enum (short | standard | default) { short:0, standard:1, default:2 }">Cable length setting. Only for NS DP83815/6 network cards. Default: `default`.</ArgTableRow>
 <ArgTableRow arg="mdix-enable" typ="bool">Whether the automatic MDI/MDI-X crossover cable correction is enabled on the port. It can be changed only on some hardware, for example ether1 on RB500; on other hardware it is fixed to `yes`. Default: `yes`.</ArgTableRow>
-<ArgTableRow arg="speed" typ="enum (10M-baseT-half | 10M-baseT-full | 100M-baseT-half | 100M-baseT-full | 1G-baseT-half | 1G-baseT-full | 10G-baseT | 2.5G-baseT | 2.5G-baseX | 5G-baseT | 40G-baseCR4 | 40G-baseSR4-LR4 | 25G-baseCR | 25G-baseSR-LR | 50G-baseCR2 | 100G-baseSR4-LR4 | 100G-baseCR4 | 50G-baseSR2-LR2 | 1G-baseX | 10G-baseCR | 10G-baseSR-LR | 50G-baseSR-LR | 50G-baseCR | 100G-baseSR2-LR2 | 100G-baseCR2 | 200G-baseSR4-LR4 | 200G-baseCR4 | 400G-baseSR8-LR8 | 400G-baseCR8 | 100M-baseFX-half | 100M-baseFX-full)">The link mode that the interface uses when `auto-negotiation=no`. Only one link mode is allowed. A link mode faster than the interface supports can result in undefined behavior. The link modes are listed in [Advertise](./ethernet.md#advertise).</ArgTableRow>
+<ArgTableRow arg="speed" typ="enum (10M-baseT-half | 10M-baseT-full | 100M-baseT-half | 100M-baseT-full | 1G-baseT-half | 1G-baseT-full | 10G-baseT | 2.5G-baseT | 2.5G-baseX | 5G-baseT | 40G-baseCR4 | 40G-baseSR4-LR4 | 25G-baseCR | 25G-baseSR-LR | 50G-baseCR2 | 100G-baseSR4-LR4 | 100G-baseCR4 | 50G-baseSR2-LR2 | 1G-baseX | 10G-baseCR | 10G-baseSR-LR | 50G-baseSR-LR | 50G-baseCR | 100G-baseSR2-LR2 | 100G-baseCR2 | 200G-baseSR4-LR4 | 200G-baseCR4 | 400G-baseSR8-LR8 | 400G-baseCR8 | 100M-baseFX-half | 100M-baseFX-full)">The link mode that the interface uses when `auto-negotiation=no`. Only one link mode is allowed. A link mode faster than the interface supports can result in undefined behavior. The link modes are listed in [Advertise](/docs/cli-reference/interface/ethernet#advertise).</ArgTableRow>
 <ArgTableRow arg="poe-out" typ="enum (off | auto-on | forced-on | forced-on-a | forced-on-bt) { off:0, auto-on:1, forced-on:2, forced-on-a:3, forced-on-bt:4 }" syscap="poe">
-PoE out state of the port, see [PoE-Out](../../hardware/poe-out.md). Short-circuit and overload protection is always on, whatever the state.
+PoE out state of the port, see [PoE-Out](/docs/hardware/poe-out). Short-circuit and overload protection is always on, whatever the state.
 - `auto-on` (default) - The port checks the resistance of the connected device first and powers it only when the resistance is in the range from 3 kΩ to 26.5 kΩ.
 - `forced-on` - Resistance detection is disabled, and power is always provided on pair B (alt).
 - `forced-on-a` - The same as `forced-on`, but power is provided on pair A (main). Only on PSEs that support 802.3bt PoE out.
 - `forced-on-bt` - The same as `forced-on`, but power is provided on all 4 pairs. Only on PSEs that support 802.3bt PoE out, and only from the CLI: WinBox and WebFig cannot select it.
 - `off` - All detection and power are turned off for this port.
 </ArgTableRow>
-<ArgTableRow arg="poe-voltage" typ="enum (auto | low | high) { auto:0, low:1, high:2 }" syscap="poe">Selects one of the two PoE out voltages. It takes effect only on PSEs with switchable voltage modes, see [PoE-Out](../../hardware/poe-out.md). Default: `auto`.</ArgTableRow>
+<ArgTableRow arg="poe-voltage" typ="enum (auto | low | high) { auto:0, low:1, high:2 }" syscap="poe">Selects one of the two PoE out voltages. It takes effect only on PSEs with switchable voltage modes, see [PoE-Out](/docs/hardware/poe-out). Default: `auto`.</ArgTableRow>
 <ArgTableRow arg="poe-priority" typ="num" syscap="poe">Importance of the PoE out port when the total PoE out limit is reached: the port with the lowest priority is powered off first. `0` is the highest priority, `99` the lowest. Of two or more ports with the same priority, the port with the smallest port number has the higher priority. Every 6 seconds the router checks whether a port that was turned off because of its priority can be powered again. Default: `10`.</ArgTableRow>
 <ArgTableRow arg="power-cycle-ping-enabled" typ="bool" syscap="poe">Whether to power-cycle the PoE out port when the host at `power-cycle-ping-address` does not respond to ICMP or MAC-Telnet packets. Default: `no`.</ArgTableRow>
 <ArgTableRow arg="power-cycle-ping-address" typ="alt { ip: ipAddr
 , ipv6: ip6Addr
 , mac: macAddr
- }" syscap="poe">Address of the powered device to monitor: IPv4, IPv6 or MAC. For an IP address, the router needs an active route to the device. For a MAC address, the router sends MAC-Telnet ping requests only from this interface. With bridge VLAN filtering or VLAN switching, use an IP address. See [PoE-Out](../../hardware/poe-out.md).</ArgTableRow>
+ }" syscap="poe">Address of the powered device to monitor: IPv4, IPv6 or MAC. For an IP address, the router needs an active route to the device. For a MAC address, the router sends MAC-Telnet ping requests only from this interface. With bridge VLAN filtering or VLAN switching, use an IP address. See [PoE-Out](/docs/hardware/poe-out).</ArgTableRow>
 <ArgTableRow arg="power-cycle-ping-timeout" typ="time" syscap="poe">When the monitored host does not respond for longer than this time, the PoE out port is switched off for 5 seconds. Range: 0..1h. Default: `5s`.</ArgTableRow>
 <ArgTableRow arg="power-cycle-interval" typ="alt { symbolic-names: enum (none) { none:0 }
 , time-interval: time
@@ -70,7 +70,7 @@ Which port of a combo interface is used.
 - `sfp` - The interface works only through the SFP/SFP+ cage.
 </ArgTableRow>
 <ArgTableRow arg="fec-mode" typ="enum (off | auto | fec74 | fec91) { off:0, auto:1, fec74:2, fec91:3 }">
-Forward error correction (FEC) mode. Use the same mode on both ends, see [FEC](./ethernet.md#fec). A FEC mismatch can result in a link that does not work or even in false link-ups. FEC is recommended, particularly on links between CRS3xx and CRS5xx series switches, because some optical modules rely on the FEC function of the MAC.
+Forward error correction (FEC) mode. Use the same mode on both ends, see [FEC](/docs/cli-reference/interface/ethernet#fec). A FEC mismatch can result in a link that does not work or even in false link-ups. FEC is recommended, particularly on links between CRS3xx and CRS5xx series switches, because some optical modules rely on the FEC function of the MAC.
 - `auto` (default) - The two ends negotiate the FEC mode on DAC links at 25 Gbit/s and faster on CRS8xx switches. Elsewhere, the same as `off`.
 - `fec74` - IEEE 802.3 clause 74 FEC (FC-FEC), for 25, 40 and 50 Gbit/s link modes.
 - `fec91` - IEEE 802.3 clause 91 FEC (RS-FEC), for 25, 50, 100, 200 and 400 Gbit/s link modes.
@@ -94,13 +94,13 @@ Address Resolution Protocol mode.
 - `disabled` - The interface does not use ARP.
 - `local-proxy-arp` - The router performs proxy ARP on the interface and sends replies to the same interface.
 - `proxy-arp` - The router performs proxy ARP on the interface and sends replies to other interfaces.
-- `reply-only` - The interface replies only to requests from IP and MAC address pairs that are static entries in the [ARP table](../ip/arp.md). No dynamic entries are stored, so a static entry must exist for the communication to work.
+- `reply-only` - The interface replies only to requests from IP and MAC address pairs that are static entries in the [ARP table](/docs/cli-reference/ip/arp). No dynamic entries are stored, so a static entry must exist for the communication to work.
 </ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }">How long an ARP record is kept in the ARP table after no packets are received from its IP address. `auto` uses `arp-timeout` of `/ip/settings`, which is 30s by default. Default: `auto`.</ArgTableRow>
 <ArgTableRow arg="arp-accept" typ="bool">Whether to accept gratuitous ARP (GARP) frames from devices that are not in the ARP table yet. With `no`, they create no new ARP entries; with `yes`, they do. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables or disables [loop protect](../../bridging-and-switching/user-guides/loop-protect.md) on the interface. `default` works as `off`. Default: `default`.</ArgTableRow>
+<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables or disables [loop protect](/docs/bridging-and-switching/user-guides/loop-protect) on the interface. `default` works as `off`. Default: `default`.</ArgTableRow>
 <ArgTableRow arg="loop-protect-send-interval" typ="time">How often loop protect packets are sent on the interface. Default: `5s`.</ArgTableRow>
 <ArgTableRow arg="loop-protect-disable-time" typ="time">How long the interface is disabled when a loop is detected. `0` disables it forever. Default: `5m`.</ArgTableRow>
 </ArgTable>

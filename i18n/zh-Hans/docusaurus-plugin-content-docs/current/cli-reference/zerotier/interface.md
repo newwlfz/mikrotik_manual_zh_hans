@@ -8,11 +8,11 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## zerotier/interface
+## zerotier/interface 
 **软件包：** zerotier
-**类型：** 目录
+**类型：** Directory
 
-ZeroTier 接口：路由器加入的每个 ZeroTier 网络对应一个接口。示例请参阅 [ZeroTier](../../virtual-private-networks.md)。
+ZeroTier interfaces: one interface for each ZeroTier network the router joins. See [ZeroTier](/docs/virtual-private-networks) for an example.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">Whether the interface was created dynamically.</ArgTableRow>

@@ -3,15 +3,12 @@ sidebar_key: "cli-reference/interface/bridge/filter"
 title: "filter"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/filter
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/bridge/filter 
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="all" typ="switch">Shows all rule entries.</ArgTableRow>
@@ -53,7 +50,7 @@ Default: accept.
  }">Set of interfaces defined in interface list. Works the same as `in-interface`.</ArgTableRow>
 <ArgTableRow arg="out-interface-list" typ="super { !
 , interface-list: enum
- }">Set of interfaces defined in [interface list](../list.md). Works the same as `out-interface`.</ArgTableRow>
+ }">Set of interfaces defined in [interface list](/docs/cli-reference/interface/list). Works the same as `out-interface`.</ArgTableRow>
 <ArgTableRow arg="in-bridge-list" typ="super { !
 , interface-list: enum
  }">Set of bridge interfaces defined in interface list. Works the same as `in-bridge`.</ArgTableRow>
@@ -312,7 +309,7 @@ The BPDU (Bridge Protocol Data Unit) flags. Bridges exchange configuration messa
  }">Forward delay timer.</ArgTableRow>
 <ArgTableRow arg="ingress-priority" typ="super { !
 , priority: num [0 .. 63]
- }">Matches the priority of an ingress packet. Priority may be derived from VLAN, WMM, DSCP or MPLS EXP bit. [read more](../../../bridging-and-switching/user-guides/wmm-and-vlan-priority.md)</ArgTableRow>
+ }">Matches the priority of an ingress packet. Priority may be derived from VLAN, WMM, DSCP or MPLS EXP bit. [read more](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)</ArgTableRow>
 <ArgTableRow arg="tls-host" typ="super { !
 , tls-host: string
  }">Allows matching https traffic based on TLS SNI hostname. Accepts [GLOB syntax](https://en.wikipedia.org/wiki/Glob_(programming)) for wildcard matching. Note that the matcher will not be able to match the hostname if the TLS handshake frame is fragmented into multiple TCP segments (packets).</ArgTableRow>

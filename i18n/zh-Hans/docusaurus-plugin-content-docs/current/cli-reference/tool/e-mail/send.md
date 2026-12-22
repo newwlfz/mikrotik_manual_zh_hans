@@ -4,17 +4,14 @@ sidebar_position: 1
 title: "send"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/e-mail/send
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## tool/e-mail/send 
-**类型：** 命令
+**类型：** Command
 
-通过 [`/tool/e-mail`](/docs/cli-reference/tool/e-mail/docs/cli-reference/tool/e-mail) 中的 SMTP 服务器发送一封电子邮件消息。命令参数会覆盖此邮件的服务器设置。结果显示在 `/tool/e-mail` 的 `last-status` 中。参阅 [电子邮件](../../../system-information-and-utilities.md)。
+Sends one email message through the SMTP server in [`/tool/e-mail`](/docs/cli-reference/tool/e-mail/docs/cli-reference/tool/e-mail). Parameters given to the command override the server settings for this message. The result shows in `last-status` of `/tool/e-mail`. See [Email](/docs/system-information-and-utilities).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="server" typ="alt { ipv6: ip6Addr

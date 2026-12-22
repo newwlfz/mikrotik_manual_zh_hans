@@ -3,9 +3,10 @@ sidebar_key: "cli-reference/interface/pptp-server"
 title: "pptp-server"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pptp-server
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:51:25.099Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -16,20 +17,20 @@ translation_model: "deepseek-v4.1-flash"
 每个已连接或已配置的客户端都对应一个 [PPTP](../../virtual-private-networks/pptp.md) 服务器接口。动态条目（`D`）为已连接的用户创建；静态条目则保留名称，供防火墙规则使用。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic">Whether the server interface was created dynamically for a connected user.</ArgTableRow>
-<ArgTableRow arg="R" typ="running">Whether the interface is running, which means the client is connected.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">服务器接口是否为已连接用户动态创建。</ArgTableRow>
+<ArgTableRow arg="R" typ="running">接口是否正在运行，即客户端是否已连接。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Interface name. Static entries use this name; dynamic entries are named `<pptp-<username>>`.</ArgTableRow>
-<ArgTableRow arg="user" typ="string" mandatory="1">User name used for authentication. The user must exist in `/ppp/secret` or RADIUS; the entry only names the interface.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">接口名称。静态条目使用此名称；动态条目的名称为 `<pptp-<username>>`。</ArgTableRow>
+<ArgTableRow arg="user" typ="string" mandatory="1">用于身份验证的用户名。该用户必须存在于 `/ppp/secret` 或 RADIUS 中；该条目仅用于命名接口。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="mtu" typ="num">Negotiated MTU of the connection.</ArgTableRow>
-<ArgTableRow arg="mru" typ="num">Negotiated MRU of the connection.</ArgTableRow>
-<ArgTableRow arg="client-address" typ="string">IPv4 address of the connected client.</ArgTableRow>
-<ArgTableRow arg="uptime" typ="time">Connection uptime.</ArgTableRow>
-<ArgTableRow arg="encoding" typ="string">Encryption encoding used. Empty when the PPP profile does not encrypt.</ArgTableRow>
+<ArgTableRow arg="mtu" typ="num">连接的协商 MTU。</ArgTableRow>
+<ArgTableRow arg="mru" typ="num">连接的协商 MRU。</ArgTableRow>
+<ArgTableRow arg="client-address" typ="string">已连接客户端的 IPv4 地址。</ArgTableRow>
+<ArgTableRow arg="uptime" typ="time">连接持续时间。</ArgTableRow>
+<ArgTableRow arg="encoding" typ="string">使用的加密编码。PPP 配置文件不加密时为空。</ArgTableRow>
 </ArgTable>

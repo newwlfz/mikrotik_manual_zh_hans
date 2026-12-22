@@ -4,9 +4,10 @@ sidebar_position: 1
 title: "discover"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/romon/discover
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:51:25.099Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -21,14 +22,14 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="address" typ="macAddr">RoMON ID (MAC address) of the discovered router</ArgTableRow>
-<ArgTableRow arg="cost" typ="num">Accumulated cost of the RoMON path to the router (sum of the port costs configured with `/tool/romon/port`)</ArgTableRow>
-<ArgTableRow arg="hops" typ="num">Number of RoMON hops between this router and the discovered router</ArgTableRow>
+<ArgTableRow arg="address" typ="macAddr">发现的 RoMON ID（MAC 地址）</ArgTableRow>
+<ArgTableRow arg="cost" typ="num">到该路由器的 RoMON 路径累计开销（通过 `/tool/romon/port` 配置的端口开销之和）</ArgTableRow>
+<ArgTableRow arg="hops" typ="num">本路由器与发现的路由器之间的 RoMON 跳数</ArgTableRow>
 <ArgTableRow arg="path" typ="multi { array-id, path-hop: macAddr
- }">Path of RoMON IDs (MAC addresses) through which the discovery reply passed</ArgTableRow>
-<ArgTableRow arg="l2mtu" typ="num">The smallest L2 MTU on the RoMON path</ArgTableRow>
-<ArgTableRow arg="identity" typ="string">The RouterOS system identity of the discovered router</ArgTableRow>
-<ArgTableRow arg="version" typ="string">The RouterOS version of the discovered router</ArgTableRow>
-<ArgTableRow arg="board" typ="string">The board name of the discovered router</ArgTableRow>
-<ArgTableRow arg="uptime" typ="time">The uptime of the discovered router</ArgTableRow>
+ }">发现应答经过的 RoMON ID（MAC 地址）路径</ArgTableRow>
+<ArgTableRow arg="l2mtu" typ="num">RoMON 路径上的最小 L2 MTU</ArgTableRow>
+<ArgTableRow arg="identity" typ="string">发现的路由器的 RouterOS 系统标识</ArgTableRow>
+<ArgTableRow arg="version" typ="string">发现的路由器的 RouterOS 版本</ArgTableRow>
+<ArgTableRow arg="board" typ="string">发现的路由器的板卡名称</ArgTableRow>
+<ArgTableRow arg="uptime" typ="time">已发现路由器的运行时间</ArgTableRow>
 </ArgTable>

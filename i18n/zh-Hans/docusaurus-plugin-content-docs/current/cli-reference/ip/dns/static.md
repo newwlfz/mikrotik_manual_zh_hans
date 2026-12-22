@@ -9,9 +9,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 -----------
 
 ## ip/dns/static 
-**类型：** 目录
+**类型：** Directory
 
-静态 DNS 条目。路由器自行应答针对这些名称的查询，无需询问上游服务器，并且这些条目也应用于上游 CNAME 应答的目标。对于带有静态条目的名称，其他记录类型的查询会发往上游服务器，路由器再转发其应答；当上游服务器没有该记录时，路由器返回 NOERROR 且不含任何记录。每个名称和记录类型使用一个条目。同名同类型的条目会被接受，其地址会一并返回，但为保证配置可预期，建议只保留一个。重叠的条目（例如 `match-subdomain=yes` 的条目与其下级名称的条目）没有先后顺序：列表顺序并不决定由哪个条目应答。由 DHCP 或邻居发现创建的动态条目，对每个名称和类型只创建一个条目，并跳过后续的重复项。请参阅 DHCP Server 和邻居发现的相关文档。示例请参阅 [DNS](../../../network-management.md)。
+Static DNS entries. The router answers queries for these names itself, without asking an upstream server, and applies them also to the targets of CNAME answers from upstream. For a name with a static entry, queries for other record types go to the upstream server, and the router passes the answer on; when the upstream server has no such record, the router answers NOERROR with no records. Use one entry for each name and record type. Entries with the same name and type are accepted and their addresses are returned together, but keep one for predictable configuration. Overlapping entries, for example a `match-subdomain=yes` entry and an entry for a name below it, are not ordered: the list order does not decide which one answers. Dynamic entries created by DHCP or neighbor discovery create only one entry for each name and type and skip later duplicates. See the DHCP server and neighbor discovery documentation. For examples, see [DNS](/docs/network-management).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">The entry was added by another service, not by a user.</ArgTableRow>
@@ -37,7 +37,7 @@ Type of the entry.
 , ip: ipAddr
 , ipv6: ip6Addr
 , host: string
- }">Where the router forwards queries of a `FWD` entry: an IPv4 or IPv6 address or a DNS name of a server, or the name of a forwarder in [`/ip/dns/forwarders`](./forwarders.md). Without `forward-to`, the query goes to the normal servers (`servers`, `dynamic-servers` or the DoH server), and the name is exempt from adlists. When the server does not answer within `query-total-timeout`, the client gets a SERVFAIL answer.</ArgTableRow>
+ }">Where the router forwards queries of a `FWD` entry: an IPv4 or IPv6 address or a DNS name of a server, or the name of a forwarder in [`/ip/dns/forwarders`](/docs/cli-reference/ip/dns/forwarders). Without `forward-to`, the query goes to the normal servers (`servers`, `dynamic-servers` or the DoH server), and the name is exempt from adlists. When the server does not answer within `query-total-timeout`, the client gets a SERVFAIL answer.</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { ip: ipAddr
 , ipv6: ip6Addr
  }">IPv4 address of an `A` entry or IPv6 address of an `AAAA` entry. For entries with `name`, the router also answers reverse (PTR) queries for the address.</ArgTableRow>

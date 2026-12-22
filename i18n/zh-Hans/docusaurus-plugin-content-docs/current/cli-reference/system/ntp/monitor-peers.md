@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,16 +18,16 @@ translation_model: "deepseek-v4.1-flash"
 持续显示客户端视角下的时间源，并在原地更新。启用 `use-local-clock` 时，也会包含本地参考时钟（127.127.1.0）。详见 [NTP](../../../system-information-and-utilities.md) 指南。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="type" typ="string">Association type, for example `ucast-client` for a unicast server.</ArgTableRow>
-<ArgTableRow arg="address" typ="address (flags=46)">Peer address from the server list, or 127.127.1.0 for the local reference clock.</ArgTableRow>
-<ArgTableRow arg="refid" typ="string">Reference ID: the time source of the peer (typically the address of the peer's own upstream source). Empty while the peer is unsynchronized.</ArgTableRow>
-<ArgTableRow arg="stratum" typ="num">Stratum announced by the peer. 16 means unsynchronized.</ArgTableRow>
-<ArgTableRow arg="hpoll" typ="num">Current poll interval to this peer, as the power of 2 in seconds (6 = 64 s).</ArgTableRow>
-<ArgTableRow arg="ppoll" typ="num">Poll interval the peer asks for, as the power of 2 in seconds.</ArgTableRow>
-<ArgTableRow arg="root-delay" typ="num">Total round-trip delay from the peer to the root (stratum 1) time source.</ArgTableRow>
-<ArgTableRow arg="root-disp" typ="num">Maximum error of the peer relative to the root time source.</ArgTableRow>
-<ArgTableRow arg="offset" typ="num">Estimated clock offset of the peer relative to the local clock.</ArgTableRow>
-<ArgTableRow arg="delay" typ="num">Round-trip delay to the peer.</ArgTableRow>
-<ArgTableRow arg="disp" typ="num">Dispersion of the peer: the accumulated measurement error of its time.</ArgTableRow>
-<ArgTableRow arg="jitter" typ="num">Variation of the offset between consecutive samples.</ArgTableRow>
+<ArgTableRow arg="type" typ="string">关联类型，例如 `ucast-client` 表示单播服务器。</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46)">来自服务器列表的对等体地址，或 127.127.1.0 表示本地参考时钟。</ArgTableRow>
+<ArgTableRow arg="refid" typ="string">参考 ID：对等体的时间源（通常是该对等体自身的上游源地址）。在对等体未同步时为空。</ArgTableRow>
+<ArgTableRow arg="stratum" typ="num">对等体公布的层级。16 表示未同步。</ArgTableRow>
+<ArgTableRow arg="hpoll" typ="num">到该对端的当前轮询间隔，以 2 的幂表示，单位为秒（6 = 64 秒）。</ArgTableRow>
+<ArgTableRow arg="ppoll" typ="num">对端请求的轮询间隔，以 2 的幂表示，单位为秒。</ArgTableRow>
+<ArgTableRow arg="root-delay" typ="num">从对端到根（stratum 1）时间源的总往返延迟。</ArgTableRow>
+<ArgTableRow arg="root-disp" typ="num">对端相对于根时间源的最大误差。</ArgTableRow>
+<ArgTableRow arg="offset" typ="num">对端相对于本地时钟的估计时钟偏移。</ArgTableRow>
+<ArgTableRow arg="delay" typ="num">到对端的往返延迟。</ArgTableRow>
+<ArgTableRow arg="disp" typ="num">对端的离散度：其时间累积的测量误差。</ArgTableRow>
+<ArgTableRow arg="jitter" typ="num">连续样本之间偏移的变化。</ArgTableRow>
 </ArgTable>

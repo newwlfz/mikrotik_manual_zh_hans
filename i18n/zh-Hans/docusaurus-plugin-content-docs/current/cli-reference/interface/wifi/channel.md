@@ -4,17 +4,14 @@ sidebar_position: 5
 title: "channel"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/channel
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/wifi/channel 
-**类型：** 目录
+**类型：** Directory
 
-信道配置文件：接口所使用的频段、信道宽度和频率。可通过在接口或配置文件中设置 `channel=` 来分配配置文件，也可内联设置其参数，如 `channel.<parameter>`。请参阅 [WiFi](../wireless.md)。
+Channel profiles: the band, channel width and frequencies an interface uses. Assign a profile with `channel=` on an interface or a configuration profile, or set its parameters inline as `channel.<parameter>`. See [WiFi](/docs/cli-reference/interface/wireless).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

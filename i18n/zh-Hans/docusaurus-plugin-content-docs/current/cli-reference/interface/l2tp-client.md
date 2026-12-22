@@ -6,6 +6,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -14,36 +15,33 @@ translation_model: "deepseek-v4.1-flash"
 **类型：** 目录
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>
-<ArgTableRow arg="R" typ="running">Whether the interface is running.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
+<ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Descriptive name of the interface.</ArgTableRow>
-<ArgTableRow arg="max-mtu" typ="num">Maximum Transmission Unit. Maximum packet size that the L2TP interface can send without packet fragmentation.</ArgTableRow>
-<ArgTableRow arg="max-mru" typ="num">Maximum Receive Unit. Maximum packet size that the L2TP interface can receive without packet fragmentation.</ArgTableRow>
-<ArgTableRow arg="mrru" typ="num">Maximum packet size that can be received on the link. If a packet is bigger than tunnel MTU, it is split into multiple packets, allowing full-size IP or Ethernet packets to be sent over the tunnel.</ArgTableRow>
-<ArgTableRow arg="connect-to" typ="address (flags=D46v)" mandatory="1">Remote address of the L2TP server. If the address is in the VRF table, VRF should be specified, for example, `192.168.88.1@vrf1` .</ArgTableRow>
-<ArgTableRow arg="user" typ="string" mandatory="1">User name used for authentication.</ArgTableRow>
-<ArgTableRow arg="password" typ="string">Password used for authentication.</ArgTableRow>
-<ArgTableRow arg="profile" typ="enum">Specifies which PPP profile configuration is used when establishing the tunnel.</ArgTableRow>
-<ArgTableRow arg="keepalive-timeout" typ="enum (disabled) { disabled:0 }">Keepalive timeout in seconds.</ArgTableRow>
-<ArgTableRow arg="src-address" typ="ipAddr">Source address used for the L2TP connection.</ArgTableRow>
-<ArgTableRow arg="use-peer-dns" typ="enum (no | yes | exclusively) { no:0, yes:1, exclusively:2 }">Whether to use DNS settings from the peer.</ArgTableRow>
-<ArgTableRow arg="use-ipsec" typ="bool">
-When this option is enabled, dynamic IPSec peer configuration and policy (transport mode) is added to encapsulate the L2TP connection into an IPSec tunnel.
-
-Multiple L2tp/ipsec clients behind the same NAT will not work in this mode. To achieve such a scenario, disable use-ipsec and set static policies for clients with enabled tunnel=yes, level=unique settings.
-</ArgTableRow>
-<ArgTableRow arg="ipsec-secret" typ="string">IPsec pre-shared key.</ArgTableRow>
-<ArgTableRow arg="allow-fast-path" typ="bool">Whether to allow FastPath processing. Must be disabled if IPsec is used.</ArgTableRow>
-<ArgTableRow arg="add-default-route" typ="bool">Whether to add the L2TP remote address as a default route.</ArgTableRow>
-<ArgTableRow arg="default-route-distance" typ="num">Distance value applied to the auto-created default route when add-default-route is enabled.</ArgTableRow>
-<ArgTableRow arg="dial-on-demand" typ="bool">Connects to the L2TP server only when outbound traffic is generated. If enabled, a route with a gateway address from 10.112.112.0/24 network is added while the connection is not established.</ArgTableRow>
-<ArgTableRow arg="allow" typ="ubit (pap, chap, mschap1, mschap2)">Allowed authentication methods.</ArgTableRow>
-<ArgTableRow arg="random-source-port" typ="bool">Whether to randomize the source port for L2TP connections.</ArgTableRow>
-<ArgTableRow arg="l2tp-proto-version" typ="enum (l2tpv2 | l2tpv3-ip | l2tpv3-udp) { l2tpv2:0, l2tpv3-ip:1, l2tpv3-udp:2 }">L2TP protocol version to use.</ArgTableRow>
-<ArgTableRow arg="l2tpv3-circuit-id" typ="string">L2TPv3 circuit identifier.</ArgTableRow>
-<ArgTableRow arg="l2tpv3-cookie-length" typ="enum (0 | 4-bytes | 8-bytes) { 0:0, 4-bytes:4, 8-bytes:8 }">L2TPv3 cookie length.</ArgTableRow>
-<ArgTableRow arg="l2tpv3-digest-hash" typ="enum (none | md5 | sha1) { none:99, md5:0, sha1:1 }">L2TPv3 digest hash algorithm.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">接口的描述性名称。</ArgTableRow>
+<ArgTableRow arg="max-mtu" typ="num">最大传输单元。L2TP 接口在不发生数据包分片的情况下可发送的最大数据包大小。</ArgTableRow>
+<ArgTableRow arg="max-mru" typ="num">最大接收单元。L2TP 接口在不发生数据包分片的情况下可接收的最大数据包大小。</ArgTableRow>
+<ArgTableRow arg="mrru" typ="num">链路上可接收的最大数据包大小。如果数据包大于隧道 MTU，则会将其拆分为多个数据包，从而支持通过隧道发送全尺寸 IP 或以太网数据包。</ArgTableRow>
+<ArgTableRow arg="connect-to" typ="address (flags=D46v)" mandatory="1">L2TP 服务器的远程地址。如果该地址位于 VRF 表中，则应指定 VRF，例如 `192.168.88.1@vrf1`。</ArgTableRow>
+<ArgTableRow arg="user" typ="string" mandatory="1">用于认证的用户名。</ArgTableRow>
+<ArgTableRow arg="password" typ="string">用于认证的密码。</ArgTableRow>
+<ArgTableRow arg="profile" typ="enum">指定建立隧道时使用的 PPP 配置文件。</ArgTableRow>
+<ArgTableRow arg="keepalive-timeout" typ="enum (disabled) { disabled:0 }">Keepalive 超时时间，单位为秒。</ArgTableRow>
+<ArgTableRow arg="src-address" typ="ipAddr">用于 L2TP 连接的源地址。</ArgTableRow>
+<ArgTableRow arg="use-peer-dns" typ="enum (no | yes | exclusively) { no:0, yes:1, exclusively:2 }">是否使用对端的 DNS 设置。</ArgTableRow>
+<ArgTableRow arg="use-ipsec" typ="bool">启用该选项后，会添加动态 IPSec 对等体配置和策略（传输模式），将 L2TP 连接封装到 IPSec 隧道中。
+在此模式下，同一 NAT 后方的多个 L2tp/ipsec 客户端无法工作。要实现这种场景，请禁用 use-ipsec，并为客户端设置静态策略，同时启用 tunnel=yes、level=unique 设置。</ArgTableRow>
+<ArgTableRow arg="ipsec-secret" typ="string">IPsec 预共享密钥。</ArgTableRow>
+<ArgTableRow arg="allow-fast-path" typ="bool">是否允许 FastPath 处理。使用 IPsec 时必须禁用。</ArgTableRow>
+<ArgTableRow arg="add-default-route" typ="bool">是否将 L2TP 远端地址添加为默认路由。</ArgTableRow>
+<ArgTableRow arg="default-route-distance" typ="num">启用 add-default-route 时，应用于自动创建的默认路由的距离值。</ArgTableRow>
+<ArgTableRow arg="dial-on-demand" typ="bool">仅在生成出站流量时连接到 L2TP 服务器。如果启用，则在连接尚未建立时添加一条网关地址属于 10.112.112.0/24 网络的路由。</ArgTableRow>
+<ArgTableRow arg="allow" typ="ubit (pap, chap, mschap1, mschap2)">允许的认证方法。</ArgTableRow>
+<ArgTableRow arg="random-source-port" typ="bool">是否随机化 L2TP 连接的源端口。</ArgTableRow>
+<ArgTableRow arg="l2tp-proto-version" typ="enum (l2tpv2 | l2tpv3-ip | l2tpv3-udp) { l2tpv2:0, l2tpv3-ip:1, l2tpv3-udp:2 }">要使用的 L2TP 协议版本。</ArgTableRow>
+<ArgTableRow arg="l2tpv3-circuit-id" typ="string">L2TPv3 电路标识符。</ArgTableRow>
+<ArgTableRow arg="l2tpv3-cookie-length" typ="enum (0 | 4-bytes | 8-bytes) { 0:0, 4-bytes:4, 8-bytes:8 }">L2TPv3 cookie 长度。</ArgTableRow>
+<ArgTableRow arg="l2tpv3-digest-hash" typ="enum (none | md5 | sha1) { none:99, md5:0, sha1:1 }">L2TPv3 摘要哈希算法。</ArgTableRow>
 </ArgTable>

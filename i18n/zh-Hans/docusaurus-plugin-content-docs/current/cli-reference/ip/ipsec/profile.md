@@ -4,17 +4,14 @@ sidebar_position: 8
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/profile
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## ip/ipsec/profile
-**类型：** 目录
+## ip/ipsec/profile 
+**类型：** Directory
 
-配置文件定义了在 Phase 1 期间用于 IKE 协商的参数集。这些参数可与其他对等体配置共享。
+Profiles define a set of parameters used for IKE negotiation during Phase 1. These parameters can be shared with other peer configurations.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">Whether the item is the default.</ArgTableRow>

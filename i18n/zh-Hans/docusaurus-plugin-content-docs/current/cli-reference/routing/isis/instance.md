@@ -4,17 +4,14 @@ sidebar_position: 1
 title: "instance"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/isis/instance
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## routing/isis/instance 
-**类型：** 目录
+**类型：** Directory
 
-IS-IS 实例。一个实例保存路由器的区域和 system ID，以及两个级别的设置。接口通过 [`/routing/isis/interface-template`](./interface-template.md) 加入实例。更改实例的属性会重启该实例：其邻接关系会重新建立，路由也会重新计算。请参阅 [IS-IS](../../../user-guides/routing-and-networking-protocols/unicast/is-is.md)。
+IS-IS instances. An instance holds the router's area and system ID and the settings for both levels. Interfaces join an instance through [`/routing/isis/interface-template`](/docs/cli-reference/routing/isis/interface-template). Changing a property of an instance restarts it: its adjacencies come up again and its routes are calculated again. See [IS-IS](/docs/user-guides/routing-and-networking-protocols/unicast/is-is).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

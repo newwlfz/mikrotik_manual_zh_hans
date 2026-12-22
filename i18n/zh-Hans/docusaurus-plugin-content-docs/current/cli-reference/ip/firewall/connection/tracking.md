@@ -8,10 +8,10 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## ip/firewall/connection/tracking
-**类型：** 设置目录
+## ip/firewall/connection/tracking 
+**类型：** Settings Directory
 
-连接跟踪的设置和状态。请参阅 [连接跟踪](../../../../firewall-and-quality-of-service/connection-tracking.md)。
+Settings and state of connection tracking. See [Connection tracking](/docs/firewall-and-quality-of-service/connection-tracking).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (auto | yes | no) { auto:0, yes:1, no:2 }">

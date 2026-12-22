@@ -4,17 +4,14 @@ sidebar_position: 11
 title: "gre6"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/gre6
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/gre6 
-**类型：** 目录
+**类型：** Directory
 
-[Generic Routing Encapsulation (GRE)](./gre.md) 是由 Cisco 开发的一种隧道协议，用于在 IP 网络上封装多种网络层协议。
+[Generic Routing Encapsulation (GRE)](/docs/cli-reference/interface/gre) is a tunneling protocol originally developed by Cisco to encapsulate a wide variety of network layer protocols over an IP network.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

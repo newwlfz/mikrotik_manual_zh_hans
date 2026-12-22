@@ -7,8 +7,8 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## ip/firewall/filter
-**类型：** 目录
+## ip/firewall/filter 
+**类型：** Directory
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="all" typ="switch">Switch of `print`: list the static and the dynamic rules. This is what `print` does without a switch.</ArgTableRow>
@@ -45,7 +45,7 @@ Specifies the [ICMP error](https://www.iana.org/assignments/icmp-parameters/icmp
 - `icmp-admin-prohibited` - sends an ICMP address prohibited message. ICMP type 3, code 13
 </ArgTableRow>
 
-<ArgTableRow arg="hw-offload" typ="bool" syscap="crs_prestera">Enables or disables [L3 硬件卸载](../../../bridging-and-switching/l3-hardware-offloading.md#offloading-fasttrack-connections). Supported only on [switches with FastTrack offloading](../../../bridging-and-switching/l3-hardware-offloading.md) and when `action=fasttrack-connection` is set.</ArgTableRow>
+<ArgTableRow arg="hw-offload" typ="bool" syscap="crs_prestera">Enables or disables [FastTrack hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading#offloading-fasttrack-connections). Supported only on [switches with FastTrack offloading](/docs/bridging-and-switching/l3-hardware-offloading) and when `action=fasttrack-connection` is set.</ArgTableRow>
 <ArgTableRow arg="tcp-flags" typ="super { !,
 , flags: multi { array-id, array-id, flag: super { !
 , flag: enum (fin | syn | rst | psh | ack | urg | ece | cwr) { fin:0, syn:1, rst:2, psh:3, ack:4, urg:5, ece:6, cwr:7 }

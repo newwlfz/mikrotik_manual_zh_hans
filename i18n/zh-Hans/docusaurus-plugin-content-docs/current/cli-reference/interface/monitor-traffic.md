@@ -4,9 +4,10 @@ sidebar_position: 22
 title: "monitor-traffic"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/monitor-traffic
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:51:25.099Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -17,22 +18,22 @@ translation_model: "deepseek-v4.1-flash"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="multi { array-id, interface: iface_enum { aggregate:0 }
- }">Interfaces to watch (or `aggregate` for the combined view)</ArgTableRow>
+ }">要监视的接口（或使用 `aggregate` 查看合并视图）</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Interface name</ArgTableRow>
-<ArgTableRow arg="rx-packets-per-second" typ="num">Received packets per second</ArgTableRow>
-<ArgTableRow arg="rx-bits-per-second" typ="num">Received bits per second</ArgTableRow>
-<ArgTableRow arg="fp-rx-packets-per-second" typ="num">Fast Path received packets per second</ArgTableRow>
-<ArgTableRow arg="fp-rx-bits-per-second" typ="num">Fast Path received bits per second</ArgTableRow>
-<ArgTableRow arg="rx-drops-per-second" typ="num">Receive drops per second</ArgTableRow>
-<ArgTableRow arg="rx-errors-per-second" typ="num">Receive errors per second</ArgTableRow>
-<ArgTableRow arg="tx-packets-per-second" typ="num">Transmitted packets per second</ArgTableRow>
-<ArgTableRow arg="tx-bits-per-second" typ="num">Transmitted bits per second</ArgTableRow>
-<ArgTableRow arg="fp-tx-packets-per-second" typ="num">Fast Path transmitted packets per second</ArgTableRow>
-<ArgTableRow arg="fp-tx-bits-per-second" typ="num">Fast Path transmitted bits per second</ArgTableRow>
-<ArgTableRow arg="tx-drops-per-second" typ="num">Transmit drops per second</ArgTableRow>
-<ArgTableRow arg="tx-queue-drops-per-second" typ="num">Interface queue drops per second</ArgTableRow>
-<ArgTableRow arg="tx-errors-per-second" typ="num">Transmit errors per second</ArgTableRow>
+<ArgTableRow arg="name" typ="string">接口名称</ArgTableRow>
+<ArgTableRow arg="rx-packets-per-second" typ="num">每秒接收的数据包数</ArgTableRow>
+<ArgTableRow arg="rx-bits-per-second" typ="num">每秒接收的比特数</ArgTableRow>
+<ArgTableRow arg="fp-rx-packets-per-second" typ="num">Fast Path 每秒接收数据包数</ArgTableRow>
+<ArgTableRow arg="fp-rx-bits-per-second" typ="num">Fast Path 每秒接收比特数</ArgTableRow>
+<ArgTableRow arg="rx-drops-per-second" typ="num">每秒接收丢弃数</ArgTableRow>
+<ArgTableRow arg="rx-errors-per-second" typ="num">每秒接收错误数</ArgTableRow>
+<ArgTableRow arg="tx-packets-per-second" typ="num">每秒发送数据包数</ArgTableRow>
+<ArgTableRow arg="tx-bits-per-second" typ="num">每秒发送位数</ArgTableRow>
+<ArgTableRow arg="fp-tx-packets-per-second" typ="num">Fast Path 每秒发送数据包数</ArgTableRow>
+<ArgTableRow arg="fp-tx-bits-per-second" typ="num">Fast Path 每秒发送位数</ArgTableRow>
+<ArgTableRow arg="tx-drops-per-second" typ="num">每秒发送丢弃数</ArgTableRow>
+<ArgTableRow arg="tx-queue-drops-per-second" typ="num">每秒接口队列丢弃数</ArgTableRow>
+<ArgTableRow arg="tx-errors-per-second" typ="num">每秒发送错误数</ArgTableRow>
 </ArgTable>

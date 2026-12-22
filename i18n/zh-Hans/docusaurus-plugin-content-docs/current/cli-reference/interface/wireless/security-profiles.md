@@ -4,19 +4,15 @@ sidebar_position: 17
 title: "security-profiles"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/wireless/security-profiles
-**包：** wireless-rep
-**类型：** 目录
-**描述：**
+## interface/wireless/security-profiles 
+**软件包：** wireless-rep
+**类型：** Directory
 
-无线接口和 connect list 规则按名称引用的安全设置。请参阅[安全配置文件](../../../wireless/abgn/wireless-interface.md)。
+Security settings that wireless interfaces and connect list rules refer to by name. See [Security profiles](/docs/wireless/abgn/wireless-interface).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>

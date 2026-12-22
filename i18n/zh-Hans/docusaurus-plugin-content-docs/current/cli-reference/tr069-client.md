@@ -4,18 +4,15 @@ sidebar_position: 39
 title: "tr069-client"
 source: https://manual.mikrotik.com/docs/cli-reference/tr069-client
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## tr069-client
+## tr069-client 
 **软件包：** tr069-client
-**类型：** 设置目录
+**类型：** Settings Directory
 
-TR-069（CWMP）客户端设置，用于将路由器连接到自动配置服务器（ACS）。仅当安装了 `tr069-client` 软件包时，此菜单才可用。有关配置方法以及路由器支持的 RPC，请参阅 [TR-069](../management-tools/tr-069.md)。
+Settings of the TR-069 (CWMP) client, which connects the router to an Auto Configuration Server (ACS). The menu is available when the `tr069-client` package is installed. See [TR-069](/docs/management-tools/tr-069) for setup and the RPCs the router supports.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">Enables the CWMP client. When enabled with an `acs-url`, the client starts a session with the ACS. Default: `no`.</ArgTableRow>

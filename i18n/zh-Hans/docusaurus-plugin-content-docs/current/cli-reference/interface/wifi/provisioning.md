@@ -4,17 +4,14 @@ sidebar_position: 18
 title: "provisioning"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/provisioning
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/wifi/provisioning
-**类型：** 目录
+## interface/wifi/provisioning 
+**类型：** Directory
 
-为 CAP 的 radio 分配接口的规则。CAPsMAN 使用第一条与 radio 匹配的规则。请参阅 [WiFi CAPsMAN 中的 Provisioning](./capsman.md)。
+Rules that give the radios of CAPs their interfaces. CAPsMAN uses the first rule that matches a radio. See [Provisioning in WiFi CAPsMAN](/docs/cli-reference/interface/wifi/capsman).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

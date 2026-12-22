@@ -7,11 +7,11 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## interface/ethernet/switch/rule
+## interface/ethernet/switch/rule 
 **系统能力：** rbswitch
-**类型：** 目录
+**类型：** Directory
 
-交换机规则表（ACL）：交换机芯片对每个接收到的数据包依次检查的有序规则列表，直到某条规则匹配为止。只有第一条匹配的规则会对数据包执行操作，未设置操作参数的规则会接受该数据包。规则数量及可用参数取决于交换机芯片，详情请参阅[交换芯片功能](../../../../bridging-and-switching/switch-chip-features.md)和 [Marvell Prestera 交换芯片功能](../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
+The switch rule table (ACL): an ordered list of rules that the switch chip checks for each received packet until one matches. Only the first matching rule acts on a packet, and a rule without action parameters accepts the packet. The number of rules and the available parameters depend on the switch chip, see [Switch chip features](/docs/bridging-and-switching/switch-chip-features) and [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled: the rule is not used.</ArgTableRow>
@@ -22,7 +22,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="switch" typ="enum" mandatory="1">Matching the switch group on which the rule will apply.</ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id, port: enum
- }" syscap="!crs_prestera">Matching switch interfaces where the rule will apply to incoming traffic. Multiple ports and [hardware-offloaded bonding](../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md#bonding) interfaces can be selected. The `switch1-cpu` port cannot be selected. If `ports` is left empty, the rule applies to all switch interfaces.</ArgTableRow>
+ }" syscap="!crs_prestera">Matching switch interfaces where the rule will apply to incoming traffic. Multiple ports and [hardware-offloaded bonding](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding) interfaces can be selected. The `switch1-cpu` port cannot be selected. If `ports` is left empty, the rule applies to all switch interfaces.</ArgTableRow>
 <ArgTableRow arg="src-mac-address" typ="super { address: macAddr
 , [mask] /macAddr
  }">Matching source MAC address and mask.</ArgTableRow>
@@ -65,7 +65,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 <ArgTableRow arg="flow-label" typ="num">Matching IPv6 flow label. Range: `0..1048575`.</ArgTableRow>
 <ArgTableRow arg="copy-to-cpu" typ="bool">Clones the matching packet and sends it to the CPU. Default: `no`.</ArgTableRow>
 <ArgTableRow arg="redirect-to-cpu" typ="bool">Changes the destination port of a matching packet to the switch CPU. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="cpu-high-priority" typ="bool" syscap="crs_prestera">Sends the matching packets to the CPU high-priority queue (`queue1`). Requires `copy-to-cpu=yes` or `redirect-to-cpu=yes` in the same rule. Dynamic rules of DHCP snooping use it. See [To CPU QoS](../../../../bridging-and-switching/quality-of-service.md#to-cpu-qos). Default: `no`.</ArgTableRow>
+<ArgTableRow arg="cpu-high-priority" typ="bool" syscap="crs_prestera">Sends the matching packets to the CPU high-priority queue (`queue1`). Requires `copy-to-cpu=yes` or `redirect-to-cpu=yes` in the same rule. Dynamic rules of DHCP snooping use it. See [To CPU QoS](/docs/bridging-and-switching/quality-of-service#to-cpu-qos). Default: `no`.</ArgTableRow>
 <ArgTableRow arg="mirror" typ="bool" syscap="switch-mirror-prestera">Clones the matching packet and sends it to the `mirror-target` port. Default: `no`.</ArgTableRow>
 <ArgTableRow arg="new-dst-ports" typ="multi { array-id, port: alt { port: enum
 , bond: iface_enum
@@ -73,18 +73,18 @@ captured_at: '2026-12-21T10:04:37.938Z'
  }">
 Changes the destination port of the matching packet.
 - Empty value (`new-dst-ports=""`) - Drop the packet.
-- Port or [hardware-offloaded bonding](../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md#bonding) interface - Send the packet to that port. Marvell Prestera switch chips support a single port or bond. Other switch chips accept several ports, including the switch CPU port.
+- Port or [hardware-offloaded bonding](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding) interface - Send the packet to that port. Marvell Prestera switch chips support a single port or bond. Other switch chips accept several ports, including the switch CPU port.
 - `all` - Let the packet pass to the egress processing without dropping it.
 
 When the parameter is not used, the packet is accepted as is.
 </ArgTableRow>
 <ArgTableRow arg="mirror-ports" typ="multi { array-id, port: enum
  }" syscap="switch-mv88e6xxx">Selects multiple mirroring target ports, only available on the **88E6393X** switch chip. Matched packets in the ACL rule will be copied and sent to selected ports.</ArgTableRow>
-<ArgTableRow arg="new-qos-profile" typ="enum" syscap="crs_prestera">The name of the QoS profile to assign to the matched packets. To send traffic to the CPU high-priority queue, use `cpu-high-priority=yes` instead. See [To CPU QoS](../../../../bridging-and-switching/quality-of-service.md#to-cpu-qos).</ArgTableRow>
+<ArgTableRow arg="new-qos-profile" typ="enum" syscap="crs_prestera">The name of the QoS profile to assign to the matched packets. To send traffic to the CPU high-priority queue, use `cpu-high-priority=yes` instead. See [To CPU QoS](/docs/bridging-and-switching/quality-of-service#to-cpu-qos).</ArgTableRow>
 <ArgTableRow arg="keep-qos-fields" typ="bool" syscap="crs_prestera">Should the original values of QoS fields (PCP, DSCP) be kept (`yes`), or replaced with the ones from the assigned QoS profile (`no`)? Relevant only if `new-qos-profile` is set.</ArgTableRow>
 <ArgTableRow arg="new-vlan-id" typ="num">Changes the VLAN ID to the specified value, or adds a VLAN tag if the packet has none. Only on Marvell Prestera, Atheros8316 and 88E6393X switch chips. On Marvell Prestera and 88E6393X switch chips, it requires `vlan-filtering=yes` on the bridge. Range: `0..4095`.</ArgTableRow>
 <ArgTableRow arg="new-vlan-priority" typ="num">Changes the VLAN priority (priority code point). On Marvell Prestera switch chips it requires `vlan-filtering=yes` and is a legacy option, use `new-qos-profile` instead. Also available on the Atheros8327, QCA8337 and Atheros8316 switch chips. Range: `0..7`.</ArgTableRow>
-<ArgTableRow arg="new-vrf" typ="enum" syscap="crs_prestera">Assigns ingress traffic to a specified VRF. Requires [hardware-offloaded VRF](../../../../bridging-and-switching/l3-hardware-offloading.md#l3hw-feature-support) support on the switch chip. On VRF-unaware switches (98DX3xxx and 98DX2xxx series), setting `new-vrf` to anything other than `main` will be treated as `redirect-to-cpu=yes`.</ArgTableRow>
+<ArgTableRow arg="new-vrf" typ="enum" syscap="crs_prestera">Assigns ingress traffic to a specified VRF. Requires [hardware-offloaded VRF](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-feature-support) support on the switch chip. On VRF-unaware switches (98DX3xxx and 98DX2xxx series), setting `new-vrf` to anything other than `main` will be treated as `redirect-to-cpu=yes`.</ArgTableRow>
 <ArgTableRow arg="rate" typ="num">Sets ingress traffic limitation (bits per second) for matched traffic. On the Atheros8327 and QCA8337 switch chips, only the first 32 rule slots can use it. Range: `0..4294967295`.</ArgTableRow>
 </ArgTable>
 

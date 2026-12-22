@@ -4,17 +4,14 @@ sidebar_position: 7
 title: "fetch"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/fetch
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## tool/fetch
-**类型：** 命令
+## tool/fetch 
+**类型：** Command
 
-从控制台或脚本中下载和上传文件，并发起 HTTP 请求。详情请参阅 [Fetch](./fetch.md) 指南。
+Download and upload files and make HTTP requests from the console or scripts. See the [Fetch](/docs/cli-reference/tool/fetch) guide.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="url" typ="string">Full URL of the resource, for example https://download.mikrotik.com/routeros/7.19/CHANGELOG or ftp://user:password@192.168.88.2/conf.rsc. The scheme selects the mode, and ftp/sftp URLs may carry the credentials. Can replace the separate address and src-path parameters. A VRF cannot be given inside the URL: in http://192.168.88.2@vrf1/ the part after @ is treated as the host name. Use the address parameter for VRF.</ArgTableRow>

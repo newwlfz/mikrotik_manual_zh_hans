@@ -4,17 +4,14 @@ sidebar_position: 3
 title: "cap"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/cap
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## interface/wifi/cap 
-**类型：** 设置目录
+**类型：** Settings Directory
 
-由 CAPsMAN 管理的接入点的 CAP 设置。请参阅 [WiFi CAPsMAN](./capsman.md)。
+CAP settings of an access point managed by CAPsMAN. See [WiFi CAPsMAN](/docs/cli-reference/interface/wifi/capsman).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">Whether the access point works as a CAP. CAP mode (`/system/reset-configuration caps-mode=yes`) turns it on. Default: no.</ArgTableRow>

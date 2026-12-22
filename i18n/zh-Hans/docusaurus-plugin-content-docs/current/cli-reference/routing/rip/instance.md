@@ -4,19 +4,16 @@ sidebar_position: 1
 title: "instance"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rip/instance
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## routing/rip/instance 
-**类型：** 目录
+**类型：** Directory
 
-RIP 实例。实例用于设置地址族、RIP 通告的路由以及路由过滤器。其接口在 `/routing/rip/interface-template` 中选择。请参阅 [RIP](../../../user-guides/routing-and-networking-protocols/unicast.md)。
+RIP instances. An instance sets the address family, the routes RIP advertises and the route filters. Its interfaces are selected in `/routing/rip/interface-template`. See [RIP](/docs/user-guides/routing-and-networking-protocols/unicast).
 
-RIP 路由的最大度量值为 15。度量值大于 15 被视为“无穷大”，具有此类度量值的路由被视为不可达。因此，RIP 不能用于任意两台路由器之间跳数超过 15 的网络；使用大于 1 的 redistribute 度量值会进一步降低该最大跳数。
+The maximum metric of a RIP route is 15. A metric higher than 15 is considered 'infinity' and routes with such a metric are considered unreachable. Thus RIP cannot be used on networks with more than 15 hops between any two routers, and using redistribute metrics larger than 1 further reduces this maximum hop count.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

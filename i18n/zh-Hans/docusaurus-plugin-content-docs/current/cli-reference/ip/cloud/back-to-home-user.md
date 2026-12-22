@@ -9,9 +9,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 ## ip/cloud/back-to-home-user 
 **系统能力：** cloud-vpn
-**类型：** 目录
+**类型：** Directory
 
-Back To Home（远程回家） 用户。每个用户都是 `back-to-home-vpn` 接口的 WireGuard 客户端，拥有各自独立的密钥和地址，路由器会为其添加一个动态 peer。Back To Home 应用会为其建立的每个隧道创建一个用户：`name` 是手机的型号标识符，例如 `iPhone18,1`，comment 是应用中显示的隧道名称。多个用户可以同名。[`show-client-config`](./back-to-home-user/show-client-config.md) 会输出用户的客户端配置。仅在 Back To Home 运行时（`vpn-status: running`）才能添加用户；否则，`add` 将失败并显示 `back-to-home vpn not enabled`。在 [`/ip/cloud`](/docs/cli-reference/ip/cloud/docs/cli-reference/ip/cloud) 中撤销 Back To Home（`back-to-home-vpn=revoked-and-disabled`）将删除所有用户。概览请参阅 [Back To Home](../../../network-management/cloud/back-to-home.md)。
+Back To Home users. Each user is a WireGuard client of the `back-to-home-vpn` interface with its own keys and addresses, and the router adds a dynamic peer for it. The Back To Home app creates a user for each tunnel it sets up: `name` is the model identifier of the phone, for example `iPhone18,1`, and the comment is the tunnel name shown in the app. Several users can have the same name. [`show-client-config`](/docs/cli-reference/ip/cloud/back-to-home-user/show-client-config) prints the client configuration of a user. Users can only be added while Back To Home runs (`vpn-status: running`); otherwise, `add` fails with `back-to-home vpn not enabled`. Revoking Back To Home (`back-to-home-vpn=revoked-and-disabled` in [`/ip/cloud`](/docs/cli-reference/ip/cloud/docs/cli-reference/ip/cloud)) deletes all users. For an overview, see [Back To Home](/docs/network-management/cloud/back-to-home).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The user is disabled.</ArgTableRow>

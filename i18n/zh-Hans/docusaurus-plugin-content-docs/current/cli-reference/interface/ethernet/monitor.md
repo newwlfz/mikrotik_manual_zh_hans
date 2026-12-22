@@ -9,9 +9,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 -----------
 
 ## interface/ethernet/monitor 
-**类型：** 命令
+**类型：** Command
 
-显示以太网接口的链路状态，对于 SFP 和 QSFP 接口，还会显示模块信息和诊断信息。详情请参阅 [Monitor](../../../wired-connections.md#monitor)。
+Shows the link status of Ethernet interfaces and, for SFP and QSFP interfaces, the module information and diagnostics. See [Monitor](/docs/wired-connections#monitor).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Name of the interface.</ArgTableRow>

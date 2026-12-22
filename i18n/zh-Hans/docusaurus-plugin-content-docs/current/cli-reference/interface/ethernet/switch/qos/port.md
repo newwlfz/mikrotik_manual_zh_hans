@@ -3,20 +3,17 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/ethernet/switch/qos/port
-**系统能力：** rbswitch 和 crs_prestera
+## interface/ethernet/switch/qos/port 
+**系统能力：** rbswitch and crs_prestera
 **类型：** Directory
 
-该子菜单用于配置单个交换机端口的 QoS 设置。它允许为到达特定端口的入向数据包分配 QoS 配置文件。如果端口被配置为 trusted，则所分配的配置文件可被基于数据包头部值的匹配规则覆盖。
+This sub-menu configures QoS settings for individual switch ports. It allows you to assign a QoS profile to ingress packets arriving on a specific port. If the port is configured as trusted, the assigned profile can be overridden by match rules based on packet header values.
 
-默认情况下，所有端口均为 untrusted，并使用默认 QoS 配置文件（Best-Effort，PCP=0，DSCP=0）。在此默认状态下，出向数据包中的优先级字段会被清除。
+By default, all ports are untrusted and receive the default QoS profile (Best-Effort, PCP=0, DSCP=0). In this default state, priority fields are cleared from egress packets.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
@@ -24,10 +21,10 @@ translation_model: "deepseek-v4.1-flash"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="profile" typ="enum" syscap="crs_prestera">QoS profile to assign to ingress packets by default. On an untrusted port (`trust-l2=ignore`, `trust-l3=ignore`), it applies to all ingress packets. On a trusted port, it applies only to the packets that the trusted header does not cover (non-IP packets with `trust-l3`, untagged packets with `trust-l2`); a failed map lookup uses the `default` profile. See the trust tables on the [QoS page](../../../../../bridging-and-switching/quality-of-service.md#port-profile-and-map-relation). Default: `default`.</ArgTableRow>
+<ArgTableRow arg="profile" typ="enum" syscap="crs_prestera">QoS profile to assign to ingress packets by default. On an untrusted port (`trust-l2=ignore`, `trust-l3=ignore`), it applies to all ingress packets. On a trusted port, it applies only to the packets that the trusted header does not cover (non-IP packets with `trust-l3`, untagged packets with `trust-l2`); a failed map lookup uses the `default` profile. See the trust tables on the [QoS page](/docs/bridging-and-switching/quality-of-service#port-profile-and-map-relation). Default: `default`.</ArgTableRow>
 <ArgTableRow arg="map" typ="enum" syscap="crs_prestera">QoS packet-to-profile mapping table for trusted packets. On 98DX3236 switch chips, which support only the built-in map, a user-defined map stays inactive (`I` flag). Default: `default`.</ArgTableRow>
 <ArgTableRow arg="trust-l2" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">
-Whether the port trusts the Layer 2 header (VLAN PCP) of ingress packets for the QoS profile lookup in [map/vlan](./map/vlan.md). The DSCP lookup of `trust-l3` has precedence for IP packets. See the trust tables on the [QoS page](../../../../../bridging-and-switching/quality-of-service.md#port-profile-and-map-relation).
+Whether the port trusts the Layer 2 header (VLAN PCP) of ingress packets for the QoS profile lookup in [map/vlan](/docs/cli-reference/interface/ethernet/switch/qos/map/vlan). The DSCP lookup of `trust-l3` has precedence for IP packets. See the trust tables on the [QoS page](/docs/bridging-and-switching/quality-of-service#port-profile-and-map-relation).
 
 - `ignore` (default) - Do not use the PCP field.
 - `trust` - Look up the profile by the PCP of VLAN-tagged packets; forwarded packets get the PCP of the selected profile.
@@ -36,7 +33,7 @@ Whether the port trusts the Layer 2 header (VLAN PCP) of ingress packets for the
 The CPU port (`switch1-cpu`) uses `keep`.
 </ArgTableRow>
 <ArgTableRow arg="trust-l3" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">
-Whether the port trusts the Layer 3 header (IP DSCP) of ingress packets for the QoS profile lookup in [map/ip](./map/ip.md). The DSCP lookup has precedence over the PCP lookup. See the trust tables on the [QoS page](../../../../../bridging-and-switching/quality-of-service.md#port-profile-and-map-relation).
+Whether the port trusts the Layer 3 header (IP DSCP) of ingress packets for the QoS profile lookup in [map/ip](/docs/cli-reference/interface/ethernet/switch/qos/map/ip). The DSCP lookup has precedence over the PCP lookup. See the trust tables on the [QoS page](/docs/bridging-and-switching/quality-of-service#port-profile-and-map-relation).
 
 - `ignore` (default) - Do not use the DSCP field.
 - `trust` - Look up the profile by the DSCP of IP packets; when no profile matches, use the `default` profile. Forwarded packets get the DSCP of the selected profile.
@@ -77,10 +74,10 @@ The CPU port (`switch1-cpu`) uses `keep`.
       drop-queue1-byte:  2 526 144
 ```
 
-**端口资源/使用情况**
+**Port Resources/Usage**
 
 :::danger
-由于硬件限制，某些交换机芯片型号在访问 QoS 端口 `usage` 数据时可能会导致流量中断。端口 `usage` 仅用于诊断/故障排查。如需监控，请改用 QoS `monitor` 或端口 `stats`。
+Due to hardware limitations, some switch chip models may break traffic flow while accessing QoS port `usage` data. Use port `usage` for diagnostics/troubleshooting only. For monitoring, use QoS `monitor` or Port `stats` instead.
 :::
 
 ```ros
@@ -104,7 +101,7 @@ The CPU port (`switch1-cpu`) uses `keep`.
       queue3-byte-use:   3 072
 ```
 
-**端口 PFC 统计（上一代）**
+**Port PFC Stats (Previous Generations)**
 
 ```ros
 [admin@crs317] /interface/ethernet/switch/qos/port> print pfc interval=1 where running
@@ -117,7 +114,7 @@ pfc3-resume-threshold:        10 240
              pfc3-use:     1 075 200
 ```
 
-**端口 PFC 统计（新一代）**
+**Port PFC Stats (New Generations)**
 
 ```routeros
 [admin@crs812] /interface/ethernet/switch/qos/port> print pfc interval=1 where pfc=roce
@@ -145,22 +142,22 @@ pfc3-resume-threshold:        10 240
  }">The total number of bytes transmitted via this port.</ArgTableRow>
 <ArgTableRow arg="packet-use" typ="num" syscap="!switch-marvell">Port's packet usage. The number of packets currently enqueued in all port's queues.</ArgTableRow>
 <ArgTableRow arg="byte-use" typ="num">Port's byte usage. The size of hardware buffers (in bytes) that are currently allocated for the enqueued packets. Since the buffers are allocated by blocks (usually - 256B each), the allocated buffer size can be bigger than the actual payload.</ArgTableRow>
-<ArgTableRow arg="queue0-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 0. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue1-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 1. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue2-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 2. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue3-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 3. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue4-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 4. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue5-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 5. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue6-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 6. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue7-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 7. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue0-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 0. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue1-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 1. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue2-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 2. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue3-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 3. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue4-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 4. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue5-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 5. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue6-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 6. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
-<ArgTableRow arg="queue7-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 7. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](./settings.md)).</ArgTableRow>
+<ArgTableRow arg="queue0-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 0. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue1-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 1. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue2-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 2. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue3-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 3. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue4-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 4. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue5-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 5. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue6-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 6. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue7-shared-packet-cap" typ="num" syscap="prestera-bc2">Shared queue capacity (individual queue capacity + shared buffers) for queue 7. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue0-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 0. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue1-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 1. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue2-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 2. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue3-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 3. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue4-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 4. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue5-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 5. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue6-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 6. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
+<ArgTableRow arg="queue7-shared-byte-cap" typ="num" syscap="!prestera-ac3">Shared queue capacity (individual queue capacity + shared buffers) for queue 7. On switch chips without Dynamic Buffers, enabling WRED or ECN on the queue lowers this value (see `wred-threshold` in [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings)).</ArgTableRow>
 <ArgTableRow arg="queue0-packet-cap" typ="num" syscap="!switch-marvell">Individual queue capacity. The maximum number of packets that can be enqueued in queue 0.</ArgTableRow>
 <ArgTableRow arg="queue1-packet-cap" typ="num" syscap="!switch-marvell">Individual queue capacity. The maximum number of packets that can be enqueued in queue 1.</ArgTableRow>
 <ArgTableRow arg="queue2-packet-cap" typ="num" syscap="!switch-marvell">Individual queue capacity. The maximum number of packets that can be enqueued in queue 2.</ArgTableRow>

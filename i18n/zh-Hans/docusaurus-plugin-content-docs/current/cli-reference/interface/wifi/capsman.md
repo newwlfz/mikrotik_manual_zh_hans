@@ -3,17 +3,14 @@ sidebar_key: "cli-reference/interface/wifi/capsman"
 title: "capsman"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## interface/wifi/capsman
-**类型：** 设置目录
+## interface/wifi/capsman 
+**类型：** Settings Directory
 
-管理接入点（CAP）的路由器的 CAPsMAN 设置。请参阅 [WiFi CAPsMAN](./capsman.md) 和 [使用 CAPsMAN 的办公室 Wi-Fi](../../../wireless/wifi/capsman/office-network.md)。
+CAPsMAN settings of the router that manages the access points (CAPs). See [WiFi CAPsMAN](/docs/cli-reference/interface/wifi/capsman) and [Wi-Fi for an office with CAPsMAN](/docs/wireless/wifi/capsman/office-network).
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">Whether CAPsMAN runs on this router. Default: no.</ArgTableRow>

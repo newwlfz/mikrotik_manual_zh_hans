@@ -3,16 +3,13 @@ sidebar_key: "cli-reference/file/sync"
 title: "sync"
 source: https://manual.mikrotik.com/docs/cli-reference/file/sync
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## file/sync
+## file/sync 
 **软件包：** rose-storage
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The sync entry is disabled.</ArgTableRow>
@@ -22,7 +19,7 @@ translation_model: "deepseek-v4.1-flash"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="remote-address" typ="multi { array-id, address: string
- }" mandatory="1">IP address of the remote RouterOS device to synchronize with. The remote device must have the rsync daemon enabled ([`rsync-daemon`](./rsync-daemon.md)).</ArgTableRow>
+ }" mandatory="1">IP address of the remote RouterOS device to synchronize with. The remote device must have the rsync daemon enabled ([`rsync-daemon`](/docs/cli-reference/file/rsync-daemon)).</ArgTableRow>
 <ArgTableRow arg="mode" typ="enum (upload | download)" mandatory="1">
 Direction of the synchronization:
 - `upload` - send the `local-path` file or folder to the remote device.

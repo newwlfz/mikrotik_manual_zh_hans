@@ -3,18 +3,15 @@ sidebar_key: "cli-reference/cmr/alert"
 title: "alert"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/alert
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## cmr/alert
+## cmr/alert 
 **软件包：** cmr
-**类型：** 目录
+**类型：** Directory
 
-告警规则定义条件，并在 CMR 控制器上执行其操作。设备规则通过 `labels` 选择设备。状态告警在配置的所有状态条件均匹配期间保持活动，并在变为活动状态时执行一次操作。只有在条件停止匹配、随后再次匹配之后，才会再次触发。事件告警对每次匹配的发生执行操作，从不会保持活动状态，也不会计入活动告警计数器。一条规则可包含多个状态条件，但最多只能包含一个事件条件。大多数告警按设备生效；`upgrade-job-done` 是针对整个升级作业的系统事件。有关条件、操作和告警范围，请参阅 [CMR - 告警规则](../../management-tools.md#alert-rules)。
+An alert rule defines conditions and runs its actions on the CMR controller. Device rules select devices with `labels`. State alerts remain active while all configured state conditions match and run actions once when they become active. They fire again only after their conditions stop matching and then match again. Event alerts run actions for each matching occurrence and never remain active or contribute to active-alert counters. A rule can contain multiple state conditions but at most one event condition. Most alerts apply per device; `upgrade-job-done` is a system event for a whole upgrade job. See [CMR - Alert rules](/docs/management-tools#alert-rules) for conditions, actions, and alert scope.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Alert rule is disabled.</ArgTableRow>

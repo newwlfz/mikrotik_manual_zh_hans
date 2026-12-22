@@ -4,17 +4,14 @@ sidebar_position: 6
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/neighbor
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## routing/ospf/neighbor
-**类型：** 目录
+## routing/ospf/neighbor 
+**类型：** Directory
 
-当前活动的 OSPF 邻居列表。
+List of currently active OSPF neighbors.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="V" typ="virtual">The neighbor is reached over a virtual link.</ArgTableRow>

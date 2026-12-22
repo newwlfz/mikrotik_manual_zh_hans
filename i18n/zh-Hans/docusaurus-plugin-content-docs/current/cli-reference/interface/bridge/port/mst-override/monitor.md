@@ -9,9 +9,9 @@ captured_at: '2026-12-21T10:04:37.938Z'
 -----------
 
 ## interface/bridge/port/mst-override/monitor 
-**类型：** 命令
+**类型：** Command
 
-Shows the role and state of a bridge port for one MST instance. See [Spanning Tree Protocol](../../../../../bridging-and-switching/user-guides/spanning-tree-protocol.md#check-the-mstp-status).
+Shows the role and state of a bridge port for one MST instance. See [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol#check-the-mstp-status).
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="port" typ="iface_enum">Bridge port of the entry.</ArgTableRow>

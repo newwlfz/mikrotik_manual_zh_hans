@@ -9,7 +9,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 ## interface/ethernet/switch/port 
 **系统能力：** musicswitch
-**类型：** 目录
+**类型：** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
@@ -355,11 +355,11 @@ Enables or disables PCP propagation for initial PCP assignment on ingress.
  }"></ArgTableRow>
 </ArgTable>
 
-## interface/ethernet/switch/port
+## interface/ethernet/switch/port 
 **系统能力：** rbswitch
-**类型：** 目录
+**类型：** Directory
 
-交换芯片的端口。端口具备哪些属性取决于交换芯片型号，请参阅[交换芯片功能](../../../../bridging-and-switching/switch-chip-features.md)和[Marvell Prestera 交换芯片功能](../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
+The ports of the switch chips. Which properties a port has depends on the switch chip model, see [Switch chip features](/docs/bridging-and-switching/switch-chip-features) and [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features).
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="R" typ="running">Running: the port has a link.</ArgTableRow>
@@ -390,7 +390,7 @@ Sets the action performed on the port for egress traffic. Only on switch chips w
 <ArgTableRow arg="limit-unknown-unicasts" typ="bool" syscap="crs_prestera">Whether `storm-rate` limits unknown unicast traffic on the port: frames whose destination MAC address has no host entry in the switch. Default: `no`.</ArgTableRow>
 <ArgTableRow arg="limit-unknown-multicasts" typ="bool" syscap="crs_prestera">Whether `storm-rate` limits unknown multicast traffic on the port: multicast frames whose group has no entry in `/interface/bridge/mdb`. The 98DX224S, 98DX226S, 98DX2528 and 98DX3236 switch chips cannot tell unknown multicast from other multicast traffic and limit all multicast traffic. Default: `no`.</ArgTableRow>
 <ArgTableRow arg="limit-broadcasts" typ="bool" syscap="crs_prestera">Whether `storm-rate` limits broadcast traffic on the port. Default: `yes`.</ArgTableRow>
-<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">Layer 3 hardware offloading on this port. With `no`, it disables hardware routing from and to this port only; the port can still take part in FastTrack connection offloading. Set it on both the ingress and the egress port: with `no` only on the ingress port, the hardware can still route the packets. See [L3 硬件卸载](../../../../bridging-and-switching/l3-hardware-offloading.md).</ArgTableRow>
+<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">Layer 3 hardware offloading on this port. With `no`, it disables hardware routing from and to this port only; the port can still take part in FastTrack connection offloading. Set it on both the ingress and the egress port: with `no` only on the ingress port, the hardware can still route the packets. See [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading).</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

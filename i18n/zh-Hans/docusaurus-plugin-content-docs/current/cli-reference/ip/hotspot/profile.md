@@ -4,17 +4,14 @@ sidebar_position: 5
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/profile
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
 ## ip/hotspot/profile 
-**类型：** 目录
+**类型：** Directory
 
-`/ip/hotspot/profile` 菜单列出服务器配置文件。配置文件保存 HotSpot 服务器共享的设置：登录页面的地址和 DNS 名称、登录方式、HTML 目录以及 RADIUS 设置。请参阅 [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
+The `/ip/hotspot/profile` menu lists the server profiles. A profile holds the settings that HotSpot servers share: the address and DNS name of the login page, the login methods, the HTML directory, and the RADIUS settings. See the [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) guide.
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">The default profile. It cannot be removed.</ArgTableRow>

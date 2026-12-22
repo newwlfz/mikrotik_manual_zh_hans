@@ -3,17 +3,14 @@ sidebar_key: "cli-reference/system/device-mode"
 title: "device-mode"
 source: https://manual.mikrotik.com/docs/cli-reference/system/device-mode
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 ---
 
 -----------
 
-## system/device-mode
-**类型：** 设置目录
+## system/device-mode 
+**类型：** Settings Directory
 
-当前 Device-mode 设置。模式和各项功能的开关在启动时生效，只能通过 [`update`](./device-mode/update.md) 更改，且需要物理确认。详情请参阅 [Device mode](./device-mode.md) 指南。
+Current device-mode settings. The mode and the per-feature switches apply at startup and can be changed only with [`update`](/docs/cli-reference/system/device-mode/update), which requires physical confirmation. See the [Device mode](/docs/cli-reference/system/device-mode) guide.
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="mode" typ="enum">

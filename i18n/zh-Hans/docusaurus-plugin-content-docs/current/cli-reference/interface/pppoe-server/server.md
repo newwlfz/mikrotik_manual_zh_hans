@@ -7,6 +7,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 translated_at: "2026-12-22T01:43:17.375Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "tm"
 ---
 
 -----------
@@ -15,29 +16,26 @@ translation_model: "deepseek-v4.1-flash"
 **类型：** 目录
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>
-<ArgTableRow arg="I" typ="invalid">Whether the server configuration is invalid.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">服务器配置是否无效。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="service-name" typ="string">The PPPoE service name. Server accepts clients that send a PADI message with service-names that match this setting, or if the service-name field in the PADI message is not set.</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum { <l2tp>:0xfffffffe }" mandatory="1">Interface that the clients are connected to.</ArgTableRow>
-<ArgTableRow arg="max-mtu" typ="num">Maximum Transmission Unit. The optimal value is the MTU of the interface the tunnel is working over reduced by 20 (so, for 1500-byte Ethernet link, set the MTU to 1480 to avoid fragmentation of packets).</ArgTableRow>
-<ArgTableRow arg="max-mru" typ="num">Maximum Receive Unit. The optimal value is the MTU of the interface the tunnel is working over reduced by 20 (so, for 1500-byte Ethernet link, set the MTU to 1480 to avoid fragmentation of packets).</ArgTableRow>
-<ArgTableRow arg="mrru" typ="num">Maximum packet size that can be received on the link. If a packet is bigger than tunnel MTU, it is split into multiple packets, allowing full-size IP or Ethernet packets to be sent over the tunnel.</ArgTableRow>
-<ArgTableRow arg="authentication" typ="ubit (pap, chap, mschap1, mschap2)">Authentication methods that the server accepts.</ArgTableRow>
-<ArgTableRow arg="keepalive-timeout" typ="enum (disabled) { disabled:0 }">Defines the time period (in seconds) after which the router starts sending keepalive packets every second. If no traffic and no keepalive responses arrive for twice the `keepalive-timeout`, the non-responding client is disconnected. Set to `disabled` to turn off echo packets.</ArgTableRow>
-<ArgTableRow arg="one-session-per-host" typ="bool">Allow only one session per host (determined by MAC address). If a host tries to establish a new session, the old one is closed.</ArgTableRow>
-<ArgTableRow arg="max-sessions" typ="num">Maximum number of clients that the AC can serve. `0` means no limitation.</ArgTableRow>
-<ArgTableRow arg="pado-delay" typ="num">Delay in milliseconds before sending PADO response.</ArgTableRow>
-<ArgTableRow arg="default-profile" typ="enum">Specifies which PPP profile configuration is used when establishing the tunnel.</ArgTableRow>
-<ArgTableRow arg="accept-empty-service" typ="bool">Accept PADI with empty service name if no matching PPPoE service is available.</ArgTableRow>
+<ArgTableRow arg="service-name" typ="string">PPPoE 服务名称。服务器接受发送 PADI 消息且其中的服务名称与此设置匹配的客户端，或者 PADI 消息中的 service-name 字段未设置的客户端。</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum { <l2tp>:0xfffffffe }" mandatory="1">客户端所连接的接口。</ArgTableRow>
+<ArgTableRow arg="max-mtu" typ="num">最大传输单元。最佳值为隧道所运行接口的 MTU 减去 20（因此，对于 1500 字节的 Ethernet 链路，将 MTU 设置为 1480，以避免数据包分片）。</ArgTableRow>
+<ArgTableRow arg="max-mru" typ="num">最大接收单元。最佳值为隧道所运行接口的 MTU 减去 20（因此，对于 1500 字节的以太网链路，将 MTU 设置为 1480 以避免数据包分片）。</ArgTableRow>
+<ArgTableRow arg="mrru" typ="num">链路上可接收的最大数据包大小。如果数据包大于隧道 MTU，则会将其拆分为多个数据包，从而支持通过隧道发送全尺寸 IP 或以太网数据包。</ArgTableRow>
+<ArgTableRow arg="authentication" typ="ubit (pap, chap, mschap1, mschap2)">服务器接受的身份验证方法。</ArgTableRow>
+<ArgTableRow arg="keepalive-timeout" typ="enum (disabled) { disabled:0 }">定义时间段（以秒为单位），在该时间段之后，路由器开始每秒发送 keepalive 数据包。如果在两倍 `keepalive-timeout` 时间内没有流量且未收到 keepalive 响应，则断开无响应的客户端。设置为 `disabled` 可关闭 echo 数据包。</ArgTableRow>
+<ArgTableRow arg="one-session-per-host" typ="bool">每个主机仅允许一个会话（由 MAC 地址确定）。如果主机尝试建立新会话，则关闭旧会话。</ArgTableRow>
+<ArgTableRow arg="max-sessions" typ="num">AC 可服务的最大客户端数量。`0` 表示无限制。</ArgTableRow>
+<ArgTableRow arg="pado-delay" typ="num">发送 PADO 响应前的延迟，以毫秒为单位。</ArgTableRow>
+<ArgTableRow arg="default-profile" typ="enum">指定建立隧道时使用的 PPP 配置文件。</ArgTableRow>
+<ArgTableRow arg="accept-empty-service" typ="bool">如果无匹配的 PPPoE 服务可用，则接受服务名为空的 PADI。</ArgTableRow>
 <ArgTableRow arg="pppoe-over-vlan-range" typ="multi { vlan-range: range [1 .. 4094]
- }">
-This setting allows a PPPoE server to operate over 802.1Q VLANs. Supports a range of VLAN IDs and individual VLANs specified with comma-separated values, for example: `100-115,120,122,128-130`.  
-
-When you specify the VLAN IDs, the PPPoE server will accept 802.1Q tagged packets from clients, and it will reply using the same VLAN. You then have an option to accept or drop untagged PPPoE clients on the same interface using the `accept-untagged` property.  
-You can configure the PPPoE server with `pppoe-over-vlan-range` setting even on VLAN interface enabling the QinQ setups as well. But keep in mind that the inner VLAN tag should be 802.1Q.
-</ArgTableRow>
-<ArgTableRow arg="accept-untagged" typ="bool">Whether to accept untagged (non-VLAN) PPPoE packets on the interface when `pppoe-over-vlan-range` is specified.</ArgTableRow>
+ }">此设置允许 PPPoE 服务器通过 802.1Q VLAN 运行。支持指定一系列 VLAN ID 和单个 VLAN，多个值以逗号分隔，例如：`100-115,120,122,128-130`。
+指定 VLAN ID 后，PPPoE 服务器将接受来自客户端的 802.1Q 带标签数据包，并使用相同的 VLAN 回复。然后，可使用 `accept-untagged` 属性选择接受或丢弃同一接口上的未标记 PPPoE 客户端。  
+即使配置在 VLAN 接口上，也可使用 `pppoe-over-vlan-range` 设置配置 PPPoE 服务器，从而启用 QinQ 配置。但请注意，内部 VLAN 标签应为 802.1Q。</ArgTableRow>
+<ArgTableRow arg="accept-untagged" typ="bool">当指定 `pppoe-over-vlan-range` 时，是否接受接口上未标记（非 VLAN）的 PPPoE 数据包。</ArgTableRow>
 </ArgTable>

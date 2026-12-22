@@ -3,9 +3,10 @@ sidebar_key: "cli-reference/system/health/settings"
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/system/health/settings
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:51:25.099Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -18,21 +19,21 @@ translation_model: "deepseek-v4.1-flash"
 配置设备的风扇和温度监控行为。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="fan-full-speed-temp" typ="num">Sets the temperature value at which the fan speed is increased to the maximum possible RPM. The fan controller reads the temperature from CPU, PHY, switch and SFP, and adjusts the fan speed based on the component with the highest temperature. Range: -273..65. Default: 65.</ArgTableRow>
-<ArgTableRow arg="fan-target-temp" typ="num">Sets the target temperature for the hottest component. The fan controller adjusts the fan behavior to keep the temperature in the target range. Range: -273..65. Default: 58.</ArgTableRow>
-<ArgTableRow arg="fan-min-speed-percent" typ="num">Sets the minimum percentage of the fan speed, so the fans do not drop below this value. The default varies by fan controller chip; current devices default to 12. Range: 0..100.</ArgTableRow>
-<ArgTableRow arg="fan-control-interval" typ="time">Sets the interval for reading the temperature data from the CPU, PHY, switch and SFP. This setting directly affects CPU usage. Range: 5..30 seconds. Default: 30s.</ArgTableRow>
-<ArgTableRow arg="fan-mode" typ="enum (manual | auto) { manual:0, auto:1 }">Selects the fan control mode. With `auto`, the device automatically switches to the auxiliary fan when the main fan fails. With `manual`, you select which fans run by using `use-fan` and `use-fan2`.</ArgTableRow>
-<ArgTableRow arg="use-fan" typ="enum (auxiliary | main) { auxiliary:0, main:1 }">Selects which fan to use in the manual fan-control mode.</ArgTableRow>
-<ArgTableRow arg="use-fan2" typ="enum (auxiliary | main) { auxiliary:0, main:1 }">Selects which second fan to use in the manual fan-control mode.</ArgTableRow>
-<ArgTableRow arg="fan-switch" typ="enum (auto | on | off) { auto:0, on:1, off:2 }">Sets the fan state: `auto` follows the automatic temperature control, `on` forces the fan to run, and `off` forces the fan to stop.</ArgTableRow>
-<ArgTableRow arg="fan-on-threshold" typ="num">Sets the temperature at which the fans are switched on.</ArgTableRow>
-<ArgTableRow arg="cpu-overtemp-check" typ="bool">Enables or disables CPU overtemperature monitoring. Available on ARM and ARM64 devices. Default: no.</ArgTableRow>
-<ArgTableRow arg="cpu-overtemp-threshold" typ="num">Sets the maximum temperature before the overtemperature protection is triggered. Range: 0..105. Default: 105.</ArgTableRow>
-<ArgTableRow arg="cpu-overtemp-startup-delay" typ="time">Sets the delay after startup before overtemperature monitoring is enabled. Default: 1m.</ArgTableRow>
+<ArgTableRow arg="fan-full-speed-temp" typ="num">设置风扇转速提升至最大可能 RPM 的温度值。风扇控制器从 CPU、PHY、switch 和 SFP 读取温度，并根据温度最高的组件调整风扇转速。范围：-273..65。默认：65。</ArgTableRow>
+<ArgTableRow arg="fan-target-temp" typ="num">设置温度最高组件的目标温度。风扇控制器调整风扇行为，使温度保持在目标范围内。范围：-273..65。默认：58。</ArgTableRow>
+<ArgTableRow arg="fan-min-speed-percent" typ="num">设置风扇转速的最低百分比，使风扇转速不低于该值。默认值因风扇控制器芯片而异；当前设备默认为 12。范围：0..100。</ArgTableRow>
+<ArgTableRow arg="fan-control-interval" typ="time">设置从 CPU、PHY、switch 和 SFP 读取温度数据的时间间隔。此设置直接影响 CPU 使用率。范围：5..30 秒。默认：30 秒。</ArgTableRow>
+<ArgTableRow arg="fan-mode" typ="enum (manual | auto) { manual:0, auto:1 }">选择风扇控制模式。使用 `auto` 时，主风扇出现故障后设备会自动切换到辅助风扇。使用 `manual` 时，通过 `use-fan` 和 `use-fan2` 选择要运行的风扇。</ArgTableRow>
+<ArgTableRow arg="use-fan" typ="enum (auxiliary | main) { auxiliary:0, main:1 }">选择手动风扇控制模式下要使用的风扇。</ArgTableRow>
+<ArgTableRow arg="use-fan2" typ="enum (auxiliary | main) { auxiliary:0, main:1 }">选择手动风扇控制模式下要使用的第二个风扇。</ArgTableRow>
+<ArgTableRow arg="fan-switch" typ="enum (auto | on | off) { auto:0, on:1, off:2 }">设置风扇状态：`auto` 遵循自动温度控制，`on` 强制风扇运行，`off` 强制风扇停止。</ArgTableRow>
+<ArgTableRow arg="fan-on-threshold" typ="num">设置风扇启动时的温度。</ArgTableRow>
+<ArgTableRow arg="cpu-overtemp-check" typ="bool">启用或禁用 CPU 过温监控。适用于 ARM 和 ARM64 设备。默认：no。</ArgTableRow>
+<ArgTableRow arg="cpu-overtemp-threshold" typ="num">设置触发过温保护前的最高温度。范围：0..105。默认：105。</ArgTableRow>
+<ArgTableRow arg="cpu-overtemp-startup-delay" typ="time">设置启动后延迟多久启用过温监控。默认：1m。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="active-fan" typ="enum (auxiliary | main | none) { auxiliary:0, main:1, none:2 }">Fan that is currently in use.</ArgTableRow>
-<ArgTableRow arg="active-fan2" typ="enum (auxiliary | main | none) { auxiliary:0, main:1, none:2 }">Second fan that is currently in use.</ArgTableRow>
+<ArgTableRow arg="active-fan" typ="enum (auxiliary | main | none) { auxiliary:0, main:1, none:2 }">当前正在使用的风扇。</ArgTableRow>
+<ArgTableRow arg="active-fan2" typ="enum (auxiliary | main | none) { auxiliary:0, main:1, none:2 }">当前正在使用的第二个风扇。</ArgTableRow>
 </ArgTable>

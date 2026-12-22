@@ -3,9 +3,10 @@ sidebar_key: "cli-reference/ip/kid-control"
 title: "kid-control"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/kid-control
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-22T02:51:25.099Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -16,71 +17,71 @@ translation_model: "deepseek-v4.1-flash"
 Kid Control 的 Profiles：每天允许的时间以及孩子设备的速率限制。参见 [Kid Control](./kid-control.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">The profile is disabled and does not restrict its devices.</ArgTableRow>
-<ArgTableRow arg="P" typ="paused">The profile is paused: its devices are blocked.</ArgTableRow>
-<ArgTableRow arg="B" typ="blocked">The devices of the profile are blocked now.</ArgTableRow>
-<ArgTableRow arg="L" typ="rate-limited">The devices of the profile are rate-limited now.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">该配置文件已禁用，不会限制其设备。</ArgTableRow>
+<ArgTableRow arg="P" typ="paused">该配置文件已暂停：其设备已被阻止。</ArgTableRow>
+<ArgTableRow arg="B" typ="blocked">该配置文件中的设备现已被阻止。</ArgTableRow>
+<ArgTableRow arg="L" typ="rate-limited">该配置文件中的设备现已被限速。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Name of the profile, usually the name of the child.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">配置文件的名称，通常为子项的名称。</ArgTableRow>
 <ArgTableRow arg="sun" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Sunday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 6h-21h.</ArgTableRow>
+ }">星期日允许访问互联网的时段，例如 `8h-20h`。空值（`""`）表示当天不允许访问。默认值：6h-21h。</ArgTableRow>
 <ArgTableRow arg="mon" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Monday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 7h-21h.</ArgTableRow>
+ }">星期一允许访问互联网的时段，例如 `8h-20h`。空值（`""`）表示当天不允许访问。默认值：7h-21h。</ArgTableRow>
 <ArgTableRow arg="tue" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Tuesday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 7h-21h.</ArgTableRow>
+ }">星期二允许访问互联网的时段，例如 `8h-20h`。空值（`""`）表示当天不允许访问。默认值：7h-21h。</ArgTableRow>
 <ArgTableRow arg="wed" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Wednesday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 7h-21h.</ArgTableRow>
+ }">周三允许互联网访问的时间段，例如 `8h-20h`。空值（`""`）表示当天不允许访问。默认值：7h-21h。</ArgTableRow>
 <ArgTableRow arg="thu" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Thursday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 7h-21h.</ArgTableRow>
+ }">周四允许互联网访问的时间段，例如 `8h-20h`。空值（`""`）表示当天不允许访问。默认值：7h-21h。</ArgTableRow>
 <ArgTableRow arg="fri" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Friday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 7h-22h.</ArgTableRow>
+ }">周五允许互联网访问的时间段，例如 `8h-20h`。空值（`""`）表示当天不允许访问。默认值：7h-22h。</ArgTableRow>
 <ArgTableRow arg="sat" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Saturday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 6h-22h.</ArgTableRow>
-<ArgTableRow arg="rate-limit" typ="string">Data rate limit of each device of the profile during the allowed time, for example `3M`, or `2M/1M` for separate values. The router applies it with a dynamic simple queue. Default: empty (no limit).</ArgTableRow>
+ }">周六允许互联网访问的时间段，例如 `8h-20h`。空值（`""`）表示当天不允许访问。默认值：6h-22h。</ArgTableRow>
+<ArgTableRow arg="rate-limit" typ="string">该配置文件下每个设备在允许时间内的速率限制，例如 `3M`，或分别指定上下行时使用 `2M/1M`。路由器通过动态简单队列应用该限制。默认：空（无限制）。</ArgTableRow>
 <ArgTableRow arg="tur-sun" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Sunday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+ }">星期日一天中不应用 `rate-limit` 的时间段（不限速时间）。该时间段本身不授予访问权限：在允许时间之外，设备仍保持封锁状态。默认：空。</ArgTableRow>
 <ArgTableRow arg="tur-mon" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Monday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+ }">星期一一天中不应用 `rate-limit` 的时间段（不限速时间）。该时间段本身不授予访问权限：在允许时间之外，设备仍保持封锁状态。默认：空。</ArgTableRow>
 <ArgTableRow arg="tur-tue" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Tuesday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+ }">星期二一天中不应用 `rate-limit` 的时间段（不限速时间）。该时间段本身不授予访问权限：在允许时间之外，设备仍保持封锁状态。默认：空。</ArgTableRow>
 <ArgTableRow arg="tur-wed" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Wednesday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+ }">周三中 `rate-limit` 不适用的时间段（不限制速率的时段）。该设置本身不授予访问权限：在允许的时间段之外，设备仍保持封锁状态。默认值：空。</ArgTableRow>
 <ArgTableRow arg="tur-thu" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Thursday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+ }">周四中 `rate-limit` 不适用的时间段（不限制速率的时段）。该设置本身不授予访问权限：在允许的时间段之外，设备仍保持封锁状态。默认值：空。</ArgTableRow>
 <ArgTableRow arg="tur-fri" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Friday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+ }">周五中 `rate-limit` 不适用的时间段（不限制速率的时段）。该设置本身不授予访问权限：在允许的时间段之外，设备仍保持封锁状态。默认值：空。</ArgTableRow>
 <ArgTableRow arg="tur-sat" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]
  }
- }">Time of day on Saturday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+ }">周六中 `rate-limit` 不适用的时间段（不限制速率的时段）。该设置本身不授予访问权限：在允许的时间段之外，设备仍保持封锁状态。默认值：空。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

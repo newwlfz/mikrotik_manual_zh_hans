@@ -7,8 +7,8 @@ captured_at: '2026-12-21T10:04:37.938Z'
 
 -----------
 
-## interface/bridge/port
-**类型：** 目录
+## interface/bridge/port 
+**类型：** Directory
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
@@ -79,7 +79,7 @@ Split horizon group. Ports in the same group do not forward traffic to each othe
 Default: none.
 </ArgTableRow>
 <ArgTableRow arg="hw" typ="bool">
-Allows enabling or disabling [hardware offloading](../../../bridging-and-switching.md#bridge-hardware-offloading) on interfaces capable of it. Ignored for software interfaces such as [EoIP](../eoip.md) or [VLAN](./vlan.md). Some bridge and port settings disable offloading automatically, see the `H` flag in `print`.
+Allows enabling or disabling [hardware offloading](/docs/bridging-and-switching#bridge-hardware-offloading) on interfaces capable of it. Ignored for software interfaces such as [EoIP](/docs/cli-reference/interface/eoip) or [VLAN](/docs/cli-reference/interface/bridge/vlan). Some bridge and port settings disable offloading automatically, see the `H` flag in `print`.
 
 Default: yes.
 </ArgTableRow>
