@@ -3,20 +3,16 @@ sidebar_key: "cli-reference/tr069-client"
 sidebar_position: 39
 title: "tr069-client"
 source: https://manual.mikrotik.com/docs/cli-reference/tr069-client
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## tr069-client 
+## tr069-client
 **软件包：** tr069-client
-**类型：** Settings Directory
+**类型：** 设置目录
 
-TR-069（CWMP）客户端设置，用于将路由器连接到自动配置服务器（ACS）。仅当安装了 `tr069-client` 软件包时，此菜单才可用。有关配置方法以及路由器支持的 RPC，请参阅 [TR-069](/docs/management-tools/tr-069)。
+TR-069（CWMP）客户端设置，用于将路由器连接到自动配置服务器（ACS）。仅当安装了 `tr069-client` 软件包时，此菜单才可用。有关配置方法以及路由器支持的 RPC，请参阅 [TR-069](../management-tools/tr-069.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">启用 CWMP 客户端。与 `acs-url` 一起启用后，客户端会与 ACS 启动会话。默认：`no`。</ArgTableRow>

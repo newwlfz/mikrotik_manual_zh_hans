@@ -3,17 +3,13 @@ sidebar_key: "cli-reference/routing/ospf/lsa"
 sidebar_position: 5
 title: "lsa"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/lsa
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## routing/ospf/lsa 
-**类型：** Directory
+## routing/ospf/lsa
+**类型：** 目录
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="S" typ="self-originated">该 LSA 是否由路由器自身发起。</ArgTableRow>

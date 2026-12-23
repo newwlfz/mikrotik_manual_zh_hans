@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/ip/hotspot/profile"
 sidebar_position: 5
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/profile
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## ip/hotspot/profile 
-**类型：** Directory
+**类型：** 目录
 
-`/ip/hotspot/profile` 菜单列出服务器配置文件。配置文件保存 HotSpot 服务器共享的设置：登录页面的地址和 DNS 名称、登录方式、HTML 目录以及 RADIUS 设置。请参阅 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 指南。
+`/ip/hotspot/profile` 菜单列出服务器配置文件。配置文件保存 HotSpot 服务器共享的设置：登录页面的地址和 DNS 名称、登录方式、HTML 目录以及 RADIUS 设置。请参阅 [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">默认配置文件。无法删除。</ArgTableRow>

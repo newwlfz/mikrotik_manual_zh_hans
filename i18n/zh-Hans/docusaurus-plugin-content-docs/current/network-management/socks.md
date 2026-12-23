@@ -7,10 +7,7 @@ tags:
   - 'access-control'
   - 'proxy'
 source: https://manual.mikrotik.com/docs/network-management/socks
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 SOCKS 是用于 TCP 连接的代理协议。支持 SOCKS 的应用程序连接到代理，指明其想要访问的目标，由代理建立连接并转发数据。由于连接由代理建立，能够访问代理的应用程序便可以使用原本会被防火墙规则阻止的目标，同时你可以在一个地方统一控制允许哪些客户端和哪些目标。SOCKS 适用于任何基于 TCP 的协议，例如 HTTP、FTP 或 SSH。

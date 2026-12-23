@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/port/remote-access"
 sidebar_position: 1
 title: "remote-access"
 source: https://manual.mikrotik.com/docs/cli-reference/port/remote-access
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## port/remote-access 
-**类型：** Directory
+## port/remote-access
+**类型：** 目录
 
-通过网络远程访问串行设备：RouterOS 将 `/port` 列表中的某个端口与网络中的对端连接。该端口必须空闲；请先从串行控制台释放 `serial0`。详情请参阅 [Ports](/docs/hardware/ports#access-a-serial-device-remotely)。
+通过网络远程访问串行设备：RouterOS 将 `/port` 列表中的某个端口与网络中的对端连接。该端口必须空闲；请先从串行控制台释放 `serial0`。详情请参阅 [端口](../../hardware/ports.md#access-a-serial-device-remotely)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用。</ArgTableRow>

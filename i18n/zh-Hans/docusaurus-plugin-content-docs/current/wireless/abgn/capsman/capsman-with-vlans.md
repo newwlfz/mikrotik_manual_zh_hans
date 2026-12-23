@@ -8,10 +8,7 @@ tags:
   - 'vlan'
   - 'bridging'
 source: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "使用 CAPsMAN 的办公室 Wi-Fi（wireless 软件包）"
 ---
 

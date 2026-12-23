@@ -2,11 +2,11 @@
 sidebar_key: "cli-reference/interface/ethernet/switch/qos/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_source: "llm"
 ---
 
 -----------
@@ -25,17 +25,17 @@ translation_source: "tm"
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="profile" typ="enum" syscap="crs_prestera">默认分配给入口数据包的 QoS 配置文件。在非信任端口（`trust-l2=ignore`、`trust-l3=ignore`）上，它适用于所有入口数据包。在信任端口上，它仅适用于信任标头未覆盖的数据包（启用 `trust-l3` 时的非 IP 数据包，启用 `trust-l2` 时的未标记数据包）；映射查找失败时使用 `default` 配置文件。有关信任表，请参阅 [QoS 页面](/docs/bridging-and-switching/quality-of-service#port-profile-and-map-relation)。默认值：`default`。</ArgTableRow>
+<ArgTableRow arg="profile" typ="enum" syscap="crs_prestera">默认分配给入口数据包的 QoS 配置文件。在非信任端口（`trust-l2=ignore`、`trust-l3=ignore`）上，它适用于所有入口数据包。在信任端口上，它仅适用于信任标头未覆盖的数据包（启用 `trust-l3` 时的非 IP 数据包，启用 `trust-l2` 时的未标记数据包）；映射查找失败时使用 `default` 配置文件。有关信任表，请参阅 [QoS 页面](../../../../../bridging-and-switching/quality-of-service.md#port-profile-and-map-relation)。默认值：`default`。</ArgTableRow>
 <ArgTableRow arg="map" typ="enum" syscap="crs_prestera">用于可信数据包的 QoS 数据包到配置文件映射表。在仅支持内置映射的 98DX3236 交换芯片上，用户定义的映射保持未激活状态（`I` 标志）。默认值：`default`。</ArgTableRow>
 <ArgTableRow arg="trust-l2" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">
-端口是否信任入站数据包的二层报头（VLAN PCP）以在 [map/vlan](/docs/cli-reference/interface/ethernet/switch/qos/map/vlan) 中查找 QoS 配置文件。对于 IP 数据包，`trust-l3` 的 DSCP 查找具有更高优先级。请参阅 [QoS 页面](/docs/bridging-and-switching/quality-of-service#port-profile-and-map-relation)上的信任表。
+端口是否信任入站数据包的二层报头（VLAN PCP）以在 [map/vlan](./map/vlan.md) 中查找 QoS 配置文件。对于 IP 数据包，`trust-l3` 的 DSCP 查找具有更高优先级。请参阅 [QoS 页面](../../../../../bridging-and-switching/quality-of-service.md#port-profile-and-map-relation)上的信任表。
 - `ignore`（默认）- 不使用 PCP 字段。
 - `trust` - 根据 VLAN 标记数据包的 PCP 查找配置文件；转发后的数据包将获得所选配置文件的 PCP。
 - `keep` - 根据 PCP 查找配置文件，并且当数据包在入站和出站时均带有 VLAN 标记时，保留原始 PCP。
 CPU 端口（`switch1-cpu`）使用 `keep`。
 </ArgTableRow>
 <ArgTableRow arg="trust-l3" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">
-端口是否信任入站数据包的 Layer 3 头部（IP DSCP），以在 [map/ip](/docs/cli-reference/interface/ethernet/switch/qos/map/ip) 中查找 QoS 配置文件。DSCP 查找优先于 PCP 查找。请参阅 [QoS 页面](/docs/bridging-and-switching/quality-of-service#port-profile-and-map-relation)中的信任表。
+端口是否信任入站数据包的 Layer 3 头部（IP DSCP），以在 [map/ip](./map/ip.md) 中查找 QoS 配置文件。DSCP 查找优先于 PCP 查找。请参阅 [QoS 页面](../../../../../bridging-and-switching/quality-of-service.md#port-profile-and-map-relation)中的信任表。
 - `ignore`（默认）- 不使用 DSCP 字段。
 - `trust` - 根据 IP 数据包的 DSCP 查找配置文件；当没有匹配的配置文件时，使用 `default` 配置文件。转发的数据包使用所选配置文件的 DSCP。
 - `keep` - 根据 DSCP 查找配置文件，并在转发的数据包中保留原始 DSCP。
@@ -43,7 +43,7 @@ CPU 端口（`switch1-cpu`）使用 `keep`。
 </ArgTableRow>
 <ArgTableRow arg="cut-through" typ="enum (auto | tagged-only | all | disabled) { auto:0, tagged-only:1, all:2, disabled:3 }" syscap="switch-marvell">此端口接收数据包的直通转发模式</ArgTableRow>
 <ArgTableRow arg="tx-manager" typ="enum" syscap="crs_prestera">此端口出方向流量的 QoS Tx Manager。内置的 `offline` Tx Manager 仅保留最少的队列缓冲区，从而为其他端口释放缓冲区；仅将其用于保持断连的端口，不要用于 CPU 端口。默认：`default`。</ArgTableRow>
-<ArgTableRow arg="pfc" typ="enum" syscap="!prestera-ac3">此端口入方向流量的 Priority Flow Control 配置文件。</ArgTableRow>
+<ArgTableRow arg="pfc" typ="enum" syscap="!prestera-ac3">此端口入站流量的优先级流控制（PFC）配置文件。分配了 PFC 配置文件（内置的 `disabled` 配置文件除外）的端口将使用 PFC 而不是 IEEE 802.3x 流控制，请参阅 [PFC](../../../../../bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc)。</ArgTableRow>
 <ArgTableRow arg="egress-rate-queue0" typ="num" syscap="switch-rate">队列 0 的出方向速率限制。PFC 接收也会使用该速率计算暂停时间。对于已启用 PFC 但未设置速率的流量类别，交换机使用链路速率。</ArgTableRow>
 <ArgTableRow arg="egress-rate-queue1" typ="num" syscap="switch-rate">队列 1 的出方向速率限制。PFC 接收也会使用该速率计算暂停时间。对于已启用 PFC 但未设置速率的流量类别，交换机使用链路速率。</ArgTableRow>
 <ArgTableRow arg="egress-rate-queue2" typ="num" syscap="switch-rate">队列 2 的出方向速率限制。PFC 接收也会使用该速率计算暂停时间。对于已启用 PFC 但未设置速率的流量类别，交换机使用链路速率。</ArgTableRow>
@@ -74,7 +74,7 @@ CPU 端口（`switch1-cpu`）使用 `keep`。
       drop-queue1-byte:  2 526 144
 ```
 
-**Port Resources/Usage**
+**端口资源/使用情况**
 
 :::danger
 由于硬件限制，某些交换机芯片型号在访问 QoS 端口 `usage` 数据时可能会导致流量中断。端口 `usage` 仅用于诊断/故障排查。如需监控，请改用 QoS `monitor` 或端口 `stats`。
@@ -142,22 +142,22 @@ pfc3-resume-threshold:        10 240
  }">通过该端口发送的字节总数。</ArgTableRow>
 <ArgTableRow arg="packet-use" typ="num" syscap="!switch-marvell">端口的数据包使用情况。当前在所有端口队列中排队的数据包数量。</ArgTableRow>
 <ArgTableRow arg="byte-use" typ="num">端口字节使用量。当前为已入队数据包分配的硬件缓冲区大小（以字节为单位）。由于缓冲区按块分配（通常每块 256B），已分配的缓冲区大小可能大于实际有效载荷。</ArgTableRow>
-<ArgTableRow arg="queue0-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 0 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue1-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 1 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue2-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 2 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue3-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 3 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue4-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 4 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue5-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 5 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue6-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 6 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue7-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 7 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue0-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 0 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue1-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 1 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue2-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 2 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue3-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 3 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue4-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 4 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue5-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 5 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue6-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 6 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
-<ArgTableRow arg="queue7-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 7 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue0-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 0 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue1-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 1 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue2-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 2 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue3-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 3 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue4-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 4 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue5-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 5 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue6-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 6 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue7-shared-packet-cap" typ="num" syscap="prestera-bc2">队列 7 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue0-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 0 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue1-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 1 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue2-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 2 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue3-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 3 的共享队列容量（单个队列容量 + 共享缓冲区）。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue4-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 4 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue5-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 5 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue6-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 6 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
+<ArgTableRow arg="queue7-shared-byte-cap" typ="num" syscap="!prestera-ac3">队列 7 的共享队列容量（单个队列容量 + 共享缓冲区）。在不支持 Dynamic Buffers 的交换芯片上，在队列上启用 WRED 或 ECN 会降低该值（请参阅 [QoS 设置](./settings.md) 中的 `wred-threshold`）。</ArgTableRow>
 <ArgTableRow arg="queue0-packet-cap" typ="num" syscap="!switch-marvell">单个队列容量。队列 0 中可入队的最大数据包数。</ArgTableRow>
 <ArgTableRow arg="queue1-packet-cap" typ="num" syscap="!switch-marvell">单个队列容量。队列 1 中可入队的最大数据包数。</ArgTableRow>
 <ArgTableRow arg="queue2-packet-cap" typ="num" syscap="!switch-marvell">单个队列容量。队列 2 中可入队的最大数据包数。</ArgTableRow>

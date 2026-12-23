@@ -2,20 +2,16 @@
 sidebar_key: "cli-reference/cmr/client"
 title: "client"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/client
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## cmr/client 
-**Conditions:** !smips
-**类型：** Settings Directory
+**条件：** !smips
+**类型：** 设置目录
 
-有关 CMR-Client 及其用法的概述，请参阅 [CMR-Client](/docs/cli-reference/cmr/client) 文档。
+有关 CMR-Client 及其用法的概述，请参阅 [CMR-Client](./client.md) 文档。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">CMR 客户端是否启用。默认：否。</ArgTableRow>
@@ -25,7 +21,7 @@ translation_source: "tm"
 定义远程设备在本设备接受配对之前必须执行的操作：
 - **none** - 本设备自动接受配对，无需额外检查
 - **password**（默认）- 远程设备可通过提供本设备上 RouterOS 用户的用户名和密码来批准配对；CMR 没有单独的配对密码
-- **confirm** - 必须在本设备上使用 [`/cmr/client/pair`](/docs/cli-reference/cmr/client/pair) 在本地批准配对；无法从远程侧批准
+- **confirm** - 必须在本设备上使用 [`/cmr/client/pair`](./client/pair.md) 在本地批准配对；无法从远程侧批准
 </ArgTableRow>
 <ArgTableRow arg="controller-addresses" typ="multi { array-id, address: address (flags=46Dv)
  }" unset="1">指定要使用的控制器 IP 地址。当客户端可通过邻居发现或 DNS（`_cmr._tcp.lan`，或 `_cmr._tcp.` 后跟来自 DHCP 的域名）自动发现控制器时，该设置为可选；当无法自动确定控制器地址时，必须配置该设置。</ArgTableRow>

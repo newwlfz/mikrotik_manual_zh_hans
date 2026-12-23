@@ -6,10 +6,7 @@ description: "本页介绍 MikroTik RouterOS 的脚本编写技巧，强调应�
 tags:
   - 'scripting'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/scripting-tips-and-tricks
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "脚本编写技巧与提示"
 ---
 

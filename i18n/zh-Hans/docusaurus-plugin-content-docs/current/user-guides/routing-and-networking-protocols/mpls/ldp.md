@@ -7,10 +7,7 @@ tags:
   - 'mpls'
   - 'ldp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/ldp
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 RouterOS 为 IPv4 和 IPv6 实现标签分发协议（LDP，[RFC 5036](https://www.rfc-editor.org/rfc/rfc5036) 和 [RFC 7552](https://www.rfc-editor.org/rfc/rfc7552)）。LDP 路由器（标签交换路由器，LSR）交换其路由表中路由的标签，从而沿路由协议的路径建立标签交换路径（LSP）。标签交换的工作方式请参阅 [MPLS](./ldp.md)。

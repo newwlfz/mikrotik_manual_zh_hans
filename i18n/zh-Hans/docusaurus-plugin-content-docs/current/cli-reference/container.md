@@ -2,20 +2,16 @@
 sidebar_key: "cli-reference/container"
 title: "container"
 source: https://manual.mikrotik.com/docs/cli-reference/container
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## container 
+## container
 **软件包：** container
-**类型：** Directory
+**类型：** 目录
 
-Container 用于在路由器上运行 Linux 容器镜像（OCI）。必须安装 `container` 软件包，并在 device-mode 中启用 Container 功能。请参阅 [Container](/docs/containers)。
+Container 用于在路由器上运行 Linux 容器镜像（OCI）。必须安装 `container` 软件包，并在 device-mode 中启用 Container 功能。请参阅 [Container](../containers.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="S" typ="stopped">Container 已停止。</ArgTableRow>
@@ -38,7 +34,7 @@ Container 用于在路由器上运行 Linux 容器镜像（OCI）。必须安装
 <ArgTableRow arg="name" typ="string">Container 的名称。</ArgTableRow>
 <ArgTableRow arg="privileged" typ="bool"></ArgTableRow>
 <ArgTableRow arg="interface" typ="multi { interface: iface_enum
- }" mandatory="1">Container 的 veth 接口（请参阅 [veth](/docs/cli-reference/interface/veth)）。</ArgTableRow>
+ }" mandatory="1">Container 的 veth 接口（请参阅 [veth](./interface/veth.md)）。</ArgTableRow>
 <ArgTableRow arg="env" typ="object { key-and-value-element: super { !
 , key-and-value: composite { key: string
 , value: string
@@ -99,7 +95,7 @@ Container 用于在路由器上运行 Linux 容器镜像（OCI）。必须安装
  }">Container 可运行的 CPU 核心。</ArgTableRow>
 <ArgTableRow arg="memory-high" typ="num">软内存限制，单位为字节：超过该值后，Container 的进程会被限流，并承受内存回收压力。如果此项和全局值均已设置，则采用较小者。默认值：`unlimited`。</ArgTableRow>
 <ArgTableRow arg="memory-max" typ="num">硬内存限制，单位为字节。超过该限制的 Container 会被终止；随后 `/container/print` 会显示注释 `killed due to out of memory`。小于 1 MB 的值会被拒绝。如果此项和 `/container/config` 中的全局值均已设置，则采用较小者。默认值：`unlimited`。</ArgTableRow>
-<ArgTableRow arg="swap-max" typ="num">Container 可用的最大交换空间，单位为字节。需要在路由器上启用 swap（请参阅 [交换空间](/docs/hardware/disks)）。默认值：`unlimited`。</ArgTableRow>
+<ArgTableRow arg="swap-max" typ="num">Container 可用的最大交换空间，单位为字节。需要在路由器上启用 swap（请参阅 [交换空间](../hardware/disks.md)）。默认值：`unlimited`。</ArgTableRow>
 <ArgTableRow arg="devices" typ="object { dst-size-mode: composite { device: enum
 , container-dev-name: string
  }

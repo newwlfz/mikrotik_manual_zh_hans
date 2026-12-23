@@ -2,20 +2,16 @@
 sidebar_key: "cli-reference/interface/vpls"
 title: "vpls"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vpls
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/vpls 
-**Conditions:** !smips
-**类型：** Directory
+**条件：** !smips
+**类型：** 目录
 
-所有 VPLS 接口的列表。该菜单还会显示基于 BGP 的 VPLS 所创建的动态接口。请参阅 [VPLS](/docs/cli-reference/interface/vpls)。
+所有 VPLS 接口的列表。该菜单还会显示基于 BGP 的 VPLS 所创建的动态接口。请参阅 [VPLS](./vpls.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
@@ -40,7 +36,7 @@ translation_source: "tm"
 <ArgTableRow arg="pw-type" typ="enum (tagged-ethernet | raw-ethernet | vpls)" unset="1">伪线类型（RFC 4447 第 5.2 节）。默认使用 `raw-ethernet`。</ArgTableRow>
 <ArgTableRow arg="pw-l2mtu" typ="num" unset="1">向远端对等体通告的 L2MTU 值（RFC 4447 第 5.2 节）。</ArgTableRow>
 <ArgTableRow arg="pw-control-word" typ="enum (default | enabled | disabled)" unset="1">
-伪线是否使用 Control Word（RFC 4623 第 4 节），该机制允许路由器对超出 MPLS MTU 的帧进行分片和重组。详情请参阅 [VPLS Control Word](/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word) 一文。
+伪线是否使用 Control Word（RFC 4623 第 4 节），该机制允许路由器对超出 MPLS MTU 的帧进行分片和重组。详情请参阅 [VPLS Control Word](../../user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md) 一文。
 - `default`（默认）- LDP 信令和 BGP 信令的 VPLS 使用 Control Word。Cisco 风格的 VPLS 不使用。
 - `enabled` - 使用 Control Word。
 - `disabled` - 不使用 Control Word。
@@ -52,6 +48,6 @@ translation_source: "tm"
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="bgp-vpls" typ="enum">用于创建动态 VPLS 接口的 [BGP VPLS](/docs/cli-reference/interface/vpls) 实例的名称（RFC 4761 第 3.2 节）。</ArgTableRow>
-<ArgTableRow arg="bgp-vpls-prfx" typ="string">用于创建动态 VPLS 接口的 [BGP VPLS](/docs/cli-reference/interface/vpls) 实例的前缀（RFC 4761 第 3.2 节）。</ArgTableRow>
+<ArgTableRow arg="bgp-vpls" typ="enum">用于创建动态 VPLS 接口的 [BGP VPLS](./vpls.md) 实例的名称（RFC 4761 第 3.2 节）。</ArgTableRow>
+<ArgTableRow arg="bgp-vpls-prfx" typ="string">用于创建动态 VPLS 接口的 [BGP VPLS](./vpls.md) 实例的前缀（RFC 4761 第 3.2 节）。</ArgTableRow>
 </ArgTable>

@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/routing/filter/filter-wizard"
 sidebar_position: 5
 title: "filter-wizard"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/filter/filter-wizard
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## routing/filter/filter-wizard 
-**类型：** Command
+**类型：** 命令
 
-根据参数构建路由过滤规则，并以注释 `added by filter-wizard` 将其添加到链的末尾。该命令会打印它添加的规则，或打印错误，错误还会以 `route` 和 `error` 主题记录到日志中。值前面的 `!` 会对匹配条件取反，例如 `dst=!192.0.2.0/24` 得到 `dst != 192.0.2.0/24`。请参阅[路由选择与过滤](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)。
+根据参数构建路由过滤规则，并以注释 `added by filter-wizard` 将其添加到链的末尾。该命令会打印它添加的规则，或打印错误，错误还会以 `route` 和 `error` 主题记录到日志中。值前面的 `!` 会对匹配条件取反，例如 `dst=!192.0.2.0/24` 得到 `dst != 192.0.2.0/24`。请参阅[路由选择与过滤](../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="chain" typ="enum">添加规则的链。</ArgTableRow>

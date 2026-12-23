@@ -2,7 +2,10 @@
 title: "RB3011UiAS-RM"
 slug: /rb3011uias-rm
 source: https://manual.mikrotik.com/hardware/rb3011uias-rm
-captured_at: '2026-12-21T10:04:38.427Z'
+captured_at: '2026-12-23T17:12:37.001Z'
+translated_at: "2026-12-23T17:37:19.641Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 ---
 
 本指南可下载为 <a href="/assets/files/rb3011uias-rm-3552713c3adc44e39488b4b929de7427.pdf" target="_blank" rel="noopener">PDF 文件</a>。

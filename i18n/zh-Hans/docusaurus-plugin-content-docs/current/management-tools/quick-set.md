@@ -8,10 +8,11 @@ tags:
   - 'quickset'
   - 'wireless'
 source: https://manual.mikrotik.com/docs/management-tools/quick-set
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 sidebar_label: "快速设置"
 ---
 
@@ -120,6 +121,26 @@ Quick Set 适用于所有出厂时带有某种默认配置的设备。没有配�
 查看无线、互联网和 LAN 设置后，选择 **OK** 保存并关闭 Quick Set，或选择 **Apply** 保存并保持窗口打开。更改 LAN IP 地址可能会断开基于 IP 的 WinBox 会话；请使用新地址重新连接路由器。更改 Wi-Fi 后，请使用新的网络名称和密码重新连接无线设备。
 
 在常规配置过程中，请勿改动 **Reset Configuration**：它会重置路由器配置，而不是保存你的修改。
+
+## hAP be³ Media 上的 Home AP {#home-ap-on-hap-be-media}
+
+在 hAP be³ Media 上，Quick Set 只有一种模式 **Home AP**，没有模式选择器。标题下方的徽标在路由器为默认配置时显示 **INACTIVE**，使用 Quick Set 应用配置后显示 **ACTIVE**。选择 **Apply Configuration** 保存更改。
+
+**Wireless** 部分包含以下字段：
+
+- **Network Name**：三个频段（2.4 GHz、5 GHz 和 6 GHz）上主网络使用同一个名称。
+- **Country**：使用路由器的国家。
+- **WiFi Password**：主网络的密码。
+- **WPS Accept**：允许处于 WPS 模式的设备加入网络。
+- **Guest Network**：为访客添加一个独立网络，具有自己的名称和密码。Quick Set 会根据主网络名称建议一个名称，并在访客网络上启用客户端隔离。
+- **IoT Network** 和 **IoT WiFi Password**：仅位于 2.4 GHz 频段上的独立网络，使用 WPA2。
+- **Local Clients**：已连接的设备及其名称、MAC 地址、运行时间和信号强度。
+
+Quick Set 会将 Wi-Fi 设置保存为 `/interface/wifi/network` 菜单中的条目，并带有注释 `quickset: main`、`quickset: iot` 和 `quickset: guest`。有关该菜单，请参阅 [Network](../wireless/wifi.md#network)；有关在终端中完成相同设置的方法，请参阅 [hAP be³ Media 入门指南](../wireless/wifi/first-steps-hap-be3-media.md)。
+
+**Internet**、**Local Network**、**VPN** 和系统控制项具有为 HomeAP 描述的字段，但存在以下差异：**Internet** 没有 **Port**、**MAC server** 和 **Discovery** 字段，而 **Local Network** 增加了 **DHCP Server Range** 和 **Port Mapping**。
+
+**VPN Access** 启用带 IPsec 的 L2TP 服务器和用户 `vpn`，并开启 **VPN Address** 中显示的 DDNS 名称。PPTP 保持禁用。Quick Set 还会添加允许来自 Internet 的 L2TP/IPsec 连接的防火墙规则（UDP 端口 500、1701 和 4500），VPN 客户端则从 `192.168.89.0/24` 获取地址。
 
 ## FAQ
 

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/tx-manager/queue"
 sidebar_position: 1
 title: "queue"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -45,9 +41,9 @@ translation_source: "tm"
 <ArgTableRow arg="queue-buffers" typ="alt { queue-buffers-pct: num [ .. 100]
 , queue-buffers-byte: num [1536 .. 67108864]
  }" syscap="!switch-marvell">分配给该队列的硬件 Tx 缓冲区数量。除 **auto** 之外的任何值都不按端口数量进行缩放，即该值会在与 Tx Manager 关联的端口之间拆分。以百分比给出时，表示 tx-manager 的 queue-buffers 值的百分比。</ArgTableRow>
-<ArgTableRow arg="use-shared-buffers" typ="bool" syscap="!switch-marvell">允许队列在 **queue-buffers** 已满时使用共享缓冲池。如果队列已满且共享缓冲区已禁用，数据包将被丢弃。如果共享缓冲区已启用，队列最多可从共享池使用 **shared-packet-cap** 个数据包，或使用池容量（`lossy-pool-packet-cap`、`lossless-pool-packet-cap`，参见 [QoS 监视器](/docs/cli-reference/interface/ethernet/switch/qos/monitor)）。</ArgTableRow>
-<ArgTableRow arg="wred" typ="bool" syscap="!prestera-ac3">启用或禁用指定队列的[加权随机早期检测](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred)。对于不支持 Dynamic Buffers 的交换芯片，启用该功能会按 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中 `wred-threshold` 设定的余量降低队列的共享上限（`/interface/ethernet/switch/qos/port/print usage` 中的 `queueX-shared-byte-cap`）。</ArgTableRow>
-<ArgTableRow arg="ecn" typ="bool" syscap="!prestera-ac3">启用或禁用对发送数据包的 ECN 标记。交换机会将该队列中的非 ECT 数据包视为有损，即使在无损流量类别中也是如此，并在拥塞时于 PFC 暂停发送方之前将其丢弃。ECN 标记使用 WRED 机制和 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`：交换机会在 WRED 本应丢弃数据包的位置对其进行标记。该功能不需要 `wred=yes`。对于不支持 Dynamic Buffers 的交换芯片，启用该功能会像 WRED 一样降低队列的共享上限。</ArgTableRow>
+<ArgTableRow arg="use-shared-buffers" typ="bool" syscap="!switch-marvell">允许队列在 **queue-buffers** 已满时使用共享缓冲池。如果队列已满且共享缓冲区已禁用，数据包将被丢弃。如果共享缓冲区已启用，队列最多可从共享池使用 **shared-packet-cap** 个数据包，或使用池容量（`lossy-pool-packet-cap`、`lossless-pool-packet-cap`，参见 [QoS 监视器](../monitor.md)）。</ArgTableRow>
+<ArgTableRow arg="wred" typ="bool" syscap="!prestera-ac3">启用或禁用指定队列的[加权随机早期检测](../../../../../../bridging-and-switching/quality-of-service.md#weighted-random-early-detection-wred)。对于不支持 Dynamic Buffers 的交换芯片，启用该功能会按 [QoS 设置](../settings.md) 中 `wred-threshold` 设定的余量降低队列的共享上限（`/interface/ethernet/switch/qos/port/print usage` 中的 `queueX-shared-byte-cap`）。</ArgTableRow>
+<ArgTableRow arg="ecn" typ="bool" syscap="!prestera-ac3">启用或禁用对发送数据包的 ECN 标记。交换机会将该队列中的非 ECT 数据包视为有损，即使在无损流量类别中也是如此，并在拥塞时于 PFC 暂停发送方之前将其丢弃。ECN 标记使用 WRED 机制和 [QoS 设置](../settings.md) 中的 `wred-threshold`：交换机会在 WRED 本应丢弃数据包的位置对其进行标记。该功能不需要 `wred=yes`。对于不支持 Dynamic Buffers 的交换芯片，启用该功能会像 WRED 一样降低队列的共享上限。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

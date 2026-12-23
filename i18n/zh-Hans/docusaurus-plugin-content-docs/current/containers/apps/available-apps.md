@@ -4,10 +4,7 @@ sidebar_position: 1
 title: "可用应用列表"
 description: "RouterOS 应用目录中 Container 应用的参考列表，包含各应用的简要说明及其支持的 CPU 架构。"
 source: https://manual.mikrotik.com/docs/containers/apps/available-apps
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "可用应用列表"
 ---
 

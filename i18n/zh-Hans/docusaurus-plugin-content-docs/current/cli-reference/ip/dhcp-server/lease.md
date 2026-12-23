@@ -2,17 +2,13 @@
 sidebar_key: "cli-reference/ip/dhcp-server/lease"
 title: "lease"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/lease
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## ip/dhcp-server/lease 
-**类型：** Directory
+## ip/dhcp-server/lease
+**类型：** 目录
 
 DHCP Server 的租约。客户端从地址池获取地址时创建动态租约；静态租约可为特定客户端指定固定地址、地址池或专属设置。详情请参阅 [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server)。
 

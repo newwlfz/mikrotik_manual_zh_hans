@@ -6,13 +6,16 @@ tags:
   - 'gpio'
   - 'iot'
 source: https://manual.mikrotik.com/docs/internet-of-things/gpio
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 ---
 
-***说明**：访问 GPIO 设置前，请确认已提前安装 **iot** [软件包](../getting-started/installation-and-upgrade/packages.md)。*
+:::note
+要访问 GPIO 设置，请安装 **iot** [软件包](../getting-started/installation-and-upgrade/packages.md)。
+:::
 
 有关 GPIO 的更多信息，请参阅 [Wikipedia 上的通用输入/输出](https://en.wikipedia.org/wiki/General-purpose_input/output)。
 
@@ -49,32 +52,29 @@ GPIO 设置分为：
 
 **子菜单：** `/iot/gpio/analog`
 
-***注意**：*请检查产品页面，确认硬件是否支持模拟输入。
+查看产品页面，确认硬件是否具有模拟输入。
 
 在“analog”设置中，可以测量模拟输入/ADC 输入引脚上的电压：
 
 ```ros
-[admin@device] /iot/gpio/analog> print
- # NAME                                                                                     VALUE       OFFSET
- 0 pin2                                                                                       0mV          0mV
- 1 pin3                                                                                      32mV          0mV
+[admin@MikroTik] > /iot/gpio/analog/print
+Columns: NAME, VALUE, OFFSET
+#  NAME  VALUE  OFFSET
+0  pin2  0mV    0mV   
+1  pin3  0mV    0mV   
 ```
 
 “OFFSET”可用于手动补偿导线上的电压降。“VALUE”通过 `value = adc_input + offset` 测量，其中 adc\_input 是引脚上的电压。
 
-“OFFSET”配置示例如下：
+偏移量是一个以毫伏为单位的整数，可以为负值。例如，当 pin2 未连接任何设备时：
 
 ```ros
-[admin@device] /iot/gpio/analog> set pin2 offset  
-
-Offset ::= [-]Num[mV]
-  Num ::= -2147483648..2147483647    (integer number)
-
-[admin@device] /iot/gpio/analog> set pin2 offset 2   
-[admin@device] /iot/gpio/analog> print            
- # NAME                                                                                           VALUE       OFFSET
- 0 pin2                                                                                             2mV          2mV
- 1 pin3                                                                                             0mV          0mV 
+[admin@MikroTik] > /iot/gpio/analog/set pin2 offset=2
+[admin@MikroTik] > /iot/gpio/analog/print
+Columns: NAME, VALUE, OFFSET
+#  NAME  VALUE  OFFSET
+0  pin2  2mV    2mV   
+1  pin3  0mV    0mV   
 ```
 
 ### 数字引脚 {#digital-pin}
@@ -84,12 +84,12 @@ Offset ::= [-]Num[mV]
 在“digital”部分，可以使用数字输出/输入引脚发送/接收逻辑 0 或 1 信号（输出引脚为“开漏”）：
 
 ```ros
-[admin@device] /iot/gpio/digital> print             
-Flags: X - disabled 
- #   NAME                                        DIRECTION OUTPUT INPUT SCRIPT                                   
- 0   pin5                                        input     0      0    
- 1   pin4                                        output    0     
- 2   pin6                                        output    0     
+[admin@MikroTik] > /iot/gpio/digital/print
+Columns: NAME, DIRECTION, OUTPUT, INPUT
+# NAME  DIRECTION  OUTPUT  INPUT
+0 pin4  output          1       
+1 pin5  input           0      0
+2 pin6  output          1       
 ```
 
 引脚的“DIRECTION”可以为“input”（可接收信号的引脚）或“output”（可发送信号的引脚）。
@@ -98,34 +98,32 @@ Flags: X - disabled
 [KNOT](https://mikrotik.com/product/knot) 的 pin4 和 pin6 引脚的“DIRECTION”无法更改。这两个引脚只能用作“output”引脚。
 :::
 
-当引脚方向设置为 "output" 时，可以配置 "OUTPUT" 值。更改 "OUTPUT" 值会将信号发送到引脚。
+当引脚方向设置为 "output" 时，可以配置 "OUTPUT" 值，即 `0` 或 `1`。更改 "OUTPUT" 值会将信号发送到引脚。
 
 ```ros
-[admin@device] /iot/gpio/digital> set pin4 output=
-
-Output ::= 0 | 1
-
-[admin@device] /iot/gpio/digital> set pin4 output=1        
-[admin@device] /iot/gpio/digital> print            
-Flags: X - disabled 
- #   NAME                                        DIRECTION OUTPUT INPUT SCRIPT                                      
- 0   pin5                                        input     0      0    
- 1   pin4                                        output    1     
- 2   pin6                                        output    0     
+[admin@MikroTik] > /iot/gpio/digital/set pin4 output=0
+[admin@MikroTik] > /iot/gpio/digital/print
+Columns: NAME, DIRECTION, OUTPUT, INPUT
+# NAME  DIRECTION  OUTPUT  INPUT
+0 pin4  output          0       
+1 pin5  input           0      0
+2 pin6  output          1       
 ```
 
 "script" 字段用于配置脚本，当 "INPUT" 或 "OUTPUT" 值发生变化（从 0 变为 1 或从 1 变为 0）时将启动该脚本。
 
 ```ros
-[admin@device] /iot/gpio/digital> set pin4 script=script1
-[admin@device] /iot/gpio/digital> set pin5 script="/system .."   
-[admin@device] /iot/gpio/digital> print                       
-Flags: X - disabled 
- #   NAME                                        DIRECTION OUTPUT INPUT SCRIPT                                      
- 0   pin5                                        input     0      0     /system ..                                  
- 1   pin4                                        output    1            script1                                     
- 2   pin6                                        output    0     
+[admin@MikroTik] > /iot/gpio/digital/set pin4 script=script1
+[admin@MikroTik] > /iot/gpio/digital/set pin5 script="/log info \"pin5 changed\""
+[admin@MikroTik] > /iot/gpio/digital/print
+Columns: NAME, DIRECTION, OUTPUT, INPUT, SCRIPT
+# NAME  DIRECTION  OUTPUT  INPUT  SCRIPT                  
+0 pin4  output          0         script1                 
+1 pin5  input           0      0  /log info "pin5 changed"
+2 pin6  output          1                                 
 ```
+
+该字段接受命令本身，或 `/system/script` 中脚本的名称。通过名称引用的脚本需要设置 `dont-require-permissions=yes`；否则脚本不会运行，日志中会显示 `executing script script1 from gpio failed, please check it manually (not enough permissions)`。
 
 ## 不同场景 {#different-scenarios}
 
@@ -176,13 +174,13 @@ GPIO 实现的一个场景是使用数字输出引脚“控制其他继电器”
 创建脚本后，将其应用/设置到 "input" 引脚：
 
 ```ros
-[admin@device] /iot/gpio/digital> set pin5 script=script1 
-[admin@device] /iot/gpio/digital> print                  
-Flags: X - disabled 
- #   NAME                     DIRECTION OUTPUT INPUT SCRIPT                    
- 0   pin5                     input     0      0     script1                   
- 1   pin4                     output    0            script1                   
- 2   pin6                     output    0     
+/iot/gpio/digital/set pin5 script=script1
+```
+
+该脚本需要 `dont-require-permissions=yes`，因为引脚是按名称引用它的：
+
+```ros
+/system/script/set script1 dont-require-permissions=yes
 ```
 
 在上面的示例中，电子邮件通知脚本名为“script1”。
@@ -202,7 +200,7 @@ Flags: X - disabled
 ```ros
 :local broker "name"
 :local topic "topic"
-:local message "\{\"inputVALUE\":$[/iot/gpio/digital/get pin5 input]}"  
+:local message "{\"inputVALUE\":$[/iot/gpio/digital/get pin5 input]}"  
 /iot/mqtt/publish broker=$broker topic=$topic message=$message
 ```
 
@@ -228,11 +226,11 @@ Flags: X - disabled
 
 ```ros
 :global gpioscriptrunning;  
-if (!$gpioscriptrunning) do=\{:set $gpioscriptrunning true;  
+if (!$gpioscriptrunning) do={:set $gpioscriptrunning true;  
 :log info "script started - GPIO changed";  
-:do \{if ([/iot/gpio/digital/get pin5 input] = "0") do=\{/tool/e-mail/send to="config@mydomain.com" subject="$[/system/identity/get name]" body="pin5 received logical 0"} else \{/tool/e-mail/send to="config@mydomain.com" subject="$[/system/identity/get name]"  body="pin5 received logical 1"};  
+:do {if ([/iot/gpio/digital/get pin5 input] = "0") do={/tool/e-mail/send to="config@mydomain.com" subject="$[/system/identity/get name]" body="pin5 received logical 0"} else {/tool/e-mail/send to="config@mydomain.com" subject="$[/system/identity/get name]"  body="pin5 received logical 1"};  
 :delay 1s;  
-:set $gpioscriptrunning false} on-error=\{:set $gpioscriptrunning false;  
+:set $gpioscriptrunning false} on-error={:set $gpioscriptrunning false;  
 :log info "e-mail error, resetting script state..."}}
 ```
 
@@ -247,7 +245,7 @@ if (!$gpioscriptrunning) do=\{:set $gpioscriptrunning true;
 ```ros
 :local broker "name"
 :local topic "topic"
-:local message "\{\"voltage(mV)\":$[/iot/gpio/analog/get pin3 value]}"  
+:local message "{\"voltage(mV)\":$[/iot/gpio/analog/get pin3 value]}"  
 /iot/mqtt/publish broker=$broker topic=$topic message=$message
 ```
 

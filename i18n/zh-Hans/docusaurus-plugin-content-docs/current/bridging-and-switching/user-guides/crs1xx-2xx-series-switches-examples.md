@@ -8,10 +8,11 @@ tags:
   - 'bridge-hardware-offloading'
   - 'management-access'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 sidebar_label: "CRS1xx/2xx 系列交换机示例"
 ---
 
@@ -40,10 +41,11 @@ Cloud Router Switch 系列是高度集成的交换机，配备高性能 MIPS CPU
 
 |  |  |  |  |  |  |  |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| **型号** | **交换芯片** | **CPU** | **无线** | **SFP+ 端口** | **访问控制列表** | **巨型帧（字节）** |
+| **Model** | **Switch Chip** | **CPU** | **Wireless** | **SFP+ port** | **Access Control List** | **Jumbo Frame (Bytes)** |
 | **CRS105-5S-FB** | QCA-8511 | 400MHz | - | - | + | 9204 |
 | **CRS106-1C-5S** | QCA-8511 | 400MHz | - | - | + | 9204 |
 | **CRS112-8G-4S** | QCA-8511 | 400MHz | - | - | + | 9204 |
+| **CRS112-8P-4S** | QCA-8511 | 400MHz | - | - | + | 9204 |
 | **CRS210-8G-2S+** | QCA-8519 | 400MHz | - | + | + | 9204 |
 | **CRS212-1G-10S-1S+** | QCA-8519 | 400MHz | - | + | + | 9204 |
 | **CRS226-24G-2S+** | QCA-8519 | 400MHz | - | + | + | 9204 |
@@ -321,28 +323,38 @@ add bridge=bridge1 interface=ether8 hw=yes
 
 ```ros
 /interface/ethernet/switch/protocol-based-vlan
-add port=ether2 protocol=arp set-customer-vid-for=all new-customer-vid=0
-add port=ether6 protocol=arp set-customer-vid-for=all new-customer-vid=200
-add port=ether2 protocol=ip set-customer-vid-for=all new-customer-vid=0
-add port=ether6 protocol=ip set-customer-vid-for=all new-customer-vid=200
+add ports=ether2 protocol=arp set-customer-vid-for=all \
+    new-customer-vid=0
+add ports=ether6 protocol=arp set-customer-vid-for=all \
+    new-customer-vid=200
+add ports=ether2 protocol=ip set-customer-vid-for=all \
+    new-customer-vid=0
+add ports=ether6 protocol=ip set-customer-vid-for=all \
+    new-customer-vid=200
 ```
 
 为 IPX 协议设置 VLAN：
 
 ```ros
 /interface/ethernet/switch/protocol-based-vlan
-add port=ether2 protocol=ipx set-customer-vid-for=all new-customer-vid=0
-add port=ether7 protocol=ipx set-customer-vid-for=all new-customer-vid=300
+add ports=ether2 protocol=ipx set-customer-vid-for=all \
+    new-customer-vid=0
+add ports=ether7 protocol=ipx set-customer-vid-for=all \
+    new-customer-vid=300
 ```
 
 为 AppleTalk AARP 和 AppleTalk DDP 协议设置 VLAN：
 
 ```ros
 /interface/ethernet/switch/protocol-based-vlan
-add port=ether2 protocol=0x80F3 set-customer-vid-for=all new-customer-vid=0
-add port=ether8 protocol=0x80F3 set-customer-vid-for=all new-customer-vid=400
-add port=ether2 protocol=0x809B set-customer-vid-for=all new-customer-vid=0
-add port=ether8 protocol=0x809B set-customer-vid-for=all new-customer-vid=400
+add ports=ether2 protocol=0x80F3 set-customer-vid-for=all \
+    new-customer-vid=0
+add ports=ether8 protocol=0x80F3 set-customer-vid-for=all \
+    new-customer-vid=400
+add ports=ether2 protocol=0x809B set-customer-vid-for=all \
+    new-customer-vid=0
+add ports=ether8 protocol=0x809B set-customer-vid-for=all \
+    new-customer-vid=400
 ```
 
 ### 基于 MAC 的 VLAN
@@ -374,9 +386,9 @@ set ether7 allow-fdb-based-vlan-translate=yes
 
 ```ros
 /interface/ethernet/switch/mac-based-vlan
-add src-mac=A4:12:6D:77:94:43 new-customer-vid=200
-add src-mac=84:37:62:DF:04:20 new-customer-vid=300
-add src-mac=E7:16:34:A1:CD:18 new-customer-vid=400
+add src-mac-address=A4:12:6D:77:94:43 new-customer-vid=200
+add src-mac-address=84:37:62:DF:04:20 new-customer-vid=300
+add src-mac-address=E7:16:34:A1:CD:18 new-customer-vid=400
 ```
 
 在 ether2 端口上添加 VLAN200、VLAN300 和 VLAN400 标记，将其创建为 VLAN trunk 端口：
@@ -760,6 +772,7 @@ Cloud Router Switches 使用端口级隔离配置文件实现 Private VLAN：
 add name=bridge1
 /interface/bridge/port
 add bridge=bridge1 interface=ether2 hw=yes
+add bridge=bridge1 interface=ether5 hw=yes
 add bridge=bridge1 interface=ether6 hw=yes
 add bridge=bridge1 interface=ether7 hw=yes
 add bridge=bridge1 interface=ether8 hw=yes
@@ -785,7 +798,7 @@ set ether6 isolation-leakage-profile-override=1
 add port-profile=1 ports=ether2 type=dst
 ```
 
-设置 Community 2 和 Community 3 端口的配置类似：
+设置 Community 0 和 Community 1 端口（端口配置 2 和 3）的方法类似：
 
 ```ros
 /interface/ethernet/switch/port

@@ -8,10 +8,7 @@ tags:
   - 'vpn'
   - 'tls'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/sstp
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 Secure Socket Tunneling Protocol（SSTP）在 TLS 会话中承载 PPP 链路。它使用 TCP 端口 443（即 HTTPS 的端口），因此能通过大多数防火墙、NAT 设备和 Web 代理。当网络阻止其他 VPN 协议时，使用 SSTP。

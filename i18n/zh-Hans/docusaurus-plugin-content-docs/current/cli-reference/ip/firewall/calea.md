@@ -2,17 +2,13 @@
 sidebar_key: "cli-reference/ip/firewall/calea"
 title: "calea"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/calea
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## ip/firewall/calea 
-**类型：** Directory
+## ip/firewall/calea
+**类型：** 目录
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="filter" typ="alt { all: enum (all) { all:0 }

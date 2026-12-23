@@ -8,156 +8,182 @@ tags:
   - 'bridging'
   - 'wireless'
 source: https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-cli-example
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 sidebar_label: "故障转移 PtP CLI 示例"
 ---
 
-## 摘要
+在此示例中，两个分别具有 60 GHz 和 5 GHz 接口的设备组成一条点对点链路。流量通过 60 GHz 链路传输。当该链路中断时，active-backup bonding 会将流量切换到 5 GHz 链路；当 60 GHz 链路恢复时，再将其切回。
 
-本示例演示如何在 CLI 中配置 5Ghz 自动故障转移（bonding）链路，并与 60Ghz 设备组合使用。  
-当 60Ghz 无线连接断开时，会自动改用 bonding 接口。  
-本示例在空配置状态下使用 [[WinBox](https://mikrotik.com/download)] 工具完成。
+将 SSID 和密码替换为你自己的值，并将 `region` 设置为设备使用所在区域。
 
-## 逐步连接设备
+## 连接到设备 {#connect-to-the-device}
 
-- 配置重置后，仅可使用 mac-telnet。
-   通过 MAC 地址连接设备，或使用 WinBox 的 New terminal，执行命令查找 W60G 设备的 MAC 地址：
+该示例从空配置开始。要删除当前配置，请使用以下命令：
 
 ```ros
-/ip/neighbor/print
+/system/reset-configuration no-defaults=yes
 ```
 
-- 要连接到 W60G 设备，请执行命令。
+:::warning
+该命令会清除设备配置。如需保留，请先进行[备份](../../getting-started/configuration-management/backup.md)。
+:::
+
+执行此重置后，设备没有 IP 地址。请使用 WinBox 通过其 MAC 地址连接，或在同一网络中的另一台 RouterOS 设备上使用 MAC Telnet 连接：
+
+1. 查找设备的 MAC 地址：
+
+   ```ros
+   /ip/neighbor/print
+   ```
+
+2. 连接到此地址并登录：
+
+   ```ros
+   /tool/mac-telnet C4:AD:34:84:EE:5D
+   ```
+
+默认用户名为 `admin`。如果设备标签上有密码，请使用该密码。否则，密码为空。要确认已连接到正确的设备，请比较 `/system/routerboard/print` 输出中的型号和序列号。
+
+## 为现有链路添加故障转移 {#add-failover-to-an-existing-link}
+
+如果设备已经通过 [PtP CLI 示例](./ptp-cli-example.md) 建立了 60 GHz 链路，请不要重置设备。从网桥中移除 60 GHz 接口，然后继续配置 5 GHz 链路。在配置 bonding 之前，该链路不会传输流量，因此不要通过此链路管理设备。
+
+在网桥设备上：
 
 ```ros
-/tool/mac-telnet <MAC-ADDRESS>
+/interface/w60g/set wlan60-1 put-stations-in-bridge=none
 ```
 
-- 输入用户名和密码。默认情况下，用户名为 **admin**，密码为空或印在设备标签上：
+在 station 设备上：
 
 ```ros
-[admin@KD_GW] > /tool/mac-telnet C4:AD:34:84:EE:5D
-Login: admin
-Password:
-Trying C4:AD:34:84:EE:5D...
-Connected to C4:AD:34:84:EE:5D
+/interface/bridge/port/remove [find interface=wlan60-1]
 ```
 
-## 配置网桥
+`ether1` 已在网桥中，因此请跳过每个 bonding 配置块中的最后一条命令。
 
-- 要添加新网桥并为其分配网桥成员，请执行以下命令：
+## 配置 60 GHz 链路 {#configure-the-60-ghz-link}
+
+在网桥设备上：
 
 ```ros
 /interface/bridge/add name=bridge
+/interface/w60g/set wlan60-1 mode=bridge region=eu \
+    ssid=MySSID password=choosepassword disabled=no
 ```
 
-要检查网桥是否已创建，请执行命令：
+在 station 设备上：
 
 ```ros
-[admin@MikroTik] > /interface/bridge/print
-Flags: X - disabled, R - running
- 0 R name="bridge" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled arp-timeout=auto mac-address=1A:7F:BB:41:B0:94 protocol-mode=rstp  fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6  vlan-filtering=no dhcp-snooping=no
+/interface/bridge/add name=bridge
+/interface/w60g/set wlan60-1 mode=station-bridge region=eu \
+    ssid=MySSID password=choosepassword disabled=no
 ```
 
-## 设置 60Ghz 无线连接
+在此配置中，不要设置 `put-stations-in-bridge`。station 接口会成为 bonding 接口的成员，随后 bonding 接口会被添加到网桥中。
 
-之前说明的所有步骤与 Bridge 和 Station 设备相同。配置无线接口时，需要使用不同的模式。  
+## 配置 5 GHz 链路 {#configure-the-5-ghz-link}
 
-### 用于网桥设备
-
-- 选择 SSID、密码、频率，并选择将作为该配置 **网桥** 的网桥模式选项。请参阅示例。
-- 设置所需参数后，启用 W60G 接口。
+在网桥设备上：
 
 ```ros
-[admin@MikroTik] > /interface/w60g/set wlan60-1 mode=bridge frequency=auto ssid=MySSID password=choosepassword isolate-stations=yes
-[admin@MikroTik] > /interface/w60g/print
-Flags: X - disabled, R - running
-0 X name="wlan60-1" mtu=1500 l2mtu=1600 mac-address=C4:AD:34:84:EE:5E arp=enabled arp-timeout=auto region=no-region-set mode=bridge ssid="MySSID"  frequency=auto default-scan-list=58320,60480,62640,64800 password="choosepassword" tx-sector=auto put-stations-in-bridge=bridge isolate-stations=yes
-[admin@MikroTik] > /interface/w60g/enable wlan60-1
+/interface/wireless/security-profiles/set [find default=yes] \
+    mode=dynamic-keys authentication-types=wpa2-psk \
+    wpa2-pre-shared-key=choosepassword
+/interface/wireless/set wlan1 mode=bridge ssid=MikroTik1 \
+    band=5ghz-a/n/ac channel-width=20/40/80mhz-Ceee \
+    frequency=auto installation=outdoor country=latvia \
+    disabled=no
 ```
 
-### 用于 station 设备
-
-- 选择与网桥设备相同的 SSID、密码和频率，并选择 station-bridge 模式选项，该选项将在配置中充当 **station**，请参阅示例。
-- 设置所需参数后，启用 W60G 接口。
+在 station 设备上：
 
 ```ros
-[admin@MikroTik] > /interface/w60g/set wlan60-1 mode=station-bridge frequency=auto ssid=MySSID password=choosepassword
-[admin@MikroTik] > /interface/w60g/print
-Flags: X - disabled, R - running
-0 X name="wlan60-1" mtu=1500 l2mtu=1600 mac-address=C4:AD:34:84:EE:5E arp=enabled arp-timeout=auto region=no-region-set mode=station-bridge ssid="MySSID" frequency=auto default-scan-list=58320,60480,62640,64800password="choosepassword" tx-sector=auto put-stations-in-bridge=bridge isolate-stations=yes
-[admin@MikroTik] > /interface/w60g/enable wlan60-1 
+/interface/wireless/security-profiles/set [find default=yes] \
+    mode=dynamic-keys authentication-types=wpa2-psk \
+    wpa2-pre-shared-key=choosepassword
+/interface/wireless/set wlan1 mode=station-bridge ssid=MikroTik1 \
+    band=5ghz-a/n/ac channel-width=20/40/80mhz-Ceee \
+    frequency=auto installation=outdoor country=latvia \
+    disabled=no
 ```
 
-## 设置 5Ghz 无线连接
+将 `country` 设置为使用设备所在的国家。
 
-### 用于网桥设备
+:::note
+室外 5 GHz 信道可能需要雷达检测。检测期间，`/interface/wireless/monitor wlan1` 会在接入点上显示状态 `radar-detecting`，且备份链路不可用。请等待状态变为 `running-ap`。
+:::
 
-- 选择 SSID、密码、频率，并选择将作为该配置 **bridge** 的 bridge 模式选项，请参阅示例。
-- 设置所需参数后，启用 5GHz 接口。
+## 配置 bonding {#configure-bonding}
+
+网桥设备的 bonding 接口使用已连接站点的接口。站点连接后，请检查其名称：
 
 ```ros
-[admin@MikroTik] > /interface/wireless/security-profiles/set [ find default=yes ] supplicant-identity=MikroTik authentication-types=wpa2-psk mode=dynamic-keys wpa2-pre-shared-key=choosepassword
-[admin@MikroTik] > /interface/wireless/set wlan1 frequency=auto scan-list=default installation=outdoor mode=bridge ssid=MikroTik1 channel-width=20/40/80mhz-Ceee wireless-protocol=any security-profile=default band=5ghz-a/n/ac
-[admin@MikroTik] > /interface/wireless/enable wlan1 
+/interface/w60g/station/print
 ```
 
-### 用于 station 设备
+新配置中的第一个站点会获得名称 `wlan60-station-1`。如果之前连接过其他站点，编号可能更大。
 
-- 选择与 bridge 设备相同的 SSID、密码和频率，并选择将作为该配置 **station** 的 station-bridge 模式选项。请参阅示例。
-- 设置所需参数后，启用 W60G 接口。
+在网桥设备上，将 station 接口和 `wlan1` 添加到 bonding 接口：
 
 ```ros
-[admin@MikroTik] > /interface/wireless/security-profiles/set [ find default=yes ] supplicant-identity=MikroTik authentication-types=wpa2-psk mode=dynamic-keys wpa2-pre-shared-key=choosepassword
-[admin@MikroTik] > /interface/wireless/set wlan1 frequency=auto scan-list=default installation=outdoor mode=station-bridge ssid=MikroTik1 channel-width=20/40/80mhz-Ceee wireless-protocol=any security-profile=default band=5ghz-a/n/ac
-[admin@MikroTik] > /interface/wireless/enable wlan1 
+/interface/bonding/add name=bond1 mode=active-backup \
+    primary=wlan60-station-1 slaves=wlan60-station-1,wlan1
+/interface/bridge/port/add bridge=bridge interface=bond1
+/interface/bridge/port/add bridge=bridge interface=ether1
 ```
 
-配置网桥和 bonding
-
-- 配置 bonding 并分配从接口。在此配置中，它被选为内置的 wlan1 接口，但在其他类型的配置中，它也可以是 ether 接口。
-
-   对于 *bridge* 设备，请将 **bonding** 设置为：
+在 station 设备上，改用 `wlan60-1`：
 
 ```ros
-[admin@MikroTik] > /interface/bonding/add comment=bondingbackup mode=active-backup name=bond1 primary=wlan60-station-1 slaves=wlan60-station-1,wlan1
+/interface/bonding/add name=bond1 mode=active-backup \
+    primary=wlan60-1 slaves=wlan60-1,wlan1
+/interface/bridge/port/add bridge=bridge interface=bond1
+/interface/bridge/port/add bridge=bridge interface=ether1
 ```
 
-&emsp;&emsp; 对于 *station-bridge* 设备，请将 **bonding** 设置为：
+备份接口也可以是 Ethernet 接口。
+
+每个块的最后一条命令都会将 `ether1` 桥接。此时会话可能会断开。如果发生这种情况，请重新连接设备。
+
+:::warning
+无线链路处于启用状态时，不要将设备的以太网端口置于同一网络中。以太网与无线链路会形成环路，Ping 可能经网线通过，而不是走无线链路。
+:::
+
+## 检查故障切换 {#check-the-failover}
+
+`active-ports` 显示承载流量的接口。在 station 设备上：
 
 ```ros
-[admin@MikroTik] > /interface/bonding/add comment=defconf mode=active-backup name=bond1 primary=wlan60-1 slaves=wlan60-1,wlan1
+[admin@MikroTik] > /interface/bonding/monitor bond1 once
+            mode: active-backup
+    active-ports: wlan60-1     
+  inactive-ports: wlan1        
 ```
 
-- 将接口成员（ether1 和 bond1）添加到新建的网桥中。
+要测试故障切换，请在 station 设备上禁用 60 GHz 接口。随后 station 设备将使用 `wlan1`：
 
 ```ros
-[admin@MikroTik] > /interface/bridge/port/add interface=ether1 bridge=bridge
-[admin@MikroTik] > /interface/bridge/port/add interface=bond1  bridge=bridge
-[admin@MikroTik] > /interface/bridge/port/print
-Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
-#     INTERFACE                              BRIDGE                              HW   PVID PRIORITY  PATH-COST INTERNAL-PATH-COST    HORIZON
-0     ether1                                 bridge                             yes     1     0x80         10                 10       none
-1     bond1                                  bridge                             yes     1     0x80         10                 10       none |
+/interface/w60g/disable wlan60-1
 ```
-
-## 附加配置
-
-应在完成前面说明的所有步骤后再建立链路。建议在两台设备上都设置管理员密码。
-
-## 故障排除
-
-执行命令检查序列号和型号等设备设置，确保已连接到正确的设备：
 
 ```ros
-[admin@MikroTik] > /system/routerboard/print
+[admin@MikroTik] > /interface/bonding/monitor bond1 once
+            mode: active-backup
+    active-ports: wlan1        
+  inactive-ports: wlan60-1     
 ```
 
-如果 bridge 设置中的 wlan60-1 接口处于非活动状态，且已在设备上正确完成启用该接口的配置，请执行命令：
+测试后再次启用接口：
 
 ```ros
-[admin@MikroTik] > /interface/w60g/enable wlan60-1 
+/interface/w60g/enable wlan60-1
 ```
+
+在所有设备上设置管理员密码。
+
+如果链路无法正常工作，请参阅 W60G 页面的[故障排除部分](/docs/wireless/w60g/docs/wireless/w60g#troubleshoot)。

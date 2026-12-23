@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/tool/bandwidth-server/session"
 sidebar_position: 1
 title: "session"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/bandwidth-server/session
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## tool/bandwidth-server/session 
-**类型：** Directory
+**类型：** 目录
 
-在本路由器的带宽测试服务器（[`/tool/bandwidth-server`](/docs/cli-reference/tool/bandwidth-server)）上运行的测试，从服务器角度看：`send` 表示服务器发送。测试结束时，会话即消失。详见 [带宽测试](/docs/cli-reference/tool/bandwidth-test)。
+在本路由器的带宽测试服务器（[`/tool/bandwidth-server`](../bandwidth-server.md)）上运行的测试，从服务器角度看：`send` 表示服务器发送。测试结束时，会话即消失。详见 [带宽测试](../bandwidth-test.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="client" typ="alt { ip: ipAddr

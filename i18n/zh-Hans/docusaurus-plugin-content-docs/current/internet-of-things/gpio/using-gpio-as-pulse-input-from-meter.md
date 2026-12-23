@@ -4,10 +4,7 @@ sidebar_position: 1
 title: "将 GPIO 用作计量设备的脉冲输入"
 description: "使用 MikroTik 设备的 GPIO 作为脉冲输入，读取水表、电表或其他仪表，并通过 RouterOS 脚本对脉冲进行计数。"
 source: https://manual.mikrotik.com/docs/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "将 GPIO 用作计量设备的脉冲输入"
 ---
 

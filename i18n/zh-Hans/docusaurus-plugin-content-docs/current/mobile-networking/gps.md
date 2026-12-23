@@ -5,10 +5,11 @@ description: "本页介绍 MikroTik RouterOS 中的 GPS 配置和监控，涵盖
 tags:
   - 'gps'
 source: https://manual.mikrotik.com/docs/mobile-networking/gps
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 ---
 
 本节介绍 GPS 跟踪示例。通过这些示例，可将 RouterOS 的 GPS 数据发送到 HTTP 端点、MQTT 代理和 IoT 平台。
@@ -25,16 +26,7 @@ translation_model: "deepseek-v4.1-flash"
 
 ## 配置属性 {#configuration-properties}
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **channel**（*integer [0..4294967295]*；默认值：**0**） | 设备使用的端口通道 |
-| **coordinate-format**（*dd \| dms \| ddmm*；默认值：**dms**） | 使用哪种坐标格式：“十进制度”、“度分秒”或“NMEA 格式 DDDMM.MM[MM]” |
-| **enabled**（*yes \| no*；默认值：**no**） | GPS 是否启用 |
-| **gps-antenna-select**（*external \| internal*；默认值：**internal**） | 取决于型号。如果设备已安装内置天线，则可选择内置天线。 |
-| **init-channel**（*integer [0..4294967295]*；默认值：） | 用于执行 init-string 的通道 |
-| **init-string**（*string*；默认值：） | 用于 GPS 初始化的 AT 初始化字符串 |
-| **port**（*string*；默认值：） | GPS 接收器所连接的 USB/串口名称 |
-| **set-system-time**（*yes \| no*；默认值：**no**） | 是否将路由器的日期和时间设置为从 GPS 接收到的日期和时间。 |
+GPS 默认禁用。设置接收器所连接的端口并启用 GPS；下面的基本示例展示了操作步骤。通过 `set-system-time=yes`，RouterOS 会根据 GPS 设置路由器的日期和时间。默认情况下，坐标以 NMEA 格式显示（`coordinate-format=ddmm`）；`dd` 表示十进制度，`dms` 表示度、分、秒。[`/system/gps`](./gps.md) 参考文档介绍了所有属性。
 
 ## 监控状态 {#monitoring-status}
 
@@ -42,27 +34,7 @@ translation_model: "deepseek-v4.1-flash"
 
 该命令用于监控从 GPS 接收器接收到的数据。
 
-**Parameters:**
-
-:::warning
-从 7.1rc3 固件版本开始，新增了一个名为“data-age”的参数（以秒为单位）。该参数显示自设备收到上一条 NMEA 消息以来经过的时间。
-:::
-
-| 属性 | 描述 |
-| :-- | :-- |
-| **date-and-time** (*date*) | 从 GPS 接收的日期和时间 |
-| **latitude** (*none \| string*) | 以 DM（度分十进制）格式表示的纬度 |
-| **longitude** (*none \| string*) | 以 DM（度分十进制）格式表示的经度 |
-| **altitude** (*none \| string*) | 基于 GPS 数据的高度 |
-| **speed** (*none \| string*) | GPS 单元的当前移动速度 |
-| **destination-bearing** (*none \| string*) | 从当前位置指向已配置目标航点的方位角 |
-| **true-bearing** (*none \| string*) | 相对于真北的当前航向 |
-| **magnetic-bearing** (*none \| string*) | 相对于磁北的当前航向 |
-| **valid** (*yes \| no*) |  |
-| **satellites** (*integer*) | 设备可见的卫星数量。 |
-| **fix-quality** (*integer*) | 信号质量 |
-| **horizontal-dilution** (*decimal*) | 水平精度因子（HDOP）； |
-| **data-age** (integer) | 自设备收到上一条 NMEA 消息以来经过的时间 |
+`data-age` 显示自设备收到最后一条 NMEA 消息以来经过的时间。未定位时，`valid` 为 `no`，`latitude` 和 `longitude` 为 `none`。[`/system/gps/monitor`](../cli-reference/system/gps/monitor.md) 参考文档介绍了所有值。
 
 ## 基本示例 {#basic-examples}
 
@@ -128,12 +100,10 @@ Flags: I - inactive
 
 ## LtAP 的端口和 GPS 设置 {#port-and-gps-settings-for-ltap}
 
-```ros
-/port/set serial1 baud-rate=115200
-```
+LtAP 的 GPS 接收器位于名为 `gps` 的端口上，该端口的波特率预设为 115200。选择该端口并启用 GPS：
 
 ```ros
-/system/gps/set port=serial1 channel=0 enabled=yes
+/system/gps/set port=gps channel=0 enabled=yes
 ```
 
 我们还编写了一篇关于实时 GPS 跟踪的深入文章，介绍如何使用脚本和 Web 服务器：[GPS-tracking](./gps/gps-tracking-using-http-post.md)。

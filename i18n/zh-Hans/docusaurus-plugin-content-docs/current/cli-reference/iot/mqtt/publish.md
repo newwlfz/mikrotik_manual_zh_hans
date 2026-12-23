@@ -3,20 +3,16 @@ sidebar_key: "cli-reference/iot/mqtt/publish"
 sidebar_position: 4
 title: "publish"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/mqtt/publish
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## iot/mqtt/publish 
 **软件包：** iot
-**类型：** Command
+**类型：** 命令
 
-向代理上的主题发布消息。示例请参阅 [MQTT](/docs/internet-of-things)。
+向代理上的主题发布消息。示例请参阅 [MQTT](../../../internet-of-things.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="broker" typ="enum ()">要发布到的消息代理条目的名称。</ArgTableRow>

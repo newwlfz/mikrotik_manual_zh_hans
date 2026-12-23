@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet/switch/rule"
 title: "rule"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/rule
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 **系统能力：** rbswitch
 **类型：** Directory
 
-交换机规则表 (ACL)：交换机芯片对每个接收到的数据包依次检查的有序规则列表，直到有规则匹配。只有第一条匹配的规则会作用于数据包，不带动作参数的规则表示接受该数据包。规则数量和可用参数取决于交换机芯片，请参阅 [Switch chip features](/docs/bridging-and-switching/switch-chip-features) 和 [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)。
+交换机规则表 (ACL)：交换机芯片对每个接收到的数据包依次检查的有序规则列表，直到有规则匹配。只有第一条匹配的规则会作用于数据包，不带动作参数的规则表示接受该数据包。规则数量和可用参数取决于交换机芯片，请参阅 [交换芯片功能](../../../../bridging-and-switching/switch-chip-features.md) 和 [Marvell Prestera 交换芯片功能](../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled：该规则未被使用。</ArgTableRow>
@@ -26,7 +22,7 @@ translation_source: "tm"
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="switch" typ="enum" mandatory="1">匹配规则适用的交换机组。</ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id, port: enum
- }" syscap="!crs_prestera">匹配规则将应用于入站流量的交换机接口。可以选择多个端口和[硬件卸载的 bonding](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding) 接口。`switch1-cpu` 端口无法选择。如果 `ports` 留空，规则适用于所有交换机接口。</ArgTableRow>
+ }" syscap="!crs_prestera">匹配规则将应用于入站流量的交换机接口。可以选择多个端口和[硬件卸载的 bonding](../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md#bonding) 接口。`switch1-cpu` 端口无法选择。如果 `ports` 留空，规则适用于所有交换机接口。</ArgTableRow>
 <ArgTableRow arg="src-mac-address" typ="super { address: macAddr
 , [mask] /macAddr
  }">匹配源 MAC 地址和掩码。</ArgTableRow>
@@ -69,7 +65,7 @@ translation_source: "tm"
 <ArgTableRow arg="flow-label" typ="num">匹配 IPv6 流标签。范围：`0..1048575`。</ArgTableRow>
 <ArgTableRow arg="copy-to-cpu" typ="bool">克隆匹配的数据包并将其发送到 CPU。默认：`no`。</ArgTableRow>
 <ArgTableRow arg="redirect-to-cpu" typ="bool">将匹配数据包的目标端口更改为交换机 CPU。默认：`no`。</ArgTableRow>
-<ArgTableRow arg="cpu-high-priority" typ="bool" syscap="crs_prestera">将匹配的数据包发送到 CPU 高优先级队列（`queue1`）。同一规则中需要设置 `copy-to-cpu=yes` 或 `redirect-to-cpu=yes`。DHCP snooping 的动态规则会使用该项。请参阅 [发往 CPU 的 QoS](/docs/bridging-and-switching/quality-of-service#to-cpu-qos)。默认值：`no`。</ArgTableRow>
+<ArgTableRow arg="cpu-high-priority" typ="bool" syscap="crs_prestera">将匹配的数据包发送到 CPU 高优先级队列（`queue1`）。同一规则中需要设置 `copy-to-cpu=yes` 或 `redirect-to-cpu=yes`。DHCP snooping 的动态规则会使用该项。请参阅 [发往 CPU 的 QoS](../../../../bridging-and-switching/quality-of-service.md#to-cpu-qos)。默认值：`no`。</ArgTableRow>
 <ArgTableRow arg="mirror" typ="bool" syscap="switch-mirror-prestera">克隆匹配的数据包并将其发送到 `mirror-target` 端口。默认值：`no`。</ArgTableRow>
 <ArgTableRow arg="new-dst-ports" typ="multi { array-id, port: alt { port: enum
 , bond: iface_enum
@@ -77,17 +73,17 @@ translation_source: "tm"
  }">
 更改匹配数据包的目标端口。
 - 空值（`new-dst-ports=""`） - 丢弃该数据包。
-- 端口或[硬件卸载 bond](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding) 接口 - 将数据包发送到该端口。Marvell Prestera 交换芯片支持单个端口或 bond。其他交换芯片可接受多个端口，包括交换 CPU 端口。
+- 端口或[硬件卸载 bond](../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md#bonding) 接口 - 将数据包发送到该端口。Marvell Prestera 交换芯片支持单个端口或 bond。其他交换芯片可接受多个端口，包括交换 CPU 端口。
 - `all` - 让数据包进入出向处理而不丢弃。
 未使用该参数时，数据包按原样接受。
 </ArgTableRow>
 <ArgTableRow arg="mirror-ports" typ="multi { array-id, port: enum
  }" syscap="switch-mv88e6xxx">选择多个镜像目标端口，仅在 **88E6393X** 交换机芯片上可用。ACL 规则中匹配的数据包将被复制并发送到所选端口。</ArgTableRow>
-<ArgTableRow arg="new-qos-profile" typ="enum" syscap="crs_prestera">要分配给匹配数据包的 QoS 配置文件名称。如需将流量发送到 CPU 高优先级队列，请改用 `cpu-high-priority=yes`。详情请参阅 [To CPU QoS](/docs/bridging-and-switching/quality-of-service#to-cpu-qos)。</ArgTableRow>
+<ArgTableRow arg="new-qos-profile" typ="enum" syscap="crs_prestera">要分配给匹配数据包的 QoS 配置文件名称。如需将流量发送到 CPU 高优先级队列，请改用 `cpu-high-priority=yes`。详情请参阅 [To CPU QoS](../../../../bridging-and-switching/quality-of-service.md#to-cpu-qos)。</ArgTableRow>
 <ArgTableRow arg="keep-qos-fields" typ="bool" syscap="crs_prestera">是否保留 QoS 字段（PCP、DSCP）的原始值（`yes`），还是将其替换为已分配 QoS 配置文件中的值（`no`）？仅在设置了 `new-qos-profile` 时相关。</ArgTableRow>
 <ArgTableRow arg="new-vlan-id" typ="num">将 VLAN ID 更改为指定值，若数据包没有 VLAN 标签则添加 VLAN 标签。仅适用于 Marvell Prestera、Atheros8316 和 88E6393X 交换机芯片。在 Marvell Prestera 和 88E6393X 交换机芯片上，要求网桥上启用 `vlan-filtering=yes`。取值范围：`0..4095`。</ArgTableRow>
 <ArgTableRow arg="new-vlan-priority" typ="num">更改 VLAN 优先级（优先级代码点）。在 Marvell Prestera 交换机芯片上，该选项要求启用 `vlan-filtering=yes`，且属于遗留选项，请改用 `new-qos-profile`。同样适用于 Atheros8327、QCA8337 和 Atheros8316 交换机芯片。取值范围：`0..7`。</ArgTableRow>
-<ArgTableRow arg="new-vrf" typ="enum" syscap="crs_prestera">将入口流量分配给指定的 VRF。需要交换机芯片支持[硬件卸载 VRF](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-feature-support)。在不支持 VRF 的交换机（98DX3xxx 和 98DX2xxx 系列）上，将 `new-vrf` 设置为 `main` 以外的任何值都将被视为 `redirect-to-cpu=yes`。</ArgTableRow>
+<ArgTableRow arg="new-vrf" typ="enum" syscap="crs_prestera">将入口流量分配给指定的 VRF。需要交换机芯片支持[硬件卸载 VRF](../../../../bridging-and-switching/l3-hardware-offloading.md#l3hw-feature-support)。在不支持 VRF 的交换机（98DX3xxx 和 98DX2xxx 系列）上，将 `new-vrf` 设置为 `main` 以外的任何值都将被视为 `redirect-to-cpu=yes`。</ArgTableRow>
 <ArgTableRow arg="rate" typ="num">为匹配的流量设置入口流量限制（比特/秒）。在 Atheros8327 和 QCA8337 交换芯片上，只有前 32 个规则槽位可以使用该功能。范围：`0..4294967295`。</ArgTableRow>
 </ArgTable>
 

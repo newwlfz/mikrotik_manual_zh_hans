@@ -3,20 +3,16 @@ sidebar_key: "cli-reference/interface/wireless/connect-list"
 sidebar_position: 5
 title: "connect-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/connect-list
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/wireless/connect-list 
 **软件包：** wireless-rep
-**类型：** Directory
+**类型：** 目录
 
-站点选择接入点时检查的规则，以及接入点建立 WDS 链路前检查的规则。参见 [Connect list](/docs/wireless/abgn/wireless-interface)。
+站点选择接入点时检查的规则，以及接入点建立 WDS 链路前检查的规则。参见 [Connect list](../../../wireless/abgn/wireless-interface.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

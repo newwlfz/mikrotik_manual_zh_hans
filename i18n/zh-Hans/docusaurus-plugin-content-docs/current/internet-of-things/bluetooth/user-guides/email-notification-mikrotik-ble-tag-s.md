@@ -3,10 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/email-notification-mikrot
 sidebar_position: 2
 title: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 ---
 
@@ -107,18 +104,18 @@ sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 #Script:
 ################################## Bluetooth ##################################
 :local flagStr do={
-    :local str ""
+    :local str ""
 
-    :if ($1 & 0x01) do={ :set $str " switch" }
-    :if ($1 & 0x02) do={ :set $str "$str tilt" }
-    :if ($1 & 0x04) do={ :set $str "$str free_fall" }
-    :if ($1 & 0x08) do={ :set $str "$str impact_x" }
-    :if ($1 & 0x10) do={ :set $str "$str impact_y" }
-    :if ($1 & 0x20) do={ :set $str "$str impact_z" }
+    :if ($1 & 0x01) do={ :set $str " switch" }
+    :if ($1 & 0x02) do={ :set $str "$str tilt" }
+    :if ($1 & 0x04) do={ :set $str "$str free_fall" }
+    :if ($1 & 0x08) do={ :set $str "$str impact_x" }
+    :if ($1 & 0x10) do={ :set $str "$str impact_y" }
+    :if ($1 & 0x20) do={ :set $str "$str impact_z" }
 
-    :if ([:len $str] = 0) do={ :return "" }
+    :if ([:len $str] = 0) do={ :return "" }
 
-    :return [:pick $str 1 [:len $str]]
+    :return [:pick $str 1 [:len $str]]
 }
 
 :local triggernameF "free_fall"
@@ -131,14 +128,14 @@ sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 ## 查找新的蓝牙广播
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
-    # First time this script has been run since booting, need to initialize
-    # persistent variables
-    :set $btOldestAdvertisementTimestamp 0
+    # 系统启动后首次运行此脚本，需要初始化
+    # 持久化变量
+    :set $btOldestAdvertisementTimestamp 0
 }
 :local advertisements [/iot bluetooth scanners advertisements print detail \
-    as-value where \
-        epoch > $btOldestAdvertisementTimestamp and \
-        address ~ $addressRegex
+    as-value where \
+        epoch > $btOldestAdvertisementTimestamp and \
+        address ~ $addressRegex
 ]
 :local advCount 0
 :local lastAdvTimestamp 0
@@ -161,17 +158,17 @@ sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 :local 21st ""
 
 :foreach adv in=$advertisements do={
-    :local address ($adv->"address")
-    :local rssi ($adv->"rssi")
-    :local epoch ($adv->"epoch")
-    :local rtime ($adv->"time")
-    :local ad ($adv->"data")
-    :local flags [:tonum "0x$[:pick $ad 40 42]"]
-    :local obj "$[$flagStr $flags]"
+    :local address ($adv->"address")
+    :local rssi ($adv->"rssi")
+    :local epoch ($adv->"epoch")
+    :local rtime ($adv->"time")
+    :local ad ($adv->"data")
+    :local flags [:tonum "0x$[:pick $ad 40 42]"]
+    :local obj "$[$flagStr $flags]"
 
-    :set $advCount ($advCount + 1)
-    :set $lastAdvTimestamp $epoch
-    :set $triggerlist "$triggerlist$obj"
+    :set $advCount ($advCount + 1)
+    :set $lastAdvTimestamp $epoch
+    :set $triggerlist "$triggerlist$obj"
 
 :set triggerF [:pick $triggerlist ([find $triggerlist "free_fall"]-0) ([find $triggerlist "free_fall"]+9)]
 :if ($triggerF=$triggernameF) do={:set messageF "$triggernameF";:set 21st "not00";}
@@ -188,7 +185,7 @@ sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 
 }
 :if ($advCount > 0) do={
-    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
 }
 
 #消息结构：
@@ -279,18 +276,18 @@ $messageS
 #Script:
 ################################## Bluetooth ##################################
 :local flagStr do={
-    :local str ""
+    :local str ""
 
-    :if ($1 & 0x01) do={ :set $str " switch" }
-    :if ($1 & 0x02) do={ :set $str "$str tilt" }
-    :if ($1 & 0x04) do={ :set $str "$str free_fall" }
-    :if ($1 & 0x08) do={ :set $str "$str impact_x" }
-    :if ($1 & 0x10) do={ :set $str "$str impact_y" }
-    :if ($1 & 0x20) do={ :set $str "$str impact_z" }
+    :if ($1 & 0x01) do={ :set $str " switch" }
+    :if ($1 & 0x02) do={ :set $str "$str tilt" }
+    :if ($1 & 0x04) do={ :set $str "$str free_fall" }
+    :if ($1 & 0x08) do={ :set $str "$str impact_x" }
+    :if ($1 & 0x10) do={ :set $str "$str impact_y" }
+    :if ($1 & 0x20) do={ :set $str "$str impact_z" }
 
-    :if ([:len $str] = 0) do={ :return "" }
+    :if ([:len $str] = 0) do={ :return "" }
 
-    :return [:pick $str 1 [:len $str]]
+    :return [:pick $str 1 [:len $str]]
 }
 
 :local triggernameF "free_fall"
@@ -303,16 +300,16 @@ $messageS
 ## 查找新的蓝牙广播
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
-    # First time this script has been run since booting, need to initialize
-    # persistent variables
-    :set $btOldestAdvertisementTimestamp 0
+    # 系统启动后首次运行此脚本，需要初始化
+    # 持久化变量
+    :set $btOldestAdvertisementTimestamp 0
 }
 :local advertisements [/iot bluetooth scanners advertisements print detail \
-    as-value where \
-        epoch > $btOldestAdvertisementTimestamp and \
-        address ~ $addressRegex and \
-        data ~ $advertisingDataRegex and \
-        rssi > $rssiThreshold
+    as-value where \
+        epoch > $btOldestAdvertisementTimestamp and \
+        address ~ $addressRegex and \
+        data ~ $advertisingDataRegex and \
+        rssi > $rssiThreshold
 ]
 :local advCount 0
 :local lastAdvTimestamp 0
@@ -335,23 +332,23 @@ $messageS
 :local 21st ""
 
 :foreach adv in=$advertisements do={
-    :local address ($adv->"address")
-    :local rssi ($adv->"rssi")
-    :local epoch ($adv->"epoch")
-    :local rtime ($adv->"time")
-    :local ad ($adv->"data")
-    :local flags [:tonum "0x$[:pick $ad 40 42]"]
-    :local fflags "$[$flagStr $flags]"
-    :if ($fflags="") do={:set $fflags "none - periodically broadcasted payload"}
+    :local address ($adv->"address")
+    :local rssi ($adv->"rssi")
+    :local epoch ($adv->"epoch")
+    :local rtime ($adv->"time")
+    :local ad ($adv->"data")
+    :local flags [:tonum "0x$[:pick $ad 40 42]"]
+    :local fflags "$[$flagStr $flags]"
+    :if ($fflags="") do={:set $fflags "none - periodically broadcasted payload"}
 
-    :local obj "# $advCount:
-                             time: $rtime
-                             trigger: $fflags
+    :local obj "# $advCount:
+                             time: $rtime
+                             trigger: $fflags
 
 "
-    :set $advCount ($advCount + 1)
-    :set $lastAdvTimestamp $epoch
-    :set $triggerlist "$triggerlist$obj"
+    :set $advCount ($advCount + 1)
+    :set $lastAdvTimestamp $epoch
+    :set $triggerlist "$triggerlist$obj"
 
 :set triggerF [:pick $triggerlist ([find $triggerlist "free_fall"]-0) ([find $triggerlist "free_fall"]+9)]
 :if ($triggerF=$triggernameF) do={:set messageF "$triggernameF";:set 21st "not00";}
@@ -368,7 +365,7 @@ $messageS
 
 }
 :if ($advCount > 0) do={
-    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
 }
 
 :if ($21st="not00") do={/tool e-mail send to=$emailaddress subject="$emailsubject" body="$triggerlist"} else={:put "21st octet does not have triggers detected!"}

@@ -2,20 +2,16 @@
 sidebar_key: "cli-reference/interface/wireless"
 title: "wireless"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/wireless 
 **软件包：** wireless-rep
-**类型：** Directory
+**类型：** 目录
 
-`wireless` 包中的无线接口：物理射频，以及通过 `master-interface` 添加的虚拟接口。关于模式、列表与安全配置文件如何协同工作，请参阅[无线接口](/docs/wireless/abgn/wireless-interface)。
+`wireless` 包中的无线接口：物理射频，以及通过 `master-interface` 添加的虚拟接口。关于模式、列表与安全配置文件如何协同工作，请参阅[无线接口](../../wireless/abgn/wireless-interface.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">接口已禁用。`reset-configuration` 会禁用该接口。</ArgTableRow>
@@ -145,7 +141,7 @@ translation_source: "tm"
 <ArgTableRow arg="update-stats-interval" typ="alt { disabled: enum (disabled) { disabled:0 }
 , interval: time [10 .. 18000]
  }">向客户端请求更新信号强度和 ccq 值的频率。访问 registration-table 也会触发这些值的更新。这是专有扩展。默认值：`disabled`。</ArgTableRow>
-<ArgTableRow arg="bridge-mode" typ="enum (enabled | disabled)">允许客户端处于 station-bridge 模式。请参阅 [无线站点模式](/docs/wireless/user-guides/wireless-station-modes)。默认值：`enabled`。</ArgTableRow>
+<ArgTableRow arg="bridge-mode" typ="enum (enabled | disabled)">允许客户端处于 station-bridge 模式。请参阅 [无线站点模式](../../wireless/user-guides/wireless-station-modes.md)。默认值：`enabled`。</ArgTableRow>
 <ArgTableRow arg="default-authentication" typ="bool">对于 AP 模式，这是不匹配 access-list 中任何条目的客户端所使用的 **authentication** 值。对于 station 模式，这是不匹配 connect-list 中任何条目的 AP 所使用的 **connect** 值。默认值：`yes`。</ArgTableRow>
 <ArgTableRow arg="default-forwarding" typ="bool">这是未匹配 access-list 中任何条目的客户端的 **forwarding** 值。默认值：`yes`。</ArgTableRow>
 <ArgTableRow arg="default-ap-tx-limit" typ="num">这是未匹配 access-list 中任何条目的客户端的 **ap-tx-limit** 值。0 表示不限制。默认值：`0`。</ArgTableRow>
@@ -215,7 +211,7 @@ translation_source: "tm"
 <ArgTableRow arg="nv2-security" typ="enum (disabled | enabled) { disabled:0, enabled:1 }">Default: `disabled`.</ArgTableRow>
 <ArgTableRow arg="nv2-preshared-key" typ="string">用于 Nv2 安全的预共享密钥（`nv2-security=enabled`）。两端需要相同的密钥。</ArgTableRow>
 <ArgTableRow arg="nv2-mode" typ="enum (dynamic-downlink | fixed-downlink | sync-master | sync-slave)">
-Nv2 接入点的下行/上行比率模式。请参阅 [Nv2](/docs/wireless/abgn/nv2)。
+Nv2 接入点的下行/上行比率模式。请参阅 [Nv2](../../wireless/abgn/nv2.md)。
 - `dynamic-downlink`（默认）- 比率随流量变化。
 - `fixed-downlink` - 使用 `nv2-downlink-ratio`。
 - `sync-master` - 与 `fixed-downlink` 相同，并允许其他接入点同步到该接入点。

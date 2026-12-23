@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/ip/socks/connections"
 sidebar_position: 2
 title: "connections"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/socks/connections
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## ip/socks/connections 
-**类型：** Directory
+**类型：** 目录
 
-活动代理连接的只读列表。代理连接打开期间，条目持续存在。详情请参阅 [SOCKS](/docs/network-management)。
+活动代理连接的只读列表。代理连接打开期间，条目持续存在。详情请参阅 [SOCKS](../../../network-management.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="src-address" typ="composite { address: alt { addr-ipv4: ipAddr
@@ -40,5 +36,5 @@ translation_source: "tm"
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="user" typ="enum">客户端用于认证的 [`users`](/docs/cli-reference/ip/socks/users) 中的用户名。当 `auth-method=none` 时为空。</ArgTableRow>
+<ArgTableRow arg="user" typ="enum">客户端用于认证的 [`users`](./users.md) 中的用户名。当 `auth-method=none` 时为空。</ArgTableRow>
 </ArgTable>

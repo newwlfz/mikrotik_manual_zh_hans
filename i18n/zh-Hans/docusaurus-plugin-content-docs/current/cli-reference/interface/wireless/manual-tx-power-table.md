@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/manual-tx-power-table"
 sidebar_position: 9
 title: "manual-tx-power-table"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/manual-tx-power-table
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T02:17:05.621Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

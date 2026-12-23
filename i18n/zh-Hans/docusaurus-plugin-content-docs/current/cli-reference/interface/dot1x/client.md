@@ -3,18 +3,14 @@ sidebar_key: "cli-reference/interface/dot1x/client"
 sidebar_position: 1
 title: "client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/dot1x/client
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## interface/dot1x/client 
-**Conditions:** !smips
-**类型：** Directory
+## interface/dot1x/client
+**条件：** !smips
+**类型：** 目录
 
 路由器作为 802.1X 请求方并向网络进行身份验证的端口。
 

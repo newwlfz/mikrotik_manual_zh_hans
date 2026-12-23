@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/ip/proxy"
 title: "proxy"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## ip/proxy 
-**类型：** Settings Directory
+**类型：** 设置目录
 
-Web Proxy 设置。该代理转发其客户端的 HTTP、HTTPS（`CONNECT`）和 FTP 请求，以及通过 destination NAT 重定向至该代理的连接请求，并缓存 HTTP 响应。修改此菜单中的任何设置都会清除缓存。概要和示例请参阅 [Web Proxy](/docs/network-management/proxy/web-proxy)。
+Web Proxy 设置。该代理转发其客户端的 HTTP、HTTPS（`CONNECT`）和 FTP 请求，以及通过 destination NAT 重定向至该代理的连接请求，并缓存 HTTP 响应。修改此菜单中的任何设置都会清除缓存。概要和示例请参阅 [Web Proxy](../../network-management/proxy/web-proxy.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">Web Proxy 是否运行。默认：no。</ArgTableRow>
@@ -31,9 +27,9 @@ Web Proxy 设置。该代理转发其客户端的 HTTP、HTTPS（`CONNECT`）和
 </ArgTableRow>
 <ArgTableRow arg="parent-proxy" typ="alt { host: ipAddr
 , host6: ip6Addr
- }">另一个代理的 IPv4 或 IPv6 地址，该代理接收请求（包括 HTTPS（`CONNECT`）请求），但 [`/ip/proxy/direct`](/docs/cli-reference/ip/proxy/direct) 直接发送到服务器的请求除外。仅当 `parent-proxy-port` 不为 0 时使用父代理。无法访问父代理时，客户端会收到错误页面；路由器不会回退到直接连接。默认值：`::`（无）。</ArgTableRow>
+ }">另一个代理的 IPv4 或 IPv6 地址，该代理接收请求（包括 HTTPS（`CONNECT`）请求），但 [`/ip/proxy/direct`](./proxy/direct.md) 直接发送到服务器的请求除外。仅当 `parent-proxy-port` 不为 0 时使用父代理。无法访问父代理时，客户端会收到错误页面；路由器不会回退到直接连接。默认值：`::`（无）。</ArgTableRow>
 <ArgTableRow arg="parent-proxy-port" typ="num">父代理的 TCP 端口。设置为 0 时，即使已设置 `parent-proxy`，也不使用父代理。默认值：0。</ArgTableRow>
-<ArgTableRow arg="cache-administrator" typ="string">代理错误页面上显示为 `mailto:` 链接的名称或电子邮件地址，即错误页面模板的 `$(admin)` 变量（请参阅 [`reset-html`](/docs/cli-reference/ip/proxy/reset-html)）。默认值：webmaster。</ArgTableRow>
+<ArgTableRow arg="cache-administrator" typ="string">代理错误页面上显示为 `mailto:` 链接的名称或电子邮件地址，即错误页面模板的 `$(admin)` 变量（请参阅 [`reset-html`](./proxy/reset-html.md)）。默认值：webmaster。</ArgTableRow>
 <ArgTableRow arg="max-cache-size" typ="alt { special: enum (none | unlimited) { none:0, unlimited:0xffffffff }
 , value: num
  }">

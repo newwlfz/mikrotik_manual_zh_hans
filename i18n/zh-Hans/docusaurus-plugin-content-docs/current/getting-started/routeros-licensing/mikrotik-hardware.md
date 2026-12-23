@@ -6,10 +6,7 @@ description: "MikroTik 硬件预装 RouterOS 许可证。本页列出各许可�
 tags:
   - 'licensing'
 source: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/mikrotik-hardware
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "MikroTik 硬件许可"
 ---
 

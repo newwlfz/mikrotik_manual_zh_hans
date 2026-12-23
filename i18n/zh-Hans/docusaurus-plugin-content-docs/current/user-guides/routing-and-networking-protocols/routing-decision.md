@@ -6,7 +6,10 @@ description: "在 MikroTik RouterOS 中，路由决策涉及使用 FIB 和 RIB �
 tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 sidebar_label: "路由决策"
 ---
 

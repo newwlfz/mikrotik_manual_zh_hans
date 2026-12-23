@@ -2,10 +2,7 @@
 sidebar_key: "mobile-networking/bg77-modem-at-commands"
 title: "BG77 调制解调器 AT 命令"
 source: https://manual.mikrotik.com/docs/mobile-networking/bg77-modem-at-commands
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "BG77 调制解调器 AT 命令"
 ---
 
@@ -100,7 +97,7 @@ OK
 “CFUN”命令用于检查功能模式。该命令可能有不同的响应。
 
 ```ros
-[Ctrl-A is the prefix key]   
+[Ctrl-A is the prefix key]   
 
 at+cfun?
 +CFUN: 1
@@ -119,7 +116,7 @@ OK
 **at+cops?** 命令用于检查当前网络连接。
 
 ```ros
-[Ctrl-A is the prefix key]      
+[Ctrl-A is the prefix key]      
 
 at+cops?
 +cops: 0,0,"LMT",8
@@ -142,7 +139,7 @@ OK
 **at+cops=?** 用于获取所有可用 ISP 的列表。该命令可能需要一些时间（约 1 分钟）才能显示结果。
 
 ```ros
-[Ctrl-A is the prefix key]      
+[Ctrl-A is the prefix key]      
 
 at+cops=?
 +cops: (1,"LMT","LMT","24701",9),(2,"LMT","LMT","24701",8),,(0,1,2,3,4),(0,1,2)
@@ -159,7 +156,7 @@ OK
 ***at+creg?*** 命令用于检查网络注册状态。
 
 ```ros
-[Ctrl-A is the prefix key]              
+[Ctrl-A is the prefix key]              
 
 at+creg?
 +CREG: 0,1
@@ -176,7 +173,7 @@ OK
 ***at+csq*** 命令返回接收信号强度指示（RSSI）和信道误码率（BER）值。只有在网络注册完成后，该命令才会返回正确的值。
 
 ```ros
-[Ctrl-A is the prefix key]           
+[Ctrl-A is the prefix key]           
 
 at+csq
 +csq: 25,99
@@ -215,7 +212,7 @@ OK
 该命令返回接入技术、ISP 及所选频段的信息。仅在网络注册完成后，该命令才会返回正确的信息。
 
 ```ros
-[Ctrl-A is the prefix key]              
+[Ctrl-A is the prefix key]              
 
 at+qnwinfo
 +QNWINFO: "eMTC","24701","LTE BAND 20",6300
@@ -230,7 +227,7 @@ OK
 命令 **at+qcsq** 返回当前 ISP 连接的信号强度及所用技术的信息。
 
 ```ros
-[Ctrl-A is the prefix key]                 
+[Ctrl-A is the prefix key]                 
 
 at+qcsq
 +QCSQ: "eMTC",-62,-87,111,-12
@@ -255,7 +252,7 @@ OK
 该命令用于检查使用哪种技术连接 ISP。调制解调器可能仅工作在 CAT-M 模式、仅工作在 NB-IoT 模式，也可能两种模式同时工作。
 
 ```ros
-[Ctrl-A is the prefix key]   
+[Ctrl-A is the prefix key]   
 
 at+qcfg="iotopmode"?
 +QCFG: "iotopmode",2
@@ -272,7 +269,7 @@ OK
 该命令用于检查当前可接受的频段/频率。
 
 ```ros
-[Ctrl-A is the prefix key]   
+[Ctrl-A is the prefix key]   
 
 at+qcfg="band"?
 +QCFG: "band",0x0,0x100002000000000f0e189f,0x10004200000000090e189f
@@ -334,7 +331,7 @@ OK
 要让模块支持所有频段，请使用以下命令：
 
 ```ros
-[Ctrl-A is the prefix key]     
+[Ctrl-A is the prefix key]     
 
 at+qcfg="band",0x0,0x100002000000000f0e189f,0x10004200000000090e189f,1
 
@@ -350,7 +347,7 @@ OK
 可以使用以下命令更改优先级：
 
 ```ros
-[Ctrl-A is the prefix key]    
+[Ctrl-A is the prefix key]    
 
 at+qgpscfg="priority",0
 

@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/system/device-mode/update"
 sidebar_position: 1
 title: "update"
 source: https://manual.mikrotik.com/docs/cli-reference/system/device-mode/update
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## system/device-mode/update 
-**类型：** Command
+**类型：** 命令
 
-启动 device-mode 配置更改。该更改会在按下按钮或重新上电后生效，并重启设备；如果在 `activation-timeout` 内未确认，则会被取消。普通重启也会取消该更改。不带参数运行 `update` 会取消待处理的更新；当已有更新待处理时，带参数运行 `update` 会取消该待处理更新，且自身不会应用。请参阅 [Device mode](/docs/system-information-and-utilities) 指南。
+启动 device-mode 配置更改。该更改会在按下按钮或重新上电后生效，并重启设备；如果在 `activation-timeout` 内未确认，则会被取消。普通重启也会取消该更改。不带参数运行 `update` 会取消待处理的更新；当已有更新待处理时，带参数运行 `update` 会取消该待处理更新，且自身不会应用。请参阅 [Device mode](../../../system-information-and-utilities.md) 指南。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="mode" typ="enum">

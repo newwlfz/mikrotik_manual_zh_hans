@@ -2,10 +2,7 @@
 title: "FTC21"
 slug: /ftc21
 source: https://manual.mikrotik.com/hardware/ftc21
-captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:37.001Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ftc21-dc1c278aa668074cb0e4860f0b811b57.pdf" target="_blank" rel="noopener">PDF 文件</a>。

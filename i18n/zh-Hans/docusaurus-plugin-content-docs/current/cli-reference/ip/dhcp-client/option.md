@@ -3,17 +3,13 @@ sidebar_key: "cli-reference/ip/dhcp-client/option"
 sidebar_position: 1
 title: "option"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/option
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## ip/dhcp-client/option 
-**类型：** Directory
+**类型：** 目录
 
 DHCP Client 可向 DHCP Server 发送的选项。客户端发送其 `dhcp-options` 属性中列出的选项。详情请参阅 [DHCP Client](/docs/cli-reference/ip/dhcp-client/docs/network-management/dhcp/client)。
 

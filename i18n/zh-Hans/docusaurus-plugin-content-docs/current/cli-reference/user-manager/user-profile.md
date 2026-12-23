@@ -2,18 +2,14 @@
 sidebar_key: "cli-reference/user-manager/user-profile"
 title: "user-profile"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/user-profile
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## user-manager/user-profile 
+## user-manager/user-profile
 **软件包：** userman-5
-**类型：** Directory
+**类型：** 目录
 
 用户配置文件。一个用户可以有多个配置文件，但一次只使用其中一个。
 

@@ -3,7 +3,10 @@ sidebar_key: "cli-reference/ip/dhcp-client/release"
 sidebar_position: 2
 title: "release"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client/release
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 ---
 
 -----------

@@ -2,20 +2,16 @@
 sidebar_key: "cli-reference/cmr/alert"
 title: "alert"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/alert
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## cmr/alert 
+## cmr/alert
 **软件包：** cmr
-**类型：** Directory
+**类型：** 目录
 
-告警规则定义条件，并在 CMR 控制器上执行其操作。设备规则通过 `labels` 选择设备。状态告警在配置的所有状态条件均匹配期间保持活动，并在变为活动状态时执行一次操作。只有在条件停止匹配、随后再次匹配之后，才会再次触发。事件告警对每次匹配的发生执行操作，从不会保持活动状态，也不会计入活动告警计数器。一条规则可包含多个状态条件，但最多只能包含一个事件条件。大多数告警按设备生效；`upgrade-job-done` 是针对整个升级作业的系统事件。有关条件、操作和告警范围，请参阅 [CMR - 告警规则](/docs/management-tools#alert-rules)。
+告警规则定义条件，并在 CMR 控制器上执行其操作。设备规则通过 `labels` 选择设备。状态告警在配置的所有状态条件均匹配期间保持活动，并在变为活动状态时执行一次操作。只有在条件停止匹配、随后再次匹配之后，才会再次触发。事件告警对每次匹配的发生执行操作，从不会保持活动状态，也不会计入活动告警计数器。一条规则可包含多个状态条件，但最多只能包含一个事件条件。大多数告警按设备生效；`upgrade-job-done` 是针对整个升级作业的系统事件。有关条件、操作和告警范围，请参阅 [CMR - 告警规则](../../management-tools.md#alert-rules)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">告警规则已禁用。</ArgTableRow>

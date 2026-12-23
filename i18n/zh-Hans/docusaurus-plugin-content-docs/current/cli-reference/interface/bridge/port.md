@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/bridge/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -72,7 +68,7 @@ STP 用于确定根端口的端口优先级，MSTP 也用它确定区域之间�
 默认：无。
 </ArgTableRow>
 <ArgTableRow arg="hw" typ="bool">
-允许在支持硬件卸载的接口上启用或禁用[硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)。对于 [EoIP](/docs/cli-reference/interface/eoip) 或 [VLAN](/docs/cli-reference/interface/bridge/vlan) 等软件接口，该选项将被忽略。某些网桥和端口设置会自动禁用卸载，请参见 `print` 中的 `H` 标志。
+允许在支持硬件卸载的接口上启用或禁用[硬件卸载](../../../bridging-and-switching.md#bridge-hardware-offloading)。对于 [EoIP](../eoip.md) 或 [VLAN](./vlan.md) 等软件接口，该选项将被忽略。某些网桥和端口设置会自动禁用卸载，请参见 `print` 中的 `H` 标志。
 默认：是。
 </ArgTableRow>
 <ArgTableRow arg="auto-isolate" typ="bool">

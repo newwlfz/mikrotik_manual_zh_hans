@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/ip/firewall/connection/tracking"
 sidebar_position: 1
 title: "tracking"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/connection/tracking
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## ip/firewall/connection/tracking 
-**类型：** Settings Directory
+## ip/firewall/connection/tracking
+**类型：** 设置目录
 
-连接跟踪的设置和状态。请参阅 [Connection tracking](/docs/firewall-and-quality-of-service/connection-tracking)。
+连接跟踪的设置和状态。请参阅 [连接跟踪](../../../../firewall-and-quality-of-service/connection-tracking.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (auto | yes | no) { auto:0, yes:1, no:2 }">

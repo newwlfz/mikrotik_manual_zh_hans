@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/interface/ethernet/switch"
 title: "switch"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/ethernet/switch 
-**Conditions:** !smips
+**条件：** !smips
 **系统能力：** musicswitch
-**类型：** Settings Directory
+**类型：** 设置目录
 
 CRS1xx 和 2xx 系列交换机的全局参数。
 
@@ -99,7 +95,7 @@ IPv4 组播桥接的查找模式。
 **系统能力：** rbswitch
 **类型：** Directory
 
-设备的交换芯片，每个芯片一个条目，包含镜像和三层硬件卸载设置。芯片具有哪些属性取决于其型号，请参阅 [交换芯片功能](/docs/bridging-and-switching/switch-chip-features) 和 [Marvell Prestera 交换芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)。
+设备的交换芯片，每个芯片一个条目，包含镜像和三层硬件卸载设置。芯片具有哪些属性取决于其型号，请参阅 [交换芯片功能](../../../bridging-and-switching/switch-chip-features.md) 和 [Marvell Prestera 交换芯片功能](../../../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
@@ -109,7 +105,7 @@ IPv4 组播桥接的查找模式。
 <ArgTableRow arg="name" typ="string">交换芯片的名称，例如 `switch1`。其他交换菜单通过该名称引用芯片（`switch=switch1`）。</ArgTableRow>
 <ArgTableRow arg="mirror-source" typ="iface_enum { none:0 }" syscap="switch-mirror1">选择单个镜像源端口。入站和出站流量将发送到 `mirror-target` 端口。`mirror-target` 端口必须属于同一交换机。Marvell Prestera 交换芯片没有此属性：请在 `/interface/ethernet/switch/port` 中使用 `mirror-ingress` 和 `mirror-egress` 选择源端口。默认值：`none`。</ArgTableRow>
 <ArgTableRow arg="mirror-target" typ="iface_enum { none:0, cpu:0xffffffff }" syscap="switch-mirror-prestera">
-选择单个镜像目标端口。来自 [`mirror-egress`](/docs/cli-reference/interface/ethernet/docs/cli-reference/interface/ethernet/switch/port#mirror-egress)、[`mirror-ingress`](/docs/cli-reference/interface/ethernet/docs/cli-reference/interface/ethernet/switch/port#mirror-ingress)、`mirror-source` 和 [`mirror`](/docs/cli-reference/interface/ethernet/switch/rule#mirror) 的镜像数据包将发送到所选端口。
+选择单个镜像目标端口。来自 [`mirror-egress`](/docs/cli-reference/interface/ethernet/docs/cli-reference/interface/ethernet/switch/port#mirror-egress)、[`mirror-ingress`](/docs/cli-reference/interface/ethernet/docs/cli-reference/interface/ethernet/switch/port#mirror-ingress)、`mirror-source` 和 [`mirror`](./switch/rule.md#mirror) 的镜像数据包将发送到所选端口。
 - `none`（默认）- 不发送镜像数据包。
 - `cpu` - 将镜像数据包发送到交换芯片的 CPU 端口。
 - 端口名称 - 从此端口发出镜像数据包。该端口必须属于同一交换芯片。它可以是独立端口，也可以是同时承载其他流量的网桥端口。
@@ -124,7 +120,7 @@ IPv4 组播桥接的查找模式。
 - `no` - ether1 不是交换机的一部分。它作为独立的以太网端口工作，在网桥和路由模式下到其他端口具有更高的吞吐量，但此端口不支持交换。
 </ArgTableRow>
 <ArgTableRow arg="cpu-flow-control" typ="bool" syscap="switch-mv88e6xxx">禁用或启用 CPU 流量控制功能。交换机芯片会在链路容量超出时发送 Pause Frames，确保 CPU 端口不发生拥塞。如果没有此功能，对路由或管理至关重要的数据包可能会被丢弃。可在 QCA8337、Atheros8227、Atheros8327、Atheros7240、Atheros8316、88E6191X 和 88E6393X 交换机芯片上禁用；其他交换机芯片始终使用该功能。默认：`yes`。</ArgTableRow>
-<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">在交换芯片上启用三层硬件卸载（硬件路由）。设为 `no` 时，所有数据包均由 CPU 路由。两个端口之间的硬件路由还需要在两个交换端口上设置 `l3-hw-offloading=yes`。请参阅[三层硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading)。默认值：`no`。</ArgTableRow>
+<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">在交换芯片上启用三层硬件卸载（硬件路由）。设为 `no` 时，所有数据包均由 CPU 路由。两个端口之间的硬件路由还需要在两个交换端口上设置 `l3-hw-offloading=yes`。请参阅[三层硬件卸载](../../../bridging-and-switching/l3-hardware-offloading.md)。默认值：`no`。</ArgTableRow>
 <ArgTableRow arg="qos-hw-offloading" typ="bool" deprecated="1" syscap="crs_prestera">服务质量硬件卸载。已弃用，在受支持的交换机芯片上始终启用。保留该值是为了向后兼容。</ArgTableRow>
 </ArgTable>
 

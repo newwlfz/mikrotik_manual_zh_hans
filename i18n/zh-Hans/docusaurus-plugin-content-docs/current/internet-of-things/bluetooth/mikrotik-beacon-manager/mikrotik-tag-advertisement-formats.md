@@ -3,10 +3,11 @@ sidebar_key: "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-
 sidebar_position: 4
 title: "MikroTik Tag 通告格式"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 sidebar_label: "MikroTik Tag 通告格式"
 ---
 
@@ -123,6 +124,8 @@ UserData 和 Secret 字段通过 `flags` 进行配置。在“UserData”部分�
 
 \* - 可变
 
+自标签固件 2.4.0 起，所有广播中都包含 Flags 字段。固件较旧的标签发送 MikroTik 有效载荷时不包含该字段：有效载荷长度为 22 个八位组，以 `15ff4f09` 开头，并且上表中的每个八位组都向前移动三个位置。RouterOS 可解码这两种形式。
+
 #### 示例 {#example}
 
 以 MikroTik 格式配置的载荷（未加密）示例如下：
@@ -160,7 +163,7 @@ UserData 和 Secret 字段通过 `flags` 进行配置。在“UserData”部分�
 **5f**（第 25 个字节）→ 标签的电池电量百分比 = **95 %**。0x**5f** 从十六进制转换为十进制为 95。
 
 :::info
-从 v**7.11** 开始，您可以使用 Peripheral Device 部分和/或 Decode-ad 功能查看解码后的值！
+RouterOS 会为你解码这些值：请参阅 [Bluetooth](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/docs/internet-of-things/bluetooth) 页面上的 `peripheral-devices` 列表和 `decode-ad` 命令。
 :::
 
 #### 用于解码的脚本 {#script-for-decoding}
@@ -184,62 +187,62 @@ UserData 和 Secret 字段通过 `flags` 进行配置。在“UserData”部分�
 
 ################################## Bluetooth ##################################
 :global invertU16 do={
-    :local inverted 0
-    :for idx from=0 to=15 step=1 do={
-        :local mask (1 << $idx)
-        :if ($1 & $mask = 0) do={
-            :set $inverted ($inverted | $mask)
-        }
-    }
-    return $inverted
+    :local inverted 0
+    :for idx from=0 to=15 step=1 do={
+        :local mask (1 << $idx)
+        :if ($1 & $mask = 0) do={
+            :set $inverted ($inverted | $mask)
+        }
+    }
+    return $inverted
 }
 :global le16ToHost do={
-    :local lsb [:pick $1 0 2]
-    :local msb [:pick $1 2 4]
-    :return [:tonum "0x$msb$lsb"]
+    :local lsb [:pick $1 0 2]
+    :local msb [:pick $1 2 4]
+    :return [:tonum "0x$msb$lsb"]
 }
 :local le32ToHost do={
-    :local lsb [:pick $1 0 2]
-    :local midL [:pick $1 2 4]
-    :local midH [:pick $1 4 6]
-    :local msb [:pick $1 6 8]
-    :return [:tonum "0x$msb$midH$midL$lsb"]
+    :local lsb [:pick $1 0 2]
+    :local midL [:pick $1 2 4]
+    :local midH [:pick $1 4 6]
+    :local msb [:pick $1 6 8]
+    :return [:tonum "0x$msb$midH$midL$lsb"]
 }
 :local from88 do={
-    :global invertU16
-    :global le16ToHost
-    :local num [$le16ToHost $1]
-    # Handle negative numbers
-    :if ($num & 0x8000) do={
-        :set num (-1 * ([$invertU16 $num] + 1))
-    }
-    # Convert from 8.8. Scale by 1000 since floating point is not supported
-    :return (($num * 125) / 32)
+    :global invertU16
+    :global le16ToHost
+    :local num [$le16ToHost $1]
+    # 处理负数
+    :if ($num & 0x8000) do={
+        :set num (-1 * ([$invertU16 $num] + 1))
+    }
+    # 从 8.8 转换。由于不支持浮点数，按 1000 缩放
+    :return (($num * 125) / 32)
 }
 :local flagStr do={
-    :local str ""
-    :if ($1 & 0x01) do={ :set $str " switch" }
-    :if ($1 & 0x02) do={ :set $str "$str tilt" }
-    :if ($1 & 0x04) do={ :set $str "$str free_fall" }
-    :if ($1 & 0x08) do={ :set $str "$str impact_x" }
-    :if ($1 & 0x10) do={ :set $str "$str impact_y" }
-    :if ($1 & 0x20) do={ :set $str "$str impact_z" }
-    :if ([:len $str] = 0) do={ :return "" }
-    :return [:pick $str 1 [:len $str]]
+    :local str ""
+    :if ($1 & 0x01) do={ :set $str " switch" }
+    :if ($1 & 0x02) do={ :set $str "$str tilt" }
+    :if ($1 & 0x04) do={ :set $str "$str free_fall" }
+    :if ($1 & 0x08) do={ :set $str "$str impact_x" }
+    :if ($1 & 0x10) do={ :set $str "$str impact_y" }
+    :if ($1 & 0x20) do={ :set $str "$str impact_z" }
+    :if ([:len $str] = 0) do={ :return "" }
+    :return [:pick $str 1 [:len $str]]
 }
 # 查找新的蓝牙广播
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
-    # First time this script has been run since booting, need to initialize
-    # persistent variables
-    :set $btOldestAdvertisementTimestamp 0
+    # 系统启动后首次运行此脚本，需要初始化
+    # 持久化变量
+    :set $btOldestAdvertisementTimestamp 0
 }
 :local advertisements [/iot bluetooth scanners advertisements print detail \
-    as-value where \
-        epoch > $btOldestAdvertisementTimestamp and \
-        address ~ $addressRegex and \
-        data ~ $advertisingDataRegex and \
-        rssi > $rssiThreshold
+    as-value where \
+        epoch > $btOldestAdvertisementTimestamp and \
+        address ~ $addressRegex and \
+        data ~ $advertisingDataRegex and \
+        rssi > $rssiThreshold
 ]
 :local advCount 0
 :local lastAdvTimestamp 0
@@ -247,51 +250,51 @@ UserData 和 Secret 字段通过 `flags` 进行配置。在“UserData”部分�
 :local advSeparator ""
 # 从 MAC/蓝牙地址中删除分号
 :local minimizeMac do={
-    :local minimized
-    :local lastIdx ([:len $address] - 1)
-    :for idx from=0 to=$lastIdx step=1 do={
-        :local char [:pick $address $idx]
-        :if ($char != ":") do={
-            :set $minimized "$minimized$char"
-        }
-    }
-    :return $minimized
+    :local minimized
+    :local lastIdx ([:len $address] - 1)
+    :for idx from=0 to=$lastIdx step=1 do={
+        :local char [:pick $address $idx]
+        :if ($char != ":") do={
+            :set $minimized "$minimized$char"
+        }
+    }
+    :return $minimized
 }
 :foreach adv in=$advertisements do={
-    :local address ($adv->"address")
-    :local rssi ($adv->"rssi")
-    :local epoch ($adv->"epoch")
-    :local ad ($adv->"data")
-    :local version [:tonum "0x$[:pick $ad 14 16]"]
-    :local encrypted [:tonum "0x$[:pick $ad 16 18]"]
-    :local salt [$le16ToHost [:pick $ad 18 22]]
-    :local accelX [$from88 [:pick $ad 22 26]]
-    :local accelY [$from88 [:pick $ad 26 30]]
-    :local accelZ [$from88 [:pick $ad 30 34]]
-    :local temp [$from88 [:pick $ad 34 38]]
-    :local uptime [$le32ToHost [:pick $ad 38 46]]
-    :local flags [:tonum "0x$[:pick $ad 46 48]"]
-    :local bat [:tonum "0x$[:pick $ad 48 50]"]
-    :put ("$advCount: \
-        address=$address \
-        ts=$epoch \
-        rssi=$rssi \
-        version=$version \
-        encrypted=$encrypted \
-        salt=$salt \
-        accelX=$accelX \
-        accelY=$accelY \
-        accelZ=$accelZ \
-        temp=$temp \
-        uptime=$uptime \
-        flags=\"$[$flagStr $flags]\" \
-        bat=$bat" \
-    )
-    :set $advCount ($advCount + 1)
-    :set $lastAdvTimestamp $epoch
+    :local address ($adv->"address")
+    :local rssi ($adv->"rssi")
+    :local epoch ($adv->"epoch")
+    :local ad ($adv->"data")
+    :local version [:tonum "0x$[:pick $ad 14 16]"]
+    :local encrypted [:tonum "0x$[:pick $ad 16 18]"]
+    :local salt [$le16ToHost [:pick $ad 18 22]]
+    :local accelX [$from88 [:pick $ad 22 26]]
+    :local accelY [$from88 [:pick $ad 26 30]]
+    :local accelZ [$from88 [:pick $ad 30 34]]
+    :local temp [$from88 [:pick $ad 34 38]]
+    :local uptime [$le32ToHost [:pick $ad 38 46]]
+    :local flags [:tonum "0x$[:pick $ad 46 48]"]
+    :local bat [:tonum "0x$[:pick $ad 48 50]"]
+    :put ("$advCount: \
+        address=$address \
+        ts=$epoch \
+        rssi=$rssi \
+        version=$version \
+        encrypted=$encrypted \
+        salt=$salt \
+        accelX=$accelX \
+        accelY=$accelY \
+        accelZ=$accelZ \
+        temp=$temp \
+        uptime=$uptime \
+        flags=\"$[$flagStr $flags]\" \
+        bat=$bat" \
+    )
+    :set $advCount ($advCount + 1)
+    :set $lastAdvTimestamp $epoch
 }
 :if ($advCount > 0) do={
-    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
 }
 ```
 
@@ -302,6 +305,8 @@ UserData 和 Secret 字段通过 `flags` 进行配置。在“UserData”部分�
 ```
 
 即需要填入 tag 的 MAC 地址的那一行。
+
+脚本读取 25 个八位组的 MikroTik 有效载荷中固定位置处的八位组。如果标签还发送 iBeacon 或 Eddystone 有效载荷，请将 `advertisingDataRegex` 设置为 `"^02010615ff4f09"`，以便脚本只读取 MikroTik 有效载荷。
 
 以任意名称保存脚本，例如 **decode**。
 

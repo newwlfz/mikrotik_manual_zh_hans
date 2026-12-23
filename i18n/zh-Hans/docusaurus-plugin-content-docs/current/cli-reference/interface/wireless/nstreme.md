@@ -3,18 +3,14 @@ sidebar_key: "cli-reference/interface/wireless/nstreme"
 sidebar_position: 12
 title: "nstreme"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/nstreme
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/wireless/nstreme 
 **软件包：** wireless-rep
-**类型：** Directory
+**类型：** 目录
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enable-nstreme" typ="bool">是否将网卡切换到 nstreme 模式。默认：`no`。</ArgTableRow>

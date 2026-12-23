@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/system/license/renew"
 sidebar_position: 3
 title: "renew"
 source: https://manual.mikrotik.com/docs/cli-reference/system/license/renew
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T02:17:05.621Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

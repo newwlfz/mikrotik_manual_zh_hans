@@ -7,10 +7,7 @@ tags:
   - 'icmp'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/flood-ping
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 Flood Ping 向单个主机发送一系列 ICMP echo 请求，与 [ping](./ping.md) 为每条回复打印一行不同，仅显示总计：发送的请求数、收到的回复数，以及最短、平均和最长往返时间。使用该功能可通过大量请求检查链路丢包，例如无线链路或 VPN 隧道。该功能支持 IPv4 和 IPv6 地址，但不适用于 SMIPS 架构设备。

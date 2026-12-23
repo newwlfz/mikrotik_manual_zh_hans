@@ -3,20 +3,16 @@ sidebar_key: "cli-reference/zerotier/interface"
 sidebar_position: 2
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/zerotier/interface
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## zerotier/interface 
+## zerotier/interface
 **软件包：** zerotier
-**类型：** Directory
+**类型：** 目录
 
-ZeroTier 接口：路由器加入的每个 ZeroTier 网络对应一个接口。示例请参阅 [ZeroTier](/docs/virtual-private-networks)。
+ZeroTier 接口：路由器加入的每个 ZeroTier 网络对应一个接口。示例请参阅 [ZeroTier](../../virtual-private-networks.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">接口是否为动态创建。</ArgTableRow>

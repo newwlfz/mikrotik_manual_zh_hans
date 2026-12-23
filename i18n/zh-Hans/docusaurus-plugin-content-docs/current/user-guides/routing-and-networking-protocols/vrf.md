@@ -7,7 +7,10 @@ tags:
   - 'routing'
   - 'vrf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/vrf
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 ---
 
 虚拟路由转发实例（VRF）是一张独立的路由表，拥有自己的一组接口。到达 VRF 某个接口的流量由该 VRF 的路由进行转发（除非防火墙 Mangle 规则设置了其他路由标记），因此多个客户或网络可以共用同一台路由器，即使 IP 前缀重叠也能保持隔离。

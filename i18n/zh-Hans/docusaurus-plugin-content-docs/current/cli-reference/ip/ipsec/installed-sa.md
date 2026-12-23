@@ -2,17 +2,13 @@
 sidebar_key: "cli-reference/ip/ipsec/installed-sa"
 title: "installed-sa"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/installed-sa
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## ip/ipsec/installed-sa 
-**类型：** Directory
+## ip/ipsec/installed-sa
+**类型：** 目录
 
 该菜单提供已安装的安全关联的信息，包括密钥。
 

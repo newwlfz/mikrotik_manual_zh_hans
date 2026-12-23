@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/system/leds"
 title: "leds"
 source: https://manual.mikrotik.com/docs/cli-reference/system/leds
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## system/leds 
-**类型：** Directory
+## system/leds
+**类型：** 目录
 
-设备的每个 LED 所表示的含义。每个 LED 最多属于一个条目；设备的默认条目带有 `*` 标志，`reset` 可将条目恢复为默认值。详情请参阅 [LEDs](/docs/cli-reference/system/leds)。
+设备的每个 LED 所表示的含义。每个 LED 最多属于一个条目；设备的默认条目带有 `*` 标志，`reset` 可将条目恢复为默认值。详情请参阅 [LEDs](./leds.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用。</ArgTableRow>

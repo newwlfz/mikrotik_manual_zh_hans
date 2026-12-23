@@ -6,8 +6,11 @@ description: "MikroTik RouterOS 是适用于 MikroTik 设备的强大网络操�
 tags:
   - 'cli-reference'
 source: https://manual.mikrotik.com/docs/introduction
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 pagination_prev: null
+translated_at: "2026-12-23T17:37:19.641Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 sidebar_label: "简介"
 ---
 

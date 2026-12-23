@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/settings"
 sidebar_position: 7
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/settings
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -18,8 +14,8 @@ translation_source: "tm"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="multicast-buffers" typ="num">多播流量的最大数据包缓冲区数量（占总缓冲区内存的百分比）。</ArgTableRow>
-<ArgTableRow arg="mirror-buffers" typ="num" syscap="!switch-marvell">[镜像](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#mirroring)流量的最大数据包缓冲区数量（占总缓冲区内存的百分比）。</ArgTableRow>
-<ArgTableRow arg="mirror-profile" typ="enum">要为[镜像](/docs/cli-reference/interface/ethernet/switch/qos/profile)数据包分配的 [QoS 配置文件](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#mirroring)名称。</ArgTableRow>
+<ArgTableRow arg="mirror-buffers" typ="num" syscap="!switch-marvell">[镜像](../../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md#mirroring)流量的最大数据包缓冲区数量（占总缓冲区内存的百分比）。</ArgTableRow>
+<ArgTableRow arg="mirror-profile" typ="enum">要为[镜像](./profile.md)数据包分配的 [QoS 配置文件](../../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md#mirroring)名称。</ArgTableRow>
 <ArgTableRow arg="shared-buffers" typ="num">
 端口之间共享的最大数据包缓冲区数量（占总缓冲区内存的百分比）。将其设置为 0 会禁用缓冲区共享。剩余的缓冲区内存将在端口之间分配。
 在使用**动态缓冲区**的新一代交换芯片上，所有缓冲区均被视为共享。交换芯片会根据当前拥塞程度自动调整端口和队列的缓冲区限制。使用 auto 值可使设备利用 100% 的可用缓冲区内存，在大多数场景下这是推荐的设置。在对延迟的要求高于避免丢包的特殊用例中，可以手动降低缓冲区限制。
@@ -31,7 +27,7 @@ translation_source: "tm"
 <ArgTableRow arg="cut-through-pcp" typ="multi { array-id, pcp: num [ .. 7]
  }" syscap="switch-marvell">允许使用直通转发的外层 VLAN 标签的 PCP 值</ArgTableRow>
 <ArgTableRow arg="wred-threshold" typ="enum (low | medium | high) { low:1, medium:2, high:3 }" syscap="!prestera-ac3">
-用于设置填充队列何时开始随机尾部丢弃或 ECN 标记的余量：余量越大，开始得越早。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会按该余量降低其共享上限（`/interface/ethernet/switch/qos/port/print usage` 中的 `queueX-shared-packet-cap`、`queueX-shared-byte-cap`），丢弃或标记在超过降低后的上限时开始。在具有 Dynamic Buffers 的交换芯片上，该设置用于选择开始时的相对队列填充水平。该阈值适用于使用共享缓冲区的队列（`use-shared-buffers=yes`，或具有 **Dynamic Buffers** 的交换芯片上的每个队列），并且已启用 [Weighted Random Early Detection](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred)（`wred=yes`）或 [ECN 标记](/docs/bridging-and-switching/quality-of-service#explicit-congestion-notification-ecn)（`ecn=yes`）。ECN 标记使用 WRED 机制：交换机会在 WRED 原本要丢弃的数据包上添加 CE 标记。它不需要 `wred=yes`。队列缓冲区填充水平越高，WRED 丢弃数据包或 ECN 标记数据包的概率就越高。
+用于设置填充队列何时开始随机尾部丢弃或 ECN 标记的余量：余量越大，开始得越早。在没有 Dynamic Buffers 的交换芯片上，对队列启用 WRED 或 ECN 会按该余量降低其共享上限（`/interface/ethernet/switch/qos/port/print usage` 中的 `queueX-shared-packet-cap`、`queueX-shared-byte-cap`），丢弃或标记在超过降低后的上限时开始。在具有 Dynamic Buffers 的交换芯片上，该设置用于选择开始时的相对队列填充水平。该阈值适用于使用共享缓冲区的队列（`use-shared-buffers=yes`，或具有 **Dynamic Buffers** 的交换芯片上的每个队列），并且已启用 [Weighted Random Early Detection](../../../../../bridging-and-switching/quality-of-service.md#weighted-random-early-detection-wred)（`wred=yes`）或 [ECN 标记](../../../../../bridging-and-switching/quality-of-service.md#explicit-congestion-notification-ecn)（`ecn=yes`）。ECN 标记使用 WRED 机制：交换机会在 WRED 原本要丢弃的数据包上添加 CE 标记。它不需要 `wred=yes`。队列缓冲区填充水平越高，WRED 丢弃数据包或 ECN 标记数据包的概率就越高。
 - `low` - 最小余量：丢弃和标记开始得较晚。
 - `medium`（默认）
 - `high` - 最大余量：丢弃和标记开始得较早。

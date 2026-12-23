@@ -6,10 +6,11 @@ tags:
   - 'swos'
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos/crs3
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 sidebar_label: "CRS3xx 和 CSS3xx 系列手册"
 ---
 
@@ -27,9 +28,9 @@ SwOS 仅可通过 IPv4 上的 Web 浏览器（HTTP）进行管理。不支持控
 
 ![Swos login css326](/img/6264ffe6828480e0.webp)
 
-* **默认 IP 地址**：`192.168.88.1`
-* **默认用户名**：`admin`
-* **默认密码**：*（留空）*
+* **Default IP Address**：`192.168.88.1`。默认的 **Address Acquisition** 模式为 `DHCP with fallback`：当 DHCP Server 响应时，交换机改用租用的地址。
+* **Default Username**：`admin`
+* **Default Password**：*（留空）*
 
 ---
 
@@ -60,13 +61,16 @@ SwOS 内置安全机制，可在指定的非信任接口上阻止未经授权或
 
 ### 配置安全与维护 {#configuration-security-and-maintenance}
 
-下半部分用于处理备份和管理密码。
+下方区域用于处理备份和管理密码。其 **Password Change** 和 **Backup** 部分包含以下按钮：
 
 ![Swos system3 css326](/img/3ba4a76afdcc03bc.webp)
 
-* **Change Password**: 更新设备访问密钥。
-* **Backup Configuration**: 将当前设置保存到本地文件。
-* **Restore Configuration**: 上传并应用现有配置状态。
+* **Change Password**：设置新的登录密码。密码长度最多为 15 个 ASCII 字符。
+* **Save Backup**：将当前设置保存到本地 `.swb` 文件。采用默认配置的交换机没有可保存的内容。
+* **Restore Backup**：上传并应用在 **Backup to Restore** 中选择的备份文件，然后重启交换机。
+* **Reset Configuration**：确认后重置设置。
+
+**Reboot** 按钮位于该选项卡的底部。
 
 ---
 
@@ -76,7 +80,7 @@ Link 选项卡用于配置物理链路参数，并监控各接口的活动连接
 
 ![Swos link css326](/img/8dec2ad5f0c9b5e2.webp)
 
-* **Link Profiles**：管理接口状态，切换速率/双工自动协商，并控制流控暂停帧。
+* **链路设置**：管理接口状态和名称，切换速率/双工自动协商，并分别控制发送和接收方向上的流控暂停帧（**Flow Control Tx/Rx**）。SFP 端口还提供 **SFP Rate Select**（`low` 或 `high`）。
 
 ---
 
@@ -130,7 +134,7 @@ Link 选项卡用于配置物理链路参数，并监控各接口的活动连接
 
 ![Swos rstp css326](/img/6e7df850ef26634b.webp)
 
-* 支持利用经典短路径或现代长路径评估结构配置自定义网桥路径开销。
+* 支持设置网桥优先级（十六进制值），并选择 **Port Cost Mode**：经典 `short` 或现代 `long` 路径开销。RSTP 按端口启用或禁用。
 
 ---
 
@@ -175,7 +179,7 @@ VLAN 路由规则将入口数据包分类行为与出口格式表分离。
 
 ## 私有 VLAN {#private-vlans}
 
-在共享基础设施空间中强制执行安全的端口通信结构化配置。
+在共享基础设施空间中强制执行安全的端口通信结构配置。SwOS 没有单独的私有 VLAN 选项卡：端口之间允许的转发在 **Port Isolation** 选项卡中设置。
 
 ![SwOS Private VLAN](/img/606fbb63c2620b62.webp)
 
@@ -183,7 +187,7 @@ VLAN 路由规则将入口数据包分类行为与出口格式表分离。
 
 ## Hosts 选项卡 {#hosts-tab}
 
-显示通过入站源地址发现的硬件转发数据库（FDB）动态表项。
+展示硬件转发数据库（FDB）中通过入站源地址发现的活动动态条目。选项卡顶部的 **Static Hosts** 表包含手动添加的条目及其 **Drop** 和 **Mirror** 选项。
 
 ![Swos shost css326](/img/24da5f09ba887bf8.webp)
 
@@ -201,7 +205,7 @@ VLAN 路由规则将入口数据包分类行为与出口格式表分离。
 
 ## SNMP 选项卡 {#snmp-tab}
 
-通过标准 SNMP 结构启用监控。
+通过标准 SNMP 结构启用监控。相关设置为 **Enabled**、**Community**、**Contact Info** 和 **Location**。在 CRS326-24G-2S+ 上，SNMP 默认启用，community 为 `public`。
 
 ![Swos snmp2 1](/img/f3b87569bbcad587.webp)
 
@@ -217,7 +221,7 @@ VLAN 路由规则将入口数据包分类行为与出口格式表分离。
 
 ## 诊断：统计、错误和直方图 {#diagnostics-stats-errors-and-histograms}
 
-跟踪接口计数器、丢弃帧、错误模式以及详细的链路历史结构诊断。
+在 **Stats** 标签页中跟踪接口计数器，在 **Errors** 标签页中跟踪错误模式，并在 **Hist** 标签页中按帧大小（从 64 字节到 1024 字节及以上）跟踪数据包计数。
 
 ![Swos stat1 css326](/img/bc002e2ae29c54ca.webp)
 ![Swos stat2 css326](/img/a1256a0deac7e870.webp)
@@ -231,6 +235,8 @@ VLAN 路由规则将入口数据包分类行为与出口格式表分离。
 
 ![SwOS CRS328 health](/img/c32f28c61507fb8f.webp)
 
+并非所有设备都有 Health 标签页。CRS326-24G-2S+ 在 System 标签页的 **Health** 部分显示其温度。
+
 ---
 
 ## 双启动运行 {#dual-boot-operation}
@@ -243,9 +249,11 @@ VLAN 路由规则将入口数据包分类行为与出口格式表分离。
 
 通过 RouterOS CLI 接口切换到 SwOS 操作系统时，需使用以下系统命令结构：
 
-```bash
+```ros
 /system routerboard settings set boot-os=swos
 ```
+
+当 CRS 设备运行 SwOS 时，其 System 标签页中 **Reboot** 旁边有一个 **Boot RouterOS** 按钮。
 
 ## 重置并重新安装 {#reset-and-reinstall}
 
@@ -256,7 +264,7 @@ CSS326-24G-2S+ 和 CSS318-16G-2S+IN 设备内置备份 SwOS 固件，当标准�
 * 在 CSS326-24G-2S+ 和 CSS318-16G-2S+IN 启动时按住 Reset 按钮数秒，将重置配置并加载备份固件。
 * 加载备份固件后，即可使用 Web 浏览器连接 192.168.88.1（或从 DHCP server 租用的地址）并安装新的 SwOS 固件。
 
-Dual Boot 设备可使用 Reset 按钮启动 RouterOS。按住 Reset 按钮为设备上电，并等待用户 LED 开始闪烁（约 5 秒）。这会重置 RouterOS 配置，设备随后将启动进入 RouterOS。设备可通过 RouterOS 访问后，即可升级并重置 SwOS 配置。请参阅文章：使用 RouterOS 配置 SwOS。
+双启动设备可使用复位按钮启动 RouterOS。按住复位按钮的同时给设备通电，并等待用户 LED 开始闪烁（约 5 秒）。这会重置 RouterOS 配置，设备随后将启动进入 RouterOS。设备可通过 RouterOS 访问后，即可升级并重置 SwOS 配置。请参阅[使用 RouterOS 配置 SwOS](../marvell-prestera-switch-chip-features.md#configuring-swos-using-routeros)。
 
 带有串行控制台的 CRS3xx 设备还提供其他选项。
 

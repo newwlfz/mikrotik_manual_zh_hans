@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/ip/dns/adlist"
 title: "adlist"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dns/adlist
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## ip/dns/adlist 
-**类型：** Directory
+**类型：** 目录
 
-广告拦截列表。对于这些列表中的名称，路由器对 A 和 AAAA 查询直接以 `0.0.0.0` 和 `::`（TTL 2 s）应答，而不向上游查询；其他查询类型（例如 MX 或 HTTPS）则转发至上游。仅拦截精确名称，不拦截其子域。这些名称保存在 DNS 缓存内存中，并计入 [`/ip/dns`](/docs/cli-reference/ip/dns/docs/cli-reference/ip/dns) 的 `cache-size`：每个名称约占 75 字节，因此 76 500 个名称约占用 5.6 MiB。当缓存过小时，导入会停止，并输出日志消息 `adlist read: max cache size reached` 和 `could not add name, stopping import`，`name-count` 显示已导入的名称数量；事后调大 `cache-size` 并不会补全该列表，因此请删除该 adlist 并重新添加。禁用 adlist 并不会释放其名称占用的缓存内存：在删除该列表之前，它们仍会计入 `cache-size`。路由器每 4 小时重新检查一次这些列表。最多可添加 64 个 adlist。静态 `FWD` 条目可使某个名称免于所有 adlist 的拦截；仅添加静态 A 条目则不行。示例请参阅 [DNS](/docs/network-management)。
+广告拦截列表。对于这些列表中的名称，路由器对 A 和 AAAA 查询直接以 `0.0.0.0` 和 `::`（TTL 2 s）应答，而不向上游查询；其他查询类型（例如 MX 或 HTTPS）则转发至上游。仅拦截精确名称，不拦截其子域。这些名称保存在 DNS 缓存内存中，并计入 [`/ip/dns`](/docs/cli-reference/ip/dns/docs/cli-reference/ip/dns) 的 `cache-size`：每个名称约占 75 字节，因此 76 500 个名称约占用 5.6 MiB。当缓存过小时，导入会停止，并输出日志消息 `adlist read: max cache size reached` 和 `could not add name, stopping import`，`name-count` 显示已导入的名称数量；事后调大 `cache-size` 并不会补全该列表，因此请删除该 adlist 并重新添加。禁用 adlist 并不会释放其名称占用的缓存内存：在删除该列表之前，它们仍会计入 `cache-size`。路由器每 4 小时重新检查一次这些列表。最多可添加 64 个 adlist。静态 `FWD` 条目可使某个名称免于所有 adlist 的拦截；仅添加静态 A 条目则不行。示例请参阅 [DNS](../../../network-management.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">adlist 已禁用，不阻止任何内容。</ArgTableRow>

@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/ip/proxy/monitor"
 sidebar_position: 9
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy/monitor
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## ip/proxy/monitor 
-**类型：** Command
+**类型：** 命令
 
-显示 Web Proxy 的状态和计数器。添加 `once` 进行单次读取，例如 `/ip/proxy/monitor once`。概述请参阅 [Web Proxy](/docs/network-management/proxy/web-proxy)。
+显示 Web Proxy 的状态和计数器。添加 `once` 进行单次读取，例如 `/ip/proxy/monitor once`。概述请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="status" typ="enum (stopped | running | invalid-address | building-cache | passthrough) { stopped:0, running:1, invalid-address:4, building-cache:5 }">

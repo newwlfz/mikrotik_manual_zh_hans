@@ -8,10 +8,7 @@ tags:
   - 'igmp'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 IP 组播将相同的数据传送给多个接收方。发送方向组播组地址传输数据，接收方告知网络自己希望接收发送到该组的数据。网络将数据从发送方传送至接收方。

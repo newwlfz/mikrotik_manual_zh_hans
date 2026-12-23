@@ -3,13 +3,10 @@ title: "文档更新 - 2026 年 12 月 1 日"
 date: 2026-12-01T00:00:00.000Z
 slug: /changelog-2026-12-01
 source: https://manual.mikrotik.com/changelog/changelog-2026-12-01
-captured_at: '2026-12-21T10:05:12.864Z'
+captured_at: '2026-12-23T17:13:24.406Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
 sidebar_label: "文档更新 - 2026 年 12 月 1 日"
 ---
 

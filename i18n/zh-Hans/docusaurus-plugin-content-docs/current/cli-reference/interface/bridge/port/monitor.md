@@ -3,17 +3,13 @@ sidebar_key: "cli-reference/interface/bridge/port/monitor"
 sidebar_position: 1
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/monitor
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## interface/bridge/port/monitor 
-**类型：** Command
+## interface/bridge/port/monitor
+**类型：** 命令
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="alt { interface: iface_enum
@@ -37,7 +33,7 @@ translation_source: "tm"
 - `alternate-port` - 端口朝向根网桥但不转发流量，是通往根网桥的备用路径
 - `backup-port` - 端口背离根网桥，备份同一网段上的另一个指定端口
 在 RouterOS 中，即使 `protocol-mode` 设置为 `stp`，该字段也会显示 `alternate-port` 和 `backup-port` 等 RSTP 角色名称。STP 对所有阻塞端口的处理方式相同，因此这不会影响运行。
-详情请参阅 [STP 和 RSTP](/docs/bridging-and-switching/user-guides/spanning-tree-protocol#stp-and-rstp)。
+详情请参阅 [STP 和 RSTP](../../../../bridging-and-switching/user-guides/spanning-tree-protocol.md#stp-and-rstp)。
 </ArgTableRow>
 <ArgTableRow arg="edge-port" typ="bool">端口当前是否为边缘端口。</ArgTableRow>
 <ArgTableRow arg="edge-port-discovery" typ="bool">端口是否设置为自动检测其为边缘端口。</ArgTableRow>

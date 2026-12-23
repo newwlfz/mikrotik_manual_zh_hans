@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/bridge/port/mst-override/monitor"
 sidebar_position: 1
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/mst-override/monitor
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## interface/bridge/port/mst-override/monitor 
 **类型：** Command
 
-显示单个 MST 实例的网桥端口角色和状态。详情请参阅 [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol#check-the-mstp-status)。
+显示单个 MST 实例的网桥端口角色和状态。详情请参阅 [Spanning Tree Protocol](../../../../../bridging-and-switching/user-guides/spanning-tree-protocol.md#check-the-mstp-status)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="port" typ="iface_enum">条目的网桥端口。</ArgTableRow>

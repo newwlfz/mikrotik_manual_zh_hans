@@ -3,10 +3,7 @@ sidebar_key: "cli-reference/ip/hotspot/reset-html"
 sidebar_position: 6
 title: "reset-html"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/reset-html
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

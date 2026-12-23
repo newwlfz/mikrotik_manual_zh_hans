@@ -3,17 +3,13 @@ sidebar_key: "cli-reference/routing/id"
 sidebar_position: 7
 title: "id"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/id
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## routing/id 
-**类型：** Directory
+## routing/id {#routingid}
+**类型：** 目录
 
 全局 Router ID 选举配置。Router ID 既可显式配置，也可从路由器的某个 IP 地址中选举产生。
 

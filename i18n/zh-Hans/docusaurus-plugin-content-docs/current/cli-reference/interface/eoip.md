@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/interface/eoip"
 sidebar_position: 7
 title: "eoip"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/eoip
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## interface/eoip 
-**类型：** Directory
+## interface/eoip
+**类型：** 目录
 
-[Ethernet over IP (EoIP)](/docs/cli-reference/interface/eoip) 隧道是一种 MikroTik RouterOS 协议，用于通过 IP 网络在两台路由器之间创建以太网隧道。
+[Ethernet over IP (EoIP)](./eoip.md) 隧道是一种 MikroTik RouterOS 协议，用于通过 IP 网络在两台路由器之间创建以太网隧道。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
@@ -46,19 +42,19 @@ Keepalive 默认启用（`10s,10`）。设置为禁用值（`0,0`、`off`、`non
 </ArgTableRow>
 <ArgTableRow arg="ipsec-secret" typ="string" syscap="security">指定 secret 时，路由器会向 remote-address 添加一个动态 IPsec 对等体，并附带预共享密钥和策略（默认情况下 phase2 使用 sha1/aes128cbc）。IPsec 和 fast path 互斥——必须将 `allow-fast-path` 设置为 `no`。</ArgTableRow>
 <ArgTableRow arg="allow-fast-path" typ="bool">是否允许 FastPath 处理。使用 IPsec 隧道时必须禁用。</ArgTableRow>
-<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[地址解析协议](/docs/getting-started/networking-fundamentals#arp-and-tying-it-all-together)模式。</ArgTableRow>
+<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[地址解析协议](../../getting-started/networking-fundamentals.md#arp-and-tying-it-all-together)模式。</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }">ARP 条目超时的时间间隔。</ArgTableRow>
 <ArgTableRow arg="arp-accept" typ="bool">是否接受免费 ARP 应答。</ArgTableRow>
-<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">启用或禁用接口上的 [Loop Protect](/docs/bridging-and-switching/user-guides/loop-protect)。`default` 等同于 `off`。默认：`default`。</ArgTableRow>
+<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">启用或禁用接口上的 [Loop Protect](../../bridging-and-switching/user-guides/loop-protect.md)。`default` 等同于 `off`。默认：`default`。</ArgTableRow>
 <ArgTableRow arg="loop-protect-send-interval" typ="time">接口上发送 Loop Protect 数据包的频率。默认：`5s`。</ArgTableRow>
 <ArgTableRow arg="loop-protect-disable-time" typ="time">检测到环路时接口被禁用的时长。`0` 表示永久禁用接口。默认：`5m`。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="actual-mtu" typ="num">隧道的实际最大传输单元。</ArgTableRow>
-<ArgTableRow arg="l2mtu" typ="num">[Layer2 最大传输单元](/docs/hardware/mtu-in-routeros)。EoIP 不可配置；显示为 65535。</ArgTableRow>
+<ArgTableRow arg="l2mtu" typ="num">[Layer2 最大传输单元](../../hardware/mtu-in-routeros.md)。EoIP 不可配置；显示为 65535。</ArgTableRow>
 <ArgTableRow arg="current-remote-address" typ="ipAddr">隧道发送到的 IPv4 地址。当 `remote-address` 为 DNS 名称时，此处为该名称解析得到的地址。</ArgTableRow>
 <ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">
 接口的 Loop Protect 状态。

@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/ip/dhcp-client"
 title: "dhcp-client"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-client
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## ip/dhcp-client 
-**类型：** Directory
+## ip/dhcp-client
+**类型：** 目录
 
-DHCP Client 从 DHCP Server 获取接口的 IPv4 地址和网络设置。概述和配置示例请参阅 [DHCP Client](/docs/cli-reference/ip/docs/network-management/dhcp/client)。DHCP 的工作原理请参阅 [DHCP](/docs/network-management/dhcp)。
+DHCP Client 从 DHCP Server 获取接口的 IPv4 地址和网络设置。概述和配置示例请参阅 [DHCP Client](/docs/cli-reference/ip/docs/network-management/dhcp/client)。DHCP 的工作原理请参阅 [DHCP](../../network-management/dhcp.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">DHCP Client 已禁用。</ArgTableRow>
@@ -42,7 +38,7 @@ DHCP Client 从 DHCP Server 获取接口的 IPv4 地址和网络设置。概述�
  }
  }
  }">要将路由添加到其中的路由表，格式为 `table` 或 `table:distance` 条目。此处指定的距离会针对该表覆盖 `default-route-distance`。`default` 为主路由表；当客户端接口属于某个 VRF 时，则为该 VRF 的路由表。默认值：default。</ArgTableRow>
-<ArgTableRow arg="check-gateway" typ="enum (none | arp | ping | bfd)">对客户端添加的路由所设置的网关检查方式（`none`、`arp`、`ping` 或 `bfd`），因此仅当路由的网关有响应时才会使用该路由。详情请参阅[网关可达性](/docs/user-guides/routing-and-networking-protocols/routing-decision)。默认：none。</ArgTableRow>
+<ArgTableRow arg="check-gateway" typ="enum (none | arp | ping | bfd)">对客户端添加的路由所设置的网关检查方式（`none`、`arp`、`ping` 或 `bfd`），因此仅当路由的网关有响应时才会使用该路由。详情请参阅[网关可达性](../../user-guides/routing-and-networking-protocols/routing-decision.md)。默认：none。</ArgTableRow>
 <ArgTableRow arg="use-peer-dns" typ="bool">是否使用从 DHCP Server 接收的 DNS 服务器。这些服务器会添加到 DNS 解析器的动态服务器列表中（`/ip/dns`）。默认：yes。</ArgTableRow>
 <ArgTableRow arg="use-peer-ntp" typ="bool">是否使用从 DHCP Server 接收的 NTP 服务器。这些服务器会作为动态条目添加到 NTP 客户端服务器列表中（`/system/ntp/client/servers`）。默认：yes。</ArgTableRow>
 <ArgTableRow arg="allow-reconfigure" typ="bool">是否接受来自 DHCP Server 的 Reconfigure（FORCERENEW）消息。启用后，客户端在绑定地址时请求 reconfigure 密钥，服务器在其应答中发送该密钥。该密钥用于验证服务器发送的 Reconfigure 消息（RFC 6704，HMAC-MD5）。收到 Reconfigure 消息后，客户端立即续订其租约。服务器只能向绑定时已启用此设置的客户端发送 Reconfigure 消息。默认：no。</ArgTableRow>

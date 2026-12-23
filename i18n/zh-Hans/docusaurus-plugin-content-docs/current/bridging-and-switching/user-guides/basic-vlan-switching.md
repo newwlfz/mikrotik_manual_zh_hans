@@ -8,11 +8,7 @@ tags:
   - 'switch-chip'
   - 'bridging'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "基础 VLAN 交换"
 ---
 

@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/interface/bridge/calea"
 title: "calea"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/calea
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/bridge/calea 
-**类型：** Directory
+**类型：** 目录
 
-网桥 CALEA 规则会嗅探与规则匹配的网桥流量，并将其发送到捕获目标。匹配条件与[网桥过滤器](/docs/cli-reference/interface/bridge/filter)菜单中的相同。
+网桥 CALEA 规则会嗅探与规则匹配的网桥流量，并将其发送到捕获目标。匹配条件与[网桥过滤器](./filter.md)菜单中的相同。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="all" typ="switch">显示所有规则条目。</ArgTableRow>
@@ -53,7 +49,7 @@ translation_source: "tm"
  }">接口列表中定义的接口集合。作用与 `in-interface` 相同。</ArgTableRow>
 <ArgTableRow arg="out-interface-list" typ="super { !
 , interface-list: enum
- }">在 [接口列表](/docs/cli-reference/interface/list) 中定义的接口集合。作用与 `out-interface` 相同。</ArgTableRow>
+ }">在 [接口列表](../list.md) 中定义的接口集合。作用与 `out-interface` 相同。</ArgTableRow>
 <ArgTableRow arg="in-bridge-list" typ="super { !
 , interface-list: enum
  }">在接口列表中定义的网桥接口集合。作用与 `in-bridge` 相同。</ArgTableRow>
@@ -305,7 +301,7 @@ BPDU（Bridge Protocol Data Unit）标志。网桥会定期交换名为 BPDU 的
  }">转发延迟计时器。</ArgTableRow>
 <ArgTableRow arg="ingress-priority" typ="super { !
 , priority: num [0 .. 63]
- }">匹配入站数据包的优先级。优先级可源自 VLAN、WMM、DSCP 或 MPLS EXP 位。[阅读更多](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)</ArgTableRow>
+ }">匹配入站数据包的优先级。优先级可源自 VLAN、WMM、DSCP 或 MPLS EXP 位。[阅读更多](../../../bridging-and-switching/user-guides/wmm-and-vlan-priority.md)</ArgTableRow>
 <ArgTableRow arg="tls-host" typ="super { !
 , tls-host: string
  }">允许根据 TLS SNI 主机名匹配 HTTPS 流量。支持使用 [GLOB 语法](https://en.wikipedia.org/wiki/Glob_(programming))进行通配符匹配。注意，如果 TLS 握手帧被分片为多个 TCP 段（数据包），匹配器将无法匹配主机名。</ArgTableRow>

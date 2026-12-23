@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/routing/rpki/session"
 sidebar_position: 3
 title: "session"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rpki/session
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## routing/rpki/session 
-**类型：** Directory
+## routing/rpki/session
+**类型：** 目录
 
-RPKI 组的 RTR 会话状态：每个已启用的 `/routing/rpki` 条目各占一行。请参阅 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast)。
+RPKI 组的 RTR 会话状态：每个已启用的 `/routing/rpki` 条目各占一行。请参阅 [RPKI](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="group" typ="enum">RPKI 会话组。</ArgTableRow>

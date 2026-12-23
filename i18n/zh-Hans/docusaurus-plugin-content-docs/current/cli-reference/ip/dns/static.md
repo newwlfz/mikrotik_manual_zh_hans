@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/ip/dns/static"
 sidebar_position: 4
 title: "static"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dns/static
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## ip/dns/static 
-**类型：** Directory
+**类型：** 目录
 
-静态 DNS 条目。路由器自行应答针对这些名称的查询，无需询问上游服务器，并且这些条目也应用于上游 CNAME 应答的目标。对于带有静态条目的名称，其他记录类型的查询会发往上游服务器，路由器再转发其应答；当上游服务器没有该记录时，路由器返回 NOERROR 且不含任何记录。每个名称和记录类型使用一个条目。同名同类型的条目会被接受，其地址会一并返回，但为保证配置可预期，建议只保留一个。重叠的条目（例如 `match-subdomain=yes` 的条目与其下级名称的条目）没有先后顺序：列表顺序并不决定由哪个条目应答。由 DHCP 或邻居发现创建的动态条目，对每个名称和类型只创建一个条目，并跳过后续的重复项。请参阅 DHCP Server 和邻居发现的相关文档。示例请参阅 [DNS](/docs/network-management)。
+静态 DNS 条目。路由器自行应答针对这些名称的查询，无需询问上游服务器，并且这些条目也应用于上游 CNAME 应答的目标。对于带有静态条目的名称，其他记录类型的查询会发往上游服务器，路由器再转发其应答；当上游服务器没有该记录时，路由器返回 NOERROR 且不含任何记录。每个名称和记录类型使用一个条目。同名同类型的条目会被接受，其地址会一并返回，但为保证配置可预期，建议只保留一个。重叠的条目（例如 `match-subdomain=yes` 的条目与其下级名称的条目）没有先后顺序：列表顺序并不决定由哪个条目应答。由 DHCP 或邻居发现创建的动态条目，对每个名称和类型只创建一个条目，并跳过后续的重复项。请参阅 DHCP Server 和邻居发现的相关文档。示例请参阅 [DNS](../../../network-management.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">该条目由另一服务添加，而非用户添加。</ArgTableRow>
@@ -41,7 +37,7 @@ translation_source: "tm"
 , ip: ipAddr
 , ipv6: ip6Addr
 , host: string
- }">路由器将 `FWD` 条目的查询转发到哪里：可以填服务器的 IPv4 或 IPv6 地址，也可以填服务器的 DNS 名称，或 [`/ip/dns/forwarders`](/docs/cli-reference/ip/dns/forwarders) 中某个转发器的名称。如果未指定 `forward-to`，查询会转发到常规服务器（`servers`、`dynamic-servers` 或 DoH 服务器），且该名称不受 adlists 影响。如果服务器在 `query-total-timeout` 内没有应答，客户端会收到 SERVFAIL 应答。</ArgTableRow>
+ }">路由器将 `FWD` 条目的查询转发到哪里：可以填服务器的 IPv4 或 IPv6 地址，也可以填服务器的 DNS 名称，或 [`/ip/dns/forwarders`](./forwarders.md) 中某个转发器的名称。如果未指定 `forward-to`，查询会转发到常规服务器（`servers`、`dynamic-servers` 或 DoH 服务器），且该名称不受 adlists 影响。如果服务器在 `query-total-timeout` 内没有应答，客户端会收到 SERVFAIL 应答。</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { ip: ipAddr
 , ipv6: ip6Addr
  }">`A` 条目的 IPv4 地址，或 `AAAA` 条目的 IPv6 地址。对于带有 `name` 的条目，路由器还会应答该地址的反向（PTR）查询。</ArgTableRow>

@@ -5,10 +5,7 @@ description: "Netinstall 通过网络在 MikroTik 设备和 x86 计算机上安�
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 Netinstall 通过网络安装 RouterOS。可用于恢复无法启动或无法访问的设备、进行全新安装，或在系统损坏或配置错误时重新安装 RouterOS。它适用于 MikroTik 设备和 x86 计算机。

@@ -3,10 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/ifttt-app-notifications-b
 sidebar_position: 4
 title: "当 BLE 标签出现在 KNOT 范围内时发送 IFTTT 应用通知"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "当 BLE 标签出现在 KNOT 范围内时发送 IFTTT 应用通知"
 ---
 
@@ -100,9 +97,9 @@ KNOT 会按计划运行脚本（间隔由你选择）。脚本根据在其中配
 
 ```ros
 #### User params
-:local addressRegex    "DC:2C:6E:91:D6:F3"
-:local urlNotInRange   "https://maker.ifttt.com/trigger/{The_tag_is_NOT_in_range}/json/with/key/-xxxx"
-:local urlInRange      "https://maker.ifttt.com/trigger/{The_tag_IS_within_range}/json/with/key/-xxxx"
+:local addressRegex    "DC:2C:6E:91:D6:F3"
+:local urlNotInRange   "https://maker.ifttt.com/trigger/{The_tag_is_NOT_in_range}/json/with/key/-xxxx"
+:local urlInRange      "https://maker.ifttt.com/trigger/{The_tag_IS_within_range}/json/with/key/-xxxx"
 :local missingInterval 60000
 
 ###Time
@@ -133,25 +130,25 @@ KNOT 会按计划运行脚本（间隔由你选择）。脚本根据在其中配
 :local counterOUT
 
 :if ($ts<=$clockmin) do={
-    :set $counterIN 0;
-    :if ($counterOUT=0 or $counterOUT=null) do={
-        :set $counterOUT 0;
-        /tool fetch http-method=get output=user url=$urlNotInRange;
-        :set counterOUT ($counterOUT+1);
-        :log info "IFTTT notification - the tag is OUT OF range!"
-    } else={
-        :log info "Tag is OUT of range! Notification was already sent before!"
-    }
+    :set $counterIN 0;
+    :if ($counterOUT=0 or $counterOUT=null) do={
+        :set $counterOUT 0;
+        /tool fetch http-method=get output=user url=$urlNotInRange;
+        :set counterOUT ($counterOUT+1);
+        :log info "IFTTT notification - the tag is OUT OF range!"
+    } else={
+        :log info "Tag is OUT of range! Notification was already sent before!"
+    }
 } else={
-    :set $counterOUT 0;
-    :if ($counterIN=0 or $counterIN=null) do={
-        :set $counterIN 0;
-        /tool fetch http-method=get output=user url=$urlInRange;
-        :set $counterIN ($counterIN+1);
-        :log info "IFTTT notification - tag IS WITHIN range!"
-    } else={
-        :log info "Tag is WITHIN the range! Notification was already sent before!"
-    }
+    :set $counterOUT 0;
+    :if ($counterIN=0 or $counterIN=null) do={
+        :set $counterIN 0;
+        /tool fetch http-method=get output=user url=$urlInRange;
+        :set $counterIN ($counterIN+1);
+        :log info "IFTTT notification - tag IS WITHIN range!"
+    } else={
+        :log info "Tag is WITHIN the range! Notification was already sent before!"
+    }
 }
 ```
 

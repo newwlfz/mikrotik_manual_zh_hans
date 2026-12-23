@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/interface/wifi/security"
 title: "security"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/security
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/wifi/security 
-**类型：** Directory
+**类型：** 目录
 
-安全配置文件：接口的身份验证、加密和快速切换设置。在接口或配置模板上使用 `security=` 分配配置文件，或使用 `security.<parameter>` 内联设置其参数。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
+安全配置文件：接口的身份验证、加密和快速切换设置。在接口或配置模板上使用 `security=` 分配配置文件，或使用 `security.<parameter>` 内联设置其参数。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">该配置文件已禁用。</ArgTableRow>
@@ -27,7 +23,7 @@ translation_source: "tm"
 <ArgTableRow arg="group-encryption" typ="enum (tkip | ccmp | gcmp | ccmp-256 | gcmp-256)" unset="1">组播流量的加密算法。默认：ccmp。</ArgTableRow>
 <ArgTableRow arg="group-key-update" typ="time" unset="1">AP 更新组密钥（用于广播流量的密钥）的时间间隔，取值为 30s 或更长。默认：24h。</ArgTableRow>
 <ArgTableRow arg="passphrase" typ="string" unset="1">用于 PSK 认证类型的密码短语，最多 63 个字符。WPA-PSK 和 WPA2-PSK 至少需要 8 个字符，WPA3-PSK 没有最小长度限制。默认：空。</ArgTableRow>
-<ArgTableRow arg="multi-passphrase-group" typ="enum" unset="1">接口所接受的密码短语所在的 [Multi-passphrase](/docs/cli-reference/interface/wifi/security/multi-passphrase) 组。一个安全配置文件使用一个组。</ArgTableRow>
+<ArgTableRow arg="multi-passphrase-group" typ="enum" unset="1">接口所接受的密码短语所在的 [Multi-passphrase](./security/multi-passphrase.md) 组。一个安全配置文件使用一个组。</ArgTableRow>
 <ArgTableRow arg="disable-pmkid" typ="bool" unset="1">
 对于处于 AP 模式的接口，指定 AP 是否在 EAPOL 帧中省略 PMKID。某些使用 PMKID 的客户端在缺少 PMKID 时会出现问题。
 - `yes` - 省略 PMKID。
@@ -71,7 +67,7 @@ AP 上的 WPS。
 <ArgTableRow arg="eap-anonymous-identity" typ="string" unset="1">站点用于外部 EAP 认证的匿名标识。EAP 参数仅适用于站点：AP 将 EAP 认证传递给 RADIUS 服务器。默认：无。</ArgTableRow>
 <ArgTableRow arg="eap-password" typ="string" unset="1">当 EAP 方法需要时，站点的密码。默认：无。</ArgTableRow>
 <ArgTableRow arg="eap-accounting" typ="bool" unset="1">AP 是否为通过 EAP 认证的客户端向 RADIUS 服务器发送计费信息。默认：否。</ArgTableRow>
-<ArgTableRow arg="ft" typ="bool" unset="1">是否启用 802.11r 快速 BSS 转换（漫游）。仅当同一 RouterOS 实例管理两个 AP 时，客户端才能使用 FT 在它们之间漫游，例如 [CAPsMAN](/docs/cli-reference/interface/wifi/capsman)。默认：否。</ArgTableRow>
+<ArgTableRow arg="ft" typ="bool" unset="1">是否启用 802.11r 快速 BSS 转换（漫游）。仅当同一 RouterOS 实例管理两个 AP 时，客户端才能使用 FT 在它们之间漫游，例如 [CAPsMAN](./capsman.md)。默认：否。</ArgTableRow>
 <ArgTableRow arg="ft-mobility-domain" typ="num" unset="1">快速 BSS 转换移动域 ID，取值范围 0..65535。默认：44484（0xADC4）。</ArgTableRow>
 <ArgTableRow arg="ft-over-ds" typ="bool" unset="1">是否允许通过分布系统（DS）进行快速 BSS 转换。默认：no。</ArgTableRow>
 <ArgTableRow arg="ft-reassociation-deadline" typ="time" unset="1">快速 BSS 转换重新关联截止时间，最长 70s。默认：20s。</ArgTableRow>

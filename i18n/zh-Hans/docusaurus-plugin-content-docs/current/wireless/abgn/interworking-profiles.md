@@ -8,10 +8,7 @@ tags:
   - 'hotspot-20'
   - 'anqp'
 source: https://manual.mikrotik.com/docs/wireless/abgn/interworking-profiles
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "互通配置文件"
 ---
 

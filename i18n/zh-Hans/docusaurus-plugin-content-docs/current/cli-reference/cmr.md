@@ -2,20 +2,16 @@
 sidebar_key: "cli-reference/cmr"
 title: "cmr"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## cmr 
+## cmr
 **软件包：** cmr
-**类型：** Settings Directory
+**类型：** 设置目录
 
-CMR 服务器（控制一批 CMR 客户端的路由器）的设置。使用 `enabled=yes` 启用服务器；启用后，服务器会分发软件包、发现并跟踪设备，并评估用于监控这些设备的告警规则。有关该软件包的概述，请参阅 [CMR](/docs/cli-reference/cmr)。
+CMR 服务器（控制一批 CMR 客户端的路由器）的设置。使用 `enabled=yes` 启用服务器；启用后，服务器会分发软件包、发现并跟踪设备，并评估用于监控这些设备的告警规则。有关该软件包的概述，请参阅 [CMR](./cmr.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">CMR 服务器是否启用。默认：no。</ArgTableRow>

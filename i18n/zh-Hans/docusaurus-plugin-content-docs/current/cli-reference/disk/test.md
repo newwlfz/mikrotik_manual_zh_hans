@@ -3,18 +3,14 @@ sidebar_key: "cli-reference/disk/test"
 sidebar_position: 16
 title: "test"
 source: https://manual.mikrotik.com/docs/cli-reference/disk/test
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## disk/test 
-**Conditions:** !smips
-**类型：** Command
+## disk/test
+**条件：** !smips
+**类型：** 命令
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="N" typ="initializing">测试正在初始化（准备、清除缓存），尚未开始读取或写入。</ArgTableRow>

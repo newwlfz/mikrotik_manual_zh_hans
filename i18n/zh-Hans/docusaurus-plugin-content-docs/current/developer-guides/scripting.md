@@ -6,7 +6,10 @@ tags:
   - 'scripting'
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 sidebar_label: "脚本"
 ---
 
@@ -36,7 +39,7 @@ RouterOS CLI 使用以下命令语法：
 用 `()`、`[]` 或 `{}` 括起来的命令不需要任何命令结束字符。命令的结束由整个脚本的内容决定
 
 ```ros
-:if ( true ) do={ :put "lala" }
+:if ( true ) do={ :put "lala" }
 ```
 
 嵌套在另一条命令行中的每条命令行均以方括号 `[]` 开头和结尾 [（命令连接运算符）](./scripting.md#other-operators)。
@@ -105,7 +108,7 @@ RouterOS CLI 使用以下命令语法：
 空白可用于分隔 token。只有当两个 token 拼接后可能被解释为另一个不同的 token 时，才必须在这两个 token 之间使用空白。示例：
 
 ```ros
-{  
+{  
 	:local a true; :local b false;
 # 空白不是必需的
 	:put (a&&b);
@@ -124,11 +127,11 @@ Example:
 
 ```ros
 #incorrect:
-:for i from = 1 to = 2 do = { :put $i }
+:for i from = 1 to = 2 do = { :put $i }
 
 #正确的语法：
-:for i from=1 to=2 do={ :put $i }
-:for i from= 1 to= 2 do={ :put $i }
+:for i from=1 to=2 do={ :put $i }
+:for i from= 1 to= 2 do={ :put $i }
 
 #incorrect
 /ip route add gateway = 3.3.3.3
@@ -173,12 +176,12 @@ myVar=3
 可以定义分组来限制变量访问范围；这些分组称为局部作用域。每个局部作用域都括在花括号（`{}`）中。
 
 ```ros
-{  
+{  
     :local a 3;
-    {  
-	:local b 4;  
+    {  
+	:local b 4;  
 	:put ($a+$b);
-    } #line below will show variable b in light red color since it is not defined in this scope  
+    } #line below will show variable b in light red color since it is not defined in this scope  
     :put ($a+$b);
 }
 
@@ -235,7 +238,7 @@ and       or       in
 以下标记在语法中用作分隔符：
 
 ```text
-()  []  {}  :   ;   $   /
+()  []  {}  :   ;   $   /
 
 ```
 
@@ -410,7 +413,7 @@ RouterOS 脚本语言支持常见的算术运算符：
 :local b 6;
 :put " 5x6 = $($a * $b)";
 
-:put " We have $[ :len [/ip route find] ] routes";
+:put " We have $[ :len [/ip route find] ] routes";
 ```
 
 ### 其他运算符 {#other-operators}
@@ -676,9 +679,9 @@ Script Error: found 5 error(s) in import file
 Example:
 
 ```ros
-{  
-	:local myBool true;  
-	:if ($myBool = false) do={ :put "value is false" } else={ :put "value is true" }
+{  
+	:local myBool true;  
+	:if ($myBool = false) do={ :put "value is false" } else={ :put "value is true" }
 }
 ```
 
@@ -700,7 +703,7 @@ output:
 hello from function
 
 #向函数传递参数
-:global myFunc do={:put "arg a=$a"; :put "arg '1'=$1"}
+:global myFunc do={:put "arg a=$a"; :put "arg '1'=$1"}
 $myFunc a="this is arg a value" "this is arg1 value"
 
 output:
@@ -740,7 +743,7 @@ Hello world !
 ```ros
 :global my2 "123"
 
-:global myFunc do={ :global my2; :put $my2; :set my2 "lala"; :put $my2 }
+:global myFunc do={ :global my2; :put $my2; :set my2 "lala"; :put $my2 }
 $myFunc my2=1234
 :put "global value $my2"
 ```
@@ -757,9 +760,9 @@ global value 123
 要从一个函数调用另一个函数（嵌套函数），请按其名称引用它。在调用函数内部声明其名称是可选的（就像声明变量一样），但这会使依赖关系更明确：
 
 ```ros
-:global funcA do={ :return 5 }
-:global funcB do={  
-	:global funcA;  
+:global funcA do={ :return 5 }
+:global funcB do={  
+	:global funcA;  
 	:return ([$funcA] + 4)
 }
 :put [$funcB]
@@ -777,7 +780,7 @@ Output:
 RouterOS 脚本允许捕获运行时错误，否则脚本会意外退出。例如，如果 `:resolve` 命令失败，它将抛出错误并中断脚本。
 
 ```text
-[admin@MikroTik] > { :put [:resolve www.example.com]; :put "lala";}
+[admin@MikroTik] > { :put [:resolve www.example.com]; :put "lala";}
 failure: dns name does not exist
 
 ```

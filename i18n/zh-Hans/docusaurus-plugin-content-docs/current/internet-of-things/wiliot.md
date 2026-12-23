@@ -8,10 +8,11 @@ tags:
   - 'mqtt'
   - 'bluetooth'
 source: https://manual.mikrotik.com/docs/internet-of-things/wiliot
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 ---
 
 **[Wiliot](https://www.wiliot.com/company)** 是一家**物联网**公司，以其 [IoT Pixels](https://www.wiliot.com/product/iot-pixels)（标签）等解决方案而闻名。Pixel 的一大优势在于，它是一枚无需电池、标签大小（紧凑）的蓝牙“标签”（通过蓝牙信标广播遥测数据）。
@@ -53,7 +54,7 @@ Wiliot `bridge` 模式负责通过该频率提供能量，并保持 IoT Pixels �
 可以从 RouterOS 设置（`gateway-id` 字段）中复制“Gateway ID”：
 
 ```routeros
-[admin@MikroTik] > /iot wiliot configuration print
+[admin@MikroTik] > /iot/wiliot/print
                   status: inactive                
               gateway-id: XXXXXXXXX          
                     type: mikrotik-knot-embedded
@@ -61,7 +62,6 @@ Wiliot `bridge` 模式负责通过该频率提供能量，并保持 IoT Pixels �
                spoof-gps: xx                   
                      lat: xx                    
                     long: xx                    
-  token-refresh-handicap: 3600                  
                   server: Wiliot US East        
                  scanner: bt1                   
               advertiser: bt1                   
@@ -90,12 +90,11 @@ Wiliot `bridge` 模式负责通过该频率提供能量，并保持 IoT Pixels �
 - 确认设备已成功获取令牌、获得授权，并以“**active**”状态（`status: active`）连接到 MQTT 服务器。
 
 ```routeros
-[admin@MikroTik] > /iot/wiliot/configuration/print
+[admin@MikroTik] > /iot/wiliot/print
                   status: active                  
               gateway-id: XXXXXXXXX           
                     type: mikrotik-knot-embedded
                    owner: xxxx              
-  token-refresh-handicap: 3600                  
                   server: Wiliot US East        
                  scanner: bt1                   
               advertiser: bt1                   
@@ -118,13 +117,17 @@ Wiliot `bridge` 模式负责通过该频率提供能量，并保持 IoT Pixels �
 
 **子菜单：** `/iot/wiliot`
 
-***注意**：* 需要 **iot** 软件包。
+:::note
+需要 **iot** 软件包。
+:::
 
-| 属性 | 描述 |
+常规网关设置位于 `/iot/wiliot` 菜单本身。该菜单包含以下子菜单：
+
+| 子菜单 | 说明 |
 | :-- | :-- |
-| **configuration** | Wiliot 网关/网桥的常规设置。 |
+| **options** | 令牌刷新和 MQTT 日志限制。 |
 | **servers** | MQTT 服务器配置。 |
-| **bluetooth traffic** | Bluetooth 流量菜单。 |
+| **bluetooth traffic** | 蓝牙流量菜单。 |
 | **mqtt traffic** | MQTT 流量菜单。 |
 
 ### Configuration（常规选项） {#configuration-general-options}
@@ -164,27 +167,11 @@ Example:
 /iot/wiliot/set features=gateway
 ```
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **advertiser**（默认值：bt1） | 选择用于广播的 Bluetooth 接口（转发从 MQTT 服务器获取的命令）。 |
-| **scanner**（默认值：bt1） | 选择用于扫描（捕获 Pixel 的载荷）的 Bluetooth 接口。 |
-| **spoof-gps**（*yes \| no*；默认值：no） | 选择是否使用手动 GPS 坐标，该坐标将被发送到服务器。 |
-| **lat**（默认值：） | 设置使用 “spoof-gps” 时与服务器建立连接期间要包含的 GPS 纬度值。 |
-| **long**（默认值：） | 设置使用 “spoof-gps” 时与服务器建立连接期间要包含的 GPS 经度值。 |
-| **features**（*gateway \| bridge*；默认值：） | 为设备选择角色：<br/><ul><li><strong>gateway</strong>。在此模式下，设备与服务器建立 MQTT 连接，并将扫描器捕获的 IoT Pixel 信标转发给服务器。它还会向附近的网桥广播从所订阅主题收到的命令。</li><li><strong>bridge</strong>。在此模式下，设备为周围的 IoT Pixel 供电（为其上电）。</li></ul><br/><strong>注意：</strong><code>bridge</code> 模式尚未实现。 <br/> |
-| **server**（默认值：） | 设置用于 MQTT 连接的服务器。 |
+[`/iot/wiliot`](./wiliot.md) 参考文档介绍了这些属性。`scanner` 和 `advertiser` 默认为 `none`：请将其设置为蓝牙设备，例如 `bt1`。在 `gateway` 模式下，设备与服务器建立 MQTT 连接，并转发扫描器捕获的 IoT Pixel 信标；它还会向附近的网桥广播来自已订阅主题的命令。`bridge` 模式（用于为周围的 IoT Pixel 供电）尚未实现。
 
 ### Servers
 
-更改 MQTT 服务器的设置：
-
-| 属性 | 说明 |
-| :-- | :-- |
-| **address**（默认：） | MQTT 服务器的 IP/域名地址。 |
-| **certificate**（默认：） | 指定[证书存储中的证书](../authentication-authorization-accounting/certificates.md)，以便在服务器要求时用于 SSL MQTT 连接。 |
-| **name**（默认：） | 服务器名称。 |
-| **port**（默认：） | MQTT 服务器使用的 TCP 端口。 |
-| **ssl**（yes \| no；默认：） | 启用与服务器之间的 SSL 通信。 |
+该菜单包含网关可使用的 MQTT 服务器；`Wiliot US East` 条目为内置条目。使用 `/iot/wiliot/servers/set` 修改服务器。[`/iot/wiliot/servers`](../cli-reference/iot/wiliot/servers.md) 参考文档介绍了各项属性。
 
 ### Bluetooth 流量 {#bluetooth-traffic}
 

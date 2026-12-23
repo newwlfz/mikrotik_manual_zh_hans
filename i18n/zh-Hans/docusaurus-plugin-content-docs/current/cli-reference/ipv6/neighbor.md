@@ -3,17 +3,13 @@ sidebar_key: "cli-reference/ipv6/neighbor"
 sidebar_position: 7
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/neighbor
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## ipv6/neighbor 
-**类型：** Directory
+**类型：** 目录
 
 列出通过 IPv6 [Neighbor Discovery](https://tools.ietf.org/html/rfc4861) 协议发现的所有节点，或通过配置手动添加的节点。
 

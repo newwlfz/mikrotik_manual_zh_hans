@@ -2,21 +2,17 @@
 sidebar_key: "cli-reference/system/swos"
 title: "swos"
 source: https://manual.mikrotik.com/docs/cli-reference/system/swos
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## system/swos 
-**Conditions:** !i386, !mmips, !powerpc, !tile, !smips
+## system/swos
+**条件：** !i386, !mmips, !powerpc, !tile, !smips
 **系统能力：** swos
-**类型：** Settings Directory
+**类型：** 设置目录
 
-SwOS 双启动交换机的 SwOS 设置，从 RouterOS 进行管理：这些是 SwOS 在下次启动进入 SwOS 后所使用的地址、身份和访问设置。请参阅 [Marvell Prestera 交换芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)。
+SwOS 双启动交换机的 SwOS 设置，从 RouterOS 进行管理：这些是 SwOS 在下次启动进入 SwOS 后所使用的地址、身份和访问设置。请参阅 [Marvell Prestera 交换芯片功能](../../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address-acquisition-mode" typ="enum (dhcp-with-fallback | static | dhcp-only) { dhcp-with-fallback:0, static:1, dhcp-only:2 }">

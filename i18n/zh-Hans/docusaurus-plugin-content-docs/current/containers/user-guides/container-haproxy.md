@@ -8,10 +8,7 @@ tags:
   - 'container'
   - 'https'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-haproxy
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 [HAProxy](https://www.haproxy.org/) 是一款反向代理和负载均衡器。在 Container 中，它位于用户与其他 Container 所运行的服务之间，从而使这些服务不会直接暴露于网络。HAProxy 还可以为这些服务终止 HTTPS。

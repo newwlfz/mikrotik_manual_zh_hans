@@ -2,20 +2,16 @@
 sidebar_key: "cli-reference/ip/media"
 title: "media"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/media
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## ip/media 
-**Conditions:** !smips
-**类型：** Directory
+**条件：** !smips
+**类型：** 目录
 
-DLNA 媒体服务器。每条条目将一个磁盘文件夹中的媒体文件共享给某个接口上的播放器：该条目在该接口上通过 SSDP 宣告自身，并通过 HTTP 在 TCP 端口 2828 上提供文件服务。标记为 `D` 的条目由磁盘媒体共享创建（`media-sharing` 位于 `/disk`，`auto-media-sharing` 位于 `/disk/settings`）。参阅 [DLNA 媒体服务器](/docs/storage/dlna)。
+DLNA 媒体服务器。每条条目将一个磁盘文件夹中的媒体文件共享给某个接口上的播放器：该条目在该接口上通过 SSDP 宣告自身，并通过 HTTP 在 TCP 端口 2828 上提供文件服务。标记为 `D` 的条目由磁盘媒体共享创建（`media-sharing` 位于 `/disk`，`auto-media-sharing` 位于 `/disk/settings`）。参阅 [DLNA 媒体服务器](../../storage/dlna.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled：服务器不运行。</ArgTableRow>

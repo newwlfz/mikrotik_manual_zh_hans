@@ -8,7 +8,11 @@ tags:
   - 'marvell-prestera'
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 sidebar_label: "服务质量"
 ---
 
@@ -680,6 +684,10 @@ ECN 标记仅保护支持 ECN 的数据包。当队列具有 **ecn=yes** 时，�
 支持 PFC 的交换芯片遵循 IEEE 802.1Qbb PFC 标准，这意味着它们能够生成并响应 PFC 帧。当出端口发生拥塞时，源端口会为受影响的流量类别发送 PFC 帧。生成的 PFC 帧在暂停（XOFF）时使用定时器值 0xFFFF，在恢复（XON）时使用 0x0，并在优先级使能向量中设置相应的位。在接收端，PFC 帧会按帧中指定的时长暂停目标端口上的特定优先级队列。
 
 在 RouterOS 中，PFC 配置按配置文件组织。每个端口可分配到一个特定的 PFC 配置文件，该配置文件定义要启用 PFC 的流量类别、发送 XOFF 帧的暂停阈值、发送 XON 帧的恢复阈值，以及所分配的端口应发送和/或接收 PFC 帧。
+
+分配了 PFC 配置文件的端口（内置的 `disabled` 配置文件除外）使用 PFC 而不再使用 IEEE 802.3x 流控，因此 [`/interface/ethernet`](../wired-connections/ethernet.md) 的 `tx-flow-control` 和 `rx-flow-control` 设置不再适用。`disabled` 配置文件则保持 802.3x 流控设置生效。
+
+在运行 [switch-marvell 软件包](../getting-started/installation-and-upgrade/packages.md#extra-packages) 的交换机上，即使只使用一个流量类别、所有流量都经过同一个队列，也应使用 PFC 而不是 IEEE 802.3x 流控。仅当对端设备不支持 PFC 时，才将 IEEE 802.3x 流控作为向后兼容选项使用。
 
 当出端口发生拥塞时，PFC 会在入端口上触发。必须使用共享缓冲区，将入向流量的大小与等待在 Tx 队列中的数据包关联起来。对于每个已启用 PFC 的流量类别，请在相应的 Tx 队列上设置 **use-shared-buffers=yes**。
 

@@ -2,17 +2,13 @@
 sidebar_key: "cli-reference/ip/dhcp-server/option"
 title: "option"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dhcp-server/option
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## ip/dhcp-server/option 
-**类型：** Directory
+**类型：** 目录
 
 DHCP Server 可发送的附加选项。使用 `dhcp-option` 将其分配给网络、服务器或租约，或将其分组为选项集。当同一选项在多个级别设置时，租约优先于服务器，服务器优先于网络。示例请参阅 [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server)。
 

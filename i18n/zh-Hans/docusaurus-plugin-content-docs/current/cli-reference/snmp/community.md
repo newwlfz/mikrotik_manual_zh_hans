@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/snmp/community"
 sidebar_position: 1
 title: "community"
 source: https://manual.mikrotik.com/docs/cli-reference/snmp/community
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## snmp/community 
-**类型：** Directory
+## snmp/community
+**类型：** 目录
 
-`/snmp/community` 菜单用于定义 SNMP 团体（community）：每个团体可读写哪些内容、允许来自哪些地址，以及处于哪个安全级别。团体名称在 SNMPv1 和 v2c 中用作密码，在 SNMPv3 中用作安全名称。与任何团体都不匹配的请求（名称错误或源地址错误）不会收到任何应答。代理设置请参阅 [`/snmp`](/docs/cli-reference/snmp/docs/cli-reference/snmp) 参考文档，示例请参阅 [SNMP 指南](/docs/diagnostics-monitoring-and-troubleshooting)。
+`/snmp/community` 菜单用于定义 SNMP 团体（community）：每个团体可读写哪些内容、允许来自哪些地址，以及处于哪个安全级别。团体名称在 SNMPv1 和 v2c 中用作密码，在 SNMPv3 中用作安全名称。与任何团体都不匹配的请求（名称错误或源地址错误）不会收到任何应答。代理设置请参阅 [`/snmp`](/docs/cli-reference/snmp/docs/cli-reference/snmp) 参考文档，示例请参阅 [SNMP 指南](../../diagnostics-monitoring-and-troubleshooting.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">默认团体。路由器创建时会带有一个团体 `public`，允许从任意地址进行读取访问，直到更改或删除该团体。</ArgTableRow>
@@ -52,6 +48,6 @@ SNMPv3 在 `security=private` 时使用的加密协议。
 - `AES` - AES-128，定义于 RFC 3826。
 - `AES256` - AES-256。
 </ArgTableRow>
-<ArgTableRow arg="authentication-password" typ="string">SNMPv3 认证密码，至少 8 个字符。敏感参数；请参阅[含敏感参数的菜单列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)。</ArgTableRow>
-<ArgTableRow arg="encryption-password" typ="string">SNMPv3 加密密码，至少 8 个字符。敏感参数；请参阅[含敏感参数的菜单列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)。</ArgTableRow>
+<ArgTableRow arg="authentication-password" typ="string">SNMPv3 认证密码，至少 8 个字符。敏感参数；请参阅[含敏感参数的菜单列表](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)。</ArgTableRow>
+<ArgTableRow arg="encryption-password" typ="string">SNMPv3 加密密码，至少 8 个字符。敏感参数；请参阅[含敏感参数的菜单列表](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)。</ArgTableRow>
 </ArgTable>

@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/interface/wifi/spectral-scan"
 sidebar_position: 26
 title: "spectral-scan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/spectral-scan
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/wifi/spectral-scan 
-**类型：** Command
+**类型：** 命令
 
-在 Wi-Fi 接口的频率上监控频谱，并在控制台中绘制，频谱图的每个区间占一行。第一个参数为接口，另外还接受 `duration`、`interval` 和 `freeze-frame-interval`。它与 `spectral-history` 共用数据源和大部分参数。它需要无线模块的 `hw-caps` 中具备 `spectral` 能力，wifi-qcom 无线模块具备该能力。wifi-qcom-be 无线模块会报告“spectral not supported”，wifi-qcom-ac 和 wifi-mediatek 无线模块也不支持。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
+在 Wi-Fi 接口的频率上监控频谱，并在控制台中绘制，频谱图的每个区间占一行。第一个参数为接口，另外还接受 `duration`、`interval` 和 `freeze-frame-interval`。它与 `spectral-history` 共用数据源和大部分参数。它需要无线模块的 `hw-caps` 中具备 `spectral` 能力，wifi-qcom 无线模块具备该能力。wifi-qcom-be 无线模块会报告“spectral not supported”，wifi-qcom-ac 和 wifi-mediatek 无线模块也不支持。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="resolution" typ="enum (312khz | 625khz | 1.25mhz | 2.5mhz | 5mhz | 10mhz | 20mhz | 40mhz | 80mhz) { 312khz:312, 625khz:625, 1.25mhz:1250, 2.5mhz:2500, 5mhz:5000, 10mhz:10000, 20mhz:20000, 40mhz:40000, 80mhz:80000 }">扫描的频率步进。</ArgTableRow>

@@ -3,18 +3,14 @@ sidebar_key: "cli-reference/interface/dot1x/server/state"
 sidebar_position: 2
 title: "state"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/dot1x/server/state
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/dot1x/server/state 
-**Conditions:** !smips
-**类型：** Directory
+**条件：** !smips
+**类型：** 目录
 
 每个 Dot1X 服务器端口的状态。
 

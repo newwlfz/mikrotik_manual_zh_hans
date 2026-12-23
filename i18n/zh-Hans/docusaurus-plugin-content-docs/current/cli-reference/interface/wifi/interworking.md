@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/interface/wifi/interworking"
 sidebar_position: 13
 title: "interworking"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/interworking
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## interface/wifi/interworking 
-**类型：** Directory
+## interface/wifi/interworking
+**类型：** 目录
 
-Interworking 配置文件：AP 通告的 IEEE 802.11u Interworking 和 Hotspot 2.0（Release 1）信息。Beacon 帧和 Probe Response 帧携带 Interworking 元素（`network-type`、`internet`、`esr`、`uesa`、`venue`、`hessid`）、Roaming Consortium 元素以及 Hotspot 2.0 Indication。其余参数为 ANQP 元素，客户端会在关联前查询这些元素。在接口或配置配置文件上使用 `interworking=` 分配配置文件，或将参数以内联方式设置为 `interworking.<parameter>`。请参阅 [Interworking for WiFi6](/docs/wireless/wifi/interworking-for-wifi6)。
+Interworking 配置文件：AP 通告的 IEEE 802.11u Interworking 和 Hotspot 2.0（Release 1）信息。Beacon 帧和 Probe Response 帧携带 Interworking 元素（`network-type`、`internet`、`esr`、`uesa`、`venue`、`hessid`）、Roaming Consortium 元素以及 Hotspot 2.0 Indication。其余参数为 ANQP 元素，客户端会在关联前查询这些元素。在接口或配置配置文件上使用 `interworking=` 分配配置文件，或将参数以内联方式设置为 `interworking.<parameter>`。请参阅 [WiFi6 互通](../../../wireless/wifi/interworking-for-wifi6.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">该配置文件已禁用。</ArgTableRow>

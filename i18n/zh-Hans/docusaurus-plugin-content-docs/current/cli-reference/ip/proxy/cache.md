@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/ip/proxy/cache"
 title: "cache"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/proxy/cache
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## ip/proxy/cache 
-**类型：** Directory
+## ip/proxy/cache
+**类型：** 目录
 
-决定代理将哪些响应存储在缓存中的规则。代理从上到下依次检查规则，第一条匹配的规则起决定作用。若请求未匹配任何规则且响应可缓存，则将其缓存。匹配器的工作方式与 [`/ip/proxy/access`](/docs/cli-reference/ip/proxy/access) 相同。在匹配器值前加上 `!` 前缀以取反，例如 `src-address=!192.168.88.0/24`。有关缓存的概述，请参阅 [Web Proxy](/docs/network-management/proxy/web-proxy)。
+决定代理将哪些响应存储在缓存中的规则。代理从上到下依次检查规则，第一条匹配的规则起决定作用。若请求未匹配任何规则且响应可缓存，则将其缓存。匹配器的工作方式与 [`/ip/proxy/access`](./access.md) 相同。在匹配器值前加上 `!` 前缀以取反，例如 `src-address=!192.168.88.0/24`。有关缓存的概述，请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled。该规则不被使用。新建规则默认启用。</ArgTableRow>
@@ -59,10 +55,10 @@ translation_source: "tm"
 <ArgTableRow arg="action" typ="enum (allow | deny)">
 代理对匹配请求的响应所执行的操作。
 - `allow`（默认）- 当响应可缓存时存储该响应。
-- `deny` - 不存储响应。[`/ip/proxy/inserts`](/docs/cli-reference/ip/proxy/inserts) 和 [`/ip/proxy/lookups`](/docs/cli-reference/ip/proxy/lookups) 会将此类请求计为 `denied`。
+- `deny` - 不存储响应。[`/ip/proxy/inserts`](./inserts.md) 和 [`/ip/proxy/lookups`](./lookups.md) 会将此类请求计为 `denied`。
 </ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="hits" typ="num">该规则匹配的请求数。可使用 [`reset-counters`](/docs/cli-reference/ip/proxy/cache/reset-counters) 或 [`reset-counters-all`](/docs/cli-reference/ip/proxy/cache/reset-counters-all) 重置该计数。</ArgTableRow>
+<ArgTableRow arg="hits" typ="num">该规则匹配的请求数。可使用 [`reset-counters`](./cache/reset-counters.md) 或 [`reset-counters-all`](./cache/reset-counters-all.md) 重置该计数。</ArgTableRow>
 </ArgTable>

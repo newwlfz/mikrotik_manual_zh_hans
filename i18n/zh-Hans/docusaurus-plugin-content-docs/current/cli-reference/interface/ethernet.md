@@ -2,8 +2,8 @@
 sidebar_key: "cli-reference/interface/ethernet"
 title: "ethernet"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -11,56 +11,58 @@ translation_source: "llm"
 
 -----------
 
-## interface/ethernet 
-**类型：** Directory
+## interface/ethernet
+**类型：** 目录
 
-以太网接口：链路模式、流量控制、SFP 设置、PoE 输出、ARP 和 Loop Protect。指南：[以太网](/docs/cli-reference/interface/ethernet)。
+以太网接口：链路模式、流量控制、SFP 设置、PoE 输出、ARP 和 Loop Protect。指南：[以太网](./ethernet.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">接口已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">该接口正在运行。部分接口没有运行检查，始终报告为正在运行。</ArgTableRow>
-<ArgTableRow arg="S" typ="slave">该接口是另一个接口的从属接口，例如 [bridge](/docs/bridging-and-switching) 或 [bonding](/docs/cli-reference/interface/bonding) 接口的端口。</ArgTableRow>
+<ArgTableRow arg="S" typ="slave">该接口是另一个接口的从属接口，例如 [bridge](../../bridging-and-switching.md) 或 [bonding](./bonding.md) 接口的端口。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">接口的名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">三层最大传输单元。高于 `l2mtu` 的取值会被降低为 `l2mtu`，因此请先提高 `l2mtu`。默认值：`1500`。</ArgTableRow>
-<ArgTableRow arg="l2mtu" typ="num">L2 最大传输单元：不含 MAC 帧头的最大帧，上限为 `/interface` 中的 `max-l2mtu`。更改该值可能会使设备的所有接口重新加载（链路断开并重新连接），详情请参阅 [RouterOS 中的 MTU](/docs/hardware/mtu-in-routeros)。</ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr">接口的 MAC 地址。[`reset-mac-address`](/docs/cli-reference/interface/ethernet/reset-mac-address) 会将其恢复为 `orig-mac-address`。</ArgTableRow>
+<ArgTableRow arg="l2mtu" typ="num">L2 最大传输单元：不含 MAC 帧头的最大帧，上限为 `/interface` 中的 `max-l2mtu`。更改该值可能会使设备的所有接口重新加载（链路断开并重新连接），详情请参阅 [RouterOS 中的 MTU](../../hardware/mtu-in-routeros.md)。</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">接口的 MAC 地址。[`reset-mac-address`](./ethernet/reset-mac-address.md) 会将其恢复为 `orig-mac-address`。</ArgTableRow>
 <ArgTableRow arg="orig-mac-address" typ="macAddr">接口的原始 MAC 地址，由制造商设置。</ArgTableRow>
 <ArgTableRow arg="disable-running-check" typ="bool" syscap="uefi">是否跳过链路检测。设为 `no` 时，路由器会检测接口是否已连接到网络中的设备。仅适用于 CHR 和 x86。默认值：`yes`，因为较旧的网卡不支持该检测。</ArgTableRow>
-<ArgTableRow arg="auto-negotiation" typ="bool">接口是否根据 `advertise` 中的模式与对端协商链路模式。禁用时（强制模式），接口仅使用 `speed` 中的链路模式和 `fec-mode` 中的 FEC 模式：两端必须设置相同。两端协商的方式取决于接口以及线缆或模块，请参阅[自动协商和强制链路模式](/docs/cli-reference/interface/ethernet#auto-negotiation-and-forced-link-mode)。不要只在一端禁用自动协商，否则以太网接口可能无法正常工作。例如，一端强制为 `100M-baseT-full` 时，协商的一端会以半双工运行。自动协商禁用时不支持千兆和 NBASE-T 双绞线链路。默认值：`yes`。</ArgTableRow>
-<ArgTableRow arg="advertise" typ="multi { array-id }">接口在自动协商时提供的链路模式，请参阅[通告](/docs/cli-reference/interface/ethernet#advertise)。允许使用多个链路模式。通告比接口支持的更快的链路模式可能导致未定义的行为。</ArgTableRow>
+<ArgTableRow arg="auto-negotiation" typ="bool">接口是否根据 `advertise` 中的模式与对端协商链路模式。禁用时（强制模式），接口仅使用 `speed` 中的链路模式和 `fec-mode` 中的 FEC 模式：两端必须设置相同。两端协商的方式取决于接口以及线缆或模块，请参阅[自动协商和强制链路模式](./ethernet.md#auto-negotiation-and-forced-link-mode)。不要只在一端禁用自动协商，否则以太网接口可能无法正常工作。例如，一端强制为 `100M-baseT-full` 时，协商的一端会以半双工运行。自动协商禁用时不支持千兆和 NBASE-T 双绞线链路。默认值：`yes`。</ArgTableRow>
+<ArgTableRow arg="advertise" typ="multi { array-id }">接口在自动协商时提供的链路模式，请参阅[通告](./ethernet.md#advertise)。允许使用多个链路模式。通告比接口支持的更快的链路模式可能导致未定义的行为。</ArgTableRow>
 <ArgTableRow arg="tx-flow-control" typ="enum (off | on | auto) { off:0, on:1, auto:2 }">
-端口是否向对端发送暂停帧，以暂时停止对端的传输。仅当路由器的出接口拥塞且数据包无法发送时，才发送暂停帧。
-- `off`（默认）- 端口不发送暂停帧。
-- `on` - 端口发送暂停帧。
-- `auto` - 与 `on` 相同，但当 `auto-negotiation=yes` 时：流控将根据对端通告的内容进行协商。
+端口是否向对端发送 Pause 帧，以暂时停止其发送。仅当路由器的某个输出接口拥塞且数据包无法发送时，才会发送 Pause 帧。
+- `off`（默认）— 端口不发送 Pause 帧。
+- `on` — 端口发送 Pause 帧。
+- `auto` — 与 `on` 相同，但当 `auto-negotiation=yes` 时除外：此时流控制将结合对端通告的内容来确定。
+在已分配 PFC 配置文件的交换机端口上忽略此项（内置的 `disabled` 配置文件除外），请参阅[基于优先级的流控制（PFC）](../../bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc)。
 </ArgTableRow>
 <ArgTableRow arg="rx-flow-control" typ="enum (off | on | auto) { off:0, on:1, auto:2 }">
-端口是否处理接收到的暂停帧，并在需要时暂停其传输。
-- `off`（默认）- 端口忽略暂停帧。
-- `on` - 端口处理暂停帧。
-- `auto` - 与 `on` 相同，但当 `auto-negotiation=yes` 时：流控将根据对端通告的内容进行协商。
+端口是否处理接收到的 pause 帧，并在需要时暂停发送。
+- `off`（默认）- 端口忽略 pause 帧。
+- `on` - 端口处理 pause 帧。
+- `auto` - 与 `on` 相同，但当 `auto-negotiation=yes` 时例外：此时会结合对端通告的内容来确定流控。
+对于已分配 PFC 配置文件的交换机端口，该参数将被忽略（内置的 `disabled` 配置文件除外），详情请参阅[基于优先级的流控（PFC）](../../bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc)。
 </ArgTableRow>
 <ArgTableRow arg="cable-settings" typ="enum (short | standard | default) { short:0, standard:1, default:2 }">电缆长度设置。仅适用于 NS DP83815/6 网卡。默认值：`default`。</ArgTableRow>
 <ArgTableRow arg="mdix-enable" typ="bool">端口是否启用自动 MDI/MDI-X 交叉线纠正。仅部分硬件可更改，例如 RB500 的 ether1；在其他硬件上固定为 `yes`。默认值：`yes`。</ArgTableRow>
-<ArgTableRow arg="speed" typ="enum (10M-baseT-half | 10M-baseT-full | 100M-baseT-half | 100M-baseT-full | 1G-baseT-half | 1G-baseT-full | 10G-baseT | 2.5G-baseT | 2.5G-baseX | 5G-baseT | 40G-baseCR4 | 40G-baseSR4-LR4 | 25G-baseCR | 25G-baseSR-LR | 50G-baseCR2 | 100G-baseSR4-LR4 | 100G-baseCR4 | 50G-baseSR2-LR2 | 1G-baseX | 10G-baseCR | 10G-baseSR-LR | 50G-baseSR-LR | 50G-baseCR | 100G-baseSR2-LR2 | 100G-baseCR2 | 200G-baseSR4-LR4 | 200G-baseCR4 | 400G-baseSR8-LR8 | 400G-baseCR8 | 100M-baseFX-half | 100M-baseFX-full)">当 `auto-negotiation=no` 时接口使用的链路模式。只允许一种链路模式。使用快于接口所支持速度的链路模式可能导致未定义行为。链路模式列于 [Advertise](/docs/cli-reference/interface/ethernet#advertise)。</ArgTableRow>
+<ArgTableRow arg="speed" typ="enum (10M-baseT-half | 10M-baseT-full | 100M-baseT-half | 100M-baseT-full | 1G-baseT-half | 1G-baseT-full | 10G-baseT | 2.5G-baseT | 2.5G-baseX | 5G-baseT | 40G-baseCR4 | 40G-baseSR4-LR4 | 25G-baseCR | 25G-baseSR-LR | 50G-baseCR2 | 100G-baseSR4-LR4 | 100G-baseCR4 | 50G-baseSR2-LR2 | 1G-baseX | 10G-baseCR | 10G-baseSR-LR | 50G-baseSR-LR | 50G-baseCR | 100G-baseSR2-LR2 | 100G-baseCR2 | 200G-baseSR4-LR4 | 200G-baseCR4 | 400G-baseSR8-LR8 | 400G-baseCR8 | 100M-baseFX-half | 100M-baseFX-full)">当 `auto-negotiation=no` 时接口使用的链路模式。只允许一种链路模式。使用快于接口所支持速度的链路模式可能导致未定义行为。链路模式列于 [Advertise](./ethernet.md#advertise)。</ArgTableRow>
 <ArgTableRow arg="poe-out" typ="enum (off | auto-on | forced-on | forced-on-a | forced-on-bt) { off:0, auto-on:1, forced-on:2, forced-on-a:3, forced-on-bt:4 }" syscap="poe">
-端口的 PoE out 状态，请参阅 [PoE-Out](/docs/hardware/poe-out)。无论处于何种状态，短路和过载保护始终开启。
+端口的 PoE out 状态，请参阅 [PoE-Out](../../hardware/poe-out.md)。无论处于何种状态，短路和过载保护始终开启。
 - `auto-on`（默认）- 端口先检测所连接设备的电阻，仅当电阻处于 3 kΩ 至 26.5 kΩ 范围内时才供电。
 - `forced-on` - 禁用电阻检测，始终在 B 对（备用）上供电。
 - `forced-on-a` - 与 `forced-on` 相同，但在 A 对（主用）上供电。仅适用于支持 802.3bt PoE out 的 PSE。
 - `forced-on-bt` - 与 `forced-on` 相同，但在全部 4 对上供电。仅适用于支持 802.3bt PoE out 的 PSE，且只能通过 CLI 设置：WinBox 和 WebFig 无法选择该项。
 - `off` - 关闭该端口的所有检测和供电。
 </ArgTableRow>
-<ArgTableRow arg="poe-voltage" typ="enum (auto | low | high) { auto:0, low:1, high:2 }" syscap="poe">选择两种 PoE 输出电压之一。仅对支持可切换电压模式的 PSE 生效，详情请参阅 [PoE-Out](/docs/hardware/poe-out)。默认值：`auto`。</ArgTableRow>
+<ArgTableRow arg="poe-voltage" typ="enum (auto | low | high) { auto:0, low:1, high:2 }" syscap="poe">选择两种 PoE 输出电压之一。仅对支持可切换电压模式的 PSE 生效，详情请参阅 [PoE-Out](../../hardware/poe-out.md)。默认值：`auto`。</ArgTableRow>
 <ArgTableRow arg="poe-priority" typ="num" syscap="poe">当达到 PoE 总输出上限时 PoE 输出端口的重要性：优先级最低的端口最先断电。`0` 为最高优先级，`99` 为最低优先级。两个或更多端口优先级相同时，端口号最小的端口优先级更高。路由器每 6 秒检查一次因优先级而被关闭的端口是否可以重新供电。默认值：`10`。</ArgTableRow>
 <ArgTableRow arg="power-cycle-ping-enabled" typ="bool" syscap="poe">当 `power-cycle-ping-address` 处的宿主不响应 ICMP 或 MAC-Telnet 数据包时，是否对 PoE 输出端口进行断电重启。默认值：`no`。</ArgTableRow>
 <ArgTableRow arg="power-cycle-ping-address" typ="alt { ip: ipAddr
 , ipv6: ip6Addr
 , mac: macAddr
- }" syscap="poe">要监控的受电设备的地址：IPv4、IPv6 或 MAC。对于 IP 地址，路由器需要到该设备的活动路由。对于 MAC 地址，路由器仅从此接口发送 MAC-Telnet Ping 请求。使用网桥 VLAN 过滤或 VLAN 交换时，请使用 IP 地址。详情请参阅 [PoE-Out](/docs/hardware/poe-out)。</ArgTableRow>
+ }" syscap="poe">要监控的受电设备的地址：IPv4、IPv6 或 MAC。对于 IP 地址，路由器需要到该设备的活动路由。对于 MAC 地址，路由器仅从此接口发送 MAC-Telnet Ping 请求。使用网桥 VLAN 过滤或 VLAN 交换时，请使用 IP 地址。详情请参阅 [PoE-Out](../../hardware/poe-out.md)。</ArgTableRow>
 <ArgTableRow arg="power-cycle-ping-timeout" typ="time" syscap="poe">当受监控主机在该时间长度内无响应时，PoE out 端口会关闭 5 秒。取值范围：0..1h。默认值：`5s`。</ArgTableRow>
 <ArgTableRow arg="power-cycle-interval" typ="alt { symbolic-names: enum (none) { none:0 }
 , time-interval: time
@@ -74,7 +76,7 @@ translation_source: "llm"
 - `sfp` - 接口仅通过 SFP/SFP+ 插槽工作。
 </ArgTableRow>
 <ArgTableRow arg="fec-mode" typ="enum (off | auto | fec74 | fec91) { off:0, auto:1, fec74:2, fec91:3 }">
-前向纠错（FEC）模式。两端使用相同模式，参见 [FEC](/docs/cli-reference/interface/ethernet#fec)。FEC 不匹配可能导致链路无法工作，甚至出现虚假的链路连通状态。建议启用 FEC，尤其是在 CRS3xx 和 CRS5xx 系列交换机之间的链路上，因为某些光模块依赖 MAC 的 FEC 功能。
+前向纠错（FEC）模式。两端使用相同模式，参见 [FEC](./ethernet.md#fec)。FEC 不匹配可能导致链路无法工作，甚至出现虚假的链路连通状态。建议启用 FEC，尤其是在 CRS3xx 和 CRS5xx 系列交换机之间的链路上，因为某些光模块依赖 MAC 的 FEC 功能。
 - `auto`（默认）- 在 CRS8xx 交换机上，对于 25 Gbit/s 及更高速率的 DAC 链路，两端会协商 FEC 模式。在其他情况下，与 `off` 相同。
 - `fec74` - IEEE 802.3 clause 74 FEC（FC-FEC），适用于 25、40 和 50 Gbit/s 链路模式。
 - `fec91` - IEEE 802.3 clause 91 FEC（RS-FEC），适用于 25、50、100、200 和 400 Gbit/s 链路模式。
@@ -98,13 +100,13 @@ translation_source: "llm"
 - `disabled` - 接口不使用 ARP。
 - `local-proxy-arp` - 路由器在接口上执行代理 ARP，并将响应发送到同一接口。
 - `proxy-arp` - 路由器在接口上执行代理 ARP，并将响应发送到其他接口。
-- `reply-only` - 接口仅回复来自 [ARP 表](/docs/cli-reference/ip/arp) 中静态条目的 IP 和 MAC 地址对的请求。不会存储动态条目，因此必须存在静态条目，通信才能正常工作。
+- `reply-only` - 接口仅回复来自 [ARP 表](../ip/arp.md) 中静态条目的 IP 和 MAC 地址对的请求。不会存储动态条目，因此必须存在静态条目，通信才能正常工作。
 </ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }">ARP 记录在其 IP 地址不再收到数据包后，在 ARP 表中保留多长时间。`auto` 使用 `/ip/settings` 中的 `arp-timeout`，默认为 30s。默认值：`auto`。</ArgTableRow>
 <ArgTableRow arg="arp-accept" typ="bool">是否接受尚未加入 ARP 表的设备发送的免费 ARP（GARP）帧。设为 `no` 时，不会创建新的 ARP 条目；设为 `yes` 时，会创建新的 ARP 条目。默认值：`no`。</ArgTableRow>
-<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">启用或禁用接口上的 [Loop Protect](/docs/bridging-and-switching/user-guides/loop-protect)。`default` 等同于 `off`。默认：`default`。</ArgTableRow>
+<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">启用或禁用接口上的 [Loop Protect](../../bridging-and-switching/user-guides/loop-protect.md)。`default` 等同于 `off`。默认：`default`。</ArgTableRow>
 <ArgTableRow arg="loop-protect-send-interval" typ="time">接口上发送 Loop Protect 数据包的频率。默认：`5s`。</ArgTableRow>
 <ArgTableRow arg="loop-protect-disable-time" typ="time">检测到环路时接口被禁用的时长。`0` 表示永久禁用接口。默认：`5m`。</ArgTableRow>
 </ArgTable>

@@ -9,10 +9,11 @@ tags:
   - 'matter'
   - 'thread'
 source: https://manual.mikrotik.com/docs/containers/user-guides/claire-homeassistant
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 sidebar_label: "在 hAP be³ Media 上将 Claire 与 Home Assistant 配对"
 ---
 
@@ -26,14 +27,14 @@ Claire 通过 **Matter over Thread** 连接。路由器内置的 Thread 无线�
 
 ## 开始之前 {#before-you-begin}
 
-开箱后，hAP be³ Media 已配置 Apps，已安装所需软件包，且已在 Device-mode 中启用 Container 支持。可直接继续安装 Home Assistant 应用。
+hAP be³ Media 开箱即已安装所需软件包，并在 device-mode 中启用了容器支持。可直接进行 Home Assistant 应用安装；USB 驱动器上的应用存储会在该步骤中选择。
 
 准备以下内容：
 
-- 一台 hAP be³ Media，可接入互联网。
-- 一个连接至路由器的 USB 存储设备，用于存储应用。如果该存储设备尚未在 RouterOS 中就绪，请参阅[磁盘设置说明](../../storage.md)。
-- 一台已通电且位于路由器覆盖范围内的 Claire 或 Claire Lite。
-- 一部已安装 Home Assistant Companion 应用、已启用 Bluetooth 且可接入路由器 Wi-Fi 网络的手机。
+- 一台可访问互联网的 hAP be³ Media。
+- 一个连接到路由器的 USB 驱动器，用于应用存储，并具有数 GB 的可用空间以存放容器镜像。如果该驱动器尚未准备好供 RouterOS 使用，请按照[磁盘设置说明](../../storage.md)操作。
+- 一台已通电且在路由器覆盖范围内的 Claire 或 Claire Lite。
+- 一部已安装 Home Assistant Companion 应用、已启用 Bluetooth 并可接入路由器 Wi-Fi 网络的手机。
 
 将计算机和手机连接到路由器的本地网络，以进行设置和配对。
 
@@ -50,8 +51,10 @@ Claire 通过 **Matter over Thread** 连接。路由器内置的 Thread 无线�
 
    ![WinBox app catalog showing homeassistant-thread with Home Assistant, OpenThread Border Router, and Matter server.](/img/b37796d295e13187.webp)
 
-4. 等待应用完成下载、解压和启动。该应用包含多个 Container 镜像，因此安装可能需要数分钟。
-5. 打开应用的 **UI URL** 链接以访问 Home Assistant。
+4. 等待应用下载、解压并启动。该应用包含多个容器镜像，因此安装可能需要数分钟。首次安装时，在路由器取得应用证书之前，应用状态为 `wait for reverse proxy`。
+5. 打开应用的 **UI URL** 链接以访问 Home Assistant。该链接会在应用运行时显示。
+
+**UI URL** 是路由器云主机名下的一个 HTTPS 地址。它解析为路由器的 LAN IP 地址，因此只能从路由器本地网络中的设备打开。有关应用状态值和 URL 格式，请参阅[安装并运行应用](../apps.md#install-and-run-an-app)。
 
 Apps 系统自动配置各 Container 及其网络设置。
 
@@ -79,7 +82,7 @@ Claire 在 30 秒无按钮操作后返回主屏幕。如果二维码在扫描前
 
 ## 查看传感器读数 {#view-sensor-readings}
 
-在 Home Assistant 中打开 **Settings → Devices & services → Matter**，选择 Claire。设备页面会显示可用的传感器读数。显示的传感器取决于 Claire 型号。
+在 Home Assistant 中，打开 **Settings → Devices & services → Matter**，然后选择你已配对的设备。如果你在配对时没有为它命名，Home Assistant 会以设备报告的名称列出它。其设备页面会显示可用的传感器读数。Claire 提供二氧化碳、挥发性有机化合物、PM2.5、PM10、温度、湿度和空气质量读数。显示的传感器取决于你的 Claire 型号。
 
 将读数添加到仪表板，或创建自动化（例如在 CO₂ 超过自选阈值时发送通知）。确保 Claire 保持通电，且处于 Thread 覆盖范围内，以便 Home Assistant 能够接收更新。
 

@@ -6,10 +6,7 @@ description: "本页提供 MikroTik RouterOS 的脚本示例，演示如何使�
 tags:
   - 'scripting'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/scripting-examples
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "脚本示例"
 ---
 
@@ -40,7 +37,7 @@ sidebar_label: "脚本示例"
 
 :local newIP [/ip address get [find interface="ether1"] address];
 
-:if ($newIP != $currentIP) do={
+:if ($newIP != $currentIP) do={
     :put "ip address $currentIP changed to $newIP";
     :set currentIP $newIP;
 }
@@ -89,7 +86,7 @@ add address=3.4.5.6 comment=myRad
 :local radiusID [/radius find comment="myRad"];
 :local currentIP [/radius get $radiusID address];
 
-:if ($resolvedIP != $currentIP) do={
+:if ($resolvedIP != $currentIP) do={
    /radius set $radiusID address=$resolvedIP;
    /log info "radius ip updated";
 }
@@ -113,9 +110,9 @@ add address=3.4.5.6 comment=myRad
 :local queuesInFile 0;
 :local fileContent "";
 #确定所需文件数量
-:local numQueues [/queue simple print count-only] ;
+:local numQueues [/queue simple print count-only] ;
 :local fileCount ($numQueues / $entriesPerFile);
-:if ( ($fileCount * $entriesPerFile) != $numQueues) do={
+:if ( ($fileCount * $entriesPerFile) != $numQueues) do={
    :set fileCount ($fileCount + 1);
 }
 
@@ -133,7 +130,7 @@ add address=3.4.5.6 comment=myRad
    :while ($queuesInFile < $entriesPerFile) do={
      :if ($currentQueue < $numQueues) do={
          :set currentQueue ($currentQueue +1);
-         :put $currentQueue ;
+         :put $currentQueue ;
          /queue simple
          :local internalID [find name~"\\.$currentQueue\$"];
          :put "internalID=$internalID";
@@ -182,11 +179,11 @@ $printA
 :foreach i in=[/interface find] do={
     /interface monitor-traffic $i once do={
         :if ($"received-bits-per-second" > 0 ) do={
-            :local tmpIP [/ip address get [/ip address find interface=$i] address] ;
-#            :log warning $tmpIP ;
+            :local tmpIP [/ip address get [/ip address find interface=$i] address] ;
+#            :log warning $tmpIP ;
             :for j from=( [:len $tmpIP] - 1) to=0 do={
                 :if ( [:pick $tmpIP $j] = "/") do={
-                    /queue simple add name=$i max-limit=256000/256000 dst-address=[:pick $tmpIP 0 $j] ;
+                    /queue simple add name=$i max-limit=256000/256000 dst-address=[:pick $tmpIP 0 $j] ;
                 }
             }
         }
@@ -220,12 +217,12 @@ add chain=forward dst-address-list=restricted action=drop
 ```ros
 :foreach i in=[/ip dns cache find] do={
     :local bNew "true";
-    :local cacheName [/ip dns cache all get $i name] ;
+    :local cacheName [/ip dns cache all get $i name] ;
 #    :put $cacheName;
 
     :if (([:find $cacheName "rapidshare"] >= 0) || ([:find $cacheName "youtube"] >= 0)) do={
 
-        :local tmpAddress [/ip dns cache get $i address] ;
+        :local tmpAddress [/ip dns cache get $i address] ;
 #	:put $tmpAddress;
 
 # 如果地址列表为空则不检查
@@ -286,20 +283,20 @@ aija,678,1.1.1.1,2.2.2.3,ppp_profile,myService
 ```
 
 ```ros
-:global content [/file get [/file find name=test.txt] contents] ;
-:global contentLen [ :len $content ] ;
+:global content [/file get [/file find name=test.txt] contents] ;
+:global contentLen [ :len $content ] ;
 
 :global lineEnd 0;
 :global line "";
 :global lastEnd 0;
 
 :do {
-       :set lineEnd [:find $content "\r\n" $lastEnd ] ;
-       :set line [:pick $content $lastEnd $lineEnd] ;
-       :set lastEnd ( $lineEnd + 2 ) ;
+       :set lineEnd [:find $content "\r\n" $lastEnd ] ;
+       :set line [:pick $content $lastEnd $lineEnd] ;
+       :set lastEnd ( $lineEnd + 2 ) ;
 
-       :local tmpArray [:toarray $line] ;
-	:if ( [:pick $tmpArray 0] != "" ) do={
+       :local tmpArray [:toarray $line] ;
+	:if ( [:pick $tmpArray 0] != "" ) do={
 	:put $tmpArray;
          /ppp secret add name=[:pick $tmpArray 0] password=[:pick $tmpArray 1] \
              local-address=[:pick $tmpArray 2] remote-address=[:pick $tmpArray 3] \
@@ -333,19 +330,19 @@ add action=pppoe topics=pppoe,info,!ppp,!debug
 ```ros
 :global lastTime;
 
-:global currentBuf [ :toarray [ /log find buffer=pppoe  ] ] ;
-:global currentLineCount [ :len $currentBuf ] ;
+:global currentBuf [ :toarray [ /log find buffer=pppoe  ] ] ;
+:global currentLineCount [ :len $currentBuf ] ;
 :global currentTime [ :totime [/log get [ :pick $currentBuf ($currentLineCount -1) ] time   ] ];
 
 :global message "";
 
 :if ( $lastTime = "" ) do={
-	:set lastTime $currentTime ;
+	:set lastTime $currentTime ;
 	:set message [/log get [ :pick $currentBuf ($currentLineCount-1) ] message];
 
 } else={
 	:if ( $lastTime < $currentTime ) do={
-		:set lastTime $currentTime ;
+		:set lastTime $currentTime ;
 		:set message [/log get [ :pick $currentBuf ($currentLineCount-1) ] message];
 	}
 }

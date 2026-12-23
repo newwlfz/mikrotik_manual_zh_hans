@@ -6,10 +6,7 @@ description: "Watchdog 在系统停止响应或某个 IP 地址停止响应 Ping
 tags:
   - 'watchdog'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/watchdog
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 Watchdog 在以下两种情况下会自动重启路由器，每种情况在 `/system/watchdog` 中都有独立设置：

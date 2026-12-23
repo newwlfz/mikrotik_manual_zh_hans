@@ -7,10 +7,7 @@ tags:
   - 'discovery-phase'
   - 'mtu'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 点到点协议以太网封装（PPPoE，[RFC 2516](https://tools.ietf.org/html/rfc2516)）用于在以太网网络上承载 PPP 链路。互联网服务提供商使用它为每个用户提供带用户名和密码的连接，以代替静态地址或 DHCP。RouterOS 同时支持两端：

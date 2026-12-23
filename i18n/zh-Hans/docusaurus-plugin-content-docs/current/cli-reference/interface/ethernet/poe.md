@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet/poe"
 title: "poe"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/poe
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 **系统能力：** (poe or poe-in)
 **类型：** Directory
 
-每个 PoE 端口的 PoE 设置。每个端口独立控制。更改后的设置会导出到 `/interface ethernet poe` 部分。详情请参阅 [PoE](/docs/hardware/poe-out)。
+每个 PoE 端口的 PoE 设置。每个端口独立控制。更改后的设置会导出到 `/interface ethernet poe` 部分。详情请参阅 [PoE](../../../hardware/poe-out.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">接口的名称。</ArgTableRow>

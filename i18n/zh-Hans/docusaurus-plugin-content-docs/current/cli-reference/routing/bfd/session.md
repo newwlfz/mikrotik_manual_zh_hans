@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/routing/bfd/session"
 sidebar_position: 3
 title: "session"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bfd/session
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## routing/bfd/session 
-**类型：** Directory
+## routing/bfd/session
+**类型：** 目录
 
-由 BGP（`use-bfd`）、OSPF（`use-bfd`）、RIP（`use-bfd`）和静态路由（`check-gateway=bfd`）启动的 BFD 会话。每个用户都运行自己的会话，即使面向同一邻居也是如此。该列表为只读。请参阅 [BFD](/docs/user-guides/routing-and-networking-protocols/unicast)。
+由 BGP（`use-bfd`）、OSPF（`use-bfd`）、RIP（`use-bfd`）和静态路由（`check-gateway=bfd`）启动的 BFD 会话。每个用户都运行自己的会话，即使面向同一邻居也是如此。该列表为只读。请参阅 [BFD](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="U" typ="up">会话已建立。</ArgTableRow>

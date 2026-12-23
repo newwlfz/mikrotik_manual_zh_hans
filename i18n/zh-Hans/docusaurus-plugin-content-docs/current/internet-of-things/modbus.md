@@ -3,10 +3,11 @@ sidebar_key: "internet-of-things/modbus"
 sidebar_position: 4
 title: "Modbus"
 source: https://manual.mikrotik.com/docs/internet-of-things/modbus
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 ---
 
 ## 简介
@@ -75,28 +76,15 @@ Columns: DEVICE, NAME, CHANNELS, USED-BY, BAUD-RATE
 
 此外，若要允许 Modbus 客户端通过 TCP(502)/IP 协议与 Modbus 服务器通信，需确保设备的 IP+502 TCP 端口可访问。从 LAN 访问时应默认允许，因为没有防火墙规则限制此类访问。从外部访问时（如果“slave”设备从 WAN 侧连接），默认不允许。如何配置防火墙可参阅手册。不建议向所有人开放公网/WAN 访问；如果需要此类访问，应借助防火墙规则中的 **src-address** 参数指定允许访问的公网客户端的 source-ip 地址。否则，会将 Modbus 端口开放给所有人探测。
 
-| 属性 | 说明 |
-| --- | --- |
-| **disabled** (yes \| no；默认：yes) | 启用或禁用 Modbus 功能。 |
-| **hardware-port** (*list of string*；默认：modbus) | 为服务分配端口。使用默认的“modbus”端口。 |
-| **tcp-port** (*integer:0..4294967295*；默认：502)  | 指定设备用于 Modbus TCP 通信的 TCP 端口。 |
-| **timeout**(*integer:0..1000*；默认：1000) | 指定超时值，单位为毫秒。即发送 Modbus 请求并接收回复所允许的最长时间。如果请求与回复之间的间隔超过配置值，则返回“failure”。 |
-| **disable-security-rules** (yes \| no；默认：yes) | 启用或禁用 security-rule 功能。 |
-| **interframe-gap** (*integer;* 默认：0) | Modbus 为“半双工”，同一时间只打开 Tx 或 Rx 窗口。按标准，在 Tx 之后必须跟一个 3.5 个字符的静默间隔（该间隔随波特率不同而变化）。然而，并非所有 Modbus 从站设备都遵守此规则，它们可能更早或更晚开始回发 Tx。这可能导致信息位丢失和通信失败。当“从站”设备不遵守标准规则时，可使用该参数。`interframe-gap=0` 表示 `~4 ms` 的 3.5 字符间隔。 |
-| **rx-switch-offset** (integer;) | 定义 Modbus 窗口（引脚方向）从 Tx 切换到 Rx 的速度。 |
+该服务默认禁用，使用端口 `modbus`，并监听 TCP 端口 502。`timeout`（10 至 10000 ms，默认 1000）是请求与其应答之间的最长时间；应答更慢即视为失败。`interframe-gap` 和 `rx-switch-offset` 用于调整时序，以适应不遵守标准中 3.5 字符静默间隔的从站设备。[`/iot/modbus`](./modbus.md) 参考文档介绍了所有属性。
 
 通过 Modbus RTU 发送功能码命令
 
-仅在 v**7.10.** 及更高版本中可用。此功能面向“**Modbus RTU**”场景。它允许直接从 RouterOS 发送功能码命令（支持所有功能码）。对于“Modbus TCP”场景，必须使用第三方软件发送功能码命令。
+本文适用于“**Modbus RTU**”场景。此功能允许直接从 RouterOS 发送功能码命令（支持所有功能码）。对于“Modbus TCP”场景，必须使用第三方软件发送功能码命令。
 
 **子菜单：** `/iot modbus transceive`
 
-| 属性 | 说明 |
-| --- | --- |
-| **address** （*integer:0..255*；默认值：） | 指定设备地址或单元 ID。 |
-| **function** （*integer:0..255*；默认值：） | 指定功能码。例如：<ul><li> function=3 → 读取保持寄存器功能码；</li><li> function=6 → 写入单个保持寄存器功能码。 </li></ul> |
-| **data** （*string，最大长度 504*；默认值：） | 输入数据字符串，通常用于指定寄存器地址和要发送的数据。例如：<br/><ul><li> data=20000001 数据字符串长度为 4 个字节。“0x2000”是发送到寄存器的命令（2 个字节长），“0x0001”（2 个字节长）是设备地址。请参阅 Modbus 设备的规格说明，了解需要发送的确切数据字符串。 </li></ul> |
-| **values** （*integer:0..4294967295*；默认值：） | 发送数据的另一种方式（请参阅上文的 <strong>data</strong> 参数）。在这种情况下，指定的每个值代表数据载荷/字符串的 1 个字节。例如：<ul><li> values=32,0,0,1 </li></ul> 等同于 data=20000001 的输出。<br/>32（十进制）=0x20（十六进制），0（十进制）=0x00（十六进制），0（十进制）=0x00（十六进制），1（十进制）=0x01（十六进制）→ 0x20000001。 |
+在 `address` 中给出设备地址或单元 ID，在 `function` 中给出功能码（例如 `3` 表示读取保持寄存器，`6` 表示写入单个保持寄存器），并以 `data` 中的十六进制字符串或 `values` 中的十进制字节值提供负载：`values=32,0,0,1` 等同于 `data=20000001`。在 `data=20000001` 中，`0x2000` 是发往寄存器的命令，`0x0001` 是设备地址；具体的数据字符串请参阅 Modbus 设备的规格说明。[`/iot/modbus/transceive`](../cli-reference/iot/modbus/transceive.md) 参考文档介绍了这些参数。当没有设备应答时，命令以 `failure: Timeout` 结束。
 
 使用“transceive”功能发送功能码 3 命令的示例：
 
@@ -127,8 +115,6 @@ Columns: DEVICE, NAME, CHANNELS, USED-BY, BAUD-RATE
 
 ## Modbus 安全
 
-自 v**7.12** 起可用。
-
 **Sub-menu:** `/iot modbus security-rules`
 
 Modbus 安全功能允许设置特定规则，以限制或允许对 Modbus 连接设备的访问。**该功能仅适用于 Modbus TCP 通信**（规则对 Modbus RTU 通信无效）。通过该功能，可以让特定的 IP 范围/网络访问特定的功能码命令。
@@ -147,7 +133,4 @@ Modbus 安全功能允许设置特定规则，以限制或允许对 Modbus 连�
 
 上述规则将允许任意可能的 IP 地址向与 Modbus 相连的设备发送功能码为 3 和 6 的命令。其他所有内容均受限。
 
-| 属性 | 说明 |
-| --- | --- |
-| **ip-range**（*Address/Netmask*；默认值：） | 指定允许发送功能码命令的 IP 地址范围（或网络）。 |
-| **allowed-function-codes**（*integer:0..4294967295*；默认值：） | 指定仅可从已配置的 ip-range 访问的功能码。 |
+`ip-range` 保存规则的地址或网络，`allowed-function-codes` 保存它们可以发送的功能码。请参阅 [`/iot/modbus/security-rules`](../cli-reference/iot/modbus/security-rules.md) 参考文档。

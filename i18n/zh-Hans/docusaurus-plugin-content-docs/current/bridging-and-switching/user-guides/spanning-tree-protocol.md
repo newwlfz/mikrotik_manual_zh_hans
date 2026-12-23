@@ -8,8 +8,8 @@ tags:
   - 'stp'
   - 'rstp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:51:03.328Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -155,7 +155,7 @@ STP 主要通过端口状态来描述端口。生成树算法根据根桥、根�
 - **备份端口**：远离根网桥且不转发流量的端口。它是同一网段上指定端口的备份。
 - **禁用端口**：已禁用或未激活的端口。
 
-相邻网桥通过 BPDU 相互发现：指定端口向根端口发送 BPDU。当端口连续三个 Hello 时间未收到 BPDU（Hello 时间为 2 秒时即 6 秒），网桥会认为链路已断开，拓扑随之重新收敛。在某些部署中，可以通过降低 `forward-delay` 来缩短 STP 收敛时间，该参数决定端口在侦听和学习状态中停留的时长。
+相邻网桥通过 BPDU 相互发现：指定端口向根端口发送 BPDU。根网桥在其 BPDU 中通告生成树定时器，其他网桥使用从根网桥学习到的 Hello 时间、最大消息年龄和转发延迟，而不是自身配置的值。在应作为根网桥的网桥上配置 `hello-time`（1 至 10 秒，默认 2 秒）、`max-message-age` 和 `forward-delay`。当端口连续三个 Hello 时间（Hello 时间为 2 秒时即 6 秒）未收到 BPDU 时，网桥认为链路已断开，拓扑重新收敛。在某些部署中，可通过降低 `forward-delay` 来缩短 STP 收敛时间；该参数决定端口在侦听和学习状态中停留的时长。
 
 边缘端口是不接收 BPDU 的端口。它会跳过侦听和学习状态，直接进入转发状态，其他厂商将其称为 PortFast。默认的 `edge=auto` 会自动检测边缘端口：不接收 BPDU 的端口会成为边缘端口。仅在端口后面永远不会有其他网桥时，才手动设置 `edge=yes`，这类端口通常是接入端口。
 
@@ -167,10 +167,10 @@ STP 主要通过端口状态来描述端口。生成树算法根据根桥、根�
 
 - 网桥优先级：32768（`0x8000`）。
 - 端口优先级：`0x80`。
-- 端口路径开销：根据接口速率确定（见下表）。
-- BPDU 报文年龄增量：1。
-- Hello 时间：2 秒。
-- 最大报文年龄（`max-message-age`）：20 秒。
+- 端口路径开销：基于接口速率（见下表）。
+- BPDU 消息年龄增量：1。
+- Hello 时间（`hello-time`）：2 秒，可配置为 1 至 10 秒。
+- 最大消息年龄（`max-message-age`）：20 秒。
 - 转发延迟（`forward-delay`）：15 秒。
 
 网桥设置 `port-cost-mode`（默认 `long`，或 `short`）会根据接口速率，为网桥端口选择自动的 `path-cost` 和 `internal-path-cost` 值。它不会更改已手动设置 `path-cost` 或 `internal-path-cost` 的端口。部分数据速率对应的路径开销如下（中间速率按比例计算）：

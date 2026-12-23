@@ -8,10 +8,7 @@ tags:
   - 'storage'
   - 'sshfs'
 source: https://manual.mikrotik.com/docs/storage/sshfs
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 SSHFS（SSH 文件系统）通过 SSH 将远程文件夹挂载为路由器上的本地磁盘。使用 `/disk/add type=sshfs` 进行配置，随后远程目录会像其他已挂载的存储一样显示在 `/file` 下，因此可以在本地浏览和复制文件。SSHFS 属于基础系统的一部分，无需安装 [存储](../storage.md) 包。远程端可以是任何支持 SFTP 的 SSH 服务器，包括另一台 RouterOS 设备。

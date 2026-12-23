@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/system/scheduler"
 sidebar_position: 27
 title: "scheduler"
 source: https://manual.mikrotik.com/docs/cli-reference/system/scheduler
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## system/scheduler 
-**类型：** Directory
+## system/scheduler
+**类型：** 目录
 
-Scheduler 条目在设定的日期和时间、按设定的间隔重复、系统启动时或选定的工作日运行 RouterOS 命令或 `/system/script` 条目。示例及下次运行时间的计算方法，请参阅 [Scheduler](/docs/cli-reference/system/scheduler) 指南。`reset` 命令会清除 `on-event`，并将 `interval` 设置为 `0s`；该命令不会重置 `run-count`。
+Scheduler 条目在设定的日期和时间、按设定的间隔重复、系统启动时或选定的工作日运行 RouterOS 命令或 `/system/script` 条目。示例及下次运行时间的计算方法，请参阅 [Scheduler](./scheduler.md) 指南。`reset` 命令会清除 `on-event`，并将 `interval` 设置为 `0s`；该命令不会重置 `run-count`。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">已禁用的条目；启用前不会运行。</ArgTableRow>
@@ -46,7 +42,7 @@ Scheduler 条目在设定的日期和时间、按设定的间隔重复、系统�
 <ArgTableRow arg="on-event" typ="alt { script: string
  }">要运行的 RouterOS 命令，或 `/system/script` 条目的名称。按名称调用的脚本会使用该条目的 `policy` 运行；如果脚本自身的策略具有该条目策略所缺少的权限，则会以 `not enough permissions` 拒绝执行。默认：空。</ArgTableRow>
 <ArgTableRow arg="policy" typ="multi { array-id, policy: enum
- }">这些命令运行时使用的策略。如果缺少某个策略，命令会在日志中失败并显示 `not enough permissions (9)`。详情请参阅 [脚本权限](/docs/developer-guides/scripting#script-permissions)。默认值：添加该条目的用户的策略，限于 `ftp`、`reboot`、`read`、`write`、`policy`、`test`、`password`、`sniff`、`sensitive` 和 `romon`。</ArgTableRow>
+ }">这些命令运行时使用的策略。如果缺少某个策略，命令会在日志中失败并显示 `not enough permissions (9)`。详情请参阅 [脚本权限](../../developer-guides/scripting.md#script-permissions)。默认值：添加该条目的用户的策略，限于 `ftp`、`reboot`、`read`、`write`、`policy`、`test`、`password`、`sniff`、`sensitive` 和 `romon`。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

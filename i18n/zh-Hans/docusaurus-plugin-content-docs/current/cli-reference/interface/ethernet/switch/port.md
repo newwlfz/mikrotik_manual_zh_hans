@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet/switch/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -363,7 +359,7 @@ translation_source: "tm"
 **系统能力：** rbswitch
 **类型：** Directory
 
-交换机芯片的端口。端口具有哪些属性取决于交换机芯片型号，请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features) 和 [Marvell Prestera 交换机芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)。
+交换机芯片的端口。端口具有哪些属性取决于交换机芯片型号，请参阅 [交换机芯片功能](../../../../bridging-and-switching/switch-chip-features.md) 和 [Marvell Prestera 交换机芯片功能](../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="R" typ="running">Running：端口已建立链路。</ArgTableRow>
@@ -394,7 +390,7 @@ translation_source: "tm"
 <ArgTableRow arg="limit-unknown-unicasts" typ="bool" syscap="crs_prestera">`storm-rate` 是否限制端口上的未知单播流量：即目的 MAC 地址在交换机中无主机表项的帧。默认值：`no`。</ArgTableRow>
 <ArgTableRow arg="limit-unknown-multicasts" typ="bool" syscap="crs_prestera">`storm-rate` 是否限制端口上的未知组播流量：即组在 `/interface/bridge/mdb` 中无表项的组播帧。98DX224S、98DX226S、98DX2528 和 98DX3236 交换芯片无法区分未知组播与其他组播流量，会限制所有组播流量。默认值：`no`。</ArgTableRow>
 <ArgTableRow arg="limit-broadcasts" typ="bool" syscap="crs_prestera">`storm-rate` 是否限制端口上的广播流量。默认值：`yes`。</ArgTableRow>
-<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">此端口的第 3 层硬件卸载。设为 `no` 时，仅禁用与该端口之间的硬件路由；该端口仍可参与 FastTrack 连接卸载。需同时在入口端口和出口端口上设置：若仅入口端口设为 `no`，硬件仍可路由这些数据包。详情请参阅 [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading)。</ArgTableRow>
+<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">此端口的第 3 层硬件卸载。设为 `no` 时，仅禁用与该端口之间的硬件路由；该端口仍可参与 FastTrack 连接卸载。需同时在入口端口和出口端口上设置：若仅入口端口设为 `no`，硬件仍可路由这些数据包。详情请参阅 [L3 硬件卸载](../../../../bridging-and-switching/l3-hardware-offloading.md)。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

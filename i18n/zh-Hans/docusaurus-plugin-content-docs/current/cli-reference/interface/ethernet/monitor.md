@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/interface/ethernet/monitor"
 sidebar_position: 3
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/monitor
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/ethernet/monitor 
-**类型：** Command
+**类型：** 命令
 
-显示以太网接口的链路状态，对于 SFP 和 QSFP 接口，还会显示模块信息和诊断信息。详情请参阅 [Monitor](/docs/wired-connections#monitor)。
+显示以太网接口的链路状态，对于 SFP 和 QSFP 接口，还会显示模块信息和诊断信息。详情请参阅 [Monitor](../../../wired-connections.md#monitor)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">接口的名称。</ArgTableRow>

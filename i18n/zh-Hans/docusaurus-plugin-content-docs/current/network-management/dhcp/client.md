@@ -6,10 +6,7 @@ description: "RouterOS DHCP Client 从 DHCP Server 获取接口的 IPv4 地址�
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/client
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 **子菜单：** `/ip/dhcp-client`

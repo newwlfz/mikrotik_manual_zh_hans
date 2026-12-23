@@ -2,7 +2,10 @@
 title: "RB2011UiAS-2HnD-IN"
 slug: /rb2011uias-2hnd-in
 source: https://manual.mikrotik.com/hardware/rb2011uias-2hnd-in
-captured_at: '2026-12-21T10:04:38.427Z'
+captured_at: '2026-12-23T17:12:37.001Z'
+translated_at: "2026-12-23T17:37:19.641Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 ---
 
 本指南可下载为 <a href="/assets/files/rb2011uias-2hnd-in-c4f77c987d5f8a0e867e83cba999575b.pdf" target="_blank" rel="noopener">PDF 文件</a>。

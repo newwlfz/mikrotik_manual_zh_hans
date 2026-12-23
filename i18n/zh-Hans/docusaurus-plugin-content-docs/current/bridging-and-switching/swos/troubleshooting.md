@@ -6,10 +6,11 @@ tags:
   - 'swos'
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos/troubleshooting
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 sidebar_label: "无法升级 SwOS"
 ---
 
@@ -17,14 +18,14 @@ sidebar_label: "无法升级 SwOS"
 
 ## 概述 {#overview}
 
-支持 SwOS 的 MikroTik 交换机在闪存中存储两个独立的固件镜像：**主**（活动）镜像和**备份**镜像。正常运行时，设备从主镜像启动。发起固件升级时（通过 Web 界面自动进行，或通过上传文件手动进行），设备会将新镜像写入主槽位并重启进入该镜像。
+支持 SwOS 的 MikroTik 交换机在闪存中存储两个独立的固件镜像：一个**主**（活动）镜像和一个**备份**镜像。启动菜单将备份镜像称为 *primary SwOS*，其版本号以字母 `p` 结尾。正常情况下，设备从主镜像启动。启动固件升级时（无论是通过 Web 界面自动升级，还是通过文件上传手动升级），设备都会将新镜像写入主槽位并重启进入该镜像。
 
 升级失败通常由以下原因之一导致：
 
-- 选择了错误的固件文件（型号或固件分支不正确）
-- 写入操作被中断，导致主镜像损坏
-- 网络连接问题，导致自动下载无法访问 MikroTik 服务器
-- 在 dual-boot 设备上：device-mode 策略限制操作系统切换（RouterOS 7.17+）
+- 选择了错误的固件文件（型号或固件分支错误）
+- 写入操作中断，导致主镜像损坏
+- 网络连接问题导致自动下载无法访问 MikroTik 服务器（Web 浏览器下载固件文件并将其传递给交换机，因此运行浏览器的计算机需要能够访问互联网）
+- 在双启动设备上：device-mode 策略限制操作系统切换
 
 仅支持 SwOS 的设备和 dual-boot 设备需要不同的恢复步骤，下文分别说明。
 
@@ -48,7 +49,7 @@ sidebar_label: "无法升级 SwOS"
 
 **第 1 步 — 尝试手动上传固件**
 
-在 SwOS Web 界面中进入 **Upgrade** 选项卡，为你的设备型号选择正确的 `.swos` 固件文件，然后单击 **Upgrade**。写入过程中请勿断电。上传完成后，设备将自动重启。重新加载 Web 界面，并核对 **System** 选项卡中显示的固件版本。
+在 SwOS Web 界面中转到 **Upgrade** 选项卡，在 **Manual Upgrade** 下选择适用于你的设备型号的正确 `.bin` 固件文件，然后选择 **Upgrade**。写入过程中请勿断电。上传完成后，设备将自动重启。重新加载 Web 界面，并在 **Upgrade** 选项卡中核对 **Current Installed Version** 显示的固件版本。
 
 **第 2 步 — 通过硬件复位启动到备份固件**
 
@@ -64,6 +65,14 @@ sidebar_label: "无法升级 SwOS"
 **第 3 步 — 重试手动上传固件**
 
 设备在备用固件上可访问后，从步骤 1 开始重复手动升级过程。备用固件环境提供一个干净的状态，在此基础上升级更有可能成功。
+
+---
+
+### 备份镜像正在运行 {#backup-image-is-running}
+
+当设备运行备份镜像时，Web 界面会显示消息“正在运行 SwOS 的备份版本，请更新 SwOS 以获得完整功能。”，并且版本号在 **Upgrade** 选项卡中显示为以字母 `p` 结尾。请从 **Upgrade** 选项卡安装主镜像。
+
+如果备份镜像的版本与最新发行版相同，自动检查会报告“SwOS 已是最新版本”，并且 **Download & Upgrade** 按钮会保持禁用。此时，请下载该型号所属固件系列的 `.bin` 文件，然后通过 **Manual Upgrade** 安装。对于 CRS 型号，文件名中同样包含 `css`：CRS326-24G-2S+ 对应的文件名为 `swos-css326-<version>.bin`。
 
 ---
 
@@ -117,15 +126,15 @@ p - boot primary SwOS
 
 此命令需要访问互联网，以便从 MikroTik 的更新服务器解析并下载正确的固件包。执行前请确认网络连通性。
 
-**第 5 步 — Device-mode 限制（RouterOS 7.17 及更高版本）**
+**步骤 5：Device-mode 限制**
 
-从 RouterOS **v7.17** 开始，`device-mode` 策略会限制双启动硬件上 SwOS 与 RouterOS 之间的操作系统切换。如果升级命令失败或操作系统切换被阻止，请使用以下命令显式允许该切换：
+`device-mode` 策略限制双启动硬件上 SwOS 与 RouterOS 之间的操作系统切换。如果升级命令失败或系统切换被阻止，请使用以下命令显式允许该切换：
 
 ```ros
 /system/device-mode/update routerboard=yes
 ```
 
-在重新尝试 SwOS 升级或切换回 SwOS 之前，必须在 RouterOS 中执行此命令。
+在重新尝试 SwOS 升级或切回 SwOS 之前，必须在 RouterOS 中执行该命令。请通过对设备的物理操作（按键或断电重启）确认该更改，具体请参阅[设备模式](../../system-information-and-utilities/device-mode.md)。
 
 **步骤 6 — 返回 SwOS**
 

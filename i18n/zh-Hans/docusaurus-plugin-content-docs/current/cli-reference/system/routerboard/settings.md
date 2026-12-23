@@ -3,18 +3,14 @@ sidebar_key: "cli-reference/system/routerboard/settings"
 sidebar_position: 3
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/system/routerboard/settings
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:59:26.821Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## system/routerboard/settings 
-**Conditions:** !i386
-**类型：** Settings Directory
+**条件：** !i386
+**类型：** 设置目录
 
 该子菜单用于配置 RouterBOOT 固件设置。这些设置控制设备在硬件层面的启动和运行方式。
 

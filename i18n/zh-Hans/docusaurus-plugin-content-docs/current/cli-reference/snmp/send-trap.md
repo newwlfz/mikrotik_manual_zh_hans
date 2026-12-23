@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/snmp/send-trap"
 sidebar_position: 2
 title: "send-trap"
 source: https://manual.mikrotik.com/docs/cli-reference/snmp/send-trap
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## snmp/send-trap 
-**类型：** Command
+**类型：** 命令
 
-`send-trap` 命令会立即向配置的 Trap 目标发送一个 SNMP Trap，适用于测试 Trap 能否到达采集器。该 Trap 使用 SNMP 服务的 `trap-target`、`trap-community` 和 `trap-version` 设置（当 `trap-version=1` 时为经典的 v1 企业级 Trap；否则会在 MikroTik Trap OID `1.3.6.1.4.1.14988.1.1.9.0.1` 下携带 OID 和值）。有关 Trap 配置，请参阅 [SNMP 指南](/docs/diagnostics-monitoring-and-troubleshooting)。
+`send-trap` 命令会立即向配置的 Trap 目标发送一个 SNMP Trap，适用于测试 Trap 能否到达采集器。该 Trap 使用 SNMP 服务的 `trap-target`、`trap-community` 和 `trap-version` 设置（当 `trap-version=1` 时为经典的 v1 企业级 Trap；否则会在 MikroTik Trap OID `1.3.6.1.4.1.14988.1.1.9.0.1` 下携带 OID 和值）。有关 Trap 配置，请参阅 [SNMP 指南](../../diagnostics-monitoring-and-troubleshooting.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="oid" typ="string">trap 上报对象的 OID。</ArgTableRow>

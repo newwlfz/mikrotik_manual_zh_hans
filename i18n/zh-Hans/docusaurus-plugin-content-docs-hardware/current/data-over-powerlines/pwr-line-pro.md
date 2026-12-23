@@ -2,10 +2,7 @@
 title: "PWR-LINE PRO"
 slug: /pwr-line-pro
 source: https://manual.mikrotik.com/hardware/pwr-line-pro
-captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:37.001Z'
 ---
 
 本指南可下载为 <a href="/assets/files/pwr-line-pro-b39d52dd4aa1401f19356f246ce9479e.pdf" target="_blank" rel="noopener">PDF 文件</a>。

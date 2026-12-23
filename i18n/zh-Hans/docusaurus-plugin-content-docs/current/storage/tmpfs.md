@@ -7,10 +7,7 @@ tags:
   - 'storage'
   - 'tmpfs'
 source: https://manual.mikrotik.com/docs/storage/tmpfs
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 Tmpfs 是 RAM 中的文件夹。RouterOS 将其显示为磁盘，例如 `tmp1`，文件可以像放入其他磁盘一样放入其中。将其用于只需短时间保留且不应磨损或占满闪存的文件：数据包捕获文件、脚本下载并导入的文件以及其他临时文件。Tmpfs 是 RouterOS 基础软件包的一部分，可在所有具有 `/disk` 菜单的设备上使用，而 SMIPS 设备没有该菜单。

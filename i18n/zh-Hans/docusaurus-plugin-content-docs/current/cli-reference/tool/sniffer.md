@@ -2,25 +2,21 @@
 sidebar_key: "cli-reference/tool/sniffer"
 title: "sniffer"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sniffer
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## tool/sniffer 
-**类型：** Settings Directory
+**类型：** 设置目录
 
-数据包嗅探器设置：捕获的数据包（`filter-*` 设置）、保存位置（内存和文件），以及是否流式传输到 TZSP 接收器。[`start`](/docs/cli-reference/tool/sniffer/start) 和 [`quick`](/docs/cli-reference/tool/sniffer/quick) 未指定过滤参数时，使用已保存的过滤条件。指定过滤参数时，仅使用本次运行指定的过滤条件；已保存的过滤条件不适用，且不会更改。详情请参阅 [数据包嗅探器](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer)。
+数据包嗅探器设置：捕获的数据包（`filter-*` 设置）、保存位置（内存和文件），以及是否流式传输到 TZSP 接收器。[`start`](./sniffer/start.md) 和 [`quick`](./sniffer/quick.md) 未指定过滤参数时，使用已保存的过滤条件。指定过滤参数时，仅使用本次运行指定的过滤条件；已保存的过滤条件不适用，且不会更改。详情请参阅 [数据包嗅探器](../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="only-headers" typ="bool">仅保存数据包头部，不保存载荷。数据包列表仍会显示原始数据包大小。默认：no。</ArgTableRow>
 <ArgTableRow arg="memory-limit" typ="num">用于捕获数据包的内存，单位为 KiB（10..4294967295）。超出部分按 `memory-scroll` 的设置处理。默认：100KiB。</ArgTableRow>
 <ArgTableRow arg="memory-scroll" typ="bool">达到 `memory-limit` 时的处理方式：`yes` 用新数据包替换最旧的数据包，因此内存中保留的是最新的数据包；`no` 保留最先捕获的数据包，不再保存后续数据包。默认：yes。</ArgTableRow>
-<ArgTableRow arg="file-name" typ="file">sniffer 运行期间将捕获的数据包写入的文件，格式为 pcapng。每次启动都会覆盖该文件。如果路径位于其他磁盘上（例如 `usb1/capture.pcap`），文件会写入该磁盘。留空（默认）时，数据包仅保存在内存中；之后可使用 [`save`](/docs/cli-reference/tool/sniffer/save) 将其写入文件。</ArgTableRow>
+<ArgTableRow arg="file-name" typ="file">sniffer 运行期间将捕获的数据包写入的文件，格式为 pcapng。每次启动都会覆盖该文件。如果路径位于其他磁盘上（例如 `usb1/capture.pcap`），文件会写入该磁盘。留空（默认）时，数据包仅保存在内存中；之后可使用 [`save`](./sniffer/save.md) 将其写入文件。</ArgTableRow>
 <ArgTableRow arg="file-limit" typ="num">`file-name` 的大小限制，单位为 KiB（10..4294967295）。当文件达到该限制时，嗅探器停止向该文件写入，但仍继续运行。默认值：1000KiB。</ArgTableRow>
 <ArgTableRow arg="streaming-enabled" typ="bool">将每个捕获的数据包以 TZSP（版本 1、以太网封装、完整帧）通过 UDP 发送到 `streaming-server`，例如发送到 Wireshark。默认值：否。</ArgTableRow>
 <ArgTableRow arg="streaming-server" typ="composite { ip: ipAddr
@@ -123,8 +119,8 @@ translation_source: "tm"
 - `or`（默认）：当数据包匹配过滤器的任意条目时，即匹配该过滤器。
 - `and`：仅当数据包匹配过滤器的所有条目时，才匹配该过滤器，例如同时匹配 `filter-ip-address=192.168.88.10/32,192.168.88.1/32` 的两个地址。
 </ArgTableRow>
-<ArgTableRow arg="quick-rows" typ="num">未指定 `rows` 参数时，[`quick`](/docs/cli-reference/tool/sniffer/quick) 显示的数据包数量。默认：20。</ArgTableRow>
-<ArgTableRow arg="quick-show-frame" typ="bool">未指定 `show-frame` 参数时，[`quick`](/docs/cli-reference/tool/sniffer/quick) 是否显示帧内容。默认：no。</ArgTableRow>
+<ArgTableRow arg="quick-rows" typ="num">未指定 `rows` 参数时，[`quick`](./sniffer/quick.md) 显示的数据包数量。默认：20。</ArgTableRow>
+<ArgTableRow arg="quick-show-frame" typ="bool">未指定 `show-frame` 参数时，[`quick`](./sniffer/quick.md) 是否显示帧内容。默认：no。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

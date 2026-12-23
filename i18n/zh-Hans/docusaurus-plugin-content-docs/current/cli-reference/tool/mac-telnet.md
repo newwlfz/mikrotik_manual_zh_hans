@@ -3,11 +3,11 @@ sidebar_key: "cli-reference/tool/mac-telnet"
 sidebar_position: 13
 title: "mac-telnet"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/mac-telnet
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 ---
 
 -----------
@@ -19,5 +19,5 @@ translation_source: "tm"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="host" typ="enum ()">要连接的设备的 MAC 地址。</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum" unset="1">用于发送连接尝试的接口。未指定时，客户端会从所有接口发送连接尝试。</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" unset="1">用于发送连接尝试的接口或接口列表。使用接口列表时，客户端仅从列表中的接口发送。未指定 `interface` 时，客户端从所有接口发送。`interface=none` 会阻止客户端流量，`interface=all` 则允许所有接口。</ArgTableRow>
 </ArgTable>

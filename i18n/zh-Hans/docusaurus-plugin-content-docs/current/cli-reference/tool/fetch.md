@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/tool/fetch"
 sidebar_position: 7
 title: "fetch"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/fetch
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## tool/fetch 
-**类型：** Command
+## tool/fetch
+**类型：** 命令
 
-从控制台或脚本中下载和上传文件，并发起 HTTP 请求。详情请参阅 [Fetch](/docs/cli-reference/tool/fetch) 指南。
+从控制台或脚本中下载和上传文件，并发起 HTTP 请求。详情请参阅 [Fetch](./fetch.md) 指南。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="url" typ="string">资源的完整 URL，例如 https://download.mikrotik.com/routeros/7.19/CHANGELOG 或 ftp://user:password@192.168.88.2/conf.rsc。URL 的 scheme 决定模式，ftp/sftp URL 可以携带凭据。可替代单独的 address 和 src-path 参数。无法在 URL 内指定 VRF：在 http://192.168.88.2@vrf1/ 中，@ 之后的部分会被当作主机名。VRF 请使用 address 参数指定。</ArgTableRow>

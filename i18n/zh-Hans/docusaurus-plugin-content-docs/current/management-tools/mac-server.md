@@ -8,10 +8,11 @@ tags:
   - 'mac-telnet'
   - 'mac-winbox'
 source: https://manual.mikrotik.com/docs/management-tools/mac-server
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 sidebar_label: "MAC 服务器"
 ---
 
@@ -53,11 +54,17 @@ Press F1 for help
 
 MAC Telnet 使用用户名和密码登录；SSH 密钥不适用。用户所属组需要 `telnet` 策略。登录后，请修正 IP 设置，例如在 [`/ip/address`](../cli-reference/ip/address.md) 中。当目标不响应或拒绝连接时，例如接收请求的接口不允许使用 MAC Telnet，客户端会输出 `Trying ...` 并返回本地提示符，而不显示错误消息。
 
-未指定 `interface` 时，客户端会从路由器的每个接口发出连接尝试。若只想从一个接口发出：
+未指定 `interface` 时，客户端会从路由器的每个接口发出连接尝试。如需从单个接口发出，或仅从接口列表中的接口发出：
 
 ```ros
 /tool/mac-telnet FE:F1:E6:82:D5:B6 interface=ether1
 ```
+
+```ros
+/tool/mac-telnet FE:F1:E6:82:D5:B6 interface=<list>
+```
+
+`interface=none` 会阻止客户端流量，而 `interface=all` 允许所有接口，与省略 `interface` 相同。
 
 所连接的路由器会列出已打开的 MAC Telnet 会话，并显示会话到达的接口和客户端的 MAC 地址：
 

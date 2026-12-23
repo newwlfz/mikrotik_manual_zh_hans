@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/port
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## port 
-**类型：** Directory
+## port
+**类型：** 目录
 
-路由器的串口和 USB 串口。RouterOS 会自动维护该列表；仅当没有服务使用某个端口时，才能更改该端口的设置。详情请参阅 [Ports](/docs/hardware/ports)。
+路由器的串口和 USB 串口。RouterOS 会自动维护该列表；仅当没有服务使用某个端口时，才能更改该端口的设置。详情请参阅 [端口](../hardware/ports.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="inactive">该端口之前连接的设备已不存在。</ArgTableRow>

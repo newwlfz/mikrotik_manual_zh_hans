@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/radius"
 title: "radius"
 source: https://manual.mikrotik.com/docs/cli-reference/radius
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## radius 
 **类型：** Directory
 
-路由器服务用于认证和计费的 RADIUS 服务器。条目按列表顺序使用。完整指南请参阅 [RADIUS](/docs/cli-reference/radius)。
+路由器服务用于认证和计费的 RADIUS 服务器。条目按列表顺序使用。完整指南请参阅 [RADIUS](./radius.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用，不会被使用。</ArgTableRow>
@@ -34,7 +30,7 @@ translation_source: "tm"
 <ArgTableRow arg="called-id" typ="string">该条目仅用于具有此 Called-Station-Id 的请求。对于 PPPoE，它是服务名称；对于 PPTP 和 L2TP，它是服务器的 IP 地址。空值匹配所有请求。默认值：空。</ArgTableRow>
 <ArgTableRow arg="domain" typ="string">该条目仅用于登录名中包含此域名的用户（`DOMAIN\name` 或 `name@domain`）。空值匹配所有用户。默认值：空。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46v)" mandatory="1">RADIUS 服务器的 IPv4 或 IPv6 地址。使用 IPv6 地址时，路由器会发送 NAS-IPv6-Address 而不是 NAS-IP-Address。若要通过 VRF 访问该服务器，请添加 VRF 名称：`address@vrf`。</ArgTableRow>
-<ArgTableRow arg="secret" typ="string">路由器与服务器之间的共享密钥。使用 `protocol=radsec` 时不使用此参数。该参数为[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)参数。</ArgTableRow>
+<ArgTableRow arg="secret" typ="string">路由器与服务器之间的共享密钥。使用 `protocol=radsec` 时不使用此参数。该参数为[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)参数。</ArgTableRow>
 <ArgTableRow arg="authentication-port" typ="num">服务器用于认证请求的 UDP 端口。使用 `protocol=radsec` 时不使用。取值范围：1..65535。默认值：1812。</ArgTableRow>
 <ArgTableRow arg="accounting-port" typ="num">服务器用于计费请求的 UDP 端口。使用 `protocol=radsec` 时不使用。取值范围：1..65535。默认值：1813。</ArgTableRow>
 <ArgTableRow arg="timeout" typ="time">收到应答前再次发送请求的等待时间。默认值：1100ms。</ArgTableRow>

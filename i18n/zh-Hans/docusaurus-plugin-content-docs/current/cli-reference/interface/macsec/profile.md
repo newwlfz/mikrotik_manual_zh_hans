@@ -3,20 +3,16 @@ sidebar_key: "cli-reference/interface/macsec/profile"
 sidebar_position: 2
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/macsec/profile
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## interface/macsec/profile 
-**Conditions:** !smips
-**类型：** Directory
+## interface/macsec/profile
+**条件：** !smips
+**类型：** 目录
 
-使用有序加密套件列表和密钥服务器选举优先级配置 MACsec 配置文件，然后将该配置文件分配给 MACsec 接口。有关密钥配置、加密算法选择和选举行为，请参阅 [MACsec](/docs/bridging-and-switching)。
+使用有序加密套件列表和密钥服务器选举优先级配置 MACsec 配置文件，然后将该配置文件分配给 MACsec 接口。有关密钥配置、加密算法选择和选举行为，请参阅 [MACsec](../../../bridging-and-switching.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">标记内置的默认 MACsec 配置文件。</ArgTableRow>

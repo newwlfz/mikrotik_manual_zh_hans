@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/ip/hotspot/ip-binding"
 sidebar_position: 4
 title: "ip-binding"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/ip-binding
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## ip/hotspot/ip-binding 
-**类型：** Directory
+## ip/hotspot/ip-binding
+**类型：** 目录
 
-`/ip/hotspot/ip-binding` 菜单用于设置 HotSpot 如何处理单个设备：允许其免登录通过、阻止其访问，或转换其地址。请参阅 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 指南。
+`/ip/hotspot/ip-binding` 菜单用于设置 HotSpot 如何处理单个设备：允许其免登录通过、阻止其访问，或转换其地址。请参阅 [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">该绑定已禁用。</ArgTableRow>

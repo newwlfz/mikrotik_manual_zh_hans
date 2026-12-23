@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/mpls/mangle"
 title: "mangle"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/mangle
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## mpls/mangle 
-**类型：** Directory
+## mpls/mangle
+**类型：** 目录
 
-按 EXP 位匹配 MPLS 数据包的规则，会为队列树添加数据包标记并修改 EXP 位。对于给定的 EXP 值和链，所有匹配规则都会同时生效，依据数据包到达时所带的 EXP 值，并且每个动作只能由一条规则设置。请参阅 [EXP 位与 MPLS 队列](/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing)。
+按 EXP 位匹配 MPLS 数据包的规则，会为队列树添加数据包标记并修改 EXP 位。对于给定的 EXP 值和链，所有匹配规则都会同时生效，依据数据包到达时所带的 EXP 值，并且每个动作只能由一条规则设置。请参阅 [EXP 位与 MPLS 队列](../../user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

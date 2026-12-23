@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/routing/gmp"
 sidebar_position: 6
 title: "gmp"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/gmp
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## routing/gmp 
-**类型：** Directory
+## routing/gmp
+**类型：** 目录
 
-多播接收者（组管理协议）。每个条目都会让其接口像主机一样加入多播组：IGMP 用于 IPv4 组，MLD 用于 IPv6 组。可用它来测试多播路由和 IGMP/MLD 侦听。详情请参阅 [组管理协议](/docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol) 页面。
+多播接收者（组管理协议）。每个条目都会让其接口像主机一样加入多播组：IGMP 用于 IPv4 组，MLD 用于 IPv6 组。可用它来测试多播路由和 IGMP/MLD 侦听。详情请参阅 [组管理协议](../../user-guides/routing-and-networking-protocols/multicast/group-management-protocol.md) 页面。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用。禁用条目会使其接口离开所属组。</ArgTableRow>

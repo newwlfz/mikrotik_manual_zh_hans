@@ -8,10 +8,11 @@ tags:
   - 'touchscreen'
   - 'configuration'
 source: https://manual.mikrotik.com/docs/hardware/lcd-touchscreen
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 sidebar_label: "LCD 触摸屏"
 ---
 
@@ -27,22 +28,23 @@ RouterBOARD 2011U 和 CCR 系列设备配备电阻式触摸屏，可快速查看
 
 | 属性 | 说明 |
 | :-- | :-- |
-| **backlight-timeout** (*时间间隔：5m..2h \| never*；默认值：**30m**) | 指定 LCD 触摸屏背光关闭前的无操作持续时间。设置为“never”可保持背光常亮。 |
-| **color-scheme** (*dark \| light*；默认值：取决于 RouterBoard 型号) | 设置 LCD 显示的颜色方案，可在深色或浅色背景之间选择。 |
-| **default-screen** (*informative-slideshow\|interface\|log\|main-menu\|stat-slideshow\|stats\|stats-all*；默认值：**main-menu**) | 定义路由器启动后 LCD 上显示的默认屏幕。 |
-| **enabled** (*yes \| no*；默认值：**yes**) | 启用或禁用 LCD 触摸屏。禁用后，触摸屏停止工作，统计信息收集会重置，LCD 程序关闭。 |
-| **read-only-mode** (*yes \| no*；默认值：**yes**) | 启用或禁用只读模式。启用后，LCD 界面中会隐藏允许更改配置的菜单。 |
-| **time-interval** (*min \| hour \| daily \| weekly*；默认值：**min**) | 设置 Stats 屏幕中显示的接口统计信息的时间间隔。 |
-| **touch-screen** (*enabled \| disabled*，默认值：**enabled**) | 启用或禁用触摸屏输入功能。 |
+| **backlight-timeout**（*time interval: 30s..2h \| never*；默认值：**30m**） | 指定 LCD 触摸屏背光在无操作多长时间后关闭。设为“never”可让背光始终保持点亮。 |
+| **color-scheme**（*dark \| light*；默认值：取决于 RouterBoard 型号） | 设置 LCD 显示的配色方案，可在深色或浅色背景之间选择。 |
+| **default-screen**（*informative-slideshow \| interfaces \| log \| main-menu \| stat-slideshow \| stats \| stats-all \| wireless-info*；默认值：**main-menu**） | 定义路由器启动后 LCD 上默认显示的屏幕。 |
+| **enabled**（*yes \| no*；默认值：**yes**） | 启用或禁用 LCD 触摸屏。禁用后，触摸屏停止工作，统计信息收集会重置，LCD 程序也会关闭。此时 `backlight`、`recalibrate`、`show` 和 `take-screenshot` 命令会失败并提示 `lcd is disabled`。 |
+| **flip-screen**（*yes \| no*；默认值：**no**） | 将画面旋转 180 度。触摸输入会随画面一同旋转。 |
+| **read-only-mode**（*yes \| no*；RB2011 设备上默认值：**no**） | 启用或禁用只读模式。启用后，允许更改配置的菜单会从 LCD 界面中隐藏：主菜单不显示 **Reboot** 和 **Reset Configuration**。 |
+| **time-interval**（*min \| hour \| daily \| weekly*；默认值：**min**） | 设置 Stats 屏幕中显示的接口统计信息的时间间隔。轻触 Stats 屏幕右上角也可更改此设置。 |
+| **touch-screen**（*enabled \| disabled*；默认值：**enabled**） | 启用或禁用触摸屏输入功能。设为 `disabled` 时，屏幕保持点亮并忽略触摸操作。 |
 
 ### 可用功能 {#available-functions}
 
 LCD 触摸屏支持以下功能：
 
-- **backlight** - 打开或关闭 LCD 背光。LCD 程序继续运行。
-- **recalibrate** - 启动 LCD 触摸屏校准流程。
-- **show** - 指定 LCD 上显示的屏幕。
-- **take-screenshot** - 为当前显示的 LCD 屏幕创建截图。
+- **backlight** - 打开或关闭 LCD 背光。LCD 程序继续运行，再次触摸即可重新点亮背光。
+- **recalibrate** - 启动 LCD 触摸屏校准过程。
+- **show** - 指定 LCD 上显示哪个屏幕。
+- **take-screenshot** - 截取当前显示的 LCD 屏幕画面。
 
 ### LCD 触摸屏校准 {#lcd-touchscreen-calibration}
 
@@ -52,12 +54,12 @@ LCD 触摸屏首次使用前需要校准。校准成功后，校准数据会存�
 
 ### 截取 LCD 屏幕截图 {#take-lcd-screenshot}
 
-take-screenshot 函数会将当前 LCD 屏幕截取为 BMP 图像，并使用指定的文件名将其保存到 File List。未指定文件名的截图不会被保存。如果指定名称的文件已存在，则会被覆盖。
+take-screenshot 功能会将当前 LCD 屏幕截取为 BMP 图像，并按指定的文件名保存到 File List 中。文件名是必填项，文件会严格按照该名称保存：如需扩展名，请自行添加 `.bmp`。如果已存在同名文件，则会被覆盖。
 
 Example:
 
 ```ros
-[admin@MikroTik] /lcd/take-screenshot file-name=screen-1
+[admin@MikroTik] > /lcd/take-screenshot file-name=screen-1.bmp
 Screenshot taken
 [admin@MikroTik] >
 ```
@@ -68,11 +70,7 @@ Screenshot taken
 
 Interfaces 子菜单用于配置各个接口的统计信息在 Stat Slideshow 中的显示方式。最多可向 LCD 添加 10 个额外的（非物理）接口，用于监控。
 
-| 属性 | 说明 |
-| :-- | :-- |
-| <strong>disabled</strong>（*yes | no*；默认：<strong>no</strong>） |
-| <strong>max-speed</strong>（*integer | auto*；默认：） |
-| <strong>timeout</strong>（<em>时间间隔：1s..1m</em>；默认：<strong>10s</strong>） | 指定幻灯片播放期间每个接口幻灯片的显示时长 |
+每个条目都有一个幻灯片播放时间（`timeout`，1 s 至 1 min）和一个 `max-speed`，后者用于计算 All Interface 图表和 Interface 屏幕中显示的带宽占用。物理接口的条目是内置的，无法删除。添加其他接口时，`max-speed` 为必填项。[`/lcd/interface`](../cli-reference/lcd/interface.md) 参考文档列出了属性与标志。
 
 - **display** - 在 Stats 屏幕中显示该接口。
 
@@ -82,9 +80,7 @@ Interfaces 子菜单用于配置各个接口的统计信息在 Stat Slideshow �
 
 页面是一种最多可包含 12 个接口条形图的屏幕。通过该子菜单可配置页面中显示哪些接口。“所有接口图表屏幕”最多可添加 5 个页面，每页最多 12 个接口。要将接口添加到页面，必须先在 `/lcd/interface` 子菜单下添加该接口。
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **interfaces**（接口名称；默认值：） | 屏幕上显示的接口。至少需要 1 个接口。 |
+[`/lcd/interface/pages`](../cli-reference/lcd/interface/pages.md) 参考文档介绍了页面属性。
 
 ## LCD 信息屏 {#lcd-informative-screens}
 
@@ -92,10 +88,7 @@ Interfaces 子菜单用于配置各个接口的统计信息在 Stat Slideshow �
 
 Screens 菜单用于配置信息幻灯片中每张幻灯片的显示时长。
 
-| 属性 | 说明 |
-| :-- | :-- |
-| <strong>disabled</strong>（*yes | no*；默认：<strong>no</strong>） |
-| <strong>timeout</strong>（<em>时间间隔：1s..1m</em>；默认：<strong>10s</strong>） | 每张信息幻灯片的显示时长 |
+每张幻灯片都有一个 `timeout`，范围为 1 s 到 1 min（默认 10 s），也可以将其禁用，禁用后该幻灯片不会出现在幻灯片放映中。至少有一张幻灯片保持启用：RouterOS 会拒绝禁用最后一张。请参阅 [`/lcd/screen`](../cli-reference/lcd/screen.md) 参考文档。
 
 ## LCD PIN 码 {#lcd-pin-code}
 
@@ -105,10 +98,7 @@ Screens 菜单用于配置信息幻灯片中每张幻灯片的显示时长。
 
 PIN 码用于保护 LCD 屏幕上的敏感菜单。当禁用只读模式并尝试添加 IP 地址、重置或重启路由器时，系统会要求输入 PIN。默认 PIN 为 **1234**。
 
-| 属性 | 描述 |
-| :-- | :-- |
-| <strong>pin-number</strong>（<em>number</em>；默认值：<strong>1234</strong>） | PIN 保护码 |
-| <strong>hide-pin-number</strong>（*yes | no*；默认值：<strong>no</strong>） |
+PIN 恰好为四位数字。设置 `hide-pin-number=yes` 后，将显示星号而不是输入的数字。请参阅 [`/lcd/pin`](../cli-reference/lcd/pin.md) 参考文档。
 
 ## LCD 屏幕/模式 {#lcd-screensmodes}
 
@@ -139,7 +129,7 @@ Stats 屏幕显示单个接口的 RX 和 TX 图表。数值从右向左更新（
 
 ![LCD graph of ether1 tx and rx bandwidth from 50Mbps to 200Mbps](/img/baabdd8d0c21d2da.webp)
 
-接口名称显示在右上角；如果名称过长，则会被截断（截掉末尾字符）。右上角显示数值对应的时间间隔。可用的时间值如下：
+接口名称显示在左上角，位于 tx 和 rx 图例之后；如果名称过长则会被截断（末尾字符被裁掉）。右上角显示数值对应的时间间隔。可用的时间值如下：
 
 - **Min (Minute)** - 显示最近一分钟的数值。单位 = 秒。垂直线分隔前 30 秒。总数值：30 + 24。
 - **Hour** - 显示最近数小时的数值。单位 = 5 分钟。垂直线分隔 1 小时。总数值：12 + 12 + 3。
@@ -148,14 +138,14 @@ Stats 屏幕显示单个接口的 RX 和 TX 图表。数值从右向左更新（
 
 #### Motions
 
-- 点按：手指轻触触摸屏，不要移动过多。
-  - 如果点按落在屏幕右上角（高度为屏幕高度的 1/4 的方形区域），则信息时间间隔会切换：Min -> Hour -> Daily -> Weekly -> Min...
-  - 否则，点按会在图表信息之间循环切换：rate -> packets -> rate...
-- 滑动/拖动：手指按住不放，同时朝任意方向移动。拖动过程中，变更项应高亮显示。
-  - 向上：转到主菜单。
-  - 向下：选择“所有接口图表”屏幕。
-  - 向左：下一个接口。
-  - 向右：上一个接口。
+- 轻点 - 手指轻触触摸屏，尽量不要移动。
+  - 如果轻点落在屏幕右上角（屏幕高度 1/4 的方形区域），信息时间间隔会切换：Min -> Hour -> Daily -> Weekly -> Min... 新的时间间隔会作为 `time-interval` 保存在 `/lcd` 中。
+  - 否则，轻点会在图表信息之间循环：rate -> packets -> rate...
+- 滑动/拖动 - 按住手指不放，向任意方向移动。拖动过程中应高亮显示变更。
+  - 向上 - 进入 Main menu。
+  - 向下 - 选择 All Interface 图表屏幕。
+  - 向左 - 下一个接口。
+  - 向右 - 上一个接口。
 
 ### 所有接口图表屏幕 {#all-interface-graph-screen-1}
 
@@ -196,4 +186,4 @@ The Log screen shows the 5 last log entries where log action=echo.
 
 ### 重启和重置配置 {#reboot-and-reset-configuration}
 
-这些屏幕仅在禁用 Read-Only 模式时可用。要访问任一屏幕，必须输入 Pin 码。如果 Pin 认证成功，用户必须按“Yes”按钮确认所需操作，或按“No”取消。
+这些屏幕仅在只读模式已禁用时可用。要访问任一屏幕，必须输入 PIN。如果 PIN 正确，请用 **Yes** 确认操作，或用 **No** 取消。

@@ -2,18 +2,14 @@
 sidebar_key: "cli-reference/openflow"
 title: "openflow"
 source: https://manual.mikrotik.com/docs/cli-reference/openflow
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## openflow 
+## openflow
 **软件包：** openflow
-**类型：** Directory
+**类型：** 目录
 
 此菜单列出 OpenFlow 客户端的配置。
 
@@ -38,8 +34,8 @@ translation_source: "tm"
 , [controller-port] /num [1 .. 65535]
  }
  }">连接到控制器的配置。支持的协议为 **tcp** 和 **tls**。示例：`tcp/1.2.3.4/6654`。</ArgTableRow>
-<ArgTableRow arg="certificate" typ="enum (none)" unset="1">[证书存储中的证书](/docs/authentication-authorization-accounting/certificates)。与 `verify-peer` 参数配合使用。</ArgTableRow>
-<ArgTableRow arg="verify-peer" typ="enum (required | none | if-cert-present)" unset="1">根据路由器的[证书存储](/docs/authentication-authorization-accounting/certificates)验证对端身份。</ArgTableRow>
+<ArgTableRow arg="certificate" typ="enum (none)" unset="1">[证书存储中的证书](../authentication-authorization-accounting/certificates.md)。与 `verify-peer` 参数配合使用。</ArgTableRow>
+<ArgTableRow arg="verify-peer" typ="enum (required | none | if-cert-present)" unset="1">根据路由器的[证书存储](../authentication-authorization-accounting/certificates.md)验证对端身份。</ArgTableRow>
 <ArgTableRow arg="isolate-controllers" typ="bool" unset="1">是否将已配置的控制器彼此隔离。</ArgTableRow>
 </ArgTable>
 

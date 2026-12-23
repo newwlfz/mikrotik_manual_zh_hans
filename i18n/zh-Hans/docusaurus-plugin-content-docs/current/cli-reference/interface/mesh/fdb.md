@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/interface/mesh/fdb"
 sidebar_position: 1
 title: "fdb"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/mesh/fdb
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/mesh/fdb 
-**类型：** Directory
+**类型：** 目录
 
-网状接口的转发数据库：每个 MAC 地址的可达位置。请参阅 [HWMP+ mesh](/docs/wireless/abgn/hwmpplus-mesh)。
+网状接口的转发数据库：每个 MAC 地址的可达位置。请参阅 [HWMP+ 网状网络](../../../wireless/abgn/hwmpplus-mesh.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="active">active</ArgTableRow>

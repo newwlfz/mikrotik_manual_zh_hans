@@ -3,20 +3,16 @@ sidebar_key: "cli-reference/routing/pimsm/uib-sg"
 sidebar_position: 9
 title: "uib-sg"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/uib-sg
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## routing/pimsm/uib-sg 
-**Conditions:** !smips
-**类型：** Directory
+## routing/pimsm/uib-sg {#routingpimsmuib-sg}
+**条件：** !smips
+**类型：** 目录
 
-源特定 (S,G) 条目：向组发送数据的源，以及 IGMPv3/MLDv2 接收者的 (S,G) 加入。只读。请参阅 [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) 页面。
+源特定 (S,G) 条目：向组发送数据的源，以及 IGMPv3/MLDv2 接收者的 (S,G) 加入。只读。请参阅 [PIM-SM](../../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="K" typ="keepalive">keepalive</ArgTableRow>

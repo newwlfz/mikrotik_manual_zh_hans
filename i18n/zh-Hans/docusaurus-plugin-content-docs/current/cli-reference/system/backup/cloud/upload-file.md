@@ -3,17 +3,13 @@ sidebar_key: "cli-reference/system/backup/cloud/upload-file"
 sidebar_position: 3
 title: "upload-file"
 source: https://manual.mikrotik.com/docs/cli-reference/system/backup/cloud/upload-file
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## system/backup/cloud/upload-file 
-**类型：** Command
+## system/backup/cloud/upload-file
+**类型：** 命令
 
 将 AES 加密备份上传到云服务器中此设备的槽位。当该槽位已被占用时，上传失败并返回 `Server error: All slots used. Delete file to free up space.`，除非 `replace` 指定了已存储的备份。
 

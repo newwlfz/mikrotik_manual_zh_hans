@@ -3,17 +3,13 @@ sidebar_key: "cli-reference/interface/pppoe-client/monitor"
 sidebar_position: 1
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-client/monitor
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## interface/pppoe-client/monitor 
-**类型：** Command
+## interface/pppoe-client/monitor
+**类型：** 命令
 
 该命令将显示当前 PPPoE 状态。
 

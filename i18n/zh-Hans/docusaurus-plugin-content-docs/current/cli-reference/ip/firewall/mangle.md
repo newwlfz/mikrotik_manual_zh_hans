@@ -2,17 +2,13 @@
 sidebar_key: "cli-reference/ip/firewall/mangle"
 title: "mangle"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## ip/firewall/mangle 
-**类型：** Directory
+## ip/firewall/mangle
+**类型：** 目录
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="all" typ="switch">`print` 的开关：列出静态规则和动态规则。这是 `print` 不带开关时的行为。</ArgTableRow>
@@ -46,14 +42,14 @@ translation_source: "tm"
 <ArgTableRow arg="jump-target" typ="enum ()">要跳转到的目标链名称。仅当 `action=jump` 时适用。</ArgTableRow>
 <ArgTableRow arg="new-packet-mark" typ="enum ()">设置新的数据包标记值。</ArgTableRow>
 <ArgTableRow arg="new-connection-mark" typ="enum ()">设置新的连接标记值。</ArgTableRow>
-<ArgTableRow arg="new-routing-mark" typ="enum ()">设置新的 `routing-mark` 值。在 RouterOS v7 中，路由标记必须事先创建为新的[路由表](/docs/user-guides/routing-and-networking-protocols/policy-routing)</ArgTableRow>
+<ArgTableRow arg="new-routing-mark" typ="enum ()">设置新的 `routing-mark` 值。在 RouterOS v7 中，路由标记必须事先创建为新的[路由表](../../../user-guides/routing-and-networking-protocols/policy-routing.md)</ArgTableRow>
 <ArgTableRow arg="new-mss" typ="alt { mss-action: enum (clamp-to-pmtu) { clamp-to-pmtu:65535 }
 , mss-value: num [40 .. 65534]
  }">为数据包设置新的 MSS。**重要提示：** Clamp-to-pmtu 功能会设置 IP 头中的 DF 位，以动态发现路径的 PMTU。主机会在该路径上发送的所有数据报中设置 DF 位，直到收到代码表示“需要分片且已设置 DF 位”的 ICMP Destination Unreachable 消息。收到此类消息后，源主机会减小其对该路径假设的 PMTU。</ArgTableRow>
 <ArgTableRow arg="new-dscp" typ="enum (from-priority-to-high-3-bits | from-priority) { from-priority-to-high-3-bits:254, from-priority:255 }">设置新的 DSCP 值。</ArgTableRow>
 <ArgTableRow arg="new-priority" typ="alt { new-priority: enum (from-dscp | from-ingress | from-dscp-high-3-bits) { from-dscp:65536, from-ingress:65537, from-dscp-high-3-bits:65538 }
 , new-priority: num [0 .. 63]
- }">为数据包设置新的优先级。可以是 VLAN、WMM、DSCP 或 MPLS EXP 优先级 [了解更多](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)。该属性也可用于设置内部优先级。</ArgTableRow>
+ }">为数据包设置新的优先级。可以是 VLAN、WMM、DSCP 或 MPLS EXP 优先级 [了解更多](../../../bridging-and-switching/user-guides/wmm-and-vlan-priority.md)。该属性也可用于设置内部优先级。</ArgTableRow>
 <ArgTableRow arg="new-ttl" typ="super { mode: enum (set | increment | decrement) { set:0, increment:1, decrement:2 }
 , [value] :num [0 .. 255]
  }">设置新的 TTL 值。</ArgTableRow>

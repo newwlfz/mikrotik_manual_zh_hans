@@ -2,10 +2,10 @@
 sidebar_key: "cli-reference/ipv6/nd/prefix"
 title: "prefix"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/prefix
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
 translation_source: "tm"
 ---
 

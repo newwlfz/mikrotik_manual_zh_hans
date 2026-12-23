@@ -2,20 +2,16 @@
 sidebar_key: "cli-reference/system/routerboard/usb"
 title: "usb"
 source: https://manual.mikrotik.com/docs/cli-reference/system/routerboard/usb
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## system/routerboard/usb 
-**Conditions:** !i386, !i386, !powerpc
-**类型：** Settings Directory
+**条件：** !i386, !i386, !powerpc
+**类型：** 设置目录
 
-RouterBOARD 设备的 USB 设置。这些设置仅出现在具备相应硬件的板卡上（可切换的 USB 路由、micro USB 端口）；在其他板卡上，`print` 不显示任何内容。详情请参阅 [USB 功能](/docs/hardware/usb-features)。
+RouterBOARD 设备的 USB 设置。这些设置仅出现在具备相应硬件的板卡上（可切换的 USB 路由、micro USB 端口）；在其他板卡上，`print` 不显示任何内容。详情请参阅 [USB 功能](../../../hardware/usb-features.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="type" typ="enum (USB-type-A | mini-PCIe | auto)">

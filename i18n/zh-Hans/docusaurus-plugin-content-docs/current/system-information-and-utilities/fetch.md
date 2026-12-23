@@ -6,10 +6,7 @@ description: "Fetch 通过 HTTP、HTTPS、FTP、TFTP 和 SFTP 传输文件，并
 tags:
   - 'fetch'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/fetch
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 Fetch 可通过 HTTP、HTTPS、FTP、TFTP 和 SFTP 下载和上传文件，并向远程服务器发起 HTTP 请求（GET、POST、PUT 等）。它可在控制台和脚本中运行，实时打印状态，并将结果保存到文件或返回到脚本变量。

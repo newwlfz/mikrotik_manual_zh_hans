@@ -7,12 +7,8 @@ tags:
   - 'stp'
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "桥接与交换"
-translated_at: "2026-12-22T03:39:23.614Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 ![Station A on LAN 1 and Station B on LAN 2, joined by a bridge device whose bridge connects MAC 1 and MAC 2 below the IP layer](/img/341670d0f71b9c56.webp)
@@ -804,7 +800,7 @@ add bridge=bridge1 tagged=ether2 vlan-ids=400
 
 ![Switch with trunk port ether2 carrying VLAN 200, 300 and 400 tagged, and hybrid ports ether6, ether7 and ether8, each untagged in one VLAN and tagged in the other two](/img/90b987271e134d95.webp)
 
-创建一个禁用 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering) 的网桥，以免在配置 VLAN 之前失去对路由器的访问。有关对网桥的管理访问，请参阅“管理访问配置”章节。
+创建网桥时禁用 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering)，这样在配置 VLAN 之前不会失去对路由器的访问。有关网桥的管理访问，请参阅“管理访问配置”一节。
 
 ```ros
 /interface/bridge
@@ -836,7 +832,7 @@ VLAN 配置完成后，启用网桥 VLAN 过滤：
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
-（可选）在网桥接口上设置 `frame-types=admit-only-vlan-tagged`，以禁用其默认的未标记 VLAN 1（`pvid=1`）：
+可选：在网桥接口上设置 `frame-types=admit-only-vlan-tagged`，禁用其默认的 untagged VLAN 1（`pvid=1`）：
 
 ```ros
 /interface/bridge/set bridge1 frame-types=admit-only-vlan-tagged

@@ -2,21 +2,21 @@
 sidebar_key: "cli-reference/interface/bridge"
 title: "bridge"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_source: "llm"
 ---
 
 -----------
 
 ## interface/bridge 
-**类型：** Directory
+**类型：** 目录
 
 :::warning
 
-更改某些属性会重启网桥生成树，因此非边缘端口可能会被阻塞一段时间，直到拓扑重新计算完成，在此期间数据包会被丢弃。在生产网络中请考虑这一点。此类属性包括 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering)、[`protocol-mode`](/docs/cli-reference/interface/bridge#protocol-mode)、[`igmp-snooping`](/docs/cli-reference/interface/bridge#igmp-snooping)、[`fast-forward`](/docs/cli-reference/interface/bridge#fast-forward) 等。
+更改某些属性会重启网桥生成树，因此非边缘端口可能会被阻塞一段时间，直到拓扑重新计算完成，在此期间数据包会被丢弃。在生产网络中请考虑这一点。此类属性包括 [`vlan-filtering`](./bridge.md#vlan-filtering)、[`protocol-mode`](./bridge.md#protocol-mode)、[`igmp-snooping`](./bridge.md#igmp-snooping)、[`fast-forward`](./bridge.md#fast-forward) 等。
 :::
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
@@ -93,6 +93,7 @@ Spanning Tree Protocol 模式。选择 `stp` 或 `rstp`，可为任意网桥局�
 , priority: num [0 .. 65535]
  }">网桥优先级，供 STP 和 RSTP 确定根网桥，以及供 MSTP 确定 CIST 和 IST 区域根网桥。当 `protocol-mode` 设置为 `none` 时，该属性无效。网桥优先级必须以 4096（0x1000）为步长设置，最低 12 位将被忽略。有效值为 0x0000、0x1000、0x2000、0x3000、0x4000、0x5000、0x6000、0x7000、0x8000、0x9000、0xa000、0xb000、0xc000、0xd000、0xe000、0xf000，或其对应的十进制值 0、4096、8192、12288、16384、20480、24576、28672、32768、36864、40960、45056、49152、53248、57344、61440。默认值：32768（0x8000）。</ArgTableRow>
 <ArgTableRow arg="max-message-age" typ="time">更改根网桥发送的 BPDU 数据包中的 Max Age 值。根网桥发送 BPDU 时，将 Max Age 设置为 `max-message-age` 的值，并将 Message Age 设置为 0。每经过一级网桥，在发送其 BPDU 之前都会递增 Message Age。当网桥收到的 BPDU 中 Message Age 大于或等于 Max Age 时，该 BPDU 将被忽略。该属性仅在 `protocol-mode` 设置为 `stp` 或 `rstp` 时生效。默认值：20s。</ArgTableRow>
+<ArgTableRow arg="hello-time" typ="time">根网桥发送 BPDU 的间隔时间。其他网桥从根网桥的 BPDU 中学习 Hello 时间。可接受的值为 1 到 10 秒。当 `protocol-mode` 设置为 `none` 时，该属性无效。默认值：2s。</ArgTableRow>
 <ArgTableRow arg="forward-delay" typ="time">网桥接口初始化阶段所花费的时间，即路由器启动后或启用接口后，在网桥开始正常工作之前处于侦听和学习状态的时间。默认值：15s。</ArgTableRow>
 <ArgTableRow arg="transmit-hold-count" typ="num">端口发送状态机用于限制发送速率的 Transmit Hold Count。默认值：6。</ArgTableRow>
 <ArgTableRow arg="region-name" typ="string">MSTP 区域名称。此属性仅在 `protocol-mode` 设置为 `mstp` 时生效。默认值：空。</ArgTableRow>

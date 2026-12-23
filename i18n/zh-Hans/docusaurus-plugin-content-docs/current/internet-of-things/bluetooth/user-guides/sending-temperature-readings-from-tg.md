@@ -3,10 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/sending-temperature-readi
 sidebar_position: 7
 title: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 ---
 
@@ -62,12 +59,12 @@ sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 
 ################################ Configuration ################################
 ## 要用于发布的现有 MQTT broker 的名称
- :local broker "tb"
+ :local broker "tb"
 
 ## 应发布消息的 MQTT 主题
- :local topic "v1/devices/me/telemetry"
+ :local topic "v1/devices/me/telemetry"
 
- # Interface whose MAC should be used as 'Locator ID'
+ # 应将其 MAC 用作 'Locator ID' 的接口
 :local locatorIface "ether1"
 
 ## 用于过滤广播蓝牙地址的 POSIX 正则表达式。例如 "^BC:33:AC"
@@ -86,52 +83,52 @@ sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 
 ####The lines below are used for the data conversion from hex to dec###
 
-    :global invertU16 do={
-        :local inverted 0
-        :for idx from=0 to=15 step=1 do={
-            :local mask (1 << $idx)
-            :if ($1 & $mask = 0) do={
-                :set $inverted ($inverted | $mask)
-            }
-        }
-        return $inverted
-    }
+    :global invertU16 do={
+        :local inverted 0
+        :for idx from=0 to=15 step=1 do={
+            :local mask (1 << $idx)
+            :if ($1 & $mask = 0) do={
+                :set $inverted ($inverted | $mask)
+            }
+        }
+        return $inverted
+    }
 
-    :global le16ToHost do={
-        :local lsb [:pick $1 0 2]
-        :local msb [:pick $1 2 4]
+    :global le16ToHost do={
+        :local lsb [:pick $1 0 2]
+        :local msb [:pick $1 2 4]
 
-        :return [:tonum "0x$msb$lsb"]
-    }
-    :local from88 do={
-        :global invertU16
-        :global le16ToHost
-        :local num [$le16ToHost $1]
+        :return [:tonum "0x$msb$lsb"]
+    }
+    :local from88 do={
+        :global invertU16
+        :global le16ToHost
+        :local num [$le16ToHost $1]
 
-        # Handle negative numbers
-        :if ($num & 0x8000) do={
-            :set num (-1 * ([$invertU16 $num] + 1))
-        }
+        # 处理负数
+        :if ($num & 0x8000) do={
+            :set num (-1 * ([$invertU16 $num] + 1))
+        }
 
-        # Convert from 8.8. Scale by 1000 since floating point is not supported
-        :return (($num * 125) / 32)
-    }
+        # 从 8.8 转换。由于不支持浮点数，按 1000 缩放
+        :return (($num * 125) / 32)
+    }
 
 ################################## Bluetooth ##################################
 :put ("[*] Gathering Bluetooth info...")
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
-    # First time this script has been run since booting, need to initialize
-    # persistent variables
-    :set $btOldestAdvertisementTimestamp 0
+    # 系统启动后首次运行此脚本，需要初始化
+    # 持久化变量
+    :set $btOldestAdvertisementTimestamp 0
 }
 :local btProcessingStart [/system clock get time]
 :local advertisements [/iot bluetooth scanners advertisements print detail \
-    as-value where \
-        epoch > $btOldestAdvertisementTimestamp and \
-        address ~ $addressRegex and \
-        data ~ $advertisingDataRegex and \
-        rssi > $rssiThreshold
+    as-value where \
+        epoch > $btOldestAdvertisementTimestamp and \
+        address ~ $addressRegex and \
+        data ~ $advertisingDataRegex and \
+        rssi > $rssiThreshold
 ]
 :local advJson ""
 :local advCount 0
@@ -139,61 +136,61 @@ sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 :local lastAdvTimestamp 0
 ## 从 MAC/蓝牙地址中删除分号
 :local minimizeMac do={
-    :local minimized
-    :local lastIdx ([:len $address] - 1)
-    :for idx from=0 to=$lastIdx step=1 do={
-        :local char [:pick $address $idx]
-        :if ($char != ":") do={
-            :set $minimized "$minimized$char"
-        }
-    }
-    :return $minimized
+    :local minimized
+    :local lastIdx ([:len $address] - 1)
+    :for idx from=0 to=$lastIdx step=1 do={
+        :local char [:pick $address $idx]
+        :if ($char != ":") do={
+            :set $minimized "$minimized$char"
+        }
+    }
+    :return $minimized
 }
 
 :foreach adv in=$advertisements do={
-    :local address ($adv->"address")
-    :local ts ($adv->"epoch")
-    :local rssi ($adv->"rssi")
-    :local ad ($adv->"data")
-    :local tempf [:pick ($adv->"data") 28 32]
+    :local address ($adv->"address")
+    :local ts ($adv->"epoch")
+    :local rssi ($adv->"rssi")
+    :local ad ($adv->"data")
+    :local tempf [:pick ($adv->"data") 28 32]
 
 #下面的行将以十六进制格式设置温度，如 "0x1950"
-    :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
+    :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
 
 #下面的行将以十进制格式设置温度，如 "25313"。它用 "#" 注释掉，因此如果希望使用它而不是十六进制格式值，请注释上面的行并取消下面行的注释 > 从下面的行中删除 "#"，并在上面的行中添加 "#"。
 
-##    :local temp [$from88 [:pick $ad 28 32]]
+##    :local temp [$from88 [:pick $ad 28 32]]
 
-    :local obj "{\
-        \
-           \"ts\":$ts,\
-           \"values\":{\
-            \"id\":\"$[$minimizeMac address=$address]\",\
-            \"rssi\":\"$rssi\",\
-            \"temp\":\"$temp\",\
-            \"ad\":\"$ad\"\
-            }\
-        }"
-    :set $advCount ($advCount + 1)
-    :set $lastAdvTimestamp $ts
-    # Ensure that the last object is not terminated by a comma
-    :set $advJson "$advJson$advSeparator$obj"
-    :if ($advSeparator = "") do={
-        :set $advSeparator ","}
+    :local obj "{\
+        \
+           \"ts\":$ts,\
+           \"values\":{\
+            \"id\":\"$[$minimizeMac address=$address]\",\
+            \"rssi\":\"$rssi\",\
+            \"temp\":\"$temp\",\
+            \"ad\":\"$ad\"\
+            }\
+        }"
+    :set $advCount ($advCount + 1)
+    :set $lastAdvTimestamp $ts
+    # 确保最后一个对象不以逗号结尾
+    :set $advJson "$advJson$advSeparator$obj"
+    :if ($advSeparator = "") do={
+        :set $advSeparator ","}
 }
 
 :if ($advCount > 0) do={
 
-    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
 
 }
 
 :put ("[*] Found $advCount new advertisements \
-    (processing time: $[([/system clock get time] - $btProcessingStart)])")
+    (processing time: $[([/system clock get time] - $btProcessingStart)])")
 
 #################################### MQTT #####################################
 :local message \
-    "[$advJson]"
+    "[$advJson]"
 :log info "$message";
 :put ("[*] Total message size: $[:len $message] bytes")
 :put ("[*] Sending message to MQTT broker...")
@@ -204,13 +201,13 @@ sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 **更改 broker 的名称**，即你在引号内为 MQTT broker 选定的名称（示例中将其命名为 **tb**）：
 
 ```ros
- :local broker "tb"
+ :local broker "tb"
 ```
 
 ThingsBoard 使用的默认主题如下（无需更改）：
 
 ```ros
- :local topic "v1/devices/me/telemetry"
+ :local topic "v1/devices/me/telemetry"
 ```
 
 **更改 MAC 地址**：将你要监控的标签的 MAC 地址改为新地址（示例中为 **2C:C8:1B:4B:BB:0A**）：
@@ -222,15 +219,15 @@ ThingsBoard 使用的默认主题如下（无需更改）：
 以下各行将提取载荷的第 14 和第 15 个八位字节，并将值从“ABCD”“重新组织”为“CDAB”（按照 **简介** 部分的示例，从“**5019**”变为“**1950**”）→ 简单来说，就是将消息中的温度按**十六进制**格式组织：
 
 ```ros
-    :local tempf [:pick ($adv->"data") 28 32]
-    :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
+    :local tempf [:pick ($adv->"data") 28 32]
+    :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
 ```
 
 第二种方案是使用 RouterOS 将温度从**十六进制**格式转换为**十进制**格式（如需保留十六进制格式，请忽略此步骤）。具体做法是：对上一行进行“注释”（添加 `#`）（或将其完全删除），并对下一行“取消注释”（移除 `#`），如下所示：
 
 ```ros
-#  :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
-    :local temp [$from88 [:pick $ad 28 32]]
+#  :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
+    :local temp [$from88 [:pick $ad 28 32]]
 ```
 
 由于不支持浮点数 → 小数点后的每次计算都会被“向上取整”为整数。因此，脚本会**按 1000 倍缩放**（乘以 **1000**）来计算温度，结果温度将显示为“**25546**”（即 25.546 C）。可添加额外的脚本来设置小数点（但请记住，额外操作会增加设备负载），也可以在服务器本身上完成。
@@ -238,16 +235,16 @@ ThingsBoard 使用的默认主题如下（无需更改）：
 所发布的 MQTT 消息结构如下节所示（无需更改）：
 
 ```ros
-    :local obj "{\
-        \
-           \"ts\":$ts,\
-           \"values\":{\
-            \"id\":\"$[$minimizeMac address=$address]\",\
-            \"rssi\":\"$rssi\",\
-            \"temp\":\"$temp\",\
-            \"ad\":\"$ad\"\
-            }\
-        }"
+    :local obj "{\
+        \
+           \"ts\":$ts,\
+           \"values\":{\
+            \"id\":\"$[$minimizeMac address=$address]\",\
+            \"rssi\":\"$rssi\",\
+            \"temp\":\"$temp\",\
+            \"ad\":\"$ad\"\
+            }\
+        }"
 ```
 
 按上述示例构造的消息将以 JSON 显示（唯一真正需要关注的值是“timestamp”→ “ts” 和 “temperature”→ “temp”，因此可随意删除其他参数）。如果温度按**十六进制**格式计算，消息将如下所示：

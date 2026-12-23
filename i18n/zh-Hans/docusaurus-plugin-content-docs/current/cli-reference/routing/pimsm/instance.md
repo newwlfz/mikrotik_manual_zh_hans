@@ -3,18 +3,14 @@ sidebar_key: "cli-reference/routing/pimsm/instance"
 sidebar_position: 3
 title: "instance"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/instance
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## routing/pimsm/instance 
-**Conditions:** !smips
-**类型：** Directory
+**条件：** !smips
+**类型：** 目录
 
 instance 菜单定义 PIM-SM 的主要设置。该 instance 随后用于所有其他与 PIM 相关的配置，如 interface-template、static RP 和 Bootstrap Router。
 

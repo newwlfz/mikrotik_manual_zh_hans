@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/vlan"
 sidebar_position: 27
 title: "vlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/vlan
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -40,7 +36,7 @@ translation_source: "tm"
 **系统能力：** rbswitch and oldswitch
 **类型：** Directory
 
-保留在此菜单中的交换机芯片（QCA8337、Atheros8327、Atheros8316、Atheros8227、Atheros7240）的 VLAN 表。每个条目将 VLAN ID 映射到可承载该 VLAN 的端口。`/interface/ethernet/switch/port` 中的 `vlan-mode` 和 `vlan-header` 属性决定端口如何使用该表。其他交换机芯片改用网桥 VLAN 过滤。详情请参阅 [Switch chip features](/docs/bridging-and-switching/switch-chip-features) 的 VLAN 表一节。
+保留在此菜单中的交换机芯片（QCA8337、Atheros8327、Atheros8316、Atheros8227、Atheros7240）的 VLAN 表。每个条目将 VLAN ID 映射到可承载该 VLAN 的端口。`/interface/ethernet/switch/port` 中的 `vlan-mode` 和 `vlan-header` 属性决定端口如何使用该表。其他交换机芯片改用网桥 VLAN 过滤。详情请参阅 [交换芯片功能](../../../../bridging-and-switching/switch-chip-features.md) 的 VLAN 表一节。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled：该条目未使用。</ArgTableRow>

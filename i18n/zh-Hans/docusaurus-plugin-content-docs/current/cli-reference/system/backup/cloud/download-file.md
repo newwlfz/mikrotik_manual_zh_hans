@@ -3,17 +3,13 @@ sidebar_key: "cli-reference/system/backup/cloud/download-file"
 sidebar_position: 1
 title: "download-file"
 source: https://manual.mikrotik.com/docs/cli-reference/system/backup/cloud/download-file
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## system/backup/cloud/download-file 
-**类型：** Command
+**类型：** 命令
 
 从云服务器下载备份：按列表中的编号下载本设备的备份（`number=0`），或按 `secret-download-key` 下载任意备份。
 

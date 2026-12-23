@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/ppp/profile"
 sidebar_position: 4
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/ppp/profile
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## ppp/profile 
-**类型：** Directory
+## ppp/profile
+**类型：** 目录
 
-PPP 配置文件：由 [`/ppp/secret`](/docs/cli-reference/ppp/secret) 中的用户以及使用该配置文件的 PPP 服务器和客户端共享的设置。完整指南请参阅 [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)。
+PPP 配置文件：由 [`/ppp/secret`](./secret.md) 中的用户以及使用该配置文件的 PPP 服务器和客户端共享的设置。完整指南请参阅 [PPP AAA](../../authentication-authorization-accounting/ppp-aaa.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">内置配置文件（`default` 或 `default-encryption`）。无法删除。</ArgTableRow>
@@ -25,16 +21,16 @@ PPP 配置文件：由 [`/ppp/secret`](/docs/cli-reference/ppp/secret) 中的用
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="local-address" typ="alt { pool: enum
 , address: ipAddr
- }">隧道内路由器的地址，或为其分配地址的 [IP pool](/docs/cli-reference/ip/pool) 的名称。</ArgTableRow>
+ }">隧道内路由器的地址，或为其分配地址的 [IP pool](../ip/pool.md) 的名称。</ArgTableRow>
 <ArgTableRow arg="remote-address" typ="alt { pool: enum
 , address: ipAddr
- }">隧道内用户的地址，或为其分配地址的 [IP pool](/docs/cli-reference/ip/pool) 的名称。secret 中的地址优先。</ArgTableRow>
-<ArgTableRow arg="remote-ipv6-prefix-pool" typ="enum ()">为每个用户分配前缀的 [IPv6 pool](/docs/cli-reference/ipv6/pool)。路由器会在该用户的接口上通告此前缀，并为其添加路由。默认值：none。</ArgTableRow>
+ }">隧道内用户的地址，或为其分配地址的 [IP pool](../ip/pool.md) 的名称。secret 中的地址优先。</ArgTableRow>
+<ArgTableRow arg="remote-ipv6-prefix-pool" typ="enum ()">为每个用户分配前缀的 [IPv6 pool](../ipv6/pool.md)。路由器会在该用户的接口上通告此前缀，并为其添加路由。默认值：none。</ArgTableRow>
 <ArgTableRow arg="remote-ipv6-prefix-reuse" typ="bool">当 `remote-ipv6-prefix-pool` 只包含一个 /64 前缀时，该前缀只能分配给一个 PPP 客户端。设为 `yes` 时，同一前缀会分配给该配置文件的所有客户端。默认值：no。</ArgTableRow>
-<ArgTableRow arg="dhcpv6-pd-pool" typ="enum ()">用于前缀委派的 [IPv6 pool](/docs/cli-reference/ipv6/pool)。当用户连接时，路由器会在该用户的接口上添加一个动态 DHCPv6 Server，从该地址池中委派前缀。</ArgTableRow>
+<ArgTableRow arg="dhcpv6-pd-pool" typ="enum ()">用于前缀委派的 [IPv6 pool](../ipv6/pool.md)。当用户连接时，路由器会在该用户的接口上添加一个动态 DHCPv6 Server，从该地址池中委派前缀。</ArgTableRow>
 <ArgTableRow arg="dhcpv6-use-radius" typ="bool">动态 DHCPv6 Server 的 `use-radius` 值。默认：no。</ArgTableRow>
 <ArgTableRow arg="dhcpv6-lease-time" typ="time">动态 DHCPv6 Server 的租约时间。默认：1d。</ArgTableRow>
-<ArgTableRow arg="bridge" typ="iface_enum">该用户接口作为端口添加到的网桥。隧道的两端都必须将 PPP 接口加入网桥；详情请参阅 [Bridging and switching](/docs/bridging-and-switching)。</ArgTableRow>
+<ArgTableRow arg="bridge" typ="iface_enum">该用户接口作为端口添加到的网桥。隧道的两端都必须将 PPP 接口加入网桥；详情请参阅 [桥接与交换](../../bridging-and-switching.md)。</ArgTableRow>
 <ArgTableRow arg="bridge-port-priority" typ="num">动态网桥端口的优先级，STP 和 RSTP 用它选择根端口，MSTP 用它选择区域之间的根端口。当网桥设置为 `protocol-mode=none` 时不起作用。范围：0..240。</ArgTableRow>
 <ArgTableRow arg="bridge-path-cost" typ="num">动态网桥端口的路径开销（path cost），用于 STP 和 RSTP 选择最佳路径，也用于 MSTP 在区域之间选择最佳路径。当网桥的 `protocol-mode=none` 时，该参数无效。取值范围：1..200000000。</ArgTableRow>
 <ArgTableRow arg="bridge-horizon" typ="num">动态网桥端口的水平分割（split-horizon）值。具有相同值的端口之间不会互相转发帧，从而防止网桥环路并隔离流量。取值范围：0..429496729。</ArgTableRow>
@@ -93,7 +89,7 @@ PPP 配置文件：由 [`/ppp/secret`](/docs/cli-reference/ppp/secret) 中的用
 - `no`：关闭。
 - `yes`：开启。
 </ArgTableRow>
-<ArgTableRow arg="rate-limit" typ="string">该配置文件中每个用户的速率限制，在用户连接时作为动态简单队列应用：`rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority [rx-rate-min[/tx-rate-min]]]]]]`。速率以路由器为视角：`rx` 表示用户的上传，`tx` 表示用户的下载。速率单位为比特每秒，可选后缀 `k` 或 `M`。格式详情请参阅 [RADIUS](/docs/cli-reference/radius)。</ArgTableRow>
+<ArgTableRow arg="rate-limit" typ="string">该配置文件中每个用户的速率限制，在用户连接时作为动态简单队列应用：`rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority [rx-rate-min[/tx-rate-min]]]]]]`。速率以路由器为视角：`rx` 表示用户的上传，`tx` 表示用户的下载。速率单位为比特每秒，可选后缀 `k` 或 `M`。格式详情请参阅 [RADIUS](../radius.md)。</ArgTableRow>
 <ArgTableRow arg="insert-queue-before" typ="enum (bottom | first) { bottom:0xffffffff, first:0 }">动态队列在简单队列列表中的位置：`bottom`、`first`，或指定一个队列名称，将动态队列置于该队列之前。</ArgTableRow>
 <ArgTableRow arg="parent-queue" typ="enum (none) { none:0 }">成为用户动态队列父队列的简单队列。默认：无。</ArgTableRow>
 <ArgTableRow arg="queue-type" typ="composite { upload-queue: enum

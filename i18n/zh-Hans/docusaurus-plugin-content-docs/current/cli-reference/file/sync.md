@@ -2,18 +2,14 @@
 sidebar_key: "cli-reference/file/sync"
 title: "sync"
 source: https://manual.mikrotik.com/docs/cli-reference/file/sync
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## file/sync 
+## file/sync
 **软件包：** rose-storage
-**类型：** Directory
+**类型：** 目录
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">同步条目已禁用。</ArgTableRow>
@@ -23,7 +19,7 @@ translation_source: "tm"
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="remote-address" typ="multi { array-id, address: string
- }" mandatory="1">要与之同步的远程 RouterOS 设备的 IP 地址。远程设备必须启用 rsync 守护进程（[`rsync-daemon`](/docs/cli-reference/file/rsync-daemon)）。</ArgTableRow>
+ }" mandatory="1">要与之同步的远程 RouterOS 设备的 IP 地址。远程设备必须启用 rsync 守护进程（[`rsync-daemon`](./rsync-daemon.md)）。</ArgTableRow>
 <ArgTableRow arg="mode" typ="enum (upload | download)" mandatory="1">
 同步方向：
 - `upload` - 将 `local-path` 文件或文件夹发送到远程设备。

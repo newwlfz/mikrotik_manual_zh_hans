@@ -3,10 +3,11 @@ sidebar_key: "cli-reference/lcd/interface/default-wireless"
 sidebar_position: 1
 title: "default-wireless"
 source: https://manual.mikrotik.com/docs/cli-reference/lcd/interface/default-wireless
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 ---
 
 -----------
@@ -15,3 +16,5 @@ translation_model: "deepseek-v4.1-flash"
 **条件：** !smips
 **系统功能：** lcd
 **类型：** 命令
+
+将无线接口标记为默认无线接口；该条目会获得 `W` 标志。对非无线接口会拒绝该操作。请参阅 [LCD 触摸屏](../../../hardware/lcd-touchscreen.md)。

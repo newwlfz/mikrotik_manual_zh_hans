@@ -7,10 +7,7 @@ tags:
   - 'ip'
   - 'tunnel'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipip
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 IPIP（IP-in-IP）将一个 IPv4 数据包封装在另一个 IP 头部内，并在两个隧道端点之间发送。它适用于通过普通 IP 路径在两个网络之间建立路由链路，例如不需要二层或加密的站点到站点连接。该隧道仅承载 IPv4，在 IPv4 路径上增加 20 字节开销，在 IPv6 路径上增加 40 字节开销。

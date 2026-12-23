@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/system/backup/save"
 sidebar_position: 3
 title: "save"
 source: https://manual.mikrotik.com/docs/cli-reference/system/backup/save
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## system/backup/save 
-**类型：** Command
+**类型：** 命令
 
-以二进制[备份文件](/docs/getting-started/configuration-management)的形式保存整个路由器配置。备份文件会出现在 `/file` 菜单中，可从路由器复制出来。
+以二进制[备份文件](../../../getting-started/configuration-management.md)的形式保存整个路由器配置。备份文件会出现在 `/file` 菜单中，可从路由器复制出来。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="file">备份文件的名称。文件保存为 `<name>.backup`，并显示在 `/file` 菜单中。</ArgTableRow>

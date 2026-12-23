@@ -3,17 +3,13 @@ sidebar_key: "cli-reference/interface/bridge/vlan/mvrp"
 sidebar_position: 1
 title: "mvrp"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/vlan/mvrp
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/bridge/vlan/mvrp 
-**类型：** Directory
+**类型：** 目录
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="bridge" typ="iface_enum">MVRP 属性所属的网桥接口。</ArgTableRow>

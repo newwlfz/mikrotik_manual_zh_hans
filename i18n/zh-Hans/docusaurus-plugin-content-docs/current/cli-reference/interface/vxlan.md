@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/interface/vxlan"
 title: "vxlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vxlan
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/vxlan 
-**类型：** Directory
+**类型：** 目录
 
-创建并配置 Virtual eXtensible Local Area Network (VXLAN) 接口，用于在路由式 IPv4 或 IPv6 底层网络之上构建二层覆盖网络。接口可携带 `comment`。有关转发、配置示例和硬件卸载的信息，请参阅 [VXLAN 指南](/docs/cli-reference/interface/vxlan)。
+创建并配置 Virtual eXtensible Local Area Network (VXLAN) 接口，用于在路由式 IPv4 或 IPv6 底层网络之上构建二层覆盖网络。接口可携带 `comment`。有关转发、配置示例和硬件卸载的信息，请参阅 [VXLAN 指南](./vxlan.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">VXLAN 接口是否已禁用。新接口默认启用。</ArgTableRow>
@@ -90,7 +86,7 @@ RCO 在 Internet-Draft `draft-herbert-vxlan-rco-00` 和 `draft-herbert-remotecsu
 , arp-timeout: time
  }">在未收到来自该地址的数据包后，ARP 条目的保留时长。`auto` 使用 `/ip/settings` 中的 `arp-timeout` 值，该值默认为 30s。默认值：`auto`。</ArgTableRow>
 <ArgTableRow arg="arp-accept" typ="bool">是否接受免费 ARP 应答，并为 `/ip/arp` 中尚不存在的地址创建新的 ARP 条目。默认值：`no`。</ArgTableRow>
-<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">启用或禁用接口上的 [Loop Protect](/docs/bridging-and-switching/user-guides/loop-protect)。`default` 等同于 `off`。默认：`default`。</ArgTableRow>
+<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">启用或禁用接口上的 [Loop Protect](../../bridging-and-switching/user-guides/loop-protect.md)。`default` 等同于 `off`。默认：`default`。</ArgTableRow>
 <ArgTableRow arg="loop-protect-send-interval" typ="time">接口上发送 Loop Protect 数据包的频率。默认：`5s`。</ArgTableRow>
 <ArgTableRow arg="loop-protect-disable-time" typ="time">检测到环路时接口被禁用的时长。`0` 表示永久禁用接口。默认：`5m`。</ArgTableRow>
 </ArgTable>

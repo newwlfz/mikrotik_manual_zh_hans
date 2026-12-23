@@ -3,10 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/mikrotik-beacon-manager"
 title: "MikroTik Beacon Manager"
 description: "用于配置 TG-BT5 系列 Bluetooth 标签的 MikroTik Beacon Manager 应用，提供 Android 和 iOS 指南以及标签广播格式。"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 MikroTik Beacon Manager 是一款用于配置 TG-BT5-XX 蓝牙标签的应用。

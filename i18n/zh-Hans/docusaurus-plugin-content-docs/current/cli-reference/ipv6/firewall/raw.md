@@ -2,17 +2,13 @@
 sidebar_key: "cli-reference/ipv6/firewall/raw"
 title: "raw"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/firewall/raw
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## ipv6/firewall/raw 
-**类型：** Directory
+## ipv6/firewall/raw
+**类型：** 目录
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="chain" typ="enum" mandatory="1">指定要将规则添加到哪个链。如果输入的名称与已定义链的名称不匹配，则将创建新链。</ArgTableRow>

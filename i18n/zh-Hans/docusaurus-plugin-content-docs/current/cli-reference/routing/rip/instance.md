@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/routing/rip/instance"
 sidebar_position: 1
 title: "instance"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rip/instance
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## routing/rip/instance 
-**类型：** Directory
+**类型：** 目录
 
-RIP 实例。实例用于设置地址族、RIP 通告的路由以及路由过滤器。其接口在 `/routing/rip/interface-template` 中选择。请参阅 [RIP](/docs/user-guides/routing-and-networking-protocols/unicast)。
+RIP 实例。实例用于设置地址族、RIP 通告的路由以及路由过滤器。其接口在 `/routing/rip/interface-template` 中选择。请参阅 [RIP](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
 RIP 路由的最大度量值为 15。度量值大于 15 被视为“无穷大”，具有此类度量值的路由被视为不可达。因此，RIP 不能用于任意两台路由器之间跳数超过 15 的网络；使用大于 1 的 redistribute 度量值会进一步降低该最大跳数。
 

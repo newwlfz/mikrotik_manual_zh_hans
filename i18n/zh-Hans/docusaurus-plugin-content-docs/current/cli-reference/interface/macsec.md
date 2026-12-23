@@ -2,20 +2,16 @@
 sidebar_key: "cli-reference/interface/macsec"
 title: "macsec"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/macsec
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/macsec 
-**Conditions:** !smips
-**类型：** Directory
+**条件：** !smips
+**类型：** 目录
 
-在以太网链路上创建 MACsec 接口，并查看其安全通道（SC）和安全关联（SA）统计信息。接口可以携带 `comment`，新接口默认启用。RouterOS 在两端对等设备上使用匹配的静态 CAK 和 CKN 值；不支持自动 dot1x 密钥下发。`tx-sc-*` 和 `rx-sc-*` 行是每个 SC 的聚合计数器，而 `tx-sa-*` 和 `rx-sa-*` 行是各个 SA 槽位的数组。有关配置、MTU、协商和故障排查，请参阅 [MACsec](/docs/cli-reference/interface/macsec)。
+在以太网链路上创建 MACsec 接口，并查看其安全通道（SC）和安全关联（SA）统计信息。接口可以携带 `comment`，新接口默认启用。RouterOS 在两端对等设备上使用匹配的静态 CAK 和 CKN 值；不支持自动 dot1x 密钥下发。`tx-sc-*` 和 `rx-sc-*` 行是每个 SC 的聚合计数器，而 `tx-sa-*` 和 `rx-sa-*` 行是各个 SA 槽位的数组。有关配置、MTU、协商和故障排查，请参阅 [MACsec](./macsec.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="inactive">MACsec 接口未处于活动状态。</ArgTableRow>

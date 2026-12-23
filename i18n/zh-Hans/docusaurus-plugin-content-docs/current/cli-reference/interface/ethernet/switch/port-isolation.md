@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/port-isolation"
 sidebar_position: 15
 title: "port-isolation"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port-isolation
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -62,7 +58,7 @@ CRS 交换机支持灵活的多级隔离功能，可用于用户访问控制、�
 **系统能力：** rbswitch
 **类型：** Directory
 
-端口隔离：限制端口进入的流量可以转发到的交换机端口。隔离仅在同一交换机芯片的端口之间生效。请参阅 [Switch chip features](/docs/bridging-and-switching/switch-chip-features) 的端口隔离章节。
+端口隔离：限制端口进入的流量可以转发到的交换机端口。隔离仅在同一交换机芯片的端口之间生效。请参阅 [交换芯片功能](../../../../bridging-and-switching/switch-chip-features.md) 的端口隔离章节。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="I" typ="invalid">无效：交换芯片不使用该设置。</ArgTableRow>

@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/interface/bonding"
 title: "bonding"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bonding
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## interface/bonding 
-**类型：** Directory
+## interface/bonding
+**类型：** 目录
 
-[Bonding](/docs/cli-reference/interface/bonding) 用于高可用性解决方案中。
+[Bonding](./bonding.md) 用于高可用性解决方案中。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled.</ArgTableRow>
@@ -24,8 +20,8 @@ translation_source: "tm"
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">bonding 接口的名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">最大传输单元，单位为字节。必须小于或等于 bonding 从接口的最小 L2MTU 值。</ArgTableRow>
-<ArgTableRow arg="forced-mac-address" typ="macAddr">默认情况下，bonding 接口将使用第一个选定从接口的 MAC 地址。此属性允许为 bond 接口配置静态 MAC 地址（全零、广播或组播地址不适用）。RouterOS 会自动更改从接口的 MAC 地址，并将在 [`/interface/ethernet`](/docs/cli-reference/interface/ethernet) 配置导出中可见</ArgTableRow>
-<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[地址解析协议](/docs/getting-started/networking-fundamentals#arp-and-tying-it-all-together)模式。</ArgTableRow>
+<ArgTableRow arg="forced-mac-address" typ="macAddr">默认情况下，bonding 接口将使用第一个选定从接口的 MAC 地址。此属性允许为 bond 接口配置静态 MAC 地址（全零、广播或组播地址不适用）。RouterOS 会自动更改从接口的 MAC 地址，并将在 [`/interface/ethernet`](./ethernet.md) 配置导出中可见</ArgTableRow>
+<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[地址解析协议](../../getting-started/networking-fundamentals.md#arp-and-tying-it-all-together)模式。</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }">未从该 IP 收到数据包后，ARP 记录在 ARP 表中保留的时长。值 auto 等于 IP/Settings 中 arp-timeout 的值，默认为 30s。</ArgTableRow>
@@ -68,7 +64,7 @@ translation_source: "tm"
 </ArgTableRow>
 
 <ArgTableRow arg="min-links" typ="num">需要多少个活动从链路才能使 bonding 激活。</ArgTableRow>
-<ArgTableRow arg="mlag-id" typ="num">更改 bonding 接口的 [MLAG](/docs/high-availability-solutions/multi-chassis-link-aggregation-group) ID。两台对等设备上应使用相同的 MLAG ID，才能成功创建单个 MLAG。[`mlag-peer-port`](/docs/cli-reference/interface/bridge#mlag-peer-port) 不应配置 MLAG ID。</ArgTableRow>
+<ArgTableRow arg="mlag-id" typ="num">更改 bonding 接口的 [MLAG](../../high-availability-solutions/multi-chassis-link-aggregation-group.md) ID。两台对等设备上应使用相同的 MLAG ID，才能成功创建单个 MLAG。[`mlag-peer-port`](./bridge.md#mlag-peer-port) 不应配置 MLAG ID。</ArgTableRow>
 <ArgTableRow arg="lacp-user-key" typ="num">指定端口键的高 10 位。低 6 位根据各端口的链路速率和双工模式自动分配。</ArgTableRow>
 <ArgTableRow arg="lacp-mode" typ="enum (passive | active) { passive:0, active:1 }">
 指定端口以主动方式还是被动方式参与 LACP。
@@ -77,7 +73,7 @@ translation_source: "tm"
 </ArgTableRow>
 
 <ArgTableRow arg="lacp-strict" typ="bool">
-启用后，`min-links` 仅统计处于活动聚合器（aggregator）中、且处于 collecting 和 distributing 状态的从属接口。只有当相应数量的从属接口完成 LACP 协商后，bond 才会报告为 running。禁用后，它统计活动聚合器中链路正常的从属接口数量；在没有 LACP 对端的情况下，该数量通常为 1。请与 `min-links` 一起使用。详情请参阅 [Bonding](/docs/cli-reference/interface/bonding)。仅适用于 `802.3ad` 模式。  
+启用后，`min-links` 仅统计处于活动聚合器（aggregator）中、且处于 collecting 和 distributing 状态的从属接口。只有当相应数量的从属接口完成 LACP 协商后，bond 才会报告为 running。禁用后，它统计活动聚合器中链路正常的从属接口数量；在没有 LACP 对端的情况下，该数量通常为 1。请与 `min-links` 一起使用。详情请参阅 [Bonding](./bonding.md)。仅适用于 `802.3ad` 模式。  
 默认值：no。
 </ArgTableRow>
 <ArgTableRow arg="lacp-system-id" typ="macAddr">指定用于 LACP 协商的 LACP system ID。</ArgTableRow>
@@ -93,7 +89,7 @@ translation_source: "tm"
 , [byte8] :string
 , [byte9] :string
  }
- }">EVPN 多归属的以太网段标识符（ESI）：10 字节十六进制数，以冒号分隔，例如 `00:00:00:00:00:00:03:33:33:33`。为将同一主机连接到多台 leaf 的各个 bond 配置相同的值。随后 leaf 会为其发布以太网段路由和自动发现路由（请参阅 [`/routing/bgp/evpn/esi`](/docs/cli-reference/routing/bgp/evpn/esi) 和 [EVPN](/docs/cli-reference/routing/bgp/evpn) 页面）。仅适用于 `802.3ad` 模式。</ArgTableRow>
+ }">EVPN 多归属的以太网段标识符（ESI）：10 字节十六进制数，以冒号分隔，例如 `00:00:00:00:00:00:03:33:33:33`。为将同一主机连接到多台 leaf 的各个 bond 配置相同的值。随后 leaf 会为其发布以太网段路由和自动发现路由（请参阅 [`/routing/bgp/evpn/esi`](../routing/bgp/evpn/esi.md) 和 [EVPN](../routing/bgp/evpn.md) 页面）。仅适用于 `802.3ad` 模式。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

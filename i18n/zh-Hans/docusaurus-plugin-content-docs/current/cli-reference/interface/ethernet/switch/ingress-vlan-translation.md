@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/ethernet/switch/ingress-vlan-translation"
 sidebar_position: 8
 title: "ingress-vlan-translation"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -53,7 +49,7 @@ translation_source: "tm"
 </ArgTable>
 下表列出了会触发已设置特定 VLAN 格式的规则的流量；请注意，带有 VLAN ID 0 标签的流量属于特殊情况，也会被纳入考虑。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
 | **any** | Accepts:Untagged trafficTagged trafficTagged traffic with priority setVLAN 0 trafficVLAN 0 traffic with priority set |
 | **priority-tagged-or-tagged** | Accepts:Tagged trafficTagged traffic with priority setVLAN 0 trafficVLAN 0 traffic with priority set |

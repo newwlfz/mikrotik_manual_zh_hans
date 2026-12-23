@@ -10,10 +10,10 @@ tags:
   - 'menu-hierarchy'
   - 'terminal'
 source: https://manual.mikrotik.com/docs/management-tools/console
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T02:51:25.099Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
 sidebar_label: "控制台"
 ---

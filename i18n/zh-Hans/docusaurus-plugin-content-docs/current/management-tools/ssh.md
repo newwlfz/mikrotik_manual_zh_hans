@@ -6,10 +6,7 @@ description: "RouterOS 内置 SSH 服务器和客户端。服务器支持自定�
 tags:
   - 'ssh'
 source: https://manual.mikrotik.com/docs/management-tools/ssh
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 RouterOS 提供用于远程管理路由器的 SSH（SSH v2）服务器，以及用于从路由器连接到其他设备的 SSH 客户端。客户端有两个命令：[`/system/ssh`](./ssh.md) 用于交互式会话和手动命令，[`/system/ssh-exec`](../cli-reference/system/ssh-exec.md) 用于在脚本和计划任务中非交互式使用。

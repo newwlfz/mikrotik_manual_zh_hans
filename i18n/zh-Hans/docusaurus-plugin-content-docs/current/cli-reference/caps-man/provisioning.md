@@ -3,18 +3,15 @@ sidebar_key: "cli-reference/caps-man/provisioning"
 sidebar_position: 9
 title: "provisioning"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/provisioning
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## caps-man/provisioning 
+## caps-man/provisioning
+
 **软件包：** wireless-rep
-**类型：** Directory
+**类型：** 目录
 
 为 CAP 的 radio 分配接口的规则。CAPsMAN 使用第一条与 radio 匹配的规则。当没有规则匹配时，它会创建已启用的静态接口，且不附带任何配置。
 

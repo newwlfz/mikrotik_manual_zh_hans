@@ -2,19 +2,15 @@
 sidebar_key: "cli-reference/snmp"
 title: "snmp"
 source: https://manual.mikrotik.com/docs/cli-reference/snmp
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## snmp 
-**类型：** Settings Directory
+## snmp
+**类型：** 设置目录
 
-`/snmp` 菜单用于启用 SNMP 代理并设置其常规行为：用于向 SNMPv3 客户端标识路由器的引擎 ID、代理应答所使用的地址和 VRF，以及 Trap 的发送方式。该代理默认关闭。实际可进行读写的团体（community）在 `/snmp/community` 菜单中定义。配置示例请参阅 [SNMP 指南](/docs/cli-reference/snmp)。
+`/snmp` 菜单用于启用 SNMP 代理并设置其常规行为：用于向 SNMPv3 客户端标识路由器的引擎 ID、代理应答所使用的地址和 VRF，以及 Trap 的发送方式。该代理默认关闭。实际可进行读写的团体（community）在 `/snmp/community` 菜单中定义。配置示例请参阅 [SNMP 指南](./snmp.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="bool">SNMP 代理是否应答查询并发送 trap。默认值：no。</ArgTableRow>

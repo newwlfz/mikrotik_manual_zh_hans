@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/pwr-line"
 title: "pwr-line"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pwr-line
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
@@ -34,7 +30,7 @@ translation_source: "tm"
 , arp-timeout: time
  }"></ArgTableRow>
 <ArgTableRow arg="arp-accept" typ="bool">是否接受免费 ARP 应答。</ArgTableRow>
-<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">启用或禁用接口上的 [Loop Protect](/docs/bridging-and-switching/user-guides/loop-protect)。`default` 等同于 `off`。默认：`default`。</ArgTableRow>
+<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">启用或禁用接口上的 [Loop Protect](../../bridging-and-switching/user-guides/loop-protect.md)。`default` 等同于 `off`。默认：`default`。</ArgTableRow>
 <ArgTableRow arg="loop-protect-send-interval" typ="time">接口上发送 Loop Protect 数据包的频率。默认：`5s`。</ArgTableRow>
 <ArgTableRow arg="loop-protect-disable-time" typ="time">检测到环路时接口被禁用的时长。`0` 表示永久禁用接口。默认：`5m`。</ArgTableRow>
 </ArgTable>

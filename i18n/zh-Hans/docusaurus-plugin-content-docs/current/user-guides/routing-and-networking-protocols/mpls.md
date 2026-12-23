@@ -5,10 +5,7 @@ description: "RouterOS 中 MPLS 的工作原理：由 LDP 或 RSVP-TE 构建的�
 tags:
   - 'mpls'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 MPLS（多协议标签交换）通过附加在数据包上的标签转发数据包，而不是通过 IP 首部中的目的地址。转发决策（出接口和下一跳路由器）是对标签的查找，比路由查找（最长匹配前缀）更简单。

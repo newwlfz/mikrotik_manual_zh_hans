@@ -3,7 +3,10 @@ sidebar_key: "cli-reference/system/license/output"
 sidebar_position: 2
 title: "output"
 source: https://manual.mikrotik.com/docs/cli-reference/system/license/output
-captured_at: '2026-12-21T10:04:37.938Z'
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 ---
 
 -----------

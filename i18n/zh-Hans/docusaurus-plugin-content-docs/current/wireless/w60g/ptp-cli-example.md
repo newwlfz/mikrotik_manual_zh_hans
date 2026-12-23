@@ -1,6 +1,6 @@
 ---
 sidebar_key: "wireless/w60g/ptp-cli-example"
-sidebar_position: 5
+sidebar_position: 4
 title: "PtP CLI 示例"
 description: "本页提供一个分步 CLI 示例，用于在两台 MikroTik W60G 设备之间配置透明无线网桥，包括通过 MAC-Telnet 连接、使用接口成员设置网桥，以及在网桥模式下建立无线连接。"
 tags:
@@ -8,116 +8,94 @@ tags:
   - 'wireless'
   - 'ptp'
 source: https://manual.mikrotik.com/docs/wireless/w60g/ptp-cli-example
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T01:43:17.375Z"
+captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 sidebar_label: "PtP CLI 示例"
 ---
 
-## 摘要 {#summary}
+本示例通过透明的 60 GHz 网桥连接两个 Ethernet 网络。将 SSID 和密码替换为你自己的值，并将 `region` 设置为使用这些设备的地区。
 
-本示例演示如何在 CLI 中在一台 W60G 设备与另一台 W60G 设备之间配置透明无线网桥。
+## 连接到设备 {#connect-to-the-device}
 
-本示例在空配置状态下使用 [[WinBox](https://mikrotik.com/download)] 工具完成。
-
-## 逐步连接设备 {#connect-to-the-device-step-by-step}
-
-- 配置重置后，仅可使用 mac-telnet。
-   通过设备的 MAC 地址连接设备，或使用 WinBox 中的 New terminal，执行以下命令以查找 W60G 设备的 MAC 地址：
+本示例从空配置开始。要删除当前配置，请使用以下命令：
 
 ```ros
-/ip/neighbor/print
+/system/reset-configuration no-defaults=yes
 ```
 
-- 要连接到 W60G 设备，请执行以下命令：
+:::warning
+此命令会清除设备的配置。如有需要，请先[备份](../../getting-started/configuration-management/backup.md)。
+:::
 
-```ros
-/tool/mac-telnet/mac-address
-```
+重置后，设备没有 IP 地址。请使用 WinBox 通过其 MAC 地址连接，或从同一网络中的另一台 RouterOS 设备使用 MAC Telnet 连接：
 
-- 输入用户名和密码。默认用户名为 **admin**，且未设置密码：
+1. 查找设备的 MAC 地址：
 
-```ros
-[admin@KD_GW] > /tool/mac-telnet C4:AD:34:84:EE:5D
-Login: admin
-Password:
-Trying C4:AD:34:84:EE:5D...
-Connected to C4:AD:34:84:EE:5D
-```
+   ```ros
+   /ip/neighbor/print
+   ```
 
-## 配置网桥 {#configure-bridge}
+2. 连接到该地址并登录：
 
-- 要添加新网桥并为其分配网桥成员，请执行以下命令：
+   ```ros
+   /tool/mac-telnet C4:AD:34:84:EE:5D
+   ```
+
+默认用户名为 `admin`。如果设备标签上有密码，请使用该密码。否则，密码为空。要确认已连接到正确的设备，请比较 `/system/routerboard/print` 输出中的型号和序列号。
+
+## 配置网桥设备 {#configure-the-bridge-device}
+
+处于 `bridge` 模式的设备是链路的接入点。`put-stations-in-bridge` 会将已连接站点的接口添加到网桥：
 
 ```ros
 /interface/bridge/add name=bridge
+/ip/address/add address=192.168.99.1/24 interface=bridge
+/interface/w60g/set wlan60-1 mode=bridge region=eu \
+    ssid=MySSID password=choosepassword \
+    put-stations-in-bridge=bridge disabled=no
+/interface/bridge/port/add bridge=bridge interface=ether1
 ```
 
-&emsp;&emsp;   要检查网桥是否已创建，请执行命令：
+## 配置站点设备 {#configure-the-station-device}
+
+使用相同的 SSID 和密码。在站点上，将 `wlan60-1` 接口添加到网桥：
 
 ```ros
-[admin@MikroTik] > /interface/bridge/print
-Flags: X - disabled, R - running
-0 R name="bridge" mtu=auto actual-mtu=1500 l2mtu=65535 arp=enabled arp-timeout=auto mac-address=1A:7F:BB:41:B0:94 protocol-mode=rstp  fast-forward=yes igmp-snooping=no auto-mac=yes ageing-time=5m priority=0x8000 max-message-age=20s forward-delay=15s transmit-hold-count=6  vlan-filtering=no dhcp-snooping=no
+/interface/bridge/add name=bridge
+/interface/bridge/port/add bridge=bridge interface=wlan60-1
+/ip/address/add address=192.168.99.2/24 interface=bridge
+/interface/w60g/set wlan60-1 mode=station-bridge region=eu \
+    ssid=MySSID password=choosepassword disabled=no
+/interface/bridge/port/add bridge=bridge interface=ether1
 ```
 
-- 将接口成员（ether1 和 wlan60-1）添加到新建的网桥：
+每个块中的最后一条命令都会桥接 `ether1`。此时会话可能会断开。如果发生这种情况，请重新连接设备。
+
+:::warning
+当无线链路已连通时，不要将设备的 Ethernet 端口留在同一网络中。Ethernet 网络与无线链路会形成环路，ping 可能通过网线而不是无线链路传输。
+:::
+
+## 检查链路 {#check-the-link}
+
+在网桥设备上，当 station 已连接时，station 接口带有 `R` 标志：
 
 ```ros
-[admin@MikroTik] > /interface/bridge/port/add interface=ether1 bridge=bridge
-[admin@MikroTik] > /interface/bridge/port/add interface=wlan60-1 bridge=bridge
-[admin@MikroTik] > /interface/bridge/port/print
-Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
-#     INTERFACE                              BRIDGE                              HW   PVID PRIORITY  PATH-COST INTERNAL-PATH-COST    HORIZON
-0     ether1                                 bridge                             yes     1     0x80         10                 10       none
-1 I   wlan60-1                               bridge                                     1     0x80         10                 10       none
+[admin@MikroTik] > /interface/w60g/station/print detail
+Flags: R - RUNNING
+0  R name="wlan60-station-1" parent=wlan60-1 remote-address=04:CE:14:F7:89:04
+     mtu=1500 mac-address=04:CE:14:F7:88:F7 arp=enabled arp-timeout=auto
+     put-in-bridge=parent
 ```
 
-## 设置无线连接 {#set-up-wireless-connection}
-
-之前说明的所有步骤与 Bridge 和 Station 设备相同。配置无线接口时，需要使用不同的模式。  
-  
-### 用于网桥设备 {#for-bridge-device}
-
-- 选择 SSID、密码、频率，并选择 bridge 模式选项，该选项将在本配置中充当 **网桥**，请参见示例；
-- 设置所需参数后，启用 W60G 接口：
+在 station 上 ping 网桥设备，以检查流量是否通过该链路：
 
 ```ros
-[admin@MikroTik] > /interface/w60g/set wlan60-1 mode=bridge frequency=auto ssid=MySSID password=choosepassword put-stations-in-bridge=bridge isolate-stations=yes
-[admin@MikroTik] > /interface/w60g/print
-Flags: X - disabled, R - running 
-0 X name="wlan60-1" mtu=1500 l2mtu=1600 mac-address=C4:AD:34:84:EE:5E arp=enabled arp-timeout=auto region=no-region-set mode=bridge ssid="MySSID"  frequency=auto default-scan-list=58320,60480,62640,64800 password="choosepassword" tx-sector=auto put-stations-in-bridge=bridge isolate-stations=yes
-[admin@MikroTik] > /interface/w60g/enable wlan60-1
+/ping 192.168.99.1 count=3
 ```
 
-### 用于 station 设备 {#for-station-device}
+在所有设备上设置管理员密码。
 
-- 选择与网桥设备相同的 SSID、密码和频率，并选择 station-bridge 模式选项，该选项将在本配置中充当 **站点**，请参见示例；
-- 设置所需参数后，启用 W60G 接口：
-
-```ros
-[admin@MikroTik] > /interface/w60g/set wlan60-1 mode=station-bridge frequency=auto ssid=MySSID password=choosepassword
-[admin@MikroTik] > /interface/w60g/print
-Flags: X - disabled, R - running 
-0 X name="wlan60-1" mtu=1500 l2mtu=1600 mac-address=C4:AD:34:84:EE:5E arp=enabled arp-timeout=auto region=no-region-set mode=station-bridge  ssid="MySSID" frequency=auto default-scan-list=58320,60480,62640,64800 password="choosepassword" tx-sector=auto put-stations-in-bridge=bridge isolate-stations=yes
-[admin@MikroTik] > /interface/w60g/enable wlan60-1
-```
-
-## 附加配置 {#additional-configuration}
-
-应在完成前面说明的所有步骤后再建立链路。建议在两台设备上都设置管理员密码。
-
-## 故障排除 {#troubleshooting}
-
-执行命令检查序列号和型号等设备设置，确保已连接到正确的设备：
-
-```ros
-[admin@MikroTik] > /system/routerboard/print
-```
-
-如果 bridge 设置中的 wlan60-1 接口处于非活动状态，且配置已正确完成，要在设备上启用该接口，请执行命令：
-
-```ros
-[admin@MikroTik] > /interface/w60g/enable wlan60-1 
-```
+如果链接无法打开，请参阅 W60G 页面的[故障排查部分](/docs/wireless/w60g/docs/wireless/w60g#troubleshoot)。

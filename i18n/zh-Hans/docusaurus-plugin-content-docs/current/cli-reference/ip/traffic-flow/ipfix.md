@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/ip/traffic-flow/ipfix"
 sidebar_position: 1
 title: "ipfix"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/traffic-flow/ipfix
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-22T03:26:24.076Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------

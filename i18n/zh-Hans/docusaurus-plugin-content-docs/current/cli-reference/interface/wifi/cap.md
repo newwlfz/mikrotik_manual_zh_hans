@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/interface/wifi/cap"
 sidebar_position: 3
 title: "cap"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/cap
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## interface/wifi/cap 
-**类型：** Settings Directory
+**类型：** 设置目录
 
-由 CAPsMAN 管理的接入点的 CAP 设置。请参阅 [WiFi CAPsMAN](/docs/cli-reference/interface/wifi/capsman)。
+由 CAPsMAN 管理的接入点的 CAP 设置。请参阅 [WiFi CAPsMAN](./capsman.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">该接入点是否作为 CAP 工作。CAP 模式（`/system/reset-configuration caps-mode=yes`）可启用该功能。默认值：no。</ArgTableRow>

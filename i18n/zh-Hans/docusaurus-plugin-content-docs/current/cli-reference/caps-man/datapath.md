@@ -3,18 +3,14 @@ sidebar_key: "cli-reference/caps-man/datapath"
 sidebar_position: 6
 title: "datapath"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/datapath
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
 ## caps-man/datapath 
 **软件包：** wireless-rep
-**类型：** Directory
+**类型：** 目录
 
 Datapath 配置文件：CAP 接口的客户端流量如何转发。
 

@@ -3,17 +3,13 @@ sidebar_key: "cli-reference/ip/ipsec/identity"
 sidebar_position: 2
 title: "identity"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/ipsec/identity
-captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-23T17:12:36.472Z'
 ---
 
 -----------
 
-## ip/ipsec/identity 
-**类型：** Directory
+## ip/ipsec/identity
+**类型：** 目录
 
 identity 是特定于远程对端的配置参数。identity 的主要用途是处理认证并验证对端的完整性。
 
