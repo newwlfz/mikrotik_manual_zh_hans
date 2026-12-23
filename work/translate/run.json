@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-23T16:51:05.305Z",
- "finished_at": "2026-12-23T16:56:49.514Z",
+ "started_at": "2026-12-23T16:59:29.060Z",
+ "finished_at": "2026-12-23T17:02:32.436Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 144,
- "translated_blocks": 60,
+ "translated": 84,
+ "translated_blocks": 0,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 60,
+ "llm_translated": 0,
  "tm_reused": 84,
- "pages": 4,
+ "pages": 3,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -40,58 +40,14 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 87,
+  "blocks": 0,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 3,
-  "units": 87,
-  "bySection": {
-   "docs": {
-    "blocks": 29,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.25": {
-    "blocks": 29,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.24": {
-    "blocks": 29,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   }
-  },
-  "pageList": [
-   {
-    "section": "docs",
-    "path": "cli-reference/system/routerboard/settings.md",
-    "blocks": 29,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/routerboard/settings.md",
-    "blocks": 29,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard/settings.md",
-    "blocks": 29,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   }
-  ],
+  "pages": 0,
+  "units": 0,
+  "bySection": {},
+  "pageList": [],
   "pageListTruncated": false
  },
  "pending_comments": 0,
@@ -128,9 +84,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 21758,
-  "completion": 17936,
-  "calls": 16
+  "prompt": 0,
+  "completion": 0,
+  "calls": 0
  },
  "model": "subq-savant-1.4-free",
  "error": null

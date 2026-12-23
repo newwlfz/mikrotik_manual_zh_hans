@@ -18937,9 +18937,9 @@
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/version-7.24/cli-reference/system/routerboard/settings.md",
    "source_sha256": "5e6d8c61732f1e45350b70eba0df961dddf311bb40d6bc51a8f8bae75b51b2a9",
    "source_blocks": "095d20fb34417f28f43dc5c5fd9fef2da9a57dde008d86db13ec1ecfd7d51206dd7276d8df778bf931efc895f87a40b3e474b87933c8983a003fb3355119d5e95c811b237ced5c4d7eef8455811ac344e9e71134c95e5e4ba6cf89f6e3f9d38e0dbb822049cae46ad7a4bc906a81a1c613151d948fcff6e61604dea7c7097551baa0b935",
-   "status": "partial",
-   "pendingBlocks": 29,
-   "overlay_sha256": "5e6d8c61732f1e45350b70eba0df961dddf311bb40d6bc51a8f8bae75b51b2a9",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "1b41335d576c6aceb4de402cbbda50077abefbd197c321d703605afbc9ddf605",
    "fence_checked_sha256": "0e34de17cd314d0522f10e4ec30f647f3c6eabad237eae224ff25ae11b894ce6",
    "rules_version": "db03b183177d0c4a",
    "refreshed_at": "2026-12-22T01:43:49+00:00",
@@ -18948,7 +18948,8 @@
     "tm_hits": 4,
     "reused_overlay": 0,
     "english": 25
-   }
+   },
+   "mdx_checked_sha256": "1b41335d576c6aceb4de402cbbda50077abefbd197c321d703605afbc9ddf605"
   },
   "versioned_docs/version-7.24/cli-reference/system/routerboard/upgrade.md": {
    "section": "docs-7.24",
@@ -47216,9 +47217,9 @@
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/version-7.25/cli-reference/system/routerboard/settings.md",
    "source_sha256": "5f54bd8f8712da501c7ac840df2948c5048f0fd64eecb82dca65f66b37983692",
    "source_blocks": "095d20fb34417f28f43dc5c5fd9fef2da9a57dde008d86db13ec1ecfd7d51206dd7276d8df778bf931efc895f87a40b3e474b87933c8983a003fb3355119d5e95c811b237ced5c4d7eef8455811ac344e9e71134c95e5e4ba6cf89f6e3f9d38e0dbb822049cae46ad7a4bc906a81a1c613151d948fcff6e61604dea7c7097551baa0b935",
-   "status": "partial",
-   "pendingBlocks": 29,
-   "overlay_sha256": "5f54bd8f8712da501c7ac840df2948c5048f0fd64eecb82dca65f66b37983692",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "90e203b20b6dc1386dee0457bd5e0da81c08dcaa6d57a4526ff22e7025802037",
    "fence_checked_sha256": "8c6f5f35265bee0450bd87b8eabc657850f4a3fdf5ce8bf1545c46dddd5e251c",
    "rules_version": "db03b183177d0c4a",
    "refreshed_at": "2026-12-22T01:43:56+00:00",
@@ -47227,7 +47228,8 @@
     "tm_hits": 4,
     "reused_overlay": 0,
     "english": 25
-   }
+   },
+   "mdx_checked_sha256": "90e203b20b6dc1386dee0457bd5e0da81c08dcaa6d57a4526ff22e7025802037"
   },
   "versioned_docs/version-7.25/cli-reference/system/routerboard/upgrade.md": {
    "section": "docs-7.25",
@@ -57307,7 +57309,7 @@
     "reused_overlay": 0,
     "english": 114
    },
-   "fence_checked_sha256": "c040be87abfd688e11277f88b0431e7b64e53b1d489f5c19d547a1aaeaabc3b5",
+   "fence_checked_sha256": "a1663e484ee77972680bbb5fcdc78a51bdf17d08037e1429ed5a7f57b5f35f7b",
    "rules_version": "db03b183177d0c4a"
   },
   "docs/bridging-and-switching/user-guides/wireless-vlan-trunk.md": {
@@ -76815,9 +76817,9 @@
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/system/routerboard/settings.md",
    "source_sha256": "297c8a20ee051da6b763c6ad1da48ba542f30976df230c47becae056b4eeed09",
    "source_blocks": "095d20fb34417f28f43dc5c5fd9fef2d0e827fcc008d86db13ec1ecf296a90a1dd7276d8df778bf931efc895f87a40b3e474b87999c25386e3e802b75119d5e95c811b237ced5c4d7eef8455811ac344e9e71134c95e5e4ba6cf89f6e3f9d38e0dbb822049cae46ad7a4bc906a81a1c613151d948fcff6e61604dea7c7097551baa0b935",
-   "status": "partial",
-   "pendingBlocks": 29,
-   "overlay_sha256": "297c8a20ee051da6b763c6ad1da48ba542f30976df230c47becae056b4eeed09",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "c26431e5f4652b80112f3e316774551ecef32c3cb9eaf535920d5778811f42c4",
    "fence_checked_sha256": "ae558aca128f1d8bb441eae69f825b456d5059aa7838e3a41116150a14fe69e2",
    "refreshed_at": "2026-12-22T01:44:04+00:00",
    "refresh": {
@@ -76826,7 +76828,8 @@
     "reused_overlay": 0,
     "english": 25
    },
-   "rules_version": "db03b183177d0c4a"
+   "rules_version": "db03b183177d0c4a",
+   "mdx_checked_sha256": "c26431e5f4652b80112f3e316774551ecef32c3cb9eaf535920d5778811f42c4"
   },
   "docs/cli-reference/system/routerboard/upgrade.md": {
    "section": "docs",
@@ -96002,5 +96005,5 @@
    }
   }
  },
- "generated_at": "2026-12-23T16:55:33+00:00"
+ "generated_at": "2026-12-23T17:01:02+00:00"
 }

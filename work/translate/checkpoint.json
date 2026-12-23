@@ -1,108 +1,63 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261223T165105Z-67dc4e",
- "started_at": "2026-12-23T16:51:05.305Z",
- "started_ms": 1798044665305,
+ "run_id": "20261223T165929Z-fc25bf",
+ "started_at": "2026-12-23T16:59:29.060Z",
+ "started_ms": 1798045169060,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1798046465305,
- "deadline": "2026-12-23T17:21:05.305Z",
+ "deadline_ms": 1798046969060,
+ "deadline": "2026-12-23T17:29:29.060Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-23T16:55:58.441Z",
- "stopped_ms": 1798044958441,
- "elapsed_ms": 293136,
- "headroom_ms": 1506864,
+ "finished_at": "2026-12-23T17:01:33.111Z",
+ "stopped_ms": 1798045293111,
+ "elapsed_ms": 124051,
+ "headroom_ms": 1675949,
  "cursor": {
   "section": "docs",
-  "file_rel": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "page_index": 4
+  "file_rel": "cli-reference/system/routerboard/settings.md",
+  "page_index": 3
  },
  "completed": [
   "docs-7.24/cli-reference/system/routerboard/settings.md",
   "docs-7.25/cli-reference/system/routerboard/settings.md",
-  "docs/cli-reference/system/routerboard/settings.md",
-  "docs/bridging-and-switching/user-guides/spanning-tree-protocol.md"
+  "docs/cli-reference/system/routerboard/settings.md"
  ],
- "completed_pages": 4,
+ "completed_pages": 3,
  "pending": {
-  "blocks": 87,
+  "blocks": 0,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 3,
-  "units": 87,
-  "bySection": {
-   "docs": {
-    "blocks": 29,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.25": {
-    "blocks": 29,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.24": {
-    "blocks": 29,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   }
-  },
-  "pageList": [
-   {
-    "section": "docs",
-    "path": "cli-reference/system/routerboard/settings.md",
-    "blocks": 29,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/routerboard/settings.md",
-    "blocks": 29,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard/settings.md",
-    "blocks": 29,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   }
-  ],
+  "pages": 0,
+  "units": 0,
+  "bySection": {},
+  "pageList": [],
   "pageListTruncated": false
  },
  "tm": {
-  "baseline_entries": 67747,
+  "baseline_entries": 67801,
   "shard_files": 1924,
   "shard_entries": 70023,
   "merged_entries": 67801
  },
  "counts": {
-  "translated": 144,
-  "llm_translated": 60,
+  "translated": 84,
+  "llm_translated": 0,
   "tm_reused": 84,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261223T163219Z-a53070",
+  "run_id": "20261223T165105Z-67dc4e",
   "locale": "zh-Hans",
-  "started_at": "2026-12-23T16:32:19.563Z",
-  "finished_at": "2026-12-23T16:46:08.507Z",
+  "started_at": "2026-12-23T16:51:05.305Z",
+  "finished_at": "2026-12-23T16:55:58.441Z",
   "stopped": "done",
   "limit": null,
-  "translated": 8005,
-  "tm_merged_entries": 67747
+  "translated": 144,
+  "tm_merged_entries": 67801
  }
 }
