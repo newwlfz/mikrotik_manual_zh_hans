@@ -3,6 +3,10 @@ sidebar_key: "cli-reference/ip/cloud/back-to-home-file/settings"
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/cloud/back-to-home-file/settings
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -11,29 +15,29 @@ captured_at: '2026-12-21T10:04:37.938Z'
 **系统能力：** cloud-vpn
 **类型：** Settings Directory
 
-State of the File Share service: its DNS name, certificate and connection to the relay servers. The service starts with the first share in [`/ip/cloud/back-to-home-file`](/docs/cli-reference/ip/cloud/back-to-home-file) and stops when the last one is removed. For an explanation, see [How File Share works](/docs/network-management/cloud/file-share#how-file-share-works).
+File Share 服务状态：DNS 名称、证书以及与中继服务器的连接。该服务在第一个共享项添加到 [`/ip/cloud/back-to-home-file`](/docs/cli-reference/ip/cloud/back-to-home-file) 时启动，在最后一个共享项被删除时停止。有关说明，请参阅 [File Share 的工作原理](/docs/network-management/cloud/file-share#how-file-share-works)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="prefer-relay-code" typ="string">Code of the relay region to prefer, from `relay-regions`, for example `EUR1`. When it is empty, the router picks a relay by its round-trip time (`relay-rtts`). Default: empty.</ArgTableRow>
+<ArgTableRow arg="prefer-relay-code" typ="string">首选中继区域的代码，来自 `relay-regions`，例如 `EUR1`。当该值为空时，路由器根据往返时间（`relay-rtts`）选择中继。默认：空。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="enabled" typ="bool">`yes` while at least one share exists and the service runs. It changes to `no` when you remove the last share.</ArgTableRow>
-<ArgTableRow arg="dns-name" typ="string">Name the shares are served under: `<serial>.routingthecloud.net`, with the serial number in lower case. When the router uses the relay, the name resolves to the relay.</ArgTableRow>
+<ArgTableRow arg="enabled" typ="bool">当至少存在一个共享且服务正在运行时为 `yes`。删除最后一个共享后，该值变为 `no`。</ArgTableRow>
+<ArgTableRow arg="dns-name" typ="string">共享通过以下名称提供服务：`<serial>.routingthecloud.net`，序列号使用小写。当路由器使用中继时，该名称解析到中继。</ArgTableRow>
 <ArgTableRow arg="status" typ="string">
-State of the service, for example:
-- `getting cert status: requesting SSL certificate`, `requesting validation`, `requesting authorization`, `requesting order finalization` - The router is getting the Let's Encrypt certificate.
-- `running` - The service runs.
+服务状态，例如：
+- `getting cert status: requesting SSL certificate`、`requesting validation`、`requesting authorization`、`requesting order finalization` - 路由器正在获取 Let's Encrypt 证书。
+- `running` - 服务正在运行。
 </ArgTableRow>
 <ArgTableRow arg="relay-rtts" typ="multi { code: string
- }">Round-trip time to each relay region over IPv4 and IPv6, for example `EUR1 (ip4: 1.103ms, ip6: timeout)`.</ArgTableRow>
-<ArgTableRow arg="relay-ipv4-status" typ="string">Connection to the relay over IPv4, for example `connected (region: EUR1 ip: <relay address> rtt: 1.103ms reachable: unknown )`.</ArgTableRow>
-<ArgTableRow arg="relay-ipv6-status" typ="string">Connection to the relay over IPv6, for example `testing rtt` while the router measures the round-trip time.</ArgTableRow>
+ }">每个中继区域的 IPv4 和 IPv6 往返时间，例如 `EUR1 (ip4: 1.103ms, ip6: timeout)`。</ArgTableRow>
+<ArgTableRow arg="relay-ipv4-status" typ="string">通过 IPv4 与中继的连接，例如 `connected (region: EUR1 ip: <relay address> rtt: 1.103ms reachable: unknown )`。</ArgTableRow>
+<ArgTableRow arg="relay-ipv6-status" typ="string">通过 IPv6 与中继的连接，例如路由器测量往返时间时显示 `testing rtt`。</ArgTableRow>
 <ArgTableRow arg="relay-regions" typ="multi { code: string
- }">Relay regions the router can use, for example `EUR1` and `USA1`. Use a code from this list in `prefer-relay-code`.</ArgTableRow>
+ }">路由器可使用的中继区域，例如 `EUR1` 和 `USA1`。在 `prefer-relay-code` 中使用此列表中的代码。</ArgTableRow>
 <ArgTableRow arg="relay-addresses" typ="multi { address: ipAddr
- }">IPv4 addresses of the relay servers, one per region.</ArgTableRow>
+ }">中继服务器的 IPv4 地址，每个区域一个。</ArgTableRow>
 <ArgTableRow arg="relay-addresses-ipv6" typ="multi { address: ip6Addr
- }">IPv6 addresses of the relay servers, one per region.</ArgTableRow>
-<ArgTableRow arg="certificate" typ="enum (none)">Certificate the shares use, `fileshare-<serial>.routingthecloud.net` in `/certificate`. `none` after `remove-certificate`.</ArgTableRow>
+ }">中继服务器的 IPv6 地址，每个区域一个。</ArgTableRow>
+<ArgTableRow arg="certificate" typ="enum (none)">共享所使用的证书，位于 `/certificate` 中的 `fileshare-<serial>.routingthecloud.net`。执行 `remove-certificate` 后为 `none`。</ArgTableRow>
 </ArgTable>

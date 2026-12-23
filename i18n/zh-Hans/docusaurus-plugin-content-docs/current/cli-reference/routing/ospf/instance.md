@@ -4,6 +4,10 @@ sidebar_position: 2
 title: "instance"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -11,7 +15,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 ## routing/ospf/instance 
 **类型：** Directory
 
-An OSPF instance holds the protocol version, router ID, redistribution and filter settings. Areas, interface templates and static neighbors refer to it by name. See the [OSPF configuration guide](/docs/user-guides/routing-and-networking-protocols/unicast).
+OSPF 实例保存协议版本、router ID、重分发和过滤设置。区域、接口模板和静态邻居通过名称引用该实例。请参阅 [OSPF 配置指南](/docs/user-guides/routing-and-networking-protocols/unicast)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
@@ -19,28 +23,27 @@ An OSPF instance holds the protocol version, router ID, redistribution and filte
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Name of the OSPF instance. Areas refer to the instance by this name.</ArgTableRow>
-<ArgTableRow arg="version" typ="enum (2 | 3)">OSPF version this instance will be running (v2 for IPv4, v3 for IPv6).</ArgTableRow>
-<ArgTableRow arg="vrf" typ="enum">The VRF table this OSPF instance operates on.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">OSPF 实例的名称。区域通过此名称引用该实例。</ArgTableRow>
+<ArgTableRow arg="version" typ="enum (2 | 3)">该实例将运行的 OSPF 版本（IPv4 使用 v2，IPv6 使用 v3）。</ArgTableRow>
+<ArgTableRow arg="vrf" typ="enum">该 OSPF 实例所运行的 VRF 表。</ArgTableRow>
 <ArgTableRow arg="router-id" typ="alt { ip: ipAddr
 , id: enum
- }">OSPF Router ID. Can be set explicitly as an IP address, or as the name of the router-id instance. It cannot be unset. The value `main` uses the dynamic ID of the `main` entry in `/routing/id`, which is one of the router's addresses. Set an explicit address (for example, a loopback address) for a stable ID. Every router needs a unique ID: with a duplicate ID the adjacency stays in `ExStart` (see [OSPF troubleshooting](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq)).</ArgTableRow>
-<ArgTableRow arg="out-filter-select" typ="enum" unset="1">Name of the routing filter select chain, used for output selection. Output operates only with **external** routes.</ArgTableRow>
-<ArgTableRow arg="out-filter-chain" typ="enum" unset="1">Name of the [routing filter](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering#route-filtering) chain applied to routes exported as external LSAs. The filter properties `ospf-ext-type` (`type1` or `type2`) and `ospf-ext-metric` set the LSA type and metric, for example `set ospf-ext-type type2` and `set ospf-ext-metric 50` followed by `accept`.</ArgTableRow>
+ }">OSPF Router ID。可以显式设置为 IP 地址，或设置为 router-id 实例的名称。该值无法取消设置。值 `main` 使用 `/routing/id` 中 `main` 条目的动态 ID，该 ID 是路由器的某个地址。为保证 ID 稳定，请设置显式地址（例如环回地址）。每个路由器都需要唯一的 ID：ID 重复时，邻接关系会停留在 `ExStart` 状态（请参阅 [OSPF 故障排查](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq)）。</ArgTableRow>
+<ArgTableRow arg="out-filter-select" typ="enum" unset="1">用于输出选择的 `routing filter select` 链名称。输出仅处理**外部**路由。</ArgTableRow>
+<ArgTableRow arg="out-filter-chain" typ="enum" unset="1">应用于作为外部 LSA 导出的路由的 [路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering#route-filtering) 链的名称。过滤器属性 `ospf-ext-type`（`type1` 或 `type2`）和 `ospf-ext-metric` 用于设置 LSA 类型和度量值，例如 `set ospf-ext-type type2` 和 `set ospf-ext-metric 50`，后接 `accept`。</ArgTableRow>
 <ArgTableRow arg="originate-default" typ="enum (never | always | if-installed)" unset="1">
-Specifies the default route (`0.0.0.0/0`) distribution method.
-- `never` - Never advertise the default route, also when a redistributed protocol has one.
-- `always` - Advertise `0.0.0.0/0`, also when the router has no default route. It is an external type-1 route unless `out-filter-chain` changes it.
-- `if-installed` - Advertise the default route only while the router has an active default route. The route is withdrawn when the default route becomes inactive.
-
-If unset, the default route of a redistributed protocol is advertised like its other routes. The default route from `always` or `if-installed` also goes through `out-filter-chain`, which can change its attributes or reject it.
+指定默认路由（`0.0.0.0/0`）的发布方式。
+- `never` - 从不发布默认路由，即使被重分发的协议存在默认路由也是如此。
+- `always` - 发布 `0.0.0.0/0`，即使路由器没有默认路由也是如此。除非 `out-filter-chain` 对其进行修改，否则该路由为外部 type-1 路由。
+- `if-installed` - 仅在路由器存在活动默认路由时发布默认路由。当默认路由变为非活动状态时，该路由会被撤销。
+如果未设置，被重分发协议的默认路由会像其其他路由一样发布。来自 `always` 或 `if-installed` 的默认路由也会经过 `out-filter-chain`，该链可以修改其属性或拒绝该路由。
 </ArgTableRow>
-<ArgTableRow arg="in-filter-chain" typ="enum" unset="1">Name of the [routing filter](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering#route-filtering) chain used for incoming prefixes.</ArgTableRow>
+<ArgTableRow arg="in-filter-chain" typ="enum" unset="1">用于入站前缀的[路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering#route-filtering)链的名称。</ArgTableRow>
 <ArgTableRow arg="routing-table" typ="enum" unset="1"></ArgTableRow>
-<ArgTableRow arg="mpls-te-address" typ="address (flags=64)" unset="1">Address the router advertises as its MPLS traffic engineering router address. The instance originates it in an `opaque-area` LSA in the area set with `mpls-te-area`.</ArgTableRow>
-<ArgTableRow arg="mpls-te-area" typ="ipAddr" unset="1">The area used for MPLS traffic engineering. TE Opaque LSAs are generated in this area. No more than one OSPF instance can have `mpls-te-area` configured.</ArgTableRow>
-<ArgTableRow arg="domain-id" typ="address (flags=R)" unset="1">MPLS-related parameter. Identifies the OSPF domain of the instance. This value is attached to OSPF routes redistributed in BGP as VPNv4 routes as a BGP extended community attribute and used when BGP VPNv4 routes are redistributed back to OSPF to determine whether to generate an `inter-area` or `AS-external` LSA for that route. By default Null domain-id is used, as described in [RFC 4577](https://tools.ietf.org/html/rfc4577).</ArgTableRow>
-<ArgTableRow arg="domain-tag" typ="num" unset="1">If set, then used in route redistribution (as route-tag in all external LSAs generated by this router), and in route calculation (all external LSAs having this route tag are ignored). Needed for interoperability with older Cisco systems. By default not set.</ArgTableRow>
-<ArgTableRow arg="use-dn" typ="bool" unset="1">Forces use or ignoring of the DN bit. Useful in some CE-PE scenarios to inject `intra-area` routes into VRF. If a parameter is unset, then the DN bit is used according to RFC.</ArgTableRow>
-<ArgTableRow arg="redistribute" typ="ubit (connected, static, rip, ospf, isis, bgp, vpn, dhcp, fantasy, modem, bgp-mpls-vpn, slaac)" unset="1">Enable redistribution of specific route types. Redistributed routes become external LSAs with metric 1 and type 1, unless `out-filter-chain` changes them.</ArgTableRow>
+<ArgTableRow arg="mpls-te-address" typ="address (flags=64)" unset="1">路由器作为其 MPLS 流量工程路由器地址所通告的地址。该实例通过 `opaque-area` LSA，在使用 `mpls-te-area` 设置的区域中始发该地址。</ArgTableRow>
+<ArgTableRow arg="mpls-te-area" typ="ipAddr" unset="1">用于 MPLS 流量工程的区域。TE Opaque LSA 在该区域中生成。最多只能有一个 OSPF 实例配置 `mpls-te-area`。</ArgTableRow>
+<ArgTableRow arg="domain-id" typ="address (flags=R)" unset="1">MPLS 相关参数。标识该实例的 OSPF 域。该值作为 BGP 扩展团体属性附加到以 VPNv4 路由重分发到 BGP 的 OSPF 路由上，并在 BGP VPNv4 路由重分发回 OSPF 时用于确定为该路由生成 `inter-area` 还是 `AS-external` LSA。默认使用 Null domain-id，如 [RFC 4577](https://tools.ietf.org/html/rfc4577) 所述。</ArgTableRow>
+<ArgTableRow arg="domain-tag" typ="num" unset="1">如果设置，则在路由重分发中使用（作为此路由器生成的所有外部 LSA 中的 route-tag），并在路由计算中使用（所有带有此 route tag 的外部 LSA 都将被忽略）。与较旧的 Cisco 系统互操作时需要。默认不设置。</ArgTableRow>
+<ArgTableRow arg="use-dn" typ="bool" unset="1">强制使用或忽略 DN 位。在某些 CE-PE 场景中很有用，可将 `intra-area` 路由注入 VRF。如果未设置参数，则按照 RFC 使用 DN 位。</ArgTableRow>
+<ArgTableRow arg="redistribute" typ="ubit (connected, static, rip, ospf, isis, bgp, vpn, dhcp, fantasy, modem, bgp-mpls-vpn, slaac)" unset="1">启用特定路由类型的重分发。除非 `out-filter-chain` 对其进行修改，否则重分发的路由将成为度量值为 1、类型为 1 的外部 LSA。</ArgTableRow>
 </ArgTable>

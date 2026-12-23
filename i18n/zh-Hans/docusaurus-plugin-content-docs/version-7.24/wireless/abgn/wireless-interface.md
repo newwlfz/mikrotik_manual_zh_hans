@@ -7,11 +7,11 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "无线接口"
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "memory"
 ---
 
 ---
@@ -22,7 +22,7 @@ sidebar_label: "无线接口"
 
 RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.11b、802.11g、802.11n 和 802.11ac，并提供 WPA、WEP、AES 加密、无线分布式系统（WDS）、动态频率选择（DFS）、虚拟接入点、Nstreme 和 Nv2 专有协议等附加功能，以及更多特性。
 
-无线功能可工作于多种模式：客户端（station）、接入点、无线网桥等。客户端/station 也可工作于不同模式。支持的完整模式列表请参阅[无线站点模式](/docs/wireless/user-guides/wireless-station-modes)。
+无线功能可工作于多种模式：客户端（station）、接入点、无线网桥等。客户端/station 也可工作于不同模式。支持的完整模式列表请参阅[无线站点模式](../user-guides/wireless-station-modes.md)。
 
 ## 通用接口属性 {#general-interface-properties}
 
@@ -37,22 +37,22 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **amsdu-threshold** (*integer [0..8192]*；默认：**8192**) | 允许包含在 AMSDU 中的最大帧大小。 |
 | **antenna-gain** (*integer [0..4294967295]*；默认：**0**) | 天线增益，单位为 dBi，用于根据 **country** 规定计算最大发射功率。 |
 | **antenna-mode** (*ant-a \| ant-b \| rxa-txb \| txa-rxb*；默认： ) | 选择用于发送和接收的天线<ul><li><em>ant-a</em> - 仅使用“a”天线</li><li><em>ant-b</em> - 仅使用“b”天线</li><li><em>txa-rxb</em> - 使用“a”天线发送，“b”天线接收</li><li><em>rxa-txb</em> - 使用“b”天线发送，“a”天线接收</li></ul> |
-| **area** (*string*；默认： ) | 标识无线网络组。该值由 AP 通告，可在 [connect-list](/docs/wireless/abgn/wireless-interface#connect-list) 中通过 **area-prefix** 匹配。这是一项专有扩展。 |
-| **arp** (*disabled \| enabled \| proxy-arp \| reply-only*；默认：**enabled**) | [ARP](/docs/network-management/arp) |
+| **area** (*string*；默认： ) | 标识无线网络组。该值由 AP 通告，可在 [connect-list](./wireless-interface.md#connect-list) 中通过 **area-prefix** 匹配。这是一项专有扩展。 |
+| **arp** (*disabled \| enabled \| proxy-arp \| reply-only*；默认：**enabled**) | [ARP](../../network-management/arp.md) |
 | **arp-timeout** (*auto \| integer*；默认：**auto**) | ARP 超时是指不再收到来自该 IP 的数据包后，ARP 记录在 ARP 表中保留的时间。值 **auto** 等于 **/ip/settings** 中 **arp-timeout** 的值，默认值为 30s。 |
 | **band** (*2ghz-b \| 2ghz-b/g \| 2ghz-b/g/n \| 2ghz-onlyg \| 2ghz-onlyn \| 5ghz-a \| 5ghz-a/n \| 5ghz-onlyn \| 5ghz-a/n/ac \| 5ghz-onlyac \| 5ghz-n/ac*；默认： ) | 定义所使用的数据速率、信道频率和信道宽度的集合。 |
 | **basic-rates-a/g** (*12Mbps \| 18Mbps \| 24Mbps \| 36Mbps \| 48Mbps \| 54Mbps \| 6Mbps \| 9Mbps*；默认：**6Mbps**) | 与 **basic-rates-b** 属性类似，但用于 5ghz、5ghz-10mhz、5ghz-5mhz、5ghz-turbo、2.4ghz-b/g、2.4ghz-onlyg、2ghz-10mhz、2ghz-5mhz 和 2.4ghz-g-turbo 频段。 |
 | **basic-rates-b** (*11Mbps \| 1Mbps \| 2Mbps \| 5.5Mbps*；默认：**1Mbps**) | 基本速率列表，用于 2.4ghz-b、2.4ghz-b/g 和 2.4ghz-onlyg 频段。只有当客户端支持 AP 通告的所有基本速率时，客户端才会连接到 AP。只有当另一台 AP 的所有基本速率都得到支持时，AP 才会建立 WDS 链路。<br/>该属性仅在 AP 模式下生效，且需配置 <strong>rate-set</strong> 的值。 |
-| **bridge-mode** (*disabled \| enabled*；默认：**enabled**) | 允许使用 station-bridge 模式。[无线站点模式](/docs/wireless/user-guides/wireless-station-modes) |
+| **bridge-mode** (*disabled \| enabled*；默认：**enabled**) | 允许使用 station-bridge 模式。[无线站点模式](../user-guides/wireless-station-modes.md) |
 | **burst-time** (*integer \| disabled*；默认：**disabled**) | 以微秒为单位的时间，用于在不停止的情况下发送数据。请注意，在 burst-time 微秒期间，该网络中的其他无线网卡将无法发送数据。该设置仅适用于基于 AR5000、AR5001X 和 AR5001X+ 芯片组的网卡。 |
 | **channel-width** (*20/40/80/160mhz-Ceeeeeee \| 20/40/80/160mhz-XXXXXXXX \| 20/40/80/160mhz-eCeeeeee \| 20/40/80/160mhz-eeCeeeee \| 20/40/80/160mhz-eeeCeeee \| 20/40/80/160mhz-eeeeCeee \| 20/40/80/160mhz-eeeeeCee \| 20/40/80/160mhz-eeeeeeCe \| 20/40/80/160mhz-eeeeeeeC \| 20/40/80mhz-Ceee \| 20/40/80mhz-eCee \| 20/40/80mhz-eeCe \| 20/40/80mhz-eeeC \| 20/40/80mhz-XXXX \| 20/40mhz-Ce \| 20/40mhz-eC \| 20/40mhz-XX \| 40mhz-turbo \| 20mhz \| 10mhz \| 5mhz*；默认：**20mhz**) | 扩展信道（如 Ce、eC 等）用于添加额外的 20MHz 扩展信道，并指定其位于控制（主）信道的下方还是上方。扩展信道使 802.11n 设备可使用总计最多 40MHz（802.11ac 最多 160MHz）的频谱，从而提高最大吞吐量。带 XX 和 XXXX 扩展的信道宽度会根据每个频率上同时运行的设备数量，自动扫描较不拥挤的控制信道频率，并自动选择“C”——控制信道频率。 |
 | **comment** (*string*；默认： ) | 接口的简短描述 |
 | **compression** (*yes \| no*；默认：**no**) | 将该属性设置为 *yes* 将允许使用硬件压缩。无线接口必须支持硬件压缩。与不使用压缩的设备之间的连接仍可正常工作。 |
 | **country** (*国家名称 \| no\_country\_set*；默认：**etsi**) | 限制可用的频段、频率以及每个频率的最大发射功率。同时指定 **scan-list** 的默认值。值 *no\_country\_set* 是符合 FCC 的信道集合。 |
-| **default-ap-tx-limit** (*integer [0..4294967295]*；默认：**0**) | 对于不匹配 [access-list](/docs/wireless/abgn/wireless-interface#access-list) 中任何条目的客户端所使用的 **ap-tx-limit** 值。0 表示不限制。 |
-| **default-authentication** (*yes \| no*；默认：**yes**) | 在 AP 模式下，这是不匹配 [access-list](/docs/wireless/abgn/wireless-interface#access-list) 中任何条目的客户端的 **authentication** 值。在 station 模式下，这是不匹配 [connect-list](/docs/wireless/abgn/wireless-interface#connect-list) 中任何条目的 AP 的 **connect** 值。 |
-| **default-client-tx-limit** (*integer [0..4294967295]*；默认：**0**) | 对于不匹配 [access-list](/docs/wireless/abgn/wireless-interface#access-list) 中任何条目的客户端所使用的 **client-tx-limit** 值。0 表示不限制。 |
-| **default-forwarding** (*yes \| no*；默认：**yes**) | 对于不匹配 [access-list](/docs/wireless/abgn/wireless-interface#access-list) 中任何条目的客户端所使用的 **forwarding** 值。 |
+| **default-ap-tx-limit** (*integer [0..4294967295]*；默认：**0**) | 对于不匹配 [access-list](./wireless-interface.md#access-list) 中任何条目的客户端所使用的 **ap-tx-limit** 值。0 表示不限制。 |
+| **default-authentication** (*yes \| no*；默认：**yes**) | 在 AP 模式下，这是不匹配 [access-list](./wireless-interface.md#access-list) 中任何条目的客户端的 **authentication** 值。在 station 模式下，这是不匹配 [connect-list](./wireless-interface.md#connect-list) 中任何条目的 AP 的 **connect** 值。 |
+| **default-client-tx-limit** (*integer [0..4294967295]*；默认：**0**) | 对于不匹配 [access-list](./wireless-interface.md#access-list) 中任何条目的客户端所使用的 **client-tx-limit** 值。0 表示不限制。 |
+| **default-forwarding** (*yes \| no*；默认：**yes**) | 对于不匹配 [access-list](./wireless-interface.md#access-list) 中任何条目的客户端所使用的 **forwarding** 值。 |
 | **disable-running-check** (*yes \| no*；默认：**no**) | 设置为 **yes** 时，接口始终带有 running 标志。设置为 **no** 时，路由器会判断网卡是否处于工作状态——对 AP 而言，需要有一个或多个客户端注册到它；对 station 而言，需要已连接到 AP。 |
 | **disabled** (*yes \| no*；默认：**yes**) | 接口是否被禁用 |
 | **disconnect-timeout** (*time [0s..15s]*；默认：**3s**) | 该时间间隔从最低数据速率上第三次发送失败开始计算。此时，最低数据速率上已有 3 \* (**hw-retries** + 1) 次帧发送失败。在 **disconnect-timeout** 期间，数据包将按 **on-fail-retry-time** 间隔重试发送。如果在 **disconnect-timeout** 期间仍无法成功发送任何帧，则连接关闭，并将此事件记录为“extensive data loss”。帧成功发送会重置该计时器。 |
@@ -66,8 +66,8 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **ht-basic-mcs** (*list of (mcs-0 \| mcs-1 \| mcs-2 \| mcs-3 \| mcs-4 \| mcs-5 \| mcs-6 \| mcs-7 \| mcs-8 \| mcs-9 \| mcs-10 \| mcs-11 \| mcs-12 \| mcs-13 \| mcs-14 \| mcs-15 \| mcs-16 \| mcs-17 \| mcs-18 \| mcs-19 \| mcs-20 \| mcs-21 \| mcs-22 \| mcs-23)*；默认：**mcs-0; mcs-1; mcs-2; mcs-3; mcs-4; mcs-5; mcs-6; mcs-7**) | 每个连接客户端都必须支持的[调制与编码方案](http://en.wikipedia.org/wiki/IEEE_802.11n-2009#Data_rates)。MCS 规范请参阅 802.11n。 |
 | **ht-supported-mcs** (*list of (mcs-0 \| mcs-1 \| mcs-2 \| mcs-3 \| mcs-4 \| mcs-5 \| mcs-6 \| mcs-7 \| mcs-8 \| mcs-9 \| mcs-10 \| mcs-11 \| mcs-12 \| mcs-13 \| mcs-14 \| mcs-15 \| mcs-16 \| mcs-17 \| mcs-18 \| mcs-19 \| mcs-20 \| mcs-21 \| mcs-22 \| mcs-23)*；默认：**mcs-0; mcs-1; mcs-2; mcs-3; mcs-4; mcs-5; mcs-6; mcs-7; mcs-8; mcs-9; mcs-10; mcs-11; mcs-12; mcs-13; mcs-14; mcs-15; mcs-16; mcs-17; mcs-18; mcs-19; mcs-20; mcs-21; mcs-22; mcs-23**) | 该设备通告为支持的[调制与编码方案](http://en.wikipedia.org/wiki/IEEE_802.11n-2009#Data_rates)。MCS 规范请参阅 802.11n。 |
 | **hw-fragmentation-threshold** (*integer[256..3000] \| disabled*；默认：**disabled**) | 指定通过无线介质传输时的最大分片大小（字节）。802.11 标准数据包（在 802.11 术语中为 MSDU）分片允许在通过无线介质传输之前对数据包分片，以提高传输成功的概率（仅正确传输的分片才需重传）。请注意，由于协议开销以及收发双方资源占用的增加，传输分片数据包的效率低于传输未分片的数据包。 |
-| **hw-protection-mode** (*cts-to-self \| none \| rts-cts*；默认：**none**) | 帧保护支持属性 [帧保护支持](/docs/wireless/abgn/wireless-interface#frame-protection-support-rtscts) |
-| **hw-protection-threshold** (*integer [0..65535]*；默认：**0**) | 帧保护支持属性 [帧保护支持](/docs/wireless/abgn/wireless-interface#frame-protection-support-rtscts) |
+| **hw-protection-mode** (*cts-to-self \| none \| rts-cts*；默认：**none**) | 帧保护支持属性 [帧保护支持](./wireless-interface.md#frame-protection-support-rtscts) |
+| **hw-protection-threshold** (*integer [0..65535]*；默认：**0**) | 帧保护支持属性 [帧保护支持](./wireless-interface.md#frame-protection-support-rtscts) |
 | **hw-retries** (*integer [0..15]*；默认：**7**) | 在未视为传输失败的情况下重试发送帧的次数。失败时数据速率降低并再次发送该帧。在最低支持速率上连续三次失败后，将暂停向该目标传输，暂停时长为 **on-fail-retry-time**。之后再次发送该帧。该帧会被持续重传，直至传输成功，或客户端在 **disconnect-timeout** 后被断开。在此期间，如果超过 **frame-lifetime**，该帧可能被丢弃。 |
 | **installation** (*any \| indoor \| outdoor*；默认：**any**) | 调整 scan-list，以使用所设置国家/地区的室内、室外或全部频率。 |
 | **interworking-profile** (*enabled \| disabled*；默认：**disabled**) |  |
@@ -84,12 +84,12 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **noise-floor-threshold** (*default \| integer [-128..127]*；默认：**default**) | 仅供高级使用，因为它可能严重影响接口性能。可以手动设置噪声底限阈值。默认情况下为动态计算。该属性还会影响接收信号强度。该属性仅对非 AC 芯片有效。 |
 | **nv2-cell-radius** (*integer [10..200]*；默认：**30**) | 该设置影响 AP 为客户端发起连接所分配的竞争时隙大小，以及用于估计到客户端距离的时隙大小。设置值过小时，距离较远的客户端可能难以连接，和/或出现“ranging timeout”错误而断开。虽然在正常运行期间该设置的影响应可忽略，但为保持最大性能，建议非必要不增大该设置，以免 AP 预留实际从未使用的时间，而应将其分配给实际数据传输。<ul><li>在 AP 上：到最远客户端的距离，单位 km</li><li>在 station 上：无影响</li></ul> |
 | **nv2-noise-floor-offset** (*default \| integer [0..20]*；默认：**default**) |  |
-| **nv2-preshared-key** (*string*；默认： ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* |  |
+| **nv2-preshared-key** (*string*；默认： ) *[敏感](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* |  |
 | **nv2-qos** (*default \| frame-priority*；默认：**default**) | 设置数据包优先级机制：先发送高优先级队列的数据，再发送较低优先级队列的数据，直至 0 优先级队列。当链路被高优先级队列数据占满时，低优先级数据不再发送。请非常谨慎地使用，该设置在 AP 上生效<ul><li><strong>frame-priority</strong> - 可手动设置，可通过 Mangle 规则调整。</li><li><strong>default</strong> - 默认设置，小数据包获得优先权以获得最佳延迟</li></ul> |
 | **nv2-queue-count** (*integer [2..8]*；默认：**2**) |  |
 | **nv2-security** (*disabled \| enabled*；默认：**disabled**) |  |
 | **on-fail-retry-time** (*time [100ms..1s]*；默认：**100ms**) | 在最低数据速率上第三次发送失败后，等待指定的时间间隔后再重试。 |
-| **periodic-calibration** (*default \| disabled \| enabled*；默认：**default**) | 设置为 *default* 时，如果 [info](/docs/wireless/abgn/wireless-interface#info) 的 **default-periodic-calibration** 属性为 *enabled*，则启用周期性校准。该属性的值取决于无线网卡的类型。该属性仅对基于 Atheros 芯片组的网卡有效。 |
+| **periodic-calibration** (*default \| disabled \| enabled*；默认：**default**) | 设置为 *default* 时，如果 [info](./wireless-interface.md#info) 的 **default-periodic-calibration** 属性为 *enabled*，则启用周期性校准。该属性的值取决于无线网卡的类型。该属性仅对基于 Atheros 芯片组的网卡有效。 |
 | **periodic-calibration-interval** (*integer [1..10000]*；默认：**60**) | 该属性仅对基于 Atheros 芯片组的网卡有效。 |
 | **preamble-mode** (*both \| long \| short*；默认：**both**) | 短前导码模式是 802.11b 标准的一个选项，可减少每帧开销。<ul><li>在 AP 上：<ul><li><em>long</em> - 不使用短前导码。</li><li><em>short</em> - 通告短前导码能力。不接受不具备该能力的客户端连接。</li><li><em>both</em> - 通告短前导码能力。</li></ul></li><li>在 station 上：<ul><li><em>long</em> - 不使用短前导码。</li><li><em>short</em> - 如果 AP 不支持短前导码则不连接。</li><li><em>both</em> - 如果 AP 支持则使用短前导码。</li></ul></li></ul> |
 | **prism-cardtype** (*100mW \| 200mW \| 30mW*；默认： ) | 指定所安装的 Prism 无线网卡的类型。 |
@@ -99,12 +99,12 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **rate-set** (*configured \| default*；默认：**default**) | 有两个选项可用：<ul><li><em>default</em> - 使用默认的基本速率集和支持速率集。<strong>basic-rates</strong> 和 <strong>supported-rates</strong> 参数的值无效。</li><li><em>configured</em> - 使用 <strong>basic-rates</strong>、<strong>supported-rates</strong>、<strong>basic-mcs</strong>、<strong>mcs</strong> 的值。<a href="/docs/wireless/abgn/wireless-interface#basic-and-mcs-rate-table">基本速率与 MCS 速率表</a>。</li></ul> |
 | **rx-chains** (*list of integer [0..3]*；默认：**0**) | 用于接收的天线。在当前 MikroTik 路由器中，必须同时启用 RX 和 TX 链，该链才会被启用。 |
 | scan-list <br/> (<em>以逗号分隔的频率和频率范围列表 &#124; default。该类型还支持 range:step 选项</em>；默认：<strong>default</strong>) | <em>default</em> 值为所选频段中网卡支持且被 <strong>country</strong> 和 <strong>frequency-mode</strong> 设置允许的所有信道（该列表可在 <a href="/docs/wireless/abgn/wireless-interface#info">info</a> 中查看）。在 <em>5ghz</em> 频段中，默认 scan-list 的信道以 20MHz 为步长；在 <em>5ghz-turbo</em> 频段中以 40MHz 为步长；其他所有频段以 5MHz 为步长。如果手动指定 <strong>scan-list</strong>，则采用所有匹配的信道。（示例：<strong>scan-list</strong>=<em>default,5200-5245,2412-2427</em> - 将使用当前频段的 scan list 默认值，并向其中添加 5200-5245 或 2412-2427 范围内的受支持频率。）在 WinBox 或 Webfig 中，请将每个频率或频率范围作为单独的 scan-list 条目输入；那里不支持逗号分隔的列表。<br/>scan-list 还支持步长，可手动指定扫描步长。示例：<strong>scan-list</strong>=<em>5500-5600:20</em> 将生成如下 scan-list 值 <em>5500,5520,5540,5560,5580,5600</em> |
-| **security-profile** (*string*；默认：**default**) | [安全配置文件](/docs/wireless/abgn/wireless-interface#security-profiles)中的配置文件名称 |
+| **security-profile** (*string*；默认：**default**) | [安全配置文件](./wireless-interface.md#security-profiles)中的配置文件名称 |
 | **secondary-channel** (*integer*；默认：**""**) | 指定辅助信道，用于启用 80+80MHz 传输。要禁用 80+80MHz 功能，请将 secondary-channel 设置为 "" 或通过 CLI/GUI 取消该值。 |
-| **ssid** (*string (0..32 chars)*；默认：**[/system/identity](/docs/system-information-and-utilities/identity) 的值**) | SSID（服务集标识符）是用于标识无线网络的名称。 |
+| **ssid** (*string (0..32 chars)*；默认：**[/system/identity](../../system-information-and-utilities/identity.md) 的值**) | SSID（服务集标识符）是用于标识无线网络的名称。 |
 | **skip-dfs-channels** (*string \| 10min-cac \| all \| disabled*；默认：**disabled**) | 这些值用于跳过所有 DFS 信道，或专门跳过 5600-5650MHz 范围内检测可能需要长达 10min 的 DFS CAC 信道。 |
 | **station-bridge-clone-mac** (*MAC*；默认： ) | 该属性仅在 <em>station-pseudobridge-clone</em> 模式下有效。连接到 AP 时使用该 MAC 地址。如果该值为 <em>00:00:00:00:00:00</em>，station 最初将使用无线接口的 MAC 地址。<br/>一旦需要发送带有另一设备 MAC 地址的数据包，station 将使用该地址重新连接到 AP。 |
-| **station-roaming** (*disabled \| enabled*；默认：**disabled**) | 站点漫游功能仅适用于 802.11 无线协议，且仅适用于 station 模式。[站点漫游](/docs/wireless/abgn/wireless-interface#station-roaming) |
+| **station-roaming** (*disabled \| enabled*；默认：**disabled**) | 站点漫游功能仅适用于 802.11 无线协议，且仅适用于 station 模式。[站点漫游](./wireless-interface.md#station-roaming) |
 | **supported-rates-a/g** (*list of rates [12Mbps \| 18Mbps \| 24Mbps \| 36Mbps \| 48Mbps \| 54Mbps \| 6Mbps \| 9Mbps]*；默认：**6Mbps; 9Mbps; 12Mbps; 18Mbps; 24Mbps; 36Mbps; 48Mbps; 54Mbps**) | 支持的速率列表，用于除 *2ghz-b* 之外的所有频段。 |
 | **supported-rates-b** (*list of rates [11Mbps \| 1Mbps \| 2Mbps \| 5.5Mbps]*；默认：**1Mbps; 2Mbps; 5.5Mbps; 11Mbps**) | 支持的速率列表，用于 *2ghz-b*、*2ghz-b/g* 和 *2ghz-b/g/n* 频段。两个设备仅使用双方都支持的速率进行通信。该属性仅在 **rate-set** 的值为 *configured* 时生效。 |
 | **tdma-period-size** (*integer [1..10]*；默认：**2**) | 指定 TDMA 周期，单位为毫秒。它可能对较远距离的链路有帮助，可略微提高带宽，但同时也会增加延迟。 |
@@ -120,8 +120,8 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **wds-ignore-ssid** (*yes \| no*；默认：**no**) | 默认情况下，两个 AP 之间只有在工作于同一频率且具有相同的 SSID 值时才能创建 WDS 链路。如果该属性设置为 *yes*，则不检查远端 AP 的 SSID。该属性对来自 *station-wds* 模式客户端的连接没有影响。如果 **wds-mode** 为 *static-mesh* 或 *dynamic-mesh*，它也不起作用。 |
 | **wds-mode** (*disabled \| dynamic \| dynamic-mesh \| static \| static-mesh*；默认：**disabled**) | 控制如何与其他设备（AP 和处于 <em>station-wds</em> 模式的客户端）建立 WDS 链路。<ul><li><em>disabled</em> 不允许 WDS 链路。</li><li><em>static</em> 仅允许在 WDS 中手动配置的 WDS 链路</li><li><em>dynamic</em> 还允许与未在 WDS 中配置的设备建立 WDS 链路，并动态创建所需条目。此类动态 WDS 条目在与另一 AP 的连接丢失后会自动移除。</li></ul> -mesh 模式使用不同（更好）的方法在 AP 之间建立链路，与处于非 mesh 模式的 AP 不兼容。该方法可避免仅由两个 AP 之一创建的单向 WDS 链路，此类链路无法传递任何数据。当 AP 或 station 与另一 AP 建立 WDS 连接时，它会使用 connect-list 检查该连接是否被允许。如果处于 station-wds 模式的 station 正与 AP 建立连接，则 AP 使用 access-list 检查该连接是否被允许。如果模式为 station-wds，则该属性不起作用。 |
 | **wireless-protocol** (*802.11 \| any \| nstreme \| nv2 \| nv2-nstreme \| nv2-nstreme-802.11 \| unspecified*；默认：**any**) | 指定无线接口上使用的协议；<ul><li><em>unspecified</em> - 先前 RouterOS 版本（v3.x、v4.x）使用的协议模式。Nstreme 由旧的 enable-nstreme 设置启用，无法配置 Nv2。</li><li><em>any</em> ：在 AP 上 - 常规 802.11 接入点或 Nstreme 接入点；在 station 上 - 在没有特定顺序的情况下选择接入点，可由 connect-list 规则更改。</li><li><em>nstreme</em> - 启用 Nstreme 协议（与旧的 enable-nstreme 设置相同）。</li><li><em>nv2</em> - 启用 Nv2 协议。</li><li><em>nv2 nstreme</em> ：在 AP 上 - 使用第一个 wireless-protocol 设置，始终为 Nv2；在 station 上 - 先搜索 Nv2 接入点，再搜索 Nstreme 接入点。</li><li><em>nv2 nstreme 802.11</em> - 在 AP 上 - 使用第一个 wireless-protocol 设置，始终为 Nv2；在 station 上 - 先搜索 Nv2 接入点，然后搜索 Nstreme 接入点，再搜索常规 802.11 接入点。</li></ul>⚠️ <strong>警告：</strong>Nv2 不支持 Virtual AP |
-| **wmm-support** (*disabled \| enabled \| required*；默认：**disabled**) | 指定是否启用 [WMM](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)。仅适用于频段 B 和 G。其他频段无论该设置如何都会启用。 |
-| **wps-mode** (*disabled \| push-button \| push-button-virtual-only*；默认：**取决于设备型号**) | [WPS 服务器](/docs/wireless/abgn/wireless-interface#wps-server) |
+| **wmm-support** (*disabled \| enabled \| required*；默认：**disabled**) | 指定是否启用 [WMM](../../bridging-and-switching/user-guides/wmm-and-vlan-priority.md)。仅适用于频段 B 和 G。其他频段无论该设置如何都会启用。 |
+| **wps-mode** (*disabled \| push-button \| push-button-virtual-only*；默认：**取决于设备型号**) | [WPS 服务器](./wireless-interface.md#wps-server) |
 
 ### 重置物理接口 MAC 地址 {#reset-physical-interface-mac-address}
 
@@ -209,7 +209,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 
 ### Nv2
 
-MikroTik 开发了一种基于 TDMA 技术（Time Division Multiple Access，时分多址）的新无线协议——Nstreme 版本 2。详情请参阅 Nv2 文档：[Nv2](/docs/wireless/abgn/nv2)
+MikroTik 开发了一种基于 TDMA 技术（Time Division Multiple Access，时分多址）的新无线协议——Nstreme 版本 2。详情请参阅 Nv2 文档：[Nv2](./nv2.md)
 
 TDMA 是一种用于共享介质网络的信道接入方法。它通过将信号划分为不同的时隙，使多个用户能够共享同一频率信道。各个用户依次快速连续传输，每个用户使用自己的时隙。这样，多个站点可以共享同一传输介质（例如无线频率信道），同时仅使用其信道容量的一部分。
 
@@ -300,12 +300,12 @@ add authentication=no forwarding=no interface=wlan2 signal-range=-120..-56
 | **comment** (*string*; Default: ) | 条目的简短描述 |
 | **disabled** (*yes \| no*; Default: **no**) |  |
 | **forwarding** (*yes \| no*; Default: **yes**) | <ul><li><em>no</em> - 客户端无法向连接到同一接入点的其他站点发送帧。</li><li><em>yes</em> - 客户端可以向同一接入点上的其他站点发送帧。</li></ul> |
-| **interface** (*string \| any \| all*; Default: **any**) | **interface**=*any* 的规则适用于任何无线接口，而 **interface**=*all* 定义 [interface list](/docs/system-information-and-utilities/interface-lists) 的“all”名称。若要创建仅适用于某一个无线接口的规则，请将该接口指定为此属性的值。 |
+| **interface** (*string \| any \| all*; Default: **any**) | **interface**=*any* 的规则适用于任何无线接口，而 **interface**=*all* 定义 [interface list](../../system-information-and-utilities/interface-lists.md) 的“all”名称。若要创建仅适用于某一个无线接口的规则，请将该接口指定为此属性的值。 |
 | **mac-address** (*MAC*; Default: **00:00:00:00:00:00**) | 规则匹配具有指定 MAC 地址的客户端。值 *00:00:00:00:00:00* 始终匹配。 |
-| **management-protection-key** (*string*; Default: **""**) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* |  |
+| **management-protection-key** (*string*; Default: **""**) *[sensitive](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* |  |
 | **private-algo** (*104bit-wep \| 40bit-wep \| aes-ccm \| none \| tkip*; Default: **none**) | 仅用于 WEP 模式。 |
-| **private-key** (*string*; Default: **""**) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 仅用于 WEP 模式。 |
-| **private-pre-shared-key** (*string*; Default: **""**) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于 WPA PSK 模式。 |
+| **private-key** (*string*; Default: **""**) *[sensitive](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 仅用于 WEP 模式。 |
+| **private-pre-shared-key** (*string*; Default: **""**) *[sensitive](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于 WPA PSK 模式。 |
 | **signal-range** (*NUM..NUM - both NUM are numbers in the range -120..120*; Default: **-120..120**) | 若站点的信号强度处于该范围内，则规则匹配。若站点的信号强度超出规则中指定的范围，接入点将断开该站点。 |
 | **time** (*TIME-TIME,sun,mon,tue,wed,thu,fri,sat - TIME is time interval 0..86400 seconds; all day names are optional; value can be unset*; Default: ) | 规则仅在指定的时间内匹配。指定时间结束后，站点将被断开连接。开始时间和结束时间均表示自午夜 00:00 起经过的时间。<br/>规则仅在指定的星期几内匹配。 |
 
@@ -338,7 +338,7 @@ Align 工具用于帮助运行该工具的设备进行对准。
 
 **Sub-menu:** `/interface/wireless/connect-list`
 
-connect-list 用于为与远端接入点的连接分配优先级和安全设置，并限制允许的连接。connect-list 是有序的规则列表。connect-list 中的每条规则都关联到一个特定的无线接口，在该规则的 `interface` 属性中指定（这一点与 [access-list](/docs/wireless/abgn/wireless-interface#access-list) 不同，后者中的规则可应用于所有接口）。规则可以匹配远端接入点的 MAC 地址、信号强度以及许多其他参数。
+connect-list 用于为与远端接入点的连接分配优先级和安全设置，并限制允许的连接。connect-list 是有序的规则列表。connect-list 中的每条规则都关联到一个特定的无线接口，在该规则的 `interface` 属性中指定（这一点与 [access-list](./wireless-interface.md#access-list) 不同，后者中的规则可应用于所有接口）。规则可以匹配远端接入点的 MAC 地址、信号强度以及许多其他参数。
 
 Operation:
 
@@ -363,7 +363,7 @@ Operation:
 | **connect**（*yes \| no*；默认值：**yes**） | 可用选项：<ul><li><em>yes</em> - 连接到与此规则匹配的接入点。</li><li><em>no</em> - 不连接到与此规则匹配的任何接入点。</li></ul> |
 | **disabled**（*yes \| no*；默认值：**no**） |  |
 | **mac-address**（*MAC*；默认值：**00:00:00:00:00:00**） | 规则仅匹配具有指定 MAC 地址的 AP。值 *00:00:00:00:00:00* 始终匹配。 |
-| **security-profile**（*string \| none*；默认值：**none**） | 连接到匹配的接入点时使用的[安全配置文件](/docs/wireless/abgn/wireless-interface#security-profiles)名称。如果此属性的值为 *none*，则使用接口配置中指定的安全配置文件。在 station 模式下，规则仅匹配支持指定安全配置文件的接入点。值 *none* 将匹配支持接口配置中指定的安全配置文件的接入点。在 access point 模式下，此属性的值不会用于匹配远程设备。 |
+| **security-profile**（*string \| none*；默认值：**none**） | 连接到匹配的接入点时使用的[安全配置文件](./wireless-interface.md#security-profiles)名称。如果此属性的值为 *none*，则使用接口配置中指定的安全配置文件。在 station 模式下，规则仅匹配支持指定安全配置文件的接入点。值 *none* 将匹配支持接口配置中指定的安全配置文件的接入点。在 access point 模式下，此属性的值不会用于匹配远程设备。 |
 | **signal-range**（*NUM..NUM - 两个 NUM 均为 -120..120 范围内的数字*；默认值：**-120..120**） | 如果接入点的信号强度在范围内，则规则匹配。如果 station 与匹配此规则的接入点建立连接，当信号强度超出指定范围时，它将断开与该接入点的连接。 |
 | **ssid**（*string*；默认值：**""**） | 规则匹配具有此 SSID 的接入点。空值匹配任何 SSID。仅当 station 模式接口的 **ssid** 为空，或 access point 模式接口的 **wds-ignore-ssid**=*yes* 时，此属性才生效。 |
 | **wireless-protocol**（*802.11 \| any \| nstreme \| tdma*；默认值：**any**） |  |
@@ -644,7 +644,7 @@ Nstreme 协议的 WDS 要求其中一个对等端使用 station-wds 模式。在
 
 | 属性 | 描述 |
 | :-- | :-- |
-| **arp** (*disabled \| enabled \| proxy-arp \| reply-only*; 默认：**enabled**) | [ARP](/docs/network-management/arp) |
+| **arp** (*disabled \| enabled \| proxy-arp \| reply-only*; 默认：**enabled**) | [ARP](../../network-management/arp.md) |
 | **comment** (*string*; 默认：) | 条目的简短描述 |
 | **disable-csma** (*yes \| no*; 默认：**no**) | 禁用 CSMA/CA（性能更好） |
 | **disable-running-check** (*yes \| no*; 默认：**no**) | 即使没有连接到远程对等端，是否仍应将接口始终视为运行状态 |
@@ -700,7 +700,7 @@ Nstreme-dual 链路不能使用 WDS。
 | **bridge** (*yes \| no*) |  |
 | **bytes** (*integer , integer*) | 发送和接收的数据包字节数 |
 | **client-tx-limit** (*integer*) | 客户端上的发送速率限制，单位为比特每秒 |
-| **comment** (*string*) | 条目的描述。如果已指定，注释取自相应的 [Access List](/docs/wireless/abgn/wireless-interface#access-list) 条目。 |
+| **comment** (*string*) | 条目的描述。如果已指定，注释取自相应的 [Access List](./wireless-interface.md#access-list) 条目。 |
 | **compression** (*yes \| no*) | 该对端是否使用数据压缩 |
 | **distance** (*integer*) |  |
 | **eap-identity**(*string*) | 客户端向 RADIUS 服务器认证时使用的 EAP 身份。 |
@@ -721,7 +721,7 @@ Nstreme-dual 链路不能使用 WDS。
 | **last-ip** (*IP Address*) | 从已注册客户端接收的最后一个 IP 数据包中发现的 IP 地址 |
 | **mac-address** (*MAC*) | 已注册客户端的 MAC 地址 |
 | **management-protection** (*yes \| no*) |  |
-| **nstreme** (*yes \| no*) | 显示是否启用 [Nstreme](/docs/wireless/abgn/wireless-interface#nstreme) |
+| **nstreme** (*yes \| no*) | 显示是否启用 [Nstreme](./wireless-interface.md#nstreme) |
 | **p-throughput** (*integer*) | 考虑到有效传输速率和硬件重试，预期到给定对端的近似吞吐量估计值。每 5 秒计算一次 |
 | **packed-bytes** (*integer, integer*) | 为发送/接收（成帧）而打包成较大帧的字节数 |
 | **packed-frames** (*integer, integer*) | 为发送/接收（成帧）而打包成较大帧的帧数 |
@@ -753,13 +753,13 @@ Nstreme-dual 链路不能使用 WDS。
 | **tx-signal-strength-ch2** () |  |
 | **uptime** (*time*) | 客户端与接入点关联的时长 |
 | **wds** (*yes \| no*) | 已连接的客户端是否使用 wds |
-| **wmm-enabled** (*yes \| no*) | 显示是否启用 [WMM](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)。 |
+| **wmm-enabled** (*yes \| no*) | 显示是否启用 [WMM](../../bridging-and-switching/user-guides/wmm-and-vlan-priority.md)。 |
 
 ## 安全配置文件 {#security-profiles}
 
 **Sub-menu:** `/interface/wireless/security-profiles`
 
-安全配置文件在控制台的 **/interface/wireless/security-profiles** 路径下配置，或在 WinBox 的“Wireless”窗口的“Security Profiles”选项卡中配置。安全配置文件由无线接口的 [security-profile](/docs/wireless/abgn/wireless-interface#general-interface-properties) 属性和 Connect List 的 [security-profile](/docs/wireless/abgn/wireless-interface#general-interface-properties) 属性引用。
+安全配置文件在控制台的 **/interface/wireless/security-profiles** 路径下配置，或在 WinBox 的“Wireless”窗口的“Security Profiles”选项卡中配置。安全配置文件由无线接口的 [security-profile](./wireless-interface.md#general-interface-properties) 属性和 Connect List 的 [security-profile](./wireless-interface.md#general-interface-properties) 属性引用。
 
 ### 基本属性 {#basic-properties}
 
@@ -779,11 +779,11 @@ Nstreme-dual 链路不能使用 WDS。
 | **unicast-ciphers** (*tkip \| aes-ccm*; Default: **aes-ccm**) | 接入点通告其支持指定的加密算法，可同时选择多个值。客户端仅尝试连接到支持所指定加密算法中至少一种的接入点。其中一种加密算法将用于加密接入点与站点之间发送的单播帧。 |
 | **group-ciphers** (*tkip \| aes-ccm*; Default: **aes-ccm**) | 接入点通告使用这些加密算法之一，可同时选择多个值。接入点使用该算法加密所有广播和多播帧。客户端仅尝试连接到使用所指定组加密算法之一的接入点。<ul><li>tkip - 临时密钥完整性协议（Temporal Key Integrity Protocol）- 一种加密协议，兼容旧式 WEP 设备，并经过增强以修正部分 WEP 缺陷。</li><li>aes-ccm - 更安全的 WPA 加密协议，基于可靠的 AES（Advanced Encryption Standard）。不含 WEP 遗留的网络应仅使用此加密算法。</li></ul> |
 | **group-key-update** (*time: 30s..1d*; Default: **5m**) | 控制接入点更新组密钥的频率。该密钥用于加密所有广播和多播帧。该属性仅对接入点生效。 |
-| **wpa-pre-shared-key** (*text*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | WPA 预共享密钥模式要求 BSS 中的所有设备使用相同的密钥。该密钥的值可以是任意文本。通常称为 WPA 模式的网络密码。仅当 **authentication-types** 中添加了 *wpa-psk* 时该属性才生效。 |
-| **wpa2-pre-shared-key** (*text*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | WPA2 预共享密钥模式要求 BSS 中的所有设备使用相同的密钥。该密钥的值可以是任意文本。通常称为 WPA2 模式的网络密码。仅当 **authentication-types** 中添加了 *wpa2-psk* 时该属性才生效。 |
+| **wpa-pre-shared-key** (*text*; Default: ) *[sensitive](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | WPA 预共享密钥模式要求 BSS 中的所有设备使用相同的密钥。该密钥的值可以是任意文本。通常称为 WPA 模式的网络密码。仅当 **authentication-types** 中添加了 *wpa-psk* 时该属性才生效。 |
+| **wpa2-pre-shared-key** (*text*; Default: ) *[sensitive](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | WPA2 预共享密钥模式要求 BSS 中的所有设备使用相同的密钥。该密钥的值可以是任意文本。通常称为 WPA2 模式的网络密码。仅当 **authentication-types** 中添加了 *wpa2-psk* 时该属性才生效。 |
 
 :::note
-RouterOS 还允许为特定客户端覆盖预共享密钥值，可使用 [private-pre-shared-key](/docs/wireless/abgn/wireless-interface#access-list) 属性，或 RADIUS MAC 认证响应中的 [Mikrotik-Wireless-Psk](/docs/wireless/abgn/wireless-interface#radius-mac-authentication) 属性。这是一项扩展功能。
+RouterOS 还允许为特定客户端覆盖预共享密钥值，可使用 [private-pre-shared-key](./wireless-interface.md#access-list) 属性，或 RADIUS MAC 认证响应中的 [Mikrotik-Wireless-Psk](./wireless-interface.md#radius-mac-authentication) 属性。这是一项扩展功能。
 :::
 
 #### WPA EAP 属性 {#wpa-eap-properties}
@@ -793,9 +793,9 @@ RouterOS 还允许为特定客户端覆盖预共享密钥值，可使用 [privat
 | 属性 | 描述 |
 | :-- | :-- |
 | **eap-methods** (*eap-tls \| eap-ttls-mschapv2 \| passthrough \| peap*; Default: **passthrough**) | 允许的认证方法类型，可同时选择多个值。该属性仅对接入点生效。<ul><li>eap-tls - 使用内置的 EAP TLS 认证。支持客户端和服务器证书。请参阅 <strong>tls-mode</strong> 和 <strong>tls-certificate</strong> 属性的描述。</li><li>eap-ttls-mschapv2 - 使用 EAP-TTLS 与 MS-CHAPv2 认证。</li><li>passthrough - 接入点将认证过程转发到 RADIUS 服务器。</li><li>peap - 使用受保护的 EAP 认证。</li></ul> |
-| **supplicant-identity** (*text*; Default: **[Identity](/docs/system-information-and-utilities/identity)**) | 客户端在 EAP 认证开始时发送的 EAP 身份标识。该值用作 RADIUS EAP 计费和 RADIUS EAP 直通认证所发送的 RADIUS 消息中 User-Name 属性的值。 |
+| **supplicant-identity** (*text*; Default: **[身份](../../system-information-and-utilities/identity.md)**) | 客户端在 EAP 认证开始时发送的 EAP 身份标识。该值用作 RADIUS EAP 计费和 RADIUS EAP 直通认证所发送的 RADIUS 消息中 User-Name 属性的值。 |
 | **mschapv2-username** (*text*; Default: ) | 使用 *eap-ttls-mschapv2* 或 *peap* 认证方法时用于认证的用户名。该属性仅对站点生效。 |
-| **mschapv2-password** (*text*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 使用 *eap-ttls-mschapv2* 或 *peap* 认证方法时用于认证的密码。该属性仅对站点生效。 |
+| **mschapv2-password** (*text*; Default: ) *[sensitive](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 使用 *eap-ttls-mschapv2* 或 *peap* 认证方法时用于认证的密码。该属性仅对站点生效。 |
 | **tls-mode** (*verify-certificate \| dont-verify-certificate \| no-certificates \| verify-certificate-with-crl*; Default: **no-certificates**) | 仅当 <strong>eap-methods</strong> 包含 <em>eap-tls</em> 时该属性才生效。<ul><li>verify-certificate - 要求远程设备具有有效证书。检查该证书是否由已知证书颁发机构签署。不进行额外的身份验证。证书可能包含其有效期的信息。如果路由器的时间和日期不正确，可能会因路由器时钟不在该有效期内而拒绝有效证书。另请参阅 <a href="/docs/authentication-authorization-accounting/certificates">证书</a> 配置。</li><li>dont-verify-certificate - 不检查远程设备的证书。接入点不要求客户端提供证书。</li><li>no-certificates - 不使用证书。TLS 会话使用 2048 位匿名 Diffie-Hellman 密钥交换建立。</li><li>verify-certificate-with-crl - 与 <em>verify-certificate</em> 相同，但还会通过检查证书吊销列表（Certificate Revocation List）来验证证书是否有效。</li></ul> |
 | **tls-certificate** (*none \| name*; Default: **none**) | 当 **tls-mode** 设置为 *verify-certificate* 或 *dont-verify-certificate* 时，接入点始终需要证书。仅当接入点的 **tls-mode** 设置为 *verify-certificate* 时，客户端才需要证书。此时客户端需要由接入点已知的 CA 签署的有效证书。仅当 **tls-mode** 未设置为 *no-certificates* 且 **eap-methods** 包含 *eap-tls* 时该属性才生效。 |
 
@@ -817,7 +817,7 @@ RouterOS 还允许为特定客户端覆盖预共享密钥值，可使用 [privat
 | **radius-mac-accounting** (*yes \| no*; Default: **no**) |  |
 | **radius-eap-accounting** (*yes \| no*; Default: **no**) |  |
 | **radius-called-format** (*mac \| mac:ssid \| ssid*; Default: **mac:ssid**) |  |
-| **interim-update** (*time*; Default: **0**) | 使用 RADIUS 计费时，接入点会定期向 RADIUS 服务器发送计费信息更新。该属性指定默认的更新间隔，RADIUS 服务器可以使用 [Acct-Interim-Interval](/docs/wireless/abgn/wireless-interface#radius-mac-authentication) 属性覆盖该间隔。 |
+| **interim-update** (*time*; Default: **0**) | 使用 RADIUS 计费时，接入点会定期向 RADIUS 服务器发送计费信息更新。该属性指定默认的更新间隔，RADIUS 服务器可以使用 [Acct-Interim-Interval](./wireless-interface.md#radius-mac-authentication) 属性覆盖该间隔。 |
 | **radius-mac-format** (*XX:XX:XX:XX:XX:XX \| XXXX:XXXX:XXXX \| XXXXXX:XXXXXX \| XX-XX-XX-XX-XX-XX \| XXXXXX-XXXXXX \| XXXXXXXXXXXX \| XX XX XX XX XX XX \| lower case;* Default: **XX:XX:XX:XX:XX:XX**) | 控制接入点在 MAC 认证和 MAC 计费 RADIUS 请求的 User-Name 属性中对客户端 MAC 地址的编码方式。 |
 | **radius-mac-mode** (*as-username \| as-username-and-password*; Default: **as-username**) | 默认情况下，接入点在 MAC 认证期间发送 Access-Request 时使用空密码。当该属性设置为 *as-username-and-password* 时，接入点会将 User-Password 属性设置为与 User-Name 属性相同的值。 |
 | **radius-mac-caching** (*disabled \| time*; Default: **disabled**) | 如果该值设置为时间间隔，接入点将缓存 RADIUS MAC 认证响应指定的时间，并在已存在匹配的缓存条目时不再联系 RADIUS 服务器。值 *disabled* 将禁用缓存，接入点将始终联系 RADIUS 服务器。 |
@@ -828,11 +828,11 @@ RouterOS 还允许为特定客户端覆盖预共享密钥值，可使用 [privat
 
 | 属性 | 描述 |
 | :-- | :-- |
-| **static-key-0 \| static-key-1 \| static-key-2 \| static-key-3** (*hex*；默认值：) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 密钥的十六进制表示。密钥长度必须与所选算法相匹配。请参阅[静态配置 WEP 密钥](/docs/wireless/abgn/wireless-interface#statically-configured-wep-keys)一节。 |
+| **static-key-0 \| static-key-1 \| static-key-2 \| static-key-3** (*hex*；默认值：) *[敏感](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 密钥的十六进制表示。密钥长度必须与所选算法相匹配。请参阅[静态配置 WEP 密钥](./wireless-interface.md#statically-configured-wep-keys)一节。 |
 | **static-algo-0 \| static-algo-1 \| static-algo-2 \| static-algo-3** (*none \| 40bit-wep \| 104bit-wep \| tkip \| aes-ccm*；默认值：**none**) | 与对应密钥配合使用的加密算法。 |
 | **static-transmit-key** (*key-0 \| key-1 \| key-2 \| key-3*；默认值：**key-0**) | 对于未使用私有密钥的客户端，接入点将使用指定的密钥为其加密帧。接入点还会使用该密钥加密广播帧和组播帧。如果 **static-sta-private-algo** 设置为 *none*，客户端将使用指定的密钥加密帧。如果对应的 **static-algo-N** 属性值为 *none*，则帧将以未加密方式发送（当 **mode** 设置为 *static-keys-optional* 时），或完全不发送（当 **mode** 设置为 *static-keys-required* 时）。 |
-| **static-sta-private-key** (*hex*；默认值：) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 密钥长度必须与所选算法相匹配，请参阅[静态配置 WEP 密钥](/docs/wireless/abgn/wireless-interface#statically-configured-wep-keys)一节。该属性仅在 Station 上使用。接入点使用来自 [private-key](/docs/wireless/abgn/wireless-interface#access-list) 属性或 [Mikrotik-Wireless-Enc-Key](/docs/wireless/abgn/wireless-interface#radius-mac-authentication) 属性的对应密钥。 |
-| **static-sta-private-algo** (*none \| 40bit-wep \| 104bit-wep \| tkip \| aes-ccm*；默认值：**none**) | 与 Station 私有密钥配合使用的加密算法。值 *none* 表示禁用私有密钥。该属性仅在 Station 上使用。接入点必须从 [private-algo](/docs/wireless/abgn/wireless-interface#access-list) 属性或 [Mikrotik-Wireless-Enc-Algo](/docs/wireless/abgn/wireless-interface#radius-mac-authentication) 属性获取对应的值。Station 私有密钥会替代密钥 0 用于单播帧。Station 不会使用私有密钥解密广播帧。 |
+| **static-sta-private-key** (*hex*；默认值：) *[敏感](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 密钥长度必须与所选算法相匹配，请参阅[静态配置 WEP 密钥](./wireless-interface.md#statically-configured-wep-keys)一节。该属性仅在 Station 上使用。接入点使用来自 [private-key](./wireless-interface.md#access-list) 属性或 [Mikrotik-Wireless-Enc-Key](./wireless-interface.md#radius-mac-authentication) 属性的对应密钥。 |
+| **static-sta-private-algo** (*none \| 40bit-wep \| 104bit-wep \| tkip \| aes-ccm*；默认值：**none**) | 与 Station 私有密钥配合使用的加密算法。值 *none* 表示禁用私有密钥。该属性仅在 Station 上使用。接入点必须从 [private-algo](./wireless-interface.md#access-list) 属性或 [Mikrotik-Wireless-Enc-Algo](./wireless-interface.md#radius-mac-authentication) 属性获取对应的值。Station 私有密钥会替代密钥 0 用于单播帧。Station 不会使用私有密钥解密广播帧。 |
 
 ### 管理帧保护 {#management-frame-protection}
 
@@ -874,7 +874,7 @@ RouterOS 实现了基于共享密钥的专有管理帧保护算法。管理帧�
 #### RADIUS MAC 认证 {#radius-mac-authentication}
 
 :::note
-RADIUS MAC 认证由接入点用于处理未在 [access-list](/docs/wireless/abgn/wireless-interface#access-list) 中找到的客户端，类似于无线接口的 **default-authentication** 属性。它控制是允许客户端继续进行认证，还是立即拒绝。
+RADIUS MAC 认证由接入点用于处理未在 [access-list](./wireless-interface.md#access-list) 中找到的客户端，类似于无线接口的 **default-authentication** 属性。它控制是允许客户端继续进行认证，还是立即拒绝。
 :::
 当 **radius-mac-authentication**=*yes* 时，接入点会向 RADIUS 服务器发送 Access-Request 查询，其中包含以下属性：
 
@@ -889,10 +889,10 @@ RADIUS MAC 认证由接入点用于处理未在 [access-list](/docs/wireless/abg
 
 - Ascend-Data-Rate。
 - Ascend-Xmit-Rate。
-- Mikrotik-Wireless-Forward - 与 [access-list](/docs/wireless/abgn/wireless-interface#access-list) 中的 **forwarding** 相同。
-- Mikrotik-Wireless-Enc-Algo - 与 [access-list](/docs/wireless/abgn/wireless-interface#access-list) 中的 **private-algo** 相同。
-- Mikrotik-Wireless-Enc-Key - 与 [access-list](/docs/wireless/abgn/wireless-interface#access-list) 中的 **private-key** 相同。
-- Mikrotik-Wireless-Psk - 与 [access-list](/docs/wireless/abgn/wireless-interface#access-list) 中的 **private-pre-shared-key** 相同。
+- Mikrotik-Wireless-Forward - 与 [access-list](./wireless-interface.md#access-list) 中的 **forwarding** 相同。
+- Mikrotik-Wireless-Enc-Algo - 与 [access-list](./wireless-interface.md#access-list) 中的 **private-algo** 相同。
+- Mikrotik-Wireless-Enc-Key - 与 [access-list](./wireless-interface.md#access-list) 中的 **private-key** 相同。
+- Mikrotik-Wireless-Psk - 与 [access-list](./wireless-interface.md#access-list) 中的 **private-pre-shared-key** 相同。
 - Mikrotik-Wireless-Mpkey - 与 Access list 中的 Management-protection-key 相同。
 - Session-Timeout - 客户端在此时间后被断开连接。
 - Acct-Interim-Interval - 覆盖 **interim-update** 的值。
@@ -934,7 +934,7 @@ RADIUS MAC 认证由接入点用于处理未在 [access-list](/docs/wireless/abg
 
 WDS 链路可以使用所有可用的安全功能。但是，需要仔细配置安全参数。
 
-可以为所有客户端使用一个安全配置文件，并为 WDS 链路使用不同的安全配置文件。WDS 链路的安全配置文件在 [connect-list](/docs/wireless/abgn/wireless-interface#connect-list) 中指定。接入点在与其他接入点建立 WDS 链路之前，始终会检查连接列表，并使用匹配的连接列表条目中的安全设置。当每个接入点都有一个与另一台设备匹配、包含 **connect**=*yes* 并指定了兼容 **security-profile** 的连接列表条目时，WDS 链路才能正常工作。
+可以为所有客户端使用一个安全配置文件，并为 WDS 链路使用不同的安全配置文件。WDS 链路的安全配置文件在 [connect-list](./wireless-interface.md#connect-list) 中指定。接入点在与其他接入点建立 WDS 链路之前，始终会检查连接列表，并使用匹配的连接列表条目中的安全设置。当每个接入点都有一个与另一台设备匹配、包含 **connect**=*yes* 并指定了兼容 **security-profile** 的连接列表条目时，WDS 链路才能正常工作。
 
 **WDS and WPA/WPA2:**
 
@@ -952,7 +952,7 @@ RouterOS 中 *eap-tls* EAP 方法的实现特别适合 WDS 链路加密。**tls-
 
 #### 连接列表中的安全配置文件与接入点匹配 {#security-profile-and-access-point-matching-in-the-connect-list}
 
-客户端使用 [connect-list](/docs/wireless/abgn/wireless-interface#connect-list) 的 **security-profile** 属性值，仅匹配支持所需安全性的接入点。
+客户端使用 [connect-list](./wireless-interface.md#connect-list) 的 **security-profile** 属性值，仅匹配支持所需安全性的接入点。
 
 - **mode**=*static-keys-required* 和 **mode**=*static-keys-optional* 仅匹配接口 **security-profile** 中具有相同 **mode** 的接入点。
 - 如果 **mode**=*dynamic-keys*，则连接列表条目会在 **authentication-types**、**unicast-ciphers** 和 **group-ciphers** 均包含至少一个由接入点通告的值时匹配。
@@ -1062,7 +1062,7 @@ Scan 命令也支持在虚拟无线接口上使用，但存在以下限制：
 
 ## 频谱扫描 {#spectral-scan}
 
-- 请参阅单独文档 [Spectral scan](/docs/wireless/abgn/spectral-scan)。
+- 请参阅单独文档 [频谱扫描](./spectral-scan.md)。
 
 ## WDS
 
@@ -1082,7 +1082,7 @@ Scan 命令也支持在虚拟无线接口上使用，但存在以下限制：
 | **name** (*string*; Default: ) |  |
 | **wds-address** (*MAC*; Default: **00:00:00:00:00:00**) |  |
 
-**Read-only properties:**
+**只读属性：**
 
 | Property | Description |
 | :-- | :-- |
@@ -1179,13 +1179,13 @@ Station Roaming 功能仅适用于 802.11 无线协议，且仅适用于 station
 
 ## VLAN 标记 {#vlan-tagging}
 
-**Sub-menu:** `/interface/wireless`
+**子菜单：** `/interface/wireless`
 
 使用 VLAN 标记，可以在“本地转发”AP（即无线接口与以太网桥接的 AP）的以太网侧分离 Virtual AP 流量。当需要分离 AP 以太网侧的“管理”和“访客”网络流量时，这是必需的。
 
 VLAN 被分配给无线接口，因此来自无线的所有数据都会打上该标记，并且只有带有该标记的数据才会通过无线发送。这适用于所有无线协议，但在 Nv2 上不支持 Virtual AP。
 
-可以配置 RADIUS 认证服务器，在用户认证到网络时将其或用户组分配给特定 VLAN。要使用此选项，需要使用 [RADIUS 属性](/docs/authentication-authorization-accounting/radius)。
+可以配置 RADIUS 认证服务器，在用户认证到网络时将其或用户组分配给特定 VLAN。要使用此选项，需要使用 [RADIUS 属性](../../authentication-authorization-accounting/radius.md)。
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -1200,7 +1200,7 @@ VLAN 被分配给无线接口，因此来自无线的所有数据都会打上该
 
 ## WinBox
 
-[WinBox](/docs/management-tools/winbox) 是一个小型实用工具，可通过快速、简洁的 GUI 管理 MikroTik RouterOS。
+[WinBox](../../management-tools/winbox.md) 是一个小型实用工具，可通过快速、简洁的 GUI 管理 MikroTik RouterOS。
 
 :::note
  Current Tx Power 显示在特定数据速率下使用的发射功率。Atheros 802.11ac 芯片（例如 QCA98xx）不支持该功能。
@@ -1208,7 +1208,7 @@ VLAN 被分配给无线接口，因此来自无线的所有数据都会打上该
 
 ## Interworking Realms 设置 {#interworking-realms-setting}
 
-有关 interworking 配置文件的详细信息，请参阅 [Interworking Profiles](/docs/wireless/abgn/interworking-profiles)。
+有关 interworking 配置文件的详细信息，请参阅 [互通配置模板](./interworking-profiles.md)。
 
 **realms-raw** - 十六进制值字符串列表。每个字符串指定“NAI Realm Tuple”的内容，不包括“NAI Realm Data Field Length”字段。
 

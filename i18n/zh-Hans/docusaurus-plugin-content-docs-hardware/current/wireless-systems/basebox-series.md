@@ -62,7 +62,7 @@ BaseBox 2 model - 2.4 GHz, 802.11b/g/n.
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。

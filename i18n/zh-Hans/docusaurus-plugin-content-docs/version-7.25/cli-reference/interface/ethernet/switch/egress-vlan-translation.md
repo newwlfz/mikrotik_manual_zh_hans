@@ -2,6 +2,10 @@
 title: "egress-vlan-translation"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/egress-vlan-translation
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,25 +21,25 @@ captured_at: '2026-12-12T06:33:11.813Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="ports" typ="multi { array-id }" mandatory="1">Matching switch ports for VLAN translation rule.</ArgTableRow>
-<ArgTableRow arg="service-vlan-format" typ="enum (untagged-or-tagged | priority-tagged-or-tagged | tagged | any) { untagged-or-tagged:0, priority-tagged-or-tagged:1, tagged:2, any:3 }">Type of frames with service tag for which VLAN translation rule is valid.</ArgTableRow>
-<ArgTableRow arg="service-vid" typ="num">Matching VLAN ID of the service tag.</ArgTableRow>
-<ArgTableRow arg="service-pcp" typ="num">Matching PCP of the service tag.</ArgTableRow>
-<ArgTableRow arg="service-dei" typ="num">Matching DEI of the service tag.</ArgTableRow>
-<ArgTableRow arg="customer-vlan-format" typ="enum (untagged-or-tagged | priority-tagged-or-tagged | tagged | any) { untagged-or-tagged:0, priority-tagged-or-tagged:1, tagged:2, any:3 }">Type of frames with customer tag for which VLAN translation rule is valid.</ArgTableRow>
-<ArgTableRow arg="customer-vid" typ="num">Matching the VLAN ID of the customer tag.</ArgTableRow>
-<ArgTableRow arg="customer-pcp" typ="num">Matching PCP of the customer tag.</ArgTableRow>
-<ArgTableRow arg="customer-dei" typ="num">Matching DEI of the customer tag.</ArgTableRow>
+<ArgTableRow arg="ports" typ="multi { array-id }" mandatory="1">VLAN 转换规则匹配的交换机端口。</ArgTableRow>
+<ArgTableRow arg="service-vlan-format" typ="enum (untagged-or-tagged | priority-tagged-or-tagged | tagged | any) { untagged-or-tagged:0, priority-tagged-or-tagged:1, tagged:2, any:3 }">VLAN 转换规则适用的带服务标签的帧类型。</ArgTableRow>
+<ArgTableRow arg="service-vid" typ="num">与服务标签的 VLAN ID 匹配。</ArgTableRow>
+<ArgTableRow arg="service-pcp" typ="num">与服务标签的 PCP 匹配。</ArgTableRow>
+<ArgTableRow arg="service-dei" typ="num">与服务标签的 DEI 匹配。</ArgTableRow>
+<ArgTableRow arg="customer-vlan-format" typ="enum (untagged-or-tagged | priority-tagged-or-tagged | tagged | any) { untagged-or-tagged:0, priority-tagged-or-tagged:1, tagged:2, any:3 }">VLAN 转换规则适用的带客户标签的帧类型。</ArgTableRow>
+<ArgTableRow arg="customer-vid" typ="num">匹配客户标签的 VLAN ID。</ArgTableRow>
+<ArgTableRow arg="customer-pcp" typ="num">匹配客户标签的 PCP。</ArgTableRow>
+<ArgTableRow arg="customer-dei" typ="num">匹配客户标签的 DEI。</ArgTableRow>
 <ArgTableRow arg="new-service-vid" typ="alt { special-vid: enum (customer-vid) { customer-vid:4096 }
 , vid: num [ .. 4095]
- }">The new service VLAN ID replaces the matching service VLAN ID.</ArgTableRow>
+ }">新的服务 VLAN ID 替换匹配的服务 VLAN ID。</ArgTableRow>
 <ArgTableRow arg="new-customer-vid" typ="alt { special-vid: enum (service-vid) { service-vid:4096 }
 , vid: num [ .. 4095]
- }">The new customer VLAN ID replaces the matching customer VLAN ID.</ArgTableRow>
+ }">新的客户 VLAN ID 替换匹配的客户 VLAN ID。</ArgTableRow>
 <ArgTableRow arg="pcp-propagation" typ="bool">
-Enables or disables PCP propagation.
-- If the port type is Edge, the customer PCP is copied from the service PCP.
-- If the port type is Network, the service PCP is copied from the customer PCP.
+启用或禁用 PCP 传播。
+- 如果端口类型为 Edge，则客户 PCP 从服务 PCP 复制。
+- 如果端口类型为 Network，则服务 PCP 从客户 PCP 复制。
 </ArgTableRow>
 <ArgTableRow arg="swap-vids" typ="enum (no | assign-cvid-to-svid) { no:0, assign-cvid-to-svid:0 }"></ArgTableRow>
 </ArgTable>

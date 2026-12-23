@@ -40,7 +40,7 @@ Columns: SLOT, MODEL, INTERFACE, SIZE, FS
 0 B nvme9  TS1TUTE210T  PCIe 2x8 GT/s  1 024 209 543 168  -
 ```
 
-print 输出中的关键标志：
+`print` 输出中的关键标志：
 
 - `B - BLOCK-DEVICE` 表示该设备用于存储数据，因此可以格式化并使用。没有此标志的设备（例如 PCIe 桥接器）仅描述磁盘布局。
 - `E - EMPTY` 表示空插槽。

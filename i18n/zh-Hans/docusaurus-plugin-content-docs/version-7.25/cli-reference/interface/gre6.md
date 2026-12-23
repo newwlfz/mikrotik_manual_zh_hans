@@ -2,6 +2,10 @@
 title: "gre6"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/gre6
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -9,7 +13,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 ## interface/gre6 
 **类型：** Directory
 
-[Generic Routing Encapsulation (GRE)](/docs/7.25/virtual-private-networks/gre) is a tunneling protocol originally developed by Cisco to encapsulate a wide variety of network layer protocols over an IP network.
+[Generic Routing Encapsulation (GRE)](/docs/virtual-private-networks/gre) 是由 Cisco 开发的一种隧道协议，用于在 IP 网络上封装多种网络层协议。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
@@ -17,26 +21,26 @@ captured_at: '2026-12-12T06:33:11.813Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Name of the tunnel.</ArgTableRow>
-<ArgTableRow arg="mtu" typ="num">Layer3 maximum transmission unit.</ArgTableRow>
-<ArgTableRow arg="local-address" typ="ip6Addr">IPV6 address used for the local tunnel end.</ArgTableRow>
-<ArgTableRow arg="remote-address" typ="address (flags=6Dvi)" mandatory="1">IPV6 address of the remote tunnel end.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">隧道名称。</ArgTableRow>
+<ArgTableRow arg="mtu" typ="num">第 3 层最大传输单元。</ArgTableRow>
+<ArgTableRow arg="local-address" typ="ip6Addr">用于本地隧道端的 IPV6 地址。</ArgTableRow>
+<ArgTableRow arg="remote-address" typ="address (flags=6Dvi)" mandatory="1">远端隧道端的 IPV6 地址。</ArgTableRow>
 <ArgTableRow arg="keepalive" typ="super { keepalive-interval: time [1 .. ]
 , [keepalive-retries] [ ,num [1 .. ]]
  }">
-The keepalive parameter sets the time interval in which the tunnel running flag remains even if the remote end of the tunnel goes down. If the configured time and retries fail, the interface running flag is removed.  
-Parameters are written in the following format: `KeepaliveInterval,KeepaliveRetries`  
- where KeepaliveInterval is the time interval and KeepaliveRetries is the number of retry attempts.  
-By default keepalive is set to 10 seconds and 10 retries.
+keepalive 参数设置隧道运行标志的保持时间间隔，即使隧道远端已失效，该标志仍会保留。如果配置的时间与重试次数内仍未成功，则移除接口运行标志。  
+参数按以下格式填写：`KeepaliveInterval,KeepaliveRetries`  
+其中 KeepaliveInterval 为时间间隔，KeepaliveRetries 为重试次数。  
+默认情况下，keepalive 设置为 10 秒和 10 次重试。
 </ArgTableRow>
-<ArgTableRow arg="dscp" typ="num">DSCP value of the packet. Inherited means the DSCP value is inherited from the tunneled traffic.</ArgTableRow>
-<ArgTableRow arg="clamp-tcp-mss" typ="bool">Controls whether to change the MSS size for received TCP SYN packets. When enabled, the router changes the MSS size for received TCP SYN packets if the current MSS size exceeds the tunnel interface MTU (taking into account the TCP/IP overhead). The received encapsulated packet still contains the original MSS, and only after decapsulation the MSS is changed.</ArgTableRow>
+<ArgTableRow arg="dscp" typ="num">数据包的 DSCP 值。Inherited 表示该 DSCP 值继承自隧道流量。</ArgTableRow>
+<ArgTableRow arg="clamp-tcp-mss" typ="bool">控制是否更改接收到的 TCP SYN 数据包的 MSS 大小。启用后，如果当前 MSS 大小超过隧道接口 MTU（考虑 TCP/IP 开销），路由器会更改接收到的 TCP SYN 数据包的 MSS 大小。接收到的封装数据包仍包含原始 MSS，仅在解封装后才更改 MSS。</ArgTableRow>
 <ArgTableRow arg="dont-fragment" typ="bool">
-Whether to include the DF bit in related packets.
-- `no` - fragment if needed.
-- `inherit` - use the DF flag of the original packet.
+是否在相关数据包中包含 DF 位。
+- `no` - 如有需要则进行分片。
+- `inherit` - 使用原始数据包的 DF 标志。
 </ArgTableRow>
-<ArgTableRow arg="ipsec-secret" typ="string" syscap="security">When a secret is specified, the router adds a dynamic IPsec peer to remote-address with a pre-shared key and policy (by default phase2 uses sha1/aes128cbc).</ArgTableRow>
+<ArgTableRow arg="ipsec-secret" typ="string" syscap="security">指定密钥时，路由器会向 remote-address 添加一个带预共享密钥和策略的动态 IPsec 对等体（默认情况下，phase2 使用 sha1/aes128cbc）。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

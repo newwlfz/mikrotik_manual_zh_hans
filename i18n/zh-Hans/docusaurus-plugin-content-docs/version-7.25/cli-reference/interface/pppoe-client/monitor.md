@@ -2,6 +2,10 @@
 title: "monitor"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/pppoe-client/monitor
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -9,26 +13,26 @@ captured_at: '2026-12-12T06:33:11.813Z'
 ## interface/pppoe-client/monitor 
 **类型：** Command
 
-Command will display current PPPoE status.
+该命令将显示当前 PPPoE 状态。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="status" typ="string">
-Current link status. Available values are:
-- dialing,
-- verifying password...,
-- connected,
-- disconnected.
+当前链路状态。可用值：
+- dialing
+- verifying password...
+- connected
+- disconnected
 </ArgTableRow>
-<ArgTableRow arg="uptime" typ="time">Connection time displayed in days, hours, minutes, and seconds.</ArgTableRow>
-<ArgTableRow arg="active-links" typ="num">Number of bonded MLPPP connections (1 if not using MLPPP).</ArgTableRow>
-<ArgTableRow arg="encoding" typ="string">Encryption and encoding (if asymmetric, separated with '/') being used in this connection.</ArgTableRow>
-<ArgTableRow arg="service-name" typ="string">Used service name.</ArgTableRow>
-<ArgTableRow arg="ac-name" typ="string">Name of the Access Concentrator.</ArgTableRow>
-<ArgTableRow arg="ac-mac" typ="macAddr">MAC address of the access concentrator (AC) the client is connected to.</ArgTableRow>
-<ArgTableRow arg="mtu" typ="num">Effective MTU of the link.</ArgTableRow>
-<ArgTableRow arg="mru" typ="num">Effective MRU of the link.</ArgTableRow>
-<ArgTableRow arg="local-address" typ="ipAddr">IP address allocated to the client.</ArgTableRow>
-<ArgTableRow arg="remote-address" typ="ipAddr">Remote IP address allocated to the server (i.e., gateway address).</ArgTableRow>
-<ArgTableRow arg="local-ipv6-address" typ="ip6Addr">Local IPv6 address of the connection.</ArgTableRow>
-<ArgTableRow arg="remote-ipv6-address" typ="ip6Addr">Remote IPv6 address of the connection.</ArgTableRow>
+<ArgTableRow arg="uptime" typ="time">连接时间以天、小时、分钟和秒显示。</ArgTableRow>
+<ArgTableRow arg="active-links" typ="num">绑定的 MLPPP 连接数（未使用 MLPPP 时为 1）。</ArgTableRow>
+<ArgTableRow arg="encoding" typ="string">此连接所使用的加密和编码（若为非对称，则以“/”分隔）。</ArgTableRow>
+<ArgTableRow arg="service-name" typ="string">使用的服务名称。</ArgTableRow>
+<ArgTableRow arg="ac-name" typ="string">接入集中器的名称。</ArgTableRow>
+<ArgTableRow arg="ac-mac" typ="macAddr">客户端所连接的接入集中器（AC）的 MAC 地址。</ArgTableRow>
+<ArgTableRow arg="mtu" typ="num">链路的有效 MTU。</ArgTableRow>
+<ArgTableRow arg="mru" typ="num">链路的有效 MRU。</ArgTableRow>
+<ArgTableRow arg="local-address" typ="ipAddr">分配给客户端的 IP 地址。</ArgTableRow>
+<ArgTableRow arg="remote-address" typ="ipAddr">分配给服务器的远程 IP 地址（即网关地址）。</ArgTableRow>
+<ArgTableRow arg="local-ipv6-address" typ="ip6Addr">连接的本地 IPv6 地址。</ArgTableRow>
+<ArgTableRow arg="remote-ipv6-address" typ="ip6Addr">连接的远程 IPv6 地址。</ArgTableRow>
 </ArgTable>

@@ -4,6 +4,10 @@ sidebar_position: 12
 title: "ipip"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ipip
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -11,39 +15,39 @@ captured_at: '2026-12-21T10:04:37.938Z'
 ## interface/ipip 
 **类型：** Directory
 
-[IPIP](/docs/cli-reference/interface/ipip) (IP-in-IP) is a tunneling protocol defined in RFC 2003 that carries IPv4 packets inside an outer IPv4 header. The outer header uses IP protocol 4, which the firewall matches as `protocol=ipencap`.
+[IPIP](/docs/cli-reference/interface/ipip)（IP-in-IP）是 RFC 2003 中定义的隧道协议，用于在外层 IPv4 报头中封装 IPv4 数据包。外层报头使用 IP 协议号 4，防火墙通过 `protocol=ipencap` 匹配该协议。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>
-<ArgTableRow arg="R" typ="running">Whether the interface is running.</ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic">Whether the interface was created dynamically.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
+<ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">接口是否为动态创建。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Interface name.</ArgTableRow>
-<ArgTableRow arg="mtu" typ="num">Layer 3 maximum transmission unit of the tunnel. Default: `auto`, which sets `actual-mtu` to the MTU of the underlying interface minus 20 bytes for the outer IPv4 header. A fixed value overrides this calculation.</ArgTableRow>
-<ArgTableRow arg="local-address" typ="ipAddr">IP address on the router used by the IPIP tunnel. The remote router must reach this address as its `remote-address`.</ArgTableRow>
-<ArgTableRow arg="remote-address" typ="address (flags=4Dv)" mandatory="1">IP address of the remote end of the IPIP tunnel. The router must have a route to this address that does not use the tunnel itself.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
+<ArgTableRow arg="mtu" typ="num">IPIP 隧道的三层最大传输单元。默认值：`auto`，此时将 `actual-mtu` 设置为底层接口的 MTU 减去 20 字节（用于外部 IPv4 头部）。固定值会覆盖此计算结果。</ArgTableRow>
+<ArgTableRow arg="local-address" typ="ipAddr">路由器上供 IPIP 隧道使用的 IP 地址。远端路由器必须能够到达该地址，并将其作为 `remote-address`。</ArgTableRow>
+<ArgTableRow arg="remote-address" typ="address (flags=4Dv)" mandatory="1">IPIP 隧道远端的 IP 地址。路由器必须具有到达该地址且不使用该隧道本身的路由。</ArgTableRow>
 <ArgTableRow arg="keepalive" typ="super { keepalive-interval: time [1 .. ]
 , [keepalive-retries] [ ,num [1 .. ]]
  }">
-Sends keepalive probes to the remote endpoint and keeps the running flag only while the peer answers. The interface running flag is removed after `KeepaliveRetries` consecutive unanswered probes.
-Parameters are written in the following format: `KeepaliveInterval,KeepaliveRetries`
-where KeepaliveInterval is the time interval between probes and KeepaliveRetries is the number of retry attempts.
-Default: `10s,10`. The interval must be at least 1 second and the retry count at least 1. The remote end must answer RouterOS keepalive probes; peers such as a Linux `ipip` tunnel do not, so unset the property for them. Unsetting keepalive disables dead-peer detection: the running flag stays set when the peer stops answering.
+向远端端点发送 keepalive 探测，并仅在对端应答时保留 running 标志。连续 `KeepaliveRetries` 次探测无应答后，接口的 running 标志将被移除。
+参数按以下格式填写：`KeepaliveInterval,KeepaliveRetries`
+其中 KeepaliveInterval 为探测之间的时间间隔，KeepaliveRetries 为重试次数。
+默认值：`10s,10`。间隔至少为 1 秒，重试次数至少为 1。远端必须能够应答 RouterOS 的 keepalive 探测；Linux 的 `ipip` 隧道等对端无法应答，因此对这类对端应取消设置该属性。取消设置 keepalive 会禁用对端失效检测：对端停止应答时，running 标志仍保持设置状态。
 </ArgTableRow>
-<ArgTableRow arg="dscp" typ="num">DSCP value set in the outer header of tunnel packets. Default: `inherit`, which copies the DSCP value from the tunneled packet. A number marks the outer packets with that value instead.</ArgTableRow>
-<ArgTableRow arg="clamp-tcp-mss" typ="bool">Controls whether to change the MSS size for received TCP SYN packets. When enabled, the router changes the MSS size for received TCP SYN packets if the current MSS size exceeds the tunnel interface MTU (taking into account the TCP/IP overhead). The received encapsulated packet still contains the original MSS, and only after decapsulation the MSS is changed. Default: `yes`.</ArgTableRow>
+<ArgTableRow arg="dscp" typ="num">隧道数据包外部报头中设置的 DSCP 值。默认值：`inherit`，即复制被隧道封装的数据包中的 DSCP 值。也可以使用数字，将外部数据包标记为该数值。</ArgTableRow>
+<ArgTableRow arg="clamp-tcp-mss" typ="bool">控制是否修改接收到的 TCP SYN 数据包的 MSS 大小。启用后，如果当前 MSS 大小超过隧道接口 MTU（考虑 TCP/IP 开销），路由器会修改接收到的 TCP SYN 数据包的 MSS 大小。接收到的封装数据包仍包含原始 MSS，只有在解封装之后才会修改 MSS。默认值：`yes`。</ArgTableRow>
 <ArgTableRow arg="dont-fragment" typ="bool">
-Whether to set the DF bit in the outer header.
-- `no` - clear the DF bit, so the outer packet can be fragmented. Default.
-- `inherit` - use the DF flag of the tunneled packet.
+是否在外部报头中设置 DF 位。
+- `no` - 清除 DF 位，以便外部数据包可以被分片。默认值。
+- `inherit` - 使用被隧道封装的数据包的 DF 标志。
 </ArgTableRow>
-<ArgTableRow arg="ipsec-secret" typ="string" syscap="security">When a secret is specified, the router adds a dynamic IPsec peer to remote-address with a pre-shared key and a transport-mode policy for the tunnel packets, using the default IPsec proposal. Keepalive packets are protected too. Both ends need the same secret. Requires `allow-fast-path=no`; setting the secret while FastPath is enabled fails with `cannot enable fastpath together with ipsec yet`.</ArgTableRow>
-<ArgTableRow arg="allow-fast-path" typ="bool">Whether to allow FastPath processing. Default: `yes`. Must be disabled if IPsec tunneling is used. With FastPath, packets of an established flow can bypass the firewall, so the rule counters do not show every packet.</ArgTableRow>
+<ArgTableRow arg="ipsec-secret" typ="string" syscap="security">指定 secret 后，路由器会向 remote-address 添加一个动态 IPsec 对等体，为其配置预共享密钥和用于隧道数据包的传输模式策略，并使用默认 IPsec 提议。Keepalive 数据包同样受到保护。两端必须使用相同的 secret。需要设置 `allow-fast-path=no`；在启用 FastPath 时设置 secret 会失败，并提示 `cannot enable fastpath together with ipsec yet`。</ArgTableRow>
+<ArgTableRow arg="allow-fast-path" typ="bool">是否允许 FastPath 处理。默认：`yes`。使用 IPsec 隧道时必须禁用。启用 FastPath 后，已建立流的数据包可绕过防火墙，因此规则计数器不会显示每个数据包。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="actual-mtu" typ="num">Actual maximum transmission unit of the tunnel: the largest inner packet the tunnel accepts. With `mtu=auto` it follows the MTU of the underlying interface minus the outer header size, and becomes smaller when IPsec is enabled.</ArgTableRow>
-<ArgTableRow arg="current-remote-address" typ="ipAddr">Current IP address of the remote end.</ArgTableRow>
+<ArgTableRow arg="actual-mtu" typ="num">隧道的实际最大传输单元：隧道可接受的最大内部数据包。`mtu=auto` 时，该值跟随底层接口的 MTU 减去外层报头大小，并在启用 IPsec 时变小。</ArgTableRow>
+<ArgTableRow arg="current-remote-address" typ="ipAddr">远端的当前 IP 地址。</ArgTableRow>
 </ArgTable>

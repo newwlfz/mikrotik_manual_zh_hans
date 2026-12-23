@@ -44,7 +44,7 @@ sidebar_label: "RouterOS 配置重置"
 
 ## reset 按钮的其他功能 {#other-reset-button-functions}
 
-reset 按钮的作用不止是重置配置。具体行为取决于设备启动时按住按钮的时长。
+`reset` 按钮的作用不止是重置配置。具体行为取决于设备启动时按住按钮的时长。
 
 :::tip
 观看官方 MikroTips 系列视频：[复位序列](https://youtu.be/6Unz92rABs8)。

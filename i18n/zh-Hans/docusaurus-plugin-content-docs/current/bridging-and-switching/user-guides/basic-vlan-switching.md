@@ -8,30 +8,31 @@ tags:
   - 'switch-chip'
   - 'bridging'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 sidebar_label: "基础 VLAN 交换"
 ---
 
----
+许多 MikroTik 设备内置交换芯片，当配置使用该交换芯片支持的方法时，它会在硬件中以线速交换 VLAN。不同型号所支持的方法不同。本指南针对每种设备类型，演示如何配置基本设置：一个 Trunk 端口、两个 Access 端口，以及从 Trunk 端口对设备进行管理访问，并采用在该硬件上性能最佳的配置。
 
-许多 MikroTik 设备内置支持硬件级 VLAN 交换的交换芯片。只要采用合适的配置方式，使用 VLAN 时即可实现线速性能。由于不同型号的配置方式各不相同，本指南重点介绍如何在不同设备上采用正确的配置，设置基本的 trunk/access 端口，并从 trunk 端口配置管理端口，以实现最佳性能并充分利用可用硬件组件。
+![A router on the trunk port ether1 of the switch with VLAN 20, 30 and 99, and two devices on the access ports ether2 (VLAN 20) and ether3 (VLAN 30)](/img/13be983760d55ff0.webp)
 
-![Basic VLAN Switching](/img/13be983760d55ff0.webp)
+在所有示例中，**ether1** 是 Trunk 端口，VLAN 20、VLAN 30 和管理 VLAN 99 均带标签；**ether2** 是 VLAN 20 的 Access 端口，**ether3** 是 VLAN 30 的 Access 端口；设备在 VLAN 99 中具有管理地址 192.168.99.1。
 
 ## 配备 Marvell Prestera 交换机和 RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531 及 EN7523 交换芯片的 MikroTik 设备 {#mikrotik-devices-with-marvell-prestera-switch-and-rtl8367-88e6393x-88e6191x-88e6190-mt7621-mt7531-and-en7523-switch-chips}
-
----
 
 ```ros
 /interface/bridge
 add name=bridge1 frame-types=admit-only-vlan-tagged
 /interface/bridge/port
 add bridge=bridge1 interface=ether1 frame-types=admit-only-vlan-tagged
-add bridge=bridge1 interface=ether2 pvid=20 frame-types=admit-only-untagged-and-priority-tagged
-add bridge=bridge1 interface=ether3 pvid=30 frame-types=admit-only-untagged-and-priority-tagged
+add bridge=bridge1 interface=ether2 pvid=20 \
+    frame-types=admit-only-untagged-and-priority-tagged
+add bridge=bridge1 interface=ether3 pvid=30 \
+    frame-types=admit-only-untagged-and-priority-tagged
 /interface/bridge/vlan
 add bridge=bridge1 tagged=ether1 vlan-ids=20
 add bridge=bridge1 tagged=ether1 vlan-ids=30
@@ -44,19 +45,19 @@ add address=192.168.99.1/24 interface=MGMT
 set bridge1 vlan-filtering=yes
 ```
 
-更详细的示例请参阅[网桥 VLAN 过滤](../../bridging-and-switching.md#bridge-vlan-filtering)。
+Access 端口不需要静态 VLAN 表项：RouterOS 会通过动态表项将每个 Access 端口添加为其 `pvid` VLAN 的未标记端口（注释为 `added by pvid`）。Trunk 端口和网桥仅允许带标签的帧通过，因此来自 Trunk 端口的未标记流量无法到达设备。
+
+更详细的示例见 [网桥 VLAN 过滤](../../bridging-and-switching.md#bridge-vlan-filtering) 和 [网桥 VLAN 表](./bridge-vlan-table.md) 指南。
 
 :::info
-从 RouterOS v7 开始，RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531 和 EN7523 交换芯片可以使用硬件卸载的 VLAN 过滤。
+RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531 和 EN7523 交换芯片支持硬件卸载的 VLAN 过滤。
 :::
 
 :::warning
-当 `frame-types` 设置为 `admit-all` 或 `admit-only-untagged-and-priority-tagged` 时，网桥端口将自动作为 `pvid` VLAN 的未标记端口添加。
+`frame-types` 设置为 `admit-all` 或 `admit-only-untagged-and-priority-tagged` 的网桥端口，会自动作为其 `pvid` VLAN 的未标记端口添加。
 :::
 
 ## CRS1xx/CRS2xx series switches
-
----
 
 ```ros
 /interface/bridge
@@ -81,14 +82,13 @@ add interface=bridge1 vlan-id=99 name=MGMT
 /ip/address
 add address=192.168.99.1/24 interface=MGMT
 /interface/ethernet/switch
-set drop-if-invalid-or-src-port-not-member-of-vlan-on-ports=ether1,ether2,ether3
+set \
+    drop-if-invalid-or-src-port-not-member-of-vlan-on-ports=ether1,ether2,ether3
 ```
 
 更详细的示例请参阅 [CRS1xx/2xx 系列交换机示例的 VLAN 部分](./crs1xx-2xx-series-switches-examples.md#vlan)。
 
 ## 其他带有内置交换芯片的设备 {#other-devices-with-a-built-in-switch-chip}
-
----
 
 ```ros
 /interface/bridge
@@ -117,29 +117,29 @@ set switch1-cpu vlan-header=leave-as-is vlan-mode=secure
 :::info 适用性与范围
 本配置适用于 RouterBOARD 系列设备（RB4xx、RB9xx、RB2011、RB3011、hAP、hEX、cAP 等）。
 
-并非所有带有交换芯片的设备都支持硬件级 VLAN 交换。如果设备支持 `VLAN table`，则可以使用内置交换芯片。使用 `/interface/ethernet/switch/print` 或[兼容性表](../switch-chip-features.md)检查芯片的能力。
+并非所有带有交换芯片的设备都支持硬件 VLAN 交换。支持 `VLAN table` 的设备可以使用内置交换芯片。可通过 `/interface/ethernet/switch/print` 或在[兼容性表](../switch-chip-features.md)中检查芯片的能力。
 :::
 
 :::warning 硬件限制与配置规则
 
-* **多个交换芯片：** 在具有多个芯片的设备（例如 RB2011、RB3011、RB1100）上，VLAN 流量仅在*同一*芯片的端口之间进行硬件交换。跨不同芯片桥接端口意味着 VLAN 不会在硬件层面被过滤。要绕过此限制，可以在芯片之间连接物理线缆，或使用网桥 VLAN 过滤（这会禁用硬件卸载）。
-* **QCA8337 和 Atheros8327 芯片：** 必须保留默认的 `vlan-header=leave-as-is` 属性。交换芯片使用 `default-vlan-id` 属性（该属性仅应应用于 access/hybrid 端口）将未标记的入口流量分配到 VLAN。
-* **RSTP 冲突：** 默认情况下，网桥接口使用 `protocol-mode=rstp`。在某些设备上，这会禁用硬件卸载。有关支持的功能，请查阅[网桥硬件卸载](../../bridging-and-switching.md#bridge-hardware-offloading)部分。
+- **多个交换芯片：** 在具有多个交换芯片的设备上（例如 RB2011、RB3011 和 RB1100），VLAN 流量仅在*同一*芯片的端口之间进行硬件交换。当网桥的端口位于不同芯片上时，VLAN 不会在硬件中过滤。要绕过此限制，可以在芯片之间连接物理线缆，或使用网桥 VLAN 过滤（这会禁用硬件卸载）。
+- **QCA8337 和 Atheros8327 芯片：** 保留默认值 `vlan-header=leave-as-is`。交换芯片使用 `default-vlan-id` 属性（仅在 access 和 hybrid 端口上设置）将未标记的入站流量分配到 VLAN。
+- **RSTP 冲突：** 默认情况下，网桥接口使用 `protocol-mode=rstp`。在某些设备上，这会禁用硬件卸载。有关支持的功能，请参阅[网桥硬件卸载](../../bridging-and-switching.md#bridge-hardware-offloading)一节。
 :::
 
 ## 没有内置交换芯片的其他设备 {#other-devices-without-a-built-in-switch-chip}
 
----
-
-可以使用 CPU 进行 VLAN 过滤；实现方式有多种，但强烈建议使用网桥 VLAN 过滤。
+没有交换芯片时，由 CPU 过滤 VLAN。有多种配置方式，但请使用 bridge VLAN filtering：
 
 ```ros
 /interface/bridge
 add name=bridge1 frame-types=admit-only-vlan-tagged
 /interface/bridge/port
 add bridge=bridge1 interface=ether1 frame-types=admit-only-vlan-tagged
-add bridge=bridge1 interface=ether2 pvid=20 frame-types=admit-only-untagged-and-priority-tagged
-add bridge=bridge1 interface=ether3 pvid=30 frame-types=admit-only-untagged-and-priority-tagged
+add bridge=bridge1 interface=ether2 pvid=20 \
+    frame-types=admit-only-untagged-and-priority-tagged
+add bridge=bridge1 interface=ether3 pvid=30 \
+    frame-types=admit-only-untagged-and-priority-tagged
 /interface/bridge/vlan
 add bridge=bridge1 tagged=ether1 vlan-ids=20
 add bridge=bridge1 tagged=ether1 vlan-ids=30
@@ -151,5 +151,7 @@ add address=192.168.99.1/24 interface=MGMT
 /interface/bridge
 set bridge1 vlan-filtering=yes
 ```
+
+采用此配置后，**ether2** 上的设备可通过 trunk 端口在 VLAN 20 中访问路由器，**ether3** 上的设备在 VLAN 30 中访问路由器，而路由器则在 VLAN 99 中访问管理地址 192.168.99.1。即使地址属于同一子网，**ether2** 和 **ether3** 上的设备也无法在二层互相访问。
 
 更详细的示例请参阅[网桥 VLAN 过滤](../../bridging-and-switching.md#bridge-vlan-filtering)。

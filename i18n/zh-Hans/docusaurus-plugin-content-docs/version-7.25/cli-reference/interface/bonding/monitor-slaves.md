@@ -2,6 +2,10 @@
 title: "monitor-slaves"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/bonding/monitor-slaves
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -9,7 +13,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 ## interface/bonding/monitor-slaves 
 **类型：** Command
 
-Command is used to monitor individual bonding ports.
+命令用于监控各个 bonding 端口。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="active">active</ArgTableRow>
@@ -17,26 +21,26 @@ Command is used to monitor individual bonding ports.
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="bond" typ="iface_enum">Bonding interface to monitor.</ArgTableRow>
-<ArgTableRow arg="once" typ="bool">Show the monitor output once instead of continuously.</ArgTableRow>
+<ArgTableRow arg="bond" typ="iface_enum">要监控的绑定接口。</ArgTableRow>
+<ArgTableRow arg="once" typ="bool">只显示一次监控输出，而不是持续显示。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="port" typ="iface_enum">Used bonding port.</ArgTableRow>
-<ArgTableRow arg="key" typ="num">Shows the local LACP aggregation key. The lower 6 bits are automatically assigned based on individual port link speed and duplex. The upper 10 bits can be manually specified using the lacp-user-key setting.</ArgTableRow>
+<ArgTableRow arg="port" typ="iface_enum">已使用的绑定端口。</ArgTableRow>
+<ArgTableRow arg="key" typ="num">显示本地 LACP 聚合密钥。低 6 位根据各端口的链路速率和双工模式自动分配。高 10 位可通过 lacp-user-key 设置手动指定。</ArgTableRow>
 <ArgTableRow arg="flags" typ="string">
-Shows the local LACP flags.
-- A - activity (link is active).
-- T - timeout (link is using short timeout).
-- G - aggregation (link can be aggregatable).
-- S - synchronization (link is synchronized).
-- C - collecting (link is able to collect incoming frames).
-- D - distributing (link is able to distribute outgoing frames).
-- F - defaulted (link is using defaulted partner information).
-- E - expired (link has expired state).
+显示本地 LACP 标志。
+- A - 活动（链路处于活动状态）。
+- T - 超时（链路使用短超时）。
+- G - 聚合（链路可聚合）。
+- S - 同步（链路已同步）。
+- C - 收集（链路能够收集传入帧）。
+- D - 分发（链路能够分发传出帧）。
+- F - 默认（链路使用默认的对端信息）。
+- E - 过期（链路处于过期状态）。
 </ArgTableRow>
-<ArgTableRow arg="partner-sys-id" typ="macAddr">Shows the partner LACP system ID.</ArgTableRow>
-<ArgTableRow arg="partner-sys-priority" typ="num">Shows the partner LACP priority.</ArgTableRow>
-<ArgTableRow arg="partner-key" typ="num">Shows the partner LACP aggregation key.</ArgTableRow>
-<ArgTableRow arg="partner-flags" typ="string">Shows the partner LACP flags.</ArgTableRow>
+<ArgTableRow arg="partner-sys-id" typ="macAddr">显示对端 LACP 系统 ID。</ArgTableRow>
+<ArgTableRow arg="partner-sys-priority" typ="num">显示对端 LACP 优先级。</ArgTableRow>
+<ArgTableRow arg="partner-key" typ="num">显示对端 LACP 聚合键。</ArgTableRow>
+<ArgTableRow arg="partner-flags" typ="string">显示对端 LACP 标志。</ArgTableRow>
 </ArgTable>

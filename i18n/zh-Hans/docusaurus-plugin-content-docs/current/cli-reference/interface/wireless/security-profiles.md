@@ -4,6 +4,10 @@ sidebar_position: 17
 title: "security-profiles"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/security-profiles
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -12,80 +16,80 @@ captured_at: '2026-12-21T10:04:37.938Z'
 **软件包：** wireless-rep
 **类型：** Directory
 
-Security settings that wireless interfaces and connect list rules refer to by name. See [Security profiles](/docs/wireless/abgn/wireless-interface).
+无线接口和 connect list 规则按名称引用的安全设置。请参阅[安全配置文件](/docs/wireless/abgn/wireless-interface)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string" mandatory="1">Name of the security profile.</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">安全配置文件的名称。</ArgTableRow>
 <ArgTableRow arg="mode" typ="enum (none | static-keys-optional | static-keys-required | dynamic-keys) { none:0, static-keys-optional:1, static-keys-required:2, dynamic-keys:3 }">
-Encryption mode for the security profile.
-- `none` (default) - Encryption is not used. Encrypted frames are not accepted.
-- `static-keys-required` - WEP mode. Does not accept and does not send unencrypted frames. The station in *static-keys-required* mode will not connect to an Access Point in *static-keys-optional* mode.
-- `static-keys-optional` - WEP mode. Supports encryption and decryption, but also allows to receive and send unencrypted frames. The device will send unencrypted frames if the encryption algorithm is specified as *none*. The station in *static-keys-optional* mode will not connect to an Access Point in *static-keys-required* mode. See also: static-sta-private-algo, static-transmit-key.
-- `dynamic-keys` - WPA mode.
+安全配置文件的加密模式。
+- `none`（默认）：不使用加密。不接受加密帧。
+- `static-keys-required`：WEP 模式。不接受也不发送未加密帧。处于 *static-keys-required* 模式的站点不会连接到处于 *static-keys-optional* 模式的接入点。
+- `static-keys-optional`：WEP 模式。支持加密和解密，但也允许接收和发送未加密帧。如果加密算法指定为 *none*，设备将发送未加密帧。处于 *static-keys-optional* 模式的站点不会连接到处于 *static-keys-required* 模式的接入点。另请参阅：static-sta-private-algo、static-transmit-key。
+- `dynamic-keys`：WPA 模式。
 </ArgTableRow>
-<ArgTableRow arg="authentication-types" typ="ubit (wpa-psk, wpa2-psk, wpa-eap, wpa2-eap)">Set of supported authentication types, multiple values can be selected. Access Point will advertise supported authentication types, and client will connect to Access Point only if it supports any of the advertised authentication types. Default: `""`.</ArgTableRow>
-<ArgTableRow arg="unicast-ciphers" typ="ubit (tkip, aes-ccm)">Access Point advertises that it supports specified ciphers, multiple values can be selected. Client attempts connection only to Access Points that support at least one of the specified ciphers. One of the ciphers will be used to encrypt unicast frames that are sent between Access Point and Station. Default: `aes-ccm`.</ArgTableRow>
+<ArgTableRow arg="authentication-types" typ="ubit (wpa-psk, wpa2-psk, wpa-eap, wpa2-eap)">支持的认证类型集合，可选择多个值。接入点将通告其支持的认证类型，客户端仅在支持任一通告的认证类型时才会连接到接入点。默认：`""`。</ArgTableRow>
+<ArgTableRow arg="unicast-ciphers" typ="ubit (tkip, aes-ccm)">接入点通告其支持指定的加密算法，可选择多个值。客户端仅尝试连接到至少支持一种指定加密算法的接入点。其中一个加密算法将用于加密在接入点和站点之间发送的单播帧。默认：`aes-ccm`。</ArgTableRow>
 <ArgTableRow arg="group-ciphers" typ="ubit (tkip, aes-ccm)">
-Access Point advertises one of these ciphers, multiple values can be selected. Access Point uses it to encrypt all broadcast and multicast frames. Client attempts connection only to Access Points that use one of the specified group ciphers.
-- `tkip` - Temporal Key Integrity Protocol - encryption protocol, compatible with legacy WEP equipment, but enhanced to correct some of the WEP flaws.
-- `aes-ccm` (default) - More secure WPA encryption protocol, based on the reliable AES (Advanced Encryption Standard). Networks free of WEP legacy should use only this cipher.
+接入点通告其中一种加密算法，可选择多个值。接入点使用该算法加密所有广播帧和组播帧。客户端仅尝试连接使用指定组加密算法之一的接入点。
+- `tkip` - 临时密钥完整性协议（Temporal Key Integrity Protocol），一种加密协议，兼容旧版 WEP 设备，并经过增强以修正部分 WEP 缺陷。
+- `aes-ccm`（默认）- 更安全的 WPA 加密协议，基于可靠的 AES（Advanced Encryption Standard）。不涉及 WEP 旧式设备的网络应仅使用此加密算法。
 </ArgTableRow>
-<ArgTableRow arg="wpa-pre-shared-key" typ="string">WPA pre-shared key mode requires all devices in a BSS to have a common secret key. Value of this key can be an arbitrary text. Commonly referred to as the network password for WPA mode. This property only has effect when *wpa-psk* is added to **authentication-types**.</ArgTableRow>
-<ArgTableRow arg="wpa2-pre-shared-key" typ="string">WPA2 pre-shared key mode requires all devices in a BSS to have a common secret key. Value of this key can be an arbitrary text. Commonly referred to as the network password for WPA2 mode. This property only has effect when *wpa2-psk* is added to **authentication-types**.</ArgTableRow>
-<ArgTableRow arg="supplicant-identity" typ="string">EAP identity that is sent by the client at the beginning of EAP authentication. This value is used as a value for the User-Name attribute in RADIUS messages sent by RADIUS EAP accounting and RADIUS EAP pass-through authentication. Default: `MikroTik`.</ArgTableRow>
+<ArgTableRow arg="wpa-pre-shared-key" typ="string">WPA 预共享密钥模式要求 BSS 中的所有设备拥有相同的密钥。该密钥的值可以是任意文本，通常称为 WPA 模式的网络密码。仅当 **authentication-types** 中添加了 *wpa-psk* 时，该属性才生效。</ArgTableRow>
+<ArgTableRow arg="wpa2-pre-shared-key" typ="string">WPA2 预共享密钥模式要求 BSS 中的所有设备拥有相同的密钥。该密钥的值可以是任意文本，通常称为 WPA2 模式的网络密码。仅当 **authentication-types** 中添加了 *wpa2-psk* 时，该属性才生效。</ArgTableRow>
+<ArgTableRow arg="supplicant-identity" typ="string">客户端在 EAP 认证开始时发送的 EAP 身份标识。该值用作 RADIUS EAP 计费和 RADIUS EAP 直通认证所发送的 RADIUS 消息中 User-Name 属性的值。默认值：`MikroTik`。</ArgTableRow>
 <ArgTableRow arg="eap-methods" typ="multi { array-id, method: enum (eap-tls | eap-ttls-mschapv2 | peap | passthrough) { eap-tls:13, eap-ttls-mschapv2:21, peap:25, passthrough:0xffffffff }
  }">
-Allowed types of authentication methods, multiple values can be selected. This property only has effect on Access Points.
-- `eap-tls` - Use built-in EAP TLS authentication. Both client and server certificates are supported. See description of **tls-mode** and **tls-certificate** properties.
-- `eap-ttls-mschapv2` - Use EAP-TTLS with MS-CHAPv2 authentication.
-- `passthrough` (default) - Access Point will relay the authentication process to the RADIUS server.
-- `peap` - Use Protected EAP authentication.
+允许的认证方法类型，可选择多个值。该属性仅对接入点生效。
+- `eap-tls` - 使用内置 EAP TLS 认证。支持客户端和服务器证书。请参阅 **tls-mode** 和 **tls-certificate** 属性的说明。
+- `eap-ttls-mschapv2` - 使用 EAP-TTLS 和 MS-CHAPv2 认证。
+- `passthrough`（默认）- 接入点会将认证过程转发至 RADIUS 服务器。
+- `peap` - 使用受保护的 EAP 认证。
 </ArgTableRow>
 <ArgTableRow arg="tls-mode" typ="enum (verify-certificate | dont-verify-certificate | no-certificates | verify-certificate-with-crl) { verify-certificate:0, dont-verify-certificate:1, no-certificates:2 }">
-This property has effect only when **eap-methods** contains *eap-tls*.
-- `verify-certificate` - Require the remote device to have a valid certificate. Check that it is signed by a known certificate authority. No additional identity verification is done. The certificate may include information about the time period during which it is valid. If the router has incorrect time and date, it may reject a valid certificate because the router's clock is outside that period. See also the Certificates configuration.
-- `dont-verify-certificate` - Do not check the certificate of the remote device. Access Point will not require client to provide certificate.
-- `no-certificates` (default) - Do not use certificates. TLS session is established using 2048 bit anonymous Diffie-Hellman key exchange.
-- `verify-certificate-with-crl` - Same as *verify-certificate* but also checks if the certificate is valid by checking the Certificate Revocation List.
+仅当 **eap-methods** 包含 *eap-tls* 时，该属性才生效。
+- `verify-certificate` - 要求远程设备具有有效证书。检查该证书是否由已知证书颁发机构签名。不进行额外的身份验证。证书可能包含有效期信息。如果路由器的日期和时间不正确，可能会拒绝有效证书，因为路由器的时钟不在该有效期内。另请参阅 Certificates 配置。
+- `dont-verify-certificate` - 不检查远程设备的证书。接入点不会要求客户端提供证书。
+- `no-certificates`（默认）- 不使用证书。TLS 会话使用 2048 位匿名 Diffie-Hellman 密钥交换建立。
+- `verify-certificate-with-crl` - 与 *verify-certificate* 相同，但还会通过检查证书吊销列表来验证证书是否有效。
 </ArgTableRow>
-<ArgTableRow arg="tls-certificate" typ="enum (none) { none:0xffffffff }">Access Point always needs a certificate when configured and **tls-mode** is set to *verify-certificate*, or is set to *dont-verify-certificate*. Client needs a certificate only if Access Point is configured with **tls-mode** set to *verify-certificate*. In this case client needs a valid certificate that is signed by a CA known to the Access Point. This property only has effect when **tls-mode** is not set to *no-certificates* and **eap-methods** contains *eap-tls*. Default: `none`.</ArgTableRow>
-<ArgTableRow arg="mschapv2-username" typ="string">Username to use for authentication when *eap-ttls-mschapv2* or *peap* authentication method is being used. This property only has effect on Stations. Default: `""`.</ArgTableRow>
-<ArgTableRow arg="mschapv2-password" typ="string">Password to use for authentication when *eap-ttls-mschapv2* or *peap* authentication method is being used. This property only has effect on Stations.</ArgTableRow>
+<ArgTableRow arg="tls-certificate" typ="enum (none) { none:0xffffffff }">当接入点已配置且 **tls-mode** 设置为 *verify-certificate* 或 *dont-verify-certificate* 时，接入点始终需要证书。仅当接入点的 **tls-mode** 设置为 *verify-certificate* 时，客户端才需要证书。在这种情况下，客户端需要由接入点已知的 CA 签名的有效证书。仅当 **tls-mode** 未设置为 *no-certificates* 且 **eap-methods** 包含 *eap-tls* 时，该属性才生效。默认：`none`。</ArgTableRow>
+<ArgTableRow arg="mschapv2-username" typ="string">使用 *eap-ttls-mschapv2* 或 *peap* 认证方法时用于认证的用户名。该属性仅对站点生效。默认：`""`。</ArgTableRow>
+<ArgTableRow arg="mschapv2-password" typ="string">当使用 *eap-ttls-mschapv2* 或 *peap* 认证方法时用于认证的密码。该属性仅对 Station 生效。</ArgTableRow>
 <ArgTableRow arg="disable-pmkid" typ="bool">
-Whether to include PMKID into the EAPOL frame sent out by the Access Point. Disabling PMKID can cause compatibility issues with devices that use the PMKID to connect to an Access Point. This property only has effect on Access Points.
-- `yes` - Removes PMKID from EAPOL frames (improves security, reduces compatibility).
-- `no` (default) - Includes PMKID into EAPOL frames (reduces security, improves compatibility).
+是否将 PMKID 包含在 Access Point 发送的 EAPOL 帧中。禁用 PMKID 可能导致使用 PMKID 连接 Access Point 的设备出现兼容性问题。该属性仅对 Access Point 生效。
+- `yes` - 从 EAPOL 帧中移除 PMKID（提高安全性，降低兼容性）。
+- `no`（默认）- 将 PMKID 包含在 EAPOL 帧中（降低安全性，提高兼容性）。
 </ArgTableRow>
-<ArgTableRow arg="static-algo-0" typ="enum ()">Encryption algorithm to use with the corresponding key. Default: `none`.</ArgTableRow>
-<ArgTableRow arg="static-key-0" typ="string">Hexadecimal representation of the key. Length of the key must be appropriate for the selected algorithm. See the Statically configured WEP keys section.</ArgTableRow>
-<ArgTableRow arg="static-algo-1" typ="enum ()">Encryption algorithm to use with the corresponding key. Default: `none`.</ArgTableRow>
-<ArgTableRow arg="static-key-1" typ="string">Hexadecimal representation of the key. Length of the key must be appropriate for the selected algorithm. See the Statically configured WEP keys section.</ArgTableRow>
-<ArgTableRow arg="static-algo-2" typ="enum ()">Encryption algorithm to use with the corresponding key. Default: `none`.</ArgTableRow>
-<ArgTableRow arg="static-key-2" typ="string">Hexadecimal representation of the key. Length of the key must be appropriate for the selected algorithm. See the Statically configured WEP keys section.</ArgTableRow>
-<ArgTableRow arg="static-algo-3" typ="enum ()">Encryption algorithm to use with the corresponding key. Default: `none`.</ArgTableRow>
-<ArgTableRow arg="static-key-3" typ="string">Hexadecimal representation of the key. Length of the key must be appropriate for the selected algorithm. See the Statically configured WEP keys section.</ArgTableRow>
-<ArgTableRow arg="static-transmit-key" typ="enum (key-0 | key-1 | key-2 | key-3) { key-0:0, key-1:1, key-2:2, key-3:3 }">Access Point will use the specified key to encrypt frames for clients that do not use a private key. Access Point will also use this key to encrypt broadcast and multicast frames. The client will use the specified key to encrypt frames if **static-sta-private-algo** is set to *none*. If the corresponding **static-algo-N** property has a value set to *none*, then the frame will be sent unencrypted (when **mode** is set to *static-keys-optional*) or will not be sent at all (when **mode** is set to *static-keys-required*). Default: `key-0`.</ArgTableRow>
-<ArgTableRow arg="static-sta-private-algo" typ="enum ()">Encryption algorithm to use with the station private key. The value *none* disables use of the private key. This property is only used on Stations. Access Point has to get the corresponding value either from private-algo property, or from Mikrotik-Wireless-Enc-Algo attribute. The station private key replaces key 0 for unicast frames. The station will not use the private key to decrypt broadcast frames. Default: `none`.</ArgTableRow>
-<ArgTableRow arg="static-sta-private-key" typ="string">Length of the key must be appropriate for the selected algorithm, see the Statically configured WEP keys section. This property is used only on Stations. Access Point uses the corresponding key either from private-key property, or from Mikrotik-Wireless-Enc-Key attribute.</ArgTableRow>
+<ArgTableRow arg="static-algo-0" typ="enum ()">与相应密钥配合使用的加密算法。默认：`none`。</ArgTableRow>
+<ArgTableRow arg="static-key-0" typ="string">密钥的十六进制表示。密钥长度必须与所选算法相匹配。请参阅“静态配置的 WEP 密钥”一节。</ArgTableRow>
+<ArgTableRow arg="static-algo-1" typ="enum ()">与相应密钥配合使用的加密算法。默认：`none`。</ArgTableRow>
+<ArgTableRow arg="static-key-1" typ="string">密钥的十六进制表示。密钥长度必须与所选算法相匹配。请参阅“静态配置的 WEP 密钥”一节。</ArgTableRow>
+<ArgTableRow arg="static-algo-2" typ="enum ()">与相应密钥配合使用的加密算法。默认：`none`。</ArgTableRow>
+<ArgTableRow arg="static-key-2" typ="string">密钥的十六进制表示。密钥长度必须与所选算法相匹配。请参阅“静态配置的 WEP 密钥”一节。</ArgTableRow>
+<ArgTableRow arg="static-algo-3" typ="enum ()">与相应密钥配合使用的加密算法。默认：`none`。</ArgTableRow>
+<ArgTableRow arg="static-key-3" typ="string">密钥的十六进制表示。密钥长度必须与所选算法相匹配。请参阅“静态配置的 WEP 密钥”一节。</ArgTableRow>
+<ArgTableRow arg="static-transmit-key" typ="enum (key-0 | key-1 | key-2 | key-3) { key-0:0, key-1:1, key-2:2, key-3:3 }">接入点将使用指定密钥为不使用私有密钥的客户端加密帧。接入点还将使用此密钥加密广播帧和组播帧。如果 **static-sta-private-algo** 设置为 *none*，客户端将使用指定密钥加密帧。如果相应的 **static-algo-N** 属性的值为 *none*，则该帧将不加密发送（当 **mode** 设置为 *static-keys-optional* 时），或者完全不发送（当 **mode** 设置为 *static-keys-required* 时）。默认：`key-0`。</ArgTableRow>
+<ArgTableRow arg="static-sta-private-algo" typ="enum ()">与站点私有密钥配合使用的加密算法。值 *none* 禁用私有密钥。此属性仅在站点上使用。接入点必须从 private-algo 属性或从 Mikrotik-Wireless-Enc-Algo 属性获取相应的值。站点私有密钥替换单播帧的密钥 0。站点不会使用私有密钥解密广播帧。默认：`none`。</ArgTableRow>
+<ArgTableRow arg="static-sta-private-key" typ="string">密钥长度必须与所选算法匹配，详情请参阅“静态配置的 WEP 密钥”一节。该属性仅用于 Station。Access Point 使用 `private-key` 属性中的对应密钥，或使用 Mikrotik-Wireless-Enc-Key 属性中的对应密钥。</ArgTableRow>
 <ArgTableRow arg="radius-mac-authentication" typ="bool">
-This property affects the way the Access Point processes clients that are not found in the Access List.
-- `no` (default) - Allow or reject client authentication based on the value of default-authentication property of the Wireless interface.
-- `yes` - Query the RADIUS server using the MAC address of the client as user name. With this setting the value of default-authentication has no effect.
+该属性影响 Access Point 处理 Access List 中未找到的客户端的方式。
+- `no`（默认）- 根据无线接口的 `default-authentication` 属性值允许或拒绝客户端认证。
+- `yes` - 使用客户端的 MAC 地址作为用户名查询 RADIUS 服务器。使用该设置时，`default-authentication` 的值不起作用。
 </ArgTableRow>
 <ArgTableRow arg="radius-mac-accounting" typ="bool">Default: `no`.</ArgTableRow>
 <ArgTableRow arg="radius-eap-accounting" typ="bool">Default: `no`.</ArgTableRow>
-<ArgTableRow arg="interim-update" typ="time">When RADIUS accounting is used, the Access Point periodically sends accounting information updates to the RADIUS server. This property specifies the default update interval that can be overridden by the RADIUS server using Acct-Interim-Interval attribute. Default: `0s`.</ArgTableRow>
-<ArgTableRow arg="radius-mac-format" typ="enum (XX:XX:XX:XX:XX:XX | XXXX:XXXX:XXXX | XXXXXX:XXXXXX | XX-XX-XX-XX-XX-XX | XXXXXX-XXXXXX | XXXXXXXXXXXX | XX XX XX XX XX XX | xx:xx:xx:xx:xx:xx | xxxx:xxxx:xxxx | xxxxxx:xxxxxx | xx-xx-xx-xx-xx-xx | xxxxxx-xxxxxx | xxxxxxxxxxxx | xx xx xx xx xx xx) { XX:XX:XX:XX:XX:XX:0, XXXX:XXXX:XXXX:1, XXXXXX:XXXXXX:2, XX-XX-XX-XX-XX-XX:3, XXXXXX-XXXXXX:4, XXXXXXXXXXXX:5, XX XX XX XX XX XX:6, xx:xx:xx:xx:xx:xx:7, xxxx:xxxx:xxxx:8, xxxxxx:xxxxxx:9, xx-xx-xx-xx-xx-xx:10, xxxxxx-xxxxxx:11, xxxxxxxxxxxx:12, xx xx xx xx xx xx:13 }">Controls how the MAC address of the client is encoded by the Access Point in the User-Name attribute of the MAC authentication and MAC accounting RADIUS requests. Default: `XX:XX:XX:XX:XX:XX`.</ArgTableRow>
-<ArgTableRow arg="radius-mac-mode" typ="enum (as-username | as-username-and-password) { as-username:0, as-username-and-password:1 }">By default the Access Point uses an empty password when sending Access-Request during MAC authentication. When this property is set to *as-username-and-password*, the Access Point will use the same value for the User-Password attribute as for the User-Name attribute. Default: `as-username`.</ArgTableRow>
+<ArgTableRow arg="interim-update" typ="time">使用 RADIUS 计费时，Access Point 会定期向 RADIUS 服务器发送计费信息更新。该属性指定默认更新间隔，RADIUS 服务器可通过 Acct-Interim-Interval 属性覆盖该间隔。默认值：`0s`。</ArgTableRow>
+<ArgTableRow arg="radius-mac-format" typ="enum (XX:XX:XX:XX:XX:XX | XXXX:XXXX:XXXX | XXXXXX:XXXXXX | XX-XX-XX-XX-XX-XX | XXXXXX-XXXXXX | XXXXXXXXXXXX | XX XX XX XX XX XX | xx:xx:xx:xx:xx:xx | xxxx:xxxx:xxxx | xxxxxx:xxxxxx | xx-xx-xx-xx-xx-xx | xxxxxx-xxxxxx | xxxxxxxxxxxx | xx xx xx xx xx xx) { XX:XX:XX:XX:XX:XX:0, XXXX:XXXX:XXXX:1, XXXXXX:XXXXXX:2, XX-XX-XX-XX-XX-XX:3, XXXXXX-XXXXXX:4, XXXXXXXXXXXX:5, XX XX XX XX XX XX:6, xx:xx:xx:xx:xx:xx:7, xxxx:xxxx:xxxx:8, xxxxxx:xxxxxx:9, xx-xx-xx-xx-xx-xx:10, xxxxxx-xxxxxx:11, xxxxxxxxxxxx:12, xx xx xx xx xx xx:13 }">控制 Access Point 在 MAC 认证和 MAC 计费 RADIUS 请求的 User-Name 属性中编码客户端 MAC 地址的方式。默认值：`XX:XX:XX:XX:XX:XX`。</ArgTableRow>
+<ArgTableRow arg="radius-mac-mode" typ="enum (as-username | as-username-and-password) { as-username:0, as-username-and-password:1 }">默认情况下，接入点在 MAC 认证期间发送 Access-Request 时使用空密码。当该属性设置为 *as-username-and-password* 时，接入点将把 User-Name 属性的值同时用于 User-Password 属性。默认值：`as-username`。</ArgTableRow>
 <ArgTableRow arg="radius-called-format" typ="enum (mac:ssid | mac | ssid)">Default: `mac:ssid`.</ArgTableRow>
 <ArgTableRow arg="radius-mac-caching" typ="alt { radius-mac-caching-disable: enum (disabled) { disabled:0 }
 , radius-mac-caching-time: time
- }">If this value is set to a time interval, the Access Point will cache RADIUS MAC authentication responses for a specified time, and will not contact the RADIUS server if a matching cache entry already exists. Value *disabled* will disable cache, Access Point will always contact RADIUS server. Default: `disabled`.</ArgTableRow>
-<ArgTableRow arg="group-key-update" typ="time">Controls how often Access Point updates the group key. This key is used to encrypt all broadcast and multicast frames. This property only has effect for Access Points. Default: `5m`.</ArgTableRow>
+ }">如果将该值设置为时间间隔，接入点将在指定时间内缓存 RADIUS MAC 认证响应，并且如果已存在匹配的缓存条目，则不会联系 RADIUS 服务器。值 *disabled* 将禁用缓存，接入点将始终联系 RADIUS 服务器。默认值：`disabled`。</ArgTableRow>
+<ArgTableRow arg="group-key-update" typ="time">控制接入点更新组密钥的频率。该密钥用于加密所有广播帧和组播帧。该属性仅对接入点生效。默认值：`5m`。</ArgTableRow>
 <ArgTableRow arg="management-protection" typ="enum (allowed | required | disabled) { allowed:0, required:1, disabled:2 }"></ArgTableRow>
 <ArgTableRow arg="management-protection-key" typ="string"></ArgTableRow>
 </ArgTable>

@@ -2,6 +2,10 @@
 title: "community-ext-list"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/filter/community-ext-list
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -14,13 +18,12 @@ captured_at: '2026-12-12T06:33:11.813Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="list" typ="enum" mandatory="1">Reference name.</ArgTableRow>
+<ArgTableRow arg="list" typ="enum" mandatory="1">引用名称</ArgTableRow>
 <ArgTableRow arg="communities" typ="object">
-List of extended communities expressed as a **raw** integer value or in the typed format: `type:value`, where type can be:
-- `rt` - route-target
-- `soo` -  site of origin.
-
-The value depends on the type.
+以 **raw** 整数值或类型格式 `type:value` 表示的扩展团体列表，其中类型可为：
+- `rt` - 路由目标
+- `soo` - 源站点。
+值取决于类型。
 </ArgTableRow>
-<ArgTableRow arg="regexp" typ="string">Regexp matcher to match communities. The community set with only the regexp parameter cannot be used to append/delete communities.</ArgTableRow>
+<ArgTableRow arg="regexp" typ="string">用于匹配 community 的正则表达式匹配器。仅包含 regexp 参数的 community 集合不能用于追加或删除 community。</ArgTableRow>
 </ArgTable>

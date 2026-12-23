@@ -3,6 +3,10 @@ sidebar_key: "cli-reference/ip/firewall/calea"
 title: "calea"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/calea
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -14,185 +18,185 @@ captured_at: '2026-12-21T10:04:37.938Z'
 <ArgTableRow arg="filter" typ="alt { all: enum (all) { all:0 }
 , static: enum (static | dynamic)
 , chain: enum (prerouting | input | forward | output | postrouting) { prerouting:1, input:2, forward:3, output:4, postrouting:5 }
- }">Filter configuration for calea rules.</ArgTableRow>
-<ArgTableRow arg="chain" typ="enum (prerouting | input | forward | output | postrouting) { prerouting:1, input:2, forward:3, output:4, postrouting:5 }" mandatory="1">Specifies to which chain the rule will be added. If the input does not match the name of an already defined chain, a new chain will be created.</ArgTableRow>
+ }">calea 规则的过滤配置。</ArgTableRow>
+<ArgTableRow arg="chain" typ="enum (prerouting | input | forward | output | postrouting) { prerouting:1, input:2, forward:3, output:4, postrouting:5 }" mandatory="1">指定要将规则添加到哪个链。如果输入的名称与已定义链的名称不匹配，则将创建新链。</ArgTableRow>
 <ArgTableRow arg="action" typ="enum (sniff | sniff-pc) { sniff:7, sniff-pc:8 }">
-Action to take if a packet is matched by the rule:
-- `sniff` - sniff the packet.
-- `sniff-pc` - sniff the packet and send it to the specified Packet Capturer target.
+数据包被规则匹配时采取的操作：
+- `sniff` - 嗅探数据包。
+- `sniff-pc` - 嗅探数据包并发送到指定的 Packet Capturer 目标。
 </ArgTableRow>
-<ArgTableRow arg="sniff-target" typ="ipAddr">IP address to send the sniffed packet to.</ArgTableRow>
-<ArgTableRow arg="sniff-target-port" typ="num">Port to send the sniffed packet to.</ArgTableRow>
-<ArgTableRow arg="sniff-id" typ="num">ID of the sniffing session.</ArgTableRow>
+<ArgTableRow arg="sniff-target" typ="ipAddr">用于发送嗅探数据包的 IP 地址。</ArgTableRow>
+<ArgTableRow arg="sniff-target-port" typ="num">用于将嗅探到的数据包发送到的端口。</ArgTableRow>
+<ArgTableRow arg="sniff-id" typ="num">嗅探会话的 ID。</ArgTableRow>
 <ArgTableRow arg="tls-host" typ="super { !
 , tls-host: string
- }">Matches HTTPS traffic based on TLS SNI hostname. Accepts GLOB syntax for wildcard matching. The matcher will not be able to match the hostname if the TLS handshake frame is fragmented into multiple TCP segments.</ArgTableRow>
+ }">根据 TLS SNI 主机名匹配 HTTPS 流量。支持使用 GLOB 语法进行通配符匹配。如果 TLS 握手帧被分片到多个 TCP 段中，匹配器将无法匹配主机名。</ArgTableRow>
 <ArgTableRow arg="connection-limit" typ="super { !
 , limit: num
 , [netmask] ,num
- }">Matches connections per address or address block after a given value is reached. You should use this together with `connection-state=new` and/or with `tcp-flags=syn` because the matcher is very resource-intensive.</ArgTableRow>
+ }">当达到给定值后，按每个地址或地址块匹配连接数。应将其与 `connection-state=new` 和/或 `tcp-flags=syn` 一起使用，因为该匹配器非常消耗资源。</ArgTableRow>
 <ArgTableRow arg="layer7-protocol" typ="super { !
 , protocol: enum
- }">Layer7 filter name defined in the layer7 protocol menu.</ArgTableRow>
+ }">在 layer7 protocol 菜单中定义的 Layer7 过滤器名称。</ArgTableRow>
 <ArgTableRow arg="realm" typ="super { !
 , realm: num
- }">Matches the routing realm. IPv4 only.</ArgTableRow>
+ }">匹配路由域。仅限 IPv4。</ArgTableRow>
 <ArgTableRow arg="protocol" typ="super { !
 , protocol: enum ()
- }">Matches the particular IP protocol specified by protocol name or number.</ArgTableRow>
+ }">匹配通过协议名称或编号指定的特定 IP 协议。</ArgTableRow>
 <ArgTableRow arg="src-address" typ="super { !
 , range: ipRange
- }">Matches packets whose source is equal to the specified IP or falls into the specified IP range.</ArgTableRow>
+ }">匹配源地址等于指定 IP 或位于指定 IP 范围内的数据包。</ArgTableRow>
 <ArgTableRow arg="dst-address" typ="super { !
 , range: ipRange
- }">Matches packets whose destination is equal to the specified IP or falls into the specified IP range.</ArgTableRow>
+ }">匹配目的地址等于指定 IP 或位于指定 IP 范围内的数据包。</ArgTableRow>
 <ArgTableRow arg="fragment" typ="super { fragment: bool
- }">Matches fragmented packets. The first (starting) fragment does not count. If connection tracking is enabled there will be no fragments as the system automatically assembles every packet. IPv4 only.</ArgTableRow>
+ }">匹配分片数据包。首个（起始）分片不计入。如果启用了连接跟踪，则不会有分片，因为系统会自动重组每个数据包。仅限 IPv4。</ArgTableRow>
 <ArgTableRow arg="psd" typ="super { weight-threshold: num
 , [delay-threshold] ,time
 , [low-port-weight] ,num
 , [high-port-weight] ,num
  }">
-Attempts to detect TCP and UDP scans. Parameters are in the following format: `WeightThreshold, DelayThreshold, LowPortWeight, HighPortWeight`.
-- `WeightThreshold` - total weight of the latest TCP/UDP packets with different destination ports coming from the same host to be treated as port scan sequence.
-- `DelayThreshold` - delay for the packets with different destination ports coming from the same host to be treated as possible port scan subsequence.
-- `LowPortWeight` - the weight of the packets with privileged destination port (&lt;1024).
-- `HighPortWeight` - the weight of the packets with a non-privileged destination port. IPv4 only.
+尝试检测 TCP 和 UDP 扫描。参数格式如下：`WeightThreshold, DelayThreshold, LowPortWeight, HighPortWeight`。
+- `WeightThreshold` - 来自同一主机、具有不同目标端口的最新 TCP/UDP 数据包的总权重，达到该值即视为端口扫描序列。
+- `DelayThreshold` - 来自同一主机、具有不同目标端口的数据包被视为可能的端口扫描子序列的延迟。
+- `LowPortWeight` - 目标端口为特权端口（&lt;1024）的数据包的权重。
+- `HighPortWeight` - 目标端口为非特权端口的数据包的权重。仅适用于 IPv4。
 </ArgTableRow>
 <ArgTableRow arg="ipv4-options" typ="super { options: enum (strict-source-routing | loose-source-routing | no-source-routing | record-route | no-record-route | timestamp | no-timestamp | router-alert | no-router-alert | any | none) { strict-source-routing:0x1, loose-source-routing:0x2, no-source-routing:0x4, record-route:0x8, no-record-route:0x10, timestamp:0x20, no-timestamp:0x40, router-alert:0x80, no-router-alert:0x100, any:0x200, none:0x400 }
  }">
-Matches IPv4 header options.
-- `any` - matches packets with at least one of the IPv4 options.
-- `loose-source-routing` - matches packets with a loose source routing option.
-- `no-record-route` - matches packets with no record route option.
-- `no-router-alert` - matches packets with no router alert option.
-- `no-source-routing` - matches packets with no source routing option.
-- `no-timestamp` - matches packets with no timestamp option.
-- `record-route` - matches packets with record route option.
-- `router-alert` - matches packets with router alert option.
-- `strict-source-routing` - matches packets with a strict source routing option.
-- `timestamp` - matches packets with a timestamp. IPv4 only.
+匹配 IPv4 报头选项。
+- `any` - 匹配至少包含一个 IPv4 选项的数据包。
+- `loose-source-routing` - 匹配包含松散源路由选项的数据包。
+- `no-record-route` - 匹配不包含记录路由选项的数据包。
+- `no-router-alert` - 匹配不包含路由器告警选项的数据包。
+- `no-source-routing` - 匹配不包含源路由选项的数据包。
+- `no-timestamp` - 匹配不包含时间戳选项的数据包。
+- `record-route` - 匹配包含记录路由选项的数据包。
+- `router-alert` - 匹配包含路由器告警选项的数据包。
+- `strict-source-routing` - 匹配包含严格源路由选项的数据包。
+- `timestamp` - 匹配包含时间戳的数据包。仅限 IPv4。
 </ArgTableRow>
 <ArgTableRow arg="src-address-type" typ="super { !
 , type: ubit (unicast, local, broadcast, multicast, blackhole)
  }">
-Matches the source address type:
-- `unicast` - an IP address used for point-to-point transmission.
-- `local` - the address is assigned to one of the router's interfaces.
-- `broadcast` - a packet is sent to all devices in the subnet.
-- `multicast` - a packet is forwarded to a defined group of devices.
+匹配源地址类型：
+- `unicast` - 用于点对点传输的 IP 地址。
+- `local` - 该地址已分配给路由器的某个接口。
+- `broadcast` - 数据包发送至子网中的所有设备。
+- `multicast` - 数据包转发至定义的设备组。
 </ArgTableRow>
 <ArgTableRow arg="dst-address-type" typ="super { !
 , type: ubit (unicast, local, broadcast, multicast, blackhole)
  }">
-Matches the destination address type:
-- `unicast` - an IP address used for point-to-point transmission.
-- `local` - the destination address is assigned to one of the router's interfaces.
-- `broadcast` - a packet is sent to all devices in a subnet.
-- `multicast` - a packet is forwarded to a defined group of devices.
+匹配目标地址类型：
+- `unicast` - 用于点对点传输的 IP 地址。
+- `local` - 目标地址已分配给路由器的某个接口。
+- `broadcast` - 数据包发送至子网中的所有设备。
+- `multicast` - 数据包转发至定义的设备组。
 </ArgTableRow>
 <ArgTableRow arg="src-address-list" typ="super { !
 , address-list: enum
- }">Matches the source address of a packet against a user-defined address list. Supports only one list.</ArgTableRow>
+ }">将数据包的源地址与用户定义的地址列表进行匹配。仅支持一个列表。</ArgTableRow>
 <ArgTableRow arg="dst-address-list" typ="super { !
 , address-list: enum
- }">Matches the destination address of a packet against a user-defined address list. Supports only one list.</ArgTableRow>
+ }">将数据包的目标地址与用户自定义的地址列表进行匹配。仅支持一个列表。</ArgTableRow>
 <ArgTableRow arg="hotspot" typ="multi { array-id, array-id, flag: super { !
 , flag: enum (from-client | auth | local-dst | to-client | http) { from-client:0, auth:1, local-dst:2, to-client:3, http:4 }
  }
  }">
-Matches packets received from HotSpot clients against various HotSpot matchers.
-- `auth` - matches authenticated HotSpot client packets.
-- `from-client` - matches packets coming from the HotSpot client.
-- `http` - matches HTTP requests sent to the HotSpot server.
-- `local-dst` - matches packets destined to the HotSpot server.
-- `to-client` - matches packets sent to the HotSpot client. IPv4 only.
+将来自 HotSpot 客户端的数据包与各种 HotSpot 匹配器进行匹配。
+- `auth` - 匹配已认证的 HotSpot 客户端数据包。
+- `from-client` - 匹配来自 HotSpot 客户端的数据包。
+- `http` - 匹配发送到 HotSpot 服务器的 HTTP 请求。
+- `local-dst` - 匹配发往 HotSpot 服务器的数据包。
+- `to-client` - 匹配发送到 HotSpot 客户端的数据包。仅限 IPv4。
 </ArgTableRow>
-<ArgTableRow arg="address-list" typ="enum ()">Name of the address list to be used. Applicable if the action is `add-dst-to-address-list` or `add-src-to-address-list`.</ArgTableRow>
+<ArgTableRow arg="address-list" typ="enum ()">要使用的地址列表名称。当动作为 `add-dst-to-address-list` 或 `add-src-to-address-list` 时适用。</ArgTableRow>
 <ArgTableRow arg="address-list-timeout" typ="alt { address-list-timeout: enum (none-dynamic | none-static) { none-dynamic:0, none-static:0xffffffff }
 , address-list-timeout: time [ .. 21474836]
  }">
-Time interval after which the address will be removed from the address list specified by the `address-list` parameter. Used in conjunction with `add-dst-to-address-list` or `add-src-to-address-list` actions.
-- `none-dynamic` (`00:00:00`) will leave the address in the address list till reboot.
-- `none-static` will leave the address in the address list forever and will be included in the configuration export/backup.
+地址从 `address-list` 参数指定的地址列表中移除的时间间隔。与 `add-dst-to-address-list` 或 `add-src-to-address-list` 动作配合使用。
+- `none-dynamic`（`00:00:00`）：地址将保留在地址列表中直至重启。
+- `none-static`：地址将永久保留在地址列表中，并会包含在配置导出/备份中。
 </ArgTableRow>
 <ArgTableRow arg="ttl" typ="super { mode: enum (equal | not-equal | less-than | greater-than) { equal:0, not-equal:1, less-than:2, greater-than:3 }
 , [value] :num [0 .. 255]
- }">Matches the packet TTL value. IPv4 only.</ArgTableRow>
+ }">匹配数据包的 TTL 值。仅适用于 IPv4。</ArgTableRow>
 <ArgTableRow arg="connection-mark" typ="super { !
 , mark: enum
- }">Matches packets marked by the mangle facility with a particular connection mark. If `no-mark` is set, the rule will match any unmarked connection.</ArgTableRow>
+ }">将 mangle 功能标记的数据包与特定连接标记进行匹配。如果设置了 `no-mark`，该规则将匹配任何未标记的连接。</ArgTableRow>
 <ArgTableRow arg="connection-type" typ="super { !
 , type: enum (ftp | pptp | h323 | sip | irc | quake3 | tftp) { ftp:0, pptp:1, h323:2, sip:3, irc:4, quake3:5, tftp:6 }
- }">Matches packets from related connections based on information from their connection tracking helpers. A relevant connection helper must be enabled under `/ip/firewall/service-port`.</ArgTableRow>
+ }">根据连接跟踪助手的相关信息，匹配来自相关连接的数据包。必须在 `/ip/firewall/service-port` 下启用相应的连接助手。</ArgTableRow>
 <ArgTableRow arg="connection-bytes" typ="super { from: num
 , [to] -num
- }">Matches packets only if a given amount of bytes has been transferred through the particular connection. 0 means infinity, for example `connection-bytes=2000000-0` means that the rule matches if more than 2MB has been transferred through the relevant connection.</ArgTableRow>
+ }">仅当通过特定连接传输了指定数量的字节时才匹配数据包。0 表示无限制，例如 `connection-bytes=2000000-0` 表示如果通过相关连接传输的数据超过 2MB，则规则匹配。</ArgTableRow>
 <ArgTableRow arg="connection-rate" typ="super { !
 , from: num
 , [to] -num
- }">Allows capturing traffic based on the present speed of the connection.</ArgTableRow>
+ }">允许根据连接的当前速度捕获流量。</ArgTableRow>
 <ArgTableRow arg="routing-mark" typ="super { !
 , mark: enum ()
- }">Matches packets marked by the mangle facility with a particular routing mark.</ArgTableRow>
+ }">匹配由 Mangle 功能标记为特定路由标记的数据包。</ArgTableRow>
 <ArgTableRow arg="in-interface" typ="super { !
 , interface: iface_enum
- }">Interface the packet has entered the router.</ArgTableRow>
+ }">数据包进入路由器的接口。</ArgTableRow>
 <ArgTableRow arg="out-interface" typ="super { !
 , interface: iface_enum
- }">Interface the packet is leaving the router.</ArgTableRow>
+ }">数据包离开路由器的接口。</ArgTableRow>
 <ArgTableRow arg="in-interface-list" typ="super { !
 , interface-list: enum
- }">Set of interfaces defined in interface list. Works the same as `in-interface`.</ArgTableRow>
+ }">接口列表中定义的接口集合。作用与 `in-interface` 相同。</ArgTableRow>
 <ArgTableRow arg="out-interface-list" typ="super { !
 , interface-list: enum
- }">Set of interfaces defined in interface list. Works the same as `out-interface`.</ArgTableRow>
+ }">接口列表中定义的接口集合。作用与 `out-interface` 相同。</ArgTableRow>
 <ArgTableRow arg="in-bridge-port" typ="super { !
 , interface: iface_enum
- }">Actual interface the packet has entered the router if the incoming interface is a bridge. Works only if `use-ip-firewall` is enabled in bridge settings.</ArgTableRow>
+ }">如果入接口是网桥，则为数据包进入路由器时所经过的实际接口。仅在网桥设置中启用 `use-ip-firewall` 时有效。</ArgTableRow>
 <ArgTableRow arg="out-bridge-port" typ="super { !
 , interface: iface_enum
- }">Actual interface the packet leaves the router if the outgoing interface is a bridge. Works only if `use-ip-firewall` is enabled in bridge settings.</ArgTableRow>
+ }">如果出接口是网桥，则为数据包离开路由器时所经过的实际接口。仅在网桥设置中启用 `use-ip-firewall` 时有效。</ArgTableRow>
 <ArgTableRow arg="in-bridge-port-list" typ="super { !
 , interface-list: enum
- }">Set of interfaces defined in interface list. Works the same as `in-bridge-port`.</ArgTableRow>
+ }">接口列表中定义的一组接口。作用与 `in-bridge-port` 相同。</ArgTableRow>
 <ArgTableRow arg="out-bridge-port-list" typ="super { !
 , interface-list: enum
- }">Set of interfaces defined in interface list. Works the same as `out-bridge-port`.</ArgTableRow>
+ }">接口列表中定义的一组接口。作用与 `out-bridge-port` 相同。</ArgTableRow>
 <ArgTableRow arg="packet-mark" typ="super { !
 , mark: enum
- }">Matches packets marked by the mangle facility with a particular packet mark. If `no-mark` is set, the rule will match any unmarked packet.</ArgTableRow>
+ }">匹配由 Mangle 功能标记了特定数据包标记的数据包。如果设置了 `no-mark`，则规则将匹配任何未标记的数据包。</ArgTableRow>
 <ArgTableRow arg="src-port" typ="super { !
 , port: multi { range: range [ .. 65535]
  }
- }">List of source ports and ranges of source ports. Applicable only if the protocol is TCP or UDP.</ArgTableRow>
+ }">源端口和源端口范围列表。仅当协议为 TCP 或 UDP 时适用。</ArgTableRow>
 <ArgTableRow arg="dst-port" typ="super { !
 , port: multi { range: range [ .. 65535]
  }
- }">List of destination port numbers or port number ranges.</ArgTableRow>
+ }">目标端口号或端口号范围列表。</ArgTableRow>
 <ArgTableRow arg="port" typ="super { !
 , port: multi { range: range [ .. 65535]
  }
- }">Matches if any (source or destination) port matches the specified list of ports or port ranges. Applicable only if `protocol` is TCP or UDP.</ArgTableRow>
+ }">只要源端口或目标端口中的任意一个与指定的端口或端口范围列表匹配，即视为匹配。仅当 `protocol` 为 TCP 或 UDP 时适用。</ArgTableRow>
 <ArgTableRow arg="icmp-options" typ="super { !
 , type: num [0 .. 255]
 , [code] [ :range [ .. 255]]
- }">Matches ICMP type:code fields.</ArgTableRow>
+ }">匹配 ICMP type:code 字段。</ArgTableRow>
 <ArgTableRow arg="src-mac-address" typ="super { !
 , address: macAddr
- }">Matches the source MAC address of the packet.</ArgTableRow>
+ }">匹配数据包的源 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="content" typ="super { !
 , content: string
- }">Matches packets that contain the specified text.</ArgTableRow>
+ }">匹配包含指定文本的数据包。</ArgTableRow>
 <ArgTableRow arg="ingress-priority" typ="super { !
 , ingress-priority: num [0 .. 63]
- }">Matches the priority of an ingress packet. Priority may be derived from VLAN, WMM, DSCP, or MPLS EXP bit.</ArgTableRow>
+ }">匹配入站数据包的优先级。优先级可源自 VLAN、WMM、DSCP 或 MPLS EXP 位。</ArgTableRow>
 <ArgTableRow arg="priority" typ="super { !
 , priority: num [0 .. 63]
- }">Matches the packet's priority after a new priority has been set. Priority may be derived from VLAN, WMM, DSCP, MPLS EXP bit, or from the priority set by using the set-priority action.</ArgTableRow>
+ }">匹配设置新优先级之后数据包的优先级。优先级可派生自 VLAN、WMM、DSCP、MPLS EXP 位，或派生自使用 `set-priority` 动作设置的优先级。</ArgTableRow>
 <ArgTableRow arg="dscp" typ="super { !
 , dscp: num [0 .. 63]
- }">Matches the DSCP IP header field.</ArgTableRow>
+ }">匹配 DSCP IP 头字段。</ArgTableRow>
 <ArgTableRow arg="tos" typ="super { !
 , tos: num [0 .. 255]
 , [mask] [ /num [0 .. 255]]
@@ -203,11 +207,11 @@ Time interval after which the address will be removed from the address list spec
 , [burst] ,num [ .. 2000000000]
 , [mode] [ :enum (packet | bit) { packet:0, bit:1 }]
  }">
-Matches packets up to a limited rate (packet rate or bit rate). A rule with this matcher will match until this limit is reached. Parameters are written in the following format: `rate[/time],burst:mode`.
-- `rate` - packet or bit count per time interval to match.
-- `time` - specifies the time interval in which the packet or bit rate cannot be exceeded (optional, 1s will be used if not specified).
-- `burst` - initial number of packets or bits to match: this number gets recharged every 10ms so burst should be at least 1/100 of a rate per second.
--  `mode` - packet or bit mode.
+匹配不超过有限速率（数据包速率或比特速率）的数据包。带有此匹配器的规则将一直匹配，直到达到该限制。参数按以下格式编写：`rate[/time],burst:mode`。
+- `rate` - 每个时间间隔要匹配的数据包数或比特数。
+- `time` - 指定数据包速率或比特速率不可超过的时间间隔（可选，未指定时将使用 1s）。
+- `burst` - 初始要匹配的数据包数或比特数：该数量每 10ms 重新补充一次，因此 burst 应至少为每秒 rate 的 1/100。
+- `mode` - 数据包模式或比特模式。
 </ArgTableRow>
 <ArgTableRow arg="dst-limit" typ="super { count: num
 , [time] [ /time]
@@ -215,46 +219,46 @@ Matches packets up to a limited rate (packet rate or bit rate). A rule with this
 , [mode] ,enum (dst-address | dst-address-and-port | src-address | src-and-dst-addresses | addresses-and-dst-port) { dst-address:1, dst-address-and-port:3, src-address:4, src-and-dst-addresses:5, addresses-and-dst-port:7 }
 , [expire] [ /time]
  }">
-Matches packets until a given rate is exceeded. Rate is defined as packets per time interval. As opposed to the `limit` matcher, every flow has its own limit. Flow is defined by a mode parameter. Parameters are written in the following format: `rate[/time],burst,mode[/expire]`.
-- `rate` - packet count per time interval per-flow to match.
-- `time` - specifies the time interval in which the packet count rate per flow cannot be exceeded (optional, 1s will be used if not specified).
-- `burst` - initial number of packets per flow to match: this number gets recharged by one every time/rate, up to this number.
-- `mode` - specifies what unique fields define flow (src-address, dst-address, src-and-dst-address, dst-address-and-port, addresses-and-dst-port).
-- `expire` - specifies interval after which flow with no packets will be allowed to be deleted (optional).
+匹配数据包，直到超出给定速率。速率定义为每个时间间隔内的数据包数。与 `limit` 匹配器不同，每个流都有自己的限制。流由 `mode` 参数定义。参数按以下格式书写：`rate[/time],burst,mode[/expire]`。
+- `rate` - 每个流在每个时间间隔内要匹配的数据包数。
+- `time` - 指定每个流的数据包计数速率不得超过的时间间隔（可选，未指定时使用 1s）。
+- `burst` - 每个流初始要匹配的数据包数：该数值每经过 time/rate 时间补充 1，直至达到该数值。
+- `mode` - 指定哪些唯一字段用于定义流（src-address、dst-address、src-and-dst-address、dst-address-and-port、addresses-and-dst-port）。
+- `expire` - 指定无数据包的流被允许删除之前的间隔（可选）。
 </ArgTableRow>
 <ArgTableRow arg="time" typ="super { !
 , start: time [0 .. 86400]
 , [end] -time [0 .. 86400]
 , [day] ,ubit (sun, mon, tue, wed, thu, fri, sat)
- }">Creates a filter based on the packets' arrival time and date or, for locally generated packets, departure time and date. The matcher takes into account the time and timezone configured on the router.</ArgTableRow>
+ }">根据数据包的到达时间和日期创建过滤器；对于本地生成的数据包，则使用发出时间和日期。匹配器会考虑路由器上配置的时间和时区。</ArgTableRow>
 <ArgTableRow arg="random" typ="super { percent: num [1 .. 99]
- }">Matches packets randomly with a given probability.</ArgTableRow>
+ }">按给定概率随机匹配数据包。</ArgTableRow>
 <ArgTableRow arg="nth" typ="super { !
 , every: num [1 .. ]
 , [packet] [ ,num [1 .. ]]
- }">Matches every nth packet: `nth=2,1` will match every first packet of 2, hence, 50% of all the traffic matched by the rule.</ArgTableRow>
+ }">匹配每第 n 个数据包：`nth=2,1` 将匹配每 2 个数据包中的第 1 个，因此匹配该规则的所有流量中有 50% 会被匹配。</ArgTableRow>
 <ArgTableRow arg="tcp-mss" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }">Matches the TCP MSS value of an IP packet.</ArgTableRow>
+ }">匹配 IP 数据包的 TCP MSS 值。</ArgTableRow>
 <ArgTableRow arg="per-connection-classifier" typ="super { !
 , values-to-hash: enum (src-address | dst-address | both-addresses | src-port | src-address-and-port | dst-port | dst-address-and-port | both-ports | both-addresses-and-ports) { src-address:1, dst-address:2, both-addresses:3, src-port:4, src-address-and-port:5, dst-port:8, dst-address-and-port:10, both-ports:12, both-addresses-and-ports:15 }
 , [denominator] :num [1 .. ]
 , [remainder] /num [0 .. ]
- }">PCC matcher allows dividing traffic into equal streams with the ability to keep packets with a specific set of options in one particular stream.</ArgTableRow>
+ }">PCC 匹配器可将流量划分为相等的流，并能够将具有一组特定选项的数据包保留在同一个特定流中。</ArgTableRow>
 <ArgTableRow arg="packet-size" typ="super { !
 , min: num [ .. 65535]
 , [max] -num [ .. 65535]
- }">Matches packets of specified size or size range in bytes.</ArgTableRow>
-<ArgTableRow arg="log" typ="bool">Add a message to the system log containing the following data: in-interface, out-interface, src-mac, protocol, src-ip:port-&gt;dst-ip:port, and length of the packet. Allows logging of packets even if the action is not `log`, useful for debugging the firewall.</ArgTableRow>
-<ArgTableRow arg="log-prefix" typ="string">Adds the specified text at the beginning of every log message. Applicable if `action=log` or `log=yes` is configured.</ArgTableRow>
+ }">匹配指定大小或大小范围（以字节为单位）的数据包。</ArgTableRow>
+<ArgTableRow arg="log" typ="bool">向系统日志添加一条消息，内容包含以下数据：in-interface、out-interface、src-mac、protocol、src-ip:port-&gt;dst-ip:port 以及数据包长度。即使动作不是 `log`，也能记录数据包，便于调试防火墙。</ArgTableRow>
+<ArgTableRow arg="log-prefix" typ="string">在每条日志消息的开头添加指定文本。在配置了 `action=log` 或 `log=yes` 时适用。</ArgTableRow>
 <ArgTableRow arg="ipsec-policy" typ="super { direction: enum (in | out) { in:0, out:1 }
 , [policy] ,enum (none | ipsec) { none:0, ipsec:1 }
  }">
-Matches the policy used by IPsec. Value is written in the following format: `direction, policy`.
-- `in` - valid in the PREROUTING, INPUT, and FORWARD chains.
-- `out` - valid in the POSTROUTING, OUTPUT, and FORWARD chains.
-- `ipsec` - matches if the packet is subject to IPsec processing.
-- `none` - matches packets that are not subject to IPsec processing.
+匹配 IPsec 使用的策略。值按以下格式编写：`direction, policy`。
+- `in` - 在 PREROUTING、INPUT 和 FORWARD 链中有效。
+- `out` - 在 POSTROUTING、OUTPUT 和 FORWARD 链中有效。
+- `ipsec` - 如果数据包受 IPsec 处理，则匹配。
+- `none` - 匹配不受 IPsec 处理的数据包。
 </ArgTableRow>
 </ArgTable>

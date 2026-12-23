@@ -7,10 +7,6 @@ tags:
   - 'access-lists'
 source: https://manual.mikrotik.com/docs/7.25/wireless/wifi
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 本节介绍 MikroTik **Wi-Fi 6 / 6E / 7 (802.11ax/be)** 设备，这些设备均通过共享的 **`/interface/wifi`** 菜单进行配置。设备需要哪个驱动包取决于其无线芯片组和标准。同一菜单也涵盖运行 **`wifi-qcom-ac`** 包的 **Wi-Fi 5 (802.11ac)** 设备。
@@ -23,11 +19,11 @@ translation_source: "llm"
 | `wifi-qcom` | Wi-Fi 6 / 6E (Qualcomm) | wAP ax, cAP ax, hAP ax³ |
 | `wifi-qcom-be` | Wi-Fi 7 (Qualcomm) | hAP be3 media |
 | `wifi-mediatek` | Wi-Fi 6 / 7 (MediaTek) | hAP ax S, hAP be lite |
-| `wifi-qcom-ac` | Wi-Fi 5 / 802.11ac (Qualcomm) | 请参阅 [Wi-Fi 5 (802.11ac)](/docs/wireless/wifi-ac) |
+| `wifi-qcom-ac` | Wi-Fi 5 / 802.11ac (Qualcomm) | 请参阅 [Wi-Fi 5 (802.11ac)](./wifi-ac.md) |
 
-标准通常体现在型号名称中：Wi-Fi 6 为 **ax**，Wi-Fi 7 为 **be**。对于 `wifi-qcom-ac` 设备，请参阅 [Wi-Fi 5 (802.11ac)](/docs/wireless/wifi-ac)，以确认你的设备应使用此菜单还是旧版 `/interface/wireless` 菜单。
+标准通常体现在型号名称中：Wi-Fi 6 为 **ax**，Wi-Fi 7 为 **be**。对于 `wifi-qcom-ac` 设备，请参阅 [Wi-Fi 5 (802.11ac)](./wifi-ac.md)，以确认你的设备应使用此菜单还是旧版 `/interface/wireless` 菜单。
 
-如果你的设备使用的是旧版 `/interface/wireless` 菜单，请参阅 [802.11 a/b/g/n](/docs/wireless/abgn)。
+如果你的设备使用的是旧版 `/interface/wireless` 菜单，请参阅 [802.11 a/b/g/n](./abgn.md)。
 :::
 
 :::note
@@ -38,11 +34,11 @@ translation_source: "llm"
 
 初次使用这类设备？请先阅读面向任务的指南，然后使用本页下方的属性参考进行各项设置：
 
-- [Configuring a standalone access point](/docs/wireless/wifi/configuring-standalone-access-point)
-- [Configuring a repeater](/docs/wireless/wifi/configuring-repeater)
-- [Configuring outdoor CPE-to-AP links](/docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links)
-- [Interworking (802.11u / Hotspot 2.0) for WiFi6](/docs/wireless/wifi/interworking-for-wifi6)
-- [Centralized management with WiFi CAPsMAN](/docs/wireless/capsman)
+- [配置独立接入点](./wifi/configuring-standalone-access-point.md)
+- [配置无线中继器](./wifi/configuring-repeater.md)
+- [配置室外 CPE 到 AP 链路](./wifi/configuring-outdoor-cpe-to-ap-links.md)
+- [WiFi6 互通](./wifi/interworking-for-wifi6.md)
+- [Centralized management with WiFi CAPsMAN](/docs/7.25/wireless/capsman)
 
 ## WiFi 术语 {#wifi-terminology}
 
@@ -230,7 +226,7 @@ RouterOS 会检查每个新连接，判断其参数是否与任一访问列表�
 编写拒绝客户端的访问列表规则时请务必小心。客户端设备在被 AP 反复拒绝后，可能会开始避开该 AP。对于 wifi-qcom-ac 接口的客户端，如果未先为该接口配置 pvid 值，则无法通过访问列表设置 VLAN ID。
 :::
 
-访问列表有两类参数：[过滤](#access-list-1)和[动作](#access-list-1)。过滤属性仅用于匹配客户端，即该访问列表规则应应用于哪些客户端。动作参数可以更改该特定客户端的连接参数，并可能用访问列表规则中指定的参数覆盖其默认连接参数。
+访问列表有两类参数：[过滤](#access-list)和[动作](#access-list)。过滤属性仅用于匹配客户端，即该访问列表规则应应用于哪些客户端。动作参数可以更改该特定客户端的连接参数，并可能用访问列表规则中指定的参数覆盖其默认连接参数。
 
 ### MAC 地址认证 {#mac-address-authentication}
 
@@ -420,11 +416,11 @@ Flags: L - local
 
 ## WiFi CAPsMAN
 
-新版 WiFi 菜单的 CAPsMAN（Controlled Access Point system Manager，受控接入点系统管理器）可从中央控制器向多台 MikroTik WiFi AP 应用无线设置。详情请参阅专门页面：[WiFi CAPsMAN](/docs/wireless/capsman)。
+新版 WiFi 菜单的 CAPsMAN（Controlled Access Point system Manager，受控接入点系统管理器）可从中央控制器向多台 MikroTik WiFi AP 应用无线设置。详情请参阅专门页面：[WiFi CAPsMAN](/docs/7.25/wireless/capsman)。
 
 ## 高级示例 {#advanced-examples}
 
-[Enterprise wireless security with User Manager v5](/docs/wireless/user-guides/enterprise-wireless-security-user)
+[使用 User Manager v5 的企业无线安全](./user-guides/enterprise-wireless-security-user.md)
 
 ## 替换 'wireless' 软件包 {#replacing-wireless-package}
 
@@ -438,7 +434,7 @@ Flags: L - local
 
 ### Compatibility
 
-wifi-qcom-**ac** 软件包包含适用于 IPQ4018/4019 和 QCA9984 无线电的替代驱动程序，使其兼容 WiFi 配置菜单。有关可能的 wifi-qcom-ac/wifi-qcom/wireless 软件包组合，请参阅[此处](/docs)的软件包类型部分。
+wifi-qcom-**ac** 软件包包含适用于 IPQ4018/4019 和 QCA9984 无线电的替代驱动程序，使其兼容 WiFi 配置菜单。有关可能的 wifi-qcom-ac/wifi-qcom/wireless 软件包组合，请参阅[此处](/docs/7.25)的软件包类型部分。
 
 一般来说，该软件包兼容配备 ARM CPU 的 802.11ac 产品。它不兼容我们任何配备 MIPS CPU 的 802.11ac 产品。
 
@@ -465,7 +461,7 @@ wifi-qcom-**ac** 软件包包含适用于 IPQ4018/4019 和 QCA9984 无线电的�
 
 - Nstreme 和 Nv2 无线协议。
 - 无线设置中的 VLAN 配置（按接口的 VLAN 可在网桥设置中配置）。
-- 与 'wireless' 软件包中实现的 station-bridging 的兼容性。Station-bridge 仅在同类型驱动程序之间工作。WiFi 与 WiFi 之间，以及 [Wireless](/docs) 与 Wireless 之间。
+- 与 'wireless' 软件包中实现的 station-bridging 的兼容性。Station-bridge 仅在同类型驱动程序之间工作。WiFi 与 WiFi 之间，以及 [Wireless](/docs/7.25) 与 Wireless 之间。
 
 ## 属性参考 {#property-reference}
 
@@ -532,7 +528,7 @@ wifi-qcom-**ac** 软件包包含适用于 IPQ4018/4019 和 QCA9984 无线电的�
 | **max-clients**（*整数 1..1000；默认：**1000***） | 关联客户端的最大数量。 |
 | **mode**（*ap* \| *station*） | 接口工作模式 <br/><ul><li><em>ap</em>（默认）- 接口作为接入点运行</li><li><em>station</em> - 接口作为客户端设备，扫描通告所配置 SSID 的接入点</li><li>station-bridge - 接口作为客户端设备并支持 4 地址帧格式，从而可将接口用作网桥端口</li><li>station-pseudobridge - 接口跟踪出站 IP 连接，并执行类似于 IP 伪装工作方式的 MAC 地址转换</li></ul><br/>🛈 <strong>重要：</strong>“wifi”的 station-bridge 模式与运行旧版“wireless”软件包的 AP 不兼容，反之亦然。 <br/><br/> |
 | **multicast-enhance**（*enabled*\| *disabled；默认：**disabled***） | 启用 multicast-enhance 功能后，AP 会将每个组播寻址的 IP 或 IPv6 数据包转换为多个单播寻址帧，分别发往每个已连接的 station。这可能提高链路吞吐量和可靠性，因为与组播帧不同，单播会被 station 确认，并以更高的数据速率发送。 |
-| **qos-classifier**（*dscp-high-3-bits*\| *priority；默认：**priority***） | 指定要遵循的 WMM 规则集。AP 和客户端根据分配给数据包的优先级（依据 WMM 规范）对数据包进行分类 → 1,2 - background；0,3 - best effort；4,5 - video；6,7 - voice。“更优”的接入类别获得信道访问权的概率更高（例如，当信道变为“空闲”后，语音帧的“退避”时间更短，从而确保它们比“较差”类别的帧更有可能被优先发送）。 <br/><ul><li>dscp-high-3-bits - 接口将使用等于 IP DSCP 字段最高 3 位值的 WMM 优先级发送数据包</li><li>priority - 接口将使用由 IP 防火墙或网桥过滤器设置的 WMM 优先级发送数据包<br/></li></ul><br/>🛈 <strong>重要：</strong>802.11ac 无线芯片组不支持 dscp-high-3-bits 分类器模式。对于 802.11ac 接口，请参阅<a href="/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority#set-vlan-or-wmm-priority-from-dscp">由优先级确定 DSCP</a>。 <br/><br/> |
+| **qos-classifier**（*dscp-high-3-bits*\| *priority；默认：**priority***） | 指定要遵循的 WMM 规则集。AP 和客户端根据分配给数据包的优先级（依据 WMM 规范）对数据包进行分类 → 1,2 - background；0,3 - best effort；4,5 - video；6,7 - voice。“更优”的接入类别获得信道访问权的概率更高（例如，当信道变为“空闲”后，语音帧的“退避”时间更短，从而确保它们比“较差”类别的帧更有可能被优先发送）。 <br/><ul><li>dscp-high-3-bits - 接口将使用等于 IP DSCP 字段最高 3 位值的 WMM 优先级发送数据包</li><li>priority - 接口将使用由 IP 防火墙或网桥过滤器设置的 WMM 优先级发送数据包<br/></li></ul><br/>🛈 <strong>重要：</strong>802.11ac 无线芯片组不支持 dscp-high-3-bits 分类器模式。对于 802.11ac 接口，请参阅<a href="/docs/7.25/bridging-and-switching/user-guides/wmm-and-vlan-priority#set-vlan-or-wmm-priority-from-dscp">由优先级确定 DSCP</a>。 <br/><br/> |
 | **ssid**（*字符串；默认：**no***） | 无线网络的名称，即 (E)SSID。 |
 | **station-roaming**（*no \| yes；默认：**no***） | 运行在 station 或 station-bridge 模式的 Wifi 接口会定期扫描可漫游的候选 AP。到 AP 的信号越弱，扫描越频繁。如果找到信号更好的 AP，station 将漫游到该 AP。支持 FT，并且如果启用了 `steering.wnm`，station 将响应 BSS Transition Request。 |
 | **tx-chains**（*整数列表 0..7*） | 用于发送信号的[射频链](https://en.wikipedia.org/wiki/RF_chain)。默认为对应射频硬件可用的所有链。 |
@@ -550,7 +546,7 @@ wifi-qcom-**ac** 软件包包含适用于 IPQ4018/4019 和 QCA9984 无线电的�
 | **client-isolation**（*no* \| *yes; default: **no***） | 确定连接到此接口的客户端设备是否（默认）与其他设备隔离。可使用访问列表规则按客户端覆盖此策略，因此一个 AP 可以同时存在隔离和非隔离客户端。来自隔离客户端的流量不会转发给其他客户端，来自非隔离客户端的单播流量也不会转发给隔离客户端。 |
 | **interface-list**（*interface list; default: **no***） | 要将接口作为成员添加到的列表。 |
 | **traffic-processing**（*on-cap \| on-capsman \| on-capsman-secure*） | 🛈 <strong>重要：</strong>此设置仅在 <strong>7.21beta2</strong> 及更高版本中可用。 <br/><ul><li><code>on-cap</code>：CAP 自身负责处理所有 WiFi 流量（与任何独立 AP 相同）；</li><li><code>on-capsman</code>：CAP 的 WiFi 流量会被转发到通往 CAPsMAN 的伪隧道，由 CAPsMAN 负责 CAP 的流量处理；</li><li><code>on-capsman-secure</code>：CAP 的 WiFi 流量会被转发到通往 CAPsMAN 的加密伪隧道，由 CAPsMAN 负责 CAP 的流量处理。</li></ul><br/> 🛈 <strong>重要：</strong>使用 <code>traffic-processing=on-capsman</code> 设置时请注意，由于 CAP 的所有 WiFi 流量现在都由 CAPsMAN 处理（被推送到 CAPsMAN），这会增加 CAPsMAN 的资源消耗（CPU 和 RAM 占用）。 <br/><br/> |
-| **vlan-id**（none \| integer 1..4095; default: **none**） | 为连接到此接口的客户端设备分配的默认 VLAN ID（仅与处于 AP 模式的接口相关）。为客户端分配 VLAN ID 后，来自该客户端的流量会自动打上该 ID 标签，且只有带此 ID 标签的数据包才会转发给该客户端。 <br/><br/> ⚠️ <strong>警告：</strong>802.11ac 芯片组不支持此类 VLAN 标记，但可以在网桥设置中将其<a href="/docs/bridging-and-switching#vlan-example-trunk-and-access-ports">配置</a>为 VLAN 接入端口。 <br/> |
+| **vlan-id**（none \| integer 1..4095; default: **none**） | 为连接到此接口的客户端设备分配的默认 VLAN ID（仅与处于 AP 模式的接口相关）。为客户端分配 VLAN ID 后，来自该客户端的流量会自动打上该 ID 标签，且只有带此 ID 标签的数据包才会转发给该客户端。 <br/><br/> ⚠️ <strong>警告：</strong>802.11ac 芯片组不支持此类 VLAN 标记，但可以在网桥设置中将其<a href="/docs/7.25/bridging-and-switching#vlan-example-trunk-and-access-ports">配置</a>为 VLAN 接入端口。 <br/> |
 
 ### 安全属性 {#security-properties}
 
@@ -568,10 +564,10 @@ wifi-qcom-**ac** 软件包包含适用于 IPQ4018/4019 和 QCA9984 无线电的�
 | **eap-anonymous-identity** (*string; default: **none***) | 用于 EAP 外部认证的可选匿名身份。 |
 | **eap-certificate-mode** (*dont-verify-certificate* \| *no-certificates* \| *verify-certificate* \| *verify-certificate-with-crl; default: **dont-verify-certificate***) | 处理 RADIUS 服务器 TLS 证书的策略。 <br/><ul><li>verify-certificate - 要求服务器具有有效证书。检查该证书是否由受信任的证书颁发机构签名。</li><li>dont-verify-certificate - 不对证书执行任何检查。</li><li>no-certificates - 尝试通过执行匿名 Diffie-Hellman 密钥交换来建立 TLS 隧道。在 RADIUS 服务器完全没有证书时使用。</li><li>verify-certificate-with-crl - 与 <em>verify-certificate</em> 相同，但还会通过检查证书吊销列表来验证证书是否有效。</li></ul> |
 | **eap-methods** (*list of* *peap, tls, ttls*) | 用于认证的 EAP 方法。默认为所有支持的方法。 |
-| **eap-password** (*string; default: **none***) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 当所选的 EAP 方法需要时使用的口令。 |
+| **eap-password** (*string; default: **none***) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 当所选的 EAP 方法需要时使用的口令。 |
 | **eap-tls-certificate** (*certificate; *default: **none***)* | 当所选的 EAP 认证方法需要时，要使用的设备证书存储中证书的名称或 id。 |
 | **eap-username** (*string; *default: **none***)* | 当所选的 EAP 方法需要时使用的用户名。 <br/><br/>⚠️ <strong>注意：</strong>配置加密算法时请务必小心。 <br/> 所有客户端设备必须支持 AP 用于连接的组加密算法，并且如果单播加密算法列表包含某些客户端设备不支持的算法，这些设备（尤其是 Intel® 8260）也将无法连接。 <br/> |
-| **encryption** (*list of  ccmp, ccmp-256, gcmp, gcmp-256, tkip; default: **ccmp***) | 用于加密单播流量所支持的加密算法列表。 <br/> 默认为 <em>ccmp</em>。 <br/><br/>⚠️ <strong>警告：</strong>要使客户端设备能在 2 个 AP 之间成功漫游，这些 AP 必须由同一个 RouterOS 实例管理。有关如何集中管理多个 AP 的信息，请参阅 <a href="/docs/wireless/wifi/capsman">CAPsMAN</a><br/> |
+| **encryption** (*list of  ccmp, ccmp-256, gcmp, gcmp-256, tkip; default: **ccmp***) | 用于加密单播流量所支持的加密算法列表。 <br/> 默认为 <em>ccmp</em>。 <br/><br/>⚠️ <strong>警告：</strong>要使客户端设备能在 2 个 AP 之间成功漫游，这些 AP 必须由同一个 RouterOS 实例管理。有关如何集中管理多个 AP 的信息，请参阅 <a href="/docs/7.25/wireless/wifi/capsman">CAPsMAN</a><br/> |
 | **ft** (*no \| yes: default: **no***) | 是否启用 802.11r 快速 BSS 转换（漫游）。 |
 | **ft-mobility-domain** (*integer 0..65535; default: **44484 (0xADC4)***) | 快速 BSS 转换的移动域 ID。 |
 | **ft-nas-identifier** (string of *2..96 hex characters*) | 快速 BSS 转换 PMK-R0 密钥持有者标识符。默认值：接口的 MAC 地址。 |
@@ -585,7 +581,7 @@ wifi-qcom-**ac** 软件包包含适用于 IPQ4018/4019 和 QCA9984 无线电的�
 | **management-protection** (*allowed* \| *disabled* \| *required*) | 是否使用 802.11w 管理帧保护。<strong>与标准 wireless 软件包中的管理帧保护不兼容</strong>。 <br/> 默认值取决于所选认证类型的值。WPA2 允许使用管理帧保护，WPA3 则要求使用。 |
 | **multi-passphrase-group** (*string*) | 将使用的 `/interface/wifi/security/multi-passphrase/` 组的名称。在安全配置文件下只能定义一个组。 |
 | **owe-transition-interface** (*interface* \| *auto*) | 在 OWE 过渡模式下运行时，要作为匹配 AP 通告其 MAC 地址和 SSID 的接口名称。 <br/> 将值设置为 'auto' 会让 RouterOS 尝试自动匹配同一射频上的开放 AP 和 OWE AP。 <br/> 在设置提供 OWE、同时也要与不支持该标准的旧设备配合使用的开放 AP 时必需。请参阅<a href="#basic-configuration">上方的配置示例</a>。 |
-| **passphrase** (*string of up to 63 characters*) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于 PSK 认证类型的口令。默认为空字符串 - ""。 <br/> WPA-PSK 和 WPA2-PSK 认证至少需要 8 个字符，而 WPA3-PSK 没有最小口令长度限制。 |
+| **passphrase** (*string of up to 63 characters*) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于 PSK 认证类型的口令。默认为空字符串 - ""。 <br/> WPA-PSK 和 WPA2-PSK 认证至少需要 8 个字符，而 WPA3-PSK 没有最小口令长度限制。 |
 | **sae-anti-clogging-threshold** (*disabled* \| *integer; default: **5***) | 由于 SAE（WPA3）关联会大量占用 CPU 资源，用伪造的认证请求淹没 AP 会形成一种可行的拒绝服务攻击。 <br/> 此参数提供了一种缓解此类攻击的方法：指定正在进行中的 SAE 认证阈值，达到该阈值时，AP 将开始要求客户端设备在其认证请求中包含绑定到其 MAC 地址的 cookie。之后，它只处理包含有效 cookie 的认证请求。 |
 | **sae-max-failure-rate** (*disabled* \| *integer; default: **40***) | 每分钟失败的 SAE（WPA3）关联速率，达到该速率时 AP 将停止处理新的关联请求。 |
 | **sae-pwe** (*both* \| *hash-to-element* \| *hunting-and-pecking; default: **both***) | 用于派生 SAE 密码元素所支持的方法。 |
@@ -610,7 +606,7 @@ WPA3-PSK 认证类型不支持 multi-passphrase。
 | 属性 | 说明 |
 | :-- | :-- |
 | **group**（*string*） | 将 group 分配给安全配置文件或访问列表，即可使用其下定义的所有 passphrase |
-| **passphrase**（*最长 63 个字符的字符串*）*[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于 PSK 认证类型的 passphrase。多个用户可使用相同的 passphrase。<br/> 与 WPA3-PSK 不兼容。 |
+| **passphrase**（*最长 63 个字符的字符串*）*[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于 PSK 认证类型的 passphrase。多个用户可使用相同的 passphrase。<br/> 与 WPA3-PSK 不兼容。 |
 | **vlan-id**（*整数 0..4095；默认：**none***） | 将分配给使用此 passphrase 的客户端的 vlan-id <br/><br/> ⚠️ <strong>注意：</strong>仅在 wifi-qcom 接口上受支持。如果 wifi-qcom-ac AP 的客户端使用带关联 vlan-id 的 passphrase，该客户端将无法加入。 |
 | **expires**（*日期和时间*；“YYYY-MM-DD HH:SS”） | 此条目中指定的 passphrase 的过期日期和时间不会影响整个 group。到期后，使用该 passphrase 的现有客户端将被断开，新客户端也将无法使用它连接。如果未设置，则该 passphrase 可无限期使用。 |
 | **isolation**（*yes* \| *no*；默认：**no**） | 确定使用该 passphrase 的客户端设备是否与 AP 上的其他客户端隔离。来自隔离客户端的流量不会转发给其他客户端，来自非隔离客户端的单播流量也不会转发给隔离客户端。 |
@@ -662,7 +658,7 @@ WPA3-PSK 认证类型不支持 multi-passphrase。
 
 | 属性 | 说明 |
 | :-- | :-- |
-| **arp** (*disabled* \| *enabled* \| *local-proxy-arp*  \| *proxy-arp* \| *reply-only; default: **enabled**)* | Address Resolution Protocol 模式：<ul><li><em>disabled</em>：接口将不使用 ARP</li><li><em>enabled</em>：接口将使用 ARP</li><li><em>local-proxy-arp</em>：路由器在接口上执行代理 ARP，并向同一接口发送应答</li><li><em>proxy-arp</em>：路由器在接口上执行代理 ARP，并向其他接口发送应答</li><li><em>reply-only</em>：接口仅应答来自匹配 IP 地址/MAC 地址组合的请求，这些组合以静态条目形式录入 <a href="/docs/network-management/arp"> ARP</a> 表。动态条目不会自动存储到 ARP 表中。因此，要使通信成功，必须已存在有效的静态条目。</li></ul> |
+| **arp** (*disabled* \| *enabled* \| *local-proxy-arp*  \| *proxy-arp* \| *reply-only; default: **enabled**)* | Address Resolution Protocol 模式：<ul><li><em>disabled</em>：接口将不使用 ARP</li><li><em>enabled</em>：接口将使用 ARP</li><li><em>local-proxy-arp</em>：路由器在接口上执行代理 ARP，并向同一接口发送应答</li><li><em>proxy-arp</em>：路由器在接口上执行代理 ARP，并向其他接口发送应答</li><li><em>reply-only</em>：接口仅应答来自匹配 IP 地址/MAC 地址组合的请求，这些组合以静态条目形式录入 <a href="/docs/7.25/network-management/arp"> ARP</a> 表。动态条目不会自动存储到 ARP 表中。因此，要使通信成功，必须已存在有效的静态条目。</li></ul> |
 | **arp-timeout** (*time interval* \| *'auto'; default: **30s***) | 确定动态添加的 ARP 表条目自上次从相应 IP 地址收到数据包以来被视为有效的时长。值 *auto* 等于 *`/ip/settings`* 中的 *arp-timeout* 值，该值默认为 30s。 |
 | **disable-running-check** *(no* \| *yes; default: **no***) | <ul><li><em>yes</em>：只要接口未禁用，接口的 <em>r</em><em>unning </em>属性就为 true</li><li><em>no</em>：仅当接口已与另一台设备建立链路时，接口的 <em>running</em> 属性才为 true</li></ul> |
 | **disabled** *(no \| yes; default: **yes**)* |  |
@@ -706,10 +702,10 @@ WPA3-PSK 认证类型不支持 multi-passphrase。
 | :-- | :-- |
 | **allow-signal-out-of-range** *(time period \| always; default: **0s**)* | 已连接对等端的信号强度在断开连接之前，允许超出 <strong>signal-range</strong> 参数所要求范围的时间长度。<br/> 如果该值设置为 'always'，则仅在关联期间检查对端信号强度。 |
 | **action** (*accept* \| *reject* \| *query-radius; default: **accept***) | 是否授权连接 <br/><ul><li><em>accept</em> - 允许连接</li><li><em>reject</em> - 不允许连接</li><li><em>query-radius</em> - 如果对客户端的 MAC 地址进行 MAC 地址认证成功，则允许连接</li></ul> |
-| **client-isolation** (*no* \| *yes; default: **none***) | 是否将客户端与连接到同一 AP 的其他客户端 [isolate](/docs/wireless#datapath-properties)。 |
-| **passphrase** (*string; *default: **none***) [sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 使用给定值覆盖默认密码短语。 |
+| **client-isolation** (*no* \| *yes; default: **none***) | 是否将客户端与连接到同一 AP 的其他客户端 [isolate](../wireless.md#datapath-properties)。 |
+| **passphrase** (*string; *default: **none***) [sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 使用给定值覆盖默认密码短语。 |
 | **radius-accounting** (*no* \| *yes; *default: **none***)* | 使用给定值覆盖默认的 RADIUS 计费策略。 |
-| **vlan-id** (*none* \| *integer 1..4095; *default: **none***)* | 为匹配的客户端分配给定的 [VLAN ID](/docs/wireless#datapath-properties)。 |
+| **vlan-id** (*none* \| *integer 1..4095; *default: **none***)* | 为匹配的客户端分配给定的 [VLAN ID](../wireless.md#datapath-properties)。 |
 
 ### 频率扫描 {#frequency-scan-1}
 

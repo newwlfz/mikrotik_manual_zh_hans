@@ -4,6 +4,10 @@ sidebar_position: 1
 title: "access-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/access-list
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -12,39 +16,39 @@ captured_at: '2026-12-21T10:04:37.938Z'
 **软件包：** wireless-rep
 **类型：** Directory
 
-Rules that an access point checks when a client connects: accept or reject it, and set its connection parameters. See [Access list](/docs/wireless/abgn/wireless-interface).
+接入点在客户端连接时检查的规则：接受或拒绝该客户端，并设置其连接参数。请参阅 [Access list](/docs/wireless/abgn/wireless-interface)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="mac-address" typ="macAddr">Rule matches client with the specified MAC address. Value *00:00:00:00:00:00* matches always. Default: `00:00:00:00:00:00`.</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum { any:0 }">Wireless interface the rule applies to. `any` matches all wireless interfaces. Default: `any`.</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">规则匹配具有指定 MAC 地址的客户端。值 *00:00:00:00:00:00* 始终匹配。默认值：`00:00:00:00:00:00`。</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum { any:0 }">规则适用的无线接口。`any` 匹配所有无线接口。默认值：`any`。</ArgTableRow>
 <ArgTableRow arg="signal-range" typ="composite { min: num [-120 .. 120]
 , max: num [-120 .. 120]
- }">Rule matches if the signal strength of the client is within the range. Default: `-120..120`.</ArgTableRow>
+ }">如果客户端的信号强度处于该范围内，则规则匹配。默认值：`-120..120`。</ArgTableRow>
 <ArgTableRow arg="allow-signal-out-of-range" typ="alt { signal-out-of-range-always: enum (always) { always:0 }
 , signal-out-of-range-time: time
- }">Permits the client's signal to be out of the range always or for some time interval. Default: `10s`.</ArgTableRow>
+ }">允许客户端信号始终超出范围或在一段时间内超出范围。默认值：`10s`。</ArgTableRow>
 <ArgTableRow arg="authentication" typ="bool">
-- `no` - Client association will always fail.
-- `yes` (default) - Use authentication procedure that is specified in the **security-profile** of the interface.
+- `no` - 客户端关联将始终失败。
+- `yes`（默认）- 使用接口的 **security-profile** 中指定的认证过程。
 </ArgTableRow>
 <ArgTableRow arg="forwarding" typ="bool">
-- `no` - Client cannot send frames to other stations that are connected to the same access point.
-- `yes` (default) - Client can send frames to other stations on the same access point.
+- `no` - 客户端无法向连接到同一接入点的其他站点发送帧。
+- `yes`（默认）- 客户端可以向同一接入点上的其他站点发送帧。
 </ArgTableRow>
-<ArgTableRow arg="ap-tx-limit" typ="num">Limit rate of data transmission to this client. Value *0* means no limit. Value is in bits per second. Default: `0`.</ArgTableRow>
-<ArgTableRow arg="client-tx-limit" typ="num">Ask client to limit rate of data transmission. Value *0* means no limit. This is a proprietary extension that is supported by RouterOS clients. Value is in bits per second. Default: `0`.</ArgTableRow>
-<ArgTableRow arg="private-algo" typ="enum (none | 40bit-wep | 104bit-wep | aes-ccm | tkip) { none:0, 40bit-wep:1, 104bit-wep:2, aes-ccm:3, tkip:4 }">Only for WEP modes. Default: `none`.</ArgTableRow>
-<ArgTableRow arg="private-key" typ="string">Only for WEP modes.</ArgTableRow>
-<ArgTableRow arg="private-pre-shared-key" typ="string">Used in WPA PSK mode.</ArgTableRow>
+<ArgTableRow arg="ap-tx-limit" typ="num">限制向该客户端传输数据的速率。值 *0* 表示不限制。值的单位为比特每秒。默认值：`0`。</ArgTableRow>
+<ArgTableRow arg="client-tx-limit" typ="num">要求客户端限制数据传输速率。值 *0* 表示不限制。这是由 RouterOS 客户端支持的专有扩展。值的单位为比特每秒。默认值：`0`。</ArgTableRow>
+<ArgTableRow arg="private-algo" typ="enum (none | 40bit-wep | 104bit-wep | aes-ccm | tkip) { none:0, 40bit-wep:1, 104bit-wep:2, aes-ccm:3, tkip:4 }">仅适用于 WEP 模式。默认值：`none`。</ArgTableRow>
+<ArgTableRow arg="private-key" typ="string">仅适用于 WEP 模式。</ArgTableRow>
+<ArgTableRow arg="private-pre-shared-key" typ="string">用于 WPA PSK 模式。</ArgTableRow>
 <ArgTableRow arg="time" typ="super { start: time [0 .. 86400]
 , [end] -time [0 .. 86400]
 , [day] ,ubit (sun, mon, tue, wed, thu, fri, sat)
- }">Rule will match only during the specified time. Station will be disconnected after the specified time ends. Both start and end time are expressed as time since midnight, 00:00. Rule will match only during the specified days of the week.</ArgTableRow>
+ }">规则仅在指定的时间内匹配。到达指定的结束时间后，Station 将被断开连接。开始时间和结束时间均表示为从午夜 00:00 起经过的时间。规则仅在指定的星期几内匹配。</ArgTableRow>
 <ArgTableRow arg="management-protection-key" typ="string"></ArgTableRow>
-<ArgTableRow arg="vlan-mode" typ="enum (default | no-tag | use-tag | use-service-tag)">VLAN tagging of this client's traffic. With `use-tag`, the client's traffic is tagged with `vlan-id` instead of the VLAN of the interface. Default: `default`.</ArgTableRow>
-<ArgTableRow arg="vlan-id" typ="num">VLAN ID for the client's traffic when `vlan-mode` is `use-tag`. Default: `1`.</ArgTableRow>
+<ArgTableRow arg="vlan-mode" typ="enum (default | no-tag | use-tag | use-service-tag)">对此客户端流量进行 VLAN 标记。使用 `use-tag` 时，客户端流量将使用 `vlan-id` 进行标记，而不是使用接口的 VLAN。默认值：`default`。</ArgTableRow>
+<ArgTableRow arg="vlan-id" typ="num">当 `vlan-mode` 为 `use-tag` 时，客户端流量的 VLAN ID。默认值：`1`。</ArgTableRow>
 </ArgTable>

@@ -111,7 +111,7 @@ LHG 5 ac 双链 24.5dBi，5GHz，802.11 a/n/ac。最大功耗 8 W。
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，松开按钮即可重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAPs 模式（总计 10 秒）。

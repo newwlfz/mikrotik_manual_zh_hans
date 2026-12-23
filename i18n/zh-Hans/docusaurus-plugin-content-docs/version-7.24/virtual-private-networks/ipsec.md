@@ -7,10 +7,6 @@ tags:
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/ipsec
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T12:29:03.467Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 本节介绍 IPsec 示例与集成。可用于配置 IKEv2、预共享密钥和后量子密钥工作流，以及第三方 VPN 连接。
@@ -25,7 +21,7 @@ IPsec 协议套件可分为以下几组：
 - **Authentication Header (AH)**，见 RFC 4302。
 - **Encapsulating Security Payload (ESP)**，见 RFC 4303。
 
-## Internet 密钥交换协议（IKE） {#internet-key-exchange-protocol-ike}
+## Internet 密钥交换协议（IKE）
 
 Internet Key Exchange（IKE）是一种协议，为 Internet Security Association and Key Management Protocol（ISAKMP）框架提供经过认证的密钥材料。还有其他可与 ISAKMP 配合使用的密钥交换方案，但 IKE 是使用最广泛的一种。两者结合，可为主机认证和安全关联（SA）的自动管理提供手段。
 
@@ -61,7 +57,7 @@ IKE 可以选择性地提供完全前向保密（PFS），这是密钥交换的�
 
 生成密钥材料的计算开销非常大。例如，即使在一台非常快的计算机上，使用 modp8192 组也可能需要数秒。该操作通常在每个第 1 阶段交换中执行一次；第 1 阶段交换在任意主机对之间只发生一次，随后会长期保留。PFS 还会将这一昂贵操作添加到每次第 2 阶段交换中。
 
-### Diffie-Hellman 组 {#diffie-hellman-groups}
+### Diffie-Hellman 组
 
 Diffie-Hellman（DH）密钥交换协议允许两个最初没有共享密钥的参与方安全地建立一个共享密钥。支持以下 Modular Exponential（MODP）和 ECP Diffie-Hellman（也称为“Oakley”）组：
 
@@ -95,11 +91,11 @@ DH Group 2（1024 位）——应谨慎使用，因为它在常用组中安全�
 为网络基础设施计算合适安全级别的推荐方法是：先确定所需的安全位数，并估算解密受保护数据应花费的时间。根据这些需求，再选择相应的算法。参考资料请见 [https://www.keylength.com/en/4/](https://www.keylength.com/en/4/)。
 :::
 
-### IKE 流量 {#ike-traffic}
+### IKE 流量
 
 为避免命中某条 SPD 规则且需要使用尚未建立的 SA（该数据包可能正试图建立此 SA）进行加密的 IKE 数据包出现问题，UDP 源端口为 500 的本地始发数据包不由 SPD 处理。同样，要交付到本地的 UDP 目的端口为 500 的数据包也不在入站策略检查中处理。
 
-### 配置步骤 {#setup-procedure}
+### 配置步骤
 
 要让 IPsec 使用 IKE-ISAKMP 进行自动密钥交换并正常工作，必须配置 policy、peer 和 proposal（可选）条目。
 
@@ -107,7 +103,7 @@ DH Group 2（1024 位）——应谨慎使用，因为它在常用组中安全�
 IPsec 对时间变化非常敏感。如果 IPsec 隧道两端的时间同步不一致（例如，不同的 NTP 服务器未以相同时间戳更新时间），隧道将中断，并且必须重新建立。
 :::
 
-### EAP 认证方法 {#eap-authentication-methods}
+### EAP 认证方法
 
 | 外部认证 | 内部认证 |
 | :-- | :-- |
@@ -129,7 +125,7 @@ IPsec 对时间变化非常敏感。如果 IPsec 隧道两端的时间同步不�
 **重要：** 尚不支持使用 ed25519 认证。
 :::
 
-## 认证头（AH） {#authentication-header-ah}
+## 认证头（AH）
 
 AH 是一种协议，它通过添加根据数据报中的值计算出的报头，为数据报的全部或部分内容提供认证。计算时使用数据报的哪些部分，以及报头的位置，取决于使用的是隧道模式还是传输模式。
 
@@ -141,11 +137,11 @@ RouterOS 支持以下用于 AH 的认证算法：
 - SHA1
 - MD5
 
-### 传输模式 {#transport-mode}
+### 传输模式
 
 在传输模式下，AH 头插入到 IP 头之后。使用 IP 数据和 IP 头计算认证值。传输过程中可能发生变化的 IP 字段（如 TTL 和跳数）在认证前会被置为零值。
 
-### 隧道模式 {#tunnel-mode}
+### 隧道模式
 
 在隧道模式下，原始 IP 数据包会被封装到一个新的 IP 数据包中。所有原始 IP 数据包都会经过认证。
 
@@ -159,13 +155,13 @@ ESP 的字段打包方式与 AH 截然不同。它并非只有一个报头，而
 - **ESP Trailer**：该部分位于加密数据之后。它包含用于对齐加密数据的填充。
 - **ESP Authentication Data**：该字段包含完整性校验值（ICV）；当使用 ESP 的可选认证功能时，该值按与 AH 协议类似的方式计算得出。
 
-### 传输模式 {#transport-mode-1}
+### 传输模式
 
 在传输模式下，ESP 头插入到原始 IP 头之后。ESP 尾部和认证值添加到数据包末尾。在此模式下，仅对 IP 载荷进行加密和认证；IP 头不受保护。
 
 ![](/img/e820cafb5508d83a.webp)
 
-### 隧道模式 {#tunnel-mode-1}
+### 隧道模式
 
 在隧道模式下，原始 IP 数据包被封装在新的 IP 数据包中，从而保护 IP 载荷和 IP 头。
 
@@ -190,7 +186,7 @@ RouterOS ESP 支持各种加密和认证算法。
 - **DES** - 56 位 DES-CBC 加密算法。
 - **3DES** - 168 位（3 x 56 位）DES 加密算法。
 
-### 硬件加速 {#hardware-acceleration}
+### 硬件加速
 
 硬件加速通过使用 CPU 内置的加密引擎，加快加密处理速度。
 
@@ -235,7 +231,7 @@ RouterOS ESP 支持各种加密和认证算法。
 
 策略表用于确定是否应将安全设置应用于数据包。
 
-## 属性 {#properties}
+## 属性 {#properties-1}
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -255,7 +251,7 @@ RouterOS ESP 支持各种加密和认证算法。
 | **template** (*yes \| no*; Default: **no**) | 创建模板并将其分配给指定的策略组。模板使用以下参数： <br/><ul><li>group - 此模板所属策略组的名称；</li><li>src-address、dst-address - 请求的子网必须在两个方向上均匹配（例如 0.0.0.0/0 表示允许全部）；</li><li>protocol - 要匹配的协议，若设为 all，则接受任何协议；</li><li>proposal - 此模板使用的 SA 参数；</li><li>level - 在多个客户端位于 NAT 之后的场景中需要 unique 时很有用。</li></ul> |
 | **tunnel** (*yes \| no*; Default: **no**) | 指定是否使用隧道模式。 |
 
-## 只读属性 {#read-only-properties}
+## 只读属性 {#read-only-properties-1}
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -274,11 +270,11 @@ RouterOS ESP 支持各种加密和认证算法。
 在隧道模式下，所有数据包都会进行 IPIP 封装，其新的 IP 头中的 src-address 和 dst-address 会被设置为该策略的 sa-src-address 和 sa-dst-address 值。如果不使用隧道模式（即使用传输模式），则只有源地址和目的地址分别与 sa-src-address 和 sa-dst-address 相同的数据包才能由该策略处理。传输模式只能处理由 IPsec 对等体（即建立了安全关联的主机）发起并以其为目的地的数据包。要加密网络之间（或网络与主机之间）的流量，必须使用隧道模式。
 :::
 
-### 统计信息 {#statistics}
+### 统计信息
 
 此菜单显示各种 IPsec 统计信息和错误。
 
-#### 只读属性 {#read-only-properties-1}
+#### 只读属性
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -312,7 +308,7 @@ RouterOS ESP 支持各种加密和认证算法。
 
 IKE 守护进程为特定策略建立 SA 时将发送的提议信息。
 
-### 属性 {#properties-1}
+### 属性 {#read-only-properties-2}
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -324,17 +320,17 @@ IKE 守护进程为特定策略建立 SA 时将发送的提议信息。
 | **name** (*string*; 默认值： ) |  |
 | **pfs-group** (*ecp256 \| ecp384 \| ecp521 \| modp768 \| modp1024 \| modp1536 \| modp2048 \| modp3072 \| modp4096 \| modp6144 \| modp8192 \| none*; 默认值：**modp1024**) | 用于完美前向保密的 Diffie-Hellman 组。 |
 
-### 只读属性 {#read-only-properties-2}
+### 只读属性 {#properties-2}
 
-| 属性 | 描述 |
+| 属性 | 说明 |
 | :-- | :-- |
-| **default** (*yes \| no*) | 是否为默认系统条目。 |
+| **default** (*yes \| no*) | 是否为系统默认条目。 |
 
 ## Groups
 
 在此菜单中，可以创建供策略模板使用的其他策略组。
 
-### 属性 {#properties-2}
+### 属性 {#profiles}
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -345,7 +341,7 @@ IKE 守护进程为特定策略建立 SA 时将发送的提议信息。
 
 对等体配置设置用于在 IKE 守护进程之间建立连接。随后该连接将用于为 SA 协商密钥和算法。Exchange mode 是对等体之间唯一的标识符，这意味着只要使用不同的 exchange-mode，就可以存在多个 remote-address 相同的对等体配置。
 
-## 属性 {#properties-3}
+## 属性 {#properties-1}
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -360,18 +356,18 @@ IKE 守护进程为特定策略建立 SA 时将发送的提议信息。
 | **profile** (*string*; 默认值：**default**) | 在 IKE 协商期间使用的 profile 模板名称。 |
 | **send-initial-contact** (*yes \| no*; 默认值：**yes**) | 指定是发送“initial contact”IKE 数据包，还是等待远端；该数据包应触发删除当前源地址的旧对等体 SA。通常在 road warrior 部署中，客户端是发起方，此参数应设置为 no。如果为 ikev1 启用了 modecfg 或 xauth，则不会发送 initial contact。 |
 
-## 只读属性 {#read-only-properties-3}
+## 只读属性 {#read-only-properties-1}
 
 | 属性 | 描述 |
 | :-- | :-- |
 | **dynamic** (*yes \| no*) | 该条目是否由其他服务（例如 L2TP）动态添加。 |
 | **responder** (*yes \| no*) | 该对端是否仅作为响应方（监听传入请求），而不主动发起连接。 |
 
-### Profiles
+### Profiles {#properties-5}
 
 配置文件定义了一组参数，这些参数将在第 1 阶段用于 IKE 协商。这些参数可能与其他对端配置共用。
 
-## 属性 {#properties-4}
+## 属性 {#properties-1}
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -390,7 +386,7 @@ IKE 守护进程为特定策略建立 SA 时将发送的提议信息。
 
 identity 是特定于远程对端的配置参数。identity 的主要用途是处理认证并验证对端的完整性。
 
-### 属性 {#properties-5}
+### 属性 {#read-only-properties-4}
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -405,26 +401,26 @@ identity 是特定于远程对端的配置参数。identity 的主要用途是�
 | **mode-config** (*none \| \*request-only \| string*; Default: **none**) | mode-config 菜单中的配置参数名称。设置该参数后，将启用 mode-config。 |
 | **my-id** (*auto \| address \| fqdn \| user-fqdn \| key-id*; Default: **auto**) | 在发起方上，此参数控制发送给响应方的 ID_i。在响应方上，此参数控制发送给发起方的 ID_r。在 IKEv2 中，响应方还期望从发起方收到的 ID_r 中包含此 ID。<ul><li>auto：尝试自动使用正确的 ID：预共享密钥使用 IP，基于证书的连接使用 SAN（如果不存在则使用 DN）；</li><li>address：使用 IP 地址作为 ID；</li><li>dn：ASN.1 X.500 可分辨名称的二进制可分辨编码规则（DER）编码；</li><li>fqdn：完全限定域名；</li><li>key-id：为身份使用指定的密钥 ID；</li><li>user fqdn：指定完全限定用户名字符串，例如“<a href="mailto:user@domain.com" target="_blank" rel="noopener noreferrer">user@domain.com</a>”。</li></ul> |
 | **notrack-chain** (*string*; Default: ) | 将与 IPsec 策略匹配的 IP/Firewall/Raw 规则添加到指定链。请与 generate-policy 一起使用。 |
-| **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | XAuth 或 EAP 密码。适用于使用带 XAuth 的预共享密钥认证方法（auth-method=pre-shared-key-xauth）或 EAP（auth-method=eap）的情况。 |
+| **password** (*string*; Default: ) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | XAuth 或 EAP 密码。适用于使用带 XAuth 的预共享密钥认证方法（auth-method=pre-shared-key-xauth）或 EAP（auth-method=eap）的情况。 |
 | **peer** (*string*; Default: ) | 该身份适用的对端名称。 |
 | **policy-template-group** (*none \| string*; Default: **default**) | 如果启用了 generate-policy，则会根据同一组中的模板检查流量选择器。如果没有任何模板匹配，则不会建立第 2 阶段 SA。 |
 | **remote-certificate** (*string*; Default: ) | System/Certificates 中列出的证书名称，用于对远端进行认证（验证数据包；无需私钥）。如果未指定 remote-certificate，则使用从远端对端收到的证书，并将其与证书菜单中的 CA 进行核对。必须在证书存储中导入正确的 CA。如果指定了 remote-certificate 和 match-by=certificate，则只会匹配特定的客户端证书。适用于使用数字签名认证方法（auth-method=digital-signature）的情况。 |
 | **remote-id** (*auto \| fqdn \| user-fqdn \| key-id \| ignore*; Default: **auto**) | 此参数控制期望从远端对端收到什么 ID 值。请注意，除 ignore 外，所有类型都会使用收到的证书验证远端对端的 ID。如果对端将其证书名称作为 ID 发送，则会将该 ID 与证书进行核对；否则将 ID 与主题备用名称进行核对。<ul><li>auto：接受所有 ID；</li><li>address：使用 IP 地址作为 ID；</li><li>dn：ASN.1 X.500 可分辨名称的二进制可分辨编码规则（DER）编码；</li><li>fqdn：完全限定域名。仅支持 IKEv2；</li><li>user fqdn：完全限定用户名字符串，例如“<a href="mailto:user@domain.com" target="_blank" rel="noopener noreferrer">user@domain.com</a>”。仅支持 IKEv2；</li><li>key-id：用于该身份的特定密钥 ID。仅支持 IKEv2；</li><li>ignore：不使用证书验证收到的 ID（危险）。</li></ul> * 通配符密钥 ID 匹配<strong>不受支持</strong>，例如 remote-id="key-id:CN=*.domain.com" |
 | **remote-key** (*string*; Default: ) | keys 菜单中的公钥名称。适用于使用 RSA 密钥认证方法（auth-method=rsa-key）的情况。 |
-| **secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 密钥字符串。如果以 '0x' 开头，则将其解析为十六进制值。适用于使用预共享密钥认证方法（auth-method=pre-shared-key 或 auth-method=pre-shared-key-xauth）的情况。 |
+| **secret** (*string*; Default: ) *[sensitive](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 密钥字符串。如果以 '0x' 开头，则将其解析为十六进制值。适用于使用预共享密钥认证方法（auth-method=pre-shared-key 或 auth-method=pre-shared-key-xauth）的情况。 |
 | **username** (*string*; Default: ) | XAuth 或 EAP 用户名。适用于使用带 XAuth 的预共享密钥认证方法（auth-method=pre-shared-key-xauth）或 EAP（auth-method=eap）的情况。 |
 
-### 只读属性 {#read-only-properties-4}
+### 只读属性 {#read-only-properties-5}
 
 | 属性 | 说明 |
 | :-- | :-- |
 | **dynamic** (*yes \| no*) | 该条目是否由其他服务（例如 L2TP）动态添加。 |
 
-## 活跃对等端 {#active-peers}
+## 活跃对等端
 
 此菜单提供有关当前已建立第 1 阶段连接的远程对等体的各种统计信息。
 
-### 只读属性 {#read-only-properties-5}
+### 只读属性 {#commands}
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -443,17 +439,17 @@ identity 是特定于远程对端的配置参数。identity 的主要用途是�
 | **tx-packets** (*integer*) | 向此对等体发送的总数据包数。 |
 | **uptime** (*time*) | 对等体处于已建立状态的时长。 |
 
-### 命令 {#commands}
+### 命令 {#properties-6}
 
 | 属性 | 描述 |
 | :-- | :-- |
 | **kill-connections** () | 手动断开所有远程对等体。 |
 
-## 模式配置 {#mode-configs}
+## 模式配置
 
 ISAKMP 和 IKEv2 的配置属性在此菜单中配置。
 
-### 属性 {#properties-6}
+### 属性 {#read-only-properties-6}
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -469,7 +465,7 @@ ISAKMP 和 IKEv2 的配置属性在此菜单中配置。
 | **static-dns** (*list of IP*; Default: ) | 手动指定要发送给客户端的 DNS 服务器 IP 地址。 |
 | **system-dns** (*yes \| no*; Default: ) | 启用该选项后，DNS 地址将从 `/ip/dns` 获取。 |
 
-### 只读属性 {#read-only-properties-6}
+### 只读属性 {#read-only-properties-7}
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -485,11 +481,11 @@ Cisco Unity Split DNS（属性类型 28675）和 RFC8598（属性类型 25）这
 **警告：** 不能同时使用 system-dns 和 static-dns；ROS 只能使用一个 DNS。
 :::
 
-## 已安装的 SA {#installed-sas}
+## 已安装的 SA
 
 该菜单提供已安装的安全关联的信息，包括密钥。
 
-### 只读属性 {#read-only-properties-7}
+### 只读属性 {#commands-1}
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -498,11 +494,11 @@ Cisco Unity Split DNS（属性类型 28675）和 RFC8598（属性类型 25）这
 | **add-lifetime** (*time/time*) | SA 的附加生命周期，格式为 soft/hard：<ul><li>soft：在此时段后，IKE 将尝试建立新的 SA；</li><li>hard：在此时段后，SA 将被删除。</li></ul> |
 | **addtime** (*time*) | 添加此 SA 的日期和时间。 |
 | **auth-algorithm** (*md5 \| null \| sha1 \| ...*) | 当前使用的认证算法。 |
-| **auth-key** (*string*) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 使用的认证密钥。 |
+| **auth-key** (*string*) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 使用的认证密钥。 |
 | **current-bytes** (*64-bit integer*) | 此 SA 已处理的字节数。 |
 | **dst-address** (*IP*) | 此 SA 的目标地址。 |
 | **enc-algorithm** (*des \| 3des \| aes-cbc \| ...*) | 当前使用的加密算法。 |
-| **enc-key** (*string*) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 使用的加密密钥。 |
+| **enc-key** (*string*) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 使用的加密密钥。 |
 | **enc-key-size** (*number*) | 使用的加密密钥长度。 |
 | **expires-in** (*time*) | 距重新生成密钥的剩余时间。 |
 | **hw-aead** (*yes \| no*) | 此 SA 是否启用硬件加速。 |
@@ -511,7 +507,7 @@ Cisco Unity Split DNS（属性类型 28675）和 RFC8598（属性类型 25）这
 | **src-address** (*IP*) | 此 SA 的源地址。 |
 | **state** (*string*) | 显示 SA 的当前状态（“mature”、“dying”等）。 |
 
-### 命令 {#commands-1}
+### 命令 {#properties-7}
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -521,13 +517,13 @@ Cisco Unity Split DNS（属性类型 28675）和 RFC8598（属性类型 25）这
 
 此菜单列出所有已导入的、可用于对等端身份验证的公钥和私钥。该菜单提供若干用于处理密钥的命令。
 
-### 属性 {#properties-7}
+### 属性 {#read-only-properties-8}
 
 | 属性 | 描述 |
 | :-- | :-- |
 | **name** (*string*; Default: ) |  |
 
-### 只读属性 {#read-only-properties-8}
+### 只读属性 {#commands-2}
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -535,7 +531,7 @@ Cisco Unity Split DNS（属性类型 28675）和 RFC8598（属性类型 25）这
 | **private-key** (*yes \| no*) | 是否为私钥。 |
 | **rsa** (*yes \| no*) | 是否为 RSA 密钥。 |
 
-### 命令 {#commands-2}
+### 命令 {#roadwarrior-client-with-nat}
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -543,7 +539,7 @@ Cisco Unity Split DNS（属性类型 28675）和 RFC8598（属性类型 25）这
 | **generate-key** (*key-size; name*) | 生成私钥。需要两个参数：新生成密钥的名称和密钥长度 1024、2048 和 4096。 |
 | **import** (*file-name; name*) | 从文件导入密钥。 |
 
-## 设置 {#settings}
+## 设置
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -551,7 +547,7 @@ Cisco Unity Split DNS（属性类型 28675）和 RFC8598（属性类型 25）这
 | **interim-update**（*time*；默认：） | 连续两次 RADIUS 计费临时更新之间的间隔。必须启用计费。 |
 | **xauth-use-radius**（*yes \| no*；默认：） | 是否为 XAuth 用户使用 RADIUS 客户端。该属性仅适用于使用 **IKEv1** 交换模式的对等体。 |
 
-### 带 NAT 的 RoadWarrior 客户端 {#roadwarrior-client-with-nat}
+### 带 NAT 的 RoadWarrior 客户端 {#allow-only-ipsec-encapsulated-traffic}
 
 考虑如下图所示的设置。RouterOS 作为 RoadWarrior 客户端连接到办公网络，从而允许访问其内部资源。
 
@@ -597,7 +593,7 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 dst-address=192.168.55.0
 chain=srcnat action=src-nat to-addresses=192.168.77.254 dst-address=10.5.8.0/24 src-address-list=local-RW
 ```
 
-### 仅允许 IPsec 封装的流量 {#allow-only-ipsec-encapsulated-traffic}
+### 仅允许 IPsec 封装的流量 {#manually-specifying-local-address-parameter-under-peer-configuration}
 
 在某些场景中，出于安全原因，如果传入/传出数据包未加密，您可能希望丢弃来自/发往特定网络的访问。例如，在 L2TP/IPsec 部署中，可丢弃未加密的 L2TP 连接尝试。
 
@@ -607,7 +603,7 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 dst-address=10.5.8.0/24 
 - 使用通用 IPsec 策略，将 action 设置为 **drop** 并降低优先级（可用于动态策略生成的 Road Warrior 场景）。
 - 在 mangle 中设置 DSCP 或优先级，并在解封装后于防火墙中匹配相同的值。
 
-#### IPsec 策略匹配器 {#ipsec-policy-matcher}
+#### IPsec 策略匹配器
 
 设置 IPsec policy matcher，使其接受与任一 IPsec policy 匹配的所有数据包，并丢弃其余数据包：
 
@@ -630,7 +626,7 @@ add chain=input comment="ipsec policy matcher" in-interface=WAN ipsec-policy=in,
 add action=drop chain=input protocol=udp dst-port=1701 comment="drop l2tp" in-interface=WAN log=yes
 ```
 
-#### 使用通用 IPsec policy {#using-generic-ipsec-policy}
+#### 使用通用 IPsec policy
 
 此方法的诀窍在于添加一条动作为 drop 的默认策略。假设在公网地址 1.1.1.1 上运行 L2TP/IPsec 服务器，并希望丢弃所有未加密的 L2TP：
 
@@ -662,9 +658,9 @@ ipsec-protocols=esp tunnel=yes sa-src-address=1.1.1.1
 sa-dst-address=0.0.0.0 proposal=default manual-sa=none
 ```
 
-### 在 Peer 配置中手动指定 local-address 参数 {#manually-specifying-local-address-parameter-under-peer-configuration}
+### 在 Peer 配置中手动指定 local-address 参数 {#site-to-site-ipsec-ikev1-tunnel}
 
-#### 使用不同的路由表 {#using-different-routing-table}
+#### 使用不同的路由表
 
 IPsec 与 RouterOS 中的其他服务一样，无论 Peer 配置中使用了哪个 local-address 参数，都使用主路由表。必须为 IKE 和 IPsec 流量都添加路由标记。
 
@@ -710,7 +706,7 @@ add action=mark-connection chain=output connection-mark=no-mark dst-address=10.1
 add action=mark-routing chain=output connection-mark=ipsec new-routing-mark=backup passthrough=no
 ```
 
-#### 多个 IP 地址共用同一路由表 {#using-the-same-routing-table-with-multiple-ip-addresses}
+#### 多个 IP 地址共用同一路由表
 
 请看以下示例。公网接口上存在同一子网的多个 IP 地址。Masquerade 规则配置在 out-interface 上。此时需要显式使用其中一个 IP 地址。
 
@@ -753,15 +749,15 @@ add action=accept chain=srcnat src-address=192.168.1.0/24 dst-address=172.16.0.0
 add action=accept chain=srcnat protocol=udp src-port=500,4500 place-before=0
 ```
 
-## 应用示例 {#application-examples}
+## 应用示例
 
-### 站点到站点 IPsec（IKEv1）隧道 {#site-to-site-ipsec-ikev1-tunnel}
+### 站点到站点 IPsec（IKEv1）隧道 {#site-to-site-gre-tunnel-over-ipsec-ikev2-using-dns}
 
 以下图所示的设置为例。两台远程办公室路由器连接到互联网，办公室工作站位于 NAT 之后。每个办公室都有自己的本地子网：Office1 为 10.1.202.0/24，Office2 为 10.1.101.0/24。两个远程办公室都需要通过安全隧道连接到路由器后方的本地网络。
 
 ![](/img/e82d4ebd9d1188e7.webp)
 
-#### **站点 1 配置** {#site-1-configuration}
+#### **站点 1 配置**
 
 首先，使用适合您需求的更强或更弱的加密参数，创建新的 Phase 1 profile 和 Phase 2 proposal 条目。建议为每个菜单创建单独的条目，以便这些条目对每个 peer 都是唯一的，以防将来需要调整任何设置。这些参数必须在各站点之间保持一致，否则连接将无法建立。
 
@@ -797,7 +793,7 @@ add peer=ike1-site2 secret=thisisnotasecurepsk
 add src-address=10.1.202.0/24 src-port=any dst-address=10.1.101.0/24 dst-port=any tunnel=yes action=encrypt proposal=ike1-site2 peer=ike1-site2
 ```
 
-#### **站点 2 配置** {#site-2-configuration}
+#### **站点 2 配置**
 
 办公室 2 的配置与办公室 1 几乎相同，只需正确配置 IP 地址。首先创建新的 Phase 1 配置文件和 Phase 2 提议条目：
 
@@ -832,7 +828,7 @@ active-peers print
 installed-sa print
 ```
 
-#### **NAT 和 Fasttrack 绕过** {#nat-and-fasttrack-bypass}
+#### **NAT 和 Fasttrack 绕过**
 
 此时，如果尝试通过 IPsec 隧道发送流量，将无法正常工作；数据包会丢失。这是因为两台路由器都配置了 NAT 规则（masquerade），这些规则会在数据包加密前修改源地址。由于源地址与策略配置中指定的地址不匹配，路由器无法加密该数据包。详情请参阅 IPsec 数据包流示例。
 
@@ -878,13 +874,13 @@ add action=notrack chain=prerouting src-address=10.1.101.0/24 dst-address=10.1.2
 add action=notrack chain=prerouting src-address=10.1.202.0/24 dst-address=10.1.101.0/24
 ```
 
-### 使用 DNS 的 IPsec（IKEv2）站点到站点 GRE 隧道 {#site-to-site-gre-tunnel-over-ipsec-ikev2-using-dns}
+### 使用 DNS 的 IPsec（IKEv2）站点到站点 GRE 隧道 {#road-warrior-setup-using-ikev2-with-rsa-authentication}
 
 本示例说明：当一个或两个站点都没有静态 IP 地址时，如何在两台 RouterOS 设备之间建立安全且加密的 GRE 隧道。在进行此配置之前，需要为其中一台将充当响应方（服务器）的设备分配 DNS 名称。为简单起见，这里使用 RouterOS 内置的 DDNS 服务 IP/Cloud。
 
 ![](/img/a4224852afe39ede.webp)
 
-#### 站点 1（服务器）配置 {#site-1-server-configuration}
+#### 站点 1（服务器）配置
 
 这是将监听传入连接并充当响应方的一端。我们将使用 mode config 为第二个站点提供 IP 地址，但首先请创建一个 loopback（空白）网桥，并为其分配一个稍后用于建立 GRE 隧道的 IP 地址。
 
@@ -957,7 +953,7 @@ add address=172.16.1.1/30 interface=gre-tunnel1
 add dst-address=10.1.202.0/24 gateway=172.16.1.2
 ```
 
-#### Site 2（客户端）配置 {#site-2-client-configuration}
+#### Site 2（客户端）配置
 
 与服务器配置类似，首先创建新的阶段 1 配置文件和阶段 2 提议配置。由于此站点将作为发起方，可以使用更具体的配置文件配置来控制具体使用哪些加密参数，只需确保这些参数与服务器端配置的参数有重叠即可。
 
@@ -1032,13 +1028,13 @@ add address=172.16.1.2/30 interface=gre-tunnel1
 add dst-address=10.1.101.0/24 gateway=172.16.1.1
 ```
 
-### 使用 IKEv2 和 RSA 认证配置 Road Warrior {#road-warrior-setup-using-ikev2-with-rsa-authentication}
+### 使用 IKEv2 和 RSA 认证配置 Road Warrior {#road-warrior-setup-using-ikev2-with-eap-mschapv2-authentication-handled-by-user-manager-routeros-v7}
 
 本示例说明如何在连接到互联网的设备（Road Warrior 客户端）与运行 RouterOS 并充当服务器的设备之间建立安全的 IPsec 连接。
 
 ![](/img/15261a1aca9285d4.webp)
 
-#### RouterOS 服务器配置 {#routeros-server-configuration}
+#### RouterOS 服务器配置
 
 在配置 IPsec 之前，需要先设置证书。可以使用单独的证书颁发机构来管理证书；但在本示例中，自签名证书是在 RouterOS 的 System/Certificates 菜单中生成的。要将各种设备连接到服务器，应满足一些证书要求：
 
@@ -1074,7 +1070,7 @@ add name=ike2-pool ranges=192.168.77.2-192.168.77.254
 add address-pool=ike2-pool address-prefix-length=32 name=ike2-conf
 ```
 
-由于必须调整策略模板以仅允许特定的网络策略，建议创建单独的策略组和模板。
+由于必须调整策略模板，使其仅允许特定的网络策略，建议创建单独的策略组和模板。
 
 ```ros
 /ip/ipsec/policy/group
@@ -1090,7 +1086,7 @@ add dst-address=192.168.77.0/24 group=ike2-policies proposal=ike2 src-address=0.
 add exchange-mode=ike2 name=ike2 passive=yes profile=ike2
 ```
 
-##### Identity 配置 {#identity-configuration}
+##### Identity 配置
 
 Identity 菜单允许匹配特定的远程对等体，并为每个对等体分配不同的配置。首先，创建一个默认 identity，使其接受所有对等体，但会使用对等体的证书验证其身份。
 
@@ -1117,18 +1113,18 @@ add address=192.168.66.2 address-prefix-length=32 name=usr_A split-include=192.1
 add auth-method=digital-signature certificate=server1 generate-policy=port-strict match-by=certificate mode-config=usr_A peer=ike2 policy-template-group=ike2-policies remote-certificate=rw-client1
 ```
 
-##### （可选）拆分隧道配置 {#optional-split-tunnel-configuration}
+##### （可选）拆分隧道配置
 
-拆分隧道是一种方法，允许 road warrior 客户端仅访问特定的受保护网络，同时根据其内部路由表发送其余流量（而不是通过隧道发送所有流量）。要配置拆分隧道，需要更改 mode config 参数。
+拆分隧道是一种方法，允许远程接入客户端仅访问特定的受保护网络，同时根据其内部路由表发送其余流量（而不是通过隧道发送所有流量）。要配置拆分隧道，需要更改 mode config 参数。
 
-例如，仅允许 road warrior 客户端访问 10.5.8.0/24 网络。
+例如，我们将仅允许远程接入客户端访问 10.5.8.0/24 网络。
 
 ```ros
 /ip/ipsec/mode-conf
 set [find name="rw-conf"] split-include=10.5.8.0/24
 ```
 
-也可以为客户端指定要使用的特定 DNS 服务器。默认使用 system-dns=yes，即发送路由器自身在 IP/DNS 中配置的 DNS 服务器。通过 static-dns 参数，可以强制客户端使用不同的 DNS 服务器。
+也可以向客户端发送指定的 DNS 服务器供其使用。默认使用 system-dns=yes，即发送路由器自身在 IP/DNS 中配置的 DNS 服务器。通过 static-dns 参数，可以强制客户端使用其他 DNS 服务器。
 
 ```ros
 /ip/ipsec/mode-conf
@@ -1143,10 +1139,10 @@ add action=drop chain=forward src-address=192.168.77.0/24 dst-address=!10.5.8.0/
 ```
 
 :::warning
-分离网络并非安全措施。客户端（发起方）仍可请求不同的 Phase 2 流量选择器。
+拆分网络并非安全措施。客户端（发起方）仍可请求不同的 Phase 2 流量选择器。
 :::
 
-##### 生成客户端证书 {#generating-client-certificates}
+##### 生成客户端证书
 
 为客户端生成新证书，并使用之前创建的 CA 对其进行签名。
 
@@ -1184,7 +1180,7 @@ export-certificate rw-client1 export-passphrase=1234567890
 
 现在路由器 Files 部分中有三个文件：*cert\_export\_ca.crt*、*cert\_export\_rw-client1.crt* 和 *cert\_export\_rw-client1.key*，应将这些文件安全地传输到客户端设备。
 
-##### 已知限制 {#known-limitations}
+##### 已知限制
 
 以下列出常见客户端软件 IKEv2 实现中的已知限制。
 
@@ -1196,7 +1192,7 @@ export-certificate rw-client1 export-passphrase=1234567890
 
 - 尽管某些实现可在阶段 2 使用不同的 PFS 组，但建议在 proposals 下使用 pfs-group=none，以避免任何兼容性问题。
 
-#### RouterOS 客户端配置 {#routeros-client-configuration}
+#### RouterOS 客户端配置
 
 在 RouterOS 中导入 PKCS12 格式的证书。
 
@@ -1287,7 +1283,7 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 src-address-list=local d
 确保动态模式配置地址不属于本地网络。
 :::
 
-#### Windows 客户端配置 {#windows-client-configuration}
+#### Windows 客户端配置
 
 在 Windows 计算机上打开 PKCS12 格式的证书文件。按照说明安装证书。确保选择 Local Machine 存储位置。![](/img/7f0720a59f02c365.webp) 现在可以转到 Network and Internet settings -> VPN 并添加新配置。填写 Connection name、Server name 或 address 参数。在 VPN type 下选择 IKEv2。完成后，需要选择“Use machine certificates”。可以在 Network and Sharing Center 中单击该 VPN 连接的 Properties 菜单来完成。该设置位于 Security 选项卡下。
 
@@ -1320,7 +1316,7 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 src-address-list=local d
 | SHA1 | DES | none |
 | SHA1 | none | none |
 
-#### macOS 客户端配置 {#macos-client-configuration}
+#### macOS 客户端配置
 
 在 macOS 计算机上打开 PKCS12 格式的证书文件，并将证书安装到“System”钥匙串中。由于 CA 证书为自签名证书，必须手动将其标记为受信任。在 macOS 的 Keychain Access 应用中，于“System”标签页下找到该证书，并将其标记为“Always Trust”。
 
@@ -1348,7 +1344,7 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 src-address-list=local d
 | SHA1 | AES-128-CBC | none |
 | SHA1 | 3DES | none |
 
-#### iOS 客户端配置 {#ios-client-configuration}
+#### iOS 客户端配置
 
 通常，PKCS12 捆绑包中还包含一个 CA 证书，但 iOS 不会安装该 CA，因此必须使用 PEM 格式单独安装自签名 CA 证书。在 iOS 设备上打开这些文件，并按照说明安装这两个证书。必须在 iOS 设备上将自签名 CA 证书标记为受信任。此操作可在 Settings -> General -> About -> Certificate Trust Settings 菜单中完成。完成后，请在 Settings -> General -> Profiles 菜单下检查这两个证书是否都标记为“verified”。
 
@@ -1380,7 +1376,7 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 src-address-list=local d
 如果通过 WiFi 连接 VPN，iOS 设备可能会进入睡眠模式并断开与网络的连接。
 :::
 
-#### Android（strongSwan）客户端配置 {#android-strongswan-client-configuration}
+#### Android（strongSwan）客户端配置
 
 目前，Android 原生并不支持 IKEv2，但可以使用 Google Play Store 中的 strongSwan，为 Android 带来 IKEv2 支持。strongSwan 接受 PKCS12 格式的证书，因此在 strongSwan 中建立 VPN 连接之前，请先将 PKCS12 证书包下载到 Android 设备上。完成后，在 strongSwan 中新建 VPN 配置文件，输入服务器 IP，并选择“IKEv2 Certificate”作为 VPN Type。选择用户证书时，点击 Install，并按照证书提取流程指定 PKCS12 证书包。保存配置文件，然后点击该 VPN 配置文件测试连接。
 
@@ -1423,7 +1419,7 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 src-address-list=local d
 | SHA512 | AES-128-CBC | none |
 | SHA1 | AES-128-CBC | none |
 
-#### Linux（strongSwan）客户端配置 {#linux-strongswan-client-configuration}
+#### Linux（strongSwan）客户端配置
 
 下载 PKCS12 证书包，并将其移动到 `/etc/ipsec`.d/private 目录。
 
@@ -1456,15 +1452,15 @@ ipsec restart
 ipsec up ikev2
 ```
 
-### 使用 IKEv2 并由 User Manager 处理 EAP-MSCHAPv2 认证的 Road Warrior 设置（RouterOS v7） {#road-warrior-setup-using-ikev2-with-eap-mschapv2-authentication-handled-by-user-manager-routeros-v7}
+### 使用 IKEv2 并由 User Manager 处理 EAP-MSCHAPv2 认证的 Road Warrior 设置（RouterOS v7） {#basic-l2tpipsec-setup}
 
 本示例说明如何在连接到 Internet 的设备（Road Warrior 客户端）与运行 RouterOS、充当 IKEv2 服务器和 User Manager 的设备之间建立安全的 IPsec 连接。User Manager 也可以运行在网络中的独立设备上，但本示例将 User Manager 和 IKEv2 服务器配置在同一台设备（Office）上。
 
 ![](/img/15261a1aca9285d4.webp)
 
-#### RouterOS 服务器配置 {#routeros-server-configuration-1}
+#### RouterOS 服务器配置
 
-##### 前提条件 {#requirements}
+##### 前提条件
 
 要使此设置正常工作，路由器需要满足以下几个前提条件：
 
@@ -1472,7 +1468,7 @@ ipsec up ikev2
 2. 路由器应可通过互联网上的 TCP/80 端口访问；如果服务器位于 NAT 之后，则应配置端口转发。
 3. 路由器上应安装 User Manager 软件包。
 
-##### 生成 Let's Encrypt 证书 {#generating-lets-encrypt-certificate}
+##### 生成 Let's Encrypt 证书
 
 在 EAP-MSCHAPv2 认证过程中，必须进行 TLS 握手，这意味着服务器必须拥有客户端可验证的证书。为简化此步骤，将使用 Let's Encrypt 证书，大多数操作系统无需用户干预即可验证该证书。要生成证书，只需在 Certificates 菜单下启用 SSL 证书即可。默认情况下，该命令使用 IP Cloud 提供的动态 DNS 记录，但也可以指定自定义 DNS 名称。请注意，该 DNS 记录应指向路由器。
 
@@ -1486,7 +1482,7 @@ ipsec up ikev2
 /certificate/print detail where name~"letsencrypt"
 ```
 
-##### 配置 User Manager {#configuring-user-manager}
+##### 配置 User Manager
 
 首先，允许从 localhost（即路由器本身）接收 RADIUS 请求：
 
@@ -1509,7 +1505,7 @@ set certificate="letsencrypt_2021-04-09T07:10:55Z" enabled=yes
 add name=user1 password=password
 ```
 
-##### 配置 RADIUS 客户端 {#configuring-radius-client}
+##### 配置 RADIUS 客户端
 
 要使路由器使用 RADIUS 服务器进行用户身份验证，必须添加新的 RADIUS 客户端，并使其共享密钥与已在 User Manager 上配置的共享密钥相同。
 
@@ -1518,7 +1514,7 @@ add name=user1 password=password
 add address=127.0.0.1 secret=test service=ipsec
 ```
 
-##### IPsec（IKEv2）服务器配置 {#ipsec-ikev2-server-configuration}
+##### IPsec（IKEv2）服务器配置
 
 添加新的 Phase 1 配置文件和 Phase 2 提议条目，使用 pfs-group=none：
 
@@ -1562,7 +1558,7 @@ add auth-method=eap-radius certificate="letsencrypt_2021-04-09T07:10:55Z" genera
 policy-template-group=ike2-policies
 ```
 
-##### （可选）拆分隧道配置 {#optional-split-tunnel-configuration-1}
+##### （可选）拆分隧道配置
 
 拆分隧道是一种方法，允许远程接入客户端仅访问特定的受保护网络，同时根据其内部路由表发送其余流量（而不是通过隧道发送所有流量）。要配置拆分隧道，需要更改 mode config 参数。
 
@@ -1584,7 +1580,7 @@ set [find name="rw-conf"] system-dns=no static-dns=10.5.8.1
 拆分网络并非安全措施。客户端（发起方）仍可请求不同的 Phase 2 流量选择器。
 :::
 
-##### （可选）为用户分配静态 IP 地址 {#optional-assigning-static-ip-address-to-user}
+##### （可选）为用户分配静态 IP 地址
 
 通过 RADIUS Framed-IP-Address 属性，可以为任意用户分配静态 IP 地址。
 
@@ -1606,7 +1602,7 @@ set [find name="user1"] attributes=Framed-IP-Address:192.168.77.100 shared-users
 set interim-update=1m
 ```
 
-### L2TP/IPsec 基本设置 {#basic-l2tpipsec-setup}
+### L2TP/IPsec 基本设置
 
 本示例演示如何在 RouterOS 上轻松搭建用于漫游客户端（road warrior）连接的 L2TP/IPsec 服务器（适用于 Windows、Android、iOS、macOS 以及其他厂商的 L2TP/IPsec 实现）。
 

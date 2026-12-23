@@ -6,11 +6,11 @@ tags:
   - 'chr'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/routeros-licensing/chr/chr-licensing
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T01:12:41.736Z"
+sidebar_label: "CHR：许可"
+translated_at: "2026-12-23T16:32:16.838Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
-sidebar_label: "CHR：许可"
+translation_source: "memory"
 ---
 
 ## 概述 {#overview}
@@ -30,7 +30,7 @@ CHR 是 RouterOS 的一个版本，专为在虚拟机中运行而设计。它包
 
 运行中的 CHR 实例会定期连接 MikroTik 账户服务器，以续订其许可证状态。系统会显示必须完成续订的截止时间。如果 CHR 实例无法在截止时间前续订许可证，则会表现得如同 Trial 期限已过，并且不再允许将 RouterOS 升级到较新版本。
 
-要在运行 Free 许可证级别的 CHR 实例上激活 Trial 许可证，**必须**手动运行 [`/system/license/renew`](/docs/cli-reference/system/license/renew) 命令，并将 CHR 实例注册到 MikroTik.com 账户。
+要在运行 Free 许可证级别的 CHR 实例上激活 Trial 许可证，**必须**手动运行 [`/system/license/renew`](../../../cli-reference/system/license/renew.md) 命令，并将 CHR 实例注册到 MikroTik.com 账户。
 
 | 许可证 | 速率限制 | 价格 | 说明 |
 | :-- | :-- | :-- | :-- |
@@ -53,7 +53,7 @@ CHR 是 RouterOS 的一个版本，专为在虚拟机中运行而设计。它包
 ## System ID 与克隆注意事项 {#system-id-and-cloning-considerations}
 
 从同一磁盘映像部署多个 CHR 实例时，某些云服务商（例如 Linode）可能会为多台机器分配相同的 System ID。
-为避免这种情况，请在首次启动后、申请试用许可证之前运行以下命令：[`/system/license/generate-new-id`](/docs/cli-reference/system/license/generate-new-id)
+为避免这种情况，请在首次启动后、申请试用许可证之前运行以下命令：[`/system/license/generate-new-id`](../../../cli-reference/system/license/generate-new-id.md)
 
 :::warning
 该命令只能在运行 Free 许可证级别的 CHR 上使用。在已应用试用或付费许可证后请勿使用，否则可能会阻止后续许可证更新。
@@ -157,7 +157,7 @@ Prepaid Key 是一种许可证密钥，可提前为 MikroTik 产品（包括 Clo
       level: free
 ```
 
-1. 使用账户凭据和所需级别运行 [`renew`](/docs/cli-reference/system/license/renew) 命令：
+1. 使用账户凭据和所需级别运行 [`renew`](../../../cli-reference/system/license/renew.md) 命令：
 
 ```
 [admin@MikroTik] > /system/license/renew
@@ -337,7 +337,7 @@ P-Unlimited（perpetual-unlimited）许可证是当前可用的最高等级。�
 
 1. **注册新实例**
 
-  将新 CHR 实例注册到与旧 CHR 相同的 MikroTik 账户下。使用 [`renew`](/docs/cli-reference/system/license/renew) CLI 命令：
+  将新 CHR 实例注册到与旧 CHR 相同的 MikroTik 账户下。使用 [`renew`](../../../cli-reference/system/license/renew.md) CLI 命令：
 
    ```
    /system/license/renew
@@ -383,7 +383,7 @@ P-Unlimited（perpetual-unlimited）许可证是当前可用的最高等级。�
 
 CHR 许可需要定期与 MikroTik 许可服务器通信，以保持许可有效。
 
-在 [`/system/license`](/docs/cli-reference/system/license) 菜单中，路由器会显示两个时间戳：
+在 [`/system/license`](../../../cli-reference/system/license.md) 菜单中，路由器会显示两个时间戳：
 
 - **next-renewal-at** — 路由器下次尝试联系 MikroTik 许可证服务器的时间。
 - **deadline-at** — 必须成功与许可证服务器通信的最晚时间。

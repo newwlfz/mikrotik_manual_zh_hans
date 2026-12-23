@@ -7,10 +7,6 @@ tags:
   - 'packet-structure'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-20T18:06:36.569Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
 sidebar_label: "蓝牙"
 ---
 
@@ -329,7 +325,7 @@ Columns: DEVICE, ADDRESS-TYPE, ADDRESS
 | **address**（*MAC address*；默认值：） | 广播方的地址 |
 | **address-type**（*any \| public \| random*；默认值：） | 广播方的地址类型 |
 | **comment**（*string*；默认值：） | 白名单条目的简短说明 |
-| **copy-from** | 用于复制条目的选项，详情请参阅[控制台命令](/docs/developer-guides/scripting#common-commands) |
+| **copy-from** | 用于复制条目的选项，详情请参阅[控制台命令](../developer-guides/scripting.md#common-commands) |
 | **device**（*bt1*；默认值：） | 选择 Bluetooth 接口/芯片名称 |
 | **disabled**（*yes \| no*；默认值：） | 用于禁用或启用该条目的选项 |
 

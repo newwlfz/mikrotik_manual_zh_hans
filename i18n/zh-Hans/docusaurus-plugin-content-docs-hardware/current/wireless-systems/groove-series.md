@@ -67,7 +67,7 @@ RouterOS 除本文档所述内容外，还提供许多配置选项。建议从�
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮具有三种功能：
+`reset` 按钮具有三种功能：
 • 在启动过程中按住该按钮，直到 LED 灯开始闪烁，然后松开按钮可重置 RouterOS 配置（共 5 秒）。
 • 继续按住 5 秒，LED 变为常亮，此时松开可开启 CAPs 模式，以便通过 CAPsMAN 服务器管理该设备（共 10 秒）。
 • 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）。

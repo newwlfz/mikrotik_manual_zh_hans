@@ -606,7 +606,7 @@ add name=myLeaseScript policy=\
 
 #### import
 
-import 命令可从根菜单中使用，用于从由 [export](./scripting.md#common-commands) 命令创建或手工编写的文件中导入配置。
+`import` 命令可从根菜单中使用，用于从由 [export](./scripting.md#common-commands) 命令创建或手工编写的文件中导入配置。
 
 ```ros
 [admin@admin] > do { import test.rsc } on-error={ :put "Failure" }

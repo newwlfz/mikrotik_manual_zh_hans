@@ -2,6 +2,10 @@
 title: "vlan"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/vlan
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -17,17 +21,17 @@ captured_at: '2026-12-12T06:33:11.813Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="vlan-id" typ="num" mandatory="1">VLAN ID of the VLAN member entry.</ArgTableRow>
-<ArgTableRow arg="ports" typ="multi { array-id }" mandatory="1">Member ports of the VLAN.</ArgTableRow>
+<ArgTableRow arg="vlan-id" typ="num" mandatory="1">VLAN 成员条目的 VLAN ID。</ArgTableRow>
+<ArgTableRow arg="ports" typ="multi { array-id }" mandatory="1">VLAN 的成员端口。</ArgTableRow>
 <ArgTableRow arg="svl" typ="bool">
-FDB lookup mode for lookup in UFDB and MFDB.
-- `svl` - Shared VLAN Learning, learning/lookup is based on MAC addresses - not on VLAN IDs.
-- `ivl` - Independent VLAN Learning, learning/lookup is based on both MAC addresses and VLAN IDs.
+在 UFDB 和 MFDB 中查找时使用的 FDB 查找模式。
+- `svl` - 共享 VLAN 学习，学习和查找基于 MAC 地址，而不是 VLAN ID。
+- `ivl` - 独立 VLAN 学习，学习和查找同时基于 MAC 地址和 VLAN ID。
 </ArgTableRow>
-<ArgTableRow arg="learn" typ="bool">Enables or disables source MAC learning for VLAN.</ArgTableRow>
-<ArgTableRow arg="flood" typ="bool">Enables or disables forced VLAN flooding per VLAN. If enabled, the result of the destination MAC lookup in the UFDB or MFDB is ignored, and the packet is forced to flood in the VLAN.</ArgTableRow>
-<ArgTableRow arg="ingress-mirror" typ="bool">Enables the ingress mirror per VLAN to support the VLAN-based mirror function.</ArgTableRow>
-<ArgTableRow arg="qos-group" typ="enum (none) { none:0xffffffff }">Defined QoS group from the QoS group menu.</ArgTableRow>
+<ArgTableRow arg="learn" typ="bool">启用或禁用 VLAN 的源 MAC 学习。</ArgTableRow>
+<ArgTableRow arg="flood" typ="bool">按 VLAN 启用或禁用强制 VLAN 泛洪。启用后，将忽略在 UFDB 或 MFDB 中查找到的目的 MAC 结果，并强制该数据包在 VLAN 内泛洪。</ArgTableRow>
+<ArgTableRow arg="ingress-mirror" typ="bool">按 VLAN 启用入向镜像，以支持基于 VLAN 的镜像功能。</ArgTableRow>
+<ArgTableRow arg="qos-group" typ="enum (none) { none:0xffffffff }">在 QoS group 菜单中定义的 QoS 组。</ArgTableRow>
 </ArgTable>
 
 ## interface/ethernet/switch/vlan 
@@ -40,9 +44,9 @@ FDB lookup mode for lookup in UFDB and MFDB.
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="switch" typ="enum" mandatory="1">Name of the switch for which the respective VLAN entry is intended.</ArgTableRow>
-<ArgTableRow arg="vlan-id" typ="num" mandatory="1">VLAN ID of the VLAN member entry.</ArgTableRow>
+<ArgTableRow arg="switch" typ="enum" mandatory="1">相应 VLAN 条目所属的交换机名称。</ArgTableRow>
+<ArgTableRow arg="vlan-id" typ="num" mandatory="1">VLAN 成员条目的 VLAN ID。</ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id, port: enum
- }" mandatory="1">Member ports of the VLAN.</ArgTableRow>
-<ArgTableRow arg="independent-learning" typ="bool">Whether to use shared-VLAN-learning (SVL) or independent-VLAN-learning (IVL).</ArgTableRow>
+ }" mandatory="1">VLAN 的成员端口。</ArgTableRow>
+<ArgTableRow arg="independent-learning" typ="bool">是否使用 shared-VLAN-learning（SVL）或 independent-VLAN-learning（IVL）。</ArgTableRow>
 </ArgTable>

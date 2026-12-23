@@ -4,6 +4,10 @@ sidebar_position: 4
 title: "ip-binding"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/ip-binding
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -11,23 +15,23 @@ captured_at: '2026-12-21T10:04:37.938Z'
 ## ip/hotspot/ip-binding 
 **类型：** Directory
 
-The `/ip/hotspot/ip-binding` menu sets how the HotSpot treats single devices: let them through without login, block them, or translate their address. See the [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) guide.
+`/ip/hotspot/ip-binding` 菜单用于设置 HotSpot 如何处理单个设备：允许其免登录通过、阻止其访问，或转换其地址。请参阅 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">The binding is disabled.</ArgTableRow>
-<ArgTableRow arg="P" typ="bypassed">The binding has `type=bypassed`.</ArgTableRow>
-<ArgTableRow arg="B" typ="blocked">The binding has `type=blocked`.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">该绑定已禁用。</ArgTableRow>
+<ArgTableRow arg="P" typ="bypassed">该绑定的 `type=bypassed`。</ArgTableRow>
+<ArgTableRow arg="B" typ="blocked">该绑定的 `type=blocked`。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="mac-address" typ="macAddr">MAC address of the device.</ArgTableRow>
-<ArgTableRow arg="address" typ="ipRange">IP address or address range of the devices.</ArgTableRow>
-<ArgTableRow arg="to-address" typ="ipAddr">IP address to which the address of the device is translated.</ArgTableRow>
-<ArgTableRow arg="server" typ="enum (all) { all:0 }">HotSpot server to which the binding applies. Default: `all`.</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">设备的 MAC 地址。</ArgTableRow>
+<ArgTableRow arg="address" typ="ipRange">设备的 IP 地址或地址范围。</ArgTableRow>
+<ArgTableRow arg="to-address" typ="ipAddr">设备地址所转换到的 IP 地址。</ArgTableRow>
+<ArgTableRow arg="server" typ="enum (all) { all:0 }">绑定适用的 HotSpot 服务器。默认值：`all`。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (regular | bypassed | blocked) { regular:0, bypassed:1, blocked:2 }">
-What the HotSpot does with the device:
-- `regular` - the device logs in as usual; its address is translated to `to-address`
-- `bypassed` - the device has network access without login
-- `blocked` - the packets of the device are dropped
+HotSpot 对设备执行的操作：
+- `regular` - 设备正常登录；其地址转换为 `to-address`
+- `bypassed` - 设备无需登录即可访问网络
+- `blocked` - 丢弃设备的数据包
 </ArgTableRow>
 </ArgTable>

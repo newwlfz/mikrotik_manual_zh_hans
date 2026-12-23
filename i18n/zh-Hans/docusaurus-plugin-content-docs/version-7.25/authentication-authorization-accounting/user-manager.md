@@ -7,18 +7,18 @@ tags:
   - 'authorization'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T14:31:44.398Z"
+sidebar_label: "用户管理器"
+translated_at: "2026-12-23T16:32:16.838Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
-sidebar_label: "用户管理器"
+translation_source: "memory"
 ---
 
 ## 概述 {#overview}
 
 User Manager 是 RouterOS 中的 RADIUS 服务器实现，可为特定服务提供集中的用户身份验证和授权。集中式用户数据库可以更好地跟踪系统用户和客户。作为一个单独的软件包，User Manager 可在除 SMIPS 之外的所有架构上使用；不过，由于可用空间有限，使用时必须谨慎。它支持多种不同的身份验证方法，包括 PAP、CHAP、MS-CHAP、MS-CHAPv2、EAP-TLS、EAP-TTLS 和 EAP-PEAP。在 RouterOS 中，DHCP、Dot1x、Hotspot、IPsec、PPP 和 Wireless 是从 User Manager 获益最多的功能。每个用户都可以使用 WEB 界面查看自己的账户统计信息，并管理可用的配置文件。此外，用户可以使用最流行的支付网关 PayPal 购买自己的数据套餐（配置文件），这使其成为服务提供商的出色系统。可以生成自定义报告，以方便计费部门处理。User Manager 遵循 [RFC2865](https://tools.ietf.org/html/rfc2865) 和 [RFC3579](https://tools.ietf.org/html/rfc3579) 中定义的 RADIUS 标准。
 
-User Manager 是 RouterOS 的功能之一，受 RouterOS 许可证级别限制。活动会话数将根据[许可证级别](/docs/getting-started/routeros-licensing/x86#routeros-license-key-levels)受到限制，每个用户的多条连接也计入其中（而非按唯一账户计算）。
+User Manager 是 RouterOS 的功能之一，受 RouterOS 许可证级别限制。活动会话数将根据[许可证级别](../getting-started/routeros-licensing/x86.md#routeros-license-key-levels)受到限制，每个用户的多条连接也计入其中（而非按唯一账户计算）。
 
 ![](/img/074aaadffaa40983.webp)
 
@@ -166,27 +166,27 @@ RouterOS 中的 IPsec 服务不支持速率限制。
 
 ## 属性 {#properties-1}
 
-| 属性 | 描述 |
+| 属性 | 说明 |
 | :-- | :-- |
-| **comment** (*string*; Default: ) | 该限制的简短描述。 |
+| **comment** (*string*; Default: ) | 该限制的简短说明。 |
 | **download-limit** (*integer*; Default: **0**) | 用户可下载的流量总量，单位为字节。 |
 | **name** (*string*; Default: ) | 该限制的唯一名称。 |
-| **rate-limit-burst-rx** () | *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
-| **rate-limit-burst-threshold-rx** () | *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
-| **rate-limit-burst-threshold-tx** () | *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
-| **rate-limit-burst-time-rx** () | *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
-| **rate-limit-burst-time-tx** () | *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
-| **rate-limit-burst-tx** () | *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
-| **rate-limit-min-rx** () | *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
-| **rate-limit-min-tx** () | *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
-| **rate-limit-priority** () | *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
-| **rate-limit-rx** () | *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
-| **rate-limit-tx** () | *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
-| **reset-counters-interval** (*hourly* \| *daily* \| *weekly* \| *monthly* \| *disabled*); Default: **disabled**) | 自 *reset-counters-start-time* 起计算的时间间隔，到达后清除所有关联用户的统计信息。 |
-| **reset-counters-start-time** (*datetime*; Default: ) | 静态日期和时间值，*reset-counters-interval* 以此为基础计算。 |
+| **rate-limit-burst-rx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](../firewall-and-quality-of-service/queues.md)。 |
+| **rate-limit-burst-threshold-rx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](../firewall-and-quality-of-service/queues.md)。 |
+| **rate-limit-burst-threshold-tx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](../firewall-and-quality-of-service/queues.md)。 |
+| **rate-limit-burst-time-rx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](../firewall-and-quality-of-service/queues.md)。 |
+| **rate-limit-burst-time-tx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](../firewall-and-quality-of-service/queues.md)。 |
+| **rate-limit-burst-tx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](../firewall-and-quality-of-service/queues.md)。 |
+| **rate-limit-min-rx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](../firewall-and-quality-of-service/queues.md)。 |
+| **rate-limit-min-tx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](../firewall-and-quality-of-service/queues.md)。 |
+| **rate-limit-priority** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](../firewall-and-quality-of-service/queues.md)。 |
+| **rate-limit-rx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](../firewall-and-quality-of-service/queues.md)。 |
+| **rate-limit-tx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](../firewall-and-quality-of-service/queues.md)。 |
+| **reset-counters-interval** (*hourly* \| *daily* \| *weekly* \| *monthly* \| *disabled*); Default: **disabled**) | 清除所有关联用户统计数据的间隔，自 *reset-counters-start-time* 起计算。 |
+| **reset-counters-start-time** (*datetime*; Default: ) | 用于计算 *reset-counters-interval* 的静态日期时间值。 |
 | **transfer-limit** (*integer*; Default: **0**) | 聚合（下载 + 上传）流量总量，单位为字节。 |
 | **upload-limit** (*integer*; Default: **0**) | 用户可上传的流量总量，单位为字节。 |
-| **uptime-limit** (*time*; Default: **00:00:00**) | 用户可以保持活跃的总运行时间。 |
+| **uptime-limit** (*time*; Default: **00:00:00**) | 用户可保持活动状态的总运行时长。 |
 
 ## Payments
 
@@ -249,15 +249,15 @@ Profile-Limitations 表将 Limitations 与 Profiles 关联起来，并定义其�
 
 ### 属性 {#properties-4}
 
-| 属性 | 描述 |
+| 属性 | 说明 |
 | :-- | :-- |
-| **coa-port** (*integer:1..65535*; Default: **3799**) | CoA（Change of Authorization）通信的端口号。 |
-| **address** (*IP/IPv6***;** Default: ) | RADIUS 客户端的 IP 地址。 |
-| **comment** (*string*; Default: ) | NAS 的简短描述。 |
-| **disabled** (*yes \| no*; Default: **no**) | 控制该条目当前是否启用。 |
-| **name** (*string*; Default: ) | RADIUS 客户端的唯一名称。 |
-| **protocol**(*radsec*\| *udp*;Default udp) | 用于与路由器通信的协议。 |
-| **shared-secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于保障 RADIUS 服务器与 RADIUS 客户端之间通信的安全。 |
+| **coa-port** (*integer:1..65535*；默认值：**3799**) | CoA（Change of Authorization）通信的端口号。 |
+| **address** (*IP/IPv6*；默认值：) | RADIUS 客户端的 IP 地址。 |
+| **comment** (*string*；默认值：) | NAS 的简短描述。 |
+| **disabled** (*yes \| no*；默认值：**no**) | 控制该条目当前是否启用。 |
+| **name** (*string*；默认值：) | RADIUS 客户端的唯一名称。 |
+| **protocol** (*radsec* \| *udp*；默认值：udp) | 与路由器通信所使用的协议。 |
+| **shared-secret** (*string*；默认值：) *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于保护 RADIUS 服务器与 RADIUS 客户端之间的通信。 |
 
 ### 命令 {#commands-1}
 
@@ -302,9 +302,9 @@ Profile-Limitations 表将 Limitations 与 Profiles 关联起来，并定义其�
 | :-- | :-- |
 | **accounting-port**（*integer*；默认值：**1813**） | 用于监听 RADIUS 计费请求的端口。 |
 | **authentication-port**（*integer*；默认值：**1812**） | 用于监听 RADIUS 认证请求的端口。 |
-| ***certificate***（*certificate*；默认值：） | [证书存储中的证书](/docs/authentication-authorization-accounting/certificates)，用于 EAP TLS 类型的认证方式。 |
+| ***certificate***（*certificate*；默认值：） | [证书存储中的证书](./certificates.md)，用于 EAP TLS 类型的认证方式。 |
 | ***enabled***（*yes \| no*；默认值：**no**） | 是否启用 User Manager 功能。 |
-| **radsec-certificate**（certificate；默认值：） | [证书存储中的证书](/docs/authentication-authorization-accounting/certificates)，用于 RadSec 协议。 |
+| **radsec-certificate**（certificate；默认值：） | [证书存储中的证书](./certificates.md)，用于 RadSec 协议。 |
 | **use-profiles**（*yes \| no*；默认值：**no**） | 是否使用 **Profiles** 和 **Limitations**。设置为 *no* 时，运行 User Manager 只需配置 **User**。 |
 
 ### Advanced
@@ -317,11 +317,11 @@ Profile-Limitations 表将 Limitations 与 Profiles 关联起来，并定义其�
 | :-- | :-- |
 | **paypal-allow**（*yes \| no*；默认：**no**） | 是否为 User Manager 启用 PayPal 功能。 |
 | **paypal-currency**（*string*；默认：**USD**） | 与 *price* 设置相关的货币，用户将按此货币计费。 |
-| **paypal-password**（*string*；默认：） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | PayPal API 账户的密码。 |
+| **paypal-password**（*string*；默认：） *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | PayPal API 账户的密码。 |
 | **paypal-signature**（*string*；默认：） | PayPal API 账户的签名。 |
 | **paypal-use-sandbox**（*yes \| no*；默认：**no**） | 是否使用 PayPal 的沙盒环境进行测试。 |
 | **paypal-user**（*string*；默认：） | PayPal API 账户的用户名。 |
-| **web-private-password**（*string*；默认：） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于通过 HTTP 访问 */um/PRIVATE/* 区域的密码。 |
+| **web-private-password**（*string*；默认：） *[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于通过 HTTP 访问 */um/PRIVATE/* 区域的密码。 |
 | **web-private-username**（*string*；默认：） | 用于通过 HTTP 访问 */um/PRIVATE/* 区域的用户名。 |
 
 ## Users
@@ -338,8 +338,8 @@ Profile-Limitations 表将 Limitations 与 Profiles 关联起来，并定义其�
 | **disabled**（*yes \| no*；默认值：**no**） | 控制该用户是否可用。 |
 | **group**（*group*；默认值：**default**） | 该用户所关联的 **Group** 名称。 |
 | **name**（*string*；默认值：） | 用于会话认证的用户名。 |
-| **otp-secret**（*string*；默认值：）*[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 附加到密码上的一次性密码令牌。 |
-| **password**（*string*；默认值：）*[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于会话认证的用户密码。 |
+| **otp-secret**（*string*；默认值：）*[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 附加到密码上的一次性密码令牌。 |
+| **password**（*string*；默认值：）*[敏感](../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | 用于会话认证的用户密码。 |
 | **shared-users**（*integer \| unlimited*；默认值：**1**） | 该用户可同时建立的会话总数。 |
 
 ### 命令 {#commands-2}

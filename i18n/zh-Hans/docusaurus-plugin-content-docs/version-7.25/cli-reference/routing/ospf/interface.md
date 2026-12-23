@@ -2,6 +2,10 @@
 title: "interface"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/ospf/interface
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -20,13 +24,13 @@ captured_at: '2026-12-12T06:33:11.813Z'
 <ArgTableRow arg="area" typ="enum"></ArgTableRow>
 <ArgTableRow arg="instance-id" typ="num" unset="1"></ArgTableRow>
 <ArgTableRow arg="type" typ="enum (broadcast | nbma | ptp | ptp-unnumbered | ptmp | ptmp-broadcast | virtual-link)">
-The OSPF network type on this interface. Note that if interface configuration does not exist, the default network type is 'ptp' on PtP interfaces and 'broadcast' on all other interfaces.
-- `broadcast` - Network type suitable for Ethernet and other multicast capable link layers. Elects designated router.
-- `nbma` - Non-Broadcast Multiple Access. Protocol packets are sent to each neighbor's unicast address. Requires manual configuration of neighbors. Elects designated router.
-- `ptp` - Suitable for networks that consist only of two nodes. Does not elect a designated router.
-- `ptmp` - Point-to-Multipoint. Easier to configure than NBMA because it requires no manual configuration of a neighbor. Does not elect a designated router. This is the most robust network type and as such suitable for wireless networks, if 'broadcast' mode does not work well enough for them
-- `ptp-unnumbered` - Works the same as ptp, except that the remote neighbor does not have an associated IP address to a specific PTP interface. For example, in case IP unnumbered is used on Cisco devices.
-- `virtual-link` - Interface for virtual link.
+该接口上的 OSPF 网络类型。注意，如果接口配置不存在，则 PtP 接口的默认网络类型为 `ptp`，其他所有接口的默认网络类型为 `broadcast`。
+- `broadcast` - 适用于以太网及其他支持多播的链路层的网络类型。选举指定路由器。
+- `nbma` - 非广播多路访问。协议数据包发送到每个邻居的单播地址。需要手动配置邻居。选举指定路由器。
+- `ptp` - 适用于仅由两个节点组成的网络。不选举指定路由器。
+- `ptmp` - 点到多点。比 NBMA 更易于配置，因为无需手动配置邻居。不选举指定路由器。这是最稳健的网络类型，因此适用于无线网络，前提是 `broadcast` 模式对其效果不够理想。
+- `ptp-unnumbered` - 与 ptp 的作用相同，区别在于远端邻居没有与特定 PTP 接口关联的 IP 地址。例如，在使用 Cisco 设备的 IP unnumbered 时。
+- `virtual-link` - 用于虚拟链路的接口。
 </ArgTableRow>
 <ArgTableRow arg="auth" typ="enum (simple | md5 | sha1 | sha256 | sha384 | sha512)" unset="1"></ArgTableRow>
 <ArgTableRow arg="auth-key" typ="string" unset="1"></ArgTableRow>
@@ -39,8 +43,8 @@ The OSPF network type on this interface. Note that if interface configuration do
 <ArgTableRow arg="transmit-delay" typ="time"></ArgTableRow>
 <ArgTableRow arg="hello-interval" typ="time"></ArgTableRow>
 <ArgTableRow arg="dead-interval" typ="time"></ArgTableRow>
-<ArgTableRow arg="vlink-transit-area" typ="enum" unset="1">A non-backbone area the two routers have in common over which the virtual link will be established. Virtual links can not be established through stub areas.</ArgTableRow>
-<ArgTableRow arg="vlink-neighbor-id" typ="ipAddr" unset="1">Specifies the **router-id** of the neighbor which should be connected over the virtual link.</ArgTableRow>
+<ArgTableRow arg="vlink-transit-area" typ="enum" unset="1">两台路由器共同拥有的非骨干区域，虚拟链路将建立在该区域之上。虚拟链路不能通过末节区域建立。</ArgTableRow>
+<ArgTableRow arg="vlink-neighbor-id" typ="ipAddr" unset="1">指定应通过虚拟链路连接的邻居的 **router-id**。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

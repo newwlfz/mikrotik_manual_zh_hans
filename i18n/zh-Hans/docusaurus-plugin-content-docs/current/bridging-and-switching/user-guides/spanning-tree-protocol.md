@@ -8,150 +8,175 @@ tags:
   - 'stp'
   - 'rstp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 ---
 
----
+Spanning Tree Protocol（STP）可使具有冗余链路的二层网络免于环路。以环状连接的网桥，或使用多条线缆交叉连接的两个网桥，会形成环路，使同一帧的副本泛洪整个网络。STP 通过选举一个根网桥来解决此问题。同一二层域中的所有网桥都会交换网桥协议数据单元（BPDU），其中包含各自到根网桥路径的信息，随后每个网桥决定使用自己的哪些端口到达根网桥。会形成环路的端口将停止转发，而所有网桥仍能相互可达。IEEE 802.1D（STP 和 RSTP）与 IEEE 802.1Q（MSTP）详细描述了这些协议。
 
-Spanning Tree Protocol 的目的在于：在拥有冗余链路的同时，能够创建无环的二层拓扑。在连接多个网桥或仅交叉连接网桥端口时，可能会产生网络环路，严重影响网络的稳定性。Spanning Tree Protocol 通过引入根网桥（root bridge）的概念来解决这一问题。同一二层域内的所有网桥都会交换通往根网桥的最短路径信息。随后，每个网桥会协商使用哪些端口到达根网桥。这种信息交换借助网桥协议数据单元（BPDU）完成。STP 会为每个网桥禁用某些端口以避免环路，同时仍确保所有网桥之间能够通信。有关该协议的深入说明，请参阅 IEEE 802.1D。
+RouterOS 网桥默认运行 RSTP。网桥的 `protocol-mode` 设置用于选择 `stp`、`rstp`、`mstp` 或 `none`。[网桥概览](../../bridging-and-switching.md#spanning-tree-protocol) 说明了如何选择模式，[端口级 STP 设置](../../bridging-and-switching.md#per-port-stp) 则介绍了边缘端口、BPDU guard 和 root guard。
 
-作为最佳实践，始终建议手动设置每个网桥的优先级（priority）、端口优先级（port priority）和端口路径开销（port path cost），以确保二层功能始终正常。对于由 1 到 2 台启用了 (R/M)STP 的网桥组成的网络，将 STP 相关值保留为默认值是可以接受的，但对于更大的网络，强烈建议手动设置这些值。由于 STP 通过检查网络中网桥的 STP 相关值来选举根网桥和根端口，将 STP 设置保留为自动可能选出不期望的根网桥和根端口，并且在发生硬件故障时可能导致网络无法访问。
+请自行设置每个网桥的优先级、端口优先级和端口路径开销。对于只有一个或两个网桥的网络，默认值已足够；但在更大的网络中，STP 可能选举出非预期的根网桥或根端口，并且当某个网桥发生故障时，网络可能变得不可达。
 
 :::info
-RouterOS 的网桥不支持 PVST 及其变体。PVST BPDU（MAC 目的地址为 01:00:0C:CC:CC:CD）会被 RouterOS 网桥视为典型的组播数据包。简单来说，它们会经过 RouterOS 网桥/交换机的转发逻辑，并可能被加上标记（tagged）或不加标记（untagged）。
+RouterOS 网桥不运行 PVST 或其变体。它们将 PVST BPDU（目标 MAC 地址 `01:00:0C:CC:CC:CD`）视为普通组播帧，这些帧会经过网桥转发逻辑，并且可以打标签或不打标签。
 :::
 
-## 监控 {#monitoring}
+## 检查 STP 状态 {#check-the-stp-status}
 
----
-
-可以使用 `/interface/bridge/monitor` 命令检查网桥的 STP 状态，例如：
+监控网桥，查看根网桥、根端口和正在使用的计时器：
 
 ```ros
-/interface/bridge/monitor bridge1
-                    state: enabled                         
-      current-mac-address: 74:4D:28:6F:31:10               
-                bridge-id: 0x8000.74:4D:28:6F:31:10        
-              root-bridge: no                              
-           root-bridge-id: 0.74:4D:28:11:70:6B             
-  regional-root-bridge-id: 0.74:4D:28:11:70:6B             
-           root-path-cost: 0                               
-                root-port: combo1                          
-               port-count: 2                               
-    designated-port-count: 0                               
-         topology-changes: 4                               
-     last-topology-change: 24s                             
-                  max-age: 15s                             
-               hello-time: 2s                              
-            forward-delay: 10s                             
-        mst-config-digest: 4e22fbb9ede77faa45ec995c4ffa8085
-             fast-forward: no                              
-         multicast-router: yes                             
-             igmp-querier: none                            
-              mld-querier: none                            
-        declared-vlan-ids: 1                               
-      registered-vlan-ids: 1      
+[admin@MikroTik] > /interface/bridge/monitor bridge1 once
+                  state: enabled
+    current-mac-address: 9A:1E:38:CE:B9:74
+              bridge-id: 0x8000.9A:1E:38:CE:B9:74
+            root-bridge: no
+         root-bridge-id: 0x8000.3E:48:C1:4E:89:92
+         root-path-cost: 20000
+              root-port: ether6
+             port-count: 3
+  designated-port-count: 0
+       topology-changes: 1
+   last-topology-change: 6m17s
+                max-age: 20s
+             hello-time: 2s
+          forward-delay: 15s
+           fast-forward: no
 ```
 
-注意，根网桥没有任何根端口，只有指定端口。
+`root-bridge-id` 和 `bridge-id` 的值由网桥优先级和网桥 MAC 地址组成。根网桥没有根端口：它会显示 `root-port: none`，且其所有端口都是指定端口。
 
-可以使用 `/interface/bridge/port/monitor` 命令检查网桥端口的 STP 状态，例如：
+监控网桥端口，查看其角色和状态：
 
 ```ros
-/interface/bridge/port/monitor [find interface=combo1]
-                  interface: combo1             
-                     status: in-bridge          
-                    port-id: 0x80.1             
-                       role: root-port          
-                  edge-port: no                 
-        edge-port-discovery: yes                
-        point-to-point-port: yes                
-               external-fdb: no                 
-               sending-rstp: yes                
-                   learning: yes                
-                 forwarding: yes                
-           actual-path-cost: 2000               
-    internal-root-path-cost: 2000               
-       designated-bridge-id: 0.74:4D:28:11:70:6B
-   designated-internal-cost: 0                  
-         designated-port-id: 0x80.1             
-  designated-remaining-hops: 20                 
-                 tx-rx-bpdu: 3/7791             
-        discard-transitions: 0                  
-        forward-transitions: 1                  
-                   tx-rx-tc: 2/2                
-           topology-changes: 1                  
-       last-topology-change: 4h19m43s           
-                 host-moves: 0                  
-           multicast-router: no                 
-           hw-offload-group: switch1            
-          declared-vlan-ids: 1                  
-                             100                
-        registered-vlan-ids: 1                  
-                             100                
-                             200-203     
+[admin@MikroTik] > /interface/bridge/port/monitor [find interface=ether6] once
+               interface: ether6
+                  status: in-bridge
+                 port-id: 0x80.1
+                    role: root-port
+               edge-port: no
+     edge-port-discovery: yes
+     point-to-point-port: yes
+            external-fdb: no
+            sending-rstp: yes
+                learning: yes
+              forwarding: yes
+        actual-path-cost: 20000
+          root-path-cost: 20000
+    designated-bridge-id: 0x8000.3E:48:C1:4E:89:92
+         designated-cost: 0
+      designated-port-id: 0x80.1
+  designated-message-age: 0s
+      designated-max-age: 20s
+              tx-rx-bpdu: 3/189
+     discard-transitions: 0
+     forward-transitions: 1
+                tx-rx-tc: 2/2
+        topology-changes: 1
+    last-topology-change: 6m17s
+              host-moves: 0
 ```
 
-请注意，`root-bridge-id` 由网桥优先级和网桥的 MAC 地址组成；对于非根网桥，根网桥将显示为 `designated-bridge-id`。
+`designated-bridge-id` 是链路另一端的网桥，即向该端口发送 BPDU 的网桥。仅当该端口直接连接到根桥时，它才等于根桥。同一网桥中被 STP 阻塞的其他端口会显示 `alternate-port` 角色：
+
+```ros
+[admin@MikroTik] > /interface/bridge/port/monitor [find interface=ether7] once
+                      ;;; blocked by stp
+               interface: ether7
+                  status: in-bridge
+                 port-id: 0x80.2
+                    role: alternate-port
+               edge-port: no
+     edge-port-discovery: yes
+     point-to-point-port: yes
+            external-fdb: no
+            sending-rstp: yes
+                learning: no
+              forwarding: no
+        actual-path-cost: 20000
+          root-path-cost: 20000
+    designated-bridge-id: 0x8000.3E:48:C1:4E:89:92
+         designated-cost: 0
+      designated-port-id: 0x80.2
+  designated-message-age: 0s
+      designated-max-age: 20s
+              tx-rx-bpdu: 5/188
+     discard-transitions: 1
+     forward-transitions: 1
+                tx-rx-tc: 0/2
+        topology-changes: 0
+              host-moves: 0
+```
+
+被生成树阻塞的端口会在 `/interface` 和 `/interface/bridge/port` 中带有注释 `blocked by stp`。链路断开时不会显示该注释：
+
+```ros
+[admin@MikroTik] > /interface/bridge/port/print
+Columns: INTERFACE, BRIDGE, HW, HORIZON, TRUSTED, TRUSTED-RA, TRUSTED-DHCPV6,
+         TRUSTED-ARP, TRUSTED-IPSG, FAST-LEAVE, BPDU-GUARD, EDGE,
+         POINT-TO-POINT, PVID
+# INTERFACE  BRIDGE   HW   HORI  TR  TR  TR  TR  TR  FA  BP  EDGE  POIN  P
+0 ether6     bridge1  yes  none  no  no  no  no  no  no  no  auto  auto  1
+;;; blocked by stp
+1 ether7     bridge1  yes  none  no  no  no  no  no  no  no  auto  auto  1
+;;; blocked by stp
+2 ether8     bridge1  yes  none  no  no  no  no  no  no  no  auto  auto  1
+```
 
 :::warning
-当使用设置为以 802.1Q 作为 EtherType 的网桥时，它们会向 01:80:C2:00:00:00 发送 BPDU，而 MSTP、RSTP 和 STP 会使用这些 BPDU。当使用 802.1ad 作为网桥 VLAN 协议时，BPDU 与 802.1Q 网桥不兼容，并会发送到 01:80:C2:00:00:08。如果二层网络中存在不同的网桥 VLAN 协议，(R/M)STP 将无法正常工作。
+将 802.1Q 用作 VLAN EtherType（`ether-type=0x8100`，默认值）的网桥会向 `01:80:C2:00:00:00` 发送 BPDU，STP、RSTP 和 MSTP 均使用该地址。使用 `vlan-filtering=yes` 和 `ether-type=0x88a8`（802.1ad）的网桥会向 `01:80:C2:00:00:08` 发送 BPDU，这两类网桥无法理解彼此的 BPDU。当同一二层网络中的网桥使用不同的 VLAN 协议时，(R/M)STP 无法工作。
 :::
 
 ## STP 和 RSTP {#stp-and-rstp}
 
----
+STP 和快速 STP（RSTP）都被广泛使用，但大多数网络已改用 RSTP。STP 最多可能需要 50 秒才能收敛（获知拓扑变化并重新转发流量）。RSTP 可在几秒或更短时间内收敛。请用 RSTP 代替 STP：它更快，并且与 STP 向后兼容。RSTP 更快的一个原因是它的端口状态更少。STP 端口状态：
 
-STP 和快速 STP 广泛应用于许多网络，但由于 RSTP 的优势，几乎所有网络都已改用 RSTP。STP 是一种非常古老的协议，其收敛时间（完全学习网络拓扑变化并继续正确转发流量所需的时间）最长可达 50 秒。RSTP 的收敛时间要短得多，只需几秒甚至几毫秒。建议使用 RSTP 而不是 STP，因为它快得多，并且还向后兼容 STP。RSTP 更快的原因之一是可能的端口状态减少了，以下是可能的 STP 端口状态列表：
-
-- **Forwarding** - 端口参与流量转发并学习 MAC 地址，同时接收 BPDU。
-- **Listening** - 端口不参与流量转发且不学习 MAC 地址，但接收 BPDU。
-- **Learning** - 端口不参与流量转发，但会学习 MAC 地址。
-- **Blocking** - 端口因造成环路而被阻塞，但仍接收 BPDU。
+- **Forwarding** - 端口转发流量、学习 MAC 地址并接收 BPDU。
+- **Listening** - 端口不转发流量，也不学习 MAC 地址，但接收 BPDU。
+- **Learning** - 端口不转发流量，但学习 MAC 地址。
+- **Blocking** - 端口因造成环路而被阻塞，但接收 BPDU。
 - **Disabled** - 端口已禁用或处于非活动状态。
 
-在 RSTP 中，disabled、listening 和 blocking 端口状态被替换为单一状态，即 **Discarding** 状态：
+RSTP 将 disabled、listening 和 blocking 状态替换为一个状态：**Discarding**。端口监视器在 `learning` 和 `forwarding` 字段中显示该状态：
 
-- **Forwarding**：端口参与流量转发，学习 MAC 地址，并接收 BPDUs（forwarding=yes）。
-- **Learning**：端口不参与流量转发，但学习 MAC 地址（learning=yes）。
-- **Discarding**：端口不参与流量转发，不学习 MAC 地址，并接收 BPDUs（forwarding=no）。
+- **Forwarding** - 端口转发流量、学习 MAC 地址并接收 BPDU（`forwarding: yes`）。
+- **Learning** - 端口不转发流量，但学习 MAC 地址（`learning: yes`）。
+- **Discarding** - 端口不转发流量，也不学习 MAC 地址，但接收 BPDU（`forwarding: no`）。
 
-被生成树阻塞的端口会在 `/interface` 和 `/interface/bridge/port` 中都带有注释 `blocked by stp`。链路断开时，不显示该注释。
+STP 主要通过端口状态来描述端口。生成树算法根据根桥、根端口和指定端口决定端口是转发还是阻塞流量，但 STP 不会为阻塞端口分配角色：它将所有阻塞端口同等对待，不会将它们标记为备份。RSTP 为每个端口分配明确的角色，并使用 alternate 和 backup 角色表示备份路径。RSTP 端口角色：
 
-在 STP 中，端口主要按状态分类（例如 Forwarding、Listening、Learning、Blocking、Disabled）。端口行为由生成树算法动态决定，但不会显式分配角色。转发或阻塞流量的逻辑源自对 Root Bridge、Root Ports 和 Designated Ports 的计算，但这些被视为生成树拓扑的一部分，而非形式化的端口角色。RSTP 显式定义端口角色，并引入备份路径的概念，这些路径通过 Alternate Port 和 Backup Port 角色显式表示。这些角色在 STP 中并不存在，因为 STP 对阻塞端口作笼统处理，没有区分其作为潜在备份的功能。
+- **根端口**：到根网桥路径开销最低（最优）的端口。除根网桥外，每个网桥都有一个根端口。
+- **指定端口**：向根网桥之外、朝下游设备转发流量的端口。
+- **替代端口**：朝向根网桥但不转发流量的端口。当根端口故障时，它提供通往根网桥的备用路径。
+- **备份端口**：远离根网桥且不转发流量的端口。它是同一网段上指定端口的备份。
+- **禁用端口**：已禁用或未激活的端口。
 
-以下是 RSTP 协议端口角色的细分：
+相邻网桥通过 BPDU 相互发现：指定端口向根端口发送 BPDU。当端口连续三个 Hello 时间未收到 BPDU（Hello 时间为 2 秒时即 6 秒），网桥会认为链路已断开，拓扑随之重新收敛。在某些部署中，可以通过降低 `forward-delay` 来缩短 STP 收敛时间，该参数决定端口在侦听和学习状态中停留的时长。
 
-- **根端口** - 朝向根网桥且具有通往根网桥的最佳（最低开销）路径的端口。每个网桥仅选举一个根端口（根网桥本身除外）。
-- **指定端口** - 背向根网桥，并将流量从根网桥转发至下游设备的端口。
-- **替代端口** - 朝向根网桥但不会转发流量的端口。当当前根端口发生故障时，该端口提供通往根网桥的备份路径。
-- **备份端口** - 背向根网桥但不会转发流量的端口。该端口作为同一网段上指定端口的备份。
-- **禁用端口** - 已禁用或非活动的端口。
+边缘端口是不接收 BPDU 的端口。它会跳过侦听和学习状态，直接进入转发状态，其他厂商将其称为 PortFast。默认的 `edge=auto` 会自动检测边缘端口：不接收 BPDU 的端口会成为边缘端口。仅在端口后面永远不会有其他网桥时，才手动设置 `edge=yes`，这类端口通常是接入端口。
 
-在 STP 中，网桥之间的连通性通过相邻网桥之间发送和接收 BPDU 来确定。指定端口向根端口发送 BPDU。如果连续 3 个 **HelloTime** 周期未收到 BPDU，则认为连接不可用，并开始进行网络拓扑收敛。在某些场景下，可通过缩短 `forward-delay` 计时器来减少 STP 收敛时间，该计时器决定端口处于学习/侦听状态的时长。
-
-在 RouterOS 中，可以指定哪些网桥端口为边缘端口。边缘端口是不应接收任何 BPDU 的端口。这很有用，因为这允许 STP 跳过学习和侦听状态，直接进入转发状态。此功能有时称为 **PortFast**。可将此参数保留为默认值 **auto**，也可手动指定。对于后方不应再接入其他网桥的端口，可手动将其设为边缘端口。通常，这些是接入端口。
-
-此外，网桥端口 `point-to-point` 用于指定网桥端口是否通过点对点链路连接到网桥，以便在发生故障时更快收敛。将此属性设为 `yes`，会强制该链路成为点对点链路，从而跳过检查机制；该机制会检测并等待来自此单条链路上其他设备的 BPDU。将此属性设为 `no`，表示该链路可以接收来自多个设备的 BPDU。将属性设为 `yes` 可显著改善 (R/M)STP 收敛时间。通常，只有在链路上可能接入另一台设备时，才应将此属性设为 `no`。这主要与无线介质和以太网集线器有关。如果以太网链路为全双工，`auto` 将启用点对点功能。当 `protocol-mode` 设为 `none` 时，此属性无效。
+网桥端口的 `point-to-point` 设置用于告知 STP：该端口是否通过点对点链路连接到另一个网桥，这有助于在故障后加快收敛。使用 `point-to-point=yes` 时，端口会跳过等待链路上其他设备发送 BPDU 的检查。使用 `no` 时，网桥预期链路上有多个设备发送 BPDU。仅当链路上两个网桥之间可能还存在其他设备（例如以太网集线器或无线介质）时，才将其设置为 `no`。使用 `auto` 时，全双工以太网链路会被视为点对点。当 `protocol-mode` 为 `none` 时，该设置不起作用。
 
 ### 默认值 {#default-values}
 
-创建网桥或向网桥添加端口时，RouterOS 会分配以下默认值：
+新建网桥和新建网桥端口会获得以下 STP 值：
 
-- 默认 bridge priority：**32768** / **0x8000**
-- 默认 bridge port path cost：**基于接口速率**
-- 默认 bridge port priority：**0x80**
-- BPDU message age 增量：**1**
-- HelloTime：**2**
-- 默认 max message age：**20**
+- 网桥优先级：32768（`0x8000`）。
+- 端口优先级：`0x80`。
+- 端口路径开销：根据接口速率确定（见下表）。
+- BPDU 报文年龄增量：1。
+- Hello 时间：2 秒。
+- 最大报文年龄（`max-message-age`）：20 秒。
+- 转发延迟（`forward-delay`）：15 秒。
 
-网桥接口设置 `port-cost-mode` 会更改桥接端口的 `path-cost` 和 `internal-path-cost` 模式，并采用基于接口速率的自动值。该设置不会影响手动配置了 `path-cost` 或 `internal-path-cost` 属性的桥接端口。以下示例说明了特定数据速率对应的路径开销（中间速率按比例计算）：
+网桥设置 `port-cost-mode`（默认 `long`，或 `short`）会根据接口速率，为网桥端口选择自动的 `path-cost` 和 `internal-path-cost` 值。它不会更改已手动设置 `path-cost` 或 `internal-path-cost` 的端口。部分数据速率对应的路径开销如下（中间速率按比例计算）：
 
-| 数据速率 | Long | Short |
-| :-- | :-- | --: |
+| Data rate | Long | Short |
+| :-- | --: | --: |
 | 10 Mbps | 2,000,000 | 100 |
 | 100 Mbps | 200,000 | 19 |
 | 1 Gbps | 20,000 | 4 |
@@ -161,78 +186,69 @@ STP 和快速 STP 广泛应用于许多网络，但由于 RSTP 的优势，几�
 | 50 Gbps | 400 | 1 |
 | 100 Gbps | 200 | 1 |
 
-对于绑定接口，将应用所有绑定成员端口中最大的 `path-cost`，该值不受绑定总链路速率的影响。对于虚拟接口（如 VLAN、EoIP、VXLAN）以及 wifi、wireless 和 60GHz 接口，long 模式下 `path-cost` 为 20,000，short 模式下为 10。对于动态加入网桥的接口（例如 wifi、wireless、PPP、VPLS），`path-cost` 在 long 模式下默认为 20,000，在 short 模式下默认为 10。不过，动态将接口加入网桥的服务可以手动覆盖此值，例如通过 CAPsMAN 的 `datapath.bridge-cost` 设置。7.13 之前的 RouterOS 版本不会根据链路速率更改端口路径开销；对于 10M、100M、1000M 和 10000M 链路速率，端口加入网桥时的默认路径开销始终为 **10**。
+绑定接口的 `path-cost` 取其成员端口中的最高值；绑定的总速率不会改变该值。虚拟接口（VLAN、EoIP、VXLAN）以及 wifi、wireless 和 60 GHz 接口，在 long 模式下 `path-cost` 为 20,000，在 short 模式下为 10。动态加入网桥的接口（wifi、wireless、PPP、VPLS）也默认在 long 模式下为 20,000，在 short 模式下为 10，但将其加入网桥的服务可以设置其他值，例如 CAPsMAN 的 `datapath.bridge-cost` 设置。
 
-BPDU 的年龄等于 BPDU 已通过的网桥数乘以消息年龄；由于 RouterOS 使用 **1** 作为消息年龄增量，因此 BPDU 数据包能够经过的网桥数由 `max-message-age` 参数指定。默认情况下，该值设置为 **20**。这意味着经过第 20 个网桥后，BPDU 数据包将被丢弃，下一个网桥将成为根网桥。请注意，如果设置了 `max-message-age=20`，则很难预测第 21 个网桥上的哪些端口会成为指定端口，这可能导致流量无法正常转发。
+BPDU 的年龄每经过一个网桥就增加 1，因为 RouterOS 使用 1 作为消息年龄增量。因此，一个 BPDU 能经过的网桥数量取决于 `max-message-age` 允许的值，默认是 20。第 20 个网桥之后的网桥会丢弃该 BPDU，并自身成为根网桥。当 `max-message-age=20` 时，很难预测第 21 个网桥上的哪些端口会成为指定端口，这可能会导致流量无法正确转发。
 
 :::warning
-使用网桥过滤规则时，请确保允许 DST-MAC 地址为 **01:80:C2:00:00:00** 的数据包，因为这些数据包携带的 BPDU 对 STP 正常工作至关重要。
+如果使用网桥过滤规则，请允许目标 MAC 地址为 `01:80:C2:00:00:00` 的数据包。这些数据包携带 STP 所需的 BPDU。
 :::
 
 ### 选举过程 {#election-process}
 
-要在网络中正确配置 STP，需要了解选举过程，以及各参数参与的先后顺序。在 RouterOS 中，根网桥将按以下特定顺序，根据最小的优先级和最小的 MAC 地址进行选举：
+要正确配置 STP，需要了解网桥如何选举根网桥和根端口，以及它们按什么顺序比较哪些参数。根网桥是具备以下条件的网桥：
 
-1. 网桥优先级（最低）。
-2. 网桥 MAC 地址（最低）。
+1. 最低的网桥优先级。
+2. 最低的网桥 MAC 地址。
 
-在 RouterOS 中，根端口按以下特定顺序，根据最低的根端口路径开销、最低的网桥标识符和最低的网桥端口 ID 选举：
+其余网桥按以下顺序比较并选举根端口：
 
-1. 根端口路径开销（最低）
-2. 网桥标识符（最低）
-3. 网桥端口 ID（最低）
+1. 根路径开销（最低）。
+2. 网桥标识符（最低）。
+3. 网桥端口 ID（最低）。
 
-首先，当设备考虑从其端口中选举根端口时，会检查各端口看到的 **根路径开销**。如果两个或多个端口的根路径开销相同，则检查 **上游** 设备的 **网桥标识符**，连接到最低网桥标识符的端口将成为根端口。如果在两个或多个端口上看到相同的网桥标识符，则检查 **上游** 设备的 **网桥端口 ID**。
+网桥首先比较其各端口上的根路径开销。若两个或更多端口的根路径开销相同，则比较各端口上上游网桥的网桥标识符，连接到最小网桥标识符的端口即成为根端口。若两个或更多端口看到相同的网桥标识符，则比较上游网桥的网桥端口 ID。
 
-## 属性说明 {#explanation-of-attributes}
+选举中涉及的参数：
 
-根路径开销：所有网桥都有根路径开销。根网桥的根路径开销为 0。对于其他所有网桥，它是通往根网桥的最小开销路径上各端口路径开销之和。可在 `/interface/bridge/port` 下修改本地端口路径开销。
-网桥标识符由“bridge priority”和“bridge MAC”组合而成，可在 `/interface/bridge` 下配置。
+- 根路径开销：根桥的根路径开销为 0。对于其他任何网桥，它等于通往根桥的最低开销路径上各端口路径开销之和。在 `/interface/bridge/port` 中使用 `path-cost` 设置本地端口路径开销。
+- 网桥标识符：网桥优先级和网桥 MAC 地址。在 `/interface/bridge` 中使用 `priority` 设置优先级。
+- 网桥端口 ID：网桥端口优先级和一个唯一端口号。添加端口时，网桥会分配该编号，且无法更改。WinBox 在网桥端口列表的 **端口 ID** 列中显示端口 ID，`/interface/bridge/port/monitor` 将其显示为 `port-id`。在 `/interface/bridge/port` 中使用 `priority` 设置端口优先级。
 
-网桥端口 ID 由“unique ID”和“bridge port priority”组合而成。将网桥端口添加到网桥时，系统会自动分配 unique ID，且无法编辑。在 WinBox 中，可在“Bridge Port”的“Port ID”列中查看，也可通过 `/interface/bridge/port/monitor` 以 `port-id` 查看。
+将路径开销和优先级应用到正确的端口：
 
-:::tip 理解 STP 端口选举
-确保将路径开销和优先级应用到正确的端口：
-
-- **路径开销**影响*朝向*根网桥的端口。（在根网桥端口上设置路径开销不会产生效果。）
-- **端口优先级**影响*背向*根网桥的端口。
-- **网桥标识符**不影响设备自身的根端口选举；它会影响*下游*设备的根端口选举。
-:::
+- **路径开销**影响朝向根桥的端口。根桥端口上的路径开销不起作用。
+- **端口优先级**影响背向根桥的端口。
+- **网桥标识符**不影响网桥自身的根端口选举。它影响下游网桥的根端口选举。
 
 :::warning 网桥优先级兼容性
-RouterOS 允许将网桥优先级设置为 0 到 65535 之间的任意值。然而，IEEE 802.1W 标准严格要求网桥优先级以 4096 为步长。为避免与其他厂商的设备不兼容，请**仅**使用以下优先级值：
-`0, 4096, 8192, 12288, 16384, 20480, 24576, 28672, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440`
+按照 IEEE 802.1Q 的要求，仅使用 4096 步进的网桥优先级：`0, 4096, 8192, 12288, 16384, 20480, 24576, 28672, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440`。RouterOS 接受 0 到 65535 之间的任意网桥优先级，但在所有协议模式下都会忽略最低 12 位，并为网桥添加注释 `bridge priority 12 lowest bits are ignored`。两个网桥分别设置为 `0x1400` 和 `0x1800` 时，都会使用 `0x1000`，因此由它们的 MAC 地址决定哪一个成为根桥。十六进制表示法便于书写有效值：0 为 `0x0000`，4096 为 `0x1000`，8192 为 `0x2000`，依此类推直到 `0xF000`。
 :::
 
-### 示例 {#examples}
+### 根路径开销示例 {#root-path-cost-example}
 
-#### 根路径开销示例 {#root-path-cost-example}
+![Four bridges in a ring: SW1 with bridge priority 0x1000 is connected to SW2 and SW3, and SW2 and SW3 are both connected to SW4. Each port is labelled with its path cost, and the SW2 to SW4 link is blocked.](/img/3683697e750a8f2f.webp)
 
-![Root Path](/img/3683697e750a8f2f.webp)
+本示例说明根路径开销的工作方式。SW1 成为根桥，因为它的优先级最低，为 `0x1000`。其他每台网桥都会计算到根桥的路径开销：其自身端口上配置的路径开销加上相邻网桥通告的根路径开销。
 
-本示例说明根路径开销的工作方式。SW1 将成为根桥，因为它的优先级最低，为 0x1000。每台网桥都会计算到根桥的路径开销。计算根路径开销时，网桥会考虑其端口上配置的路径开销以及邻居网桥通告的根路径开销。
+- **SW1**：作为根桥，它向相邻网桥通告的根路径开销为 0，尽管其端口的路径开销为 10。
+- **SW2**：`ether1` 的根路径开销为 0 + 25 = **25**。经由 `ether2` 的路径开销为 10 + 10 + 10 + 0 = **30**。
+- **SW3**：`ether2` 的根路径开销为 0 + 10 = **10**。经由 `ether4` 的路径开销为 10 + 5 + 25 + 0 = **40**。
+- **SW4**：`ether1` 的根路径开销为 0 + 25 + 5 = **30**。经由 `ether4` 的路径开销为 10 + 10 + 0 = **20**。
 
-**SW1**：由于它是根网桥，因此它向邻居通告的根路径开销为 0，尽管其配置的路径开销为 10。
+根路径开销最低的端口成为根端口。STP 拓扑中的每台网桥都需要一条通往根桥的路径。当各网桥都找到其最佳路径后，STP 会阻塞冗余路径，此处为 SW2 与 SW4 之间的链路。
 
-**SW2:****ether1** 的根路径开销为 0 + 25=**25**。在 **ether2** 路径上，开销将为 10+10+10+0=**30**
+:::warning
+可以在根网桥上配置路径开销，但只有在网桥失去根状态时才会生效。
+:::
+
+### STP 示例 {#stp-example}
 
 ![Four bridges: SW1 (priority 0x1000) has two links each to SW2 (0x2000) and SW3 (0x3000), and both connect to SW4 (0x4000). ServerA connects to SW1 ether5 and ServerB to SW4 ether3. SW1 port priorities and SW4 path costs are labelled.](/img/4c8bc04b481c916d.webp)
 
-**SW3:** **ether2** 的根路径开销为 0 + 10=**10**。在 **ether4** 路径上，路径开销将为 10+5+25+0=**40**
+本示例在 ServerA 与 ServerB 之间实现二层冗余。连接到既不是网桥、也不运行 (R)STP 的设备的端口为边缘端口：此处为连接 ServerA 和 ServerB 的端口。SW1 为根网桥，SW2 和 SW3 各有两条链路连接到它，SW4 同时连接到 SW2 和 SW3。
 
-**SW4:** **ether1** 的根路径开销为 0+25+5=**30**。在 **ether4** 上，路径开销将为 10+10+0=**20**。
-
-路径开销最低的端口将被选举为根端口。STP 拓扑中的每个网桥都需要一条通往根桥的路径。找到最佳路径后，冗余路径将被阻塞；在本例中，即 SW2 与 SW4 之间的路径。
-
-:::warning
-可以在根网桥上配置路径开销，但只有当网桥失去根状态时才会计入该开销。
-:::
-
-#### STP 示例 {#stp-example}
-
-在本示例中，我们要确保 ServerA 到 ServerB 的连接具备二层冗余。如果某个端口连接到既不是网桥、也未运行 (R)STP 的设备，则该端口被视为边缘端口。在此情况下，ServerA 和 ServerB 连接到边缘端口。在网络中使用 STP 即可实现。以下是各交换机的配置示例：
-
-- SW1 的配置：
+SW1 的配置：
 
 ```ros
 /interface/bridge
@@ -245,7 +261,7 @@ add bridge=bridge interface=ether4 priority=0x30
 add bridge=bridge interface=ether5
 ```
 
-- SW2 的配置：
+SW2 的配置：
 
 ```ros
 /interface/bridge
@@ -256,7 +272,7 @@ add bridge=bridge interface=ether2
 add bridge=bridge interface=ether3
 ```
 
-- SW3 的配置
+SW3 的配置：
 
 ```ros
 /interface/bridge
@@ -267,198 +283,221 @@ add bridge=bridge interface=ether2
 add bridge=bridge interface=ether3
 ```
 
-- SW4 的配置：
+SW4 的配置：
 
 ```ros
 /interface/bridge
 add name=bridge priority=0x4000
 /interface/bridge/port
 add bridge=bridge interface=ether1
-add bridge=bridge interface=ether2 path-cost=20
+add bridge=bridge interface=ether2 path-cost=40000
 add bridge=bridge interface=ether3
 ```
 
-在此示例中，**SW1** 是根网桥，因为它的网桥优先级最低。**SW2** 和 **SW3** 的 ether1、ether2 连接到根网桥，ether3 连接到 **SW4**。当所有交换机正常工作时，流量将从 ServerA 经 SW1\_ether2、SW2 和 SW4 流向 ServerB。如果 **SW1** 发生故障，**SW2** 将因优先级次低而成为根网桥，如图中虚线所示。下面列出各交换机的端口及其角色：
+SW1 是根网桥，因为它的网桥优先级最低。SW2 和 SW3 通过 `ether1` 和 `ether2` 连接到根网桥，并通过 `ether3` 连接到 SW4。SW2 到 SW1 的两条链路具有相同的根路径开销和相同的上游网桥，因此由上游端口优先级决定：SW1 的 `ether2`（`0x50`）优先于 `ether1`（`0x60`），SW2 选举 `ether2` 作为其根端口。SW3 以相同方式选举 `ether2`，因为 SW1 的 `ether4` 优先级更低（`0x30`）。在 SW4 上，千兆端口默认的路径开销为 20,000，因此 `path-cost=40000` 使经由 `ether2` 的路径开销更高，SW4 选举 `ether1` 作为其根端口。
 
-- **root-port** - SW2\_ether2、SW3\_ether2、SW4\_ether1
-- **alternate-port** - SW2\_ether1、SW3\_ether1、SW4\_ether2
-- **designated-port** - SW1\_ether1、SW1\_ether2、SW1\_ether3、SW1\_ether4、SW1\_ether5、SW2\_ether3、SW3\_ether3、SW4\_ether3
+所有网桥正常工作时，来自 ServerA 的流量经 SW1 `ether2`、SW2 和 SW4 流向 ServerB。如果 SW1 发生故障，SW2 将成为根网桥，因为其优先级次低。各网桥的端口角色如下：
 
-:::note
-**注意：**根据 802.1Q 的建议，网桥优先级应以 4096 为步长。要设置推荐的优先级，使用十六进制表示更方便，例如 0 为 0x0000，4096 为 0x1000，8192 为 0x2000，依此类推（0..F）。
-:::
+- **根端口**：SW2 `ether2`、SW3 `ether2`、SW4 `ether1`。
+- **替代端口**：SW2 `ether1`、SW3 `ether1`、SW4 `ether2`。
+- **指定端口**：SW1 `ether1`、`ether2`、`ether3`、`ether4` 和 `ether5`，SW2 `ether3`、SW3 `ether3`、SW4 `ether3`。
 
 ## 多重 Spanning Tree Protocol {#multiple-spanning-tree-protocol}
 
----
+Multiple Spanning Tree Protocol（MSTP）可在多个 VLAN 间保持拓扑无环。它还提供二层冗余，并可按 VLAN 分担负载，因为不同 VLAN 可以走不同路径。MSTP 的工作方式与 (R)STP 十分相似，大多数 (R)STP 概念也适用于它。使用 MSTP 前应先理解 (R)STP，设计 MSTP 网络时请考虑以下各节中的差异。
 
-Multiple Spanning Tree Protocol（MSTP）用于网桥接口，以确保跨多个 VLAN 的无环拓扑。MSTP 还可以提供二层冗余，并且由于它能够在不同 VLAN 上使用不同的路径，因此可用作 VLAN 的负载均衡技术。MSTP 的运行方式与 (R)STP 非常相似，许多 (R)STP 中的概念也适用于 MSTP；强烈建议在使用 MSTP 之前先理解 (R)STP 的原理，但在设计启用了 MSTP 的网络时，必须考虑到一些差异。
-
-当使用 (R)STP 时，BPDU 会通过网桥中的所有物理接口发送，以确定环路，并在端口转发流量会造成环路时阻止这些端口转发。如果某个 VLAN 内存在环路，(R)STP 可能无法检测到。某些 STP 变体通过在每一个 VLAN 上运行一个 STP 实例（PVST）来解决此问题，但事实证明这种方式效率低下；另一些 STP 变体通过在所有 VLAN 上运行单个 STP 实例（CST）来解决此问题，但它无法为每个 VLAN 或 VLAN 组执行负载均衡。MSTP 倾向于通过使用 MST 实例来同时解决这两个问题：MST 实例可定义一组 VLAN（VLAN 映射），用于负载均衡和冗余，这意味着每个 VLAN 组都可以有不同的根网桥和不同的路径。请注意，将多个 VLAN 分组到单个实例中有利于减少每次网络拓扑变化时的 CPU 周期数。
+使用 (R)STP 时，网桥会在其所有端口上发送 BPDUs 以查找环路，并在端口会导致环路时停止这些端口转发。仅存在于单个 VLAN 内部的环路可能一直无法被检测到。某些 STP 变体为每个 VLAN 运行一个 STP 实例（PVST），这会消耗大量 CPU 时间。其他变体则为所有 VLAN 运行单个实例（Common Spanning Tree，CST），无法按 VLAN 或 VLAN 组分担负载。MSTP 通过 MST 实例（MSTIs）解决这两个问题。每个 MSTI 覆盖一组 VLAN（VLAN 映射），并可拥有自己的根网桥和路径。将多个 VLAN 归入一个实例，以减少每次拓扑变化消耗的 CPU 时间。
 
 :::danger
-在启用 MSTP 的 RouterOS 中，网桥优先级就是 CIST 的根网桥优先级；根据 IEEE 802.1Q 标准，网桥优先级必须以 4096 为步长，最低的 12 位会被忽略。以下为有效的网桥优先级：0、4096、8192、12288、16384、20480、24576、28672、32768、36864、40960、45056、49152、53248、57344、61440。设置无效的网桥优先级时，RouterOS 会发出警告并将该值截断为有效值，但仍会将原始值保存在配置中，因为无效的网桥优先级值仍可在运行 RouterOS 的设备之间的 (R)STP 中使用；不过，建议改用有效的网桥优先级。
+With MSTP, the bridge priority in `/interface/bridge` is the bridge priority for the Common and Internal Spanning Tree (CIST). IEEE 802.1Q requires bridge priorities in steps of 4096, and RouterOS ignores the 12 lowest bits of the bridge priority, as with STP and RSTP. An MST instance priority in `/interface/bridge/msti` accepts only values in steps of 4096 (`0x0000`, `0x1000`, `0x2000` ... `0xF000`), and RouterOS rejects other values.
 :::
 
-### MSTP 区域 {#mstp-regions}
+### MSTP regions
 
-MSTP 以称为“区域”的组为单位工作。每个区域都会有一个区域根网桥，而区域之间会选举一个根网桥。MSTP 使用内部生成树（IST）构建区域内部的网络拓扑，并使用公共生成树（CST）构建多个区域之间的网络拓扑。MSTP 将这两个协议合并为公共和内部生成树（CIST），CIST 保存区域内部及区域之间的拓扑信息。从 CST 的角度看，一个区域看起来就像单个虚拟网桥，因此 MSTP 被认为对大型网络具有很好的可扩展性。网桥要属于同一区域，其配置必须匹配。BPDU 不会包含 VLAN 映射，因为映射可能很大，而是传输计算得到的哈希值。如果网桥通过某个端口收到 BPDU，而配置不匹配，MSTP 会将该端口视为边界端口，并认为它可用于到达其他区域。以下是 MSTP 将 BPDU 视为来自同一区域所需匹配的参数列表：
+MSTP works in groups of bridges called regions. Each region has a regional root bridge, and the regions elect one root bridge between them. Inside a region, MSTP uses the Internal Spanning Tree (IST) to build the topology. Between regions, it uses the Common Spanning Tree (CST). MSTP combines the two into the Common and Internal Spanning Tree (CIST), which holds the topology inside a region and between regions. To the CST, a whole region looks like one virtual bridge, which is why MSTP scales well in large networks.
 
-- 区域名称
-- 区域修订号
-- VLAN 到 MST 实例 ID 的映射（计算所得哈希值）
+Bridges are in the same region only when their region configuration matches. BPDUs do not carry the VLAN mappings, which can be large: they carry a computed hash, which the bridge monitor shows as `mst-config-digest`. If a bridge receives a BPDU with a different configuration on a port, MSTP treats that port as a boundary port to another region. These parameters must match for MSTP to consider a BPDU to be from the same region:
 
-可以在没有区域的情况下创建启用 MSTP 的网络，但要按 VLAN 组进行负载均衡，网桥必须从与其相连、且使用上述相同参数的网桥接收 BPDU。在 RouterOS 中，默认的区域名称为空，区域修订号为 0，这些都是有效值，但必须确保它们一致，才能让多个网桥处于同一个 MSTP 区域。如果区域内的网桥分散在网络各处，该区域就无法存在；这些网桥必须至少通过一种方式相连，使它们能够在不离开该区域的情况下发送和接收 BPDU。例如，如果具有不同区域相关参数的网桥位于两个具有相同区域相关参数的网桥之间，那么至少会存在 3 个不同的 MSTP 区域。
+- Region name (`region-name`).
+- Region revision (`region-revision`).
+- VLAN mappings to MST instance IDs (the computed hash).
 
-![MSTP Topology](/img/77a9b366354f5ae5.webp)
+You can build an MSTP network without regions, but to balance load per VLAN group, a bridge must receive BPDUs from a directly connected bridge with the same region parameters. By default the region name is empty and the region revision is 0. These are valid values, but they must match on all bridges of a region. The bridges of a region must be connected so that they can exchange BPDUs without leaving the region. For example, if a bridge with different region parameters sits between two bridges with the same region parameters, the network has three MSTP regions.
 
-让每个网桥都运行在同一个 MSTP 区域中的缺点是会消耗过多的 CPU 周期。相比之下，PVST(+) 会为网络中存在的每个 VLAN ID 创建一个生成树实例；由于网络中可能存在的路径非常有限，这种方式会产生大量开销和不必要的 CPU 周期。这也意味着这种方式的可扩展性很差，可能会使 CPU 性能不强的交换机过载。MSTP 通过将网络划分为 MSTP 区域来解决该问题：区域内的每个网桥都会交换并处理同一区域内存在的 VLAN 信息，但在后台只运行一个 Spanning Tree Protocol 实例来维护区域之间的网络拓扑。实践证明，这种方式更为有效，也更具可扩展性。因此，在较大的网络中应使用区域以减少 CPU 周期。
+![Nine bridges in three MSTP regions of three bridges each, R1_SW1 to R3_SW3. Dashed lines mark the region borders, where the links between regions end on boundary ports.](/img/77a9b366354f5ae5.webp)
 
-在区域中，可以定义 MST 实例，用于按 VLAN 组配置负载均衡以及选举区域根网桥。值得一提的是，每个区域中都存在一个预定义的 MST 实例，在大多数文档中它被称为 **MSTI0**。该 MST 实例被视为默认的 MST 实例。有一些参数仅适用于这个特殊的 MST 实例。当流量经过启用了 MSTP 的网桥时，MSTP 会查找具有匹配 VLAN 映射的 MST 实例；但如果某个 VLAN ID 不存在 VLAN 映射，则流量将归属到 **MSTI0**。
+Running all bridges in one MSTP region costs CPU time. PVST(+) creates a spanning tree instance for every VLAN ID in the network, although a network has only a few possible paths. This creates overhead and unnecessary CPU load, does not scale well, and can overload switches with less powerful CPUs. MSTP divides the network into regions: the bridges in a region exchange and process information about the VLANs of that region, and a single spanning tree instance in the background keeps the topology between regions. This approach is more efficient and scales better, so use regions in larger networks to reduce the CPU load.
+
+In a region, you define MST instances to balance load per VLAN group and to elect the regional root bridge for each group. Each region also has a predefined instance, usually called **MSTI0**, the default MST instance. Some parameters apply only to MSTI0. When traffic passes an MSTP bridge, MSTP looks for an MST instance whose VLAN mapping contains the VLAN ID. A VLAN ID that no instance maps falls under MSTI0. RouterOS shows MSTI0 as a dynamic entry with identifier 0 in `/interface/bridge/msti`, with all VLAN IDs that no other instance maps.
 
 :::warning
-由于 MSTP 要求在网桥接口上启用 VLAN 过滤，因此请确保已在 `/interface/bridge/vlan` 中允许所有必需的 VLAN ID，否则流量将不会被转发，看起来像是 MSTP 配置错误，但实际上是 VLAN 过滤配置错误。
+MSTP requires VLAN filtering on the bridge: RouterOS refuses `protocol-mode=mstp` on a bridge with `vlan-filtering=no`. Make sure that all required VLAN IDs are in `/interface/bridge/vlan`, otherwise the bridge does not forward the traffic, and it can look as if MSTP is misconfigured when the cause is the VLAN filtering configuration.
 :::
 
-### 选举过程 {#mstp-election-process}
+### MSTP election process
 
-MSTP 中的选举过程可分为两部分：区域内和区域间。为使 MSTP 正常工作，始终需要一个区域根桥（regional root），即区域内部的根网桥，以及一个 CIST 根桥，即区域之间的根网桥。区域根桥是区域内部的根网桥，需要借助区域根桥来为区域内的 VLAN 组正确设置负载均衡。CIST 根桥用于配置哪些端口为替代/备份端口（非活动），哪些端口为根端口（活动）。
+The MSTP election has two parts: inside a region and between regions. An MSTP network always has a regional root bridge (the root bridge inside a region) and a CIST root bridge (the root bridge between regions). You need the regional root bridge to set up load balancing for VLAN groups inside a region. The CIST root decides which ports are alternate or backup ports (inactive) and which are root ports (active).
 
 :::warning
-在区域之间，不存在按 VLAN 组的负载均衡，也没有根端口选举过程，MSTP 区域之间的端口阻塞方式与 (R)STP 相同。如果 CIST 阻塞了 MSTP 区域内的某个端口，以防止 MSTP 区域之间出现流量环路，那么该端口对 IST 仍然有效，以便在 MSTP 区域内按 VLAN 组进行负载均衡。
+Between regions, MSTP has no load balancing per VLAN group and no separate root port election: it blocks ports between regions in the same way as (R)STP. If the CIST blocks a port inside a region to prevent a loop between regions, the IST can still use that port to balance load per VLAN group inside the region.
 :::
 
-- 以下参数用于在 MSTP 区域内选举区域根网桥或根端口：
+Parameters that elect the regional root bridge and the root ports inside a region:
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **priority**（*整数：0..65535 十进制格式或 0x0000-0xffff 十六进制格式*；默认值：**32768 / 0x8000**） | `/interface/bridge/msti`，MST 实例优先级，用于在 MSTP 区域内选举区域根。必须以 4096（0x1000）为步长设置；最低 12 位将被忽略。有效值：0x0000、0x1000、0x2000、...、0xf000（或十进制等价值：0、4096、8192、...、61440）。 |
-| **internal-path-cost**（*整数：1..200000000*；默认值：） | `/interface/bridge/port`，未知 VLAN ID（MSTI0）到区域根的路径开销，用于 MSTP 区域内的根端口。 |
-| **priority**（*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*；默认值：**0x80**） | `/interface/bridge/port/mst-override`，已定义 MST 实例的 MST 端口优先级，用于区域根网桥上的网桥端口。必须以 16（0x10）为步长设置。 |
-| **internal-path-cost**（*整数：1..200000000*；默认值：） | `/interface/bridge/port/mst-override`，已定义 MST 实例的 MST 端口路径开销，用于 MSTP 区域内的非根网桥端口。 |
+- `priority` in [`/interface/bridge/msti`](../../cli-reference/interface/bridge/msti.md): the MST instance priority, which elects the regional root bridge of the instance.
+- `internal-path-cost` in [`/interface/bridge/port`](../../cli-reference/interface/bridge/port.md): the path cost to the regional root bridge for MSTI0, used on root ports inside the region.
+- `priority` in [`/interface/bridge/port/mst-override`](../../cli-reference/interface/bridge/port/mst-override.md): the port priority for one MST instance, used on ports of the regional root bridge.
+- `internal-path-cost` in `/interface/bridge/port/mst-override`: the port path cost for one MST instance, used on ports of other bridges in the region.
 
-- 以下参数用于选举 CIST 根网桥或 CIST 根端口：
+Parameters that elect the CIST root bridge and the CIST root ports:
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **priority**（*整数：0..65535 十进制格式或 0x0000-0xffff 十六进制格式*；默认值：**32768 / 0x8000**） | `/interface/bridge`，CIST 网桥优先级，用于选举 CIST 根网桥。必须以 4096（0x1000）为步长设置；最低 12 位将被忽略。 |
-| **priority**（*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*；默认值：**0x80**） | `/interface/bridge/port`，CIST 端口优先级，用于在 CIST 根网桥上选举 CIST 根端口。必须以 16（0x10）为步长设置。 |
-| **path-cost**（*整数：1..200000000*；默认值：） | `/interface/bridge/port`，CIST 端口路径开销，用于在 CIST 非根网桥端口上选举 CIST 根端口。 |
+- `priority` in [`/interface/bridge`](../../cli-reference/interface/bridge.md): the CIST bridge priority, which elects the CIST root bridge.
+- `priority` in `/interface/bridge/port`: the CIST port priority, used on the CIST root bridge.
+- `path-cost` in `/interface/bridge/port`: the CIST port path cost, used on other bridges.
 
-:::warning
-MSTP 检查并选举根桥/端口时所依据的参数顺序与 (R)STP 相同，详情请参阅 (R)STP 选举过程一节。
-:::
+MSTP compares these parameters in the same order as (R)STP; see the (R)STP election process.
 
-### MST 实例 {#mst-instances}
+### MST instances
 
-**子菜单：** `/interface/bridge/msti`
+The `/interface/bridge/msti` menu groups VLAN IDs into MST instances, so that each VLAN group inside an MSTP region can have its own regional root bridge. An instance identifier is a number from 1 to 31, and a VLAN ID can belong to only one instance. The `vlan-mapping` setting accepts VLAN ranges and comma-separated values, for example `vlan-mapping=100-115,120`.
 
-本节用于将多个 VLAN ID 分组到单个实例中，以便为 MSTP 区域内的每个 VLAN 组创建不同的根桥。
+The regional root bridge ID of an instance shows the instance priority with the instance identifier added: the regional root of MSTI 2 with priority `0x1000` shows as `0x1002`.
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **bridge**（*text*；默认值：） | MST 实例所分配到的网桥。 |
-| **identifier**（*integer：1..31*；默认值：） | MST 实例标识符。 |
-| **priority**（*integer：0..65535 十进制格式或 0x0000-0xffff 十六进制格式*；默认值：**32768 / 0x8000**） | MST 实例优先级用于确定 MSTP 区域中一组 VLAN 的根网桥。 |
-| **vlan-mapping**（*integer：1..4094*；默认值：） | 要分配给 MST 实例的 VLAN ID 列表。该设置接受 VLAN ID 范围以及逗号分隔值。例如：`vlan-mapping=100-115,120,122,128-130` |
+### MST override
 
-### MST 覆盖 {#mst-override}
+The `/interface/bridge/port/mst-override` menu sets the port priority and path cost per MST instance, which selects the path of each VLAN group inside an MSTP region. You can add an entry only when the bridge runs MSTP. RouterOS adds a dynamic entry for each bridge port and MST instance, and your own entry replaces the dynamic one for that port and instance:
 
-**子菜单：** `/interface/bridge/port/mst-override`
+- `internal-path-cost` - Path cost of the port for the instance. Set it on ports that face towards the regional root bridge. A lower path cost is preferred.
+- `priority` - Port priority for the instance, from `0x00` to `0xF0` in steps of `0x10` (default `0x80`). Set it on ports of the regional root bridge, which face away from it. A lower priority is preferred.
 
-本节用于为 MSTP 区域内的每个 VLAN 映射选择所需路径。
+### Check the MSTP status
 
-| 属性 | 说明 |
-| :-- | :-- |
-| **disabled**（*yes \| no*；默认：**no**） | 条目是否已禁用。 |
-| **internal-path-cost**（*integer: 1..200000000*；默认：） | MST 实例 VLAN 映射的路径开销，用于朝向根网桥的 VLAN，以影响路径选择；路径开销越低越优先。 |
-| **identifier**（*integer: 1..31*；默认：） | MST 实例标识符。 |
-| **priority**（*integer: 0..240*；默认：**128**） | MST 实例 VLAN 的优先级，用于背向根网桥的 VLAN，以影响路径选择；优先级越低越优先。 |
-| **interface**（*name*；默认：） | 要在其上使用已配置的 MST 实例 VLAN 映射以及已定义的路径开销和优先级的端口名称。 |
-
-### 监控 {#check-the-mstp-status}
-
-与 (R)STP 类似，也可以监控 MSTP 状态。通过监控网桥接口本身，可以查看当前 CIST 根网桥以及 MSTI0 的当前区域根网桥。还可以查看 MST 实例标识符和 VLAN 映射的计算出的哈希值。当需要确认某些网桥是否处于同一 MSTP 区域时，此信息很有用。以下为监控 MSTP 网桥的示例：
+Monitor the bridge to see the CIST root bridge and the regional root bridge of MSTI0. The monitor also shows `mst-config-digest`, the computed hash of the MST instance identifiers and VLAN mappings. Compare it between bridges to check that they are in the same MSTP region. The following outputs are from a bridge with three ports to another bridge in the same region. MSTI 1 maps VLAN 10, MSTI 2 maps VLAN 20, the other bridge is the CIST root and the regional root of MSTI 2, and an MST override gives `ether7` an internal path cost of 10000 for MSTI 2:
 
 ```ros
-/interface/bridge/monitor bridge
+[admin@MikroTik] > /interface/bridge/monitor bridge1 once
                     state: enabled
-      current-mac-address: 6C:3B:6B:7B:F0:AA
-                bridge-id: 0x8000.6C:3B:6B:7B:F0:AA 
+      current-mac-address: 9A:1E:38:CE:B9:74
+                bridge-id: 0x8000.9A:1E:38:CE:B9:74
               root-bridge: no
-           root-bridge-id: 0x1000.64:D1:54:24:23:72
-  regional-root-bridge-id: 0x4000.6C:3B:6B:7B:F0:AA
-           root-path-cost: 10
-                root-port: ether4
-               port-count: 5
-    designated-port-count: 3
-         topology-changes: 4
-     last-topology-change: 24s
+           root-bridge-id: 0x8000.3E:48:C1:4E:89:92
+  regional-root-bridge-id: 0x8000.3E:48:C1:4E:89:92
+           root-path-cost: 0
+                root-port: ether6
+               port-count: 3
+    designated-port-count: 0
+         topology-changes: 3
+     last-topology-change: 12s
                   max-age: 20s
                hello-time: 2s
             forward-delay: 15s
-        mst-config-digest: 74edbeefdbf82cf63a70cf60e43a56f3
-             fast-forward: no                              
-         multicast-router: yes                             
-             igmp-querier: none                            
-              mld-querier: none                            
-        declared-vlan-ids: 1                               
-      registered-vlan-ids: 1
+        mst-config-digest: 9357ebb7a8d74dd5fef4f2bab50531aa
+             fast-forward: no
 ```
 
-在 MSTP 中，可以监控 MST 实例。此信息可用于确定某个 MST 实例和 VLAN 组的当前区域根网桥。以下为监控 MST 实例的示例：
+Inside a region, `root-path-cost` shows the external path cost to the CIST root, which is 0 when the CIST root is in the same region. The MST instances and their VLAN mappings, with the dynamic MSTI0 entry:
 
 ```ros
-/interface/bridge/msti/monitor 1
+[admin@MikroTik] > /interface/bridge/msti/print
+Flags: D - DYNAMIC
+Columns: BRIDGE, IDENTIFIER, PRIORITY, VLAN-MAPPING
+#   BRIDGE   IDENTIFIER  PRIORITY  VLAN-MAPPING
+0 D bridge1           0  0x8000    1-9
+                                   11-19
+                                   21-4094
+1   bridge1           1  0x1000    10
+2   bridge1           2  0x8000    20
+```
+
+Monitor an MST instance to see its regional root bridge and the root port of the instance:
+
+```ros
+[admin@MikroTik] > /interface/bridge/msti/monitor [find identifier=2] once
                     state: enabled
                identifier: 2
-      current-mac-address: 6C:3B:6B:7B:F0:AA
-                bridge-id: 0x8000.6C:3B:6B:7B:F0:AA
+      current-mac-address: 9A:1E:38:CE:B9:74
+                bridge-id: 0x8000.9A:1E:38:CE:B9:74
               root-bridge: no
-           root-bridge-id: 0.00:00:00:00:00:00
-  regional-root-bridge-id: 0x1002.6C:3B:6B:7B:F9:08
+  regional-root-bridge-id: 0x1002.3E:48:C1:4E:89:92
            root-path-cost: 0
-                root-port: ether2
-               port-count: 5
-    designated-port-count: 1
-         topology-changes: 4
-     last-topology-change: 24s
+                root-port: ether7
+               port-count: 3
+    designated-port-count: 0
+         topology-changes: 1
+     last-topology-change: 12s
 ```
 
-也可以监控某个 MST Override 条目。在 MSTP 区域中配置根端口和替代/备份端口时，这有助于确定某个 MST Instance 的端口角色。下面是一个监控 MST Override 条目的示例：
+The MST override entries, dynamic and configured:
 
 ```ros
-/interface/bridge/port/mst-override/monitor 1
-                      port: ether3
-                    status: in-bridge
-                identifier: 2
-                   port-id: 0x80.1     
-                      role: alternate-port
-                  learning: no
-                forwarding: no
-   internal-root-path-cost: 15
-         designated-bridge-id: 0x1002.6C:3B:6B:7B:F9:08
-  designated-internal-cost: 0
-        designated-port-id: 0x80.1  
- designated-remaining-hops: 20                      
-                tx-rx-bpdu: 3/7991                  
-       discard-transitions: 0                       
-       forward-transitions: 1                       
-                  tx-rx-tc: 2/2                     
-          topology-changes: 1                       
+[admin@MikroTik] > /interface/bridge/port/mst-override/print
+Flags: D - DYNAMIC
+Columns: INTERFACE, IDENTIFIER, INTERNAL-PATH-COST
+#   INTERFACE  IDENTIFIER  INTERNAL-PATH-COST
+0 D ether8              1
+1 D ether7              1
+2 D ether6              1
+3 D ether8              2
+4 D ether6              2
+5   ether7              2               10000
+```
+
+Monitor an MST override entry to see the port role for one MST instance, which shows whether you configured root ports and alternate or backup ports as intended. For MSTI 2, `ether7` is the root port because of its lower internal path cost, and `ether6` is an alternate port:
+
+```ros
+[admin@MikroTik] > /interface/bridge/port/mst-override/monitor [find interface=ether7 identifier=2] once
+                       port: ether7
+                     status: in-bridge
+                 identifier: 2
+                    port-id: 0x80.2
+                       role: root-port
+                   learning: yes
+                 forwarding: yes
+    internal-root-path-cost: 10000
+       designated-bridge-id: 0x1002.3E:48:C1:4E:89:92
+   designated-internal-cost: 0
+         designated-port-id: 0x80.2
+  designated-remaining-hops: 20
+                 tx-rx-bpdu: 11/9
+        discard-transitions: 0
+        forward-transitions: 1
+                   tx-rx-tc: 2/2
+           topology-changes: 1
+       last-topology-change: 12s
+```
+
+```ros
+[admin@MikroTik] > /interface/bridge/port/mst-override/monitor [find interface=ether6 identifier=2] once
+                       port: ether6
+                     status: in-bridge
+                 identifier: 2
+                    port-id: 0x80.1
+                       role: alternate-port
+                   learning: no
+                 forwarding: no
+    internal-root-path-cost: 20000
+       designated-bridge-id: 0x1002.3E:48:C1:4E:89:92
+   designated-internal-cost: 0
+         designated-port-id: 0x80.1
+  designated-remaining-hops: 20
+                 tx-rx-bpdu: 11/10
+        discard-transitions: 0
+        forward-transitions: 0
+                   tx-rx-tc: 0/4
+           topology-changes: 0
 ```
 
 ### MSTP 示例 {#mstp-example}
 
 ![Nine bridges in three regions: R1_1, R1_2, R1_3 (region 1), R2_1, R2_2, R2_3 (region 2) and R3_1, R3_2, R3_3 (region 3), with labelled ports ether1 to ether4. Green arrows show the path of VLAN 10 and 20, blue arrows the path of VLAN 30 and 40.](/img/27652a7629c4268f.webp)
 
-假设需要设计一个拓扑，并按如下方式配置 MSTP：VLAN 10,20 通过一条路径转发，而 VLAN 30,40 通过另一条路径转发，所有其他 VLAN ID 则通过其中一条路径转发。只需设置 MST Instance 并分配端口路径开销即可轻松实现。下面是一个示例网络拓扑，该拓扑需要按 VLAN 组进行负载均衡，并包含 3 个独立区域：
+This example forwards VLAN 10 and 20 over one path and VLAN 30 and 40 over another path, and sends all other VLAN IDs over one of those paths. It uses MST instances and port path costs in a network of three regions, as the diagram shows.
 
-启用 MSTP 并按 VLAN 组进行负载均衡的网络拓扑
+Each device is named after its region (Rx) and a device number (_x). In a larger network the many links and devices can make MSTP confusing to configure; you can use [The Dude](../../management-tools/dude.md) to design and monitor the topology.
 
-首先，将每个接口添加到网桥。初始阶段，应创建一个未启用 VLAN 过滤的 (R)STP 网桥，以避免失去对 CPU 的访问。本示例中的每台设备均以其所在区域（Rx）和设备编号（\_x）命名。对于较大的网络，由于链路和设备数量较多，配置 MSTP 可能会令人困惑。建议使用 The Dude 监控并设计网络拓扑。
+Start by creating a bridge and adding the ports. Create it as an (R)STP bridge without VLAN filtering, so that you do not lose access to the device during the configuration.
 
-- 在 **R1\_1**、**R1\_3**、**R2\_1**、**R2\_3**、**R3\_1**、**R3\_3** 上使用以下命令：
+On **R1_1**, **R1_3**, **R2_1**, **R2_3**, **R3_1** and **R3_3**:
 
 ```ros
 /interface/bridge
@@ -470,7 +509,7 @@ add bridge=bridge interface=ether3
 add bridge=bridge interface=ether4
 ```
 
-- 在 **R1\_2**、**R2\_2**、**R3\_2** 上使用以下命令。
+On **R1_2**, **R2_2** and **R3_2**:
 
 ```ros
 /interface/bridge
@@ -480,14 +519,15 @@ add bridge=bridge interface=ether1
 add bridge=bridge interface=ether2
 ```
 
-- 确保在这些设备上允许所需的 VLAN ID。此处假设每台设备都将收到带标签的流量，且需要按 VLAN 组进行负载均衡。在 **R1\_1**、**R1\_3**、**R2\_1**、**R2\_3**、**R3\_1**、**R3\_3** 上使用以下命令：
+Add the required VLAN IDs to the bridge VLAN table. In this example, each device receives tagged traffic that it balances per VLAN group. On **R1_1**, **R1_3**, **R2_1**, **R2_3**, **R3_1** and **R3_3**:
 
 ```ros
 /interface/bridge/vlan
-add bridge=bridge tagged=ether1,ether2,ether3,ether4 vlan-ids=10,20,30,40
+add bridge=bridge tagged=ether1,ether2,ether3,ether4 \
+    vlan-ids=10,20,30,40
 ```
 
-- 在 **R1\_2**、**R2\_2**、**R3\_2** 上使用以下命令：
+On **R1_2**, **R2_2** and **R3_2**:
 
 ```ros
 /interface/bridge/vlan
@@ -495,21 +535,21 @@ add bridge=bridge tagged=ether1,ether2 vlan-ids=10,20,30,40
 ```
 
 :::warning
-请确保将所有需要的 VLAN ID 和端口添加到网桥 VLAN 表中，否则设备将无法转发所有必需的 VLAN，和/或您将失去对设备的访问权限。
+Add all required VLAN IDs and ports to the bridge VLAN table. Otherwise the device does not forward all the required VLANs, and you can lose access to it.
 :::
 
-我们需要为每个希望位于同一 MSTP 区域的网桥分配区域名称。您也可以指定区域修订版，但它是可选的，不过这些值需要匹配。在本示例中，如果所有网桥都具有相同的区域名称，那么它们都将位于同一个 MSTP 网桥中。在这种情况下，我们希望将一组 3 个网桥划分到不同的 MSTP 区域，以按 VLAN 组进行负载均衡，并实现多样性和可扩展性：
-
-- 为每个网桥设置合适的 region name（以及 region revision），并在每台设备上执行以下命令（**请更改 region name！**）：
+Set the same region name for all bridges that belong to one MSTP region. The region revision is optional, but it must match as well. If all bridges had the same region name, they would all be in one MSTP region. This example splits the bridges into three regions of three bridges, to balance load per VLAN group and to show how regions scale. On **R1_1**, **R1_2** and **R1_3**:
 
 ```ros
 /interface/bridge
-set bridge region-name=Rx region-revision=1
+set bridge region-name=R1 region-revision=1
 ```
 
-创建 3 个不同的 MSTP 区域后，需要确定哪台设备将作为每个 VLAN 组的区域根桥。为保持一致，将每个区域中的第一台设备（\_1）设置为 VLAN 10、20 的区域根桥，并将每个区域中的第三台设备（\_3）设置为 VLAN 30、40 的区域根桥。这可以通过为每个 VLAN 组创建 MST 实例并为其分配网桥优先级来实现。MST 实例标识符仅在 MSTP 区域内相关；在 MSTP 区域外，这些标识符可以不同，并可映射到不同的 VLAN 组。
+On the devices of region 2 and region 3, use `region-name=R2` and `region-name=R3`.
 
-- 在 **R1\_1**、**R2\_1**、**R3\_1** 上使用以下命令：
+Decide which device is the regional root for each VLAN group. In this example, the first device (_1) of each region is the regional root for VLAN 10 and 20, and the third device (_3) is the regional root for VLAN 30 and 40. Create an MST instance for each VLAN group and give it a priority. The MST instance identifier matters only inside a region; other regions can use other identifiers and map them to other VLAN groups.
+
+On **R1_1**, **R2_1** and **R3_1**:
 
 ```ros
 /interface/bridge/msti
@@ -517,7 +557,7 @@ add bridge=bridge identifier=1 priority=0x1000 vlan-mapping=10,20
 add bridge=bridge identifier=2 priority=0x3000 vlan-mapping=30,40
 ```
 
-- 在 **R1\_3**、**R2\_3**、**R3\_3** 上使用以下命令：
+On **R1_3**, **R2_3** and **R3_3**:
 
 ```ros
 /interface/bridge/msti
@@ -525,7 +565,7 @@ add bridge=bridge identifier=1 priority=0x3000 vlan-mapping=10,20
 add bridge=bridge identifier=2 priority=0x1000 vlan-mapping=30,40
 ```
 
-- 在 **R1\_2**、**R2\_2**、**R3\_2** 上使用以下命令。
+On **R1_2**, **R2_2** and **R3_2**:
 
 ```ros
 /interface/bridge/msti
@@ -533,9 +573,16 @@ add bridge=bridge identifier=1 priority=0x2000 vlan-mapping=10,20
 add bridge=bridge identifier=2 priority=0x2000 vlan-mapping=30,40
 ```
 
-需要为每个 MST 实例覆盖端口的 `path-cost` 和/或端口优先级。为此，可为每个端口和每个 MST 实例添加一条 MST-Override 条目。若要为某个 MST 实例设置不同的流量路径，只需确保该端口的路径开销和/或优先级更大。对于朝向区域根桥的端口，可以增大或减小端口路径开销。增大还是减小所有值并不重要；重要的是最终一个端口的路径开销要大于另一个端口。
+Enable MSTP and VLAN filtering on **all** devices. MST override entries need a bridge that runs MSTP, so enable it before the next step:
 
-- 在 **R1\_1**、**R2\_1**、**R3\_1** 上使用以下命令：
+```ros
+/interface/bridge
+set bridge protocol-mode=mstp vlan-filtering=yes
+```
+
+Add an MST override entry for each port and MST instance whose path should differ. For an MST instance to take another path, make the port path cost or priority on that path higher. It does not matter whether you increase or decrease the values, only that in the end one path costs more than the other.
+
+On **R1_1**, **R2_1** and **R3_1**:
 
 ```ros
 /interface/bridge/port/mst-override
@@ -543,7 +590,7 @@ add identifier=2 interface=ether1 internal-path-cost=5
 add identifier=2 interface=ether2 internal-path-cost=15
 ```
 
-- 在 **R1\_2**、**R2\_2**、**R3\_2** 上使用以下命令：
+On **R1_2**, **R2_2** and **R3_2**:
 
 ```ros
 /interface/bridge/port/mst-override
@@ -551,62 +598,51 @@ add identifier=1 interface=ether1 internal-path-cost=5
 add identifier=2 interface=ether2 internal-path-cost=9
 ```
 
-- 在 **R1\_3**、**R2\_3**、**R3\_3** 上使用以下命令：
+On **R1_3**, **R2_3** and **R3_3**:
 
 ```ros
 /interface/bridge/port/mst-override
+add identifier=1 interface=ether1 internal-path-cost=9
 add identifier=1 interface=ether2 internal-path-cost=5
-add identifier=1 interface=ether3 internal-path-cost=9
 ```
 
-在这种情况下，对于 VLAN 10,20 从第一台设备到达第三台设备，它会在 ether1 和 ether2 之间进行选择，其中一个端口将被阻塞并设置为替代端口，ether1 的路径开销为 `5+9=14`，ether2 的路径开销为 `10`，ether2 将被选举为第三台设备上 MSTI1 的根端口。对于 VLAN 30,40 从第三台设备到达第一台设备的情况，ether1 的路径开销为 `5+9=14`，ether2 的路径开销为 `15`，ether1 将被选举为第三台设备上 MSTI2 的根端口。
+For VLAN 10 and 20 (MSTI 1, regional root on the first device), the third device chooses between `ether1` and `ether2`. The path through `ether1` costs 9 + 5 = 14, the direct path through `ether2` costs 5, so `ether2` becomes the root port of MSTI 1 on the third device and `ether1` an alternate port. For VLAN 30 and 40 (MSTI 2, regional root on the third device), the path through `ether1` of the first device costs 5 + 9 = 14 and the direct path through `ether2` costs 15, so `ether1` becomes the root port of MSTI 2 on the first device.
 
-现在可以为 **MSTI0** 配置根端口，它将涵盖所有未分配到特定 MST 实例的 VLAN，例如示例中的 VLAN 10,20 和 VLAN 30,40。要配置这个特殊的 MST 实例，需要为网桥端口指定 `internal-path-cost`。该值仅与 MSTP 域相关，在 MSTP 域之外没有任何作用。在本例中，选择让所有未知 VLAN 沿与 VLAN 30,40 相同的路径转发，只需增加其中一个端口的路径开销。
+Next, configure the root ports for MSTI0, which carries all VLANs that no MST instance maps, here all VLANs except 10, 20, 30 and 40. MSTI0 uses the bridge port `internal-path-cost`. This value matters only inside an MSTP region and has no effect outside it. In this example, VLANs without an instance take the same path as VLAN 30 and 40: on the third device, make the direct path to the first device more expensive than the path through the second device. With the default path cost of 20,000 for a gigabit port, the path through the second device costs 40,000.
 
-- 在 **R1\_3**、**R2\_3**、**R3\_3** 上使用以下命令：
+On **R1_3**, **R2_3** and **R3_3**:
 
 ```ros
 /interface/bridge/port
-set [find where interface=ether3] internal-path-cost=25
+set [find where interface=ether2] internal-path-cost=50000
 ```
 
-至此，可以认为单域 MSTP 已配置完成；总体而言，MSTP 已完全可用。强烈建议配置 CIST 部分，但出于测试目的，可以保留默认值。在进行任何测试之前，需要在所有网桥上启用 MSTP。
+The MSTP regions are now configured. Check them before you configure the CIST: on the third device, `/interface/bridge/msti/monitor [find identifier=1]` shows `root-port: ether2`, and on the first device, `/interface/bridge/msti/monitor [find identifier=2]` shows `root-port: ether1`. `/interface/bridge/port/mst-override/monitor` shows the role of each port per MST instance.
 
-- 在 **所有** 设备上使用以下命令：
+Then configure the CIST, which elects the CIST root bridge and the CIST root ports. In this example, the first device of the first region is the CIST root bridge, and the other bridges get higher priorities in case of a failure:
 
-```ros
-/interface/bridge
-set bridge protocol-mode=mstp vlan-filtering=yes
-```
+| Device | Bridge priority |
+| :-- | :-- |
+| R1_1 | `0x1000` |
+| R1_2 | `0x2000` |
+| R1_3 | `0x3000` |
+| R2_1 | `0x4000` |
+| R2_2 | `0x5000` |
+| R2_3 | `0x6000` |
+| R3_1 | `0x7000` |
+| R3_2 | `0x8000` |
+| R3_3 | `0x9000` |
 
-配置 MSTP 区域后，可以通过转发流量来检查其配置是否正确，例如，从第一台设备向第三台设备发送带标签的流量，并更改该带标签流量的 VLAN ID，以观察基于 VLAN ID 的不同路径。确认其按预期工作后，即可继续配置 CIST 相关参数，以选举 CIST 根网桥和 CIST 根端口。为保持一致性，我们将选择第一个区域中的第一台设备作为 CIST 根网桥；为确保故障情况下的一致性，可以为所有其他网桥设置更高的优先级。
-
-- 在 **R1\_1** 上使用以下命令：
+On **R1_1**, and on the other devices with the priority from the table:
 
 ```ros
 /interface/bridge
 set bridge priority=0x1000
 ```
 
-- 在 **R1\_2** 上执行以下命令：
+Elect a root port on each bridge. In this example, the root port is the port closest to **R1_1** with the fewest hops. From here, root ports are elected in the same way as in (R)STP.
 
-```ros
-/interface/bridge
-set bridge priority=0x2000
-```
-
-- ...
-
-- 在 **R3\_3** 上使用以下命令：
-
-```ros
-/interface/bridge
-set bridge priority=0x9000
-```
-
-还需在每个网桥上选举一个根端口；为简化起见，将距离 **R1\_1** 最近且跳数最少的端口选为根端口。此时，根端口的选举过程与 (R)STP 中的过程相同。
-
-- 在 **R3\_3** 上使用以下命令：
+On **R3_3**:
 
 ```ros
 /interface/bridge/port
@@ -615,7 +651,7 @@ set [find where interface=ether3] path-cost=40
 set [find where interface=ether4] path-cost=20
 ```
 
-- 在 **R1\_3** 和 **R2\_3** 上使用以下命令：
+On **R1_3** and **R2_3**:
 
 ```ros
 /interface/bridge/port
@@ -623,9 +659,13 @@ set [find where interface=ether2] path-cost=20
 set [find where interface=ether3] path-cost=30
 ```
 
-- 在 **R1\_2** 上执行以下命令：
+On **R1_2**:
 
 ```ros
 /interface/bridge/port
 set [find where interface=ether1] path-cost=30
 ```
+
+`/interface/bridge/monitor bridge` on every device now shows `root-bridge-id` with priority `0x1000` and the MAC address of R1_1.
+
+All bridge, port, MST instance and MST override properties are described in the [`/interface/bridge`](../../cli-reference/interface/bridge.md) CLI reference.

@@ -2,17 +2,13 @@
 title: "TG-LR82 / TG-LR92 用户手册"
 slug: /tg-lr-setup-guide
 source: https://manual.mikrotik.com/hardware/tg-lr-setup-guide
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-21T12:29:03.467Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:38.427Z'
 sidebar_label: "TG-LR82 / TG-LR92 用户手册"
 ---
 
 <span id="tg-lr"></span>
 
-## 快速入门指南 {#quickstart-guide}
+## 快速入门指南
 
 - 在 LoRaWAN 网络服务器上注册设备。如果设备型号不受支持，请使用 [`tg-lrx2-2.0-ul-dec.js`](pathname:///assets/tg-lrx2-2.0-ul-dec.js) 载荷解码器脚本。
 
@@ -25,7 +21,7 @@ sidebar_label: "TG-LR82 / TG-LR92 用户手册"
 磁开关命令仍可用于激活以及本地操作
 （例如配置文件或区域选择）；请参阅 [磁开关](./hardware/tg-lr-setup-guide/#magnet-switch)。
 
-## 功能 {#functionality}
+## 功能
 
 :::note
 
@@ -273,7 +269,7 @@ frame set-cfg 32,300,0,0,current-state
 
 ##### 平均值 {#averaging}
 
-设备还会跟踪以下项中采样值的平均值：[temperature_ema](./hardware/tg-lr-setup-guide/#temperature-ema)、[humidity_ema](./hardware/tg-lr-setup-guide/#humidity-ema)、[battery_mv_ema](./hardware/tg-lr-setup-guide/#battery-mv-ema)、[angle_ema](./hardware/tg-lr-setup-guide/#angle-ema)。命令 [data ema-cfg](./hardware/tg-lr-setup-guide/#data-ema-cfg) 配置指数移动平均（<span id="ema"></span>EMA）周期，并且在启用 *send-ema-** 时，还可选择在 [current-state](./hardware/tg-lr-setup-guide/#current-state)、[dev-health](./hardware/tg-lr-setup-guide/#dev-health)、[device-orientation](./hardware/tg-lr-setup-guide/#device-orientation) 中发送 [EMA](./hardware/tg-lr-setup-guide/#ema) 值。
+设备还会跟踪以下项中采样值的平均值：[temperature_ema](./hardware/tg-lr-setup-guide/#temperature-ema)、[humidity_ema](./hardware/tg-lr-setup-guide/#humidity-ema)、[battery_mv_ema](./hardware/tg-lr-setup-guide/#battery-mv-ema)、[angle_ema](./hardware/tg-lr-setup-guide/#angle-ema)。命令 [data ema-cfg](./hardware/tg-lr-setup-guide/#data-ema-cfg) 配置指数移动平均（<span id="ema"></span>EMA）周期，并且在启用 *send-ema-** 时，还可选择在 [current-state](./hardware/tg-lr-setup-guide/#ema)、[dev-health](./hardware/tg-lr-setup-guide/#current-state)、[device-orientation](./hardware/tg-lr-setup-guide/#dev-health) 中发送 [EMA](./hardware/tg-lr-setup-guide/#device-orientation) 值。
 
 [data ema-cfg](./hardware/tg-lr-setup-guide/#data-ema-cfg) 中的计数参数 *temp-cnt*、*humid-cnt*、*bat-cnt*、*orient-cnt* 决定用于移动平均计算的系数 *a*。移动 EMA 根据前一个值 *ema* 和新值 *sample* 按如下方式计算：
 
@@ -438,7 +434,7 @@ data activity-cfg 1,2,8,16
    data activity-cal 1,1,1
    ```
 
-3. 观察 LED 周期性闪烁 2 次/1.5 秒，持续约 15 秒。
+3. 观察 LED 每 1.5 秒闪烁 2 次，持续约 15 秒。
 
 4. 测试运动检测。在 LOW 活动期间，设备将闪烁 LED 3 次/1 秒。
 
@@ -584,7 +580,7 @@ data set-rule 2,impact_etm < 60
 很容易忽略这一点。
 :::
 
-如果磁开关在不到 15 秒前改变了状态，并且 [温度](./hardware/tg-lr-setup-guide/#temperature) 或 [湿度](./hardware/tg-lr-setup-guide/#humidity) 超出范围（-5..55 和 10..90%），以下配置将发送 [current-state](./hardware/tg-lr-setup-guide/#current-state) 数据帧：
+如果磁开关在不到 15 秒前改变了状态，并且 [温度](./hardware/tg-lr-setup-guide/#current-state) 或 [湿度](./hardware/tg-lr-setup-guide/#temperature) 超出范围（-5..55 和 10..90%），以下配置将发送 [current-state](./hardware/tg-lr-setup-guide/#humidity) 数据帧：
 
 ```none
 data del-rule
@@ -649,7 +645,7 @@ data set-rule 0,impact_cnt % 10,,,temperature_ema,humidity_ema,activity_state,ti
 | discard | 存储已满时选择最早或最新的进行丢弃。 |
 | send-all | 发送 [device-events](./hardware/tg-lr-setup-guide/#device-events) 帧后，只要仍有事件，就再调度一个帧。 |
 
-当通过 [frame set-cfg](./hardware/tg-lr-setup-guide/#frame-set-cfg) 周期性调度 [device-events](./hardware/tg-lr-setup-guide/#device-events) 帧时、通过 [frame send](./hardware/tg-lr-setup-guide/#frame-send) 立即发送时、通过规则的 send-frame 操作发送时，或由 send-th 阈值自动触发时，事件就会发送。使用 [data erase-events](./hardware/tg-lr-setup-guide/#data-erase-events) 可擦除全部事件或指定数量的最早事件。
+当通过 [frame set-cfg](./hardware/tg-lr-setup-guide/#device-events) 周期性调度 [device-events](./hardware/tg-lr-setup-guide/#frame-set-cfg) 帧时、通过 [frame send](./hardware/tg-lr-setup-guide/#frame-send) 立即发送时、通过规则的 send-frame 操作发送时，或由 send-th 阈值自动触发时，事件就会发送。使用 [data erase-events](./hardware/tg-lr-setup-guide/#data-erase-events) 可擦除全部事件或指定数量的最早事件。
 
 [device-events](./hardware/tg-lr-setup-guide/#device-events) 帧中的每条事件记录包含：
 
@@ -703,7 +699,7 @@ data set-rule 1,humidity > 90,,,humidity,meta_rule_id,,,current-state
 
 ### 磁开关 {#magnet-switch}
 
-设备配有磁开关，可用于命令输入或作为磁场传感器。如果未使用，可使用 [mag svc](./hardware/tg-lr-setup-guide/#mag-svc) 命令完全禁用命令输入，或启用 [PIN](./hardware/tg-lr-setup-guide/#pin) 保护。
+设备配有磁开关，可用于命令输入或作为磁场传感器。如果未使用，可使用 [mag svc](./hardware/tg-lr-setup-guide/#pin) 命令完全禁用命令输入，或启用 [PIN](./hardware/tg-lr-setup-guide/#mag-svc) 保护。
 
 :::note
 
@@ -1862,7 +1858,7 @@ app profile 5,1
 
 每 60 秒采样并存储一次温度和湿度。每 120 秒采样并存储一次电池电压。第一条规则使用 [timer_1](./hardware/tg-lr-setup-guide/#timer-1) 并将其重置；第二条规则使用 [timer_2](./hardware/tg-lr-setup-guide/#timer-2) 并将其重置。*data timer 0,0* 会清除两个定时器，因此首个温度/湿度事件在 60 秒后生成，首个电池事件在 120 秒后生成。
 
-[data event-cfg](./hardware/tg-lr-setup-guide/#data-event-cfg) 最多存储 100 个事件。发送阈值设为 101，高于最大可存储事件数，因此自动事件刷新实际上已禁用。当 [frame set-cfg](./hardware/tg-lr-setup-guide/#frame-set-cfg) 每六分钟调度 [device-events](./hardware/tg-lr-setup-guide/#device-events) 帧时，或在网络加入时，会发送事件。发送完一帧后，*send-all* 会排空剩余事件。[device-events](./hardware/tg-lr-setup-guide/#device-events) 帧已确认，因此在正常离开/重新加入恢复后，待处理事件会被发送。默认时间同步完成后，事件时间戳会变为绝对时间。
+[data event-cfg](./hardware/tg-lr-setup-guide/#data-event-cfg) 最多存储 100 个事件。发送阈值设为 101，高于最大可存储事件数，因此自动事件刷新实际上已禁用。当 [frame set-cfg](./hardware/tg-lr-setup-guide/#device-events) 每六分钟调度 [device-events](./hardware/tg-lr-setup-guide/#frame-set-cfg) 帧时，或在网络加入时，会发送事件。发送完一帧后，*send-all* 会排空剩余事件。[device-events](./hardware/tg-lr-setup-guide/#device-events) 帧已确认，因此在正常离开/重新加入恢复后，待处理事件会被发送。默认时间同步完成后，事件时间戳会变为绝对时间。
 
 :::note
 

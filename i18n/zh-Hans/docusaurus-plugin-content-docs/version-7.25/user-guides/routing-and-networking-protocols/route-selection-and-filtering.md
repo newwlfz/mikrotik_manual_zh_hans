@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/route-selection-and-filtering
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "路由选择与过滤"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-23T16:32:16.838Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_source: "memory"
 ---
 
 ## 路由过滤 {#route-filtering}
@@ -109,7 +109,7 @@ if ( ospf-dn ) { reject }
 | `origin` | `string` | 匹配路由的来源实例，例如，它可以匹配从特定 OSPF 实例导入的路由：`if (origin <instance_name>) {}` |
 | `ospf-type` | `ext1 \| ext2 \| inter \| intra \| nssa1 \| nssa2` | OSPF 路由的类型：<br/><ul><li>ext1 - 外部路由（Type 5 LSA），使用 type1 度量值</li><li>ext2 - 外部路由（Type 5 LSA），使用 type2 度量值</li><li>inter - 区域间路由（Type 3 LSA）</li><li>intra - 区域内路由（Type 1/2 LSA）</li><li>nssa1 - Type 7 LSA，使用 type1 度量值</li><li>nssa2 - Type 7 LSA，使用 type2 度量值</li></ul> |
 | `protocol` | `bgp \| connected \| dhcp \| fantasy \| modem \| ospf \| rip \| static \| slaac \| vpn` | 导入该路由的协议类型。 |
-| `rpki` | `invalid \| unknown \| valid \| unverified` | 该前缀的 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) 验证状态 |
+| `rpki` | `invalid \| unknown \| valid \| unverified` | 该前缀的 [RPKI](./unicast/rpki.md) 验证状态 |
 | `rtab` | `routing_table_name` | 导入该路由的路由表的名称 |
 | `vrf` | `vrf_name` | 导入该路由的 VRF 的名称 |
 
@@ -135,7 +135,7 @@ if ( ospf-dn ) { reject }
 | ***标志属性*** |  |  |
 | `ospf-ext-dn` |  | 外部 OSPF 路由的 DN 位 |
 | `blackhole` |  | 黑洞路由 |
-| `suppress-hw-offload` |  | 是否[抑制 L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading#suppressing-hw-offload) |
+| `suppress-hw-offload` |  | 是否[抑制 L3 硬件卸载](../../bridging-and-switching/l3-hardware-offloading.md#suppressing-hw-offload) |
 | `use-te-nexthop` |  |  |
 | ***其他属性*** |  |  |
 | `gw` | `ipv4/6 address` | IPv4/IPv6 地址或接口名称。在 BGP 输出的情况下，网关可在以下情形中被调整：<br/><ul><li>是 BGP 反射器</li><li>nexthop-choice 设置为 propagate</li><li>不是 eBGP 且未设置 nexthop-choice=force-self。</li></ul> |
@@ -164,7 +164,7 @@ if ( ospf-dn ) { reject }
 | `filter` |  | 删除操作的逆操作（删除除指定值以外的所有内容）。可过滤以下属性的值：`bgp-communities, bgp-ext-communities, bgp-large-communities`。 |
 | `delete` |  | 删除指定属性的值。可删除以下属性的值：`bgp-communities, bgp-ext-communities, bgp-large-communities`。 |
 | `set` | `prop_writeable value` | 该命令用于为可写属性设置新值。值可来自类型匹配的其他可读属性。对于数值属性，可以在值前添加 +/-，从而按给定数量递增或递减当前属性值。例如，`set bgp-local-pref +1` 会将当前 LOCAL\_PREF 递增 1，或使用 `set distance +ospf-ext-metric` 从另一个可读的数值属性中提取值。 |
-| `rpki-verify` | `rpki_group_name` | 在当前链中启用来自指定 RPKI 组的 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) 验证。 |
+| `rpki-verify` | `rpki_group_name` | 在当前链中启用来自指定 RPKI 组的 [RPKI](./unicast/rpki.md) 验证。 |
 
 #### Operators
 
@@ -172,9 +172,9 @@ if ( ospf-dn ) { reject }
 
 | 运算符 | 说明 | 示例 |
 | :-- | :-- | :-- |
-| `&&` | Logical AND operator | `if (dst in 192.168.0.0/16 && dst-len in 16-32) {reject;}` |
-| `\|\|` | Logical OR operator | `if (dst in 192.168.0.0/16 \|\| dst-len in 16-32) {reject;}` |
-| `not` | Logical NOT operator | `if (not bgp-network) {reject; }` |
+| `&&` | 逻辑与运算符 | `if (dst in 192.168.0.0/16 && dst-len in 16-32) {reject;}` |
+| `\|\|` | 逻辑或运算符 | `if (dst in 192.168.0.0/16 \|\| dst-len in 16-32) {reject;}` |
+| `not` | 逻辑非运算符 | `if (not bgp-network) {reject; }` |
 
 ##### 数值属性运算符 {#num-prop-operators}
 

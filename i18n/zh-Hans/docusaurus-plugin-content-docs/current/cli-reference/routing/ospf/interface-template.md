@@ -4,6 +4,10 @@ sidebar_position: 3
 title: "interface-template"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/interface-template
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -11,7 +15,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 ## routing/ospf/interface-template 
 **类型：** Directory
 
-The interface template defines common network and interface matches and what parameters to assign to a matched interface.
+接口模板定义通用的网络与接口匹配项，并规定为匹配的接口分配哪些参数。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
@@ -19,39 +23,37 @@ The interface template defines common network and interface matches and what par
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="area" typ="enum" mandatory="1">The OSPF area to which the matching interface will be associated.</ArgTableRow>
+<ArgTableRow arg="area" typ="enum" mandatory="1">匹配接口将关联到的 OSPF 区域。</ArgTableRow>
 <ArgTableRow arg="interfaces" typ="object { interface: iface_enum
- }" unset="1">Matcher. Interfaces to match. Accepts specific interface names or the name of the interface list.</ArgTableRow>
+ }" unset="1">匹配项。要匹配的接口。接受具体接口名称或接口列表名称。</ArgTableRow>
 <ArgTableRow arg="instance-id" typ="num">Default: 0.</ArgTableRow>
 <ArgTableRow arg="networks" typ="object { network: address (flags=46/)
- }" unset="1">Matcher. The network prefix associated with the area. OSPF will be enabled on all interfaces that have at least one address falling within this range. Note that the network prefix of the address is used for this check (i.e. not the local address). For point-to-point interfaces, this means the address of the remote endpoint.</ArgTableRow>
-<ArgTableRow arg="prefix-list" typ="enum" unset="1">Name of the address list containing networks that should be advertised to the v3 interface.</ArgTableRow>
+ }" unset="1">匹配项。与该区域关联的网络前缀。OSPF 将在所有至少有一个地址落在该范围内的接口上启用。请注意，此检查使用地址的网络前缀（即不是本地地址）。对于点对点接口，这意味着远程端点的地址。</ArgTableRow>
+<ArgTableRow arg="prefix-list" typ="enum" unset="1">包含应通告到 v3 接口的网络的地址列表名称。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (broadcast | nbma | ptp | ptp-unnumbered | ptmp | ptmp-broadcast)">
-The OSPF network type on this interface. If no interface configuration exists, the default network type is `ptp` on PtP interfaces and `broadcast` on all other interfaces.
-- `broadcast` - Network type suitable for Ethernet and other multicast capable link layers. Elects designated router.
-- `nbma` - Non-Broadcast Multiple Access. Protocol packets are sent to each neighbor's unicast address. Requires manual configuration of neighbors with [`/routing/ospf/static-neighbor`](/docs/cli-reference/routing/ospf/static-neighbor) entries on both ends. Elects designated router.
-- `ptp` - Suitable for networks that consist only of two nodes. Does not elect a designated router.
-- `ptmp` - Point-to-Multipoint. Protocol packets are sent to each neighbor's unicast address, so neighbors must be configured with [`/routing/ospf/static-neighbor`](/docs/cli-reference/routing/ospf/static-neighbor) entries on both ends. Does not elect a designated router. Suitable for wireless networks where `broadcast` mode does not work well enough.
-- `ptmp-broadcast` - Point-to-Multipoint that finds neighbors with multicast Hello packets. Does not elect a designated router. The interface state shows `ptp`.
-- `ptp-unnumbered` - Works the same as `ptp`, except that the remote neighbor does not have an associated IP address to a specific PTP interface. For example, in case IP unnumbered is used on Cisco devices.
+此接口上的 OSPF 网络类型。如果不存在接口配置，则默认网络类型在 PtP 接口上为 `ptp`，在所有其他接口上为 `broadcast`。
+- `broadcast` - 适用于以太网和其他支持多播的链路层的网络类型。选举指定路由器。
+- `nbma` - 非广播多路访问。协议数据包发送到每个邻居的单播地址。需要在两端手动配置带有 [`/routing/ospf/static-neighbor`](/docs/cli-reference/routing/ospf/static-neighbor) 条目的邻居。选举指定路由器。
+- `ptp` - 适用于仅由两个节点组成的网络。不选举指定路由器。
+- `ptmp` - 点对多点。协议数据包发送到每个邻居的单播地址，因此必须在两端为邻居配置 [`/routing/ospf/static-neighbor`](/docs/cli-reference/routing/ospf/static-neighbor) 条目。不选举指定路由器。适用于 `broadcast` 模式效果不够理想的无线网络。
+- `ptmp-broadcast` - 通过多播 Hello 数据包发现邻居的点对多点。不选举指定路由器。接口状态显示为 `ptp`。
+- `ptp-unnumbered` - 与 `ptp` 工作方式相同，区别在于远端邻居没有与特定 PTP 接口关联的 IP 地址。例如，在 Cisco 设备上使用 IP unnumbered 的情况。
 </ArgTableRow>
-<ArgTableRow arg="retransmit-interval" typ="time">Time interval after which the lost link state advertisement will be resent. When a router sends a link state advertisement (LSA) to its neighbor, the LSA is kept until the acknowledgment is received. If the acknowledgment was not received in time (see `transmit-delay`), the router will try to retransmit the LSA. Default: 5s.</ArgTableRow>
-<ArgTableRow arg="transmit-delay" typ="time">Link-state transmit delay is the estimated time it takes to transmit a link-state update packet on the interface. Default: 1s.</ArgTableRow>
-<ArgTableRow arg="hello-interval" typ="time">The interval between **HELLO** packets that the router sends out on this interface. The smaller this interval is, the faster topological changes will be detected, at the cost of more OSPF protocol traffic. This value must be the same for all the routers on a specific network, otherwise, adjacency between them will not form. Default: 10s.</ArgTableRow>
-<ArgTableRow arg="dead-interval" typ="time">Specifies the interval after which a neighbor is declared dead. This interval is advertised in hello packets. This value must be the same for all routers on a specific network, otherwise, adjacency between them will not form. Default: 40s.</ArgTableRow>
-<ArgTableRow arg="priority" typ="num">Router's priority. Used to determine the designated router (DR) and backup designated router (BDR) on broadcast and NBMA networks. The router with the highest priority value takes precedence. The election is not preemptive: a router with a higher priority that comes up later does not take over from the current DR. Priority value 0 means the router is not eligible to become a designated or backup designated router at all, and the interface state shows `dr-other`. See [neighbour relationship](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship). Default: 128.</ArgTableRow>
-<ArgTableRow arg="cost" typ="num">Interface cost expressed as link state metric. The cost applies to traffic leaving this interface only: changing it on one end changes the metric only for routes in that direction. The cost is fixed and is not derived from the link speed. Default: 1.</ArgTableRow>
-<ArgTableRow arg="passive" typ="switch">If enabled, the router sends no Hello packets on the matching interfaces and forms no adjacency there, but still advertises the interface prefix. The interface state shows `passive`.</ArgTableRow>
+<ArgTableRow arg="retransmit-interval" typ="time">丢失的链路状态通告将在此时间间隔后重新发送。当路由器向邻居发送链路状态通告（LSA）时，该 LSA 会一直保留，直到收到确认。如果未及时收到确认（参见 `transmit-delay`），路由器将尝试重传该 LSA。默认值：5s。</ArgTableRow>
+<ArgTableRow arg="transmit-delay" typ="time">链路状态传输延迟是指在该接口上传输链路状态更新数据包所需的估计时间。默认值：1s。</ArgTableRow>
+<ArgTableRow arg="hello-interval" typ="time">路由器在该接口上发送 **HELLO** 数据包的时间间隔。该间隔越小，拓扑变化被检测到的速度越快，但代价是 OSPF 协议流量增加。对于特定网络上的所有路由器，该值必须相同，否则它们之间无法建立邻接关系。默认值：10s。</ArgTableRow>
+<ArgTableRow arg="dead-interval" typ="time">指定邻居被判定为失效之前的时间间隔。该间隔会在 hello 数据包中通告。对于特定网络上的所有路由器，该值必须相同，否则它们之间无法建立邻接关系。默认值：40s。</ArgTableRow>
+<ArgTableRow arg="priority" typ="num">路由器优先级。用于确定广播和 NBMA 网络上的指定路由器（DR）和备份指定路由器（BDR）。优先级值最高的路由器优先。选举是非抢占式的：后来启动的优先级更高的路由器不会接管当前 DR。优先级值 0 表示该路由器完全无资格成为指定路由器或备份指定路由器，且接口状态显示 `dr-other`。详情请参阅[邻居关系](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship)。默认值：128。</ArgTableRow>
+<ArgTableRow arg="cost" typ="num">接口开销以链路状态度量值表示。该开销仅适用于离开此接口的流量：只更改一端的开销，仅会改变该方向路由的度量值。开销是固定的，不由链路速度推导得出。默认值：1。</ArgTableRow>
+<ArgTableRow arg="passive" typ="switch">如果启用，路由器在匹配的接口上不发送 Hello 数据包，也不在那里建立邻接关系，但仍通告该接口前缀。接口状态显示 `passive`。</ArgTableRow>
 <ArgTableRow arg="auth" typ="enum (simple | md5 | sha1 | sha256 | sha384 | sha512)" unset="1">
-Specifies authentication method for OSPF protocol messages.
-
-- `simple` - plain text authentication.
-- `md5` - keyed Message Digest 5 authentication.
-- `sha*` - HMAC-SHA authentication RFC5709.
-
-If the parameter is unset, then authentication is not used. Both neighbors must use the same authentication type, key and `auth-id`. If only one side uses authentication, the log shows `message has no authentication`.
+指定 OSPF 协议消息的认证方法。
+- `simple` - 明文认证。
+- `md5` - 带密钥的 Message Digest 5 认证。
+- `sha*` - HMAC-SHA 认证 RFC5709。
+如果未设置该参数，则不使用认证。双方邻居必须使用相同的认证类型、密钥和 `auth-id`。如果只有一侧使用认证，日志会显示 `message has no authentication`。
 </ArgTableRow>
-<ArgTableRow arg="auth-key" typ="string" unset="1">The authentication key to be used, should match on all the neighbors of the network segment. The print output does not show the key.</ArgTableRow>
-<ArgTableRow arg="auth-id" typ="num" unset="1">The key id is used to calculate a message digest (used when MD5 or SHA authentication is enabled). The value must match on all OSPF routers of the network segment. If the `auth-id` differs, no adjacency forms and the log shows `authentication failed from <ip> wrong SA ID`.</ArgTableRow>
-<ArgTableRow arg="use-bfd" typ="bool" unset="1">Whether to use BFD for the neighbors on this interface. BFD needs a [`/routing/bfd/configuration`](/docs/cli-reference/routing/bfd/configuration) entry that allows the interface. Without one, the BFD session stays inactive with the comment `BFD forbidden for interface`. If unset, BFD is not used.</ArgTableRow>
+<ArgTableRow arg="auth-key" typ="string" unset="1">用于身份验证的密钥应在该网段的所有邻居上保持一致。print 输出中不显示该密钥。</ArgTableRow>
+<ArgTableRow arg="auth-id" typ="num" unset="1">密钥 ID 用于计算消息摘要（在启用 MD5 或 SHA 身份验证时使用）。该值必须在网段内所有 OSPF 路由器上保持一致。如果 `auth-id` 不同，则不会形成邻接关系，日志中会显示 `authentication failed from <ip> wrong SA ID`。</ArgTableRow>
+<ArgTableRow arg="use-bfd" typ="bool" unset="1">是否对此接口上的邻居使用 BFD。BFD 需要一条允许该接口的 [`/routing/bfd/configuration`](/docs/cli-reference/routing/bfd/configuration) 条目。若没有，BFD 会话保持非活动状态，并带有注释 `BFD forbidden for interface`。如果未设置，则不使用 BFD。</ArgTableRow>
 </ArgTable>

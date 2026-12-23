@@ -2,6 +2,10 @@
 title: "address"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ipv6/address
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -15,7 +19,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="G" typ="global">global</ArgTableRow>
 <ArgTableRow arg="L" typ="link-local">link-local</ArgTableRow>
-<ArgTableRow arg="S" typ="slave">Whether address belongs to an interface which is a slave port to some other master interface.</ArgTableRow>
+<ArgTableRow arg="S" typ="slave">该地址是否属于某个接口，且该接口为另一主接口的从端口。</ArgTableRow>
 <ArgTableRow arg="d" typ="deprecated">deprecated</ArgTableRow>
 </ArgTable>
 
@@ -23,27 +27,26 @@ captured_at: '2026-12-12T06:33:11.813Z'
 <ArgTableRow arg="address" typ="composite { address: ip6Addr
 , netmask: [ num [ .. 128]]
  }">
-IPv6 address.  Address can also be constructed from the pool if `from-pool` parameter is specified.
-For example if address is set to `::1/64` then address will be constructed as follows `<prefix_from_pool>::1/64`
+IPv6 地址。如果指定了 `from-pool` 参数，地址也可以从地址池中构建。
+例如，如果将地址设置为 `::1/64`，则地址将按如下方式构建：`<prefix_from_pool>::1/64`
 </ArgTableRow>
-<ArgTableRow arg="from-pool" typ="enum">Name of the pool from which prefix will be taken to construct IPv6 address taking last part of the address from address property.</ArgTableRow>
+<ArgTableRow arg="from-pool" typ="enum">用于构造 IPv6 地址的地址池名称，前缀取自该地址池，地址的最后一部分取自 address 属性。</ArgTableRow>
 <ArgTableRow arg="from-pool-policy" typ="enum (recommended | strict | without-acquire)">
-Specify how to acquire prefix from pool, if `from-pool` parameter is set.
-
-- `recommended` option will use `address` as a postfix and **subnet-id**, if subnet-id is provided.
-- `strict` will use **address** as a strict postfix.
-- `without-acquire` will not allocate a prefix from a pool and will allow other services to use the exact same prefix. The `without-acquire` option should be mainly used to create SLAAC address on a router which at the same time will be a DHCPv6 server providing addresses to client from the same subnet.
+指定在设置了 `from-pool` 参数时如何从池中获取前缀。
+- `recommended` 选项将使用 `address` 作为后缀；如果提供了 subnet-id，则使用 **subnet-id**。
+- `strict` 将 **address** 用作严格后缀。
+- `without-acquire` 不会从池中分配前缀，并允许其他服务使用完全相同的前缀。`without-acquire` 选项主要用于在路由器上创建 SLAAC 地址，同时该路由器又是为同一子网中的客户端提供地址的 DHCPv6 server。
 </ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">Specifies the interface on which the IPv6 address is configured. You can select it from the pool of interfaces available on the router.</ArgTableRow>
-<ArgTableRow arg="eui-64" typ="bool">Whether to calculate EUI-64 address and use it as last 64 bits of the IPv6 address.</ArgTableRow>
-<ArgTableRow arg="advertise" typ="bool">Whether to enable stateless address configuration. The prefix of that address is automatically advertised three times to hosts using ICMPv6 protocol. The option is set by default for addresses with prefix length 64. If address is removed or changed, then old prefix will be deprecated by automatically advertising the old prefix with lifetime set to `0s` three times to hosts using ICMPv6 protocol.</ArgTableRow>
-<ArgTableRow arg="no-dad" typ="bool">If enabled (yes) - disables Duplicate Address Detection (DAD) for IPv6 addresses on an interface. This can be useful in scenarios where you want to assign static IPv6 addresses to devices and avoid the delay caused by DAD.</ArgTableRow>
-<ArgTableRow arg="auto-link-local" typ="bool">If you want to manually add a link‑local address to an interface, this setting lets you override the automatically generated IPv6 link‑local address.</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">指定配置 IPv6 地址的接口。可以从路由器上可用的接口池中选择。</ArgTableRow>
+<ArgTableRow arg="eui-64" typ="bool">是否计算 EUI-64 地址并将其用作 IPv6 地址的后 64 位。</ArgTableRow>
+<ArgTableRow arg="advertise" typ="bool">是否启用无状态地址配置。该地址的前缀会通过 ICMPv6 协议自动向主机通告三次。对于前缀长度为 64 的地址，该选项默认启用。如果地址被删除或更改，则会通过 ICMPv6 协议自动向主机通告旧前缀三次，并将生存时间设置为 `0s`，从而使旧前缀被弃用。</ArgTableRow>
+<ArgTableRow arg="no-dad" typ="bool">如果启用（yes），则禁用接口上 IPv6 地址的重复地址检测（DAD）。在需要为设备分配静态 IPv6 地址并避免 DAD 引起延迟的场景中，该选项很有用。</ArgTableRow>
+<ArgTableRow arg="auto-link-local" typ="bool">如果要在接口上手动添加链路本地地址，可通过该设置覆盖自动生成的 IPv6 链路本地地址。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="actual-interface" typ="iface_enum">Actual interface on which address is set up. For example, if address was configured on ethernet interface and ethernet interface was added to bridge, then actual interface is bridge not ethernet.</ArgTableRow>
-<ArgTableRow arg="vrf" typ="enum">Indicates which VRF this IP address is associated with.</ArgTableRow>
+<ArgTableRow arg="actual-interface" typ="iface_enum">设置该地址的实际接口。例如，如果地址配置在以太网接口上，且该以太网接口已加入网桥，则实际接口为网桥，而不是以太网接口。</ArgTableRow>
+<ArgTableRow arg="vrf" typ="enum">指示该 IP 地址与哪个 VRF 关联。</ArgTableRow>
 <ArgTableRow arg="valid" typ="alt { valid: enum (forever) { forever:-1 }
 , valid: time
  }"></ArgTableRow>

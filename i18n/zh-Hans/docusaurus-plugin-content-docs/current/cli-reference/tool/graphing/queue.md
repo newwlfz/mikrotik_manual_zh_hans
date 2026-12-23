@@ -4,6 +4,10 @@ sidebar_position: 2
 title: "queue"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/graphing/queue
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -11,24 +15,24 @@ captured_at: '2026-12-21T10:04:37.938Z'
 ## tool/graphing/queue 
 **类型：** Directory
 
-Rules that choose which simple queues are graphed and which clients can see their traffic graphs on the router's `/graphs/` web page (`/graphs/queue/<queue>/`, with the name URL-encoded). Nothing is graphed until you add a rule. A client sees a queue's graph when a rule for the queue allows its address, or, with `allow-target=yes`, when its address is in the queue's `target`. A queue rule does not open the interface or resource graphs. The graphs show `In` for traffic to the target (download) and `Out` for traffic from it (upload), also as a share of the queue's `max-limit`. See [Graphing](/docs/diagnostics-monitoring-and-troubleshooting).
+选择哪些简单队列绘制图表，以及哪些客户端可在路由器的 `/graphs/` 网页上查看其流量图的规则（`/graphs/queue/<queue>/`，名称为 URL 编码形式）。未添加规则前，不绘制任何图表。当队列规则允许客户端地址，或在 `allow-target=yes` 时其地址位于队列的 `target` 中，客户端即可查看该队列的图表。队列规则不开放接口或资源图表。图表以 `In` 显示流向目标的流量（下载），以 `Out` 显示来自目标的流量（上传），并显示占队列 `max-limit` 的比例。详情请参阅 [绘制图表](/docs/diagnostics-monitoring-and-troubleshooting)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Disabled rule: its graphs are not shown.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">禁用规则：不显示其图表。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="simple-queue" typ="enum (all) { all:0 }">The simple queue to graph, by name. `all` graphs every simple queue, also the queues added later and the dynamic queues of PPP users. The queue of an existing rule cannot be changed (`Can't change queue, please create new config`): remove the rule and add a new one. Default: all.</ArgTableRow>
+<ArgTableRow arg="simple-queue" typ="enum (all) { all:0 }">要绘制成图的简单队列，按名称指定。`all` 会绘制所有简单队列的图，也包括之后添加的队列以及 PPP 用户的动态队列。无法更改现有规则的队列（`Can't change queue, please create new config`）：请删除该规则并添加新规则。默认值：all。</ArgTableRow>
 <ArgTableRow arg="allow-address" typ="alt { ip-prefix: ipPrefix
 , ipv6-prefix: ip6Prefix
- }">The IPv4 or IPv6 prefix of the clients that can see the graphs of this rule's queues on the router's `/graphs/` web page. The pages need no login. A change applies immediately. To allow several prefixes, add a rule for each. Default: 0.0.0.0/0 (every IPv4 address).</ArgTableRow>
+ }">可在路由器的 `/graphs/` 网页上查看此规则所对应队列图的客户端的 IPv4 或 IPv6 前缀。这些页面无需登录。更改立即生效。要允许多个前缀，请为每个前缀添加一条规则。默认值：0.0.0.0/0（所有 IPv4 地址）。</ArgTableRow>
 <ArgTableRow arg="store-on-disk" typ="bool">
-- `yes` (default) - Keep the collected data in the system storage: the graphs survive a reboot. The data is written every [`store-every`](/docs/cli-reference/tool/graphing/docs/cli-reference/tool/graphing).
-- `no` - Keep the data in RAM only: the graphs start empty after a reboot.
+- `yes`（默认） - 将收集的数据保存在系统存储中：重启后图表仍然存在。数据每隔 [`store-every`](/docs/cli-reference/tool/graphing/docs/cli-reference/tool/graphing) 写入一次。
+- `no` - 仅将数据保存在 RAM 中：重启后图表从空数据开始。
 </ArgTableRow>
 <ArgTableRow arg="allow-target" typ="bool">
-Whether the addresses in a queue's `target` can also see that queue's graph, so that each customer of a simple queue sees their own traffic. A client sees a graph when any rule allows it, so another rule with `no` does not hide a graph that this rule shows.
-- `yes` (default) - Every address in the target sees the graph, in addition to `allow-address`. A queue with a subnet target shows its graph to the whole subnet; a queue whose target is 0.0.0.0/0 or an interface, such as the dynamic queue of a PPP user, shows it to every client that reaches the web server.
-- `no` - Only `allow-address` sees the graph.
+检查队列 `target` 中的地址是否也能查看该队列的图表，以便简单队列的每个客户都能查看自己的流量。只要任一规则允许，客户端就能查看图表，因此另一条设置为 `no` 的规则不会隐藏此规则所显示的图表。
+- `yes`（默认）- `target` 中的每个地址除了 `allow-address` 之外，也都能查看图表。以子网为目标的队列会向整个子网显示其图表；目标为 0.0.0.0/0 或接口的队列（例如 PPP 用户的动态队列）会向所有能够访问 Web 服务器的客户端显示其图表。
+- `no` - 只有 `allow-address` 中的地址可以查看图表。
 </ArgTableRow>
 </ArgTable>

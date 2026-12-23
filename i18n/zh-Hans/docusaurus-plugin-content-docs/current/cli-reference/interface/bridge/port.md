@@ -3,6 +3,10 @@ sidebar_key: "cli-reference/interface/bridge/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 ---
 
 -----------
@@ -21,238 +25,201 @@ captured_at: '2026-12-21T10:04:37.938Z'
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="alt { interface: iface_enum
 , interface-list: enum
- }" mandatory="1">Interface or interface list to add to the bridge.</ArgTableRow>
-<ArgTableRow arg="bridge" typ="iface_enum" mandatory="1">The bridge interface the port is grouped into.</ArgTableRow>
+ }" mandatory="1">要添加到网桥的接口或接口列表。</ArgTableRow>
+<ArgTableRow arg="bridge" typ="iface_enum" mandatory="1">端口所属的网桥接口。</ArgTableRow>
 <ArgTableRow arg="priority" typ="enum (0x00 | 0x10 | 0x20 | 0x30 | 0x40 | 0x50 | 0x60 | 0x70 | 0x80 | 0x90 | 0xa0 | 0xb0 | 0xc0 | 0xd0 | 0xe0 | 0xf0) { 0x00:0x00, 0x10:0x10, 0x20:0x20, 0x30:0x30, 0x40:0x40, 0x50:0x50, 0x60:0x60, 0x70:0x70, 0x80:0x80, 0x90:0x90, 0xa0:0xa0, 0xb0:0xb0, 0xc0:0xc0, 0xd0:0xd0, 0xe0:0xe0, 0xf0:0xf0 }">
-Port priority used by STP to determine the root port, and by MSTP to determine the root port between regions. Must be set in steps of 16 (0x10).
-
-Default: 0x80.
+STP 用于确定根端口的端口优先级，MSTP 也用它确定区域之间的根端口。必须以 16（0x10）为步长设置。
+默认值：0x80。
 </ArgTableRow>
 <ArgTableRow arg="path-cost" typ="num">
-Path cost to the interface, used by STP and RSTP to determine the best path, and by MSTP to determine the best path between regions. If not set, the bridge determines the cost automatically from the interface speed and the `port-cost-mode` setting. Clear a manual value with `!path-cost`:
-
+接口路径开销，供 STP 和 RSTP 确定最佳路径，并供 MSTP 确定区域间的最佳路径。若未设置，网桥将根据接口速率和 `port-cost-mode` 设置自动确定开销。使用 `!path-cost` 清除手动设置的值：
 ```ros
 /interface/bridge/port/set [find interface=sfp28-1] !path-cost
 ```
-
-Use [port monitor](/docs/cli-reference/interface/bridge/docs/cli-reference/interface/bridge/port/monitor) to observe the applied path cost. This property has no effect when `protocol-mode` is set to `none`.
+使用 [port monitor](/docs/cli-reference/interface/bridge/docs/cli-reference/interface/bridge/port/monitor) 查看已应用的路径开销。当 `protocol-mode` 设置为 `none` 时，该属性不生效。
 </ArgTableRow>
 <ArgTableRow arg="internal-path-cost" typ="num">
-Path cost to the interface for MSTI0 inside a region. If not set, the bridge determines the cost automatically from the interface speed and the `port-cost-mode` setting. Clear a manual value with `!internal-path-cost`:
-
+区域内 MSTI0 对应接口的路径开销。若未设置，网桥会根据接口速率和 `port-cost-mode` 设置自动确定开销。使用 `!internal-path-cost` 清除手动设置的值：
 ```ros
 /interface/bridge/port/set [find interface=sfp28-1] !internal-path-cost
 ```
-
-Use [port monitor](/docs/cli-reference/interface/bridge/docs/cli-reference/interface/bridge/port/monitor) to observe the applied internal path cost. This property only has an effect when `protocol-mode` is set to `mstp`.
+使用 [端口监控](/docs/cli-reference/interface/bridge/docs/cli-reference/interface/bridge/port/monitor) 查看实际生效的内部路径开销。仅当 `protocol-mode` 设置为 `mstp` 时，该属性才有效。
 </ArgTableRow>
 <ArgTableRow arg="edge" typ="enum (auto | yes | no | yes-discover | no-discover) { auto:0, yes:1, no:2, yes-discover:3, no-discover:4 }">
-Whether the port is an edge port, and whether it can automatically discover that it is one. Edge ports connect to a LAN with no other bridges, so they skip the learning and listening states and move straight to forwarding.
-
-This property has no effect when `protocol-mode` is set to `none`.
-
-- `auto` (default) - same as `no-discover`, and additionally treats a Wireless interface with bridge mode disabled as an edge port without discovery
-- `yes` - edge port without discovery, transitions directly to forwarding
-- `yes-discover` - edge port with discovery, transitions directly to forwarding
-- `no` - non-edge port without discovery, takes part in learning and listening and waits for BPDU agreement, so it can stay non-forwarding indefinitely if no BPDU arrives
-- `no-discover` - non-edge port with discovery, can become an edge port if no BPDU is received
+端口是否为边缘端口，以及能否自动发现其为边缘端口。边缘端口连接到没有其他网桥的 LAN，因此会跳过学习状态和侦听状态，直接进入转发状态。
+当 `protocol-mode` 设置为 `none` 时，该属性无效。
+- `auto`（默认）- 与 `no-discover` 相同，此外还会将禁用网桥模式的 Wireless 接口视为边缘端口，且不进行发现
+- `yes` - 边缘端口，不进行发现，直接转换为转发状态
+- `yes-discover` - 边缘端口，进行发现，直接转换为转发状态
+- `no` - 非边缘端口，不进行发现，参与学习和侦听并等待 BPDU 协商，因此如果没有 BPDU 到达，可能无限期保持非转发状态
+- `no-discover` - 非边缘端口，进行发现，如果未收到 BPDU，可成为边缘端口
 </ArgTableRow>
 
 <ArgTableRow arg="point-to-point" typ="enum (auto | yes | no) { auto:0, yes:1, no:2 }">
-Whether the port connects to a single other bridge over a point-to-point link, which skips the check that waits for BPDUs from other devices and speeds up (R/M)STP convergence. Set to `no` only where several devices can be reached through the link, such as a hub or a wireless medium. With a full-duplex Ethernet link, `auto` enables point-to-point operation.
-
-Default: auto. This property has no effect when `protocol-mode` is set to `none`.
+端口是否通过点对点链路连接到唯一的另一个网桥，该设置会跳过等待其他设备发送 BPDU 的检查，并加快 (R/M)STP 收敛。仅当通过该链路可访问多台设备（例如集线器或无线介质）时，才设为 `no`。对于全双工以太网链路，`auto` 会启用点对点运行。
+默认值：auto。当 `protocol-mode` 设为 `none` 时，该属性无效。
 </ArgTableRow>
 <ArgTableRow arg="learn" typ="enum (auto | yes | no) { auto:0, yes:2, no:1 }">
-MAC learning behavior on the port.
-
-Default: auto.
-
-- `yes` - enables MAC learning
-- `no` - disables MAC learning
-- `auto` - uses the Wireless registration table instead of MAC learning when the port is a Wireless interface in `ap-bridge`, `bridge` or `wds-slave` mode with bridge mode disabled
+端口上的 MAC 学习行为。
+默认值：auto。
+- `yes` - 启用 MAC 学习
+- `no` - 禁用 MAC 学习
+- `auto` - 当端口为处于 `ap-bridge`、`bridge` 或 `wds-slave` 模式且已禁用桥接模式的无线接口时，使用无线注册表代替 MAC 学习
 </ArgTableRow>
 
 <ArgTableRow arg="horizon" typ="num">
-Split horizon group. Ports in the same group do not forward traffic to each other, which prevents bridging loops. Split horizon is a software feature and disables hardware offloading on the port.
-
-Default: none.
+水平分割组。同一组中的端口不会相互转发流量，从而防止桥接环路。水平分割是一项软件功能，会禁用端口上的硬件卸载。
+默认：无。
 </ArgTableRow>
 <ArgTableRow arg="hw" typ="bool">
-Allows enabling or disabling [hardware offloading](/docs/bridging-and-switching#bridge-hardware-offloading) on interfaces capable of it. Ignored for software interfaces such as [EoIP](/docs/cli-reference/interface/eoip) or [VLAN](/docs/cli-reference/interface/bridge/vlan). Some bridge and port settings disable offloading automatically, see the `H` flag in `print`.
-
-Default: yes.
+允许在支持硬件卸载的接口上启用或禁用[硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)。对于 [EoIP](/docs/cli-reference/interface/eoip) 或 [VLAN](/docs/cli-reference/interface/bridge/vlan) 等软件接口，该选项将被忽略。某些网桥和端口设置会自动禁用卸载，请参见 `print` 中的 `H` 标志。
+默认：是。
 </ArgTableRow>
 <ArgTableRow arg="auto-isolate" typ="bool">
-When enabled, prevents the port from moving from discarding to forwarding until a BPDU is received from the neighboring bridge. Use it to keep a segment isolated until the bridge on the other side is confirmed.
-
-Default: no. This property only has an effect when `protocol-mode` is set to `rstp` or `mstp` and `edge` is set to `no`.
+启用后，在收到来自相邻网桥的 BPDU 之前，阻止端口从 discarding 状态转为 forwarding 状态。可使用该选项保持网段隔离，直到确认另一侧的网桥已就绪。
+默认值：no。仅当 `protocol-mode` 设置为 `rstp` 或 `mstp` 且 `edge` 设置为 `no` 时，该属性才会生效。
 </ArgTableRow>
 <ArgTableRow arg="restricted-role" typ="bool">
-When enabled, prevents the port from becoming the root port of the CIST or of any MSTI, so it stays an alternate port while it receives superior BPDUs and returns to forwarding once it stops receiving them. Equivalent to root guard.
-
-Default: no. This property only has an effect when `protocol-mode` is set to `stp`, `rstp` or `mstp`.
+启用后，可防止该端口成为 CIST 或任何 MSTI 的根端口，使其在接收到更优 BPDU 时保持为替代端口，并在不再接收后恢复转发。等效于 root guard。
+默认：no。仅当 `protocol-mode` 设置为 `stp`、`rstp` 或 `mstp` 时，该属性才生效。
 </ArgTableRow>
 <ArgTableRow arg="restricted-tcn" typ="bool">
-When enabled, prevents the port from propagating received topology change notifications to other ports, and from generating one for changes it causes itself. Use it to keep a neighboring bridge from flushing MAC addresses in the local network.
-
-Default: no. This property only has an effect when `protocol-mode` is set to `stp`, `rstp` or `mstp`.
+启用后，可阻止该端口将接收到的拓扑变更通知传播到其他端口，也阻止该端口为自身引起的变更生成通知。使用该属性可防止相邻网桥刷新本地网络中的 MAC 地址。
+默认值：no。仅当 `protocol-mode` 设置为 `stp`、`rstp` 或 `mstp` 时，该属性才生效。
 </ArgTableRow>
 <ArgTableRow arg="pvid" typ="num">
-Port VLAN ID. Assigns untagged ingress traffic to this VLAN. A port that accepts untagged frames is added as an untagged member of this VLAN with a dynamic VLAN entry (comment `added by pvid`), separate from static entries for the same VLAN ID.
-
-This property only has an effect when `vlan-filtering` is set to `yes`. Default: 1.
+端口 VLAN ID。将未标记的入站流量分配到此 VLAN。接受未标记帧的端口会作为此 VLAN 的未标记成员添加，并带有动态 VLAN 条目（注释 `added by pvid`），与同一 VLAN ID 的静态条目分开。
+仅当 `vlan-filtering` 设置为 `yes` 时，此属性才生效。默认：1。
 </ArgTableRow>
 <ArgTableRow arg="frame-types" typ="enum (admit-all | admit-only-vlan-tagged | admit-only-untagged-and-priority-tagged) { admit-all:0, admit-only-vlan-tagged:1, admit-only-untagged-and-priority-tagged:2 }">
-Allowed ingress frame types on the port. A port with `admit-all` or `admit-only-untagged-and-priority-tagged` is added as an untagged member of its `pvid` VLAN with a dynamic VLAN entry (comment `added by pvid`). A port with `admit-only-vlan-tagged` is not. The port drops the frame types it does not admit also when `ingress-filtering=no`.
-
-This property only has an effect when `vlan-filtering` is set to `yes`. Default: admit-all.
+端口允许进入的帧类型。具有 `admit-all` 或 `admit-only-untagged-and-priority-tagged` 的端口会作为其 `pvid` VLAN 的 untagged 成员被添加，并带有动态 VLAN 条目（注释为 `added by pvid`）。具有 `admit-only-vlan-tagged` 的端口则不会。即使 `ingress-filtering=no`，端口也会丢弃其不允许的帧类型。
+该属性仅在 `vlan-filtering` 设置为 `yes` 时生效。默认值：admit-all。
 </ArgTableRow>
 <ArgTableRow arg="ingress-filtering" typ="bool">
-Checks that the ingress port is a member of the received VLAN ID in the bridge VLAN table, and drops frames in VLANs the port is not a member of. Combine it with `frame-types` to select tagged or untagged ingress traffic.
-
-Default: yes. This property only has an effect when `vlan-filtering` is set to `yes`.
+检查入接口在网桥 VLAN 表中是否为所接收 VLAN ID 的成员，并丢弃该端口不属于其成员的 VLAN 帧。与 `frame-types` 结合使用，可选择带标签或不带标签的入站流量。
+默认值：yes。该属性仅在 `vlan-filtering` 设置为 `yes` 时生效。
 </ArgTableRow>
 <ArgTableRow arg="unknown-unicast-flood" typ="bool">
-Whether the bridge floods unknown unicast traffic to this port. Only controls egress traffic. Traffic is unknown unicast until the destination MAC address is learned in the bridge host table, so static host entries avoid drops on the first packets.
-
-Default: yes.
+是否将未知单播流量泛洪到此端口。仅控制出方向流量。在网桥主机表中学习到目标 MAC 地址之前，流量都属于未知单播，因此静态主机条目可避免首批数据包被丢弃。
+默认值：yes。
 </ArgTableRow>
 <ArgTableRow arg="unknown-multicast-flood" typ="bool">
-Whether the bridge floods unknown multicast traffic to this port. Only controls egress traffic, and the setting covers all multicast, including non-IP, IPv4, IPv6 and the link-local ranges such as `224.0.0.0/24` and `ff02::1`. When `igmp-snooping` is enabled and an IGMP/MLD querier is detected, the bridge restricts the flooding of unknown IP multicast on its own, so this setting is not needed for IGMP/MLD snooping. When the setting is disabled together with `igmp-snooping`, only the multicast groups in the MDB table are sent to the port.
-
-Default: yes.
+网桥是否将未知组播流量泛洪到此端口。仅控制出站流量，该设置涵盖所有组播，包括非 IP、IPv4、IPv6 以及链路本地范围（如 `224.0.0.0/24` 和 `ff02::1`）。启用 `igmp-snooping` 并检测到 IGMP/MLD 查询器时，网桥会自动限制未知 IP 组播的泛洪，因此进行 IGMP/MLD snooping 时无需此设置。当该设置与 `igmp-snooping` 同时禁用时，仅将 MDB 表中的组播组发送到端口。
+默认：是。
 </ArgTableRow>
 <ArgTableRow arg="broadcast-flood" typ="bool">
-Whether the bridge floods broadcast traffic to this port. Only controls egress traffic. Broadcast traffic uses `FF:FF:FF:FF:FF:FF` as the destination MAC address and carries protocols such as DHCP, ARP, NDP and BOOTP (Netinstall). The setting does not limit flooding to the CPU.
-
-Default: yes.
+网桥是否向该端口泛洪广播流量。仅控制出方向流量。广播流量使用 `FF:FF:FF:FF:FF:FF` 作为目标 MAC 地址，并承载 DHCP、ARP、NDP 和 BOOTP（Netinstall）等协议。该设置不会限制向 CPU 的泛洪。
+默认：yes。
 </ArgTableRow>
 <ArgTableRow arg="tag-stacking" typ="bool">
-Treats all ingress frames as untagged. Every frame is tagged with an additional VLAN tag using the port `pvid` and the bridge `ether-type`, whether or not it already carries a tag.
-
-Default: no. This property only has an effect when `vlan-filtering` is set to `yes`.
+将所有入站帧视为不带标签。无论帧是否已带有标签，都会使用端口的 `pvid` 和网桥的 `ether-type` 为其添加一个额外的 VLAN 标签。
+默认：否。该属性仅在 `vlan-filtering` 设置为 `yes` 时生效。
 </ArgTableRow>
 <ArgTableRow arg="bpdu-guard" typ="bool">
-Puts the port into a disabled role when it receives a BPDU, and keeps it there until it is manually disabled and enabled again, also after BPDUs stop arriving. The port shows the comment `BPDU guard changed port role to disabled due to received BPDU frame, manual bridge port re-enable is required`, and the log has a `bridge,stp,warning` entry `bpdu-guard disabling <port> due to received bpdu`. Use it to protect the bridge from BPDU-related attacks.
-
-This property has no effect when `protocol-mode` is set to `none`. Default: no.
+当端口收到 BPDU 时，会将其置为 disabled 角色，并保持该状态，直到手动禁用并重新启用该端口，即使 BPDU 已停止到达也是如此。端口会显示注释 `BPDU guard changed port role to disabled due to received BPDU frame, manual bridge port re-enable is required`，日志中会出现 `bridge,stp,warning` 条目 `bpdu-guard disabling <port> due to received bpdu`。用于保护网桥免受与 BPDU 相关的攻击。
+当 `protocol-mode` 设置为 `none` 时，该属性无效。默认：no。
 </ArgTableRow>
 <ArgTableRow arg="trusted" typ="bool">
-Allows DHCP packets towards the DHCP server through this port, and stops DHCP server messages received on it from being dropped. Mainly used to prevent unauthorized DHCP servers from providing malicious information to users.
-
-Default: no. This property only has an effect when `dhcp-snooping` is set to `yes`.
+允许 DHCP 数据包通过此端口发往 DHCP Server，并防止在该端口上收到的 DHCP Server 消息被丢弃。主要用于阻止未经授权的 DHCP Server 向用户提供恶意信息。
+默认：no。仅当 `dhcp-snooping` 设置为 `yes` 时，该属性才生效。
 </ArgTableRow>
 <ArgTableRow arg="trusted-ra" typ="bool">
-Permits IPv6 Router Advertisement messages through the port. Set it to `yes` for ports connected to legitimate routers, leave it `no` to block unauthorized sources.
-
-Default: no. This property only has an effect when `ra-guard` is set to `yes`.
+允许 IPv6 Router Advertisement 消息通过端口。对于连接到合法路由器的端口，将其设置为 `yes`；保持为 `no` 可阻止未授权的来源。
+默认值：no。仅当 `ra-guard` 设置为 `yes` 时，该属性才生效。
 </ArgTableRow>
 <ArgTableRow arg="trusted-dhcpv6" typ="bool">
-Allows forwarding DHCPv6 packets towards the DHCPv6 server through this port. Mainly used to prevent unauthorized DHCPv6 servers from providing malicious information to users.
-
-Default: no. This property only has an effect when `dhcpv6-snooping` is set to `yes`.
+允许通过该端口将 DHCPv6 数据包转发至 DHCPv6 Server。主要用于防止未经授权的 DHCPv6 服务器向用户提供恶意信息。
+默认：no。该属性仅在 `dhcpv6-snooping` 设置为 `yes` 时生效。
 </ArgTableRow>
 <ArgTableRow arg="trusted-arp" typ="bool">
-Forwards ARP packets received on this port without validating them against the DHCP snooping binding database. When disabled, ARP packets whose sender MAC and IP do not match a binding entry are dropped.
-
-Default: no. This property only has an effect when `arp-inspection` is set to `yes`.
+转发在此端口上接收的 ARP 数据包，而不依据 DHCP snooping 绑定数据库对其进行验证。禁用时，发送方 MAC 和 IP 与绑定条目不匹配的 ARP 数据包将被丢弃。
+默认值：no。仅当 `arp-inspection` 设置为 `yes` 时，该属性才生效。
 </ArgTableRow>
 <ArgTableRow arg="trusted-ipsg" typ="bool">
-Forwards IPv4 packets received on this port without validating them against the DHCP snooping binding database. Use it to exempt a single access port from IP Source Guard without also allowing DHCP server messages from that port.
-
-Default: no. This property only has an effect when `ip-source-guard` is set to `yes` and the port is set to `trusted=no`.
+转发在此端口上接收的 IPv4 数据包，而不根据 DHCP snooping 绑定数据库对其进行验证。用于将单个接入端口从 IP Source Guard 中豁免，同时不允许来自该端口的 DHCP Server 报文。
+默认值：no。仅当 `ip-source-guard` 设置为 `yes` 且端口设置为 `trusted=no` 时，该属性才生效。
 </ArgTableRow>
 <ArgTableRow arg="mvrp-registrar-state" typ="enum (normal | fixed)">
-MVRP registrar behavior of the port.
-
-Default: normal.
-
-- `fixed` - ignores all MRP messages and stays registered (IN) in every configured VLAN
-- `normal` - processes MRP messages according to the standard
+端口的 MVRP 注册器行为。
+默认值：normal。
+- `fixed` - 忽略所有 MRP 消息，并在每个已配置的 VLAN 中保持注册（IN）状态
+- `normal` - 按标准处理 MRP 消息
 </ArgTableRow>
 
 <ArgTableRow arg="mvrp-applicant-state" typ="enum (normal-participant | non-participant)">
-MVRP applicant behavior of the port.
-
-Default: normal-participant.
-
-- `non-participant` - the port sends no MRP messages
-- `normal-participant` - the port takes part in MRP exchanges normally
+端口的 MVRP applicant 行为。
+默认值：normal-participant。
+- `non-participant` - 端口不发送任何 MRP 消息
+- `normal-participant` - 端口正常参与 MRP 交换
 </ArgTableRow>
 
 <ArgTableRow arg="multicast-router" typ="enum (disabled | temporary-query | permanent) { disabled:0, temporary-query:1, permanent:2 }">
-Whether the port is treated as a multicast router port, where unregistered multicast streams and IGMP/MLD membership reports are sent. Use it to steer membership reports to selected ports for multicast routing or proxying.
-
-Default: temporary-query. This property only has an effect when `igmp-snooping` is set to `yes`.
-
-- `disabled` - the port is not treated as a multicast router, nothing is sent to it regardless of what is connected
-- `permanent` - the port is always treated as a multicast router, unregistered multicast and membership reports are sent to it regardless of what is connected
-- `temporary-query` - the multicast router state is detected automatically from IGMP/MLD queries
+该端口是否被视为组播路由器端口，未注册的组播流和 IGMP/MLD 成员报告将发送到该端口。使用该属性可将成员报告引导到选定端口，用于组播路由或代理。
+默认值：temporary-query。仅当 `igmp-snooping` 设置为 `yes` 时，该属性才生效。
+- `disabled` - 该端口不被视为组播路由器，无论连接了什么，都不会向其发送任何内容
+- `permanent` - 该端口始终被视为组播路由器，无论连接了什么，未注册的组播和成员报告都会发送到该端口
+- `temporary-query` - 组播路由器状态根据 IGMP/MLD 查询自动检测
 </ArgTableRow>
 
 <ArgTableRow arg="fast-leave" typ="bool">
-Stops forwarding multicast traffic to the port as soon as an IGMP/MLD leave message is received, without first checking whether other clients still need the group.
-
-Default: no. This property only has an effect when `igmp-snooping` is set to `yes`.
+一旦收到 IGMP/MLD 离开消息，立即停止向该端口转发组播流量，而不先检查是否还有其他客户端仍需要该组。
+默认值：no。仅当 `igmp-snooping` 设置为 `yes` 时，该属性才生效。
 </ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="parent" typ="enum">Name of the interface list the port was expanded from. The field is present only on dynamic ports created from an `interface-list` entry, and it is absent for ports added by interface name.</ArgTableRow>
+<ArgTableRow arg="parent" typ="enum">该端口所展开自的接口列表名称。该字段仅存在于由 `interface-list` 条目创建的动态端口上，通过接口名称添加的端口不含该字段。</ArgTableRow>
 <ArgTableRow arg="status" typ="enum (inactive | in-bridge | in-bridge | disabled)">
-Current port state.
-
-- `in-bridge` - the port is enabled and in the bridge
-- `inactive` - the port is disabled or not running
-- `disabled` - the port is administratively disabled
+当前端口状态。
+- `in-bridge` - 端口已启用且位于网桥中
+- `inactive` - 端口已禁用或未运行
+- `disabled` - 端口已被管理性禁用
 </ArgTableRow>
 
 <ArgTableRow arg="port-id" typ="composite { priority: num
 , number: num
- }">Port identifier used by STP, shown as `priority.number`. The priority is the high byte of the port priority and the number is the port index.</ArgTableRow>
+ }">STP 使用的端口标识符，显示为 `priority.number`。优先级是端口优先级的高字节，编号是端口索引。</ArgTableRow>
 <ArgTableRow arg="role" typ="enum (disabled-port | root-port | designated-port | alternate-port | backup-port) { disabled-port:0, root-port:1, designated-port:2, alternate-port:3, backup-port:4 }">
-Port role assigned by the (R/M)STP algorithm.
-
-- `disabled-port` - the port is disabled or inactive
-- `root-port` - the port faces the root bridge and has the lowest cost path to it, one per bridge except on the root bridge itself
-- `designated-port` - the port faces away from the root bridge and forwards traffic to downstream devices
-- `alternate-port` - the port faces the root bridge but is not forwarding, it is a backup path to the root
-- `backup-port` - the port faces away from the root bridge and backs up another designated port on the same segment
+由 (R/M)STP 算法分配的端口角色。
+- `disabled-port` - 端口已禁用或处于非活动状态
+- `root-port` - 该端口朝向根桥，并具有到根桥的最低开销路径，除根桥自身外，每个网桥各有一个
+- `designated-port` - 该端口背向根桥，向下游设备转发流量
+- `alternate-port` - 该端口朝向根桥但不转发流量，是通往根桥的备用路径
+- `backup-port` - 该端口背向根桥，用于备份同一网段上的另一个指定端口
 </ArgTableRow>
 
-<ArgTableRow arg="edge-port" typ="bool">Whether the port is currently an edge port.</ArgTableRow>
-<ArgTableRow arg="edge-port-discovery" typ="bool">Whether the port is set to detect automatically that it is an edge port.</ArgTableRow>
-<ArgTableRow arg="point-to-point-port" typ="bool">Whether the link to the neighboring bridge is full-duplex (`yes`) or half-duplex (`no`).</ArgTableRow>
-<ArgTableRow arg="external-fdb-status" typ="bool">Whether the port uses a registration table instead of the forwarding database, for example a Wireless interface with bridge mode disabled.</ArgTableRow>
-<ArgTableRow arg="sending-rstp" typ="bool">Whether the port sends RSTP or MSTP BPDUs (`yes`) rather than STP BPDUs (`no`). A port switches to STP BPDU type when an RSTP or MSTP port receives an STP BPDU. This does not indicate whether BPDUs are actually sent.</ArgTableRow>
-<ArgTableRow arg="learning" typ="bool">Whether the port can learn MAC addresses, which depends on the `learn` setting and the current STP state.</ArgTableRow>
-<ArgTableRow arg="forwarding" typ="bool">Whether the port is forwarding, that is, not blocked by (R/M)STP.</ArgTableRow>
-<ArgTableRow arg="actual-path-cost" typ="num">Path cost currently applied to the port, either set manually or determined by the bridge from the interface speed and `port-cost-mode`.</ArgTableRow>
-<ArgTableRow arg="root-path-cost" typ="num">Total cost of the path from this port to the root bridge.</ArgTableRow>
-<ArgTableRow arg="internal-root-path-cost" typ="num">Total internal cost of the path from this port to the regional root bridge, for MSTP.</ArgTableRow>
+<ArgTableRow arg="edge-port" typ="bool">端口当前是否为边缘端口。</ArgTableRow>
+<ArgTableRow arg="edge-port-discovery" typ="bool">端口是否设置为自动检测其为边缘端口。</ArgTableRow>
+<ArgTableRow arg="point-to-point-port" typ="bool">与相邻网桥的链路是全双工（`yes`）还是半双工（`no`）。</ArgTableRow>
+<ArgTableRow arg="external-fdb-status" typ="bool">端口是否使用注册表而不是转发数据库，例如未启用桥接模式的 Wireless 接口。</ArgTableRow>
+<ArgTableRow arg="sending-rstp" typ="bool">端口发送的是 RSTP 或 MSTP BPDU（`yes`），而非 STP BPDU（`no`）。当 RSTP 或 MSTP 端口收到 STP BPDU 时，该端口会切换为 STP BPDU 类型。这并不表示实际发送了 BPDU。</ArgTableRow>
+<ArgTableRow arg="learning" typ="bool">端口是否可以学习 MAC 地址，取决于 `learn` 设置和当前 STP 状态。</ArgTableRow>
+<ArgTableRow arg="forwarding" typ="bool">端口是否处于转发状态，即未被 (R/M)STP 阻塞。</ArgTableRow>
+<ArgTableRow arg="actual-path-cost" typ="num">当前应用于端口的路径开销，可手动设置，也可由网桥根据接口速率和 `port-cost-mode` 确定。</ArgTableRow>
+<ArgTableRow arg="root-path-cost" typ="num">从该端口到根网桥的路径总开销。</ArgTableRow>
+<ArgTableRow arg="internal-root-path-cost" typ="num">对于 MSTP，从该端口到区域根网桥的路径内部总开销。</ArgTableRow>
 <ArgTableRow arg="designated-bridge-id" typ="composite { number: num
 , address: macAddr
- }">Designated bridge identifier taken from the port priority vector, shown as `priority.MAC address`.</ArgTableRow>
-<ArgTableRow arg="designated-cost" typ="num">Designated root path cost taken from the port priority vector.</ArgTableRow>
+ }">从端口优先级向量中获取的指定网桥标识符，显示为 `priority.MAC address`。</ArgTableRow>
+<ArgTableRow arg="designated-cost" typ="num">从端口优先级向量中获取的指定根路径开销。</ArgTableRow>
 <ArgTableRow arg="designated-port-id" typ="composite { priority: num
 , number: num
- }">Designated port identifier taken from the port priority vector, shown as `priority.number`.</ArgTableRow>
-<ArgTableRow arg="tx-bpdu" typ="num">Number of BPDUs sent by the port.</ArgTableRow>
-<ArgTableRow arg="rx-bpdu" typ="num">Number of BPDUs received by the port.</ArgTableRow>
-<ArgTableRow arg="discard-transitions" typ="num">Number of times the port entered the discarding state.</ArgTableRow>
-<ArgTableRow arg="forward-transitions" typ="num">Number of times the port entered the forwarding state.</ArgTableRow>
-<ArgTableRow arg="tx-tc" typ="num">Number of topology change messages sent by the port.</ArgTableRow>
-<ArgTableRow arg="rx-tc" typ="num">Number of topology change messages received by the port.</ArgTableRow>
-<ArgTableRow arg="topology-changes" typ="num">Topology change counter for the port.</ArgTableRow>
-<ArgTableRow arg="last-topology-change" typ="time">Time elapsed since the last topology change on the port.</ArgTableRow>
-<ArgTableRow arg="host-moves" typ="num">Number of times a host MAC address was moved to this port.</ArgTableRow>
-<ArgTableRow arg="multicast-router" typ="bool">Whether a multicast router is detected on the port. Shown only when `igmp-snooping` is enabled.</ArgTableRow>
-<ArgTableRow arg="hw-offload-group" typ="enum">Switch chip that offloads the port, for example `switch1`.</ArgTableRow>
+ }">指定端口标识符，取自端口优先级向量，显示为 `priority.number`。</ArgTableRow>
+<ArgTableRow arg="tx-bpdu" typ="num">该端口发送的 BPDU 数量。</ArgTableRow>
+<ArgTableRow arg="rx-bpdu" typ="num">该端口接收的 BPDU 数量。</ArgTableRow>
+<ArgTableRow arg="discard-transitions" typ="num">端口进入 discarding 状态的次数。</ArgTableRow>
+<ArgTableRow arg="forward-transitions" typ="num">端口进入 forwarding 状态的次数。</ArgTableRow>
+<ArgTableRow arg="tx-tc" typ="num">端口发送的拓扑变更消息数量。</ArgTableRow>
+<ArgTableRow arg="rx-tc" typ="num">端口接收的拓扑变更消息数量。</ArgTableRow>
+<ArgTableRow arg="topology-changes" typ="num">端口的拓扑变更计数器。</ArgTableRow>
+<ArgTableRow arg="last-topology-change" typ="time">自端口上次发生拓扑变更以来经过的时间。</ArgTableRow>
+<ArgTableRow arg="host-moves" typ="num">主机 MAC 地址被移动到该端口的次数。</ArgTableRow>
+<ArgTableRow arg="multicast-router" typ="bool">是否在端口上检测到组播路由器。仅在启用 `igmp-snooping` 时显示。</ArgTableRow>
+<ArgTableRow arg="hw-offload-group" typ="enum">卸载该端口的交换芯片，例如 `switch1`。</ArgTableRow>
 <ArgTableRow arg="declared-vlan-ids" typ="multi { vlan-range: range
- }">VLAN IDs the port declares through MVRP.</ArgTableRow>
+ }">端口通过 MVRP 声明的 VLAN ID。</ArgTableRow>
 <ArgTableRow arg="registered-vlan-ids" typ="multi { vlan-range: range
- }">VLAN IDs in which the port is registered through MVRP.</ArgTableRow>
-<ArgTableRow arg="hw-offload" typ="bool">Whether the port is currently offloaded to the switch chip.</ArgTableRow>
-<ArgTableRow arg="debug-info" typ="string">Internal debugging information for the port.</ArgTableRow>
+ }">端口通过 MVRP 注册到的 VLAN ID。</ArgTableRow>
+<ArgTableRow arg="hw-offload" typ="bool">端口当前是否已卸载到交换芯片。</ArgTableRow>
+<ArgTableRow arg="debug-info" typ="string">端口的内部调试信息。</ArgTableRow>
 </ArgTable>

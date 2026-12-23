@@ -8,14 +8,14 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/capsman/ap-controller-capsman
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "AP 控制器（CAPsMAN）"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-23T16:32:16.838Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_source: "memory"
 ---
 
 :::info
-本页介绍适用于运行 `wireless` 软件包（`/interface/wireless`）的设备的旧版 CAPsMAN（`/caps-man`）。如果您的设备使用 `/interface/wifi` 菜单（`wifi-qcom` / `wifi-qcom-ac` 软件包），请改为参阅 [WiFi CAPsMAN](/docs/wireless/wifi/capsman)。
+本页介绍适用于运行 `wireless` 软件包（`/interface/wireless`）的设备的旧版 CAPsMAN（`/caps-man`）。如果您的设备使用 `/interface/wifi` 菜单（`wifi-qcom` / `wifi-qcom-ac` 软件包），请改为参阅 [WiFi CAPsMAN](../../wifi/capsman.md)。
 :::
 
 ---
@@ -633,7 +633,7 @@ DHCP Client 将在 `/ip/dhcp-client/print detail` 中看到该 CAPsMAN IP。
 
 这是在 CAPsMAN 部署中使用证书的基本配置。本示例假设您的 CAPsMAN 和 CAP 上已有基本配置。最好在规模不持续扩大的 CAPsMAN 网络中使用此配置。详情请参阅 [CAP 到 CAPsMAN 的连接](#cap-to-capsman-connection)。
 
-**CAPsMAN device:**
+**CAPsMAN 设备：**
 
 在 CAPsMAN Manager 菜单中将 *Certificate* 和 *CA Certificate* 设置为 *auto*：
 
@@ -658,7 +658,7 @@ set ca-certificate=auto certificate=auto
 
 CAPsMAN 设备会先生成 *CA-Certificate*，然后生成依赖于 *CA-Certificate* 的 *Certificate*。
 
-**CAP device:**
+**CAP 设备：**
 
 在 CAP 配置中设置为*请求*证书：
 
@@ -730,9 +730,9 @@ set caps-man-certificate-common-names=CAPsMAN-D4CA6D987C26
 
 #### 手动证书与使用 SCEP 签发 {#manual-certificates-and-issuing-with-scep}
 
-通过本示例，你可以为 CAPsMAN 创建自己的证书，并掌控向 CAP 签发证书的过程。在大型且不断扩展的 CAPsMAN 网络中，此配置会很有用。根据实际情况和需求，本示例中的许多部分可以采用不同的做法。此时，了解一些关于[证书](/docs/authentication-authorization-accounting/certificates)及其[应用](/docs/authentication-authorization-accounting/certificates#sign-certificate)的知识会很有帮助。
+通过本示例，你可以为 CAPsMAN 创建自己的证书，并掌控向 CAP 签发证书的过程。在大型且不断扩展的 CAPsMAN 网络中，此配置会很有用。根据实际情况和需求，本示例中的许多部分可以采用不同的做法。此时，了解一些关于[证书](../../../authentication-authorization-accounting/certificates.md)及其[应用](../../../authentication-authorization-accounting/certificates.md#sign-certificate)的知识会很有帮助。
 
-**CAPsMAN device:**
+**CAPsMAN 设备：**
 
 在 *Certificate* 菜单中，为 CA 证书和 CAPsMAN 服务器证书添加证书模板：
 
@@ -776,7 +776,7 @@ set require-peer-certificate=yes
 
 此时，只有持有有效证书的 CAP 才能连接。
 
-**CAP device**
+**CAP 设备**
 
 将 CA 证书的导出文件从 CAPsMAN 设备下载到 CAP 设备。本示例中使用 *fetch*；不过，还有其他多种方式：
 
@@ -813,7 +813,7 @@ add-scep template=CAP1 scep-url="https://10.5.138.157/scep/CAPsMAN"
 set certificate=CAP1
 ```
 
-**CAPsMAN device:**
+**CAPsMAN 设备：**
 
 返回 CAPsMAN 设备，在 *Certificate Request* 菜单中为 CAP 证书签发密钥：
 

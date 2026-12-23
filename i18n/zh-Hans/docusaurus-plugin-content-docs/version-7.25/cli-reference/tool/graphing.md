@@ -2,6 +2,10 @@
 title: "graphing"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/graphing
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -9,14 +13,14 @@ captured_at: '2026-12-12T06:33:11.813Z'
 ## tool/graphing 
 **类型：** Settings Directory
 
-General graphing settings: how often the collected data is written to the system storage and how often the graph web pages reload. What is graphed, and who can see it, is set by the rules in [`interface`](/docs/7.25/cli-reference/tool/graphing/interface), [`queue`](/docs/7.25/cli-reference/tool/graphing/queue) and [`resource`](/docs/7.25/cli-reference/tool/graphing/resource); the router has no rules by default. See [Graphing](/docs/diagnostics-monitoring-and-troubleshooting/graphing).
+通用绘图设置：收集的数据写入系统存储的频率，以及图表网页的刷新频率。绘制哪些内容、哪些用户可以查看，由 [`interface`](/docs/cli-reference/tool/graphing/interface)、[`queue`](/docs/cli-reference/tool/graphing/queue) 和 [`resource`](/docs/cli-reference/tool/graphing/resource) 中的规则决定；路由器默认没有配置任何规则。详情请参阅 [绘图](/docs/diagnostics-monitoring-and-troubleshooting/graphing)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="store-every" typ="enum (5min | hour | 24hours) { 5min:1, hour:2, 24hours:3 }">
-How often the router writes the collected data of the rules with `store-on-disk=yes` to the system storage. A longer interval writes to the storage less often. A reboot from RouterOS keeps the data collected since the last write.
-- `5min` (default) - Every 5 minutes.
-- `hour` - Every hour.
-- `24hours` - Once a day.
+路由器将 `store-on-disk=yes` 规则所收集的数据写入系统存储的频率。间隔越长，写入存储的频率越低。从 RouterOS 重启后，会保留自上次写入以来收集的数据。
+- `5min`（默认）- 每 5 分钟。
+- `hour` - 每小时。
+- `24hours` - 每天一次。
 </ArgTableRow>
-<ArgTableRow arg="page-refresh" typ="enum (never) { never:0x0 }">How often to refresh HTML pages (in seconds). The web server sends the value as the HTTP `refresh` header of the graph pages, so the browser reloads them. `never` leaves the header out, and the pages do not reload by themselves. Default: 300.</ArgTableRow>
+<ArgTableRow arg="page-refresh" typ="enum (never) { never:0x0 }">刷新 HTML 页面的频率（以秒为单位）。Web 服务器将该值作为图表页面的 HTTP `refresh` 标头发送，因此浏览器会重新加载这些页面。`never` 表示不发送该标头，页面不会自行重新加载。默认值：300。</ArgTableRow>
 </ArgTable>

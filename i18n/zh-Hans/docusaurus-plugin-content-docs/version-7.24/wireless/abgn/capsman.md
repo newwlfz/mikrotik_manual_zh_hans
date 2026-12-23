@@ -7,14 +7,10 @@ tags:
   - 'access-list'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/capsman
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T15:18:28.961Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 :::info
-这是旧版 CAPsMAN（`/caps-man`），供运行 `wireless` 软件包（`/interface/wireless`）的设备使用。对于运行 `wifi-qcom` 或 `wifi-qcom-ac` 软件包（`/interface/wifi` 菜单）的设备，请参阅 [WiFi CAPsMAN](/docs/wireless/abgn/capsman)。二者相互独立：WiFi CAP 只能加入 WiFi CAPsMAN，旧版 CAP 只能加入旧版 CAPsMAN。
+这是旧版 CAPsMAN（`/caps-man`），供运行 `wireless` 软件包（`/interface/wireless`）的设备使用。对于运行 `wifi-qcom` 或 `wifi-qcom-ac` 软件包（`/interface/wifi` 菜单）的设备，请参阅 [WiFi CAPsMAN](./capsman.md)。二者相互独立：WiFi CAP 只能加入 WiFi CAPsMAN，旧版 CAP 只能加入旧版 CAPsMAN。
 :::
 
 本节介绍 CAPsMAN 无线控制器的文档。可用于为受支持的 RouterOS 无线设备配置集中式接入点管理。
@@ -94,7 +90,7 @@ CAPsMAN 上的访问列表是一个有序规则列表，用于允许或拒绝客
   - ap-tx-limit - 到客户端方向的发送速率限制。
   - client-tx-limit - 到 AP 方向的发送速率限制（仅适用于 RouterOS 客户端）。
   - client-to-client-forwarding - 指定是否允许将从该客户端接收的数据转发给连接到同一接口的其他客户端。
-  - private-passphrase - 如果使用某种 PSK 认证算法，则为该客户端使用的 *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* PSK 口令。
+  - private-passphrase - 如果使用某种 PSK 认证算法，则为该客户端使用的 *[敏感](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* PSK 口令。
   - radius-accounting - 指定在对此客户端进行 RADIUS 认证时是否应使用 RADIUS 流量计费。
   - vlan-mode - VLAN 标记模式，指定来自客户端的流量是否应打上标记（并在发往客户端时去掉标记）。
   - vlan-id - 进行 VLAN 标记时使用的 VLAN ID。
@@ -179,9 +175,9 @@ CAPsMAN 上的访问列表是一个有序规则列表，用于允许或拒绝客
 | **security.encryption** (*aes-ccm \| tkip*; Default: ) | 设置所使用的单播加密算法类型 |
 | **security.group-encryption** (*aes-ccm \| tkip*; Default: **aes-ccm**) | 接入点会通告这些密码算法之一，可以选择多个值。接入点使用它来加密所有广播和组播帧。客户端只会尝试连接到使用指定组密码算法之一的接入点。<ul><li>tkip - Temporal Key Integrity Protocol - 加密协议，与旧版 WEP 设备兼容，但经过增强以修正 WEP 的一些缺陷。</li><li>aes-ccm - 更安全的 WPA 加密协议，基于可靠的 AES（高级加密标准）。不涉及 WEP 遗留问题的网络应仅使用此密码算法。</li></ul> |
 | **security.group-key-update** (*time: 30s..1h*; Default: **5m**) | 控制接入点更新组密钥的频率。该密钥用于加密所有广播和组播帧。此属性仅对接入点有效。 |
-| **security.passphrase** (*string*; Default: ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | WPA 或 WPA2 预共享密钥 |
+| **security.passphrase** (*string*; Default: ) *[敏感](../../getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md)* | WPA 或 WPA2 预共享密钥 |
 | **security.tls-certificate** (*none \| name*; Default: ) | 当 **security.tls-mode** 设置为 **no-certificates** 以外的值时，接入点始终需要证书。 |
-| **security.tls-mode** (*verify-certificate \| dont-verify-certificate \| no-certificates \| verify-certificate-with-crl*; Default: ) | 此属性仅在 <strong>security.eap-methods</strong> 包含 <em>eap-tls</em> 时生效。<ul><li>verify-certificate - 要求远程设备具有有效证书。检查该证书是否由已知证书颁发机构签名。不进行额外的身份验证。证书可能包含其有效期信息。如果路由器的时间与日期不正确，可能会拒绝有效证书，因为路由器的时钟不在该有效期内。另请参阅 <a href="/docs/authentication-authorization-accounting/certificates">Certificates</a> 配置。</li><li>dont-verify-certificate - 不检查远程设备的证书。接入点不会要求客户端提供证书。</li><li>no-certificates - 不使用证书。TLS 会话使用 2048 位匿名 Diffie-Hellman 密钥交换建立。</li><li>verify-certificate-with-crl - 与 verify-certificate 相同，但还会通过检查证书吊销列表来验证证书是否有效。</li></ul> |
+| **security.tls-mode** (*verify-certificate \| dont-verify-certificate \| no-certificates \| verify-certificate-with-crl*; Default: ) | 此属性仅在 <strong>security.eap-methods</strong> 包含 <em>eap-tls</em> 时生效。<ul><li>verify-certificate - 要求远程设备具有有效证书。检查该证书是否由已知证书颁发机构签名。不进行额外的身份验证。证书可能包含其有效期信息。如果路由器的时间与日期不正确，可能会拒绝有效证书，因为路由器的时钟不在该有效期内。另请参阅 <a href="/docs/7.24/authentication-authorization-accounting/certificates">Certificates</a> 配置。</li><li>dont-verify-certificate - 不检查远程设备的证书。接入点不会要求客户端提供证书。</li><li>no-certificates - 不使用证书。TLS 会话使用 2048 位匿名 Diffie-Hellman 密钥交换建立。</li><li>verify-certificate-with-crl - 与 verify-certificate 相同，但还会通过检查证书吊销列表来验证证书是否有效。</li></ul> |
 | **ssid** (*string (0..32 chars)*; Default: ) | SSID（服务集标识符）是在 beacon 中广播的名称，用于标识无线网络。 |
 | **tx-chains** (*list of integer [0..3]*; Default: **0**) | 用于发送的天线。 |
 

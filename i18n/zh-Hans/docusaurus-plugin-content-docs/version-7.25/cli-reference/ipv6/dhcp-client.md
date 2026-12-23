@@ -2,6 +2,10 @@
 title: "dhcp-client"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ipv6/dhcp-client
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -9,25 +13,25 @@ captured_at: '2026-12-12T06:33:11.813Z'
 ## ipv6/dhcp-client 
 **类型：** Directory
 
-The DHCPv6 client requests IPv6 addresses, delegated prefixes (DHCPv6-PD) or other settings from a DHCPv6 server. For an overview and configuration examples, see [DHCPv6 Client](/docs/network-management/dhcp/dhcpv6-client). For how DHCPv6 differs from DHCP for IPv4, see [DHCP](/docs/network-management/dhcp).
+DHCPv6 客户端从 DHCPv6 Server 请求 IPv6 地址、委派前缀（DHCPv6-PD）或其他设置。概述和配置示例请参阅 [DHCPv6 Client](/docs/network-management/dhcp/dhcpv6-client)。如需了解 DHCPv6 与 IPv4 DHCP 的区别，请参阅 [DHCP](/docs/network-management/dhcp)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="D" typ="dynamic">The DHCPv6 client was created dynamically.</ArgTableRow>
-<ArgTableRow arg="X" typ="disabled">The DHCPv6 client is disabled.</ArgTableRow>
-<ArgTableRow arg="I" typ="invalid">The DHCPv6 client configuration is invalid.</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">DHCPv6 客户端是动态创建的。</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">DHCPv6 客户端已禁用。</ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">DHCPv6 客户端配置无效。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">Interface the client runs on. A received address is added to this interface as a dynamic /128 address.</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">客户端运行所在的接口。收到的地址会作为动态 /128 地址添加到该接口上。</ArgTableRow>
 <ArgTableRow arg="request" typ="ubit (info, address, prefix)" mandatory="1">
-What the client requests from the server. One client can request more than one of these:
-- `address` - An IPv6 address (IA_NA), which is added to the client interface as a dynamic /128 address.
-- `prefix` - A delegated prefix (IA_PD), which is added to the IPv6 pool set in `pool-name`.
-- `info` - Only other settings, without an address or prefix (Information-request). The client status is then `idle`.
+客户端向服务器请求的内容。一个客户端可以请求其中的多项：
+- `address` - IPv6 地址（IA_NA），该地址作为动态 /128 地址添加到客户端接口。
+- `prefix` - 委派前缀（IA_PD），该前缀添加到 `pool-name` 中设置的 IPv6 地址池。
+- `info` - 仅请求其他设置，不请求地址或前缀（Information-request）。此时客户端状态为 `idle`。
 </ArgTableRow>
-<ArgTableRow arg="accept-prefix-without-address" typ="bool">When both an address and a prefix are requested: whether to accept a reply that contains a prefix but no address. With `no`, the client keeps soliciting until a server offers both. Default: yes.</ArgTableRow>
-<ArgTableRow arg="add-default-route" typ="bool">Whether to add a default route (`::/0`) through the DHCPv6 server, or through the relay if the reply came through one. DHCPv6 itself does not provide a default gateway. Default: no.</ArgTableRow>
-<ArgTableRow arg="default-route-distance" typ="num">Distance of the default route the client adds. Default: 1.</ArgTableRow>
+<ArgTableRow arg="accept-prefix-without-address" typ="bool">同时请求地址和前缀时：是否接受包含前缀但不包含地址的响应。设为 `no` 时，客户端会持续请求，直到服务器同时提供两者。默认：yes。</ArgTableRow>
+<ArgTableRow arg="add-default-route" typ="bool">是否通过 DHCPv6 服务器添加默认路由（`::/0`）；如果响应经由中继到达，则通过该中继添加。DHCPv6 本身不提供默认网关。默认：no。</ArgTableRow>
+<ArgTableRow arg="default-route-distance" typ="num">客户端添加的默认路由的距离。默认：1。</ArgTableRow>
 <ArgTableRow arg="default-route-tables" typ="object { table: alt { table-distance: composite { table: alt { table-default: enum (default) { default:0xffffffff }
 , table: enum
  }
@@ -37,58 +41,58 @@ What the client requests from the server. One client can request more than one o
 , table: enum
  }
  }
- }">Routing tables to add the default route to, as `table` or `table:distance` entries. `default` is the main routing table, or the VRF routing table when the client interface belongs to a VRF. Default: default.</ArgTableRow>
-<ArgTableRow arg="check-gateway" typ="enum (none | arp | ping | bfd)">Gateway check set on the default route the client adds (`none`, `arp`, `ping` or `bfd`), so the route is only used while its gateway responds. Default: none.</ArgTableRow>
-<ArgTableRow arg="use-peer-dns" typ="bool">Whether to accept the DNS servers advertised by the DHCPv6 server. Default: yes.</ArgTableRow>
-<ArgTableRow arg="use-interface-duid" typ="bool">Whether to use a DUID generated from the MAC address of the client interface, instead of the router's DUID that the router's other DHCPv6 clients and its DHCPv6 server use. Default: no.</ArgTableRow>
-<ArgTableRow arg="custom-duid" typ="string">DUID to send instead of the generated one, in hex, for example `0x0003000102aabbccddee`. Overrides `use-interface-duid`.</ArgTableRow>
-<ArgTableRow arg="validate-server-duid" typ="bool">Whether to check that the DUID sent by the DHCPv6 server is correctly formed. With `no`, an incorrectly formed server DUID is accepted, but its minimum length is still checked. Default: yes.</ArgTableRow>
-<ArgTableRow arg="rapid-commit" typ="bool">Whether to ask for the two-message exchange (Solicit and Reply) with the Rapid Commit option. If the server does not use it, or with `no`, the four-message exchange (Solicit, Advertise, Request, Reply) is used. Default: yes.</ArgTableRow>
-<ArgTableRow arg="allow-reconfigure" typ="bool">Whether to accept Reconfigure messages from the DHCPv6 server. When enabled, the client says so in its Solicit, receives a reconfigure key, and renews immediately when the server sends a Reconfigure message. The RouterOS DHCPv6 server sends Reconfigure messages when its settings change and with the `send-reconfigure` command of the binding. Default: no.</ArgTableRow>
+ }">要将默认路由添加到路由表中的路由表，以 `table` 或 `table:distance` 条目的形式指定。`default` 是主路由表；当客户端接口属于 VRF 时，`default` 则是 VRF 路由表。默认值：default。</ArgTableRow>
+<ArgTableRow arg="check-gateway" typ="enum (none | arp | ping | bfd)">设置默认路由（由客户端添加）的网关检查（`none`、`arp`、`ping` 或 `bfd`），使该路由仅在网关响应时才被使用。默认值：none。</ArgTableRow>
+<ArgTableRow arg="use-peer-dns" typ="bool">是否接受 DHCPv6 服务器通告的 DNS 服务器。默认值：yes。</ArgTableRow>
+<ArgTableRow arg="use-interface-duid" typ="bool">是否使用根据客户端接口的 MAC 地址生成的 DUID，而不使用路由器其他 DHCPv6 客户端及其 DHCPv6 服务器所用的路由器 DUID。默认值：no。</ArgTableRow>
+<ArgTableRow arg="custom-duid" typ="string">要发送的 DUID（十六进制），用于代替自动生成的 DUID，例如 `0x0003000102aabbccddee`。覆盖 `use-interface-duid`。</ArgTableRow>
+<ArgTableRow arg="validate-server-duid" typ="bool">是否检查 DHCPv6 Server 发送的 DUID 格式是否正确。设为 `no` 时，格式不正确的服务器 DUID 也会被接受，但仍会检查其最小长度。默认：yes。</ArgTableRow>
+<ArgTableRow arg="rapid-commit" typ="bool">是否使用 Rapid Commit 选项请求两消息交换（Solicit 和 Reply）。如果服务器不使用该选项，或设为 `no`，则使用四消息交换（Solicit、Advertise、Request、Reply）。默认：yes。</ArgTableRow>
+<ArgTableRow arg="allow-reconfigure" typ="bool">是否接受来自 DHCPv6 Server 的 Reconfigure 消息。启用后，客户端会在其 Solicit 消息中声明这一点，接收 reconfigure key，并在服务器发送 Reconfigure 消息时立即续租。当自身设置变更时，以及通过绑定的 `send-reconfigure` 命令，RouterOS DHCPv6 Server 会发送 Reconfigure 消息。默认：no。</ArgTableRow>
 <ArgTableRow arg="dhcp-options" typ="multi { array-id, option: enum
- }">Options the client sends, selected by name from `/ipv6/dhcp-client/option`. The predefined `fqdn` option sends the router's identity as the client's FQDN (option 39). Default: fqdn.</ArgTableRow>
-<ArgTableRow arg="pool-name" typ="string">Name of the dynamic IPv6 pool the client creates from the received prefix, from which addresses can be assigned to other interfaces. The lifetime of the pool follows the prefix and is extended with each renewal. Applied only when a prefix is requested.</ArgTableRow>
-<ArgTableRow arg="pool-prefix-length" typ="num">Prefix length the pool hands out, for example `64`. It must be equal to or longer than the received prefix. When not set, the length is chosen automatically, for example 64 for a received /56. Applied only when a prefix is requested.</ArgTableRow>
-<ArgTableRow arg="prefix-hint" typ="ip6Prefix">Prefix or prefix length to suggest to the server, for example `::/60` to ask for a /60. The server does not have to follow it. `::/0` sends no hint. Default: ::/0.</ArgTableRow>
+ }">客户端发送的选项，按名称从 `/ipv6/dhcp-client/option` 中选择。预定义的 `fqdn` 选项将路由器标识作为客户端的 FQDN 发送（选项 39）。默认值：fqdn。</ArgTableRow>
+<ArgTableRow arg="pool-name" typ="string">客户端根据接收到的前缀创建的动态 IPv6 池的名称，可从中将地址分配给其他接口。该池的生存期跟随前缀，并在每次续租时延长。仅在请求前缀时应用。</ArgTableRow>
+<ArgTableRow arg="pool-prefix-length" typ="num">池分配的前缀长度，例如 `64`。它必须大于或等于接收到的前缀长度。未设置时，长度会自动选择，例如接收到 /56 时选择 64。仅在请求前缀时应用。</ArgTableRow>
+<ArgTableRow arg="prefix-hint" typ="ip6Prefix">向服务器建议的前缀或前缀长度，例如使用 `::/60` 请求 /60。服务器不必遵循该建议。`::/0` 不发送提示。默认值：::/0。</ArgTableRow>
 <ArgTableRow arg="prefix-address-lists" typ="multi { array-id, prefix-address-list: string
- }">IPv6 firewall address lists to which the received prefix is added as a dynamic entry. Applied only when a prefix is requested.</ArgTableRow>
+ }">将接收到的前缀作为动态条目添加到的 IPv6 防火墙地址列表。仅在请求前缀时应用。</ArgTableRow>
 <ArgTableRow arg="script" typ="alt { script: string
  }">
-Script to run when the client gets, renews or loses an address or a prefix. It runs separately for the prefix and for the address, and receives these variables:
-- `pd-valid` - `1` when the prefix was obtained, `0` when it was lost; empty when the run is about the address.
-- `pd-prefix` - The prefix, with its length.
-- `na-valid` - `1` when the address was obtained, `0` when it was lost; empty when the run is about the prefix.
-- `na-address` - The address.
-- `options` - Array of the options received from the server, indexed by option code.
+当客户端获取、续租或丢失地址或前缀时运行的脚本。它会分别针对前缀和地址运行，并接收以下变量：
+- `pd-valid` - 获取前缀时为 `1`，丢失时为 `0`；当本次运行针对地址时为空。
+- `pd-prefix` - 前缀及其长度。
+- `na-valid` - 获取地址时为 `1`，丢失时为 `0`；当本次运行针对前缀时为空。
+- `na-address` - 地址。
+- `options` - 从服务器接收的选项数组，按选项代码索引。
 </ArgTableRow>
-<ArgTableRow arg="custom-iapd-id" typ="num">Identity association identifier (IAID) to use for the prefix request (IA_PD), instead of the one derived from the client interface.</ArgTableRow>
-<ArgTableRow arg="custom-iana-id" typ="num">Identity association identifier (IAID) to use for the address request (IA_NA), instead of the one derived from the client interface.</ArgTableRow>
+<ArgTableRow arg="custom-iapd-id" typ="num">用于前缀请求（IA_PD）的身份关联标识符（IAID），而不是从客户端接口派生的标识符。</ArgTableRow>
+<ArgTableRow arg="custom-iana-id" typ="num">用于地址请求（IA_NA）的身份关联标识符（IAID），而不是从客户端接口派生的标识符。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="status" typ="enum (stopped | searching... | requesting... | bound | renewing... | rebinding... | stopping... | declining... | error | idle | requesting-info... | confirming...)">
-Current state of the client:
-- `searching...` - Sending Solicit messages and waiting for a server.
-- `requesting...` - Requesting the offered address or prefix.
-- `bound` - The client has its address or prefix.
-- `renewing...` - Renewing with the server that gave the address or prefix.
-- `rebinding...` - The server did not answer the renewal; asking any server.
-- `requesting-info...` - Waiting for the reply to an Information-request (`request=info`).
-- `idle` - The Information-request was answered (`request=info`).
-- `confirming...` - Checking with a server that the address or prefix is still valid for the link.
-- `declining...` - Declining an address.
-- `stopping...` - Sending a Release message.
-- `stopped` - The client is disabled.
-- `error` - The client cannot run.
+客户端当前状态：
+- `searching...` - 发送 Solicit 消息并等待服务器。
+- `requesting...` - 请求所提供的地址或前缀。
+- `bound` - 客户端已获得其地址或前缀。
+- `renewing...` - 向提供该地址或前缀的服务器进行续租。
+- `rebinding...` - 服务器未响应续租；向任意服务器请求。
+- `requesting-info...` - 等待对 Information-request 的应答（`request=info`）。
+- `idle` - Information-request 已得到应答（`request=info`）。
+- `confirming...` - 向服务器确认该地址或前缀在当前链路上仍然有效。
+- `declining...` - 拒绝一个地址。
+- `stopping...` - 发送 Release 消息。
+- `stopped` - 客户端已禁用。
+- `error` - 客户端无法运行。
 </ArgTableRow>
-<ArgTableRow arg="duid" typ="string">DUID the client sends.</ArgTableRow>
-<ArgTableRow arg="dhcp-server-v6" typ="ip6Addr">Address the server's replies came from, usually the link-local address of the DHCPv6 server.</ArgTableRow>
+<ArgTableRow arg="duid" typ="string">客户端发送的 DUID。</ArgTableRow>
+<ArgTableRow arg="dhcp-server-v6" typ="ip6Addr">服务器应答的来源地址，通常是 DHCPv6 服务器的链路本地地址。</ArgTableRow>
 <ArgTableRow arg="prefix" typ="composite { prefix: ip6Prefix
 , expires-after: time
- }">Received prefix and the time until it expires.</ArgTableRow>
+ }">收到的前缀及其过期剩余时间。</ArgTableRow>
 <ArgTableRow arg="address" typ="composite { address: ip6Addr
 , expires-after: time
- }">Received address and the time until it expires.</ArgTableRow>
-<ArgTableRow arg="reconfigure-key" typ="string">Key received from the DHCPv6 server to authenticate its Reconfigure messages. Set only when `allow-reconfigure` is enabled.</ArgTableRow>
-<ArgTableRow arg="reconfigure-last-counter" typ="string">Replay-detection counter of the last Reconfigure message accepted from the DHCPv6 server. It increases with every Reconfigure message.</ArgTableRow>
+ }">已接收的地址以及距离其过期的时间。</ArgTableRow>
+<ArgTableRow arg="reconfigure-key" typ="string">从 DHCPv6 服务器接收的密钥，用于验证其 Reconfigure 消息。仅在启用 `allow-reconfigure` 时设置。</ArgTableRow>
+<ArgTableRow arg="reconfigure-last-counter" typ="string">从 DHCPv6 服务器接受的最后一条 Reconfigure 消息的重放检测计数器。每收到一条 Reconfigure 消息，该计数器都会递增。</ArgTableRow>
 </ArgTable>

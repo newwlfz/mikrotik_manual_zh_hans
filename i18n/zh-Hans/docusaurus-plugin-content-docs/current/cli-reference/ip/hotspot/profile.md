@@ -4,6 +4,10 @@ sidebar_position: 5
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/profile
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -11,50 +15,50 @@ captured_at: '2026-12-21T10:04:37.938Z'
 ## ip/hotspot/profile 
 **类型：** Directory
 
-The `/ip/hotspot/profile` menu lists the server profiles. A profile holds the settings that HotSpot servers share: the address and DNS name of the login page, the login methods, the HTML directory, and the RADIUS settings. See the [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) guide.
+`/ip/hotspot/profile` 菜单列出服务器配置文件。配置文件保存 HotSpot 服务器共享的设置：登录页面的地址和 DNS 名称、登录方式、HTML 目录以及 RADIUS 设置。请参阅 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 指南。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="*" typ="default">The default profile. It cannot be removed.</ArgTableRow>
+<ArgTableRow arg="*" typ="default">默认配置文件。无法删除。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Name of the profile.</ArgTableRow>
-<ArgTableRow arg="hotspot-address" typ="ipAddr">IP address of the HotSpot service, which is the address of the login page.</ArgTableRow>
-<ArgTableRow arg="dns-name" typ="string">DNS name of the login page. The router resolves this name to the HotSpot address for the clients. Empty - the login page uses the IP address.</ArgTableRow>
-<ArgTableRow arg="html-directory" typ="file">Directory with the HotSpot pages. Default: `hotspot`, or `flash/hotspot` on a router that has a `flash` folder in its file list.</ArgTableRow>
-<ArgTableRow arg="html-directory-override" typ="file">Directory with your own HotSpot pages. If it is set and exists, it is used instead of `html-directory`. On a router that has a `flash` folder in its file list, keep the directory in `flash` and set the path with the folder, for example `flash/hs-custom`: files outside `flash` are lost on reboot.</ArgTableRow>
-<ArgTableRow arg="install-hotspot-queue" typ="bool">Whether to create a dynamic simple queue for the HotSpot interface of each server with this profile. The queue uses the `hotspot-default` queue type. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="rate-limit" typ="string">Rate limit in the form `rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority] [rx-rate-min[/tx-rate-min]]]]]`. `rx` is what the router receives from the user (upload), `tx` is what it sends to the user (download). For example, `512k/2M` limits upload to 512 kbps and download to 2 Mbps. The limit applies to all users of the servers with this profile together.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">配置文件名称。</ArgTableRow>
+<ArgTableRow arg="hotspot-address" typ="ipAddr">HotSpot 服务的 IP 地址，即登录页面的地址。</ArgTableRow>
+<ArgTableRow arg="dns-name" typ="string">登录页面的 DNS 名称。路由器会将该名称解析为 HotSpot 地址并提供给客户端。留空时，登录页面使用 IP 地址。</ArgTableRow>
+<ArgTableRow arg="html-directory" typ="file">存放 HotSpot 页面的目录。默认值：`hotspot`；如果路由器的文件列表中有 `flash` 文件夹，则为 `flash/hotspot`。</ArgTableRow>
+<ArgTableRow arg="html-directory-override" typ="file">存放自定义 HotSpot 页面的目录。如果已设置该目录且目录存在，则使用该目录而不使用 `html-directory`。在文件列表中有 `flash` 文件夹的路由器上，请将目录放在 `flash` 中，并在路径中包含该文件夹，例如 `flash/hs-custom`：`flash` 之外的文件在重启后会丢失。</ArgTableRow>
+<ArgTableRow arg="install-hotspot-queue" typ="bool">是否为此配置文件的每个服务器的 HotSpot 接口创建动态简单队列。该队列使用 `hotspot-default` 队列类型。默认值：`no`。</ArgTableRow>
+<ArgTableRow arg="rate-limit" typ="string">速率限制格式为 `rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority] [rx-rate-min[/tx-rate-min]]]]]`。`rx` 是路由器从用户接收的速率（上传），`tx` 是路由器向用户发送的速率（下载）。例如，`512k/2M` 将上传限制为 512 kbps，下载限制为 2 Mbps。该限制适用于使用此配置文件的所有服务器的全部用户。</ArgTableRow>
 <ArgTableRow arg="http-proxy" typ="composite { address: ipAddr
 , port: num [0 .. 65535]
- }">Address and port of a proxy server for the HTTP requests of the clients. `0.0.0.0:0` - no proxy.</ArgTableRow>
-<ArgTableRow arg="smtp-server" typ="ipAddr">Server to which the SMTP connections (TCP port 25) of the clients are redirected. `0.0.0.0` - no redirect.</ArgTableRow>
+ }">用于客户端 HTTP 请求的代理服务器的地址和端口。`0.0.0.0:0` 表示不使用代理。</ArgTableRow>
+<ArgTableRow arg="smtp-server" typ="ipAddr">客户端的 SMTP 连接（TCP 端口 25）重定向到的服务器。`0.0.0.0` 表示不重定向。</ArgTableRow>
 <ArgTableRow arg="login-by" typ="ubit (mac, cookie, http-chap, https, http-pap, trial, mac-cookie)">
-Login methods that the servers with this profile accept. Default: `cookie,http-chap`.
-- `http-chap` - user name and password on the login page; the password is sent as an MD5 hash with a challenge
-- `http-pap` - user name and password on the login page; the password is sent as plain text
-- `https` - user name and password on the login page over HTTPS; needs `ssl-certificate`
-- `cookie` - automatic login with a browser cookie from an earlier login
-- `mac` - automatic login when a user with the MAC address of the device as its name exists
-- `mac-cookie` - automatic login by the MAC address of a device that has logged in before
-- `trial` - login without an account for a limited time
+使用此配置文件接受的服务器所支持的登录方式。默认值：`cookie,http-chap`。
+- `http-chap` - 在登录页面上输入用户名和密码；密码以带质询的 MD5 哈希形式发送
+- `http-pap` - 在登录页面上输入用户名和密码；密码以明文形式发送
+- `https` - 通过 HTTPS 在登录页面上输入用户名和密码；需要 `ssl-certificate`
+- `cookie` - 使用先前登录产生的浏览器 cookie 自动登录
+- `mac` - 当存在以设备 MAC 地址为名称的用户时自动登录
+- `mac-cookie` - 根据先前登录过的设备的 MAC 地址自动登录
+- `trial` - 无需账号即可在限定时间内登录
 </ArgTableRow>
-<ArgTableRow arg="mac-auth-mode" typ="enum (mac-as-username | mac-as-username-and-password) { mac-as-username:0, mac-as-username-and-password:1 }">What is sent for a `mac` login: `mac-as-username` - the MAC address as the user name, with `mac-auth-password` as the password; `mac-as-username-and-password` - the MAC address as both.</ArgTableRow>
-<ArgTableRow arg="mac-auth-password" typ="string">Password for `mac` logins. Use it when the RADIUS server rejects users with an empty password.</ArgTableRow>
-<ArgTableRow arg="http-cookie-lifetime" typ="time">Time for which the cookie of the `cookie` login method is valid. Default: `3d`.</ArgTableRow>
-<ArgTableRow arg="ssl-certificate" typ="enum (none) { none:0 }">Certificate for the `https` login method. It has to be valid for the `dns-name` of the profile. Default: `none`.</ArgTableRow>
-<ArgTableRow arg="split-user-domain" typ="bool">Whether to split a user name given as `user@domain` or `domain\user` into the user name and the domain. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="trial-uptime-limit" typ="time">Time for which a trial user has access. Default: `30m`.</ArgTableRow>
-<ArgTableRow arg="trial-uptime-reset" typ="time">Time after which a device can use the trial again. Default: `1d`.</ArgTableRow>
-<ArgTableRow arg="trial-user-profile" typ="enum ()">User profile from `/ip/hotspot/user/profile` for trial users. Default: `default`.</ArgTableRow>
-<ArgTableRow arg="use-radius" typ="bool">Whether to authenticate users that are not in `/ip/hotspot/user` on a RADIUS server. The server is set in `/radius` with `service=hotspot`. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="radius-accounting" typ="bool">Whether to send accounting records for the sessions to the RADIUS server. Default: `yes`.</ArgTableRow>
+<ArgTableRow arg="mac-auth-mode" typ="enum (mac-as-username | mac-as-username-and-password) { mac-as-username:0, mac-as-username-and-password:1 }">`mac` 登录所发送的内容：`mac-as-username` - 将 MAC 地址作为用户名，密码为 `mac-auth-password`；`mac-as-username-and-password` - MAC 地址同时用作用户名和密码。</ArgTableRow>
+<ArgTableRow arg="mac-auth-password" typ="string">`mac` 登录所用的密码。当 RADIUS 服务器拒绝密码为空的用户时使用。</ArgTableRow>
+<ArgTableRow arg="http-cookie-lifetime" typ="time">`cookie` 登录方式的 cookie 有效期。默认值：`3d`。</ArgTableRow>
+<ArgTableRow arg="ssl-certificate" typ="enum (none) { none:0 }">`https` 登录方法使用的证书。该证书必须对配置文件的 `dns-name` 有效。默认值：`none`。</ArgTableRow>
+<ArgTableRow arg="split-user-domain" typ="bool">是否将以 `user@domain` 或 `domain\user` 形式给出的用户名拆分为用户名和域。默认值：`no`。</ArgTableRow>
+<ArgTableRow arg="trial-uptime-limit" typ="time">试用用户可以访问的时长。默认值：`30m`。</ArgTableRow>
+<ArgTableRow arg="trial-uptime-reset" typ="time">设备可以再次使用试用功能所需等待的时间。默认值：`1d`。</ArgTableRow>
+<ArgTableRow arg="trial-user-profile" typ="enum ()">用于试用用户的 `/ip/hotspot/user/profile` 用户配置。默认：`default`。</ArgTableRow>
+<ArgTableRow arg="use-radius" typ="bool">是否对不在 `/ip/hotspot/user` 中的用户在 RADIUS 服务器上进行认证。服务器在 `/radius` 中设置，`service=hotspot`。默认：`no`。</ArgTableRow>
+<ArgTableRow arg="radius-accounting" typ="bool">是否将会话的计费记录发送到 RADIUS 服务器。默认：`yes`。</ArgTableRow>
 <ArgTableRow arg="radius-interim-update" typ="alt { symbolic-names: enum (received) { received:0 }
 , time-interval: time
- }">Interval of the accounting updates. `received` - the interval that the RADIUS server sends is used.</ArgTableRow>
-<ArgTableRow arg="nas-port-type" typ="enum (ethernet | cable | wireless-802.11) { ethernet:15, cable:17, wireless-802.11:19 }">Value of the NAS-Port-Type attribute sent to the RADIUS server. Default: `wireless-802.11`.</ArgTableRow>
-<ArgTableRow arg="radius-default-domain" typ="string">Domain for the RADIUS requests of this profile. Set the same value as `domain` of a server in `/radius` to use a separate RADIUS server for the profile. All logins of the profile go to that server, also names with another domain. The name is sent as the user typed it, and the domain is in the MS-CHAP-Domain and Mikrotik-Realm attributes.</ArgTableRow>
-<ArgTableRow arg="radius-location-id" typ="string">Value of the WISPr-Location-ID attribute sent to the RADIUS server.</ArgTableRow>
-<ArgTableRow arg="radius-location-name" typ="string">Value of the WISPr-Location-Name attribute sent to the RADIUS server.</ArgTableRow>
-<ArgTableRow arg="radius-mac-format" typ="enum (XX:XX:XX:XX:XX:XX | XXXX:XXXX:XXXX | XXXXXX:XXXXXX | XX-XX-XX-XX-XX-XX | XXXXXX-XXXXXX | XXXXXXXXXXXX | XX XX XX XX XX XX) { XX:XX:XX:XX:XX:XX:0, XXXX:XXXX:XXXX:1, XXXXXX:XXXXXX:2, XX-XX-XX-XX-XX-XX:3, XXXXXX-XXXXXX:4, XXXXXXXXXXXX:5, XX XX XX XX XX XX:6 }">Format of the MAC address of the client in the RADIUS requests. Default: `XX:XX:XX:XX:XX:XX`.</ArgTableRow>
+ }">计费更新的间隔。`received` - 使用 RADIUS 服务器发送的间隔。</ArgTableRow>
+<ArgTableRow arg="nas-port-type" typ="enum (ethernet | cable | wireless-802.11) { ethernet:15, cable:17, wireless-802.11:19 }">发送到 RADIUS 服务器的 NAS-Port-Type 属性值。默认：`wireless-802.11`。</ArgTableRow>
+<ArgTableRow arg="radius-default-domain" typ="string">此配置文件的 RADIUS 请求所使用的域。将其设置为与 `/radius` 中服务器的 `domain` 相同的值，以便为该配置文件使用单独的 RADIUS 服务器。该配置文件的所有登录都会发送到该服务器，即使名称属于其他域也是如此。名称按用户输入的原样发送，域则包含在 MS-CHAP-Domain 和 Mikrotik-Realm 属性中。</ArgTableRow>
+<ArgTableRow arg="radius-location-id" typ="string">发送到 RADIUS 服务器的 WISPr-Location-ID 属性值。</ArgTableRow>
+<ArgTableRow arg="radius-location-name" typ="string">发送到 RADIUS 服务器的 WISPr-Location-Name 属性值。</ArgTableRow>
+<ArgTableRow arg="radius-mac-format" typ="enum (XX:XX:XX:XX:XX:XX | XXXX:XXXX:XXXX | XXXXXX:XXXXXX | XX-XX-XX-XX-XX-XX | XXXXXX-XXXXXX | XXXXXXXXXXXX | XX XX XX XX XX XX) { XX:XX:XX:XX:XX:XX:0, XXXX:XXXX:XXXX:1, XXXXXX:XXXXXX:2, XX-XX-XX-XX-XX-XX:3, XXXXXX-XXXXXX:4, XXXXXXXXXXXX:5, XX XX XX XX XX XX:6 }">RADIUS 请求中客户端 MAC 地址的格式。默认值：`XX:XX:XX:XX:XX:XX`。</ArgTableRow>
 </ArgTable>

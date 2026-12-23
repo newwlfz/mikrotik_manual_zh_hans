@@ -1,16 +1,16 @@
 ---
-title: "CHR：授权"
+title: "CHR：许可"
 description: "CHR 提供四个许可证级别：Free、P1（Perpetual-1）、P10（Perpetual-10）和 P-Unlimited，付费选项可享试用期。许可证为永久有效，与 CHR 系统 ID 绑定，并需通过 MikroTik 账户服务器定期续期。试用许可证可在到期前升级，而已过期的实例"
 tags:
   - 'licensing'
   - 'chr'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/routeros-licensing/chr/chr-licensing
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:30:57.057Z"
+sidebar_label: "CHR：许可"
+translated_at: "2026-12-23T16:32:16.838Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
-sidebar_label: "CHR：授权"
+translation_source: "memory"
 ---
 
 ## 概述 {#overview}

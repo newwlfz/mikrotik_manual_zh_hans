@@ -3,6 +3,10 @@ sidebar_key: "cli-reference/interface/ethernet/switch/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -16,85 +20,85 @@ captured_at: '2026-12-21T10:04:37.938Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="ingress-customer-tpid-override" typ="num">Ingress customer TPID override allows accepting specific frames with a custom customer tag TPID. The default value is for the tag of 802.1Q frames.</ArgTableRow>
-<ArgTableRow arg="egress-customer-tpid-override" typ="num">Egress customer TPID override allows custom identification for egress frames with a customer tag. The default value is for the tag of 802.1Q frames.</ArgTableRow>
-<ArgTableRow arg="ingress-service-tpid-override" typ="num">Ingress service TPID override allows accepting specific frames with a custom service tag TPID. The default value is for the service tag of 802.1AD frames.</ArgTableRow>
-<ArgTableRow arg="egress-service-tpid-override" typ="num">Egress service TPID override allows custom identification for egress frames with a service tag. The default value is for the service tag of 802.1AD frames.</ArgTableRow>
-<ArgTableRow arg="drop-secure-static-mac-move" typ="bool">Prevents MAC relearning of static entries until UFDB timeout if the MAC is already learned on another port.</ArgTableRow>
-<ArgTableRow arg="drop-dynamic-mac-move" typ="bool">Prevents MAC relearning until UFDB timeout if the MAC is already learned on another port.</ArgTableRow>
-<ArgTableRow arg="learn-limit" typ="num">Enable or disable MAC address learning and set the MAC limit on the port. MAC learning limit is disabled by default.</ArgTableRow>
-<ArgTableRow arg="allow-unicast-loopback" typ="bool">Unicast loopback on port. When enabled, it permits sending back when the source port and destination port are the same for known unicast packets.</ArgTableRow>
-<ArgTableRow arg="allow-multicast-loopback" typ="bool">Multicast loopback on port. When enabled, it permits sending back when the source port and destination port are the same for registered multicast or broadcast packets.</ArgTableRow>
-<ArgTableRow arg="action-on-static-station-move" typ="enum (forward | redirect-to-cpu | copy-to-cpu | drop) { forward:0, redirect-to-cpu:1, copy-to-cpu:2, drop:3 }">Action for packets when UFDB already contains a static entry with such a MAC but with a different port.</ArgTableRow>
-<ArgTableRow arg="drop-when-ufdb-entry-src-drop" typ="bool">Enable or disable dropping packets when UFDB entry has action src-drop.</ArgTableRow>
+<ArgTableRow arg="ingress-customer-tpid-override" typ="num">入方向客户 TPID 覆盖允许接受带有自定义客户标签 TPID 的特定帧。默认值对应 802.1Q 帧的标签。</ArgTableRow>
+<ArgTableRow arg="egress-customer-tpid-override" typ="num">出方向客户 TPID 覆盖允许对带有客户标签的出方向帧进行自定义识别。默认值对应 802.1Q 帧的标签。</ArgTableRow>
+<ArgTableRow arg="ingress-service-tpid-override" typ="num">入方向服务 TPID 覆盖允许接受带有自定义服务标签 TPID 的特定帧。默认值对应 802.1AD 帧的服务标签。</ArgTableRow>
+<ArgTableRow arg="egress-service-tpid-override" typ="num">出方向服务 TPID 覆盖允许对带有服务标签的出方向帧进行自定义识别。默认值对应 802.1AD 帧的服务标签。</ArgTableRow>
+<ArgTableRow arg="drop-secure-static-mac-move" typ="bool">当 MAC 已在其他端口上学习到时，在 UFDB 超时之前阻止该静态条目的 MAC 重新学习。</ArgTableRow>
+<ArgTableRow arg="drop-dynamic-mac-move" typ="bool">当 MAC 已在其他端口上学习到时，在 UFDB 超时之前阻止 MAC 重新学习。</ArgTableRow>
+<ArgTableRow arg="learn-limit" typ="num">启用或禁用端口上的 MAC 地址学习，并设置端口上的 MAC 限制。MAC 学习限制默认禁用。</ArgTableRow>
+<ArgTableRow arg="allow-unicast-loopback" typ="bool">端口上的单播环回。启用后，当已知单播数据包的源端口和目标端口相同时，允许将其发回。</ArgTableRow>
+<ArgTableRow arg="allow-multicast-loopback" typ="bool">端口上的组播环回。启用后，当已注册的组播或广播数据包的源端口和目的端口相同时，允许回送。</ArgTableRow>
+<ArgTableRow arg="action-on-static-station-move" typ="enum (forward | redirect-to-cpu | copy-to-cpu | drop) { forward:0, redirect-to-cpu:1, copy-to-cpu:2, drop:3 }">当 UFDB 已包含具有此类 MAC 但端口不同的静态条目时，对数据包执行的操作。</ArgTableRow>
+<ArgTableRow arg="drop-when-ufdb-entry-src-drop" typ="bool">当 UFDB 条目具有 action src-drop 时，启用或禁用丢弃数据包。</ArgTableRow>
 <ArgTableRow arg="isolation-leakage-profile-override" typ="num">
-Custom port profile for port isolation/leakage configurations.
-- Port-level isolation profile 0. Uplink port - allows the port to communicate with all ports in the device.
-- Port-level isolation profile 1. Isolated port - allows the port to communicate only with uplink ports.
-- Port-level isolation profile 2 - 31. Community port - allows communication among the same community ports and uplink ports.
+用于端口隔离/泄漏配置的自定义端口配置文件。
+- 端口级隔离配置文件 0。上行端口——允许该端口与设备中的所有端口通信。
+- 端口级隔离配置文件 1。隔离端口——仅允许该端口与上行端口通信。
+- 端口级隔离配置文件 2 - 31。团体端口——允许相同团体端口之间以及团体端口与上行端口之间通信。
 </ArgTableRow>
-<ArgTableRow arg="vlan-type" typ="enum (edge-port | network-port) { edge-port:0, network-port:1 }">Port VLAN type specifies whether VLAN ID is used in UFDB learning. The network port learns VLAN ID in UFDB, edge port does not - VLAN 0. It can be observed only in IVL learning mode.</ArgTableRow>
-<ArgTableRow arg="allow-fdb-based-vlan-translate" typ="bool">Enable or disable MAC-based VLAN translation on the port.</ArgTableRow>
-<ArgTableRow arg="allow-mac-based-service-vlan-assignment-for" typ="enum (none | untagged-and-priority-tagged-frame-only | tagged-frame-only | all) { none:0, untagged-and-priority-tagged-frame-only:1, tagged-frame-only:2, all:3 }">Frame type for which MAC-based service VLAN translation applies.</ArgTableRow>
-<ArgTableRow arg="allow-mac-based-customer-vlan-assignment-for" typ="enum (none | untagged-and-priority-tagged-frame-only | tagged-frame-only | all) { none:0, untagged-and-priority-tagged-frame-only:1, tagged-frame-only:2, all:3 }">Frame type for which MAC-based customer VLAN translation applies.</ArgTableRow>
-<ArgTableRow arg="filter-untagged-frame" typ="bool">Whether to filter untagged frames on the port.</ArgTableRow>
-<ArgTableRow arg="filter-priority-tagged-frame" typ="bool">Whether to filter tagged frames with priority on the port.</ArgTableRow>
-<ArgTableRow arg="filter-tagged-frame" typ="bool">Whether to filter tagged frames on the port.</ArgTableRow>
+<ArgTableRow arg="vlan-type" typ="enum (edge-port | network-port) { edge-port:0, network-port:1 }">端口 VLAN 类型指定 UFDB 学习中是否使用 VLAN ID。网络端口在 UFDB 中学习 VLAN ID，边缘端口不学习 - VLAN 0。该行为仅在 IVL 学习模式下可观察到。</ArgTableRow>
+<ArgTableRow arg="allow-fdb-based-vlan-translate" typ="bool">启用或禁用端口上基于 MAC 的 VLAN 转换。</ArgTableRow>
+<ArgTableRow arg="allow-mac-based-service-vlan-assignment-for" typ="enum (none | untagged-and-priority-tagged-frame-only | tagged-frame-only | all) { none:0, untagged-and-priority-tagged-frame-only:1, tagged-frame-only:2, all:3 }">基于 MAC 的服务 VLAN 转换适用的帧类型。</ArgTableRow>
+<ArgTableRow arg="allow-mac-based-customer-vlan-assignment-for" typ="enum (none | untagged-and-priority-tagged-frame-only | tagged-frame-only | all) { none:0, untagged-and-priority-tagged-frame-only:1, tagged-frame-only:2, all:3 }">基于 MAC 的客户 VLAN 转换适用的帧类型。</ArgTableRow>
+<ArgTableRow arg="filter-untagged-frame" typ="bool">是否在端口上过滤未标记帧。</ArgTableRow>
+<ArgTableRow arg="filter-priority-tagged-frame" typ="bool">是否在端口上过滤带优先级的已标记帧。</ArgTableRow>
+<ArgTableRow arg="filter-tagged-frame" typ="bool">是否在端口上过滤已标记帧。</ArgTableRow>
 <ArgTableRow arg="egress-vlan-tag-table-lookup-key" typ="enum (egress-vid | according-to-bridge-type) { egress-vid:0, according-to-bridge-type:1 }">
-Egress VLAN table (VLAN Tagging) lookup:
-- `egress-vid` - lookup VLAN ID is `CVID` when an Edge port is configured, `SVID` when a Network port.
-- `according-to-bridge-type` - lookup VLAN ID is `CVID` when a customer VLAN bridge is configured, `SVID` when a service VLAN bridge.
+出口 VLAN 表（VLAN Tagging）查找：
+- `egress-vid` - 配置为 Edge port 时，查找的 VLAN ID 为 `CVID`；配置为 Network port 时，为 `SVID`。
+- `according-to-bridge-type` - 配置为客户 VLAN 网桥时，查找的 VLAN ID 为 `CVID`；配置为服务 VLAN 网桥时，为 `SVID`。
 </ArgTableRow>
-<ArgTableRow arg="egress-vlan-mode" typ="enum (untagged | tagged | unmodified) { untagged:0, tagged:1, unmodified:2 }">Egress VLAN tagging action on the port.</ArgTableRow>
-<ArgTableRow arg="ingress-mirror-to" typ="enum (none | mirror0 | mirror1) { none:0xffffffff, mirror0:0, mirror1:1 }">Analyzer port for port-based ingress mirroring.</ArgTableRow>
+<ArgTableRow arg="egress-vlan-mode" typ="enum (untagged | tagged | unmodified) { untagged:0, tagged:1, unmodified:2 }">端口上的出方向 VLAN 标记操作。</ArgTableRow>
+<ArgTableRow arg="ingress-mirror-to" typ="enum (none | mirror0 | mirror1) { none:0xffffffff, mirror0:0, mirror1:1 }">用于基于端口的入方向镜像的分析器端口。</ArgTableRow>
 <ArgTableRow arg="ingress-mirroring-according-to-vlan" typ="bool"></ArgTableRow>
-<ArgTableRow arg="egress-mirror-to" typ="enum (none | mirror0 | mirror1) { none:0xffffffff, mirror0:0, mirror1:1 }">Analyzer port for port-based egress mirroring.</ArgTableRow>
+<ArgTableRow arg="egress-mirror-to" typ="enum (none | mirror0 | mirror1) { none:0xffffffff, mirror0:0, mirror1:1 }">用于基于端口的出方向镜像的分析器端口。</ArgTableRow>
 <ArgTableRow arg="qos-scheme-precedence" typ="multi { array-id, qos-type: enum (pcp-based | vlan-based | protocol-based | da-based | sa-based | dscp-based | ingress-acl-based) { pcp-based:0, vlan-based:1, protocol-based:2, da-based:3, sa-based:4, dscp-based:5, ingress-acl-based:6 }
- }">Specifies applied QoS assignment schemes on the ingress of the port.</ArgTableRow>
-<ArgTableRow arg="default-customer-pcp" typ="num">Default customer PCP of the port.</ArgTableRow>
-<ArgTableRow arg="default-service-pcp" typ="num">Default service PCP of the port.</ArgTableRow>
+ }">指定应用于端口入方向的 QoS 分配方案。</ArgTableRow>
+<ArgTableRow arg="default-customer-pcp" typ="num">端口的默认客户 PCP。</ArgTableRow>
+<ArgTableRow arg="default-service-pcp" typ="num">端口的默认服务 PCP。</ArgTableRow>
 <ArgTableRow arg="pcp-propagation-for-initial-pcp" typ="bool">
-Enables or disables PCP propagation for initial PCP assignment on ingress.
-- If the port `vlan-type` is an Edge port, the service PCP is copied from the customer PCP.
-- If the port `vlan-type` is a Network port, the customer PCP is copied from the service PCP.
+启用或禁用入口初始 PCP 分配的 PCP 传播。
+- 如果端口 `vlan-type` 为 Edge 端口，则服务 PCP 从客户 PCP 复制。
+- 如果端口 `vlan-type` 为 Network 端口，则客户 PCP 从服务 PCP 复制。
 </ArgTableRow>
-<ArgTableRow arg="egress-pcp-propagation" typ="bool">Enables or disables egress PCP propagation. If the port `vlan-type` is an Edge port, the service PCP is copied from the customer PCP. If the port `vlan-type` is a Network port, the customer PCP is copied from the service PCP.</ArgTableRow>
-<ArgTableRow arg="dscp-based-qos-dscp-to-dscp-mapping" typ="bool">Enables or disables DSCP to internal DSCP mapping on the port.</ArgTableRow>
-<ArgTableRow arg="pcp-or-dscp-based-qos-change-dei" typ="bool">Enables or disables PCP or DSCP based DEI change on the port.</ArgTableRow>
-<ArgTableRow arg="pcp-or-dscp-based-qos-change-pcp" typ="bool">Enables or disables PCP or DSCP based PCP change on the port.</ArgTableRow>
-<ArgTableRow arg="pcp-or-dscp-based-qos-change-dscp" typ="bool">Enables or disables PCP or DSCP based DSCP change on the port.</ArgTableRow>
+<ArgTableRow arg="egress-pcp-propagation" typ="bool">启用或禁用出口 PCP 传播。如果端口 `vlan-type` 为 Edge 端口，则服务 PCP 从客户 PCP 复制。如果端口 `vlan-type` 为 Network 端口，则客户 PCP 从服务 PCP 复制。</ArgTableRow>
+<ArgTableRow arg="dscp-based-qos-dscp-to-dscp-mapping" typ="bool">在端口上启用或禁用 DSCP 到内部 DSCP 的映射。</ArgTableRow>
+<ArgTableRow arg="pcp-or-dscp-based-qos-change-dei" typ="bool">在端口上启用或禁用基于 PCP 或 DSCP 的 DEI 更改。</ArgTableRow>
+<ArgTableRow arg="pcp-or-dscp-based-qos-change-pcp" typ="bool">在端口上启用或禁用基于 PCP 或 DSCP 的 PCP 更改。</ArgTableRow>
+<ArgTableRow arg="pcp-or-dscp-based-qos-change-dscp" typ="bool">在端口上启用或禁用基于 PCP 或 DSCP 的 DSCP 更改。</ArgTableRow>
 <ArgTableRow arg="pcp-based-qos-drop-precedence-mapping" typ="object { range-and-drop-precedence: composite { pcp-dei-range: range [ .. 15]
 , drop-precedence: enum (green | yellow | red | drop)
  }
- }">The new value of drop precedence for the PCP/DEI to drop precedence (drop | green | red | yellow) mapping. Multiple mappings are allowed separated by a comma e.g. "0-7:yellow,8-15:red".</ArgTableRow>
+ }">PCP/DEI 到丢弃优先级（drop | green | red | yellow）映射的新丢弃优先级值。允许使用逗号分隔多个映射，例如 “0-7:yellow,8-15:red”。</ArgTableRow>
 <ArgTableRow arg="pcp-based-qos-dscp-mapping" typ="object { range-and-dscp: composite { pcp-dei-range: range [ .. 15]
 , dscp: num [ .. 63]
  }
- }">The new value of DSCP for the PCP/DEI to DSCP mapping. Multiple mappings are allowed separated by a comma e.g. "0-7:25,8-15:50".</ArgTableRow>
+ }">PCP/DEI 到 DSCP 映射的新 DSCP 值。允许使用逗号分隔多个映射，例如 “0-7:25,8-15:50”。</ArgTableRow>
 <ArgTableRow arg="pcp-based-qos-dei-mapping" typ="object { range-and-dei: composite { pcp-dei-range: range [ .. 15]
 , dei: num [ .. 1]
  }
- }">The new value of DEI for the PCP/DEI to DEI mapping. Multiple mappings are allowed separated by a comma e.g. "0-7:0,8-15:1".</ArgTableRow>
+ }">PCP/DEI 到 DEI 映射的新 DEI 值。允许使用逗号分隔多个映射，例如 “0-7:0,8-15:1”。</ArgTableRow>
 <ArgTableRow arg="pcp-based-qos-pcp-mapping" typ="object { range-and-pcp: composite { pcp-dei-range: range [ .. 15]
 , pcp: num [ .. 7]
  }
- }">The new value of PCP for the PCP/DEI to PCP mapping. Multiple mappings are allowed separated by a comma e.g. "0-7:3,8-15:4".</ArgTableRow>
+ }">PCP/DEI 到 PCP 映射的新 PCP 值。允许使用逗号分隔多个映射，例如 “0-7:3,8-15:4”。</ArgTableRow>
 <ArgTableRow arg="pcp-based-qos-priority-mapping" typ="object { range-and-priority: composite { pcp-dei-range: range [ .. 15]
 , priority: num [ .. 15]
  }
- }">The new value of internal priority for the PCP/DEI to priority mapping. Multiple mappings are allowed separated by a comma e.g. "0-7:5,8-15:15".</ArgTableRow>
+ }">PCP/DEI 到优先级映射的新内部优先级值。允许使用多个映射，以逗号分隔，例如 "0-7:5,8-15:15"。</ArgTableRow>
 <ArgTableRow arg="priority-to-queue" typ="object { priority-range-and-queue: composite { priority-range: range [ .. 15]
 , queue: num [ .. 7]
  }
- }">Internal priority (0..15) mapping to queue (0..7) per port.</ArgTableRow>
+ }">每个端口上内部优先级（0..15）到队列（0..7）的映射。</ArgTableRow>
 <ArgTableRow arg="per-queue-scheduling" typ="object { scheduling-type-and-weight: composite { scheduling-type: enum (strict-priority | wrr-group0 | wrr-group1) { strict-priority:0, wrr-group0:1, wrr-group1:2 }
 , weight: [ num [ .. 255]]
  }
- }">Set port to use either strict or weighted round robin policy for traffic shaping for each queue group.</ArgTableRow>
-<ArgTableRow arg="custom-drop-counter-includes" typ="ubit (device-loopback, fdb-hash-violation, exceeded-port-learn-limitation, dynamic-station-move, static-station-move, ufdb-source-drop, host-source-drop, unknown-host, ingress-vlan-filtered)">Custom include to count dropped packets for switch port custom-drop-packet counter.</ArgTableRow>
-<ArgTableRow arg="queue-custom-drop-counter0-includes" typ="ubit (red, yellow, green, queue0, queue1, queue2, queue3, queue4, queue5, queue6, queue7)">Custom include to count dropped packets for switch port tx-queue-custom0-drop-packet and bytes for tx-queue-custom0-drop-byte counter.</ArgTableRow>
-<ArgTableRow arg="queue-custom-drop-counter1-includes" typ="ubit (red, yellow, green, queue0, queue1, queue2, queue3, queue4, queue5, queue6, queue7)">Custom include to count dropped packets for switch port tx-queue-custom1-drop-packet and bytes for tx-queue-custom1-drop-byte counter.</ArgTableRow>
-<ArgTableRow arg="policy-drop-counter-includes" typ="ubit (ingress-policing, ingress-acl, egress-policing, egress-acl)">Custom include to count dropped packets for switch port policy-drop-packet counter.</ArgTableRow>
+ }">设置端口在每个队列组上使用严格策略或加权轮询策略进行流量整形。</ArgTableRow>
+<ArgTableRow arg="custom-drop-counter-includes" typ="ubit (device-loopback, fdb-hash-violation, exceeded-port-learn-limitation, dynamic-station-move, static-station-move, ufdb-source-drop, host-source-drop, unknown-host, ingress-vlan-filtered)">自定义 include，用于为交换机端口 custom-drop-packet 计数器统计丢弃的数据包。</ArgTableRow>
+<ArgTableRow arg="queue-custom-drop-counter0-includes" typ="ubit (red, yellow, green, queue0, queue1, queue2, queue3, queue4, queue5, queue6, queue7)">用于统计交换机端口 tx-queue-custom0-drop-packet 丢弃的数据包数量和 tx-queue-custom0-drop-byte 计数器字节数的自定义 include。</ArgTableRow>
+<ArgTableRow arg="queue-custom-drop-counter1-includes" typ="ubit (red, yellow, green, queue0, queue1, queue2, queue3, queue4, queue5, queue6, queue7)">用于统计交换机端口 tx-queue-custom1-drop-packet 丢弃的数据包数量和 tx-queue-custom1-drop-byte 计数器字节数的自定义 include。</ArgTableRow>
+<ArgTableRow arg="policy-drop-counter-includes" typ="ubit (ingress-policing, ingress-acl, egress-policing, egress-acl)">用于统计交换机端口 policy-drop-packet 计数器丢弃的数据包数量的自定义 include。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
@@ -359,43 +363,43 @@ Enables or disables PCP propagation for initial PCP assignment on ingress.
 **系统能力：** rbswitch
 **类型：** Directory
 
-The ports of the switch chips. Which properties a port has depends on the switch chip model, see [Switch chip features](/docs/bridging-and-switching/switch-chip-features) and [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features).
+交换机芯片的端口。端口具有哪些属性取决于交换机芯片型号，请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features) 和 [Marvell Prestera 交换机芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="R" typ="running">Running: the port has a link.</ArgTableRow>
+<ArgTableRow arg="R" typ="running">Running：端口已建立链路。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="vlan-mode" typ="enum (disabled | fallback | check | secure) { disabled:0, fallback:1, check:2, secure:3 }" syscap="oldswitch">
-Changes the VLAN lookup mechanism against the VLAN table (`/interface/ethernet/switch/vlan`) for ingress traffic. Only on switch chips with a VLAN table in this menu (QCA8337, Atheros8327, Atheros8316, Atheros8227, Atheros7240).
-- `disabled` (default) - Disables checking against the VLAN table completely for ingress traffic. No traffic is dropped when set on the ingress port.
-- `fallback` - Checks tagged traffic against the VLAN table for ingress traffic and forwards all untagged traffic. If ingress traffic is tagged and the egress port is not found in the VLAN table for the appropriate VLAN ID, traffic is dropped. If a VLAN ID is not found in the VLAN table, traffic is forwarded. Used to allow known VLANs only in specific ports.
-- `check` - Checks tagged traffic against the VLAN table for ingress traffic and drops all untagged traffic. If ingress traffic is tagged and the egress port is not found in the VLAN table for the appropriate VLAN ID, traffic is dropped.
-- `secure` - Checks tagged traffic against the VLAN table for ingress traffic and drops all untagged traffic. Both ingress and egress ports must be found in the VLAN table for the appropriate VLAN ID, otherwise traffic is dropped.
+更改入站流量针对 VLAN 表（`/interface/ethernet/switch/vlan`）的 VLAN 查找机制。仅适用于此菜单中带有 VLAN 表的交换芯片（QCA8337、Atheros8327、Atheros8316、Atheros8227、Atheros7240）。
+- `disabled`（默认）：完全禁用入站流量对 VLAN 表的检查。在入站端口上设置时不会丢弃任何流量。
+- `fallback`：对入站流量中的带标签流量按 VLAN 表进行检查，并转发所有不带标签的流量。如果入站流量带标签，且 VLAN 表中没有相应 VLAN ID 的出站端口，则丢弃该流量。如果在 VLAN 表中找不到某个 VLAN ID，则转发该流量。用于仅允许特定端口使用已知 VLAN。
+- `check`：对入站流量中的带标签流量按 VLAN 表进行检查，并丢弃所有不带标签的流量。如果入站流量带标签，且 VLAN 表中没有相应 VLAN ID 的出站端口，则丢弃该流量。
+- `secure`：对入站流量中的带标签流量按 VLAN 表进行检查，并丢弃所有不带标签的流量。对于相应 VLAN ID，入站端口和出站端口都必须存在于 VLAN 表中，否则丢弃该流量。
 </ArgTableRow>
 <ArgTableRow arg="vlan-header" typ="enum (leave-as-is | always-strip | add-if-missing) { leave-as-is:0, always-strip:1, add-if-missing:2 }" syscap="oldswitch">
-Sets the action performed on the port for egress traffic. Only on switch chips with a VLAN table in this menu.
-- `leave-as-is` (default) - Does not add or remove a VLAN tag on egress traffic. Used for hybrid ports.
-- `always-strip` - Removes a VLAN tag on egress traffic. Used for access ports.
-- `add-if-missing` - Adds a VLAN tag on egress traffic, using `default-vlan-id` from the ingress port. Used for trunk ports.
+设置端口对出站流量执行的操作。仅适用于此菜单中带有 VLAN 表的交换芯片。
+- `leave-as-is`（默认）：不对出站流量添加或移除 VLAN 标签。用于混合端口。
+- `always-strip`：移除出站流量的 VLAN 标签。用于接入端口。
+- `add-if-missing`：为出站流量添加 VLAN 标签，并使用入站端口的 `default-vlan-id`。用于 Trunk 端口。
 </ArgTableRow>
-<ArgTableRow arg="default-vlan-id" typ="num" syscap="oldswitch">Adds a VLAN tag with the specified VLAN ID on all untagged ingress traffic on a port. Use it with `vlan-header=always-strip` to configure the port as an access port. For hybrid ports, `default-vlan-id` is used to tag untagged traffic. If two ports have the same `default-vlan-id`, the VLAN tag is not added, because the switch chip assumes that traffic is forwarded between access ports. Values: `auto` or 0..4095. Default: `auto`.</ArgTableRow>
-<ArgTableRow arg="mirror-ingress" typ="bool" syscap="switch-mirror-prestera">Whether to send a copy of the ingress packets to the mirroring target: `mirror-target` in `/interface/ethernet/switch`, or `mirror-ingress-target` on the 88E6393X, 88E6191X and 88E6190 switch chips. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="mirror-egress" typ="bool" syscap="switch-mirror-prestera">Whether to send a copy of the egress packets to the mirroring target: `mirror-target` in `/interface/ethernet/switch`, or `mirror-egress-target` on the 88E6393X, 88E6191X and 88E6190 switch chips. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="mirror-ingress-target" typ="enum (none) { none:0 }" syscap="switch-mv88e6xxx">Selects a single mirroring ingress target port. Mirrored packets from `mirror-ingress` will be sent to the selected port. Only on the 88E6393X, 88E6191X and 88E6190 switch chips. Default: `none`.</ArgTableRow>
-<ArgTableRow arg="ingress-rate" typ="num" syscap="oldswitch">Limits the received (ingress) traffic on the port, in bits per second (for example `10M`). Traffic that exceeds the limit is dropped, which can make TCP reach less than the set rate. On the QCA8337, Atheros8327, Atheros8316, Atheros8227 and Atheros7240 switch chips, use the `bandwidth` property in `/interface/ethernet` instead.</ArgTableRow>
-<ArgTableRow arg="egress-rate" typ="num" syscap="oldswitch">Limits the transmitted (egress) traffic on the port, in bits per second (for example `5M`). The shaper queues packets that exceed the limit instead of dropping them, and drops packets when the queue is full. On the 98DX224S, 98DX226S, 98DX2528 and 98DX3236 switch chips, the limit does not work correctly on 10 Gbps ports that are linked at 10 Mbps, 100 Mbps, 1 Gbps, 2.5 Gbps or 5 Gbps. On the QCA8337, Atheros8327, Atheros8316, Atheros8227 and Atheros7240 switch chips, use the `bandwidth` property in `/interface/ethernet` instead.</ArgTableRow>
-<ArgTableRow arg="storm-rate" typ="num" syscap="crs_prestera">Traffic storm control: limits the ingress traffic types selected with `limit-broadcasts`, `limit-unknown-multicasts` and `limit-unknown-unicasts` to this percentage of the link speed. For example, `storm-rate=10` on a 1 Gbps link allows 100 Mbps of that traffic. On the 98DX224S, 98DX226S, 98DX2528 and 98DX3236 switch chips, the limit does not work correctly on 10 Gbps ports that are linked at 10 Mbps, 100 Mbps, 1 Gbps, 2.5 Gbps or 5 Gbps. Range: 0..100. Default: `100`.</ArgTableRow>
-<ArgTableRow arg="limit-unknown-unicasts" typ="bool" syscap="crs_prestera">Whether `storm-rate` limits unknown unicast traffic on the port: frames whose destination MAC address has no host entry in the switch. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="limit-unknown-multicasts" typ="bool" syscap="crs_prestera">Whether `storm-rate` limits unknown multicast traffic on the port: multicast frames whose group has no entry in `/interface/bridge/mdb`. The 98DX224S, 98DX226S, 98DX2528 and 98DX3236 switch chips cannot tell unknown multicast from other multicast traffic and limit all multicast traffic. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="limit-broadcasts" typ="bool" syscap="crs_prestera">Whether `storm-rate` limits broadcast traffic on the port. Default: `yes`.</ArgTableRow>
-<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">Layer 3 hardware offloading on this port. With `no`, it disables hardware routing from and to this port only; the port can still take part in FastTrack connection offloading. Set it on both the ingress and the egress port: with `no` only on the ingress port, the hardware can still route the packets. See [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading).</ArgTableRow>
+<ArgTableRow arg="default-vlan-id" typ="num" syscap="oldswitch">为端口上所有不带标签的入站流量添加带有指定 VLAN ID 的 VLAN 标签。与 `vlan-header=always-strip` 配合使用，可将端口配置为接入端口。对于混合端口，`default-vlan-id` 用于为不带标签的流量添加标签。如果两个端口具有相同的 `default-vlan-id`，则不会添加 VLAN 标签，因为交换芯片假定流量在接入端口之间转发。取值：`auto` 或 0..4095。默认值：`auto`。</ArgTableRow>
+<ArgTableRow arg="mirror-ingress" typ="bool" syscap="switch-mirror-prestera">是否将入口数据包的副本发送到镜像目标：在 `/interface/ethernet/switch` 中为 `mirror-target`，或在 88E6393X、88E6191X 和 88E6190 交换芯片上为 `mirror-ingress-target`。默认值：`no`。</ArgTableRow>
+<ArgTableRow arg="mirror-egress" typ="bool" syscap="switch-mirror-prestera">是否将出口数据包的副本发送到镜像目标：在 `/interface/ethernet/switch` 中为 `mirror-target`，或在 88E6393X、88E6191X 和 88E6190 交换芯片上为 `mirror-egress-target`。默认值：`no`。</ArgTableRow>
+<ArgTableRow arg="mirror-ingress-target" typ="enum (none) { none:0 }" syscap="switch-mv88e6xxx">选择单个镜像入口目标端口。来自 `mirror-ingress` 的镜像数据包将发送到所选端口。仅适用于 88E6393X、88E6191X 和 88E6190 交换芯片。默认值：`none`。</ArgTableRow>
+<ArgTableRow arg="ingress-rate" typ="num" syscap="oldswitch">限制端口上接收的（入口）流量，单位为比特每秒（例如 `10M`）。超出限制的流量会被丢弃，这可能导致 TCP 无法达到设定的速率。在 QCA8337、Atheros8327、Atheros8316、Atheros8227 和 Atheros7240 交换芯片上，请改用 `/interface/ethernet` 中的 `bandwidth` 属性。</ArgTableRow>
+<ArgTableRow arg="egress-rate" typ="num" syscap="oldswitch">限制端口上传输的（出方向）流量，单位为比特每秒（例如 `5M`）。整形器会将超出限制的数据包排队而不是丢弃，并在队列满时丢弃数据包。在 98DX224S、98DX226S、98DX2528 和 98DX3236 交换芯片上，该限制在速率为 10 Gbps 但实际链路速率为 10 Mbps、100 Mbps、1 Gbps、2.5 Gbps 或 5 Gbps 的端口上无法正常工作。在 QCA8337、Atheros8327、Atheros8316、Atheros8227 和 Atheros7240 交换芯片上，请改用 `/interface/ethernet` 中的 `bandwidth` 属性。</ArgTableRow>
+<ArgTableRow arg="storm-rate" typ="num" syscap="crs_prestera">流量风暴控制：将通过 `limit-broadcasts`、`limit-unknown-multicasts` 和 `limit-unknown-unicasts` 选定的入方向流量类型限制为链路速率的此百分比。例如，在 1 Gbps 链路上设置 `storm-rate=10` 可允许 100 Mbps 的该类流量。在 98DX224S、98DX226S、98DX2528 和 98DX3236 交换芯片上，该限制在速率为 10 Gbps 但实际链路速率为 10 Mbps、100 Mbps、1 Gbps、2.5 Gbps 或 5 Gbps 的端口上无法正常工作。范围：0..100。默认值：`100`。</ArgTableRow>
+<ArgTableRow arg="limit-unknown-unicasts" typ="bool" syscap="crs_prestera">`storm-rate` 是否限制端口上的未知单播流量：即目的 MAC 地址在交换机中无主机表项的帧。默认值：`no`。</ArgTableRow>
+<ArgTableRow arg="limit-unknown-multicasts" typ="bool" syscap="crs_prestera">`storm-rate` 是否限制端口上的未知组播流量：即组在 `/interface/bridge/mdb` 中无表项的组播帧。98DX224S、98DX226S、98DX2528 和 98DX3236 交换芯片无法区分未知组播与其他组播流量，会限制所有组播流量。默认值：`no`。</ArgTableRow>
+<ArgTableRow arg="limit-broadcasts" typ="bool" syscap="crs_prestera">`storm-rate` 是否限制端口上的广播流量。默认值：`yes`。</ArgTableRow>
+<ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">此端口的第 3 层硬件卸载。设为 `no` 时，仅禁用与该端口之间的硬件路由；该端口仍可参与 FastTrack 连接卸载。需同时在入口端口和出口端口上设置：若仅入口端口设为 `no`，硬件仍可路由这些数据包。详情请参阅 [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading)。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Name of the switch port.</ArgTableRow>
-<ArgTableRow arg="switch" typ="enum">Switch chip the port belongs to.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">交换机端口的名称。</ArgTableRow>
+<ArgTableRow arg="switch" typ="enum">端口所属的交换机芯片。</ArgTableRow>
 <ArgTableRow arg="driver-rx-byte" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="driver-rx-packet" typ="multi { counter: num

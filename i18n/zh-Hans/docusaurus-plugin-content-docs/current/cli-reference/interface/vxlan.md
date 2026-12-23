@@ -3,6 +3,10 @@ sidebar_key: "cli-reference/interface/vxlan"
 title: "vxlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vxlan
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -10,93 +14,93 @@ captured_at: '2026-12-21T10:04:37.938Z'
 ## interface/vxlan 
 **类型：** Directory
 
-Create and configure Virtual eXtensible Local Area Network (VXLAN) interfaces for Layer 2 overlays over routed IPv4 or IPv6 underlays. Interfaces can carry a `comment`. See the [VXLAN guide](/docs/cli-reference/interface/vxlan) for forwarding, configuration examples, and hardware offload.
+创建并配置 Virtual eXtensible Local Area Network (VXLAN) 接口，用于在路由式 IPv4 或 IPv6 底层网络之上构建二层覆盖网络。接口可携带 `comment`。有关转发、配置示例和硬件卸载的信息，请参阅 [VXLAN 指南](/docs/cli-reference/interface/vxlan)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">Whether the VXLAN interface is disabled. New interfaces are enabled by default.</ArgTableRow>
-<ArgTableRow arg="R" typ="running">Whether the VXLAN interface is running.</ArgTableRow>
-<ArgTableRow arg="H" typ="hw-offloaded">Whether the VXLAN interface is hardware-offloaded on a supported device.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">VXLAN 接口是否已禁用。新接口默认启用。</ArgTableRow>
+<ArgTableRow arg="R" typ="running">VXLAN 接口是否正在运行。</ArgTableRow>
+<ArgTableRow arg="H" typ="hw-offloaded">VXLAN 接口是否在受支持的设备上启用了硬件卸载。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">Name of the VXLAN interface. Default: `vxlan1`.</ArgTableRow>
-<ArgTableRow arg="mtu" typ="num">Maximum transmission unit of the VXLAN interface. VXLAN adds 50 bytes of overhead over IPv4 and 70 bytes over IPv6; each inner 802.1Q tag adds another 4 bytes. Ensure that encapsulated Ethernet frames fit the underlay MTU, or reduce the frame or VXLAN MTU to prevent fragmentation and packet loss. Default: `1500`.</ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr">Static MAC address of the VXLAN interface. If unset, RouterOS assigns a randomly generated address that persists when the interface is disabled and re-enabled. Default: automatically generated.</ArgTableRow>
-<ArgTableRow arg="vni" typ="num" mandatory="1">VXLAN Network Identifier (VNI) of the overlay segment. VNI values must be unique across VXLAN interfaces on the router. Range: `1..16777215`.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">VXLAN 接口的名称。默认值：`vxlan1`。</ArgTableRow>
+<ArgTableRow arg="mtu" typ="num">VXLAN 接口的最大传输单元。VXLAN 在 IPv4 上增加 50 字节开销，在 IPv6 上增加 70 字节；每个内部 802.1Q 标签再增加 4 字节。确保封装的以太网帧适合底层 MTU，或减小帧或 VXLAN 的 MTU，以防止分片和数据包丢失。默认：`1500`。</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">VXLAN 接口的静态 MAC 地址。如果未设置，RouterOS 会分配一个随机生成的地址，该地址在接口被禁用并重新启用后仍然保留。默认：自动生成。</ArgTableRow>
+<ArgTableRow arg="vni" typ="num" mandatory="1">覆盖网段的 VXLAN 网络标识符（VNI）。VNI 值在路由器上的所有 VXLAN 接口中必须唯一。范围：`1..16777215`。</ArgTableRow>
 <ArgTableRow arg="group" typ="alt { address: ipAddr
 , ipv6-address: ip6Addr
- }">Multicast group address used to forward broadcast, unknown-unicast, and multicast (BUM) traffic between VTEPs. This property requires `interface`. Setting `group` updates `vteps-ip-version` to the group address family. The underlay must provide multicast connectivity between VTEPs. A multicast underlay disables hardware offload on devices that support VXLAN offload. Default: unset.</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum">Interface used for multicast forwarding. The router joins the group on this interface, and VXLAN sends the outer packets out through it, whatever the underlay route to the group points at. This property requires `group`. A multicast underlay disables hardware offload on devices that support VXLAN offload. Default: unset.</ArgTableRow>
-<ArgTableRow arg="port" typ="num">UDP port on which the VTEP listens and the destination port for packets sent to remote VTEPs. It does not fix the outer UDP source port. VXLAN interfaces that share a UDP port must use the same `checksum` setting and `vtep-vrf`. Range: `1..65535`. Default: `4789`.</ArgTableRow>
-<ArgTableRow arg="local-address" typ="address (flags=46)">Local source address for outer VXLAN packets. If unset, RouterOS selects an address from the underlay egress interface. Setting this property updates `vteps-ip-version` to the local address family. Default: unset.</ArgTableRow>
+ }">用于在 VTEP 之间转发广播、未知单播和组播（BUM）流量的组播组地址。该属性需要 `interface`。设置 `group` 会将 `vteps-ip-version` 更新为组地址的地址族。底层必须提供 VTEP 之间的组播连接。组播底层会在支持 VXLAN 硬件卸载的设备上禁用硬件卸载。默认：未设置。</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum">用于组播转发的接口。路由器在该接口上加入组，VXLAN 通过该接口发送外层数据包，无论指向该组的下层路由指向何处。此属性需要配合 `group` 使用。使用组播下层会禁用支持 VXLAN 硬件卸载的设备上的硬件卸载。默认值：未设置。</ArgTableRow>
+<ArgTableRow arg="port" typ="num">VTEP 侦听的 UDP 端口，也是发往远程 VTEP 的数据包的目标端口。该属性不固定外层 UDP 源端口。共享同一 UDP 端口的 VXLAN 接口必须使用相同的 `checksum` 设置和 `vtep-vrf`。取值范围：`1..65535`。默认值：`4789`。</ArgTableRow>
+<ArgTableRow arg="local-address" typ="address (flags=46)">外层 VXLAN 数据包的本地源地址。若未设置，RouterOS 从下层出口接口中选择地址。设置此属性会将 `vteps-ip-version` 更新为本地地址族。默认值：未设置。</ArgTableRow>
 <ArgTableRow arg="dont-fragment" typ="enum (disabled | enabled | auto | inherit) { disabled:0, enabled:1, auto:2, inherit:2 }">
-Controls fragmentation and the Don't Fragment (DF) flag of outer packets.
-- `disabled` - Clear DF in the outer IPv4 header and allow fragmentation when the encapsulated packet exceeds the outgoing interface MTU. Also allow fragmentation over an IPv6 underlay. Disables hardware offload on devices that support VXLAN offload.
-- `enabled` - Set DF in the outer IPv4 header and drop packets that exceed the outgoing interface MTU. Also prevent fragmentation over an IPv6 underlay.
-- `auto` (default) - Operate as `enabled` for hardware-offloaded VXLAN on supported devices, and as `inherit` without hardware offload.
-- `inherit` - Copy the inner IPv4 DF flag to the outer IPv4 header. For non-IP inner packets, leave outer DF clear and allow fragmentation. For inner IPv6 packets, set outer DF. Drop an oversized packet when DF applies. With an IPv6 underlay, operate as `disabled`.
-Default: `auto`.
+控制外层数据包的分片和“不分片”（DF）标志。
+- `disabled` - 清除外层 IPv4 首部中的 DF 标志，并在封装后的数据包超出出接口 MTU 时允许分片。同时允许通过 IPv6 下层进行分片。在支持 VXLAN 硬件卸载的设备上禁用硬件卸载。
+- `enabled` - 在外层 IPv4 首部中设置 DF 标志，并丢弃超出出接口 MTU 的数据包。同时阻止通过 IPv6 下层进行分片。
+- `auto`（默认）- 在支持硬件卸载的设备上对硬件卸载的 VXLAN 按 `enabled` 方式工作，在无硬件卸载时按 `inherit` 方式工作。
+- `inherit` - 将内层 IPv4 DF 标志复制到外层 IPv4 首部。对于内层非 IP 数据包，保持外层 DF 清除并允许分片。对于内层 IPv6 数据包，设置外层 DF 标志。当 DF 生效时丢弃超大数据包。使用 IPv6 下层时，按 `disabled` 方式工作。
+默认值：`auto`。
 </ArgTableRow>
-<ArgTableRow arg="vtep-vrf" typ="enum">Routing table in which local VTEPs listen and originate underlay connections. Multicast `group` and `interface` settings do not support a VRF underlay. The same UDP `port` cannot be used in multiple routing tables. VXLAN-VRF offload is supported on switches that run the switch-marvell package; do not infer hardware support on other chips from this software property. Default: `main`.</ArgTableRow>
+<ArgTableRow arg="vtep-vrf" typ="enum">本地 VTEP 侦听并发起 underlay 连接所使用的路由表。多播 `group` 和 `interface` 设置不支持 VRF underlay。同一个 UDP `port` 不能用于多个路由表。VXLAN-VRF 卸载仅在运行 switch-marvell 软件包的交换机上受支持；不要根据此软件属性推断其他芯片支持硬件卸载。默认：`main`。</ArgTableRow>
 <ArgTableRow arg="vteps-ip-version" typ="enum (ipv4 | ipv6) { ipv4:1, ipv6:2 }">
-Address family for local and remote VTEPs:
-- `ipv4` (default) - Use an IPv4 underlay.
-- `ipv6` - Use an IPv6 underlay. IPv6 disables hardware offload on devices that support VXLAN offload.
-A VXLAN interface uses one address family at a time; configured remote VTEP entries of the opposite family are ignored. Setting `local-address` or multicast `group` updates this property to the corresponding address family.
-Default: `ipv4`.
+本地和远程 VTEP 的地址族：
+- `ipv4`（默认）- 使用 IPv4 underlay。
+- `ipv6` - 使用 IPv6 underlay。IPv6 会在支持 VXLAN 卸载的设备上禁用硬件卸载。
+一个 VXLAN 接口一次只使用一个地址族；已配置的、地址族相反的远程 VTEP 条目将被忽略。设置 `local-address` 或多播 `group` 会将该属性更新为对应的地址族。
+默认：`ipv4`。
 </ArgTableRow>
-<ArgTableRow arg="allow-fast-path" typ="bool">Whether to allow Fast Path processing. Fragmented and flooded VXLAN packets are redirected through slow path. Fast Path is disabled for a VXLAN interface that uses a VRF. Default: `yes`.</ArgTableRow>
-<ArgTableRow arg="max-fdb-size" typ="num">Maximum number of MAC addresses that the VXLAN forwarding database (FDB) can store. Range: `1..65535`. Default: `4096`.</ArgTableRow>
-<ArgTableRow arg="ttl" typ="num">Time to live for outgoing outer IPv4 packets and hop limit for outer IPv6 packets. `auto` uses 64 for unicast underlays and 1 for multicast underlays. Increase the value when the multicast underlay crosses routers. Range: `0..255`. Default: `auto`.</ArgTableRow>
+<ArgTableRow arg="allow-fast-path" typ="bool">是否允许 Fast Path 处理。分片和泛洪的 VXLAN 数据包会被重定向到慢速路径处理。使用 VRF 的 VXLAN 接口将禁用 Fast Path。默认：`yes`。</ArgTableRow>
+<ArgTableRow arg="max-fdb-size" typ="num">VXLAN 转发数据库（FDB）可存储的最大 MAC 地址数。范围：`1..65535`。默认：`4096`。</ArgTableRow>
+<ArgTableRow arg="ttl" typ="num">传出外部 IPv4 数据包的生存时间，以及外部 IPv6 数据包的跳数限制。`auto` 对单播底层网络使用 64，对组播底层网络使用 1。当组播底层网络跨越路由器时，请增大该值。取值范围：`0..255`。默认值：`auto`。</ArgTableRow>
 <ArgTableRow arg="learning" typ="bool">
-Whether to learn inner source MAC addresses and remote VTEP addresses from received packets:
-- `yes` (default) - Populate the VXLAN forwarding database dynamically.
-- `no` - Suppress VXLAN FDB learning. When `bridge` is set, the dynamic bridge port also gets `learn=no`.
-Default: `yes`.
+是否从接收到的数据包中学习内部源 MAC 地址和远端 VTEP 地址：
+- `yes`（默认）- 动态填充 VXLAN 转发数据库。
+- `no` - 禁止 VXLAN FDB 学习。设置 `bridge` 时，动态网桥端口也会获得 `learn=no`。
+默认值：`yes`。
 </ArgTableRow>
 <ArgTableRow arg="checksum" typ="bool">
-UDP checksum handling for transmitted outer VXLAN packets:
-- `no` (default) - Set the outer UDP checksum to zero. Also accept IPv6 VXLAN packets with a zero UDP checksum.
-- `yes` - Calculate a valid UDP checksum for transmitted outer packets.
-VXLAN interfaces that share a UDP port must use the same checksum setting. On devices that support VXLAN hardware offload, offloaded packets use a zero UDP checksum regardless of this setting.
-Default: `no`.
+传出外部 VXLAN 数据包的 UDP 校验和处理：
+- `no`（默认）- 将外部 UDP 校验和设置为零。同时接受 UDP 校验和为零的 IPv6 VXLAN 数据包。
+- `yes` - 为传出的外部数据包计算有效的 UDP 校验和。
+共享同一 UDP 端口的 VXLAN 接口必须使用相同的校验和设置。在支持 VXLAN 硬件卸载的设备上，无论此设置如何，卸载的数据包都使用零 UDP 校验和。
+默认值：`no`。
 </ArgTableRow>
 <ArgTableRow arg="rem-csum" typ="enum (none | rx | tx | both) { none:0, rx:1, tx:2, both:3 }">
-Remote Checksum Offload (RCO) mode. RCO elides the inner checksum of an encapsulated datagram so that the outer checksum can be offloaded by the network driver. RCO changes the encapsulation protocol, so the receiver must also support it.
-- `none` (default) - Disable RCO.
-- `rx` - Enable RCO for received packets.
-- `tx` - Enable RCO for transmitted packets.
-- `both` - Enable RCO for received and transmitted packets.
-RCO is described in the Internet-Drafts `draft-herbert-vxlan-rco-00` and `draft-herbert-remotecsumoffload-00`. On devices that support VXLAN hardware offload, this setting is ignored for offloaded packets and RCO is disabled.
-Default: `none`.
+远程校验和卸载（RCO）模式。RCO 会省略封装数据包的内部校验和，以便外部校验和可由网络驱动程序卸载。RCO 会改变封装协议，因此接收方也必须支持。
+- `none`（默认）- 禁用 RCO。
+- `rx` - 对接收的数据包启用 RCO。
+- `tx` - 对发送的数据包启用 RCO。
+- `both` - 对接收和发送的数据包启用 RCO。
+RCO 在 Internet-Draft `draft-herbert-vxlan-rco-00` 和 `draft-herbert-remotecsumoffload-00` 中描述。在支持 VXLAN 硬件卸载的设备上，此设置对卸载的数据包无效，并且 RCO 被禁用。
+默认值：`none`。
 </ArgTableRow>
-<ArgTableRow arg="hw" typ="bool">Whether to allow hardware offload on devices that support VXLAN offload. Set to `no` to disable offload for this interface. Default: `yes`.</ArgTableRow>
-<ArgTableRow arg="bridge" typ="iface_enum">Name of the bridge to which RouterOS adds the VXLAN interface as a dynamic port. Bridge VLAN entries configure tagged and untagged VLAN membership. Default: unset.</ArgTableRow>
-<ArgTableRow arg="bridge-pvid" typ="num">Port VLAN ID assigned to the dynamic bridge port created by `bridge`. This property has an effect only when the bridge has `vlan-filtering=yes`; bridge VLAN entries control tagged and untagged membership. Range: `1..4094`. Default: `1`.</ArgTableRow>
+<ArgTableRow arg="hw" typ="bool">是否允许在支持 VXLAN 卸载的设备上启用硬件卸载。设置为 `no` 可禁用此接口的卸载。默认值：`yes`。</ArgTableRow>
+<ArgTableRow arg="bridge" typ="iface_enum">RouterOS 将 VXLAN 接口作为动态端口添加到的网桥名称。网桥 VLAN 条目配置带标签和未带标签的 VLAN 成员关系。默认值：未设置。</ArgTableRow>
+<ArgTableRow arg="bridge-pvid" typ="num">分配给由 `bridge` 创建的动态网桥端口的端口 VLAN ID。仅当网桥设置 `vlan-filtering=yes` 时此属性才生效；网桥 VLAN 条目控制带标签和未带标签的成员关系。范围：`1..4094`。默认值：`1`。</ArgTableRow>
 <ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">
-Address Resolution Protocol (ARP) mode:
-- `disabled` - Do not use ARP on the interface.
-- `enabled` (default) - Use ARP on the interface.
-- `proxy-arp` - Answer ARP requests on behalf of other interfaces.
-- `reply-only` - Reply only to requests that match static entries in `/ip/arp`, and do not create dynamic ARP entries. Communication requires a matching static entry.
-- `local-proxy-arp` - Answer ARP requests on the same interface on behalf of other addresses.
-Default: `enabled`.
+地址解析协议（ARP）模式：
+- `disabled` - 不在接口上使用 ARP。
+- `enabled`（默认）- 在接口上使用 ARP。
+- `proxy-arp` - 代表其他接口应答 ARP 请求。
+- `reply-only` - 仅应答与 `/ip/arp` 中静态条目匹配的请求，不创建动态 ARP 条目。通信需要匹配的静态条目。
+- `local-proxy-arp` - 在同一接口上代表其他地址应答 ARP 请求。
+默认值：`enabled`。
 </ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
- }">How long an ARP entry is kept after no packets are received from the address. `auto` uses the `arp-timeout` value from `/ip/settings`, which is 30s by default. Default: `auto`.</ArgTableRow>
-<ArgTableRow arg="arp-accept" typ="bool">Whether to accept gratuitous ARP replies and create new ARP entries for addresses not already present in `/ip/arp`. Default: `no`.</ArgTableRow>
-<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">Enables or disables [loop protect](/docs/bridging-and-switching/user-guides/loop-protect) on the interface. `default` works as `off`. Default: `default`.</ArgTableRow>
-<ArgTableRow arg="loop-protect-send-interval" typ="time">How often loop protect packets are sent on the interface. Default: `5s`.</ArgTableRow>
-<ArgTableRow arg="loop-protect-disable-time" typ="time">How long the interface is disabled when a loop is detected. `0` disables it forever. Default: `5m`.</ArgTableRow>
+ }">在未收到来自该地址的数据包后，ARP 条目的保留时长。`auto` 使用 `/ip/settings` 中的 `arp-timeout` 值，该值默认为 30s。默认值：`auto`。</ArgTableRow>
+<ArgTableRow arg="arp-accept" typ="bool">是否接受免费 ARP 应答，并为 `/ip/arp` 中尚不存在的地址创建新的 ARP 条目。默认值：`no`。</ArgTableRow>
+<ArgTableRow arg="loop-protect" typ="enum (default | off | on) { default:0, off:1, on:2 }">启用或禁用接口上的 [Loop Protect](/docs/bridging-and-switching/user-guides/loop-protect)。`default` 等同于 `off`。默认：`default`。</ArgTableRow>
+<ArgTableRow arg="loop-protect-send-interval" typ="time">接口上发送 Loop Protect 数据包的频率。默认：`5s`。</ArgTableRow>
+<ArgTableRow arg="loop-protect-disable-time" typ="time">检测到环路时接口被禁用的时长。`0` 表示永久禁用接口。默认：`5m`。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="l2mtu" typ="num">Read-only Layer 2 maximum transmission unit. Without an associated multicast `interface`, the value is `65535`. When the associated interface exposes its own L2MTU, VXLAN subtracts 50 bytes for an IPv4 underlay or 70 bytes for IPv6. Reduce `mtu` if it does not fit the associated interface.</ArgTableRow>
+<ArgTableRow arg="l2mtu" typ="num">只读的第 2 层最大传输单元。如果没有关联的多播 `interface`，则该值为 `65535`。当关联接口提供自身的 L2MTU 时，VXLAN 会针对 IPv4 底层网络减去 50 字节，或针对 IPv6 减去 70 字节。如果 `mtu` 不适合关联接口，请减小 `mtu`。</ArgTableRow>
 <ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">
-Loop protect state of the interface.
-- `on` - Loop protect is on: the interface sends and listens for loop protect packets.
-- `off` - Loop protect is off.
-- `disabled` - Loop protect is on, and the interface has received a loop protect packet and disabled itself to prevent a loop.
+接口的 Loop Protect 状态。
+- `on` - Loop Protect 已启用：接口发送并监听 Loop Protect 数据包。
+- `off` - Loop Protect 已禁用。
+- `disabled` - Loop Protect 已启用，且接口已收到 Loop Protect 数据包并禁用自身以防止环路。
 </ArgTableRow>
 </ArgTable>

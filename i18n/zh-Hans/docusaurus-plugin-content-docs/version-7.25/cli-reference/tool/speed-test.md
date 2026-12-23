@@ -2,6 +2,10 @@
 title: "speed-test"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/speed-test
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -9,32 +13,32 @@ captured_at: '2026-12-12T06:33:11.813Z'
 ## tool/speed-test 
 **类型：** Command
 
-Measures the link to another MikroTik router in one run: ping round-trip time, jitter and loss, then TCP and UDP throughput in both directions, through the bandwidth test server of the remote router (`/tool/bandwidth-server`). The test runs five parts of `test-duration` each, with a pause of about a second between them, and shows the CPU load of the routers next to the throughput results. The remote router needs the server enabled, a user in a group with the `test` and `winbox` policies, and a firewall that accepts TCP port 2000 and the server's UDP ports. Needs the `bandwidth-test` device-mode feature. For examples, see [Speed Test](/docs/diagnostics-monitoring-and-troubleshooting/speed-test).
+一次运行即可测量到另一台 MikroTik 路由器的链路：Ping 往返时间、抖动和丢包，随后通过远程路由器的带宽测试服务器（`/tool/bandwidth-server`）测量 TCP 和 UDP 双向吞吐量。测试分五个部分执行，每部分时长为 `test-duration`，各部分之间间隔约一秒，并在吞吐量结果旁显示路由器的 CPU 负载。远程路由器须启用该服务器、包含一个属于具有 `test` 和 `winbox` 策略的用户组的用户，并配置允许 TCP 端口 2000 和该服务器 UDP 端口的防火墙。须启用 Device-mode 功能 `bandwidth-test`。示例请参阅 [速度测试](/docs/diagnostics-monitoring-and-troubleshooting/speed-test)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="address" typ="address (flags=46viD)">IPv4 or IPv6 address of the remote router, which runs the bandwidth test server. Use its address on the path you want to measure, for example its tunnel address to test a VPN.</ArgTableRow>
-<ArgTableRow arg="connection-count" typ="num">Number of TCP connections the TCP parts of the test use, `1..255`. The session list of the remote server shows it as `tcp-connection-count`. Default: 20, or the number of CPU cores of the router that runs the test when it has more than 20 (for example 64 on a 64-core router).</ArgTableRow>
-<ArgTableRow arg="test-duration" typ="time">Length of each of the five parts of the test, at least 5 seconds. The router pauses for about a second between the parts, so the default test takes about 55 seconds. Default: 10s.</ArgTableRow>
-<ArgTableRow arg="user" typ="string">User name on the remote router. Its group needs the `test` and `winbox` policies, as the default `read` and `full` groups have. Without `user`, the command sends no user name, and every throughput line shows `authentication failed` unless the server has `authenticate=no`. The `address` setting of the user does not limit bandwidth test logins; `allowed-addresses4` and `allowed-addresses6` of the server limit which routers can connect.</ArgTableRow>
-<ArgTableRow arg="password" typ="string">Password of `user` on the remote router.</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46viD)">运行带宽测试服务器的远程路由器的 IPv4 或 IPv6 地址。使用要测量的路径上的地址，例如测试 VPN 时使用其隧道地址。</ArgTableRow>
+<ArgTableRow arg="connection-count" typ="num">测试中 TCP 部分使用的 TCP 连接数，`1..255`。远程服务器的会话列表将其显示为 `tcp-connection-count`。默认值：20；如果运行测试的路由器具有超过 20 个 CPU 核心，则默认值为其 CPU 核心数（例如 64 核路由器上为 64）。</ArgTableRow>
+<ArgTableRow arg="test-duration" typ="time">测试的五个部分各自的持续时间，至少为 5 秒。路由器在各部分之间暂停约 1 秒，因此默认测试耗时约 55 秒。默认值：10s。</ArgTableRow>
+<ArgTableRow arg="user" typ="string">远程路由器上的用户名。其所属用户组需要 `test` 和 `winbox` 策略，默认的 `read` 和 `full` 组即包含这些策略。如果不指定 `user`，命令不会发送用户名，并且每条吞吐量行都会显示 `authentication failed`，除非服务器设置了 `authenticate=no`。用户的 `address` 设置不会限制带宽测试登录；服务器的 `allowed-addresses4` 和 `allowed-addresses6` 会限制哪些路由器可以连接。</ArgTableRow>
+<ArgTableRow arg="password" typ="string">远程路由器上 `user` 的密码。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="status" typ="string">
-Part of the test that is running:
-- `ping` - Pings for latency, jitter and loss.
-- `tcp download` - TCP from the remote router to this router.
-- `tcp upload` - TCP from this router to the remote router.
-- `udp download` - UDP from the remote router to this router.
-- `udp upload` - UDP from this router to the remote router.
-- `done` - The test has ended.
+正在运行的测试部分：
+- `ping` - 通过 Ping 测量延迟、抖动和丢包。
+- `tcp download` - 从远程路由器到本路由器的 TCP 测试。
+- `tcp upload` - 从本路由器到远程路由器的 TCP 测试。
+- `udp download` - 从远程路由器到本路由器的 UDP 测试。
+- `udp upload` - 从本路由器到远程路由器的 UDP 测试。
+- `done` - 测试已结束。
 </ArgTableRow>
-<ArgTableRow arg="time-remaining" typ="time">Time until the test ends.</ArgTableRow>
-<ArgTableRow arg="ping-min-avg-max" typ="string">Shortest, average and longest round-trip time of the pings. The ping part sends ICMP echo requests, 20 per second.</ArgTableRow>
-<ArgTableRow arg="jitter-min-avg-max" typ="string">Variation of the round-trip time between pings: smallest, average and largest.</ArgTableRow>
-<ArgTableRow arg="loss" typ="string">Lost pings in percent, followed by lost and sent pings, for example `0% (0/100)`.</ArgTableRow>
-<ArgTableRow arg="tcp-download" typ="string">TCP throughput from the remote router to this router, with `local-cpu-load`, the CPU load of this router. Shows `authentication failed` when the remote server refuses the user.</ArgTableRow>
-<ArgTableRow arg="tcp-upload" typ="string">TCP throughput from this router to the remote router, with `local-cpu-load` and `remote-cpu-load`, the CPU load of this router and of the remote router. Shows `authentication failed` when the remote server refuses the user.</ArgTableRow>
-<ArgTableRow arg="udp-download" typ="string">UDP throughput from the remote router to this router, with `local-cpu-load` and `remote-cpu-load`. Shows `authentication failed` when the remote server refuses the user.</ArgTableRow>
-<ArgTableRow arg="udp-upload" typ="string">UDP throughput from this router to the remote router, with `local-cpu-load` and `remote-cpu-load`. Shows `authentication failed` when the remote server refuses the user.</ArgTableRow>
+<ArgTableRow arg="time-remaining" typ="time">距离测试结束剩余的时间。</ArgTableRow>
+<ArgTableRow arg="ping-min-avg-max" typ="string">Ping 的最短、平均和最长往返时间。Ping 部分每秒发送 20 个 ICMP echo 请求。</ArgTableRow>
+<ArgTableRow arg="jitter-min-avg-max" typ="string">Ping 之间往返时间的变化：最小值、平均值和最大值。</ArgTableRow>
+<ArgTableRow arg="loss" typ="string">丢失 Ping 的百分比，后跟丢失和发送的 Ping 数量，例如 `0% (0/100)`。</ArgTableRow>
+<ArgTableRow arg="tcp-download" typ="string">从远程路由器到本路由器的 TCP 吞吐量，并显示 `local-cpu-load`，即本路由器的 CPU 负载。当远程服务器拒绝该用户时，显示 `authentication failed`。</ArgTableRow>
+<ArgTableRow arg="tcp-upload" typ="string">从本路由器到远程路由器的 TCP 吞吐量，并显示 `local-cpu-load` 和 `remote-cpu-load`，分别为本路由器和远程路由器的 CPU 负载。当远程服务器拒绝该用户时，显示 `authentication failed`。</ArgTableRow>
+<ArgTableRow arg="udp-download" typ="string">从远程路由器到此路由器的 UDP 吞吐量，包含 `local-cpu-load` 和 `remote-cpu-load`。当远程服务器拒绝该用户时，显示 `authentication failed`。</ArgTableRow>
+<ArgTableRow arg="udp-upload" typ="string">从此路由器到远程路由器的 UDP 吞吐量，包含 `local-cpu-load` 和 `remote-cpu-load`。当远程服务器拒绝该用户时，显示 `authentication failed`。</ArgTableRow>
 </ArgTable>

@@ -3,6 +3,10 @@ sidebar_key: "cli-reference/tool/e-mail"
 title: "e-mail"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/e-mail
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -10,36 +14,36 @@ captured_at: '2026-12-21T10:04:37.938Z'
 ## tool/e-mail 
 **类型：** Settings Directory
 
-Settings of the SMTP server the router sends email through: the server and port, the TLS mode, certificate verification, the sender and the login. `/tool/e-mail/send` uses them for every message unless the command overrides them. See [Email](/docs/cli-reference/tool/e-mail).
+路由器通过 SMTP 服务器发送电子邮件时使用的设置，包括服务器和端口、TLS 模式、证书验证、发件人地址和登录用户名。除非命令中覆盖了这些设置，否则 `/tool/e-mail/send` 会在每封邮件中使用这些设置。参阅 [电子邮件](/docs/cli-reference/tool/e-mail)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="server" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
 , fqdn: string
- }">SMTP server IP address, IPv6 address, or FQDN. With a name, `last-address` shows the address the router connected to. Default: 0.0.0.0.</ArgTableRow>
-<ArgTableRow arg="port" typ="num">SMTP server port. Default: 25.</ArgTableRow>
+ }">SMTP 服务器 IP 地址、IPv6 地址或 FQDN。使用名称时，`last-address` 显示路由器连接的地址。默认：0.0.0.0。</ArgTableRow>
+<ArgTableRow arg="port" typ="num">SMTP 服务器端口。默认：25。</ArgTableRow>
 <ArgTableRow arg="tls" typ="enum (no | yes | starttls)">
-TLS encryption mode:
-- `no` (default) - No TLS. The router does not send STARTTLS, also when the server offers it.
-- `yes` - TLS from the start of the connection (implicit TLS, usually port 465).
-- `starttls` - Upgrade the connection with STARTTLS (usually port 587). When the server does not offer STARTTLS, the send fails with `TLS not supported by server`; there is no fallback to an unencrypted connection.
+TLS 加密模式：
+- `no`（默认）：不使用 TLS。路由器不发送 STARTTLS，即使服务器提供该功能。
+- `yes`：从连接开始即使用 TLS（隐式 TLS，通常为端口 465）。
+- `starttls`：使用 STARTTLS 升级连接（通常为端口 587）。当服务器不提供 STARTTLS 时，发送会失败并显示 `TLS not supported by server`；不会回退到未加密连接。
 </ArgTableRow>
-<ArgTableRow arg="vrf" typ="enum">VRF on which the service creates outgoing connections. Default: main.</ArgTableRow>
-<ArgTableRow arg="from" typ="string">Name or email address that will be shown as the sender. When it is empty, the router sends the message with an empty sender (`<>`), which many servers refuse. Default: &lt;&gt;.</ArgTableRow>
-<ArgTableRow arg="user" typ="string">Username used for authenticating to an SMTP server. The router logs in with AUTH PLAIN; without TLS, the user name and password cross the network unencrypted. Default: "".</ArgTableRow>
-<ArgTableRow arg="password" typ="string">Password used for authenticating to an SMTP server. Default: "".</ArgTableRow>
+<ArgTableRow arg="vrf" typ="enum">服务在其上创建出站连接的 VRF。默认：main。</ArgTableRow>
+<ArgTableRow arg="from" typ="string">将显示为发件人的名称或电子邮件地址。为空时，路由器会使用空发件人（`<>`）发送邮件，许多服务器会拒绝此类邮件。默认值：&lt;&gt;。</ArgTableRow>
+<ArgTableRow arg="user" typ="string">用于向 SMTP 服务器进行身份验证的用户名。路由器使用 AUTH PLAIN 登录；未启用 TLS 时，用户名和密码将以未加密方式通过网络传输。默认值：""。</ArgTableRow>
+<ArgTableRow arg="password" typ="string">用于向 SMTP 服务器进行身份验证的密码。默认值：""。</ArgTableRow>
 <ArgTableRow arg="certificate-verification" typ="enum (no | yes | yes-without-crl)">
-TLS certificate validation:
-- `no` (default) - The router encrypts the connection but does not check the server's certificate.
-- `yes` - Validates the certificate chain against the local certificate store, including the server name. The built-in trust store covers email by default.
-- `yes-without-crl` - Validates the certificate without performing a CRL check.
+TLS 证书验证：
+- `no`（默认） - 路由器会加密连接，但不检查服务器证书。
+- `yes` - 根据本地证书存储验证证书链，包括服务器名称。内置信任存储默认涵盖电子邮件。
+- `yes-without-crl` - 验证证书，但不执行 CRL 检查。
 </ArgTableRow>
-<ArgTableRow arg="tls-version" typ="enum (any | only-1.2 | only-1.3 | min-1.2 | min-1.3)">minimum TLS version, default min-1.2</ArgTableRow>
+<ArgTableRow arg="tls-version" typ="enum (any | only-1.2 | only-1.3 | min-1.2 | min-1.3)">最低 TLS 版本，默认 min-1.2</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="last-status" typ="enum (none | resolving-dns | in-progress | failed | succeeded)">Status of the last email send attempt: `succeeded` or `failed` when it has ended.</ArgTableRow>
+<ArgTableRow arg="last-status" typ="enum (none | resolving-dns | in-progress | failed | succeeded)">上次电子邮件发送尝试的状态：结束时为 `succeeded` 或 `failed`。</ArgTableRow>
 <ArgTableRow arg="last-address" typ="alt { ip: ipAddr
 , ipv6: ip6Addr
- }">IP address of the last used SMTP server.</ArgTableRow>
+ }">上次使用的 SMTP 服务器的 IP 地址。</ArgTableRow>
 </ArgTable>

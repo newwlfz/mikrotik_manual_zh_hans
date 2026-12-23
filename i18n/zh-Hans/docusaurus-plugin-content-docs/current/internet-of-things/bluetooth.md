@@ -7,11 +7,7 @@ tags:
   - 'iot'
   - 'packet-structure'
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth
-captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T15:18:28.961Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T10:04:37.938Z'
 sidebar_label: "蓝牙"
 ---
 
@@ -35,7 +31,7 @@ PDU Header 包含有关 PDU 类型的信息。根据类型的不同，载荷字�
 
 | 名称 | 长度 |
 | :-- | :-- |
-| Preamble | 1 octet |
+| 前导码 | 1 个八位组 |
 | Access-Address | 4 个八位组 |
 | PDU | <ul><li>PDU Header = 2 个八位组</li><li>PDU Payload = AdvA（6 个八位组）+AdvData（0...31 个八位组）</li></ul> |
 | CRC | 3 个八位组 |
@@ -56,7 +52,7 @@ RouterOS 中蓝牙接口的主要用途是监听其他设备（例如 [Bluetooth
 
 ## 配置 {#configuration}
 
-**Sub-menu:** `/iot/bluetooth`
+**子菜单：** `/iot/bluetooth`
 
 :::info
 对于内置蓝牙芯片的设备（例如 [KNOT](https://mikrotik.com/product/knot) 或 [KNOT Embedded LTE](https://mikrotik.com/product/knot_embedded_lte4)），需要 **iot** 软件包。
@@ -330,7 +326,7 @@ Columns: DEVICE, ADDRESS-TYPE, ADDRESS
 | **address**（*MAC address*；默认值：） | 广播方的地址 |
 | **address-type**（*any \| public \| random*；默认值：） | 广播方的地址类型 |
 | **comment**（*string*；默认值：） | 白名单条目的简短说明 |
-| **copy-from** | 用于复制条目的选项，详情请参阅[控制台命令](/docs/developer-guides/scripting#common-commands) |
+| **copy-from** | 用于复制条目的选项，详情请参阅[控制台命令](../developer-guides/scripting.md#common-commands) |
 | **device**（*bt1*；默认值：） | 选择 Bluetooth 接口/芯片名称 |
 | **disabled**（*yes \| no*；默认值：） | 用于禁用或启用该条目的选项 |
 

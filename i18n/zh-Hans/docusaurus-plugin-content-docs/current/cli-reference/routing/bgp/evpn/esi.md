@@ -4,6 +4,10 @@ sidebar_position: 1
 title: "esi"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/evpn/esi
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -12,10 +16,10 @@ captured_at: '2026-12-21T10:04:37.938Z'
 **Conditions:** !smips
 **类型：** Directory
 
-Ethernet segments of the bonding interfaces that have `esi` set, for EVPN multihoming (read-only). See the [EVPN](/docs/user-guides/routing-and-networking-protocols/unicast) page.
+已设置 `esi` 的 bonding 接口的以太网段，用于 EVPN 多归属（只读）。请参阅 [EVPN](/docs/user-guides/routing-and-networking-protocols/unicast) 页面。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="inactive">The Ethernet segment entry is inactive.</ArgTableRow>
+<ArgTableRow arg="X" typ="inactive">Ethernet 段条目处于非活动状态。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
@@ -30,17 +34,17 @@ Ethernet segments of the bonding interfaces that have `esi` set, for EVPN multih
 , [byte8] :string
 , [byte9] :string
  }
- }">Ethernet segment identifier, from the bond's `esi` property.</ArgTableRow>
-<ArgTableRow arg="bond" typ="iface_enum">Bonding interface with this ESI.</ArgTableRow>
+ }">Ethernet 段标识符，取自 bond 的 `esi` 属性。</ArgTableRow>
+<ArgTableRow arg="bond" typ="iface_enum">使用此 ESI 的 bond 接口。</ArgTableRow>
 <ArgTableRow arg="peers" typ="multi { peer: ip6Addr
- }">VTEP addresses of the other leaves that advertise an Ethernet segment route for the same ESI.</ArgTableRow>
+ }">其他为同一 ESI 通告 Ethernet 段路由的 leaf 的 VTEP 地址。</ArgTableRow>
 <ArgTableRow arg="bds" typ="multi { array-id, array-id, array-id, bd: super { [vlan] vlan-num
 , [vxlan] /iface_enum
 , [role] /enum (non-df | df)
  }
  }">
-Bridge domains of the segment, each as VLAN ID, VXLAN interface and the designated forwarder role of this leaf, for example `vlan-10/vxlan1010/df`.
-- `df` - This leaf is the designated forwarder for the VLAN.
-- `non-df` - Another leaf of the segment is the designated forwarder.
+该网段的网桥域，每项表示为 VLAN ID、VXLAN 接口以及此叶节点的指定转发者角色，例如 `vlan-10/vxlan1010/df`。
+- `df` - 此叶节点是该 VLAN 的指定转发者。
+- `non-df` - 该网段的另一个叶节点是指定转发者。
 </ArgTableRow>
 </ArgTable>

@@ -4,6 +4,10 @@ sidebar_position: 3
 title: "actual-interface-configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/actual-interface-configuration
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -22,25 +26,25 @@ captured_at: '2026-12-21T10:04:37.938Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">A descriptive name for the Channel Group Profile</ArgTableRow>
+<ArgTableRow arg="name" typ="string">Channel Group Profile 的描述性名称</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr"></ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }"></ArgTableRow>
 <ArgTableRow arg="disable-running-check" typ="bool"></ArgTableRow>
-<ArgTableRow arg="radio-mac" typ="macAddr">MAC address of the radio to be matched, empty MAC (00:00:00:00:00:00) means match all MAC addresses. Default: 00:00:00:00:00:00.</ArgTableRow>
+<ArgTableRow arg="radio-mac" typ="macAddr">要匹配的无线电的 MAC 地址，空 MAC（00:00:00:00:00:00）表示匹配所有 MAC 地址。默认值：00:00:00:00:00:00。</ArgTableRow>
 <ArgTableRow arg="master-interface" typ="iface_enum { none }"></ArgTableRow>
-<ArgTableRow arg="configuration.mode" typ="enum (ap)" unset="1">Set operational mode. Only ap is currently supported. Default: ap.</ArgTableRow>
-<ArgTableRow arg="configuration.ssid" typ="string" unset="1">SSID (service set identifier) is a name broadcast in the beacons that identifies wireless network.</ArgTableRow>
+<ArgTableRow arg="configuration.mode" typ="enum (ap)" unset="1">设置运行模式。当前仅支持 ap。默认：ap。</ArgTableRow>
+<ArgTableRow arg="configuration.ssid" typ="string" unset="1">SSID（服务集标识符）是在信标中广播的无线网络名称。</ArgTableRow>
 <ArgTableRow arg="configuration.hide-ssid" typ="bool" unset="1"></ArgTableRow>
-<ArgTableRow arg="configuration.max-sta-count" typ="num" unset="1">Maximum number of associated clients.</ArgTableRow>
+<ArgTableRow arg="configuration.max-sta-count" typ="num" unset="1">关联客户端的最大数量。</ArgTableRow>
 <ArgTableRow arg="configuration.multicast-helper" typ="enum (default | disabled | full | dhcp) { default:0, disabled:1, full:2, dhcp:3 }" unset="1"></ArgTableRow>
-<ArgTableRow arg="configuration.tx-chains" typ="ubit (0, 1, 2, 3)" unset="1">Which antennas to use for transmitting. Default: 0.</ArgTableRow>
-<ArgTableRow arg="configuration.rx-chains" typ="ubit (0, 1, 2, 3)" unset="1">Which antennas to use for receiving. Default: 0.</ArgTableRow>
+<ArgTableRow arg="configuration.tx-chains" typ="ubit (0, 1, 2, 3)" unset="1">用于发送的天线。默认值：0。</ArgTableRow>
+<ArgTableRow arg="configuration.rx-chains" typ="ubit (0, 1, 2, 3)" unset="1">用于接收的天线。默认值：0。</ArgTableRow>
 <ArgTableRow arg="configuration.guard-interval" typ="enum (any | long) { any:0, long:1 }" unset="1"></ArgTableRow>
 <ArgTableRow arg="configuration.country" typ="enum" unset="1"></ArgTableRow>
 <ArgTableRow arg="configuration.installation" typ="enum (any | indoor | outdoor)" unset="1"></ArgTableRow>
-<ArgTableRow arg="configuration.load-balancing-group" typ="enum" unset="1">Tags the interface to the load balancing group. For a client to connect to interface in this group, the interface should have the same number of already connected clients as all other interfaces in the group or smaller. Useful in setups where ranges of CAPs mostly overlap.</ArgTableRow>
+<ArgTableRow arg="configuration.load-balancing-group" typ="enum" unset="1">将该接口标记到负载均衡组。客户端要连接到该组中的接口，该接口已连接的客户端数量应与其他所有接口相同或更少。适用于各 CAP 的覆盖范围大部分重叠的场景。</ArgTableRow>
 <ArgTableRow arg="configuration.distance" typ="enum (indoors | dynamic) { indoors:0, dynamic:0xffffffff }" unset="1"></ArgTableRow>
 <ArgTableRow arg="configuration.hw-retries" typ="num" unset="1"></ArgTableRow>
 <ArgTableRow arg="configuration.hw-protection-mode" typ="enum (none | rts-cts | cts-to-self) { none:0, rts-cts:1, cts-to-self:2 }" unset="1"></ArgTableRow>
@@ -48,21 +52,21 @@ captured_at: '2026-12-21T10:04:37.938Z'
 <ArgTableRow arg="configuration.frame-lifetime" typ="time" unset="1"></ArgTableRow>
 <ArgTableRow arg="configuration.disconnect-timeout" typ="time" unset="1"></ArgTableRow>
 <ArgTableRow arg="configuration.keepalive-frames" typ="enum (enabled | disabled)" unset="1"></ArgTableRow>
-<ArgTableRow arg="security.authentication-types" typ="ubit (wpa-psk, wpa2-psk, wpa-eap, wpa2-eap)" unset="1">Specify the type of Authentication from **wpa-psk**, **wpa2-psk**, **wpa-eap** or **wpa2-eap**. Default: none.</ArgTableRow>
-<ArgTableRow arg="security.encryption" typ="ubit (aes-ccm, tkip)" unset="1">Unicast ciphers: `aes-ccm`, `tkip`.</ArgTableRow>
-<ArgTableRow arg="security.group-encryption" typ="enum (aes-ccm | tkip)" unset="1">Cipher for broadcast and multicast frames: `aes-ccm`, `tkip`. Default: aes-ccm.</ArgTableRow>
-<ArgTableRow arg="security.group-key-update" typ="time">Controls how often Access Point updates the group key. This key is used to encrypt all broadcast and multicast frames. property only has effect for Access Points. Default: 5m.</ArgTableRow>
-<ArgTableRow arg="security.passphrase" typ="string" unset="1">WPA or WPA2 pre-shared key</ArgTableRow>
+<ArgTableRow arg="security.authentication-types" typ="ubit (wpa-psk, wpa2-psk, wpa-eap, wpa2-eap)" unset="1">指定认证类型，可选 **wpa-psk**、**wpa2-psk**、**wpa-eap** 或 **wpa2-eap**。默认：none。</ArgTableRow>
+<ArgTableRow arg="security.encryption" typ="ubit (aes-ccm, tkip)" unset="1">单播加密算法：`aes-ccm`、`tkip`。</ArgTableRow>
+<ArgTableRow arg="security.group-encryption" typ="enum (aes-ccm | tkip)" unset="1">广播和组播帧的加密算法：`aes-ccm`、`tkip`。默认：aes-ccm。</ArgTableRow>
+<ArgTableRow arg="security.group-key-update" typ="time">控制 Access Point 更新组密钥的频率。该密钥用于加密所有广播和组播帧。该属性仅对 Access Point 有效。默认：5m。</ArgTableRow>
+<ArgTableRow arg="security.passphrase" typ="string" unset="1">WPA 或 WPA2 预共享密钥</ArgTableRow>
 <ArgTableRow arg="security.eap-methods" typ="multi { array-id, method: enum (eap-tls | passthrough) { eap-tls:13, passthrough:0xffffffff }
  }" unset="1">
-EAP methods.
-- `passthrough` - the access point relays the authentication to a RADIUS server.
-- `eap-tls` - built-in EAP-TLS.
+EAP 方法。
+- `passthrough`：接入点将认证转发至 RADIUS 服务器。
+- `eap-tls`：内置 EAP-TLS。
 </ArgTableRow>
-<ArgTableRow arg="security.eap-radius-accounting" typ="bool" unset="1">specifies if RADIUS traffic accounting should be used if RADIUS authentication gets done for this client</ArgTableRow>
-<ArgTableRow arg="security.tls-mode" typ="enum (verify-certificate | dont-verify-certificate | no-certificates | verify-certificate-with-crl)">Certificate check for `eap-tls`: `verify-certificate`, `dont-verify-certificate`, `no-certificates`, `verify-certificate-with-crl`.</ArgTableRow>
-<ArgTableRow arg="security.tls-certificate" typ="enum (none) { none:0xffffffff }">Certificate of the access point for `eap-tls` with a `tls-mode` other than `no-certificates`.</ArgTableRow>
-<ArgTableRow arg="security.disable-pmkid" typ="bool" unset="1">Whether the access point leaves PMKID out of the first EAPOL message.</ArgTableRow>
+<ArgTableRow arg="security.eap-radius-accounting" typ="bool" unset="1">指定当对此客户端进行 RADIUS 认证时，是否使用 RADIUS 流量计费</ArgTableRow>
+<ArgTableRow arg="security.tls-mode" typ="enum (verify-certificate | dont-verify-certificate | no-certificates | verify-certificate-with-crl)">`eap-tls` 的证书检查：`verify-certificate`、`dont-verify-certificate`、`no-certificates`、`verify-certificate-with-crl`。</ArgTableRow>
+<ArgTableRow arg="security.tls-certificate" typ="enum (none) { none:0xffffffff }">当 `tls-mode` 不是 `no-certificates` 时，`eap-tls` 使用的接入点证书。</ArgTableRow>
+<ArgTableRow arg="security.disable-pmkid" typ="bool" unset="1">接入点是否将 PMKID 排除在第一条 EAPOL 消息之外。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num"></ArgTableRow>
 <ArgTableRow arg="l2mtu" typ="num"></ArgTableRow>
 <ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }"></ArgTableRow>
@@ -76,18 +80,18 @@ EAP methods.
 <ArgTableRow arg="vlan-id" typ="num" unset="1"></ArgTableRow>
 <ArgTableRow arg="interface-list" typ="enum" unset="1"></ArgTableRow>
 <ArgTableRow arg="channel.frequency" typ="multi { array-id, frequency: num
- }" unset="1">Channel frequency value in MHz on which AP will operate. If left blank, CAPsMAN will automatically determine the best frequency that is least occupied.</ArgTableRow>
+ }" unset="1">AP 运行的信道频率值，单位为 MHz。留空时，CAPsMAN 将自动确定占用最少的最佳频率。</ArgTableRow>
 <ArgTableRow arg="channel.secondary-frequency" typ="multi { array-id, secondary-frequency: alt { secondary-frequency-disable: enum (disabled)
 , secondary-frequency-num: num
  }
- }" unset="1">Specifies the second frequency that will be used for 80+80MHz configuration. Set it to **Disabled** in order to disable 80+80MHz capability. Default: auto.</ArgTableRow>
+ }" unset="1">指定用于 80+80MHz 配置的第二个频率。将其设置为 **Disabled** 可禁用 80+80MHz 功能。默认值：auto。</ArgTableRow>
 <ArgTableRow arg="channel.control-channel-width" typ="enum (5mhz | 10mhz | 20mhz | 40mhz-turbo) { 5mhz:5000, 10mhz:10000, 20mhz:20000, 40mhz-turbo:40000 }" unset="1"></ArgTableRow>
 <ArgTableRow arg="channel.band" typ="enum (2ghz-b | 2ghz-onlyg | 2ghz-b/g | 5ghz-a | 5ghz-onlyn | 5ghz-a/n | 2ghz-onlyn | 2ghz-b/g/n | 2ghz-g/n | 5ghz-a/n/ac | 5ghz-n/ac | 5ghz-onlyac)" unset="1"></ArgTableRow>
-<ArgTableRow arg="channel.extension-channel" typ="enum (disabled | Ce | eC | Ceee | eCee | eeCe | eeeC | XX | XXXX | Ceeeeeee | eCeeeeee | eeCeeeee | eeeCeeee | eeeeCeee | eeeeeCee | eeeeeeCe | eeeeeeeC | XXXXXXXX)" unset="1">Position of the extension channels, for example `Ce` (above the control channel), `eC` (below), `XXXX` for automatic 80 MHz, or `disabled`.</ArgTableRow>
-<ArgTableRow arg="channel.tx-power" typ="num" unset="1">TX Power for CAP interface (for the whole interface not for individual chains) in dBm. It is not possible to set higher than allowed by country regulations or interface. By default max allowed by country or interface is used.</ArgTableRow>
-<ArgTableRow arg="channel.save-selected" typ="bool" unset="1">Saves the selected channel for the CAP Radio - will select this channel after the CAP reconnects to CAPsMAN and use it till the channel Re-optimize is done for this CAP. Default: yes.</ArgTableRow>
+<ArgTableRow arg="channel.extension-channel" typ="enum (disabled | Ce | eC | Ceee | eCee | eeCe | eeeC | XX | XXXX | Ceeeeeee | eCeeeeee | eeCeeeee | eeeCeeee | eeeeCeee | eeeeeCee | eeeeeeCe | eeeeeeeC | XXXXXXXX)" unset="1">扩展信道的位置，例如 `Ce`（控制信道上方的）、`eC`（下方的）、`XXXX`（自动 80 MHz）或 `disabled`。</ArgTableRow>
+<ArgTableRow arg="channel.tx-power" typ="num" unset="1">CAP 接口的发射功率（针对整个接口，而非单个链），单位为 dBm。无法设置高于国家法规或接口允许的值。默认使用国家或接口允许的最大值。</ArgTableRow>
+<ArgTableRow arg="channel.save-selected" typ="bool" unset="1">为 CAP 无线保存所选信道——CAP 重新连接 CAPsMAN 后将选择该信道，并一直使用，直到对该 CAP 执行信道 Re-optimize。默认：yes。</ArgTableRow>
 <ArgTableRow arg="channel.reselect-interval" typ="super { reselect-interval-min: time [1 .. 60*60*24*300]
 , [reselect-interval-max] ..time [1 .. 60*60*24*300]
- }" unset="1">The interval after which the least occupied frequency is chosen, can be defined as a random interval, ex. as "30m..60m". Works only if **channel.frequency** is left blank.</ArgTableRow>
-<ArgTableRow arg="channel.skip-dfs-channels" typ="bool" unset="1">Whether automatic frequency selection skips DFS channels. Default: no.</ArgTableRow>
+ }" unset="1">选择占用最少的频率的间隔可定义为随机间隔，例如“30m..60m”。仅在 **channel.frequency** 留空时生效。</ArgTableRow>
+<ArgTableRow arg="channel.skip-dfs-channels" typ="bool" unset="1">自动频率选择是否跳过 DFS 信道。默认：no。</ArgTableRow>
 </ArgTable>

@@ -2,6 +2,10 @@
 title: "community-list"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/filter/community-list
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -14,10 +18,10 @@ captured_at: '2026-12-12T06:36:03.410Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="list" typ="enum" mandatory="1">Reference name.</ArgTableRow>
+<ArgTableRow arg="list" typ="enum" mandatory="1">引用名称</ArgTableRow>
 <ArgTableRow arg="communities" typ="object">
-List of communities expressed either as a **well-known** name or in the following format: `as:number`, where each section can be integer [0..65535].
-Accepted **well-known** names:
+社区列表以 **well-known** 名称或以下格式表示：`as:number`，其中每个部分可以是 [0..65535] 范围内的整数。
+接受的 **well-known** 名称：
 - `accept-own`
 - `graceful-shutdown`
 - `no-advertise`
@@ -34,5 +38,5 @@ Accepted **well-known** names:
 - `route-filter-4`
 - `route-filter-xlate-6`
 </ArgTableRow>
-<ArgTableRow arg="regexp" typ="string">Regexp matcher to match communities. The community set with only the regexp parameter cannot be used to append/delete communities.</ArgTableRow>
+<ArgTableRow arg="regexp" typ="string">用于匹配 community 的正则表达式匹配器。仅包含 regexp 参数的 community 集合不能用于追加或删除 community。</ArgTableRow>
 </ArgTable>

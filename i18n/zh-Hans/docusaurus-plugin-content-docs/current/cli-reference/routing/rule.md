@@ -4,6 +4,10 @@ sidebar_position: 16
 title: "rule"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rule
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -18,21 +22,21 @@ captured_at: '2026-12-21T10:04:37.938Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="src-address" typ="address (flags=64iv/)" unset="1">Source address to match.</ArgTableRow>
-<ArgTableRow arg="dst-address" typ="address (flags=64iv/)" unset="1">Destination address to match.</ArgTableRow>
-<ArgTableRow arg="routing-mark" typ="enum" unset="1">Match a specific routing mark.</ArgTableRow>
-<ArgTableRow arg="interface" typ="iface_enum" unset="1">Incoming interface to match.</ArgTableRow>
+<ArgTableRow arg="src-address" typ="address (flags=64iv/)" unset="1">要匹配的源地址。</ArgTableRow>
+<ArgTableRow arg="dst-address" typ="address (flags=64iv/)" unset="1">要匹配的目标地址。</ArgTableRow>
+<ArgTableRow arg="routing-mark" typ="enum" unset="1">匹配特定的路由标记。</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" unset="1">要匹配的入接口。</ArgTableRow>
 <ArgTableRow arg="action" typ="enum (lookup | lookup-only-in-table | unreachable | drop | mangle)">
-Action to take on the matching packet:
-- `drop` - Silently drop the packet.
-- `lookup` - Look up the destination in the table in `table`. If the table has no active route for it, the lookup continues in the **main** table.
-- `lookup-only-in-table` - Look up the destination only in the table in `table`. If the table has no active route for it, the destination is unreachable.
-- `unreachable` - Generate an ICMP unreachable message and send it to the source.
-- `mangle` - Perform actions by firewall mangle rules.
+对匹配的数据包执行的操作：
+- `drop` - 静默丢弃数据包。
+- `lookup` - 在 `table` 指定的表中查找目标地址。如果该表中没有可用的路由，则在 **main** 表中继续查找。
+- `lookup-only-in-table` - 仅在 `table` 指定的表中查找目标地址。如果该表中没有可用的路由，则目标地址不可达。
+- `unreachable` - 生成 ICMP 不可达消息并发送给源地址。
+- `mangle` - 按防火墙 Mangle 规则执行操作。
 </ArgTableRow>
-<ArgTableRow arg="table" typ="enum (local) { local:4095 }">Name of the routing table to use for lookup.</ArgTableRow>
-<ArgTableRow arg="min-prefix" typ="num" unset="1">Hide routes from the routing table with the specified prefix length from packets processed by this routing rule. This is equivalent to the Linux IP rule `suppress_prefixlength`. For example, set the value to 0 to suppress the default route in the routing decision.</ArgTableRow>
+<ArgTableRow arg="table" typ="enum (local) { local:4095 }">用于查找的路由表名称。</ArgTableRow>
+<ArgTableRow arg="min-prefix" typ="num" unset="1">从本路由规则处理的数据包中隐藏路由表中前缀长度为指定值的路由。这等同于 Linux IP rule 的 `suppress_prefixlength`。例如，将该值设为 0，可在路由决策中抑制默认路由。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="switch"></ArgTableRow>
 <ArgTableRow arg="realm" typ="num" unset="1"></ArgTableRow>
-<ArgTableRow arg="chain" typ="enum" unset="1">Name of the chain used by routing decision rules. By default, `user` is used when the chain is not specified. If the chain name matches a built-in routing decision name, user-created rules are added after that decision. For example, if `chain=mangle`, user-created rules in this chain are located immediately after the `mangle` decision.</ArgTableRow>
+<ArgTableRow arg="chain" typ="enum" unset="1">路由决策规则所使用的链名称。默认情况下，未指定链时使用 `user`。如果链名称与某个内置路由决策的名称匹配，则用户创建的规则会添加在该决策之后。例如，若 `chain=mangle`，则该链中用户创建的规则位于 `mangle` 决策之后。</ArgTableRow>
 </ArgTable>

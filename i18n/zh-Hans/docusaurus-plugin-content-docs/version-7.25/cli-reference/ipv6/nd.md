@@ -2,6 +2,10 @@
 title: "nd"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ipv6/nd
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -9,7 +13,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 ## ipv6/nd 
 **类型：** Directory
 
-IPv6 Neighbor Discovery (ND) protocol is configured.
+IPv6 邻居发现（ND）协议已配置。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
@@ -19,44 +23,43 @@ IPv6 Neighbor Discovery (ND) protocol is configured.
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="interface" typ="iface_enum { all:0 }">
-Interface on which to run neighbor discovery.
--all - run ND on all running interfaces.
+运行邻居发现的接口。
+-all - 在所有运行中的接口上运行 ND。
 </ArgTableRow>
 <ArgTableRow arg="ra-interval" typ="super { min: time [3 .. 1250]
 , [max] -time [4 .. 1800]
- }">Minimum and maximum interval allowed between unsolicited multicast router advertisements from the interface.</ArgTableRow>
-<ArgTableRow arg="ra-delay" typ="time">Minimum time between multicast router advertisements from the interface.</ArgTableRow>
+ }">接口发出的未经请求的多播路由器通告之间允许的最小和最大间隔。</ArgTableRow>
+<ArgTableRow arg="ra-delay" typ="time">接口发出的多播路由器通告之间的最小时间间隔。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="alt { special: enum (unspecified) { unspecified:0 }
 , value: num
  }">
-The MTU option in router advertisements ensures that all nodes on a link use the same MTU value when the link MTU is not well known.
-- **unspecified** - do not send the MTU option.
+路由器通告中的 MTU 选项可确保当链路 MTU 不明确时，链路上的所有节点使用相同的 MTU 值。
+- **unspecified** - 不发送 MTU 选项。
 </ArgTableRow>
 <ArgTableRow arg="reachable-time" typ="alt { special: enum (unspecified) { unspecified:0 }
 , value: time [ .. 3600]
- }">Time that RouterOS assumes a neighbor is reachable after receiving a reachability confirmation. Used by Neighbor Unreachability Detection (see Section 7.3 of [RFC 4861](https://tools.ietf.org/html/rfc4861)).</ArgTableRow>
+ }">RouterOS 在收到可达性确认后，假定邻居可达的时间。由邻居不可达检测使用（见 [RFC 4861](https://tools.ietf.org/html/rfc4861) 第 7.3 节）。</ArgTableRow>
 <ArgTableRow arg="retransmit-interval" typ="alt { special: enum (unspecified) { unspecified:0 }
 , value: time
- }">Time between retransmitted Neighbor Solicitation messages. Used by address resolution and Neighbor Unreachability Detection (see Sections 7.2 and 7.3 of [RFC 4861](https://tools.ietf.org/html/rfc4861)).</ArgTableRow>
+ }">重传邻居请求消息之间的时间间隔。用于地址解析和邻居不可达检测（见 [RFC 4861](https://tools.ietf.org/html/rfc4861) 第 7.2 和 7.3 节）。</ArgTableRow>
 <ArgTableRow arg="ra-lifetime" typ="alt { special: enum (none) { none:0 }
 , value: time [ .. 9000]
- }">Set the RA lifetime. A lifetime of 0 indicates that this router is not a default router. See Section 6.2.1 of [RFC 4861](https://tools.ietf.org/html/rfc4861).</ArgTableRow>
-<ArgTableRow arg="ra-preference" typ="enum (low | medium | high)">Specify the router preference communicated to IPv6 hosts in router advertisements. The `ra-preference` value helps hosts select a default router to reach a remote destination.</ArgTableRow>
+ }">设置 RA 生存期。生存期为 0 表示该路由器不是默认路由器。请参阅 [RFC 4861](https://tools.ietf.org/html/rfc4861) 第 6.2.1 节。</ArgTableRow>
+<ArgTableRow arg="ra-preference" typ="enum (low | medium | high)">指定在路由器通告中传递给 IPv6 主机的路由器优先级。`ra-preference` 值可帮助主机选择用于到达远程目的地的默认路由器。</ArgTableRow>
 <ArgTableRow arg="hop-limit" typ="alt { special: enum (unspecified) { unspecified:0 }
 , value: num [ .. 255]
- }">Default value placed in the Hop Count field of the IPv6 header for outgoing unicast packets.</ArgTableRow>
-<ArgTableRow arg="advertise-mac-address" typ="bool">When set, include the outgoing interface's link-layer address in router advertisements.</ArgTableRow>
+ }">用于出站单播数据包的 IPv6 首部中 Hop Count 字段的默认值。</ArgTableRow>
+<ArgTableRow arg="advertise-mac-address" typ="bool">设置后，在路由器通告中包含出接口的链路层地址。</ArgTableRow>
 <ArgTableRow arg="advertise-dns" typ="enum (no | yes | self)">
-Redistribute DNS server information using RADVD.
-
-- `no` - do not advertise DNS servers.
-- `yes` - advertise DNS servers installed on the router.
-- `self` - advertise the interface link-local address as the DNS service provider.
+使用 RADVD 分发 DNS 服务器信息。
+- `no` - 不通告 DNS 服务器。
+- `yes` - 通告路由器上安装的 DNS 服务器。
+- `self` - 将接口的链路本地地址通告为 DNS 服务提供者。
 </ArgTableRow>
-<ArgTableRow arg="managed-address-configuration" typ="bool">Indicates whether hosts should use stateful autoconfiguration (DHCPv6) to obtain addresses. See [RFC 3315](https://tools.ietf.org/html/rfc3315).</ArgTableRow>
-<ArgTableRow arg="other-configuration" typ="bool">Indicates whether hosts should use stateful autoconfiguration to obtain additional information, excluding addresses. See [RFC 3315](https://tools.ietf.org/html/rfc3315).</ArgTableRow>
+<ArgTableRow arg="managed-address-configuration" typ="bool">指示主机是否应使用有状态自动配置（DHCPv6）获取地址。请参阅 [RFC 3315](https://tools.ietf.org/html/rfc3315)。</ArgTableRow>
+<ArgTableRow arg="other-configuration" typ="bool">指示主机是否应使用有状态自动配置来获取附加信息（不包括地址）。请参阅 [RFC 3315](https://tools.ietf.org/html/rfc3315)。</ArgTableRow>
 <ArgTableRow arg="dns" typ="multi { address: address (flags=6)
- }">Specify one or more IPv6 addresses that hosts receive for DNS server configuration.</ArgTableRow>
+ }">指定主机接收的一个或多个 IPv6 地址，用于 DNS 服务器配置。</ArgTableRow>
 <ArgTableRow arg="pref64" typ="object { pref64: ip6Prefix
- }">Specify one or more IPv6 prefixes within /32, /40, /48, /56, /64, or /96 subnets that hosts receive as NAT64 prefixes.</ArgTableRow>
+ }">指定一个或多个位于 /32、/40、/48、/56、/64 或 /96 子网内的 IPv6 前缀，主机将这些前缀作为 NAT64 前缀接收。</ArgTableRow>
 </ArgTable>

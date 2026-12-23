@@ -2,6 +2,10 @@
 title: "tftp"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/tftp
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -9,30 +13,30 @@ captured_at: '2026-12-12T06:33:11.813Z'
 ## ip/tftp 
 **类型：** Directory
 
-Access rules of the TFTP server. The server runs while at least one rule exists (the dynamic `tftpd` entry on UDP port 69 in `/ip/service`). Each request is checked against the rules in order, and the first rule that matches the client address and the requested file name decides; a request that no rule matches is refused with `permission denied!`. See [TFTP](/docs/system-information-and-utilities/tftp).
+TFTP 服务器的访问规则。只要存在至少一条规则，服务器即运行（`/ip/service` 中 UDP 端口 69 上的动态 `tftpd` 条目）。系统按顺序检查每项请求与规则的匹配情况，第一条与客户端地址和请求文件名匹配的规则决定处理结果；未匹配任何规则的请求将被拒绝，并返回 `permission denied!`。参阅 [TFTP](/docs/system-information-and-utilities/tftp)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">The rule is disabled and is not used.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">该规则已禁用，不会使用。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="ip-addresses" typ="object { ip-addresses: alt { ip6: ip6Prefix
 , ip: ipRange
  }
- }">Client addresses the rule applies to: IPv4 addresses, ranges or prefixes, or IPv6 prefixes. Empty (default) means any client.</ArgTableRow>
-<ArgTableRow arg="req-filename" typ="string">Requested file name as a regular expression; empty (default) matches any name. Case-sensitive. A value that does not start with `^` must match the whole name (`phone\.cfg` matches only `phone.cfg`, `.*\.cfg` every `.cfg` name); the anchors are added around the whole value, so write alternatives in a group, `(aaa|bbb)\.bin`. A value that starts with `^` is used as written. The name is the one the client requests, not the path on the router. In a rule that serves a folder or the requested name, a pattern such as `.*`, or an empty value, also matches names that lead out of the folder: use a pattern such as `[^/.][^/]*` that allows no slash and no leading dot.</ArgTableRow>
-<ArgTableRow arg="real-filename" typ="string">What the rule serves. Empty (default) serves the requested name itself; a file serves that file for every matching request; a folder is put in front of the requested name (`real-filename=tftp` answers a request for `phone.cfg` or `/phone.cfg` with `tftp/phone.cfg`). Uploads are written to the same place. The value is used literally: references such as `\1` to parts of `req-filename` are not supported.</ArgTableRow>
-<ArgTableRow arg="allow" typ="bool">`yes` serves matching requests, `no` refuses them with `permission denied!`. Default: yes.</ArgTableRow>
-<ArgTableRow arg="read-only" typ="bool">With `yes`, an upload fails with `illegal operation`. Set `no` to accept uploads. Default: yes.</ArgTableRow>
-<ArgTableRow arg="allow-rollover" typ="bool">Allow transfers of more than 65535 blocks: after block 65535 the router continues with block 0, which the client must support. Without it, such a transfer fails at the limit with `illegal operation`. Default: no.</ArgTableRow>
-<ArgTableRow arg="allow-overwrite" typ="bool">With `read-only=no`, allow an upload to replace an existing file. Without it, the upload fails with `file exists`. Default: no.</ArgTableRow>
+ }">规则适用的客户端地址：IPv4 地址、范围或前缀，或 IPv6 前缀。留空（默认）表示任意客户端。</ArgTableRow>
+<ArgTableRow arg="req-filename" typ="string">请求的文件名，以正则表达式表示；留空（默认）匹配任意名称。区分大小写。不以 `^` 开头的值必须匹配完整名称（`phone\.cfg` 仅匹配 `phone.cfg`，`.*\.cfg` 匹配所有 `.cfg` 名称）；锚点会添加在整个值两侧，因此请将备选项写在分组中，如 `(aaa|bbb)\.bin`。以 `^` 开头的值按原样使用。名称是客户端请求的名称，而不是路由器上的路径。在提供文件夹或按请求名称提供文件的规则中，`.*` 这类模式或空值也会匹配指向文件夹之外的名称：请使用不允许斜杠和前导点的模式，如 `[^/.][^/]*`。</ArgTableRow>
+<ArgTableRow arg="real-filename" typ="string">规则所提供的内容。留空（默认）提供所请求的名称本身；文件会为每个匹配的请求提供该文件；文件夹会置于所请求名称之前（`real-filename=tftp` 对 `phone.cfg` 或 `/phone.cfg` 的请求以 `tftp/phone.cfg` 响应）。上传内容会写入同一位置。该值按字面使用：不支持使用 `\1` 等引用 `req-filename` 各部分。</ArgTableRow>
+<ArgTableRow arg="allow" typ="bool">设为 `yes` 时响应匹配的请求；设为 `no` 时以 `permission denied!` 拒绝这些请求。默认：yes。</ArgTableRow>
+<ArgTableRow arg="read-only" typ="bool">设为 `yes` 时，上传会失败并报错 `illegal operation`。若要接受上传，请设为 `no`。默认：yes。</ArgTableRow>
+<ArgTableRow arg="allow-rollover" typ="bool">允许传输超过 65535 个块：传输完第 65535 个块后，路由器会从块 0 继续，客户端必须支持此行为。未启用时，此类传输会在达到上限时失败并报错 `illegal operation`。默认：no。</ArgTableRow>
+<ArgTableRow arg="allow-overwrite" typ="bool">设为 `read-only=no` 时，允许上传替换现有文件。否则，上传会失败并报错 `file exists`。默认：no。</ArgTableRow>
 <ArgTableRow arg="reading-window-size" typ="alt { window-size: enum (none | pipelining) { none:0 }
  }">
-- `none` (default) - Send each block of a download after the previous one is acknowledged.
-- `pipelining` - Send several blocks of a download before waiting for acknowledgements, which speeds up downloads.
+- `none`（默认）- 在收到前一个数据块的确认后，再发送下载的每个数据块。
+- `pipelining` - 在等待确认之前发送多个下载数据块，从而加快下载速度。
 </ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="hits" typ="num">Number of requests the rule answered.</ArgTableRow>
+<ArgTableRow arg="hits" typ="num">该规则响应的请求数量。</ArgTableRow>
 </ArgTable>

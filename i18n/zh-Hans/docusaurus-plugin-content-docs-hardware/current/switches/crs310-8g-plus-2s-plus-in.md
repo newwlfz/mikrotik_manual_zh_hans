@@ -85,7 +85,7 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 要重置配置，请断开设备电源，按住 Reset 按钮，重新接通电源，并在 PWR LED 开始闪烁时松开按钮。
 - 要加载备份引导程序，请在接通电源前按住 Reset 按钮，3 秒后松开。

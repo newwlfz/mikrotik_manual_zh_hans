@@ -3,6 +3,10 @@ sidebar_key: "cli-reference/interface/ethernet/switch/acl"
 title: "acl"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/acl
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -11,10 +15,10 @@ captured_at: '2026-12-21T10:04:37.938Z'
 **系统能力：** musicswitch
 **类型：** Directory
 
-Access Control List consists of ingress policy and egress policy engines and allows configuration of up to 128 policy rules (limited by RouterOS). It is an advanced tool for wire-speed packet filtering, forwarding, shaping, and modifying based on Layer2, Layer3, and Layer4 protocol header field conditions.
+访问控制列表由入向策略和出向策略引擎组成，最多可配置 128 条策略规则（受 RouterOS 限制）。它是一种高级工具，可基于 Layer2、Layer3 和 Layer4 协议头部字段条件，以线速完成数据包过滤、转发、整形和修改。
 
 :::note
-Due to hardware limitations, it is not possible to match broadcast/multicast traffic on specific ports. You should use port isolation, drop traffic on ingress ports, or use VLAN filtering to prevent certain broadcast/multicast traffic from being forwarded.
+受硬件限制，无法在特定端口上匹配广播/多播流量。请使用端口隔离、在入站端口丢弃流量，或使用 VLAN 过滤，以防止转发某些广播/多播流量。
 :::
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
@@ -23,26 +27,26 @@ Due to hardware limitations, it is not possible to match broadcast/multicast tra
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="table" typ="enum (ingress | egress) { ingress:0, egress:1 }">Selects the policy table for incoming or outgoing packets.</ArgTableRow>
-<ArgTableRow arg="invert-match" typ="bool">Inverts the whole ACL rule matching.</ArgTableRow>
-<ArgTableRow arg="src-ports" typ="multi { array-id }">Matching physical source ports or trunks.</ArgTableRow>
-<ArgTableRow arg="dst-ports" typ="multi { array-id }">Matching physical destination ports or trunks. It is not possible to match broadcast/multicast traffic on the egress port due to a hardware limitation.</ArgTableRow>
+<ArgTableRow arg="table" typ="enum (ingress | egress) { ingress:0, egress:1 }">选择用于入方向或出方向数据包的策略表。</ArgTableRow>
+<ArgTableRow arg="invert-match" typ="bool">反转整个 ACL 规则的匹配结果。</ArgTableRow>
+<ArgTableRow arg="src-ports" typ="multi { array-id }">匹配物理源端口或 trunk。</ArgTableRow>
+<ArgTableRow arg="dst-ports" typ="multi { array-id }">匹配物理目的端口或 trunk。由于硬件限制，无法在出端口上匹配广播/组播流量。</ArgTableRow>
 <ArgTableRow arg="service-vid" typ="super { !
 , service-vid: range [ .. 4095]
- }">Matching service VLAN ID.</ArgTableRow>
-<ArgTableRow arg="service-pcp" typ="num">Matching service PCP.</ArgTableRow>
-<ArgTableRow arg="service-dei" typ="num">Matching service DEI.</ArgTableRow>
+ }">匹配服务 VLAN ID。</ArgTableRow>
+<ArgTableRow arg="service-pcp" typ="num">匹配服务 PCP。</ArgTableRow>
+<ArgTableRow arg="service-dei" typ="num">匹配服务 DEI。</ArgTableRow>
 <ArgTableRow arg="customer-vid" typ="super { !
 , customer-vid: range [ .. 4095]
- }">Matching customer VLAN ID.</ArgTableRow>
-<ArgTableRow arg="customer-pcp" typ="num">Matching customer PCP.</ArgTableRow>
-<ArgTableRow arg="customer-dei" typ="num">Matching customer DEI.</ArgTableRow>
+ }">匹配客户 VLAN ID。</ArgTableRow>
+<ArgTableRow arg="customer-pcp" typ="num">匹配客户 PCP。</ArgTableRow>
+<ArgTableRow arg="customer-dei" typ="num">匹配客户 DEI。</ArgTableRow>
 <ArgTableRow arg="src-l3-port" typ="super { !
 , src-l3-port: range [ .. 65535]
- }">Matching Layer3 source port.</ArgTableRow>
+ }">匹配 Layer3 源端口。</ArgTableRow>
 <ArgTableRow arg="dst-l3-port" typ="super { !
 , dst-l3-port: range [ .. 65535]
- }">Matching Layer3 destination port.</ArgTableRow>
+ }">匹配 Layer3 目的端口。</ArgTableRow>
 <ArgTableRow arg="custom-fields" typ="object { custom-field: super { !
 , custom-field: super { base: enum (start-of-frame | end-of-l2-header | end-of-l3-header) { start-of-frame:0, end-of-l2-header:1, end-of-l3-header:2 }
 , [offset] :num [ .. 127]
@@ -51,91 +55,91 @@ Due to hardware limitations, it is not possible to match broadcast/multicast tra
  }
  }
  }"></ArgTableRow>
-<ArgTableRow arg="priority" typ="num">Matching internal priority. Valid only in the egress table.</ArgTableRow>
-<ArgTableRow arg="drop-precedence" typ="enum (green | yellow | red | drop)">Matching internal drop precedence. Valid only in the egress table.</ArgTableRow>
-<ArgTableRow arg="dst-addr-registered" typ="bool">Defines whether to match packets with a registered state - packets whose destination MAC address is in UFDB/MFDB/RFDB. Valid only in the egress table.</ArgTableRow>
-<ArgTableRow arg="service-tag" typ="enum (untagged | priority-tagged | tagged | tagged-or-priority-tagged) { untagged:0, priority-tagged:1, tagged:2, tagged-or-priority-tagged:3 }">Format of the service tag.</ArgTableRow>
-<ArgTableRow arg="customer-tag" typ="enum (untagged | priority-tagged | tagged | tagged-or-priority-tagged) { untagged:0, priority-tagged:1, tagged:2, tagged-or-priority-tagged:3 }">Format of the customer tag.</ArgTableRow>
+<ArgTableRow arg="priority" typ="num">匹配内部优先级。仅在 egress 表中有效。</ArgTableRow>
+<ArgTableRow arg="drop-precedence" typ="enum (green | yellow | red | drop)">匹配内部丢弃优先级。仅在 egress 表中有效。</ArgTableRow>
+<ArgTableRow arg="dst-addr-registered" typ="bool">定义是否匹配具有注册状态的数据包——即目的 MAC 地址位于 UFDB/MFDB/RFDB 中的数据包。仅在 egress 表中有效。</ArgTableRow>
+<ArgTableRow arg="service-tag" typ="enum (untagged | priority-tagged | tagged | tagged-or-priority-tagged) { untagged:0, priority-tagged:1, tagged:2, tagged-or-priority-tagged:3 }">服务标签的格式。</ArgTableRow>
+<ArgTableRow arg="customer-tag" typ="enum (untagged | priority-tagged | tagged | tagged-or-priority-tagged) { untagged:0, priority-tagged:1, tagged:2, tagged-or-priority-tagged:3 }">客户标签的格式。</ArgTableRow>
 <ArgTableRow arg="mac-src-address" typ="super { address: macAddr
 , [mask] [ /macAddr]
- }">Source MAC address and mask.</ArgTableRow>
+ }">源 MAC 地址和掩码。</ArgTableRow>
 <ArgTableRow arg="mac-dst-address" typ="super { address: macAddr
 , [mask] [ /macAddr]
- }">Destination MAC address and mask.</ArgTableRow>
+ }">目标 MAC 地址和掩码。</ArgTableRow>
 <ArgTableRow arg="mac-protocol" typ="alt { protocol-name: enum (ip-or-ipv6 | non-ip) { ip-or-ipv6:0x10000, non-ip:0x10001 }
 , protocol-number: num [ .. 65535]
  }">
-Ethernet payload type (MAC-level protocol).
-- `802.2` - 802.2 Frames (0x0004)
-- `arp` - Address Resolution Protocol (0x0806)
-- `capsman` - CAPsMAN to CAP MAC layer connection (0x88BB)
+以太网负载类型（MAC 层协议）。
+- `802.2` - 802.2 帧 (0x0004)
+- `arp` - 地址解析协议 (0x0806)
+- `capsman` - CAPsMAN 到 CAP 的 MAC 层连接 (0x88BB)
 - `dot1x` - EAPoL IEEE 802.1X (0x888E)
 - `homeplug-av` - HomePlug AV MME (0x88E1)
-- `ip` - Internet Protocol version 4 (0x0800)
-- `ip-or-ipv6` - IPv4 or IPv6 (0x0800 or 0x86DD)
-- `ipv6` - Internet Protocol Version 6 (0x86DD)
-- `ipx` - Internetwork Packet Exchange (0x8137)
-- `lacp` - Link Aggregation Control Protocol (0x8809)
-- `lldp` - Link Layer Discovery Protocol (0x88CC)
-- `loop-protect` - Loop Protect Protocol (0x9003)
-- `macsec` - MAC security IEEE 802.1AE (0x88E5)
-- `mpls-multicast` - MPLS multicast (0x8848)
-- `mpls-unicast` - MPLS unicast (0x8847)
-- `mvrp` - Multiple VLAN Registration protocol (0x88F5)
-- `non-ip` - Not Internet Protocol version 4 (not 0x0800)
-- `packing-compr` - Encapsulated packets with compressed [IP packing](/docs/cli-reference/ip/packing) (0x9001)
-- `packing-simple` - Encapsulated packets with simple [IP packing](/docs/cli-reference/ip/packing) (0x9000)
-- `pppoe` - PPPoE Session Stage (0x8864)
-- `pppoe-discovery` - PPPoE Discovery Stage (0x8863)
-- `rarp` - Reverse Address Resolution Protocol (0x8035)
+- `ip` - 互联网协议第 4 版 (0x0800)
+- `ip-or-ipv6` - IPv4 或 IPv6 (0x0800 或 0x86DD)
+- `ipv6` - 互联网协议第 6 版 (0x86DD)
+- `ipx` - 网间数据包交换 (0x8137)
+- `lacp` - 链路聚合控制协议 (0x8809)
+- `lldp` - 链路层发现协议 (0x88CC)
+- `loop-protect` - Loop Protect 协议 (0x9003)
+- `macsec` - MAC 安全 IEEE 802.1AE (0x88E5)
+- `mpls-multicast` - MPLS 组播 (0x8848)
+- `mpls-unicast` - MPLS 单播 (0x8847)
+- `mvrp` - 多 VLAN 注册协议 (0x88F5)
+- `non-ip` - 非互联网协议第 4 版（非 0x0800）
+- `packing-compr` - 带压缩 [IP packing](/docs/cli-reference/ip/packing) 的封装数据包 (0x9001)
+- `packing-simple` - 带简单 [IP packing](/docs/cli-reference/ip/packing) 的封装数据包 (0x9000)
+- `pppoe` - PPPoE 会话阶段 (0x8864)
+- `pppoe-discovery` - PPPoE 发现阶段 (0x8863)
+- `rarp` - 反向地址解析协议 (0x8035)
 - `romon` - Router Management Overlay Network [RoMON](/docs/cli-reference/tool/romon) (0x88BF)
-- `service-vlan` - Provider Bridging IEEE 802.1ad and Shortest Path Bridging IEEE 802.1aq (0x88A8)
-- `vlan` - VLAN-tagged frame IEEE 802.1Q and Shortest Path Bridging IEEE 802.1aq with NNI compatibility (0x8100)
+- `service-vlan` - 运营商桥接 IEEE 802.1ad 和最短路径桥接 IEEE 802.1aq (0x88A8)
+- `vlan` - VLAN 标记帧 IEEE 802.1Q 和具有 NNI 兼容性的最短路径桥接 IEEE 802.1aq (0x8100)
 </ArgTableRow>
-<ArgTableRow arg="lookup-vid" typ="num">VLAN ID used in lookup. It can be changed before reaching the egress table.</ArgTableRow>
-<ArgTableRow arg="ip-protocol" typ="enum (tcp | udp | udp-lite | other) { tcp:0, udp:1, udp-lite:2, other:3 }">IP protocol type.</ArgTableRow>
-<ArgTableRow arg="fragmented" typ="bool">Whether to match fragmented packets.</ArgTableRow>
-<ArgTableRow arg="first-fragment" typ="bool">YES matches not fragmented and the first fragments, NO matches other fragments.</ArgTableRow>
-<ArgTableRow arg="ttl" typ="enum (0 | 1 | max | other) { 0:0, 1:1, max:2, other:3 }">Matching TTL field of the packet.</ArgTableRow>
+<ArgTableRow arg="lookup-vid" typ="num">用于查找的 VLAN ID。可在到达出口表前更改。</ArgTableRow>
+<ArgTableRow arg="ip-protocol" typ="enum (tcp | udp | udp-lite | other) { tcp:0, udp:1, udp-lite:2, other:3 }">IP 协议类型。</ArgTableRow>
+<ArgTableRow arg="fragmented" typ="bool">是否匹配分片数据包。</ArgTableRow>
+<ArgTableRow arg="first-fragment" typ="bool">YES 匹配未分片的数据包和首个分片，NO 匹配其他分片。</ArgTableRow>
+<ArgTableRow arg="ttl" typ="enum (0 | 1 | max | other) { 0:0, 1:1, max:2, other:3 }">匹配数据包的 TTL 字段。</ArgTableRow>
 <ArgTableRow arg="ip-dst" typ="composite { address: ipAddr
 , netmask: [ num [ .. 32]]
- }">Matching destination IPv4 address.</ArgTableRow>
+ }">匹配目标 IPv4 地址。</ArgTableRow>
 <ArgTableRow arg="ip-src" typ="composite { address: ipAddr
 , netmask: [ num [ .. 32]]
- }">Matching source IPv4 address.</ArgTableRow>
-<ArgTableRow arg="dscp" typ="num">Matching DSCP field of the packet.</ArgTableRow>
-<ArgTableRow arg="ecn" typ="num">Matching ECN field of the packet.</ArgTableRow>
-<ArgTableRow arg="ipv6-dst" typ="ip6Prefix">Matching destination IPv6 address.</ArgTableRow>
-<ArgTableRow arg="ipv6-src" typ="ip6Prefix">Matching source IPv6 address.</ArgTableRow>
-<ArgTableRow arg="mac-isolation-profile" typ="enum (promiscuous | isolated | community1 | community2) { promiscuous:0, isolated:1, community1:2, community2:3 }">Matches isolation profile based on UFDB. Valid only in the egress policy table.</ArgTableRow>
-<ArgTableRow arg="src-mac-addr-state" typ="enum (sa-found | sa-not-found | dynamic-station-move | static-station-move) { sa-found:0, sa-not-found:1, dynamic-station-move:2, static-station-move:3 }">Defines whether to match packets with registered state - packets whose destination MAC address is in UFDB/MFDB/RFDB. Valid only in the egress policy table.</ArgTableRow>
+ }">匹配源 IPv4 地址。</ArgTableRow>
+<ArgTableRow arg="dscp" typ="num">匹配数据包的 DSCP 字段。</ArgTableRow>
+<ArgTableRow arg="ecn" typ="num">匹配数据包的 ECN 字段。</ArgTableRow>
+<ArgTableRow arg="ipv6-dst" typ="ip6Prefix">匹配目标 IPv6 地址。</ArgTableRow>
+<ArgTableRow arg="ipv6-src" typ="ip6Prefix">匹配源 IPv6 地址。</ArgTableRow>
+<ArgTableRow arg="mac-isolation-profile" typ="enum (promiscuous | isolated | community1 | community2) { promiscuous:0, isolated:1, community1:2, community2:3 }">根据 UFDB 匹配隔离配置文件。仅在出站策略表中有效。</ArgTableRow>
+<ArgTableRow arg="src-mac-addr-state" typ="enum (sa-found | sa-not-found | dynamic-station-move | static-station-move) { sa-found:0, sa-not-found:1, dynamic-station-move:2, static-station-move:3 }">定义是否匹配处于已注册状态的数据包，即目的 MAC 地址位于 UFDB/MFDB/RFDB 的数据包。仅适用于出方向策略表。</ArgTableRow>
 <ArgTableRow arg="flow-id" typ="num"></ArgTableRow>
 <ArgTableRow arg="action" typ="enum (forward | redirect-to-cpu | copy-to-cpu | send-to-new-dst-ports | drop) { forward:0, redirect-to-cpu:1, copy-to-cpu:2, send-to-new-dst-ports:3, drop:7 }">
-Action for matching ACL packets.
-- `copy-to-cpu` - packets are copied to the CPU.
-- `drop` - packets are dropped.
-- `forward` - packets are forwarded.
-- `redirect-to-cpu` - packets are redirected to the CPU.
-- `send-to-new-dst-ports` - packets are sent to new destination ports.
+对匹配 ACL 的数据包执行的操作。
+- `copy-to-cpu` - 将数据包复制到 CPU。
+- `drop` - 丢弃数据包。
+- `forward` - 转发数据包。
+- `redirect-to-cpu` - 将数据包重定向到 CPU。
+- `send-to-new-dst-ports` - 将数据包发送到新的目的端口。
 </ArgTableRow>
-<ArgTableRow arg="new-dst-ports" typ="multi { array-id }">If the action is `send-to-new-dst-ports`, then this property sets which ports/trunks are the new destinations.</ArgTableRow>
+<ArgTableRow arg="new-dst-ports" typ="multi { array-id }">如果操作为 `send-to-new-dst-ports`，则此属性用于设置将哪些端口/中继作为新目的地。</ArgTableRow>
 <ArgTableRow arg="new-flow-id" typ="num"></ArgTableRow>
 <ArgTableRow arg="attack-filter-bypass" typ="bool"></ArgTableRow>
-<ArgTableRow arg="ingress-vlan-filter-bypass" typ="bool">Allows bypassing ingress VLAN filtering in the VLAN table for matching packets. This applies only to the ingress policy table.</ArgTableRow>
-<ArgTableRow arg="egress-vlan-filter-bypass" typ="bool">Allows bypassing egress VLAN filtering in the VLAN table for matching packets. This applies only to the ingress policy table.</ArgTableRow>
-<ArgTableRow arg="isolation-filter-bypass" typ="bool">Allows bypassing the Isolation table for matching packets. This applies only to the ingress policy table.</ArgTableRow>
-<ArgTableRow arg="new-registered-state" typ="bool">Whether to modify packet status. YES sets packet status to registered, NO - unregistered. Valid only in the ingress policy table.</ArgTableRow>
-<ArgTableRow arg="src-mac-learn" typ="bool">Whether to learn the source MAC of the matched ACL packets. Valid only in the ingress policy table.</ArgTableRow>
-<ArgTableRow arg="mirror-to" typ="enum (mirror0 | mirror1) { mirror0:0, mirror1:1 }">Mirroring destination for ACL packets.</ArgTableRow>
-<ArgTableRow arg="new-service-vid" typ="num">New service VLAN ID for ACL packets.</ArgTableRow>
-<ArgTableRow arg="new-customer-vid" typ="num">New customer VLAN ID for ACL packets. If set to 4095, then traffic is dropped.</ArgTableRow>
-<ArgTableRow arg="egress-vlan-translate-bypass" typ="bool">Allows bypassing the egress VLAN translation table for matching packets.</ArgTableRow>
-<ArgTableRow arg="new-service-pcp" typ="num">New service PCP for ACL packets.</ArgTableRow>
-<ArgTableRow arg="new-service-dei" typ="num">New service DEI for ACL packets.</ArgTableRow>
-<ArgTableRow arg="new-customer-pcp" typ="num">New customer PCP for ACL packets.</ArgTableRow>
-<ArgTableRow arg="new-customer-dei" typ="num">New customer DEI for ACL packets.</ArgTableRow>
-<ArgTableRow arg="new-dscp" typ="num">New DSCP for ACL packets.</ArgTableRow>
-<ArgTableRow arg="new-priority" typ="num">New internal priority for ACL packets.</ArgTableRow>
-<ArgTableRow arg="new-drop-precedence" typ="enum (green | yellow | red | drop)">New internal drop precedence for ACL packets.</ArgTableRow>
-<ArgTableRow arg="policer" typ="enum">Applied ACL Policer for ACL packets.</ArgTableRow>
+<ArgTableRow arg="ingress-vlan-filter-bypass" typ="bool">允许对匹配的数据包绕过 VLAN 表中的入方向 VLAN 过滤。仅适用于入方向策略表。</ArgTableRow>
+<ArgTableRow arg="egress-vlan-filter-bypass" typ="bool">允许对匹配的数据包绕过 VLAN 表中的出方向 VLAN 过滤。仅适用于入方向策略表。</ArgTableRow>
+<ArgTableRow arg="isolation-filter-bypass" typ="bool">允许对匹配的数据包绕过 Isolation 表。仅适用于入方向策略表。</ArgTableRow>
+<ArgTableRow arg="new-registered-state" typ="bool">是否修改数据包状态。YES 将数据包状态设置为已注册，NO 为未注册。仅在入方向策略表中有效。</ArgTableRow>
+<ArgTableRow arg="src-mac-learn" typ="bool">是否学习匹配 ACL 数据包的源 MAC。仅在入方向策略表中有效。</ArgTableRow>
+<ArgTableRow arg="mirror-to" typ="enum (mirror0 | mirror1) { mirror0:0, mirror1:1 }">ACL 数据包的镜像目标。</ArgTableRow>
+<ArgTableRow arg="new-service-vid" typ="num">ACL 数据包的新服务 VLAN ID。</ArgTableRow>
+<ArgTableRow arg="new-customer-vid" typ="num">ACL 数据包的新客户 VLAN ID。如果设置为 4095，则丢弃流量。</ArgTableRow>
+<ArgTableRow arg="egress-vlan-translate-bypass" typ="bool">允许匹配的数据包绕过出方向 VLAN 转换表。</ArgTableRow>
+<ArgTableRow arg="new-service-pcp" typ="num">用于 ACL 数据包的新服务 PCP。</ArgTableRow>
+<ArgTableRow arg="new-service-dei" typ="num">用于 ACL 数据包的新服务 DEI。</ArgTableRow>
+<ArgTableRow arg="new-customer-pcp" typ="num">用于 ACL 数据包的新客户 PCP。</ArgTableRow>
+<ArgTableRow arg="new-customer-dei" typ="num">用于 ACL 数据包的新客户 DEI。</ArgTableRow>
+<ArgTableRow arg="new-dscp" typ="num">为 ACL 数据包设置新的 DSCP。</ArgTableRow>
+<ArgTableRow arg="new-priority" typ="num">为 ACL 数据包设置新的内部优先级。</ArgTableRow>
+<ArgTableRow arg="new-drop-precedence" typ="enum (green | yellow | red | drop)">为 ACL 数据包设置新的内部丢弃优先级。</ArgTableRow>
+<ArgTableRow arg="policer" typ="enum">对 ACL 数据包应用 ACL Policer。</ArgTableRow>
 </ArgTable>

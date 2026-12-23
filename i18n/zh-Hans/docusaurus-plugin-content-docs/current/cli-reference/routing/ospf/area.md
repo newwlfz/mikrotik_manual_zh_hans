@@ -3,6 +3,10 @@ sidebar_key: "cli-reference/routing/ospf/area"
 title: "area"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -18,19 +22,18 @@ captured_at: '2026-12-21T10:04:37.938Z'
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="name" typ="string">The name of the area</ArgTableRow>
-<ArgTableRow arg="instance" typ="enum" mandatory="1">Name of the OSPF instance this area belongs to.</ArgTableRow>
-<ArgTableRow arg="area-id" typ="ipAddr">OSPF area identifier. If the router has networks in more than one area, then an area with `area-id=0.0.0.0` (the backbone) must always be present. The backbone always contains all area border routers. The backbone is responsible for distributing routing information between non-backbone areas. The backbone must be contiguous, i.e. there must be no disconnected segments. However, area border routers do not need to be physically connected to the backbone - connection to it may be simulated using a virtual link.</ArgTableRow>
-<ArgTableRow arg="type" typ="enum (default | stub | nssa)">The area type. Read more on the area types in the [OSPF user guides](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links).</ArgTableRow>
-<ArgTableRow arg="no-summaries" typ="switch">Flag parameter, if set then the area will not flood summary LSAs in the stub area. Set on the ABR of a stub area, the area receives no inter-area routes, only its intra-area routes and the default route that the ABR originates when `default-cost` is set (a totally stubby area).</ArgTableRow>
-<ArgTableRow arg="default-cost" typ="num" unset="1">Default cost of injected LSAs into the area. If the value is not set, then stub area type-3 default LSA will not be originated. With `default-cost=10`, the ABR originates a type-3 `0.0.0.0/0` LSA with metric 10 into the stub area.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">区域名称</ArgTableRow>
+<ArgTableRow arg="instance" typ="enum" mandatory="1">该区域所属的 OSPF 实例的名称。</ArgTableRow>
+<ArgTableRow arg="area-id" typ="ipAddr">OSPF 区域标识符。如果路由器在多个区域中包含网络，则必须始终存在一个 `area-id=0.0.0.0` 的区域（骨干区域）。骨干区域始终包含所有区域边界路由器。骨干区域负责在非骨干区域之间分发路由信息。骨干区域必须连续，即不得存在断开的部分。但是，区域边界路由器无需与骨干区域物理连接——可通过虚链路模拟与其连接。</ArgTableRow>
+<ArgTableRow arg="type" typ="enum (default | stub | nssa)">区域类型。有关区域类型的详情，请参阅 [OSPF 用户指南](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links)。</ArgTableRow>
+<ArgTableRow arg="no-summaries" typ="switch">标志参数，若设置，则该区域不会在 stub 区域中泛洪 summary LSA。在 stub 区域的 ABR 上设置后，该区域不会接收区域间路由，仅接收其区域内路由以及 ABR 在设置了 `default-cost` 时生成的默认路由（即 totally stubby 区域）。</ArgTableRow>
+<ArgTableRow arg="default-cost" typ="num" unset="1">注入该区域的 LSA 的默认开销。如果未设置该值，则不会生成 stub 区域的 type-3 默认 LSA。当 `default-cost=10` 时，ABR 会向 stub 区域生成一条 type-3 `0.0.0.0/0` LSA，度量值为 10。</ArgTableRow>
 <ArgTableRow arg="nssa-translator" typ="enum (candidate | no | yes)" unset="1">
-The parameter indicates which ABR will be used as a translator from `type-7` to `type-5` LSA. Applicable only if area type is NSSA.
-- `yes` - The router always translates. With `yes` on several ABRs, each of them translates.
-- `no` - The router never translates.
-- `candidate` - OSPF elects one of the candidate ABRs to translate: the one with the highest Router ID.
-
-If unset, the ABR acts as a candidate.
+该参数指示将使用哪个 ABR 作为从 `type-7` 到 `type-5` LSA 的转换器。仅当区域类型为 NSSA 时适用。
+- `yes` - 路由器始终执行转换。在多个 ABR 上设置为 `yes` 时，每个 ABR 都会执行转换。
+- `no` - 路由器从不执行转换。
+- `candidate` - OSPF 从候选 ABR 中选举一个执行转换：即 Router ID 最高的那个。
+如果未设置，ABR 将充当候选者。
 </ArgTableRow>
 </ArgTable>
 

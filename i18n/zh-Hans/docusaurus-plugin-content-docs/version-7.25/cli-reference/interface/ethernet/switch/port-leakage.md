@@ -2,6 +2,10 @@
 title: "port-leakage"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/port-leakage
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -10,7 +14,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **系统能力：** musicswitch
 **类型：** Directory
 
-Port leakage allows bypassing egress VLAN filtering on the port. A leaky port is allowed to access other ports for various applications such as security, network control, and management. Note: When both isolation and leakage are applied to the same port, the port is isolated.
+端口泄漏允许绕过端口上的出站 VLAN 过滤。允许泄漏端口访问其他端口，以用于安全、网络控制和管理等各类应用。注意：当同一端口同时应用隔离和泄漏时，该端口将被隔离。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
@@ -19,18 +23,18 @@ Port leakage allows bypassing egress VLAN filtering on the port. A leaky port is
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="ports" typ="multi { array-id }">Isolated/leaked ports.</ArgTableRow>
+<ArgTableRow arg="ports" typ="multi { array-id }">隔离/泄漏端口。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (src | dst) { src:0, dst:1 }">
-Lookup type of the isolation/leakage entry:
-- src - Entry applies to ingress packets of the ports.
-- dst - Entry applies to egress packets of the ports.
+隔离/泄漏条目的查找类型：
+- src - 该条目适用于这些端口的入站数据包。
+- dst - 该条目适用于这些端口的出站数据包。
 </ArgTableRow>
-<ArgTableRow arg="forwarding-type" typ="ubit (bridged, routed)">Matching traffic forwarding type on Cloud Router Switch.</ArgTableRow>
-<ArgTableRow arg="traffic-type" typ="ubit (unicast, multicast, broadcast)">Matching traffic type.</ArgTableRow>
-<ArgTableRow arg="registration-status" typ="ubit (known, unknown)">Registration status for matching packets. Known ones are present in UFDB and MFDB, and unknown ones are not.</ArgTableRow>
-<ArgTableRow arg="protocol-type" typ="ubit (arp, nd, dhcpv4, dhcpv6, ripv1)">Included protocols for isolation/leakage.</ArgTableRow>
+<ArgTableRow arg="forwarding-type" typ="ubit (bridged, routed)">Cloud Router Switch 上的匹配流量转发类型。</ArgTableRow>
+<ArgTableRow arg="traffic-type" typ="ubit (unicast, multicast, broadcast)">匹配流量类型。</ArgTableRow>
+<ArgTableRow arg="registration-status" typ="ubit (known, unknown)">匹配数据包的注册状态。已知数据包存在于 UFDB 和 MFDB 中，未知数据包则不存在。</ArgTableRow>
+<ArgTableRow arg="protocol-type" typ="ubit (arp, nd, dhcpv4, dhcpv6, ripv1)">隔离/泄漏包含的协议。</ArgTableRow>
 <ArgTableRow arg="flow-id" typ="num"></ArgTableRow>
-<ArgTableRow arg="mac-profile" typ="enum (promiscuous | isolated | community1 | community2) { promiscuous:0, isolated:1, community1:2, community2:3 }">Matching MAC isolation/leakage profile.</ArgTableRow>
-<ArgTableRow arg="port-profile" typ="num">Matching Port isolation/leakage profile.</ArgTableRow>
-<ArgTableRow arg="vlan-profile" typ="enum (promiscuous | isolated | community1 | community2) { promiscuous:0, isolated:1, community1:2, community2:3 }">Matching VLAN isolation/leakage profile.</ArgTableRow>
+<ArgTableRow arg="mac-profile" typ="enum (promiscuous | isolated | community1 | community2) { promiscuous:0, isolated:1, community1:2, community2:3 }">匹配的 MAC 隔离/泄漏配置文件。</ArgTableRow>
+<ArgTableRow arg="port-profile" typ="num">匹配的端口隔离/泄漏配置文件。</ArgTableRow>
+<ArgTableRow arg="vlan-profile" typ="enum (promiscuous | isolated | community1 | community2) { promiscuous:0, isolated:1, community1:2, community2:3 }">匹配 VLAN 隔离/泄漏配置文件。</ArgTableRow>
 </ArgTable>

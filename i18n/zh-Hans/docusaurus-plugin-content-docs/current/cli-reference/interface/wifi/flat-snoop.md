@@ -4,6 +4,10 @@ sidebar_position: 11
 title: "flat-snoop"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/flat-snoop
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -11,7 +15,7 @@ captured_at: '2026-12-21T10:04:37.938Z'
 ## interface/wifi/flat-snoop 
 **类型：** Command
 
-Surveys APs and stations: monitors frequency usage and shows which devices use each frequency. It gives more detail about nearby APs than `scan`, and an overview of station and AP counts per frequency. Takes the interface as the first argument, and `duration` and `freeze-frame-interval` (default 1s). See [WiFi](/docs/cli-reference/interface/wireless).
+扫描 AP 和站点：监控频率使用情况，并显示哪些设备使用各频率。相比 `scan`，它提供更详细的邻近 AP 信息，以及按频率统计的站点和 AP 数量概览。以接口作为第一个参数，并接受 `duration` 和 `freeze-frame-interval`（默认 1s）。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="M" typ="mikrotik-oui"></ArgTableRow>
@@ -21,10 +25,10 @@ Surveys APs and stations: monitors frequency usage and shows which devices use e
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="filter-type" typ="ubit (frequency, bsss, stas)" unset="1">
-Which lists the command shows. Without it, it shows all of them.
-- `bsss` - Active APs and their parameters.
-- `frequency` - Station and AP count per scanned frequency.
-- `stas` - Stations on each scanned frequency, in detail.
+指定命令显示哪些列表。不指定时，显示全部列表。
+- `bsss` - 活动的 AP 及其参数。
+- `frequency` - 每个扫描频率上的站点和 AP 数量。
+- `stas` - 每个扫描频率上的站点详细信息。
 </ArgTableRow>
 </ArgTable>
 

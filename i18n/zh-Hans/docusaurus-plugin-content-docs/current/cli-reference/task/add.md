@@ -4,7 +4,7 @@ sidebar_position: 1
 title: "add"
 source: https://manual.mikrotik.com/docs/cli-reference/task/add
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-23T14:46:08.431Z"
+translated_at: "2026-12-23T16:32:16.838Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -16,7 +16,7 @@ translation_source: "llm"
 **类型：** 命令
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="source" typ="string">command that should be executed in the background</ArgTableRow>
+<ArgTableRow arg="source" typ="string">在后台执行的命令</ArgTableRow>
 <ArgTableRow arg="switch-to" typ="switch">立即切换到后台视图</ArgTableRow>
 <ArgTableRow arg="append" typ="switch">将输出追加到文件</ArgTableRow>
 <ArgTableRow arg="file-name" typ="file">输出的默认文件名</ArgTableRow>

@@ -7,15 +7,15 @@ tags:
   - 'dtls'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/capsman/ap-controller-capsman
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T11:00:58.474Z"
+sidebar_label: "AP 控制器（CAPsMAN）"
+translated_at: "2026-12-23T16:32:16.838Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
-sidebar_label: "AP 控制器（CAPsMAN）"
+translation_source: "memory"
 ---
 
 :::info
-本页介绍适用于运行 `wireless` 软件包（`/interface/wireless`）的设备的旧版 CAPsMAN（`/caps-man`）。如果您的设备使用 `/interface/wifi` 菜单（`wifi-qcom` / `wifi-qcom-ac` 软件包），请改为参阅 [WiFi CAPsMAN](/docs/wireless/wifi/capsman)。
+本页介绍适用于运行 `wireless` 软件包（`/interface/wireless`）的设备的旧版 CAPsMAN（`/caps-man`）。如果您的设备使用 `/interface/wifi` 菜单（`wifi-qcom` / `wifi-qcom-ac` 软件包），请改为参阅 [WiFi CAPsMAN](../../wifi/capsman.md)。
 :::
 
 ---
@@ -730,7 +730,7 @@ set caps-man-certificate-common-names=CAPsMAN-D4CA6D987C26
 
 #### 手动证书与使用 SCEP 签发 {#manual-certificates-and-issuing-with-scep}
 
-通过本示例，你可以为 CAPsMAN 创建自己的证书，并掌控向 CAP 签发证书的过程。在大型且不断扩展的 CAPsMAN 网络中，此配置会很有用。根据实际情况和需求，本示例中的许多部分可以采用不同的做法。此时，了解一些关于[证书](/docs/authentication-authorization-accounting/certificates)及其[应用](/docs/authentication-authorization-accounting/certificates#sign-certificate)的知识会很有帮助。
+通过本示例，你可以为 CAPsMAN 创建自己的证书，并掌控向 CAP 签发证书的过程。在大型且不断扩展的 CAPsMAN 网络中，此配置会很有用。根据实际情况和需求，本示例中的许多部分可以采用不同的做法。此时，了解一些关于[证书](../../../authentication-authorization-accounting/certificates.md)及其[应用](../../../authentication-authorization-accounting/certificates.md#sign-certificate)的知识会很有帮助。
 
 **CAPsMAN 设备：**
 

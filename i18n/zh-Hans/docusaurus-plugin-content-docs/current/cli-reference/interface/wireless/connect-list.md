@@ -4,6 +4,10 @@ sidebar_position: 5
 title: "connect-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/connect-list
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -12,29 +16,29 @@ captured_at: '2026-12-21T10:04:37.938Z'
 **软件包：** wireless-rep
 **类型：** Directory
 
-Rules that a station checks when it chooses an access point, and that an access point checks before it sets up a WDS link. See [Connect list](/docs/wireless/abgn/wireless-interface).
+站点选择接入点时检查的规则，以及接入点建立 WDS 链路前检查的规则。参见 [Connect list](/docs/wireless/abgn/wireless-interface)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
-<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">Each rule in the connect list applies only to one wireless interface that is specified by this setting.</ArgTableRow>
+<ArgTableRow arg="interface" typ="iface_enum" mandatory="1">连接列表中的每条规则仅适用于由此设置指定的一个无线接口。</ArgTableRow>
 <ArgTableRow arg="connect" typ="bool">
-Available options:
-- `yes` (default) - Connect to an access point that matches this rule.
-- `no` - Do not connect to any access point that matches this rule.
+可用选项：
+- `yes`（默认）- 连接到与此规则匹配的接入点。
+- `no` - 不连接到任何与此规则匹配的接入点。
 </ArgTableRow>
-<ArgTableRow arg="mac-address" typ="macAddr">Rule matches only the AP with the specified MAC address. Value *00:00:00:00:00:00* matches always. Default: `00:00:00:00:00:00`.</ArgTableRow>
-<ArgTableRow arg="ssid" typ="string">Rule matches access points that have this SSID. Empty value matches any SSID. This property has an effect only when the station mode interface **ssid** is empty, or when the access point mode interface has **wds-ignore-ssid**=*yes*</ArgTableRow>
+<ArgTableRow arg="mac-address" typ="macAddr">规则仅匹配具有指定 MAC 地址的 AP。值 *00:00:00:00:00:00* 始终匹配。默认：`00:00:00:00:00:00`。</ArgTableRow>
+<ArgTableRow arg="ssid" typ="string">规则匹配具有此 SSID 的接入点。空值匹配任意 SSID。仅当 station 模式接口的 **ssid** 为空，或接入点模式接口的 **wds-ignore-ssid**=*yes* 时，此属性才会生效。</ArgTableRow>
 <ArgTableRow arg="signal-range" typ="composite { min: num [-120 .. 120]
 , max: num [-120 .. 120]
- }">Rule matches if signal strength of the access point is within the range. If a station establishes a connection to the access point that is matched by this rule, it will disconnect from that access point when signal strength goes out of the specified range. Default: `-120..120`.</ArgTableRow>
+ }">当接入点的信号强度在指定范围内时，规则匹配。如果 station 与匹配该规则的接入点建立连接，那么当信号强度超出指定范围时，它将与该接入点断开连接。默认值：`-120..120`。</ArgTableRow>
 <ArgTableRow arg="allow-signal-out-of-range" typ="alt { signal-out-of-range-always: enum (always) { always:0 }
 , signal-out-of-range-time: time
- }">Permits the signal of the access point to be out of the range always or for some time interval.</ArgTableRow>
-<ArgTableRow arg="area-prefix" typ="string">Rule matches if area value of AP (a proprietary extension) begins with the specified value. The **area** value is a proprietary extension. Default: `""`.</ArgTableRow>
-<ArgTableRow arg="security-profile" typ="enum (none) { none:0xffffffff }">Name of the security profile that is used when connecting to matching access points. If the value of this property is *none*, then the security profile specified in the interface configuration will be used. In station mode, the rule will match only access points that can support the specified security profile. Value *none* will match an access point that supports the security profile that is specified in the interface configuration. In access point mode, the value of this property will not be used to match remote devices. Default: `none`.</ArgTableRow>
+ }">允许接入点的信号始终或在一段时间内超出该范围。</ArgTableRow>
+<ArgTableRow arg="area-prefix" typ="string">当 AP 的 area 值（专有扩展）以指定值开头时，规则匹配。**area** 值为专有扩展。默认值：`""`。</ArgTableRow>
+<ArgTableRow arg="security-profile" typ="enum (none) { none:0xffffffff }">连接到匹配接入点时使用的安全配置文件名称。如果该属性的值为 *none*，则使用接口配置中指定的安全配置文件。在 station 模式下，规则仅匹配支持所指定安全配置文件的接入点。值 *none* 将匹配支持接口配置中所指定安全配置文件的接入点。在接入点模式下，该属性的值不用于匹配远程设备。默认值：`none`。</ArgTableRow>
 <ArgTableRow arg="wireless-protocol" typ="enum (any | 802.11 | nstreme | tdma) { any:0, 802.11:1, nstreme:2, tdma:3 }">Default: `any`.</ArgTableRow>
 <ArgTableRow arg="interworking" typ="enum ()"></ArgTableRow>
 <ArgTableRow arg="iw-network-type" typ="enum (private | private-with-guest | public-chargeable | public-free | personal-device | emergency-only | test | wildcard)"></ArgTableRow>

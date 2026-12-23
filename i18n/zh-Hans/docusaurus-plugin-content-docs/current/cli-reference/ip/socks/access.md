@@ -4,6 +4,10 @@ sidebar_position: 1
 title: "access"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/socks/access
 captured_at: '2026-12-21T10:04:37.938Z'
+translated_at: "2026-12-23T16:32:16.838Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -11,10 +15,10 @@ captured_at: '2026-12-21T10:04:37.938Z'
 ## ip/socks/access 
 **类型：** Directory
 
-Access control list the server evaluates before it dials the requested destination. The rules are checked in order and the first matching rule decides. A request that matches no rule is allowed, so an empty list allows everything and a restrictive list needs a trailing `deny` rule. For more information, see [SOCKS](/docs/network-management).
+服务器在连接请求的目标地址之前评估访问控制列表。按顺序检查规则，第一个匹配的规则决定结果。不匹配任何规则的请求会被允许，因此空列表允许所有请求，限制性列表需要在末尾添加一条 `deny` 规则。有关详细信息，请参阅 [SOCKS](/docs/network-management)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="X" typ="disabled">disabled. The rule is not used.</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">disabled。不使用该规则。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
@@ -22,24 +26,24 @@ Access control list the server evaluates before it dials the requested destinati
 , alt-address: alt { range: ipRange
 , src-ipv6: ip6Prefix
  }
- }">Address or subnet of the SOCKS client, the requester. Unset matches any.</ArgTableRow>
+ }">请求方 SOCKS 客户端的地址或子网。未设置时匹配任意。</ArgTableRow>
 <ArgTableRow arg="src-port" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }">Source TCP port of the client's connection. Unset matches any.</ArgTableRow>
+ }">客户端连接的源 TCP 端口。未设置时匹配任意。</ArgTableRow>
 <ArgTableRow arg="dst-address" typ="super { !
 , alt-address: alt { range: ipRange
 , dst-ipv6: ip6Prefix
 , dst-domain: string
  }
- }">Destination requested by the client: an IP address, a range or a domain name. A domain name matches only clients that request the destination by name (the SOCKS5 domain address type). The [`socksify`](/docs/cli-reference/ip/socksify) client always requests by IP address, so a domain-name rule does not match socksified traffic.</ArgTableRow>
+ }">客户端请求的目标：IP 地址、地址范围或域名。域名仅匹配按名称请求该目标的客户端（SOCKS5 域名地址类型）。[`socksify`](/docs/cli-reference/ip/socksify) 客户端始终按 IP 地址请求，因此域名规则不会匹配经 socksify 处理的流量。</ArgTableRow>
 <ArgTableRow arg="dst-port" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]
- }">Requested destination port or range, for example `21` or `1024-65535`. Unset matches any.</ArgTableRow>
+ }">请求的目标端口或端口范围，例如 `21` 或 `1024-65535`。未设置时匹配任意端口。</ArgTableRow>
 <ArgTableRow arg="action" typ="enum (deny | allow) { deny:0, allow:1 }">
-What the server does with a matching request.
-- `allow` (default) - Forward the connection to the destination.
-- `deny` - Reject the connection.
+服务器对匹配请求的处理方式。
+- `allow`（默认）- 将连接转发到目标。
+- `deny` - 拒绝连接。
 </ArgTableRow>
 </ArgTable>
