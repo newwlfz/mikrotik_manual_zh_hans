@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-23T16:32:19.563Z",
- "finished_at": "2026-12-23T16:47:26.956Z",
+ "started_at": "2026-12-23T16:51:05.305Z",
+ "finished_at": "2026-12-23T16:56:49.514Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 8005,
- "translated_blocks": 71,
+ "translated": 144,
+ "translated_blocks": 60,
  "translated_titles": 0,
- "translated_sidebar_labels": 10,
+ "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 71,
- "tm_reused": 7934,
- "pages": 367,
+ "llm_translated": 60,
+ "tm_reused": 84,
+ "pages": 4,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -25,30 +25,30 @@
   "skipped": false,
   "reason": null,
   "scanned": 4911,
-  "unchanged": 4753,
+  "unchanged": 4775,
   "baselined": 0,
   "created": 136,
   "preserved": 0,
-  "stale": 22,
-  "rechecked": 20,
-  "rebuilt": 22,
+  "stale": 0,
+  "rechecked": 0,
+  "rebuilt": 0,
   "blocked": 0,
   "dirty": true,
-  "tmHits": 2810,
-  "reusedOverlay": 64,
-  "pendingBlocks": 217,
+  "tmHits": 0,
+  "reusedOverlay": 0,
+  "pendingBlocks": 0,
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 147,
+  "blocks": 87,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 4,
-  "units": 147,
+  "pages": 3,
+  "units": 87,
   "bySection": {
    "docs": {
-    "blocks": 89,
+    "blocks": 29,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -67,14 +67,6 @@
    }
   },
   "pageList": [
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-    "blocks": 60,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
    {
     "section": "docs",
     "path": "cli-reference/system/routerboard/settings.md",
@@ -136,9 +128,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 41561,
-  "completion": 44661,
-  "calls": 31
+  "prompt": 21758,
+  "completion": 17936,
+  "calls": 16
  },
  "model": "subq-savant-1.4-free",
  "error": null
