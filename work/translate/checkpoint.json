@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261222T211232Z-40023a",
- "started_at": "2026-12-22T21:12:32.503Z",
- "started_ms": 1797973952503,
+ "run_id": "20261223T014327Z-c8e6c8",
+ "started_at": "2026-12-23T01:43:27.157Z",
+ "started_ms": 1797990207157,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797975752503,
- "deadline": "2026-12-22T21:42:32.503Z",
+ "deadline_ms": 1797992007157,
+ "deadline": "2026-12-23T02:13:27.157Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-22T21:21:00.214Z",
- "stopped_ms": 1797974460214,
- "elapsed_ms": 507711,
- "headroom_ms": 1292289,
+ "finished_at": "2026-12-23T01:52:06.085Z",
+ "stopped_ms": 1797990726085,
+ "elapsed_ms": 518928,
+ "headroom_ms": 1281072,
  "cursor": {
   "section": "docs",
   "file_rel": "cli-reference/ip/dhcp-server.md",
@@ -3267,27 +3267,27 @@
   "pageListTruncated": false
  },
  "tm": {
-  "baseline_entries": 67678,
-  "shard_files": 1915,
-  "shard_entries": 69889,
+  "baseline_entries": 67679,
+  "shard_files": 1916,
+  "shard_entries": 69892,
   "merged_entries": 67679
  },
  "counts": {
   "translated": 7937,
-  "llm_translated": 4,
-  "tm_reused": 7933,
+  "llm_translated": 3,
+  "tm_reused": 7934,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261222T184203Z-764753",
+  "run_id": "20261222T211232Z-40023a",
   "locale": "zh-Hans",
-  "started_at": "2026-12-22T18:42:03.188Z",
-  "finished_at": "2026-12-22T18:50:17.994Z",
+  "started_at": "2026-12-22T21:12:32.503Z",
+  "finished_at": "2026-12-22T21:21:00.214Z",
   "stopped": "done",
   "limit": null,
-  "translated": 7936,
-  "tm_merged_entries": 67678
+  "translated": 7937,
+  "tm_merged_entries": 67679
  }
 }

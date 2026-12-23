@@ -1,61 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-22T21:12:32.503Z",
- "finished_at": "2026-12-22T21:21:57.237Z",
+ "started_at": "2026-12-23T01:43:27.157Z",
+ "finished_at": "2026-12-23T01:53:04.969Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
  "translated": 7937,
- "translated_blocks": 4,
+ "translated_blocks": 3,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 4,
- "tm_reused": 7933,
+ "llm_translated": 3,
+ "tm_reused": 7934,
  "pages": 357,
- "block_errors": [
-  {
-   "file": "docs-7.24/cli-reference/task/add.md",
-   "reason": "length_ratio",
-   "sample": "command that should be executed in the background"
-  },
-  {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
-  },
-  {
-   "file": "docs-7.25/cli-reference/task/add.md",
-   "reason": "length_ratio",
-   "sample": "command that should be executed in the background"
-  },
-  {
-   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- [CHR：VMWare ESXi 安装](./chr-installation/esxi.md) - VMware Fusion - [Proxmox VE"
-  },
-  {
-   "file": "docs/cli-reference/task/add.md",
-   "reason": "length_ratio",
-   "sample": "command that should be executed in the background"
-  },
-  {
-   "file": "docs/cli-reference/interface/ethernet/monitor.md",
-   "reason": "length_ratio",
-   "sample": "Whether data is transmitted in both directions at the same time."
-  },
-  {
-   "file": "docs/cli-reference/interface/ethernet.md",
-   "reason": "length_ratio",
-   "sample": "Total count of transmitted frames that made more than one collision and were the"
-  },
-  {
-   "file": "docs/cli-reference/interface/ethernet.md",
-   "reason": "length_ratio",
-   "sample": "Total count of transmitted frames that were deferred for an excessive period of "
-  }
- ],
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -3024,9 +2983,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 30835,
-  "completion": 9263,
-  "calls": 24
+  "prompt": 10688,
+  "completion": 13865,
+  "calls": 8
  },
  "model": "subq-savant-1.4-free",
  "error": null
