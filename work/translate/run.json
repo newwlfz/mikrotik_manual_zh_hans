@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-23T08:14:46.356Z",
- "finished_at": "2026-12-23T08:26:19.985Z",
+ "started_at": "2026-12-23T14:46:10.632Z",
+ "finished_at": "2026-12-23T14:55:58.534Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -3025,7 +3025,7 @@
  },
  "tokens": {
   "prompt": 30568,
-  "completion": 16938,
+  "completion": 13296,
   "calls": 24
  },
  "model": "subq-savant-1.4-free",
