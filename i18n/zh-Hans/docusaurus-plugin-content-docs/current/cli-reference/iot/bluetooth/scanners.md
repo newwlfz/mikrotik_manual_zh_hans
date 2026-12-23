@@ -6,7 +6,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 translated_at: "2026-12-23T17:37:19.641Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 -----------
@@ -27,7 +27,7 @@ translation_source: "llm"
 - `passive`（默认） - 扫描器仅监听广播，不发送任何内容。
 - `active` - 当扫描器收到可扫描的广播时，会发送扫描请求（SCAN_REQ）以获取广播者的扫描响应（SCAN_RSP）。
 </ArgTableRow>
-<ArgTableRow arg="interval" typ="num">Time after which the scanner starts to scan the next advertising channel, in milliseconds. Range: 3..10240. Default: 100ms.</ArgTableRow>
+<ArgTableRow arg="interval" typ="num">扫描器开始扫描下一个广播信道的时间间隔，单位为毫秒。范围：3..10240。默认：100ms。</ArgTableRow>
 <ArgTableRow arg="window" typ="num">扫描器在单个广播信道上花费的扫描时间，单位为毫秒。该值不能大于 `interval`：取值更长时会被拒绝，并提示 `scan window must be smaller or equal to scan interval`。取值范围：3..10240。默认值：50ms。</ArgTableRow>
 <ArgTableRow arg="own-address-type" typ="enum (public | random-static | rpa-fallback-to-public | rpa-fallback-to-random) { public:0, random-static:1, rpa-fallback-to-public:2, rpa-fallback-to-random:3 }">
 当 `type=active` 时，扫描请求中使用的地址类型。

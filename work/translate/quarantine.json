@@ -1,16 +1,6 @@
 {
  "schema": 1,
  "fingerprint": "subq-savant-1.4-free@https://opencode.ai/inference/go/v1/chat/completions|tool:13",
- "updated_at": "2026-12-23T17:42:24.787Z",
- "entries": {
-  "docs/cli-reference/iot/bluetooth/scanners.md:19a43e9b46841233": {
-   "file": "docs/cli-reference/iot/bluetooth/scanners.md",
-   "block_hash": "19a43e9b46841233",
-   "failures": 1,
-   "first_failure_at": "2026-12-23T17:42:24.760Z",
-   "last_failure_at": "2026-12-23T17:42:24.760Z",
-   "reason": "page-mdx-invalid",
-   "until": 0
-  }
- }
+ "updated_at": "2026-12-23T17:54:36.456Z",
+ "entries": {}
 }

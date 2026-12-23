@@ -57309,7 +57309,7 @@
     "reused_overlay": 0,
     "english": 4
    },
-   "fence_checked_sha256": "a1663e484ee77972680bbb5fcdc78a51bdf17d08037e1429ed5a7f57b5f35f7b",
+   "fence_checked_sha256": "49f9aeb47914200ac50041be7b910d0a0a3ba32fabf5a32f5b961ec8b796c838",
    "rules_version": "db03b183177d0c4a"
   },
   "docs/bridging-and-switching/user-guides/wireless-vlan-trunk.md": {
@@ -61440,7 +61440,7 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "1eb5d4d45c2b889bc67502cc941b56d19038fadf3ddd608caa3144c7590e7207",
-   "fence_checked_sha256": "9f2e92cdf370e13681e909e137e6b4c0938f759383ea81ae95c6fa39ddec17ad",
+   "fence_checked_sha256": "1eb5d4d45c2b889bc67502cc941b56d19038fadf3ddd608caa3144c7590e7207",
    "refreshed_at": "2026-12-23T17:37:47+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -62407,7 +62407,7 @@
     "reused_overlay": 151,
     "english": 3
    },
-   "fence_checked_sha256": "ee2b544fe012cbb79cb88dc75113c120cc0f62e211c3cbe9ed89601313ec1d76",
+   "fence_checked_sha256": "8b102c28093a5acc68a1bed8fc42be7db873b0ee429196b26c0382249e5c535c",
    "rules_version": "db03b183177d0c4a",
    "mdx_checked_sha256": "8b102c28093a5acc68a1bed8fc42be7db873b0ee429196b26c0382249e5c535c"
   },
@@ -62820,7 +62820,7 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "42443c21cea4090f8e3308fc0770cf58ee1de38aeb1fefb8e00b68e641c8c0ad",
-   "fence_checked_sha256": "9cb6d6d185635b182df81ed58ecf90bcfe2a3db5d4626aae8b40fecd24eba3e2",
+   "fence_checked_sha256": "42443c21cea4090f8e3308fc0770cf58ee1de38aeb1fefb8e00b68e641c8c0ad",
    "refreshed_at": "2026-12-23T17:37:48+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -64669,7 +64669,7 @@
     "reused_overlay": 1,
     "english": 15
    },
-   "fence_checked_sha256": "3fc76dffcdda48a143240dddd722511384e498c2a73d1a73037f721644b044ae"
+   "fence_checked_sha256": "af9288b564347c0898e5dc2ac97cd152ff24e2e4d66c837f10a8c31fea2ce095"
   },
   "docs/cli-reference/interface/w60g/monitor.md": {
    "section": "docs",
@@ -64689,7 +64689,7 @@
     "reused_overlay": 1,
     "english": 14
    },
-   "fence_checked_sha256": "88b058cb1a468c87046d51599830b98c77dba0895fc6b0c55029d34774649b05"
+   "fence_checked_sha256": "422dca69c99b87df0fd5da3ba53f88455a0ae3dd84880c87caeb61723cd5b747"
   },
   "docs/cli-reference/interface/w60g/reset-configuration.md": {
    "section": "docs",
@@ -64709,7 +64709,7 @@
     "reused_overlay": 1,
     "english": 1
    },
-   "fence_checked_sha256": "b805ab54a469c1a1441151f8abee6e9a7d392fb2b66d88ac97f89b55ab7ee7b6"
+   "fence_checked_sha256": "154e235c56b89a55e8c7a2131649ea9eae5836ff4c1e88a850371afd02593cc6"
   },
   "docs/cli-reference/interface/w60g/scan.md": {
    "section": "docs",
@@ -64729,7 +64729,7 @@
     "reused_overlay": 1,
     "english": 7
    },
-   "fence_checked_sha256": "5d4ad402d9982a89852bdce4299b00d4742446f451e702ca1115f9e7bcaac0b3"
+   "fence_checked_sha256": "f01dea8144a881731b4d68ecd0600975e0dc20efbccf5a5df7b2f3798010b26d"
   },
   "docs/cli-reference/interface/w60g/station/monitor.md": {
    "section": "docs",
@@ -64749,7 +64749,7 @@
     "reused_overlay": 1,
     "english": 11
    },
-   "fence_checked_sha256": "30e906464f82c077c1719cd0f22f75a0f5ea5cff5739ff2c3b8a27ed126a9fcb"
+   "fence_checked_sha256": "ebe7b635da956909117ced24583830a2ba9b4ff05a505e2bad9fcca7a097bb6f"
   },
   "docs/cli-reference/interface/w60g/station.md": {
    "section": "docs",
@@ -64769,7 +64769,7 @@
     "reused_overlay": 1,
     "english": 13
    },
-   "fence_checked_sha256": "c9faf50f5264135e7ebc2bbed27a604fe18472d56efac688c76525bb7d1e010d"
+   "fence_checked_sha256": "3ad252d562c9635c5e9b000106d52298b2f72939f7801e072486a76970dfbdc4"
   },
   "docs/cli-reference/interface/w60g.md": {
    "section": "docs",
@@ -64789,7 +64789,7 @@
     "reused_overlay": 1,
     "english": 33
    },
-   "fence_checked_sha256": "ecdcd264900f2911604752903e247dd58d4c0923f89d6ef1b64a3ec3856d38d0"
+   "fence_checked_sha256": "2d4c11e83526f46e395775f5b2b684fab404d6e0c08410ba171aaf3f274790de"
   },
   "docs/cli-reference/interface/wifi/aaa.md": {
    "section": "docs",
@@ -65794,7 +65794,7 @@
     "reason": "cjk-regression",
     "budget": 55,
     "rebuilt": 5,
-    "at": "2026-12-23T17:37:49+00:00"
+    "at": "2026-12-23T17:53:20+00:00"
    }
   },
   "docs/cli-reference/interface/wireguard/peers.md": {
@@ -66767,7 +66767,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "81170da53839c1295b756ea6abc3fd59176a71c9093c94aca486fff78736c3e5",
    "mdx_checked_sha256": "81170da53839c1295b756ea6abc3fd59176a71c9093c94aca486fff78736c3e5",
-   "fence_checked_sha256": "82c1ef1e577b949eb5a2414cf99666d99decc62e13b993a5373e661752a5657e",
+   "fence_checked_sha256": "81170da53839c1295b756ea6abc3fd59176a71c9093c94aca486fff78736c3e5",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -66783,9 +66783,9 @@
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/advertisers.md",
    "source_sha256": "4e41b506b0ea238b6af4b2a63e9218294f45165c75ea2e223e6cfe15ca3c372d",
    "source_blocks": "095d20fb5da198bcda0a8bdcbd5f257bbbde67b8baa0b93513ec1ecf1e89537dc041dfa008d49e5a04051a9db51d5fc35ac7000b83e45488baa0b935ef7c98e1d64ab4f808297683baa0b935",
-   "status": "partial",
-   "pendingBlocks": 12,
-   "overlay_sha256": "4e41b506b0ea238b6af4b2a63e9218294f45165c75ea2e223e6cfe15ca3c372d",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "280a0adcec280974b173411420086fbb9dedf3049c606a8128ae402fedfa7c66",
    "fence_checked_sha256": "75c13f05f2a5f8cfe777767163fde9e197d71e9445218fed605d05313a954ca1",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
@@ -66794,7 +66794,8 @@
     "reused_overlay": 0,
     "english": 11
    },
-   "rules_version": "db03b183177d0c4a"
+   "rules_version": "db03b183177d0c4a",
+   "mdx_checked_sha256": "280a0adcec280974b173411420086fbb9dedf3049c606a8128ae402fedfa7c66"
   },
   "docs/cli-reference/iot/bluetooth/connections/async-data/clear.md": {
    "section": "docs",
@@ -66806,7 +66807,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "ac6668a6732c6c4c82f0730042d297978a769987f715ed6c2a706fec41e56714",
    "mdx_checked_sha256": "ac6668a6732c6c4c82f0730042d297978a769987f715ed6c2a706fec41e56714",
-   "fence_checked_sha256": "41b72be479090d8534f25c1ee29919eed80cacf65762d1599b8f0ecb21dd621a",
+   "fence_checked_sha256": "ac6668a6732c6c4c82f0730042d297978a769987f715ed6c2a706fec41e56714",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -66826,7 +66827,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "7d6c698c05ba7a3a1b0c215be8f6c6f4e90fbe0bea0f7f07ba721be08da9f6db",
    "mdx_checked_sha256": "7d6c698c05ba7a3a1b0c215be8f6c6f4e90fbe0bea0f7f07ba721be08da9f6db",
-   "fence_checked_sha256": "a54ed25ecd2931aeccc984891f74ec35ac79b239ebb6951c14dd9e6fd0e6885a",
+   "fence_checked_sha256": "7d6c698c05ba7a3a1b0c215be8f6c6f4e90fbe0bea0f7f07ba721be08da9f6db",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -66846,7 +66847,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "c00e2534b6a1bba3c54f94affbc9b411291cae042e707d551ad3c72452867ed0",
    "mdx_checked_sha256": "c00e2534b6a1bba3c54f94affbc9b411291cae042e707d551ad3c72452867ed0",
-   "fence_checked_sha256": "6d81b7e215c209c3d34c829c8330755873f558388ea9f0266b0d9c008574261d",
+   "fence_checked_sha256": "c00e2534b6a1bba3c54f94affbc9b411291cae042e707d551ad3c72452867ed0",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -66866,7 +66867,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "3c79ef36f71970f59c148c2a4b82a9fb0cd2616ea427eb64745d498cbab7da9a",
    "mdx_checked_sha256": "3c79ef36f71970f59c148c2a4b82a9fb0cd2616ea427eb64745d498cbab7da9a",
-   "fence_checked_sha256": "df44eb0a4bb245b69985090f9d1caf8e7b5aa257b685b819e5b8607f076e5071",
+   "fence_checked_sha256": "3c79ef36f71970f59c148c2a4b82a9fb0cd2616ea427eb64745d498cbab7da9a",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -66886,7 +66887,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "979577bdfd94ebeb8701623aeab537ee1515629047a0695b1f82bb5010501824",
    "mdx_checked_sha256": "979577bdfd94ebeb8701623aeab537ee1515629047a0695b1f82bb5010501824",
-   "fence_checked_sha256": "5fc60efad422ef33fcbacbe66781e613f774cfcfbe73689aa4e7b9c3ac436b9a",
+   "fence_checked_sha256": "979577bdfd94ebeb8701623aeab537ee1515629047a0695b1f82bb5010501824",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -66906,7 +66907,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "c9b2a35e2a4bd9503cfead10d62e7746194cfa0b06b8175dcacd6370034d3a67",
    "mdx_checked_sha256": "c9b2a35e2a4bd9503cfead10d62e7746194cfa0b06b8175dcacd6370034d3a67",
-   "fence_checked_sha256": "389b2c6204fe64335031d594f6cbcf0a7376b98dee531e715caad3e8ad61bf7e",
+   "fence_checked_sha256": "c9b2a35e2a4bd9503cfead10d62e7746194cfa0b06b8175dcacd6370034d3a67",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -66926,7 +66927,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "cc0e07e5858129e8e005a79e3d114bb9fd168be42c35ef62bd84585cac9c4efe",
    "mdx_checked_sha256": "cc0e07e5858129e8e005a79e3d114bb9fd168be42c35ef62bd84585cac9c4efe",
-   "fence_checked_sha256": "8a3026e852247d0aab5b703e6c09cc9176ab4d569847bf37038f61385366697b",
+   "fence_checked_sha256": "cc0e07e5858129e8e005a79e3d114bb9fd168be42c35ef62bd84585cac9c4efe",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -66946,7 +66947,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "a1280552bd0a4e5d375b3f1e0cc6df4e80455518b99dfa376f0ed43aa899a62e",
    "mdx_checked_sha256": "a1280552bd0a4e5d375b3f1e0cc6df4e80455518b99dfa376f0ed43aa899a62e",
-   "fence_checked_sha256": "e7be5f22427e6c2c24a3927a3aab10f179a21c4276d5720b9005e896d4056da8",
+   "fence_checked_sha256": "a1280552bd0a4e5d375b3f1e0cc6df4e80455518b99dfa376f0ed43aa899a62e",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -66966,7 +66967,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "ecd082f5e1411fdb25fd6718e6242f5a2d49fa578934ef2688ac28def4f893f2",
    "mdx_checked_sha256": "ecd082f5e1411fdb25fd6718e6242f5a2d49fa578934ef2688ac28def4f893f2",
-   "fence_checked_sha256": "e76332aa41d9cea70c2df7e11331959bc4dfb05c3cd6cd5487d47ea63f90880f",
+   "fence_checked_sha256": "ecd082f5e1411fdb25fd6718e6242f5a2d49fa578934ef2688ac28def4f893f2",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -66986,7 +66987,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "be46c1972e449867c41c012eb23a57a60995d03dbba0dc5046f3d01c74d28f83",
    "mdx_checked_sha256": "be46c1972e449867c41c012eb23a57a60995d03dbba0dc5046f3d01c74d28f83",
-   "fence_checked_sha256": "4ad56d00d0316ee6aef9937b96411cd3de529acf7f9d80ef7c8669c9886a2803",
+   "fence_checked_sha256": "be46c1972e449867c41c012eb23a57a60995d03dbba0dc5046f3d01c74d28f83",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67006,7 +67007,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "6a43122f9b8bde00688fd56807b508f0fe7652c98a36c28af386813b1679f269",
    "mdx_checked_sha256": "6a43122f9b8bde00688fd56807b508f0fe7652c98a36c28af386813b1679f269",
-   "fence_checked_sha256": "92ca05bfa6a7714f9d77cf3c2f6c56ffce2e3d27088fa8f62acde2d4e9d930c8",
+   "fence_checked_sha256": "6a43122f9b8bde00688fd56807b508f0fe7652c98a36c28af386813b1679f269",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67026,7 +67027,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "c34939dc21ad85383cfe2b297aa7b89fcd3d333ea05178b243ee3e9cd4f4f2b0",
    "mdx_checked_sha256": "c34939dc21ad85383cfe2b297aa7b89fcd3d333ea05178b243ee3e9cd4f4f2b0",
-   "fence_checked_sha256": "7bd38d6d7fedeb8d1812f41be8d40e73adf13f8e9d1232808ec3c69a4e4816e0",
+   "fence_checked_sha256": "c34939dc21ad85383cfe2b297aa7b89fcd3d333ea05178b243ee3e9cd4f4f2b0",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67042,9 +67043,9 @@
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/peripheral-devices.md",
    "source_sha256": "d5dd0b2821eda26b1904f1627fb1232834c1c8454a75acabe2de48f60b1d6980",
    "source_blocks": "095d20fb674b106049f8111f13ec1ecff000e94bfbe0edd08e70dadb88162e88eccf739ebaa0b935ef7c98e12597546b94f321ce03de7aad7e60bbe448f94a9b60907c9bf3101857ccaf6572aee935f2f3fee23a361657a7d712c8dbc75f63317046232f646df922c8fa0968ffafcd854bcfa0dbc3f9a2eae5ffe5f25459cadb30c2a3ea9eb31e28a688a4577a0b8175cfad8a725723b5efbaa0b935",
-   "status": "partial",
-   "pendingBlocks": 32,
-   "overlay_sha256": "d5dd0b2821eda26b1904f1627fb1232834c1c8454a75acabe2de48f60b1d6980",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "bdba043b20ed84af0217d122472b68c9eb7cb83507e13e29307b7427ce4b0eda",
    "fence_checked_sha256": "7ea93a63972afda58cf7498474ec30f22c993a8e4e0166c78db659a03090d3d1",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
@@ -67053,7 +67054,8 @@
     "reused_overlay": 0,
     "english": 33
    },
-   "rules_version": "db03b183177d0c4a"
+   "rules_version": "db03b183177d0c4a",
+   "mdx_checked_sha256": "bdba043b20ed84af0217d122472b68c9eb7cb83507e13e29307b7427ce4b0eda"
   },
   "docs/cli-reference/iot/bluetooth/reset-counters.md": {
    "section": "docs",
@@ -67065,7 +67067,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "d1f7bd6d8e6e453068091ddad54b70bb66a7a8a1449633635957967b16393f06",
    "mdx_checked_sha256": "d1f7bd6d8e6e453068091ddad54b70bb66a7a8a1449633635957967b16393f06",
-   "fence_checked_sha256": "174094939bcec4dc30677ad598920f0f7b48db7245c85671567ff1b8587f21ca",
+   "fence_checked_sha256": "d1f7bd6d8e6e453068091ddad54b70bb66a7a8a1449633635957967b16393f06",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67085,7 +67087,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "d0ed8c75c9ea032e378ae3e83a223386b7619584928bd3ebb387eda4971d4086",
    "mdx_checked_sha256": "d0ed8c75c9ea032e378ae3e83a223386b7619584928bd3ebb387eda4971d4086",
-   "fence_checked_sha256": "407b928842488eebe5e39e700ce43a07a3fabc10114702065a89dae7286c97f7",
+   "fence_checked_sha256": "d0ed8c75c9ea032e378ae3e83a223386b7619584928bd3ebb387eda4971d4086",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67105,7 +67107,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "a4859ff5828bd540ed06a998267a782c470d1abd5714440cb80d5f780900ea84",
    "mdx_checked_sha256": "a4859ff5828bd540ed06a998267a782c470d1abd5714440cb80d5f780900ea84",
-   "fence_checked_sha256": "402fac8594017b5e1d89b95a84f408077d483abb5620c1760e3dbcf5280e0edf",
+   "fence_checked_sha256": "a4859ff5828bd540ed06a998267a782c470d1abd5714440cb80d5f780900ea84",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67121,10 +67123,10 @@
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/scanners.md",
    "source_sha256": "59a1194b9740fe07f6283ad3283129bfdeb64b88d63218f0f46e14bc3d184502",
    "source_blocks": "095d20fbc88fab0a8217ce16bd5f257bb5e217b2baa0b93513ec1ecfd4a0f8761fd1699807693712d090732ee08a6d7dfb759686fb2f42aabaa0b935ef7c98e1e0f4dcccbaa0b935",
-   "status": "partial",
-   "pendingBlocks": 1,
-   "overlay_sha256": "0a6d3a048dd82505593173d48a82c748e553a25f45b2ff3a2fd0fedff7e1470b",
-   "mdx_checked_sha256": "0a6d3a048dd82505593173d48a82c748e553a25f45b2ff3a2fd0fedff7e1470b",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "f4a33e18086ec338749f624c89f10ece03fd78324acee2ea5796c7e1e9dae3d3",
+   "mdx_checked_sha256": "f4a33e18086ec338749f624c89f10ece03fd78324acee2ea5796c7e1e9dae3d3",
    "fence_checked_sha256": "694b1d5d16a039e00a1d18463f707a8f2ef0457916d3c0b455c105c1243d2eb1",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
@@ -67145,7 +67147,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "d915f16b25b15cf553f7e1f6bd5e04b249726e3f2a03c04d85a34f4ee419b596",
    "mdx_checked_sha256": "d915f16b25b15cf553f7e1f6bd5e04b249726e3f2a03c04d85a34f4ee419b596",
-   "fence_checked_sha256": "62c253ff051566c5cceabb27fa60eee240def7b640c8a24ed545b79a3826be25",
+   "fence_checked_sha256": "d915f16b25b15cf553f7e1f6bd5e04b249726e3f2a03c04d85a34f4ee419b596",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67173,7 +67175,7 @@
     "reused_overlay": 1,
     "english": 14
    },
-   "fence_checked_sha256": "67262da66fcb0cb50437dcda63672b113ffec7e2297a1275b5fde1c9f310f1cd"
+   "fence_checked_sha256": "136ebd08c061269384679c1d992b5b70e79e903661eb7f2a089364cc421f27cf"
   },
   "docs/cli-reference/iot/gpio/analog.md": {
    "section": "docs",
@@ -67185,7 +67187,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "65445980fac2adbb3dd471540bb8da64ca28ead4d0c57a0099f4778b7a326881",
    "mdx_checked_sha256": "65445980fac2adbb3dd471540bb8da64ca28ead4d0c57a0099f4778b7a326881",
-   "fence_checked_sha256": "cae921f4c5cf5de1cdc95ae1c274aa7749c3d215daa5b264b7b00495f3add584",
+   "fence_checked_sha256": "65445980fac2adbb3dd471540bb8da64ca28ead4d0c57a0099f4778b7a326881",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67213,7 +67215,7 @@
     "reused_overlay": 1,
     "english": 7
    },
-   "fence_checked_sha256": "ff49265310a575b6f4bfef7f2e8549cc1cb9180d4f8ecb6dc067ef2f84f642f5"
+   "fence_checked_sha256": "341eb6dbc854e179c21c053939196fc69141f75d93f842287ea5f4fd0301eab5"
   },
   "docs/cli-reference/iot/gpio.md": {
    "section": "docs",
@@ -67233,7 +67235,7 @@
     "reused_overlay": 1,
     "english": 1
    },
-   "fence_checked_sha256": "ad726e126218b51ebd8c06e1d9b9b05215b7fd3bd6991859beb638cf977b6753"
+   "fence_checked_sha256": "ae939ead2f38aa3d082c84f9614052c58699ec33a369194d99dd5f3076f568f9"
   },
   "docs/cli-reference/iot/lora/channels.md": {
    "section": "docs",
@@ -67485,7 +67487,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "7cd30681788b86456f99e8f19e41b824adf4d50532982be7f051c3d9a015868c",
    "mdx_checked_sha256": "7cd30681788b86456f99e8f19e41b824adf4d50532982be7f051c3d9a015868c",
-   "fence_checked_sha256": "3adad7c79f1bd9ed455aaa5ee17b9021c8f68ab9a306c09cc0bdb609e276b271",
+   "fence_checked_sha256": "7cd30681788b86456f99e8f19e41b824adf4d50532982be7f051c3d9a015868c",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67505,7 +67507,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "8197487fcd965408dfad0737e8c82c25700ec05f9388dc764cd6ba06dba1f7e7",
    "mdx_checked_sha256": "8197487fcd965408dfad0737e8c82c25700ec05f9388dc764cd6ba06dba1f7e7",
-   "fence_checked_sha256": "c39c4de4a5c5c7e31a11d6fb1ca200affa95a99e362a2b0fa3ccfca7a64790ec",
+   "fence_checked_sha256": "8197487fcd965408dfad0737e8c82c25700ec05f9388dc764cd6ba06dba1f7e7",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67525,7 +67527,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "fd7ecc8eef773de4b736b71ce18029cd81fdeec95d1b3428899693aeb8ab42aa",
    "mdx_checked_sha256": "fd7ecc8eef773de4b736b71ce18029cd81fdeec95d1b3428899693aeb8ab42aa",
-   "fence_checked_sha256": "224340fe8399d15d0265187f4599d15f25a071c5879cf8ab2bbcbcee121c56a5",
+   "fence_checked_sha256": "fd7ecc8eef773de4b736b71ce18029cd81fdeec95d1b3428899693aeb8ab42aa",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67912,7 +67914,7 @@
     "reused_overlay": 2,
     "english": 1
    },
-   "fence_checked_sha256": "63873af514015d0de5ca86c1e67a78c044d84dd8c83dcd8f0e289af4d2895c19",
+   "fence_checked_sha256": "383dc1b078b0bce135ccc182e9e2bc68ec57454fc66786660883c68d9409a839",
    "rules_version": "db03b183177d0c4a"
   },
   "docs/cli-reference/iot/wiliot/servers/defaults.md": {
@@ -67952,7 +67954,7 @@
     "reused_overlay": 0,
     "english": 6
    },
-   "fence_checked_sha256": "d78b7f8239c41fc79dd893672f15e004e3cc731fdb91b6874b70bb018cffbdff",
+   "fence_checked_sha256": "be5836c9b97c88c609102f4eb93bc969a9aa3ba4d3462581ef67cf5670dd57ad",
    "rules_version": "db03b183177d0c4a"
   },
   "docs/cli-reference/iot/wiliot.md": {
@@ -67972,7 +67974,7 @@
     "reused_overlay": 0,
     "english": 13
    },
-   "fence_checked_sha256": "d6c5ce98b21e5d32161447d67f21e1a02700b7b7b0ddd4ba318cde455ca9fc50",
+   "fence_checked_sha256": "764c7c8b20a08a655c2e13498ef0a9de82b13a37f1fb3d28dddf2e09cb676d87",
    "rules_version": "db03b183177d0c4a"
   },
   "docs/cli-reference/ip/address.md": {
@@ -71765,7 +71767,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "d5172814e6450a796c1519ac52f0637daf98eb72655bb47d38708559db3a0154",
    "mdx_checked_sha256": "d5172814e6450a796c1519ac52f0637daf98eb72655bb47d38708559db3a0154",
-   "fence_checked_sha256": "9bf36b1911eb2a941d7e2ce7bb45e29019d443b0f21a69ce47d05f50219f0523",
+   "fence_checked_sha256": "d5172814e6450a796c1519ac52f0637daf98eb72655bb47d38708559db3a0154",
    "refreshed_at": "2026-12-23T17:37:50+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -71953,7 +71955,7 @@
     "reused_overlay": 1,
     "english": 2
    },
-   "fence_checked_sha256": "3799e88ce45134caffff75841ee1baad6d0c06a4b70e2f196d0292ecd05ff01d"
+   "fence_checked_sha256": "7d3b191f9d3d21a4223a34e5ef4d52fe3be5b1c06e9e5aee93f401431ac35da3"
   },
   "docs/cli-reference/lcd/interface/default-wireless.md": {
    "section": "docs",
@@ -71965,7 +71967,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "a4ce0fe7d954e88920b5538ab39b2a6355710612c27fc8dd62ffd22412efa6e7",
    "mdx_checked_sha256": "a4ce0fe7d954e88920b5538ab39b2a6355710612c27fc8dd62ffd22412efa6e7",
-   "fence_checked_sha256": "2031b4a6b8e419aa28e3da542868de28f6d735dbdb02ae06268749ca69f00d92",
+   "fence_checked_sha256": "a4ce0fe7d954e88920b5538ab39b2a6355710612c27fc8dd62ffd22412efa6e7",
    "refreshed_at": "2026-12-23T17:37:50+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -71993,7 +71995,7 @@
     "reused_overlay": 1,
     "english": 1
    },
-   "fence_checked_sha256": "665021627bab4c900f5bf01656b76a0318a4a0e9c623f6061dd4365e20e730c7"
+   "fence_checked_sha256": "79fb87c0f51f1aec7bd4702e99d22f029091484c5c7cdf89223b512011843428"
   },
   "docs/cli-reference/lcd/interface/pages.md": {
    "section": "docs",
@@ -72013,7 +72015,7 @@
     "reused_overlay": 1,
     "english": 3
    },
-   "fence_checked_sha256": "f9723d87780270003e798eb6bfbc68ae1d4b578c6078b2a0eb6024f4f9a0ce8b"
+   "fence_checked_sha256": "1524dae16eab3e9287b8f14384f20c95f31b723b7cabb7184d4f50d461cb6a9a"
   },
   "docs/cli-reference/lcd/interface.md": {
    "section": "docs",
@@ -72033,7 +72035,7 @@
     "reused_overlay": 1,
     "english": 9
    },
-   "fence_checked_sha256": "a3a3db4bfb3771c5c14865c4547e60d71acaafd821d9bd9e19e44d040f31c18e"
+   "fence_checked_sha256": "8f4eea830fcefbedd38d56be7403ee56cacd15705debca40d299033c14d35d57"
   },
   "docs/cli-reference/lcd/pin.md": {
    "section": "docs",
@@ -72045,7 +72047,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "dc78608084077eddb9b760a6499972f0d37067d9e750962e3a042e63c3ef3eab",
    "mdx_checked_sha256": "dc78608084077eddb9b760a6499972f0d37067d9e750962e3a042e63c3ef3eab",
-   "fence_checked_sha256": "818bde348d1ec85dad1f33b522a2cf3cacd2379a1036c01a71f7f646f50f26c5",
+   "fence_checked_sha256": "dc78608084077eddb9b760a6499972f0d37067d9e750962e3a042e63c3ef3eab",
    "refreshed_at": "2026-12-23T17:37:50+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -72073,7 +72075,7 @@
     "reused_overlay": 1,
     "english": 1
    },
-   "fence_checked_sha256": "bcb46271a17f6617f03f96623c945793bc56d70f9ff35a0e915215844a9776db"
+   "fence_checked_sha256": "d5bd31382cb2944caaddbccb40634e4dd9943d6f8469d674e461e5fb19baef28"
   },
   "docs/cli-reference/lcd/screen.md": {
    "section": "docs",
@@ -72093,7 +72095,7 @@
     "reused_overlay": 1,
     "english": 5
    },
-   "fence_checked_sha256": "155b279e3535bbdbe3d1ae793136cd6814f00f8d8714fc75aa7b5480cc78c7fd"
+   "fence_checked_sha256": "e40c11cf2561d5092814010fe30f5d0309f0ea3599765accd517a99282c17ac7"
   },
   "docs/cli-reference/lcd/show.md": {
    "section": "docs",
@@ -72113,7 +72115,7 @@
     "reused_overlay": 1,
     "english": 2
    },
-   "fence_checked_sha256": "1c08b8d781a6d76638cbc4e273de1b66d2b62bf584dc0787ec1e1e9f1e236eba"
+   "fence_checked_sha256": "e98f5e1ed6a4225847c44ed95027d7ae0cbffd7868c4fd4386fa73004b8c5621"
   },
   "docs/cli-reference/lcd/take-screenshot.md": {
    "section": "docs",
@@ -72133,7 +72135,7 @@
     "reused_overlay": 1,
     "english": 2
    },
-   "fence_checked_sha256": "c10a1c448e78e9c45aa43267ab91267a627a517e86b8efb9f8809434b62b63e8"
+   "fence_checked_sha256": "6a2b6b1de1c1a755ec48e81db63a82a376aad27003af70dadc9f52b6a42e94c8"
   },
   "docs/cli-reference/lcd.md": {
    "section": "docs",
@@ -72145,7 +72147,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "105618784f2a44fe0245559dd1cb883047975854a49bae35e4fdb07d69265039",
    "mdx_checked_sha256": "105618784f2a44fe0245559dd1cb883047975854a49bae35e4fdb07d69265039",
-   "fence_checked_sha256": "70d9409b1e212b3e0f73eb047dea72128afedb92cc9d0ee260782abf33e17e22",
+   "fence_checked_sha256": "105618784f2a44fe0245559dd1cb883047975854a49bae35e4fdb07d69265039",
    "refreshed_at": "2026-12-23T17:37:50+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -73965,7 +73967,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "9e8137c27846f04c9b04cba19adb01e8c6e16fecff564dadbf795332f752de0d",
    "mdx_checked_sha256": "9e8137c27846f04c9b04cba19adb01e8c6e16fecff564dadbf795332f752de0d",
-   "fence_checked_sha256": "417939eda96f8474deb6a66c19fc4432e47157aab7d468390a7b7929e24d36ef",
+   "fence_checked_sha256": "9e8137c27846f04c9b04cba19adb01e8c6e16fecff564dadbf795332f752de0d",
    "refreshed_at": "2026-12-23T17:37:50+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -75485,7 +75487,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "327718215692bffe3ebc63163d38e5b2d0413ac4cfb854355b3ed54c0279c8af",
    "mdx_checked_sha256": "327718215692bffe3ebc63163d38e5b2d0413ac4cfb854355b3ed54c0279c8af",
-   "fence_checked_sha256": "c2c415a97831128ea4a33e10aa132ea3d18051e073e865a68bf6164a60eb64ce",
+   "fence_checked_sha256": "327718215692bffe3ebc63163d38e5b2d0413ac4cfb854355b3ed54c0279c8af",
    "refreshed_at": "2026-12-23T17:37:50+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -75513,7 +75515,7 @@
     "reused_overlay": 1,
     "english": 9
    },
-   "fence_checked_sha256": "1d0407ff48445ba7c5cce6813fda55e3c661983a76471865c91c08c05502507a"
+   "fence_checked_sha256": "15f952e4926248ae1db14903f18e31bc0d33a31b47672eb5dafac1824c046172"
   },
   "docs/cli-reference/system/health/settings/detect-fans.md": {
    "section": "docs",
@@ -77985,7 +77987,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "2a057088cfda80f25fcc57e33cb03e9fecbfa7dd9782d69db8a1295f0b5c1903",
    "mdx_checked_sha256": "2a057088cfda80f25fcc57e33cb03e9fecbfa7dd9782d69db8a1295f0b5c1903",
-   "fence_checked_sha256": "39707a2d4cf6c7d466ffc3ef144af83ac52f3226a7d6dd0e2642d872b3bd2f9e",
+   "fence_checked_sha256": "2a057088cfda80f25fcc57e33cb03e9fecbfa7dd9782d69db8a1295f0b5c1903",
    "refreshed_at": "2026-12-23T17:37:51+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -82852,10 +82854,10 @@
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/internet-of-things/bluetooth.md",
    "source_sha256": "ccb5e3790e49a9fcdc3d1f4d704a2b93c4f6820717912b7594130ef6e30a567d",
    "source_blocks": "e218dc08ce1b15a1c1cc0ae914e3077dbbd3d49420430e6171902231b630329a969677c820b2d95f8feb5071d2b269e6007401c300de3db03187e5a6402b5618d5d4ff0156affc66879da419151f0b1b832bccd8f5fbf8def4f86e04c8df2a797461a4c13b30db95654ef4d1b67d988d73c1a545a23e84e7b69ec05548a6f4cab257b0b075e3c24155d68be8c7886d934bccc5148feb4e0094dcd9bb90002648ad055d8d796e45d9d3caec7963ca45d6e9aa47543debdaf3b55b8cbdbff7a4327e560af9555cd3f8a1feda2b99f1e7f777ce526b7b93c4b6dc5358c1a11f9925399b07df7729f142313274c9edc2715bfb5df85b521f719a3c43be83d76cd44c8f82a67378c387a192a361333188bd36f34d1538ea7c6360571e3ddc5a9c5685771e5934864de224306c4b4e6eb1b48efc444f529bee3c7ce0dfa7cc7ef1c05b9eaffd033261d39bd0e6375828b02827345d3f97abc8f4d40689a74d1a54442ab6242f34cf58c8401b1328aafce0d999d49167d8d89ea8cf4884d7ff1e1b7e8c9a40814033fb8ac67efc4f53a2281d7f54e87697a386a51fa6eca6875114394cd47c28d9ddebfc957a3c5b2d768619f069dccf432f69287cf86c97c811c699035c65b349d1c02dfb",
-   "status": "partial",
-   "pendingBlocks": 13,
-   "overlay_sha256": "74e46a31c8718153d0ec79f6a38fddf98c0646a45d312ebc9b405d533a44b6a0",
-   "mdx_checked_sha256": "74e46a31c8718153d0ec79f6a38fddf98c0646a45d312ebc9b405d533a44b6a0",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "c821e0e1b20ea5144dd9a4e3f189e62f7f127df69f85ee39897b8384c5de7460",
+   "mdx_checked_sha256": "c821e0e1b20ea5144dd9a4e3f189e62f7f127df69f85ee39897b8384c5de7460",
    "rules_version": "db03b183177d0c4a",
    "refreshed_at": "2026-12-23T17:37:53+00:00",
    "refresh": {
@@ -82896,7 +82898,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "219402f4df02d77bc281a6fe0952a4645af382e9a01ef0d36bb8069f5f40c032",
    "mdx_checked_sha256": "219402f4df02d77bc281a6fe0952a4645af382e9a01ef0d36bb8069f5f40c032",
-   "fence_checked_sha256": "fa9329763e67164295636f3cac24a1c3f3d05037bfe01435b887f5b38a3231a4",
+   "fence_checked_sha256": "219402f4df02d77bc281a6fe0952a4645af382e9a01ef0d36bb8069f5f40c032",
    "refreshed_at": "2026-12-23T17:37:53+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -83054,7 +83056,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "232085a8e753870758383317a63b61a6930cca114e9a33b491e9273ad2c27722",
    "mdx_checked_sha256": "232085a8e753870758383317a63b61a6930cca114e9a33b491e9273ad2c27722",
-   "fence_checked_sha256": "b8675261f2c3d4534e10ec90ba4331dae3587f2ab86c9f9758e7751971544166",
+   "fence_checked_sha256": "232085a8e753870758383317a63b61a6930cca114e9a33b491e9273ad2c27722",
    "refreshed_at": "2026-12-23T17:37:53+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -83133,7 +83135,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "7663f3bb4f1f47aef2085ae752122a86fbb68ef12929eed4f4de1eb8261dcf6d",
    "mdx_checked_sha256": "7663f3bb4f1f47aef2085ae752122a86fbb68ef12929eed4f4de1eb8261dcf6d",
-   "fence_checked_sha256": "afd6525b212144eb67a3a8d7463b9e2c13c1b20e25c2436dbbcdfdedd30f1dcd",
+   "fence_checked_sha256": "7663f3bb4f1f47aef2085ae752122a86fbb68ef12929eed4f4de1eb8261dcf6d",
    "refreshed_at": "2026-12-23T17:37:53+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -83624,7 +83626,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "bd946cd8cf516589dde8913c83b1a85da4b21c2dc2238e725c9961910d4a4993",
    "mdx_checked_sha256": "bd946cd8cf516589dde8913c83b1a85da4b21c2dc2238e725c9961910d4a4993",
-   "fence_checked_sha256": "3ab31782175c881385c669edc7fdd690f7f0de962ec8d7db137396f2b8553fa0",
+   "fence_checked_sha256": "bd946cd8cf516589dde8913c83b1a85da4b21c2dc2238e725c9961910d4a4993",
    "refreshed_at": "2026-12-23T17:37:54+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -86560,7 +86562,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "a52764fd2c8c7c4a3f3a4cf5f62c31b0bd70331087b1b98a1070411e061a28f2",
    "mdx_checked_sha256": "a52764fd2c8c7c4a3f3a4cf5f62c31b0bd70331087b1b98a1070411e061a28f2",
-   "fence_checked_sha256": "f9b38dac9890879a0b70921680f7229f383d88e0654c7f5723ae9670cc2c92fc",
+   "fence_checked_sha256": "a52764fd2c8c7c4a3f3a4cf5f62c31b0bd70331087b1b98a1070411e061a28f2",
    "refreshed_at": "2026-12-23T17:37:55+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -96009,5 +96011,5 @@
    }
   }
  },
- "generated_at": "2026-12-23T17:48:48+00:00"
+ "generated_at": "2026-12-23T17:56:21+00:00"
 }

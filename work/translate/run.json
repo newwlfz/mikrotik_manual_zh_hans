@@ -1,26 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-23T17:37:21.475Z",
- "finished_at": "2026-12-23T17:49:57.090Z",
+ "started_at": "2026-12-23T17:52:37.421Z",
+ "finished_at": "2026-12-23T17:58:23.627Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 694,
- "translated_blocks": 592,
- "translated_titles": 1,
+ "translated": 56,
+ "translated_blocks": 13,
+ "translated_titles": 0,
  "translated_sidebar_labels": 0,
- "translated_comments": 5,
- "llm_translated": 592,
- "tm_reused": 102,
- "pages": 76,
- "block_errors": [
-  {
-   "file": "docs/cli-reference/iot/bluetooth/scanners.md",
-   "reason": "page-mdx-invalid",
-   "sample": "Time after which the scanner starts to scan the next advertising channel, in mil"
-  }
- ],
+ "translated_comments": 0,
+ "llm_translated": 13,
+ "tm_reused": 43,
+ "pages": 4,
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -31,71 +25,31 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 2854,
+  "unchanged": 4772,
   "baselined": 0,
   "created": 136,
   "preserved": 0,
-  "stale": 1919,
+  "stale": 1,
   "rechecked": 0,
-  "rebuilt": 1918,
+  "rebuilt": 0,
   "blocked": 1,
   "dirty": true,
-  "tmHits": 31408,
-  "reusedOverlay": 9296,
-  "pendingBlocks": 1724,
+  "tmHits": 0,
+  "reusedOverlay": 0,
+  "pendingBlocks": 0,
   "blocked_pages": [
    "docs/cli-reference/interface/wireguard/peers/show-client-config.md"
   ]
  },
  "pending": {
-  "blocks": 58,
+  "blocks": 0,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 4,
-  "units": 58,
-  "bySection": {
-   "docs": {
-    "blocks": 58,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   }
-  },
-  "pageList": [
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/advertisers.md",
-    "blocks": 12,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/peripheral-devices.md",
-    "blocks": 32,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/scanners.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   }
-  ],
+  "pages": 0,
+  "units": 0,
+  "bySection": {},
+  "pageList": [],
   "pageListTruncated": false
  },
  "pending_comments": 0,
@@ -132,9 +86,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 241535,
-  "completion": 192064,
-  "calls": 193
+  "prompt": 5498,
+  "completion": 8855,
+  "calls": 4
  },
  "model": "subq-savant-1.4-free",
  "error": null
