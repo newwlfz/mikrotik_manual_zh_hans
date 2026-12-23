@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-23T17:52:37.421Z",
- "finished_at": "2026-12-23T17:58:23.627Z",
+ "started_at": "2026-12-23T18:16:38.375Z",
+ "finished_at": "2026-12-23T18:20:20.897Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 56,
- "translated_blocks": 13,
+ "translated": 0,
+ "translated_blocks": 0,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 13,
- "tm_reused": 43,
- "pages": 4,
+ "llm_translated": 0,
+ "tm_reused": 0,
+ "pages": 0,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -86,9 +86,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 5498,
-  "completion": 8855,
-  "calls": 4
+  "prompt": 0,
+  "completion": 0,
+  "calls": 0
  },
  "model": "subq-savant-1.4-free",
  "error": null

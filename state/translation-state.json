@@ -65794,7 +65794,7 @@
     "reason": "cjk-regression",
     "budget": 55,
     "rebuilt": 5,
-    "at": "2026-12-23T17:53:20+00:00"
+    "at": "2026-12-23T18:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/wireguard/peers.md": {
@@ -66786,7 +66786,7 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "280a0adcec280974b173411420086fbb9dedf3049c606a8128ae402fedfa7c66",
-   "fence_checked_sha256": "75c13f05f2a5f8cfe777767163fde9e197d71e9445218fed605d05313a954ca1",
+   "fence_checked_sha256": "280a0adcec280974b173411420086fbb9dedf3049c606a8128ae402fedfa7c66",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67046,7 +67046,7 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "bdba043b20ed84af0217d122472b68c9eb7cb83507e13e29307b7427ce4b0eda",
-   "fence_checked_sha256": "7ea93a63972afda58cf7498474ec30f22c993a8e4e0166c78db659a03090d3d1",
+   "fence_checked_sha256": "bdba043b20ed84af0217d122472b68c9eb7cb83507e13e29307b7427ce4b0eda",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -67127,7 +67127,7 @@
    "pendingBlocks": 0,
    "overlay_sha256": "f4a33e18086ec338749f624c89f10ece03fd78324acee2ea5796c7e1e9dae3d3",
    "mdx_checked_sha256": "f4a33e18086ec338749f624c89f10ece03fd78324acee2ea5796c7e1e9dae3d3",
-   "fence_checked_sha256": "694b1d5d16a039e00a1d18463f707a8f2ef0457916d3c0b455c105c1243d2eb1",
+   "fence_checked_sha256": "f4a33e18086ec338749f624c89f10ece03fd78324acee2ea5796c7e1e9dae3d3",
    "refreshed_at": "2026-12-23T17:37:49+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -82866,7 +82866,7 @@
     "reused_overlay": 0,
     "english": 79
    },
-   "fence_checked_sha256": "65cf666b38aea50d49b91a3cff9e6f17d4344721ab9e279d07bfb5aaee327771"
+   "fence_checked_sha256": "c821e0e1b20ea5144dd9a4e3f189e62f7f127df69f85ee39897b8384c5de7460"
   },
   "docs/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md": {
    "section": "docs",
@@ -96011,5 +96011,5 @@
    }
   }
  },
- "generated_at": "2026-12-23T17:56:21+00:00"
+ "generated_at": "2026-12-23T18:18:31+00:00"
 }
