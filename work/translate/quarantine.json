@@ -1,79 +1,79 @@
 {
  "schema": 1,
  "fingerprint": "subq-savant-1.4-free@https://opencode.ai/inference/go/v1/chat/completions|tool:12",
- "updated_at": "2026-12-22T21:20:06.020Z",
+ "updated_at": "2026-12-23T08:23:05.269Z",
  "entries": {
   "docs-7.24/cli-reference/task/add.md:6a4b28cbb9dc3a58": {
    "file": "docs-7.24/cli-reference/task/add.md",
    "block_hash": "6a4b28cbb9dc3a58",
-   "failures": 4,
+   "failures": 5,
    "first_failure_at": "2026-12-22T14:42:54.275Z",
-   "last_failure_at": "2026-12-22T21:14:09.635Z",
+   "last_failure_at": "2026-12-23T08:16:48.200Z",
    "reason": "length_ratio",
-   "until": 1797995649635
+   "until": 1798035408200
   },
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md:76a5580801d62234": {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
    "block_hash": "76a5580801d62234",
-   "failures": 4,
+   "failures": 5,
    "first_failure_at": "2026-12-22T14:43:13.196Z",
-   "last_failure_at": "2026-12-22T21:14:14.701Z",
+   "last_failure_at": "2026-12-23T08:16:50.328Z",
    "reason": "model-kept-english-after-retry",
-   "until": 1797995654701
+   "until": 1798035410328
   },
   "docs-7.25/cli-reference/task/add.md:6a4b28cbb9dc3a58": {
    "file": "docs-7.25/cli-reference/task/add.md",
    "block_hash": "6a4b28cbb9dc3a58",
-   "failures": 4,
+   "failures": 5,
    "first_failure_at": "2026-12-22T14:45:20.807Z",
-   "last_failure_at": "2026-12-22T21:16:12.289Z",
+   "last_failure_at": "2026-12-23T08:18:56.740Z",
    "reason": "length_ratio",
-   "until": 1797995772289
+   "until": 1798035536740
   },
   "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md:76a5580801d62234": {
    "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
    "block_hash": "76a5580801d62234",
-   "failures": 4,
+   "failures": 5,
    "first_failure_at": "2026-12-22T14:45:26.476Z",
-   "last_failure_at": "2026-12-22T21:16:19.086Z",
+   "last_failure_at": "2026-12-23T08:19:01.997Z",
    "reason": "model-kept-english-after-retry",
-   "until": 1797995779086
+   "until": 1798035541997
   },
   "docs/cli-reference/interface/ethernet/monitor.md:70ad2ad5b67e1128": {
    "file": "docs/cli-reference/interface/ethernet/monitor.md",
    "block_hash": "70ad2ad5b67e1128",
-   "failures": 4,
+   "failures": 5,
    "first_failure_at": "2026-12-22T14:49:03.400Z",
-   "last_failure_at": "2026-12-22T21:19:52.801Z",
+   "last_failure_at": "2026-12-23T08:22:51.339Z",
    "reason": "length_ratio",
-   "until": 1797995992801
+   "until": 1798035771339
   },
   "docs/cli-reference/task/add.md:6a4b28cbb9dc3a58": {
    "file": "docs/cli-reference/task/add.md",
    "block_hash": "6a4b28cbb9dc3a58",
-   "failures": 4,
+   "failures": 5,
    "first_failure_at": "2026-12-22T14:49:12.106Z",
-   "last_failure_at": "2026-12-22T21:19:50.452Z",
+   "last_failure_at": "2026-12-23T08:22:49.841Z",
    "reason": "length_ratio",
-   "until": 1797995990452
+   "until": 1798035769841
   },
   "docs/cli-reference/interface/ethernet.md:9fa941833421b68c": {
    "file": "docs/cli-reference/interface/ethernet.md",
    "block_hash": "9fa941833421b68c",
-   "failures": 4,
+   "failures": 5,
    "first_failure_at": "2026-12-22T14:49:20.897Z",
-   "last_failure_at": "2026-12-22T21:19:59.931Z",
+   "last_failure_at": "2026-12-23T08:22:59.368Z",
    "reason": "length_ratio",
-   "until": 1797995999931
+   "until": 1798035779368
   },
   "docs/cli-reference/interface/ethernet.md:a9479139ee068039": {
    "file": "docs/cli-reference/interface/ethernet.md",
    "block_hash": "a9479139ee068039",
-   "failures": 4,
+   "failures": 5,
    "first_failure_at": "2026-12-22T14:49:23.606Z",
-   "last_failure_at": "2026-12-22T21:20:05.846Z",
+   "last_failure_at": "2026-12-23T08:23:05.062Z",
    "reason": "length_ratio",
-   "until": 1797996005846
+   "until": 1798035785062
   }
  }
 }
