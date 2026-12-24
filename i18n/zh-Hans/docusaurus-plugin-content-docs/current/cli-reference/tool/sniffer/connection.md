@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 在上一次捕获中看到的 TCP 连接。参阅 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="A" typ="active">活动的连接。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="src-address" typ="composite { address: ipAddr
 , port: enum ()
  }">打开连接的一方的地址和端口，以及已知的服务名称。</ArgTableRow>

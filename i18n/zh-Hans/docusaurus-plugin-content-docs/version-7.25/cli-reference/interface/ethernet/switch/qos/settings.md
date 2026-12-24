@@ -14,7 +14,7 @@ translation_source: "llm"
 **系统能力：** rbswitch 和 crs_prestera
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="multicast-buffers" typ="num">多播流量的最大数据包缓冲区数量（占总缓冲区内存的百分比）。</ArgTableRow>
 <ArgTableRow arg="mirror-buffers" typ="num" syscap="!prestera-cpss">[镜像](../../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md#mirroring)流量的最大数据包缓冲区数量（占总缓冲区内存的百分比）。</ArgTableRow>
 <ArgTableRow arg="mirror-profile" typ="enum">要为[镜像](../../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md#mirroring)数据包分配的 [QoS 配置文件](./profile.md)名称。</ArgTableRow>

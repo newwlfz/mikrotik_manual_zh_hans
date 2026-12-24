@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 该菜单用于配置各种与 IPv4 和 IPv6 相关的内核及系统级网络参数。这些设置控制操作系统如何处理 IP 流量和网络通信。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ip-forward" typ="bool">启用或禁用接口之间的数据包转发。对于路由器，按照 [RFC 1812](https://tools.ietf.org/html/rfc1812) 将所有配置参数重置为默认值。</ArgTableRow>
 <ArgTableRow arg="send-redirects" typ="bool">发送 ICMP 重定向。在路由器上启用此功能。</ArgTableRow>
 <ArgTableRow arg="accept-source-route" typ="bool">接受带有 SRR 选项的数据包。接受源路由（SSRR/LSRR）数据包存在众所周知的安全风险，即可能被用于源地址欺骗，除非网络配置需要，否则应保持禁用。</ArgTableRow>
@@ -64,7 +64,7 @@ ARP 缓存用于存储 ARP 条目，如果其中某些条目不完整，它们�
 <ArgTableRow arg="allow-fast-path" typ="bool">允许 [Fast Path](../../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path)</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="ipv4-fast-path-active" typ="bool">指示 fast-path 是否启用。</ArgTableRow>
 <ArgTableRow arg="ipv4-fast-path-packets" typ="num">经 fast-path 处理的数据包数量。</ArgTableRow>
 <ArgTableRow arg="ipv4-fast-path-bytes" typ="num">经 fast-path 处理的字节数量。</ArgTableRow>

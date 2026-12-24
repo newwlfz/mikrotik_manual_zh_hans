@@ -12,12 +12,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 [PPTP](../../virtual-private-networks/pptp.md) 客户端接口用于连接到远程 PPTP 服务器。客户端条目默认处于禁用状态；启用后才会拨号。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">条目是否处于禁用状态。新建的客户端条目默认处于禁用状态；设置 `disabled=no` 以启动连接。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行，即隧道已连接。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
 <ArgTableRow arg="max-mtu" typ="num">最大传输单元：客户端通过 PPTP 隧道发送的最大数据包。隧道建立时采用客户端和服务器值中较小的一个。默认值：`1450`。</ArgTableRow>
 <ArgTableRow arg="max-mru" typ="num">最大接收单元：客户端通过 PPTP 隧道接收的最大数据包。默认值：`1450`。</ArgTableRow>

@@ -13,7 +13,7 @@ translation_source: "llm"
 ## file/tail
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="n" typ="num" unset="1">行数</ArgTableRow>
 <ArgTableRow arg="numbered" typ="switch">显示行号</ArgTableRow>
 </ArgTable>

@@ -12,14 +12,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 DHCPv6 Server 的绑定：分配给客户端的前缀和地址。动态绑定从服务器的地址池中创建；静态绑定为通过 DUID 和 IAID 标识的客户端分配固定前缀或地址。详情请参阅 [DHCPv6 Server](../../../network-management/dhcp/dhcpv6-server.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid">该绑定无效。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">该绑定已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="radius">该绑定由 RADIUS 服务器分配。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">该绑定为动态绑定。请使用 `make-static` 将其转换为静态绑定。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="alt { prefix: ip6Prefix
  }">分配给客户端的前缀或地址。</ArgTableRow>
 <ArgTableRow arg="duid" typ="string" mandatory="1">客户端的 DUID（十六进制），例如 `0x00030001dc2c6ee7106a`。与 `iaid` 结合使用，用于标识该绑定所响应的客户端请求。</ArgTableRow>
@@ -45,7 +45,7 @@ DHCPv6 Server 的绑定：分配给客户端的前缀和地址。动态绑定从
 <ArgTableRow arg="queue-type" typ="enum">为此绑定创建的动态简单队列的队列类型。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="active-server" typ="enum (none)">提供该绑定的 DHCPv6 Server。</ArgTableRow>
 <ArgTableRow arg="status" typ="enum (waiting | offered | bound)">
 绑定状态：

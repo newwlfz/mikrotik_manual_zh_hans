@@ -12,11 +12,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 安全配置文件：接口的身份验证、加密和快速切换设置。在接口或配置模板上使用 `security=` 分配配置文件，或使用 `security.<parameter>` 内联设置其参数。请参阅 [WiFi](../wireless.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该配置文件已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="authentication-types" typ="ubit (wpa-psk, wpa2-psk, wpa2-psk-sha2, wpa-eap, wpa2-eap, wpa3-psk, wpa3-psk-gd, owe, wpa3-eap, wpa3-eap-192)" unset="1">接口提供的认证类型。未设置密码短语时，默认为空列表，即开放网络。设置密码短语后，默认值取决于标准、频段和模式：6 GHz 频段的 AP 为 `wpa3-psk,wpa3-psk-gd`，2.4 和 5 GHz 频段的 Wi-Fi 7 AP 为 `wpa2-psk,wpa3-psk,wpa3-psk-gd`，2.4 和 5 GHz 频段的 Wi-Fi 5 和 6 AP 为 `wpa2-psk`，站点为 `wpa-psk,wpa2-psk`。配置了 `eap-username` 和 `eap-password` 的站点默认为 `wpa-eap,wpa2-eap`。</ArgTableRow>
 <ArgTableRow arg="encryption" typ="ubit (tkip, ccmp, gcmp, ccmp-256, gcmp-256)" unset="1">单播流量的加密算法。所有客户端都必须支持 AP 的组加密算法，并且当列表包含某些客户端（例如 Intel 8260）不支持的加密算法时，这些客户端也无法连接。默认：ccmp。</ArgTableRow>

@@ -15,13 +15,13 @@ translation_source: "llm"
 
 此菜单提供有关当前已建立第 1 阶段连接的远程对等体的各种统计信息。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="R" typ="responder">对端是否为响应方。</ArgTableRow>
 <ArgTableRow arg="N" typ="natt-peer">对端是否使用 NAT 穿透。</ArgTableRow>
 <ArgTableRow arg="P" typ="ppk">是否使用后量子预共享密钥。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="id" typ="string">对端标识符。</ArgTableRow>
 <ArgTableRow arg="local-address" typ="alt { ipv6: ip6Addr
 , ip: ipAddr

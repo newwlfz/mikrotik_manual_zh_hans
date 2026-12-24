@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/ip/hotspot/setup` 命令会询问下列问题，并创建 HotSpot 服务器、其服务器配置、第一个用户；若缺少 IP 地址、IP 池、DHCP Server 或伪装规则，也会一并创建。请参阅 [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="alt { interface1: iface_enum
 , interface2: iface_enum
  }">问题 `hotspot interface`：客户端所在的接口。</ArgTableRow>

@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## certificate/add-acme
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">证书的名称。</ArgTableRow>
 <ArgTableRow arg="domain-names" typ="string">以逗号分隔的域名列表或通配符域名</ArgTableRow>
 <ArgTableRow arg="directory-url" typ="string">ACME 机构的目录 URL。默认：Let's Encrypt。</ArgTableRow>

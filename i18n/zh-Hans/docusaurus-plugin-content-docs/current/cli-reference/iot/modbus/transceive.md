@@ -18,7 +18,7 @@ translation_source: "llm"
 
 通过 Modbus RTU 向设备发送功能码命令并显示回复。若无回复，命令将以 `failure: Timeout` 结束。参见 [Modbus](../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="num">设备地址或单元 ID。范围：0..255。</ArgTableRow>
 <ArgTableRow arg="function" typ="num">功能码，例如 `3`（Read Holding Registers）或 `6`（Write Single Holding Register）。范围：0..255。</ArgTableRow>
 <ArgTableRow arg="data" typ="string">以十六进制字符串形式发送的数据，通常为寄存器地址和数据，例如 `20000001`。最大长度：504。</ArgTableRow>

@@ -12,19 +12,19 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **系统能力：** storage
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="missing-devs">文件系统的一个或多个设备缺失，因此文件系统处于降级状态。</ArgTableRow>
 <ArgTableRow arg="b" typ="balancing">文件系统上正在运行平衡操作。</ArgTableRow>
 <ArgTableRow arg="r" typ="replacing">文件系统上正在运行设备更换操作。</ArgTableRow>
 <ArgTableRow arg="s" typ="scrubbing">文件系统上正在运行 scrub 操作。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="label" typ="string">Btrfs 文件系统的标签，用于在 btrfs 菜单中指定该文件系统，例如 `btrfsdisk`。</ArgTableRow>
 <ArgTableRow arg="default-subvolume" typ="enum">在 `/file` 中作为文件系统根文件夹呈现的子卷。`<FS_ROOT>`（默认）是 Btrfs 文件系统本身的根。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="uuid" typ="string">Btrfs 文件系统的 UUID。</ArgTableRow>
 <ArgTableRow arg="total-devs" typ="num">文件系统中的设备数量。</ArgTableRow>
 <ArgTableRow arg="dev-ids" typ="multi { array-id, devid: num

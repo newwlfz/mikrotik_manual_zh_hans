@@ -10,7 +10,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/ovpn-client
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 <ArgTableRow arg="H" typ="hw-crypto">硬件加密是否已启用。</ArgTableRow>
@@ -18,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="Tc" typ="tls-crypt">tls-crypt 认证是否已启用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口的描述性名称。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">OVPN 接口的 MAC 地址。未指定时自动生成。</ArgTableRow>
 <ArgTableRow arg="max-mtu" typ="num">最大传输单元。OVPN 接口在不进行数据包分片的情况下能够发送的最大数据包大小。</ArgTableRow>

@@ -24,12 +24,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 2. 将 exclude 的成员从列表中移除。
 3. 将静态配置的成员添加到列表。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="builtin">内置系统列表。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">动态创建的列表。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">接口列表名称。预定义列表包括 “all”、“none”、“dynamic” 和 “static”。</ArgTableRow>
 <ArgTableRow arg="include" typ="multi { include-list: enum
  }">成员包含在此列表中的接口列表。可以指定多个列表，用逗号分隔。</ArgTableRow>
@@ -37,6 +37,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }">成员被排除在此列表之外的接口列表。可指定多个列表，用逗号分隔。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="dynamic" typ="bool">接口列表是否为动态创建。</ArgTableRow>
 </ArgTable>

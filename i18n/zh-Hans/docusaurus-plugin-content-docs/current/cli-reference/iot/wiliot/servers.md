@@ -17,7 +17,7 @@ translation_source: "llm"
 
 Wiliot 网关可连接的 MQTT 服务器。请参阅 [Wiliot](../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">服务器名称。</ArgTableRow>
 <ArgTableRow arg="address" typ="string" mandatory="1">MQTT 服务器的 IP 地址或域名。</ArgTableRow>
 <ArgTableRow arg="port" typ="num">MQTT 服务器的 TCP 端口。</ArgTableRow>

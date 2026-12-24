@@ -18,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="vrf" typ="enum" unset="1">该条目所匹配会话的 VRF。不带 `vrf` 的条目会匹配所有 VRF 中的会话。</ArgTableRow>
 <ArgTableRow arg="interfaces" typ="object { interface: iface_enum
  }" unset="1">该条目所匹配的单跳会话的接口或接口列表，例如 `ether2` 或内置的 `static` 列表。多跳会话没有接口，因此不会匹配。</ArgTableRow>

@@ -13,7 +13,7 @@ translation_source: "llm"
 ## system/device-mode
 **类型：** 设置目录
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="mode" typ="enum">当前设备模式：basic、home、advanced 或 ros。</ArgTableRow>
 <ArgTableRow arg="allowed-versions" typ="string">被视为安全的 RouterOS 版本列表。用于防止降级到存在漏洞的版本。</ArgTableRow>
 <ArgTableRow arg="flagged" typ="bool">设备是否处于 flagged 状态。检测到可疑配置时设为 yes。</ArgTableRow>

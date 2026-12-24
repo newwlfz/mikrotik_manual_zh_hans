@@ -13,7 +13,7 @@ translation_source: "tm"
 ## ipv6/firewall/nat 
 **类型：** Directory
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="static" typ="switch"></ArgTableRow>
 <ArgTableRow arg="dynamic" typ="switch"></ArgTableRow>
 <ArgTableRow arg="chain" typ="enum" mandatory="1">指定要将规则添加到哪个链。如果输入的名称与已定义链的名称不匹配，则将创建新链。</ArgTableRow>

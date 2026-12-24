@@ -13,7 +13,7 @@ translation_source: "tm"
 ## interface/vrrp 
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">VRRP 接口已由用户禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">VRRP 接口处于无效状态，例如由于配置错误。</ArgTableRow>
 <ArgTableRow arg="G" typ="grp-authority">VRRP 接口处于 `group-authority` 状态。它控制其他组成员的状态，并且是唯一发送 VRRP 通告的接口。</ArgTableRow>
@@ -24,7 +24,7 @@ translation_source: "tm"
 <ArgTableRow arg="F" typ="failure">VRRP 接口处于 failure 状态，例如由于其父接口发生链路断开。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">VRRP 接口名称。</ArgTableRow>
 <ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[地址解析协议](/docs/getting-started/networking-fundamentals#arp-and-tying-it-all-together)模式。</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
@@ -86,7 +86,7 @@ VRRP 通告数据包使用的认证方式。
 <ArgTableRow arg="connection-tracking-port" typ="num">指定用于连接跟踪同步的 UDP 端口。该设置仅在启用 `sync-connection-tracking` 时相关。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="mtu" typ="num">Layer3 MTU 大小。VRRP 接口始终使用从接口的 MTU。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">VRRP 接口的 MAC 地址。</ArgTableRow>
 </ArgTable>

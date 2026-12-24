@@ -22,7 +22,7 @@ translation_source: "tm"
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="prefix" typ="alt { none: enum (none) { none:0 }
 , prefix: ip6Prefix
  }">用于无状态地址自动配置的前缀。如果选择 “none” 选项，RouterOS 仅通告选项，不包含具体前缀。</ArgTableRow>

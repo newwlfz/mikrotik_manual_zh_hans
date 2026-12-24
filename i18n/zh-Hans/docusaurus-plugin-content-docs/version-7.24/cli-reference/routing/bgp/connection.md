@@ -24,7 +24,7 @@ translation_source: "llm"
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="instance" typ="enum" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="remote.address" typ="address (flags=46i/+:)" unset="1">用于连接和/或监听的远程地址。</ArgTableRow>

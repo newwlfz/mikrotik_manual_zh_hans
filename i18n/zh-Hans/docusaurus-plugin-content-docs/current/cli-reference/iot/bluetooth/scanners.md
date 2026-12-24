@@ -17,11 +17,11 @@ translation_source: "tm"
 
 每个 Bluetooth 设备的扫描器设置。启用的扫描器会接收附近设备的广播报告：报告列在 [`advertisements`](./scanners/advertisements.md) 中，发送这些报告的设备列在 [`peripheral-devices`](./peripheral-devices.md) 中。该菜单中每个 Bluetooth 设备对应一个条目。请参阅 [Bluetooth](../../../internet-of-things.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">扫描器已禁用，设备不会收到任何广播报告。扫描器默认禁用。使用 `enable` 或 `disabled=no` 启用它。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (passive | active) { passive:0, active:1 }">
 扫描类型。
 - `passive`（默认） - 扫描器仅监听广播，不发送任何内容。
@@ -56,6 +56,6 @@ translation_source: "tm"
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="device" typ="enum">扫描器设置所属的蓝牙设备，来自 [`/iot/bluetooth`](/docs/cli-reference/iot/bluetooth/docs/cli-reference/iot/bluetooth)。</ArgTableRow>
 </ArgTable>

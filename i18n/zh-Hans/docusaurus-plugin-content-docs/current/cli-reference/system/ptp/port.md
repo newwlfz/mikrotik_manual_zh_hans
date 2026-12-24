@@ -14,12 +14,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** Directory
 PTP 端口：加入 [`/system/ptp`](../ptp.md) 配置文件实例的接口。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="inactive">未激活；`about` 属性说明原因（例如 `no ports added`、`ports are not running`）</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ptp" typ="enum" mandatory="1">该端口加入的 [`/system/ptp`](../ptp.md) 配置文件实例</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">用于 PTP 的接口（硬件必须支持 PTP 时间戳 — 请参阅[指南](../../../system-information-and-utilities/precision-time-protocol.md)中的受支持设备列表）</ArgTableRow>
 <ArgTableRow arg="role" typ="enum (bmca | master | slave)">端口角色选择：`bmca`（由最佳主时钟算法在主时钟和从时钟之间决定），或固定的 `master` 或 `slave`，默认 `bmca`。请参阅[静态端口角色](../../../system-information-and-utilities/precision-time-protocol.md#static-port-roles)</ArgTableRow>

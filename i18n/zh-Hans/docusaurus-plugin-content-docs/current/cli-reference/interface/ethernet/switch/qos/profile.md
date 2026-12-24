@@ -22,7 +22,7 @@ QoS 配置文件决定转发/路由数据包的优先级字段值（PCP、DSCP�
 <ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">QoS 配置文件的用户自定义名称。</ArgTableRow>
 <ArgTableRow arg="pcp" typ="num">VLAN 优先级值（IEEE 802.1q PCP - Priority Code Point）。仅当分配给该 QoS 配置文件的出方向数据包带有 VLAN 标签（具有 802.1q 报头）时才使用。该值可通过 QoS Egress Map 进一步修改。</ArgTableRow>
 <ArgTableRow arg="dscp" typ="num">分配给该 QoS 配置文件的出方向数据包的 IPv4/IPv6 DSCP 字段值。</ArgTableRow>

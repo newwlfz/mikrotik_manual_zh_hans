@@ -15,7 +15,7 @@ translation_source: "llm"
 
 IP 地址池用于定义可供各种 RouterOS 工具使用的 IP 地址范围，例如 DHCP Server、点对点服务器等。IPv4 和 IPv6 分别提供独立的列表。在可能的情况下，会为每个客户端（OWNER/INFO 对）分配相同的 IP 地址。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">地址池的名称。</ArgTableRow>
 <ArgTableRow arg="ranges" typ="multi { range: ipRange
  }" mandatory="1">以 `from1-to1,from2-to2,...,fromN-toN` 形式表示的非重叠 IP 地址范围列表。例如 `10.0.0.1-10.0.0.27,10.0.0.32-10.0.0.47`。</ArgTableRow>

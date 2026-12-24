@@ -13,14 +13,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 通过 RoMON ID 在 [RoMON](../../../management-tools.md) 网络上 Ping 路由器，无需任何 IP 连通性。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="id" typ="macAddr">要 Ping 的路由器的 RoMON ID（MAC 地址）</ArgTableRow>
 <ArgTableRow arg="size" typ="num">Ping 数据包负载的大小（默认值：**32**）</ArgTableRow>
 <ArgTableRow arg="interval" typ="time">两次 Ping 之间的间隔（默认值：**1s**）</ArgTableRow>
 <ArgTableRow arg="count" typ="num">要发送的 Ping 次数（默认值：**100**）</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="seq" typ="num">Ping 序列号</ArgTableRow>
 <ArgTableRow arg="host" typ="macAddr">应答路由器的 RoMON ID（MAC 地址）</ArgTableRow>
 <ArgTableRow arg="time" typ="time">应答的往返时间</ArgTableRow>

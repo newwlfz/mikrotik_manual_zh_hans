@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 交互式设置可一步创建 IP 地址池、DHCP 网络和 DHCP Server。它依次提示输入各个值，并根据接口地址建议网络、网关和地址范围，租期时间则根据服务器默认值建议。示例请参阅 [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum">运行 DHCP Server 的接口。</ArgTableRow>
 <ArgTableRow arg="network" typ="composite { address: ipAddr
 , netmask: num [ .. 32]

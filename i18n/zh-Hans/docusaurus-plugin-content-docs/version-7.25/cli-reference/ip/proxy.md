@@ -15,7 +15,7 @@ translation_source: "tm"
 
 Web Proxy 设置。该代理转发其客户端的 HTTP、HTTPS（`CONNECT`）和 FTP 请求，以及通过 destination NAT 重定向至该代理的连接请求，并缓存 HTTP 响应。修改此菜单中的任何设置都会清除缓存。概要和示例请参阅 [Web Proxy](/docs/network-management/proxy/web-proxy)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">Web Proxy 是否运行。默认：no。</ArgTableRow>
 <ArgTableRow arg="src-address" typ="object { address: alt { address: ipAddr
 , address6: ip6Addr

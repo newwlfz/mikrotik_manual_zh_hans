@@ -15,7 +15,7 @@ translation_source: "llm"
 
 TFTP 服务器设置。参阅 [TFTP](../../../system-information-and-utilities/tftp.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="max-block-size" typ="enum (512 | 1454 | 4096 | 8192) { 512:512, 1454:1454, 4096:4096, 8192:8192 }">客户端请求块大小时路由器同意的最大块大小（`blksize` 选项）；请求更大值的客户端将获得此大小。未请求的客户端使用 512 字节。取值：`512`、`1454`、`4096`、`8192`。默认：4096。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum">TFTP 服务器监听的 VRF。默认：main。</ArgTableRow>
 </ArgTable>

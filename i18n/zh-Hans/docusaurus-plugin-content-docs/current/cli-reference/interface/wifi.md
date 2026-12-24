@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 Wi-Fi 接口：每个射频对应一个接口（主接口），虚拟接口建立在其上。设置来自接口所使用的配置文件（`configuration`、`security`、`channel` 等），或来自内联参数（如 `configuration.ssid`）；接口上的值优先于配置文件中的值。[network](./wifi/network.md) 的接口是动态的，无法在此处更改。详情请参阅 [WiFi](./wifi.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="M" typ="master">主接口：此路由器的无线接口，或此 CAPsMAN 管理的 CAP 的无线接口。虚拟接口没有主接口。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">动态接口，由 RouterOS 创建，例如用于[网络](./wifi/network.md)。网络的接口显示 D：N 标志与 D 共用 `print` 列。</ArgTableRow>
 <ArgTableRow arg="N" typ="network">该接口属于某个[网络](./wifi/network.md)。在 `print` 中，它与 D 共用列，网络接口显示 D。</ArgTableRow>
@@ -22,7 +22,7 @@ Wi-Fi 接口：每个射频对应一个接口（主接口），虚拟接口建�
 <ArgTableRow arg="R" typ="running">Running：接口已与其他设备建立链路。启用 `disable-running-check=yes` 时，只要接口未禁用，该状态就会置位。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="configuration" typ="enum" unset="1">接口的[配置配置文件](./wifi/configuration.md)。</ArgTableRow>
 <ArgTableRow arg="security" typ="enum" unset="1">[接口的安全配置](./wifi/security.md)。</ArgTableRow>
 <ArgTableRow arg="interworking" typ="enum" unset="1">[接口的互通配置](./wifi/interworking.md)。</ArgTableRow>
@@ -232,7 +232,7 @@ Wi-Fi 接口：每个射频对应一个接口（主接口），虚拟接口建�
  }" unset="1">直接在此接口上设置[引导配置文件](./wifi/steering.md)的 `transition-time`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="default-name" typ="string">接口的默认名称。</ArgTableRow>
 <ArgTableRow arg="cap" typ="string">在 CAPsMAN 上，当该接口不属于本路由器时，此接口所属的 CAP。</ArgTableRow>
 </ArgTable>

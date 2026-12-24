@@ -19,7 +19,7 @@ MD5 认证密钥链。
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="chain" typ="enum" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="key-id" typ="num" mandatory="1">密钥标识符。该编号包含在经 MD5 认证的 RIP 消息中，用于确定对特定消息进行认证校验时使用哪个密钥。</ArgTableRow>
 <ArgTableRow arg="key" typ="string" mandatory="1">认证密钥。最大长度为 16 个字符</ArgTableRow>

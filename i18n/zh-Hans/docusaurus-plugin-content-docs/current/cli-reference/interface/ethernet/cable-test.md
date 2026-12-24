@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 检测断线和短路的线对，以及到故障点的距离。仅部分设备支持，请参阅[检测网线问题](../../../wired-connections.md#detect-cable-problems)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口的名称。</ArgTableRow>
 <ArgTableRow arg="status" typ="enum (unknown | link-ok | no-link | initializing | auto-init-failed)"></ArgTableRow>
 <ArgTableRow arg="cable-pairs" typ="multi { array-id, array-id, mac-mask: composite { status: enum (normal | shorted | open | unknown | line-driver | mismatch)

@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** Directory
 PTP（IEEE 1588-2008，PTPv2）实例配置。每个条目为一个 PTP 配置文件实例；端口通过 [`/system/ptp/port`](./ptp/port.md) 加入该实例。仅特定交换机/路由器硬件支持（请参阅 [Precision Time Protocol](../../system-information-and-utilities/precision-time-protocol.md) 指南）。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="inactive">非活动；`about` 属性会说明原因（例如 `no ports added`、`ports are not running`）</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">PTP 配置文件实例的名称</ArgTableRow>
 <ArgTableRow arg="priority1" typ="enum (auto) { auto:0 }">主时钟选举的第一个值；数值越小越优先。范围 0-255，或 `auto`。设为 `auto` 时，采用所选配置文件的值（802.1AS：246，其他配置文件：128）。G.8275.1 要求使用 `auto`，RouterOS 会拒绝其他任何值</ArgTableRow>
 <ArgTableRow arg="priority2" typ="enum (auto)">主时钟选举的第二个值，用于平局判定。范围 0-255，或 `auto`。设为 `auto` 时，采用所选配置文件的值（802.1AS：248，其他配置文件：128）。所有配置文件均接受该值</ArgTableRow>

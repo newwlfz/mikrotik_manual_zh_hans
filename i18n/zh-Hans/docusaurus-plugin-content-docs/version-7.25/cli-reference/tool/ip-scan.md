@@ -20,12 +20,12 @@ translation_source: "llm"
 <ArgTableRow arg="D" typ="dhcp">dhcp</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum">用于监听流量的接口。未指定 `address-range` 时，路由器不会向主机发送探测，而是列出在该接口流量中看到的地址，包括来自其他子网的地址。</ArgTableRow>
 <ArgTableRow arg="address-range" typ="ipRange">要扫描的地址：可以是前缀（如 `192.168.88.0/24`）、范围（如 `192.168.88.1-192.168.88.254`），或单个地址。在直连子网上，路由器通过 ARP 请求发现主机；在其他网络上，则通过 ICMP 回显请求发现主机。同时指定 `interface` 时，路由器会扫描该范围。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="ipAddr">主机的地址。该范围内的路由器自身地址也会列出。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">主机的 MAC 地址，来自其 ARP 应答。仅适用于直连子网上的主机。</ArgTableRow>
 <ArgTableRow arg="time" typ="num">对 ICMP 回显请求的响应时间。主机不响应 Ping 时为空。</ArgTableRow>

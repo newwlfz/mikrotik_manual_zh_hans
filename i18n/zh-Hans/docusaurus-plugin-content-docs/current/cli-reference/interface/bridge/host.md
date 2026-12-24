@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/bridge/host
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">静态主机条目已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">主机条目无效，例如接口已被移除的静态主机。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">该主机是动态学习到的。</ArgTableRow>
@@ -21,14 +21,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="a" typ="aged-peer">该主机条目已在 MLAG 对等体的 dual bond 上老化。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="mac-address" typ="macAddr" mandatory="1">静态主机条目的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="vid" typ="num">与静态主机条目关联的 VLAN ID。该条目仅应用于指定的 VLAN。仅当网桥上启用 `vlan-filtering` 时才生效。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">用于转发此 MAC 地址流量的接口。</ArgTableRow>
 <ArgTableRow arg="bridge" typ="iface_enum" mandatory="1">该主机条目所属的网桥接口。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="on-interface" typ="iface_enum">该主机被学习到的网桥端口。</ArgTableRow>
 <ArgTableRow arg="remote-ip" typ="alt { ipv4: ipAddr
 , ipv6: ip6Addr

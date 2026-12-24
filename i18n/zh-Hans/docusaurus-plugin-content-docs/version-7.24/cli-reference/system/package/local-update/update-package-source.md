@@ -15,7 +15,7 @@ translation_source: "llm"
 
 获取软件包的服务器在此列表中定义。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
  }" mandatory="1">本地软件包服务器的 IP 地址。</ArgTableRow>

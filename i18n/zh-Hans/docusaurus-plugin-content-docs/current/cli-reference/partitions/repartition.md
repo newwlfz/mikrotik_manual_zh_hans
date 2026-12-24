@@ -15,6 +15,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 重启路由器，将 NAND 重新格式化为指定数量的分区，仅保留活动分区。有关大小限制，请参阅[分区](../../system-information-and-utilities.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="partitions" typ="num">分区数量，`1..8`。</ArgTableRow>
 </ArgTable>

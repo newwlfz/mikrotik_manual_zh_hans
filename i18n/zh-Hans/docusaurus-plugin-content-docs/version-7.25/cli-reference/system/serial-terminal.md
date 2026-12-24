@@ -13,7 +13,7 @@ translation_source: "llm"
 ## system/serial-terminal 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="port" typ="enum">端口列表中端口的名称</ArgTableRow>
 <ArgTableRow arg="channel" typ="num">将使用的端口通道（默认值为 0）</ArgTableRow>
 <ArgTableRow arg="write" typ="string">以非交互方式将提供的值写入串行终端</ArgTableRow>

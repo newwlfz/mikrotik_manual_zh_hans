@@ -13,7 +13,7 @@ translation_source: "llm"
 ## ip/dhcp-server/option 
 **类型：** 目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="code" typ="alt { number: num [1 .. 254]
 , option: enum (vendor-specific) { vendor-specific:43 }

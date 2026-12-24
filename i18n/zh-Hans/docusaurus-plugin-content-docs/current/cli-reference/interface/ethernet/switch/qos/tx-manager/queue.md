@@ -30,7 +30,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="schedule" typ="enum (strict-priority | low-priority-group | high-priority-group) { strict-priority:0, low-priority-group:1, high-priority-group:2 }">
 按流量类别的严格优先级调度 tx，或在组内以轮询方式调度。
 - strict-priority - 相应队列中的数据包始终先于优先级更低的流量类别被调度。在当前队列清空之前，不会发送优先级更低的流量类别中的数据包。
@@ -46,7 +46,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="ecn" typ="bool" syscap="!prestera-ac3">启用或禁用对发送数据包的 ECN 标记。交换机会将该队列中的非 ECT 数据包视为有损，即使在无损流量类别中也是如此，并在拥塞时于 PFC 暂停发送方之前将其丢弃。ECN 标记使用 WRED 机制和 [QoS 设置](../settings.md) 中的 `wred-threshold`：交换机会在 WRED 本应丢弃数据包的位置对其进行标记。该功能不需要 `wred=yes`。对于不支持 Dynamic Buffers 的交换芯片，启用该功能会像 WRED 一样降低队列的共享上限。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="tx-manager" typ="enum">关联的 Tx Manager</ArgTableRow>
 <ArgTableRow arg="traffic-class" typ="num">调度器控制的流量类别（tc0..tc7）及相应的端口队列（queue0..queue7）。</ArgTableRow>
 <ArgTableRow arg="wred-actual" typ="bool" syscap="!prestera-ac3">队列的 WRED 机制是否处于活动状态。在没有 Dynamic Buffers 的交换机芯片上，当仅设置 `ecn=yes` 时，该值也为 `yes`，因为 ECN 标记使用 WRED 机制。</ArgTableRow>

@@ -19,7 +19,7 @@ translation_source: "llm"
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="request" typ="ubit (info, address, prefix)" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="accept-prefix-without-address" typ="bool">即使未提供地址也接受前缀（仅当同时请求了地址和前缀时适用）</ArgTableRow>

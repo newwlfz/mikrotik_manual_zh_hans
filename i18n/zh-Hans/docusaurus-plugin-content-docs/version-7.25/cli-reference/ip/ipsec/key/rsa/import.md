@@ -15,7 +15,7 @@ translation_source: "llm"
 
 从文件导入密钥。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="file-name" typ="file">导入密钥所用的文件名称。</ArgTableRow>
 <ArgTableRow arg="name" typ="string">为导入的密钥指定的名称。</ArgTableRow>
 <ArgTableRow arg="passphrase" typ="string">密钥文件的密码短语。</ArgTableRow>

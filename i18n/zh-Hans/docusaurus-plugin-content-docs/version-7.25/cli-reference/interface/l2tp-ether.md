@@ -15,14 +15,14 @@ translation_source: "llm"
 
 第 2 层隧道协议版本 3（L2TPv3）
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">接口是否为动态创建。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 <ArgTableRow arg="u" typ="unmanaged">接口是否为非受管接口。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num"></ArgTableRow>
 <ArgTableRow arg="connect-to" typ="address (flags=D46v)">远程服务器地址。传入连接时设置为 0.0.0.0。</ArgTableRow>
@@ -47,6 +47,6 @@ translation_source: "llm"
 <ArgTableRow arg="unmanaged-mode" typ="bool">启用或禁用非托管（静态）隧道模式。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num">隧道的实际最大传输单元。</ArgTableRow>
 </ArgTable>

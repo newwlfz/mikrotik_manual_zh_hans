@@ -15,7 +15,7 @@ translation_source: "llm"
 
 代理写入其缓存的对象计数器。有关缓存的概述，请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="successes" typ="num">缓存中存储的对象。</ArgTableRow>
 <ArgTableRow arg="denied" typ="num">由于匹配到 `action=deny` 的 [`/ip/proxy/cache`](./cache.md) 规则，响应未被存储。</ArgTableRow>
 <ArgTableRow arg="too-large" typ="num"></ArgTableRow>

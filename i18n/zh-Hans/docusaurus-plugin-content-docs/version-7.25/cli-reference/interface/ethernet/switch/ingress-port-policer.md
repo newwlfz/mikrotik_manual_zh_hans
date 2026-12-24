@@ -19,7 +19,7 @@ translation_source: "tm"
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="port" typ="enum" mandatory="1">入口端口 policer 条目所用的物理端口或 trunk。</ArgTableRow>
 <ArgTableRow arg="rate" typ="num" mandatory="1">最大数据速率限制。</ArgTableRow>
 <ArgTableRow arg="burst" typ="num">突发允许时可传输的最大数据速率。</ArgTableRow>

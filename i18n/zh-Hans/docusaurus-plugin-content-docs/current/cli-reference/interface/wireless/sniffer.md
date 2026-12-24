@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **软件包：** wireless-rep
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="multiple-channels" typ="bool">是嗅探多个信道还是单个信道。**No** 表示所有信道设置均取自 **/interface/wireless**。**Yes** 表示所有信道设置均取自 **/interface/wireless** 下的 **scan-list**。默认值：`no`。</ArgTableRow>
 <ArgTableRow arg="channel-time" typ="time">每个信道的嗅探时长。仅在 **multiple-channels=yes** 时使用。默认值：`200ms`。</ArgTableRow>
 <ArgTableRow arg="only-headers" typ="bool">如果设置为 yes，则嗅探器仅捕获存储在帧头中的信息。默认值：`no`。</ArgTableRow>

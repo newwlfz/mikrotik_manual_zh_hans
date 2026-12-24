@@ -20,7 +20,7 @@ translation_source: "llm"
 <ArgTableRow arg="I" typ="inactive"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="switch" typ="enum">安装该 meter 的控制器名称。</ArgTableRow>
 <ArgTableRow arg="id" typ="num">meter 的标识符。</ArgTableRow>
 <ArgTableRow arg="band-count" typ="num">该 meter 中 meter band 的数量。</ArgTableRow>

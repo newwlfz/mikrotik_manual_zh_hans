@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** 命令
 在后台启动流量生成器。所有参数都会覆盖 stream 和 packet template 中配置的值（与 quick command 中相同）。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="test-id" typ="num">测试会话 ID（参见 traffic-generator 的通用菜单）。</ArgTableRow>
 <ArgTableRow arg="measure-out-of-order" typ="bool">本次测试是否对接收到的乱序数据包进行测量和报告。</ArgTableRow>
 <ArgTableRow arg="cpu-core" typ="multi { array-id, array-id, cpu-core: range [0 .. 255]

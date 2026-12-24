@@ -12,14 +12,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 决定保留哪些日志消息以及将消息发送至何处的规则。每条规则按主题选择消息，并可选择性地按正则表达式选择，然后将消息传递给 [`/system/logging/action`](./logging/action.md) 中的一个动作。默认规则将 `info`、`error` 和 `warning` 消息传递给 `memory` 动作，将 `critical` 消息传递给 `echo`；其他消息，例如 `debug`，只有在规则要求时才会被记录。详情请参阅 [Log](/docs/cli-reference/system/docs/diagnostics-monitoring-and-troubleshooting/log)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该规则已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">该规则无效。</ArgTableRow>
 <ArgTableRow arg="*" typ="default">四条默认规则之一：`info`、`error` 和 `warning` 输出到 `memory`，`critical` 输出到 `echo`。</ArgTableRow>
 <ArgTableRow arg="Y" typ="managed"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="topics" typ="multi { array-id, array-id, topic: super { !
 , topic: enum
  }

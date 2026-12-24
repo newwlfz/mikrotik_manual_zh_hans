@@ -17,7 +17,7 @@ translation_source: "tm"
 
 CRS1xx 和 2xx 系列交换机的全局参数。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">交换机的名称。</ArgTableRow>
 <ArgTableRow arg="bridge-type" typ="enum (customer-vid-used-as-lookup-vid | service-vid-used-as-lookup-vid) { customer-vid-used-as-lookup-vid:0, service-vid-used-as-lookup-vid:1 }">定义将哪个 VLAN 标签用作 Lookup-VID。Lookup-VID 是所有基于 VLAN 的查找所使用的 VLAN 键。</ArgTableRow>
 <ArgTableRow arg="drop-if-no-vlan-assignment-on-ports" typ="multi { array-id }">如果未应用基于 MAC 或基于协议的 VLAN 分配，也未应用 Ingress VLAN Translation，则这些端口会丢弃帧。</ArgTableRow>
@@ -104,7 +104,7 @@ IPv4 组播桥接的查找模式。
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="mirror-source" typ="iface_enum { none:0 }" syscap="switch-mirror1">选择单个镜像源端口。入口和出口流量将发送到 `mirror-target` 端口。注意，`mirror-target` 端口必须属于同一交换机。</ArgTableRow>
 <ArgTableRow arg="mirror-target" typ="iface_enum { none:0, cpu:0xffffffff }" syscap="switch-mirror-prestera">选择单个镜像目标端口。来自 [`mirror-egress`](/docs/cli-reference/interface/ethernet/port/port#mirror-egress)、[`mirror-ingress`](/docs/cli-reference/interface/ethernet/port/port#mirror-ingress) 和 [`mirror`](/docs/cli-reference/interface/ethernet/switch/rule#mirror) 的镜像数据包将发送到所选端口。</ArgTableRow>

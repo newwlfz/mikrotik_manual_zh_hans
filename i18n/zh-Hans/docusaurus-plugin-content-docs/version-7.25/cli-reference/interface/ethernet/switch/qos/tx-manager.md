@@ -27,7 +27,7 @@ Tx Manager 控制发送时的数据包入队以及数据包的发送顺序。不
 <ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">Tx Manager 名称。</ArgTableRow>
 <ArgTableRow arg="queue-buffers" typ="alt { queue-buffers-pct: num [ .. 100]
 , queue-buffers-byte: num [1536 .. 67108864]

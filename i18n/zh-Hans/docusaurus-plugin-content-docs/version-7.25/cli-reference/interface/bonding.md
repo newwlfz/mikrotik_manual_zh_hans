@@ -20,7 +20,7 @@ translation_source: "tm"
 <ArgTableRow arg="R" typ="running">running.</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">bonding 接口的名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">最大传输单元，单位为字节。必须小于或等于 bonding 从接口的最小 L2MTU 值。</ArgTableRow>
 <ArgTableRow arg="forced-mac-address" typ="macAddr">默认情况下，bonding 接口将使用第一个选定从接口的 MAC 地址。此属性允许为 bond 接口配置静态 MAC 地址（全零、广播或组播地址不适用）。RouterOS 会自动更改从接口的 MAC 地址，并将在 [`/interface/ethernet`](/docs/cli-reference/interface/ethernet) 配置导出中可见</ArgTableRow>
@@ -76,6 +76,6 @@ translation_source: "tm"
 <ArgTableRow arg="lacp-system-priority" typ="num">指定用于 LACP 协商的 LACP system priority。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="mac-address" typ="macAddr">bonding 接口的 MAC 地址。</ArgTableRow>
 </ArgTable>

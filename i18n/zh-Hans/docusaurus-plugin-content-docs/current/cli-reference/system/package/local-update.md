@@ -12,11 +12,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 除了直接连接 MikroTik 服务器，还可以将软件包文件上传到本地的一台 RouterOS 设备，并将其用作本地软件包服务器。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="download" typ="bool">是否从本地软件包服务器下载可用的软件包。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="source" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
  }">本地软件包服务器的 IP 地址。</ArgTableRow>

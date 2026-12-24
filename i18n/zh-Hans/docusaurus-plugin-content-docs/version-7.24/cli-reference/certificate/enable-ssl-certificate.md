@@ -13,7 +13,7 @@ translation_source: "llm"
 ## certificate/enable-ssl-certificate 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="dns-name" typ="string">SSL 证书的域名</ArgTableRow>
 <ArgTableRow arg="directory-url" typ="string">ACME 目录 URL</ArgTableRow>
 <ArgTableRow arg="eab-hmac-key" typ="string">经 base64url 编码的 EAB hmac 密钥</ArgTableRow>

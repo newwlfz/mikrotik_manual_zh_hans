@@ -22,7 +22,7 @@ translation_source: "llm"
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ip-range" typ="ipRange" mandatory="1">允许发送此规则功能码的 IP 地址或网络。</ArgTableRow>
 <ArgTableRow arg="allowed-function-codes" typ="multi { array-id, value: num
  }" mandatory="1">`ip-range` 中的地址可以发送的功能码。</ArgTableRow>

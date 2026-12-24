@@ -14,7 +14,7 @@ translation_source: "llm"
 **条件：** !i386
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">启用或禁用该按钮。</ArgTableRow>
 <ArgTableRow arg="hold-time" typ="composite { min: time [0 .. 60]
 , max: time [0 .. 60]

@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 用于所选设备的 WiFi 日志监控。按 `c` 切换到客户端视图，按 `l` 返回日志条目。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="labels" typ="object" unset="1">使用标签选择要监控的设备。支持使用 + 和 - 符号分别作为 AND 和 AND NOT 运算符；如果未提供符号，则使用 OR 运算符。</ArgTableRow>
 <ArgTableRow arg="address" typ="macAddr" unset="1">按客户端 MAC 地址筛选。</ArgTableRow>
 <ArgTableRow arg="bssid" typ="macAddr" unset="1">按 BSSID 筛选。</ArgTableRow>

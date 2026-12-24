@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 显示单个条目的请求计数器。完整指南请参阅 [RADIUS](../../authentication-authorization-accounting.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="pending" typ="num">等待应答的请求。</ArgTableRow>
 <ArgTableRow arg="requests" typ="num">发送到服务器的请求，不包括重发的请求。</ArgTableRow>
 <ArgTableRow arg="accepts" typ="num">收到的 Access-Accept 应答。</ArgTableRow>

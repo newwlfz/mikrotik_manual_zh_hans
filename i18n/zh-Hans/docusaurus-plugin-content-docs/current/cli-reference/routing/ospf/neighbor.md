@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 当前活动的 OSPF 邻居列表。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="V" typ="virtual">邻居通过虚链路到达。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">该邻居所属的 OSPF 实例。</ArgTableRow>
 <ArgTableRow arg="area" typ="enum">该邻居所属的 OSPF 区域。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum">发现该邻居的接口名称。</ArgTableRow>

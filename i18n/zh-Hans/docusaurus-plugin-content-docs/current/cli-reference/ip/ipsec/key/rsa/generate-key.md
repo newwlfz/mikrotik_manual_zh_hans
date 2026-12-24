@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 生成私钥。需要两个参数：新生成密钥的名称和密钥大小 1024、2048 和 4096。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">生成的密钥的名称。</ArgTableRow>
 <ArgTableRow arg="key-size" typ="alt { key-size: enum (2048 | 4096 | 8192) { 2048:2048, 4096:4096, 8192:8192 }
  }">RSA 密钥大小，单位为位。</ArgTableRow>

@@ -12,12 +12,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 用于存储或发送 [`/system/logging`](../logging.md) 中规则所选消息的动作。默认动作为 `memory`（`/log` 显示的缓冲区）、`disk`（名为 `log` 的文件）、`echo`（已打开的终端会话）和 `remote`（syslog 服务器，未设置地址）。每个 memory 动作都有各自的缓冲区，[`clear`](./action/clear.md) 可清空该缓冲区。详情请参阅 [日志](/docs/cli-reference/system/logging/docs/diagnostics-monitoring-and-troubleshooting/log)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">默认操作之一：`memory`、`disk`、`echo` 和 `remote`。</ArgTableRow>
 <ArgTableRow arg="Y" typ="managed"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">操作名称，仅限字母和数字。规则通过该名称引用操作；对于 `target=memory`，它也是 [`/log`](/docs/cli-reference/system/logging/docs/cli-reference/log) 的 `buffer` 字段中显示的缓冲区名称。</ArgTableRow>
 <ArgTableRow arg="target" typ="enum (memory | disk | echo | remote | email | script | cmr) { memory:0, disk:1, echo:2, remote:3, email:4, script:5, cmr:6 }" mandatory="1">
 消息的去向：

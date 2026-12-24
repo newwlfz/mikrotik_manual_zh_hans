@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/snmp/community` 菜单用于定义 SNMP 团体（community）：每个团体可读写哪些内容、允许来自哪些地址，以及处于哪个安全级别。团体名称在 SNMPv1 和 v2c 中用作密码，在 SNMPv3 中用作安全名称。与任何团体都不匹配的请求（名称错误或源地址错误）不会收到任何应答。代理设置请参阅 [`/snmp`](/docs/cli-reference/snmp/docs/cli-reference/snmp) 参考文档，示例请参阅 [SNMP 指南](../../diagnostics-monitoring-and-troubleshooting.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">默认团体。路由器创建时会带有一个团体 `public`，允许从任意地址进行读取访问，直到更改或删除该团体。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">禁用的团体。禁用的团体不响应请求；新建团体默认启用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">团体的名称。对于 SNMPv1 和 v2c，它随每个数据包以明文传输，并充当密码；对于 SNMPv3，它是安全名称。默认值：`public`。</ArgTableRow>
 <ArgTableRow arg="addresses" typ="object { address: alt { ipv6: ip6Prefix
 , ip: ipPrefix

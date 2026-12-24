@@ -18,7 +18,7 @@ translation_source: "tm"
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">ACL 中使用的 Policer 名称。</ArgTableRow>
 <ArgTableRow arg="yellow-rate" typ="num" mandatory="1">黄色丢弃优先级数据包的最大数据速率限制。</ArgTableRow>
 <ArgTableRow arg="yellow-burst" typ="num">黄色丢弃优先级数据包在允许突发时可传输的最大数据速率。</ArgTableRow>

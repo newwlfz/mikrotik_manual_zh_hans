@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 该菜单列出 IP 地址池中所有已使用的 IP 地址。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="pool" typ="enum">IP 池的名称。</ArgTableRow>
 <ArgTableRow arg="address" typ="ipAddr">从该池中分配给客户端的 IP 地址。</ArgTableRow>
 <ArgTableRow arg="owner" typ="string">获取此 IP 地址的服务名称。</ArgTableRow>

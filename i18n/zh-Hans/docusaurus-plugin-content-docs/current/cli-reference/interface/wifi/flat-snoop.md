@@ -19,7 +19,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="B" typ="multicast-address"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="filter-type" typ="ubit (frequency, bsss, stas)" unset="1">
 指定命令显示哪些列表。不指定时，显示全部列表。
 - `bsss` - 活动的 AP 及其参数。

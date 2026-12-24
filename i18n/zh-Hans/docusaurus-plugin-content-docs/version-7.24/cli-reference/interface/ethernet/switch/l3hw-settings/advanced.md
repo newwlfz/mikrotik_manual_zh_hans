@@ -14,7 +14,7 @@ translation_source: "llm"
 **系统能力：** rbswitch 和 crs_prestera
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="route-queue-limit-high" typ="num" syscap="!prestera-cpss">如果队列中的路由数量超过此值，则禁用索引</ArgTableRow>
 <ArgTableRow arg="route-queue-limit-low" typ="num" syscap="!prestera-cpss">如果队列中的路由数量降至该值，则重新启用索引</ArgTableRow>
 <ArgTableRow arg="shwp-reset-counter" typ="num">在路由表发生此数量的更改后，重置 Shortest HW Prefix 并尝试进行全路由表卸载</ArgTableRow>

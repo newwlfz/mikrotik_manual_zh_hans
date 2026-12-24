@@ -16,13 +16,13 @@ translation_source: "llm"
 
 以太网接口：链路模式、流量控制、SFP 设置、PoE 输出、ARP 和 Loop Protect。指南：[以太网](./ethernet.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">接口已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">该接口正在运行。部分接口没有运行检查，始终报告为正在运行。</ArgTableRow>
 <ArgTableRow arg="S" typ="slave">该接口是另一个接口的从属接口，例如 [bridge](../../bridging-and-switching.md) 或 [bonding](./bonding.md) 接口的端口。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口的名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">三层最大传输单元。高于 `l2mtu` 的取值会被降低为 `l2mtu`，因此请先提高 `l2mtu`。默认值：`1500`。</ArgTableRow>
 <ArgTableRow arg="l2mtu" typ="num">L2 最大传输单元：不含 MAC 帧头的最大帧，上限为 `/interface` 中的 `max-l2mtu`。更改该值可能会使设备的所有接口重新加载（链路断开并重新连接），详情请参阅 [RouterOS 中的 MTU](../../hardware/mtu-in-routeros.md)。</ArgTableRow>
@@ -111,7 +111,7 @@ translation_source: "llm"
 <ArgTableRow arg="loop-protect-disable-time" typ="time">检测到环路时接口被禁用的时长。`0` 表示永久禁用接口。默认：`5m`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="default-name" typ="string">接口的厂商设置名称。</ArgTableRow>
 <ArgTableRow arg="switch" typ="enum" syscap="switch">接口所属的交换机芯片，例如 `switch1`。</ArgTableRow>
 <ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">

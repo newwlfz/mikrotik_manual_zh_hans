@@ -18,7 +18,7 @@ translation_source: "llm"
 
 Wiliot 网关的令牌刷新与 MQTT 日志限制。请参阅 [Wiliot](../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="token-refresh-handicap" typ="num">刷新令牌的限制</ArgTableRow>
 <ArgTableRow arg="pckt-limit" typ="num">mqtt 日志数据包限制</ArgTableRow>
 </ArgTable>

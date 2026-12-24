@@ -12,11 +12,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 决定代理将哪些响应存储在缓存中的规则。代理从上到下依次检查规则，第一条匹配的规则起决定作用。若请求未匹配任何规则且响应可缓存，则将其缓存。匹配器的工作方式与 [`/ip/proxy/access`](./access.md) 相同。在匹配器值前加上 `!` 前缀以取反，例如 `src-address=!192.168.88.0/24`。有关缓存的概述，请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled。该规则不被使用。新建规则默认启用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="src-address" typ="super { !
 , range: alt { ip4: ipRange
 , ip6: ip6Prefix
@@ -59,6 +59,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="hits" typ="num">该规则匹配的请求数。可使用 [`reset-counters`](./cache/reset-counters.md) 或 [`reset-counters-all`](./cache/reset-counters-all.md) 重置该计数。</ArgTableRow>
 </ArgTable>

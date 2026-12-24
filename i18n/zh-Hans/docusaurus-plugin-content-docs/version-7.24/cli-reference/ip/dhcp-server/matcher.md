@@ -17,7 +17,7 @@ translation_source: "llm"
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="server" typ="enum (all)" mandatory="1">全局服务器或单个服务器</ArgTableRow>
 <ArgTableRow arg="address-pool" typ="enum (static-only)">此条目使用的地址池</ArgTableRow>

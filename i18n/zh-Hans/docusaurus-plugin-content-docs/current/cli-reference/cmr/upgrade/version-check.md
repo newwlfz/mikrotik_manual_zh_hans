@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 列出升级规则中配置的每个升级通道可用的最新版本。未使用任何规则的通道不会被检查。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="channel" typ="alt">已检查通道。</ArgTableRow>
 <ArgTableRow arg="version" typ="string">可用版本。</ArgTableRow>
 </ArgTable>

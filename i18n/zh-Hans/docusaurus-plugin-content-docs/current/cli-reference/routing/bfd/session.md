@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 由 BGP（`use-bfd`）、OSPF（`use-bfd`）、RIP（`use-bfd`）和静态路由（`check-gateway=bfd`）启动的 BFD 会话。每个用户都运行自己的会话，即使面向同一邻居也是如此。该列表为只读。请参阅 [BFD](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="U" typ="up">会话已建立。</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">`/routing/bfd/configuration` 不允许该会话。注释说明了原因：`BFD forbidden for interface`（单跳）或 `BFD forbidden for destination address`（多跳）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="multihop" typ="bool">多跳会话为 `yes`（UDP 端口 4784），单跳会话为 `no`（UDP 端口 3784）。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum">会话的 VRF。</ArgTableRow>
 <ArgTableRow arg="remote-address" typ="address (flags=46i)">邻居的地址，单跳会话需指定接口（`10.0.12.2%ether2`）。</ArgTableRow>

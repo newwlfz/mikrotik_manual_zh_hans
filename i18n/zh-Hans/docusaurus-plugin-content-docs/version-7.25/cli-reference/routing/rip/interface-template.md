@@ -17,7 +17,7 @@ translation_source: "llm"
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="interfaces" typ="object { interface: iface_enum
  }" unset="1"></ArgTableRow>

@@ -18,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="drop-precedence" typ="enum (green | yellow | red | drop)">DSCP to QoS mapping 条目的 Drop precedence 新值。</ArgTableRow>
 <ArgTableRow arg="dei" typ="num">DSCP to QoS mapping 条目的 DEI 新值。</ArgTableRow>
 <ArgTableRow arg="pcp" typ="num">DSCP to QoS mapping 条目的 PCP 新值。</ArgTableRow>

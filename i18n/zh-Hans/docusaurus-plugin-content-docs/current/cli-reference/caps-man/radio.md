@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 已连接 CAP 的射频。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="L" typ="local">该射频是否为 CAPsMAN 路由器的本地射频。</ArgTableRow>
 <ArgTableRow arg="P" typ="provisioned">该射频是否已配置。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="radio-mac" typ="macAddr">射频的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="remote-cap-name" typ="string">该射频所属 CAP 的标识符。</ArgTableRow>
 <ArgTableRow arg="remote-cap-identity" typ="string">radio 的 CAP 身份标识。</ArgTableRow>

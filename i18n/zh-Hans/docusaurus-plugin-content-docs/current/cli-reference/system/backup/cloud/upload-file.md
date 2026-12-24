@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 将 AES 加密备份上传到云服务器中此设备的槽位。当该槽位已被占用时，上传失败并返回 `Server error: All slots used. Delete file to free up space.`，除非 `replace` 指定了已存储的备份。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="action" typ="enum (upload | create-and-upload)">
 - `create-and-upload` - 创建当前配置的备份，使用 `password` 加密并上传。
 - `upload` - 上传 `src-file` 中指定的备份文件。
@@ -24,6 +24,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="password" typ="string">使用 `action=create-and-upload` 加密备份的密码。该操作必需；恢复备份时需要该密码。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">命令的进度：运行期间显示 `working...`，完成时显示 `finished`，或显示错误消息，例如来自云服务器的错误消息。</ArgTableRow>
 </ArgTable>

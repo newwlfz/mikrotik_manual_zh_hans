@@ -18,12 +18,12 @@ translation_source: "llm"
 
 解码以十六进制格式给出的一个广播载荷并输出其内容。支持解码 MikroTik、iBeacon、Eddystone-UID 和 Eddystone-TLM 载荷。其他数据会被拒绝，并返回 `No viable ad structure in raw data`。仅输出已解码载荷类型的值。请参阅 [Bluetooth](../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="data" typ="string">十六进制格式的广播数据，如广播报告的 `data` 属性或外围设备的 `last-data` 中所示。必填。</ArgTableRow>
 <ArgTableRow arg="key" typ="string">标签的加密密钥，32 个十六进制字符，用于解密加密的 MikroTik 载荷。没有密钥时，加密载荷会显示为 `encrypted: yes`，且各值均为零。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (unknown | mikrotik | ibeacon | eddystone-uid | eddystone-url | eddystone-tlm | eddystone-eid) { unknown:0, mikrotik:1, ibeacon:2, eddystone-uid:3, eddystone-url:4, eddystone-tlm:5, eddystone-eid:6 }">已解码的载荷类型：`mikrotik`、`ibeacon`、`eddystone-uid`、`eddystone-url`、`eddystone-tlm` 或 `eddystone-eid`。</ArgTableRow>
 <ArgTableRow arg="version" typ="num">MikroTik 或 Eddystone-TLM 载荷的版本。</ArgTableRow>
 <ArgTableRow arg="encrypted" typ="bool">MikroTik 载荷是否加密。</ArgTableRow>

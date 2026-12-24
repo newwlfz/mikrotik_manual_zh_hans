@@ -19,7 +19,7 @@ static-rp 菜单用于手动定义组播组到 RP 的映射关系。该机制不
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum" mandatory="1">该静态 RP 所属的 PIM 实例名称。</ArgTableRow>
 <ArgTableRow arg="group" typ="address (flags=46/)">属于特定 RP 的组播组。未设置时，RP 为所有组播组提供服务。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46)">静态 RP 的 IP 地址。</ArgTableRow>

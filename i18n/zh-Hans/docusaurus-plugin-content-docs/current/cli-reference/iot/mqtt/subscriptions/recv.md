@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 订阅上收到的消息。该列表保留最近约 1024 条消息：新消息会将最旧的消息挤出。即使消息的 `on-message` 脚本未启动，该消息也会被添加。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="broker" typ="enum ()">消息来自的 Broker。</ArgTableRow>
 <ArgTableRow arg="topic" typ="string">消息发布到的主题。</ArgTableRow>
 <ArgTableRow arg="data" typ="string">消息。</ArgTableRow>

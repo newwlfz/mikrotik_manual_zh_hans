@@ -15,11 +15,11 @@ translation_source: "llm"
 
 路由器可从缓存中返回的应答：上游应答和静态条目。完整列表，包括为静态条目生成的 PTR 记录，请参阅 [`all`](./cache/all.md)。概述请参阅 [DNS](../../../network-management/dns.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="S" typ="static">该记录来自 [`/ip/dns/static`](./static.md) 中的静态条目。静态记录在此处显示的 TTL 为 0s。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (A | NS | CNAME | MX | TXT | AAAA | SRV) { A:1, NS:2, CNAME:5, MX:15, TXT:16, AAAA:28, SRV:33 }">记录类型。</ArgTableRow>
 <ArgTableRow arg="data" typ="alt { address: ipAddr
 , name: string

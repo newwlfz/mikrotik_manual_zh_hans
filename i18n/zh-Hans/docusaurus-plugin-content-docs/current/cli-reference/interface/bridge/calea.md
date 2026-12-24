@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 网桥 CALEA 规则会嗅探与规则匹配的网桥流量，并将其发送到捕获目标。匹配条件与[网桥过滤器](./filter.md)菜单中的相同。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="all" typ="switch">显示所有规则条目。</ArgTableRow>
 <ArgTableRow arg="static" typ="switch">仅显示静态配置的规则。</ArgTableRow>
 <ArgTableRow arg="dynamic" typ="switch">仅显示动态创建的规则。</ArgTableRow>

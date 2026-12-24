@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## ip/neighbor/discovery-settings
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="discover-interface-list" typ="super { !
 , discover-interface-list: enum
  }">发现协议将在其成员上运行的接口列表。默认：static。</ArgTableRow>

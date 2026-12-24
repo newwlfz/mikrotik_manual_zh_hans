@@ -14,13 +14,13 @@ translation_source: "tm"
 **软件包：** rose-storage
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">同步条目已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">该条目无效，例如它引用了不存在或不可用的路径。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">该条目会自动创建。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="remote-address" typ="multi { array-id, address: string
  }" mandatory="1">要与之同步的远程 RouterOS 设备的 IP 地址。远程设备必须启用 rsync 守护进程（[`rsync-daemon`](/docs/cli-reference/file/rsync-daemon)）。</ArgTableRow>
 <ArgTableRow arg="mode" typ="enum (upload | download)" mandatory="1">
@@ -34,6 +34,6 @@ translation_source: "tm"
 <ArgTableRow arg="password" typ="string">远程设备上用户的密码。设置后，传输将通过自动创建的 IPsec 进行。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">同步的状态，例如 `in sync`、`making control connection to <ip>` 或 `initializing transfer`。</ArgTableRow>
 </ArgTable>

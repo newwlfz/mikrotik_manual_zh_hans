@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 Back To Home（远程回家） 用户。每个用户都是 `back-to-home-vpn` 接口的 WireGuard 客户端，拥有各自独立的密钥和地址，路由器会为其添加一个动态 peer。Back To Home 应用会为其建立的每个隧道创建一个用户：`name` 是手机的型号标识符，例如 `iPhone18,1`，comment 是应用中显示的隧道名称。多个用户可以同名。[`show-client-config`](./back-to-home-user/show-client-config.md) 会输出用户的客户端配置。仅在 Back To Home 运行时（`vpn-status: running`）才能添加用户；否则，`add` 将失败并显示 `back-to-home vpn not enabled`。在 [`/ip/cloud`](/docs/cli-reference/ip/cloud/docs/cli-reference/ip/cloud) 中撤销 Back To Home（`back-to-home-vpn=revoked-and-disabled`）将删除所有用户。概览请参阅 [Back To Home](../../../network-management/cloud/back-to-home.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该用户已禁用。</ArgTableRow>
 <ArgTableRow arg="A" typ="active">该用户处于活动状态。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">用户名。名称不必唯一；Back To Home 应用使用手机的型号标识符。客户端配置在 `# Name` 注释行中携带用户的备注，如果没有备注则携带名称，Back To Home 应用将该行用作隧道名称。</ArgTableRow>
 <ArgTableRow arg="expires" typ="alt { expires: enum (never) { never:0xFFFFFFFF }
 , interval: time
@@ -39,7 +39,7 @@ Back To Home（远程回家） 用户。每个用户都是 `back-to-home-vpn` �
 <ArgTableRow arg="file-access-path" typ="string">用户可通过 `file-access` 访问的目录，与 `/file/print` 显示的一致。当 `file-access` 不为 `disabled` 时必填；否则添加用户会失败并提示 `invalid files path`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="client-address" typ="multi { address: address (flags=46/)
  }">用户在隧道中的 IPv4 和 IPv6 地址，分别为 192.168.216.0/24 和 fc00:0:0:216::/64 中下一个可用地址。这些地址由路由器分配，无法设置。</ArgTableRow>
 <ArgTableRow arg="file-access-token" typ="string">Router 为用户文件访问生成的令牌。当 `file-access` 不为 `disabled` 时，客户端配置会在 `# FilesToken` 行中包含该令牌。</ArgTableRow>

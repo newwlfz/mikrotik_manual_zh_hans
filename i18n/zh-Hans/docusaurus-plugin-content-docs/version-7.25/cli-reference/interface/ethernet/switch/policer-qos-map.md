@@ -18,7 +18,7 @@ translation_source: "llm"
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="dscp-for-yellow" typ="num">用于黄色数据包的 Policer DSCP 重映射值。</ArgTableRow>
 <ArgTableRow arg="pcp-for-yellow" typ="num">用于黄色数据包的 Policer PCP 重映射值。</ArgTableRow>
 <ArgTableRow arg="dei-for-yellow" typ="num">用于黄色数据包的 Policer DEI 重映射值。</ArgTableRow>

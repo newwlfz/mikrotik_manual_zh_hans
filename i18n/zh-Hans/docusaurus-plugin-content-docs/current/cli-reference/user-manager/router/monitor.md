@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 路由器的请求计数器。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="broken-requests" typ="num">无法读取的请求。</ArgTableRow>
 <ArgTableRow arg="unknown-requests" typ="num">未知类型的请求。</ArgTableRow>
 <ArgTableRow arg="access-requests" typ="num">收到的 Access-Request 消息。</ArgTableRow>

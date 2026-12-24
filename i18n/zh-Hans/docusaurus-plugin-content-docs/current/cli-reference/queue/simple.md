@@ -12,13 +12,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 简单队列：对目标地址、网络或接口的上传和下载进行速率限制。请参阅[简单队列](../../firewall-and-quality-of-service/queues/simple-queue.md)指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">队列已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">队列未在使用中，例如超出其 `time` 范围或队列类型不存在时。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">该队列由其他 RouterOS 服务创建，而非用户创建。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">队列名称。</ArgTableRow>
 <ArgTableRow arg="target" typ="object { target: alt { target-interface: iface_enum
 , target-address: alt { ip-address: ipPrefix
@@ -72,7 +72,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }">队列处于活动状态的时间范围和星期。在该时间之外，队列带有 `I` 标志且不限制任何流量。默认：未设置，始终活动。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="bytes" typ="composite { upload: num
 , download: num
  }">通过队列的字节数。</ArgTableRow>

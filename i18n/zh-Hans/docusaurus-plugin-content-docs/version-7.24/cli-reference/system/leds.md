@@ -18,7 +18,7 @@ translation_source: "llm"
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (interface-status | interface-receive | interface-transmit | interface-activity | wireless-signal-strength | wireless-status | modem-signal | modem-technology | flash-access | interface-speed | interface-speed-1G | interface-speed-25G | interface-speed-2.5G | interface-speed-100G | poe-out | ap-cap | on | off | fan-fault | poe-fault | gps-valid | align-left | align-right | align-up | align-down)" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="leds" typ="object { led: enum
  }" mandatory="1"></ArgTableRow>

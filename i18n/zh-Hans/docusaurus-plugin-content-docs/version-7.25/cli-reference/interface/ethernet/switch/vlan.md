@@ -20,7 +20,7 @@ translation_source: "tm"
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="vlan-id" typ="num" mandatory="1">VLAN 成员条目的 VLAN ID。</ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id }" mandatory="1">VLAN 的成员端口。</ArgTableRow>
 <ArgTableRow arg="svl" typ="bool">
@@ -43,7 +43,7 @@ translation_source: "tm"
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="switch" typ="enum" mandatory="1">相应 VLAN 条目所属的交换机名称。</ArgTableRow>
 <ArgTableRow arg="vlan-id" typ="num" mandatory="1">VLAN 成员条目的 VLAN ID。</ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id, port: enum

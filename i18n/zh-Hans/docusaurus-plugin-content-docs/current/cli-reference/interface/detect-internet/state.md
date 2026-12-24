@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 Detect Internet 监视的每个接口的只读状态（[`/interface/detect-internet`](/docs/cli-reference/interface/detect-internet/docs/cli-reference/interface/detect-internet) 中 `detect-interface-list` 的接口）。详情请参阅 [Detect Internet](../../../diagnostics-monitoring-and-troubleshooting.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="iface_enum">被监视的接口。</ArgTableRow>
 <ArgTableRow arg="state" typ="enum (no-link | unknown | lan | wan | internet | slave) { no-link:0, unknown:1, lan:2, wan:3, internet:4, slave:5 }">
 接口状态：

@@ -12,14 +12,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** 命令
 返回控制台所使用的命令树、内置帮助、Tab 补全候选和语法高亮数据。脚本和工具可用它来发现菜单、命令、参数和值类型，或在运行前检查命令行。有关请求详情和示例，请参阅 [Console 检查](../../developer-guides/scripting/console-inspect.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="request" typ="ubit (self, child, completion, highlight, syntax)">要执行的请求。用逗号组合多个值，例如 `child,completion`。每个返回的行都有一个 `type` 字段，指明产生该行的请求。</ArgTableRow>
 <ArgTableRow arg="path" typ="multi { name: string
  }">菜单或命令路径以逗号分隔的名称列表表示，例如 `ip,address,add`。根菜单省略该项。不要使用斜杠或前导斜杠。</ArgTableRow>
 <ArgTableRow arg="input" typ="string">要分析的命令行，用于 `completion`、`highlight` 和 `syntax` 请求。使用绝对路径（例如 `/ip/address/print`），或相对于 `path` 的路径。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (self | child | completion | highlight | syntax)">产生该行的请求：`self`、`child`、`completion`、`highlight`、`syntax` 或 `error`。</ArgTableRow>
 <ArgTableRow arg="name" typ="string">菜单、命令或参数的名称。对 `self` 和 `child` 行返回。</ArgTableRow>
 <ArgTableRow arg="node-type" typ="enum (path | dir | cmd | arg)">节点类型：`path` 表示顶级菜单路径，`dir` 表示菜单目录，`cmd` 表示命令，`arg` 表示参数。</ArgTableRow>

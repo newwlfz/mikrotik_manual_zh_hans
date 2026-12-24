@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 当前已登录的管理会话。所有属性均为只读。使用 `/user/active/remove` 终止会话。完整指南请参阅 [用户](../../authentication-authorization-accounting.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="R" typ="radius">用户通过 RADIUS 认证（参见 [`/user/aaa`](./aaa.md)）。</ArgTableRow>
 <ArgTableRow arg="M" typ="by-romon">会话是通过 RoMON 建立的；`by-romon` 字段保存 RoMON 代理的 MAC 地址。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="when" typ="date">会话登录的日期和时间。</ArgTableRow>
 <ArgTableRow arg="name" typ="string">已登录用户的名称，来自 [`/user`](/docs/cli-reference/user/docs/cli-reference/user)。</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { ip: ipAddr

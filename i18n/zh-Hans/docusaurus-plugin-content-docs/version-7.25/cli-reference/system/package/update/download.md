@@ -14,6 +14,6 @@ translation_source: "llm"
 
 下载最新可用的 RouterOS 软件包而不进行安装。需要手动重启以应用更新。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ignore-missing" typ="bool" unset="1">仅下载 RouterOS 主软件包，忽略缺失或未上传的软件包。</ArgTableRow>
 </ArgTable>

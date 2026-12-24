@@ -17,7 +17,7 @@ translation_source: "llm"
 
 Wiliot 网关的常规设置和状态。在禁用 Wiliot 时更改设置。请参阅 [Wiliot](./wiliot.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="spoof-gps" typ="bool">是否将 `lat` 和 `long` 中的坐标发送到服务器。默认：否。</ArgTableRow>
 <ArgTableRow arg="lat" typ="num">当 `spoof-gps=yes` 时发送到服务器的 GPS 纬度。</ArgTableRow>
 <ArgTableRow arg="long" typ="num">当 `spoof-gps=yes` 时发送到服务器的 GPS 经度。</ArgTableRow>
@@ -32,7 +32,7 @@ Wiliot 网关的常规设置和状态。在禁用 Wiliot 时更改设置。请�
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">网关状态：Wiliot 禁用时为 `inactive`，设备已获授权并连接到 MQTT 服务器时为 `active`。</ArgTableRow>
 <ArgTableRow arg="gateway-id" typ="string">在 Wiliot 门户上注册网关时要输入的标识符。</ArgTableRow>
 <ArgTableRow arg="type" typ="string">设备上报的网关类型，例如 `mikrotik-knot`。</ArgTableRow>

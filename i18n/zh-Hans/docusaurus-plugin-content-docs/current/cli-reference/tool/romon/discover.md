@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="A" typ="active">active</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="macAddr">发现的 RoMON ID（MAC 地址）</ArgTableRow>
 <ArgTableRow arg="cost" typ="num">到该路由器的 RoMON 路径累计开销（通过 `/tool/romon/port` 配置的端口开销之和）</ArgTableRow>
 <ArgTableRow arg="hops" typ="num">本路由器与发现的路由器之间的 RoMON 跳数</ArgTableRow>

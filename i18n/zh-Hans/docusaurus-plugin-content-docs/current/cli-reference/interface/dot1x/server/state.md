@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 每个 Dot1X 服务器端口的状态。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum">Port.</ArgTableRow>
 <ArgTableRow arg="status" typ="string">
 - `authorized` - 端口放行流量。

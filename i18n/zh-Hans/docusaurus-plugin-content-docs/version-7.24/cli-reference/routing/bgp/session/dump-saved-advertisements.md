@@ -16,6 +16,6 @@ translation_source: "llm"
 
  将指定 BGP 会话中已保存的通告转储到 \*.pcap 文件。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="save-to" typ="string">用于存储 PCAP 数据的文件名。</ArgTableRow>
 </ArgTable>

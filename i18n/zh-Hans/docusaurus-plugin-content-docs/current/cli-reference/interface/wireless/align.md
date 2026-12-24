@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **软件包：** wireless-rep
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="frame-size" typ="num">监视器所用帧的大小。默认：`300`。</ArgTableRow>
 <ArgTableRow arg="active-mode" typ="bool">如果处于活动模式，将发送用于对齐的帧。默认：`yes`。</ArgTableRow>
 <ArgTableRow arg="receive-all" typ="bool">如果设置为“yes”，监视器将查找所有可用设备。默认：`no`。</ArgTableRow>

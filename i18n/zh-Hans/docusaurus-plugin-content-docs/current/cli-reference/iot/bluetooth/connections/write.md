@@ -18,7 +18,7 @@ translation_source: "llm"
 
 写入已连接设备的特征值。参见 [Bluetooth](../../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="uuid" typ="enum ()">要写入的特征的 UUID，如 [`characteristics`](./characteristics.md) 中所列。</ArgTableRow>
 <ArgTableRow arg="data-hex" typ="string"></ArgTableRow>
 <ArgTableRow arg="data-str" typ="string"></ArgTableRow>

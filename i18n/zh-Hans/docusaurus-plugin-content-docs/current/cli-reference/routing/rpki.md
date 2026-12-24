@@ -12,11 +12,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 RTR 连接到 RPKI 验证器。每个条目对应 RPKI 组中的一个验证器。路由过滤器通过 `rpki-verify` 和 `rpki-aspa-verify` 对照组检查路由。该组每次使用一个条目。请参阅 [RPKI](./rpki.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用。当正在使用的条目被禁用时，该组会连接到下一个条目。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="group" typ="enum">该验证器所属的 RPKI 组名称。路由过滤器和 `rpki-check` 与 `rpki-query` 命令均通过此名称引用该组。名称相同的条目组成一个组。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46)">验证器（RTR 服务器）的 IP 地址。不接受主机名。</ArgTableRow>
 <ArgTableRow arg="port" typ="num">验证器上 RTR 服务器的 TCP 端口。该端口没有默认值，必须设置。</ArgTableRow>

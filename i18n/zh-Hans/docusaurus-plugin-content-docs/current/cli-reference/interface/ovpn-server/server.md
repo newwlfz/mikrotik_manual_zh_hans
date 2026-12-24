@@ -10,12 +10,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/ovpn-server/server
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="inactive">服务器是否处于非活动状态。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">服务器名称。</ArgTableRow>
 <ArgTableRow arg="port" typ="num">运行服务器的端口。</ArgTableRow>
 <ArgTableRow arg="mode" typ="enum (ip | ethernet) { ip:0, ethernet:1 }">Layer3 或 Layer2 隧道模式（或使用 tun、tap）。</ArgTableRow>

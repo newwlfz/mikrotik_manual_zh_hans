@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **条件**： !smips
 **类型**： 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum"></ArgTableRow>
 <ArgTableRow arg="activation-code" typ="string">配置文件激活码。示例：LPA:1$server.example.io$ABCD10EFGHI5KL6M</ArgTableRow>
 <ArgTableRow arg="activate" typ="bool">在新建配置文件完成开通后激活该配置文件（默认：yes）</ArgTableRow>

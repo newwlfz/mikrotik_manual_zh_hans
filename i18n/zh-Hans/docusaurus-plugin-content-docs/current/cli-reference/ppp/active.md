@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 已连接的 PPP 用户。删除条目即可断开该用户的连接。完整指南请参阅 [PPP AAA](../../authentication-authorization-accounting/ppp-aaa.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="R" typ="radius">由 RADIUS 服务器对用户进行身份验证。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">登录时提供的用户名。</ArgTableRow>
 <ArgTableRow arg="service" typ="enum (any | async | pptp | pppoe | l2tp | ovpn | sstp) { any:0, async:1, pptp:2, pppoe:3, l2tp:5, ovpn:6, sstp:7 }">用户所连接的 PPP 服务器。</ArgTableRow>
 <ArgTableRow arg="caller-id" typ="string">用户连接所用的地址：L2TP 和 PPTP 为 IP 地址，PPPoE 为 MAC 地址。</ArgTableRow>

@@ -15,7 +15,7 @@ translation_source: "llm"
 
 此菜单显示各种 IPsec 统计信息和错误。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="in-errors" typ="num">输入错误事件的数量。</ArgTableRow>
 <ArgTableRow arg="in-buffer-errors" typ="num">输入缓冲区错误的数量。</ArgTableRow>
 <ArgTableRow arg="in-header-errors" typ="num">输入报头错误的数量。</ArgTableRow>

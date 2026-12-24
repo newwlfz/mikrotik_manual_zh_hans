@@ -14,11 +14,11 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">模板已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum" mandatory="1">该模板所属的 PIM 实例。</ArgTableRow>
 <ArgTableRow arg="interfaces" typ="object { interface: iface_enum
  }" unset="1">遵循该模板并运行 IGMP/MLD 的接口。</ArgTableRow>

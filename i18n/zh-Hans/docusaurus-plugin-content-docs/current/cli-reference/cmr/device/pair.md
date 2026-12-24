@@ -14,13 +14,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 开始与所选设备配对。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="labels" typ="object" unset="1">使用标签选择要配对的设备。支持使用 + 和 - 符号分别作为 AND 和 AND NOT 运算符；未提供符号时，使用 OR 运算符。</ArgTableRow>
 <ArgTableRow arg="username" typ="string" unset="1">设备需要时用于配对的用户名。</ArgTableRow>
 <ArgTableRow arg="password" typ="string" unset="1">设备需要时用于配对的密码。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="device" typ="enum">正在配对的设备。</ArgTableRow>
 <ArgTableRow arg="status" typ="string">配对状态。</ArgTableRow>
 </ArgTable>

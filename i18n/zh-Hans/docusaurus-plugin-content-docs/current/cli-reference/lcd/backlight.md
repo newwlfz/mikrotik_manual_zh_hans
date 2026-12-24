@@ -19,6 +19,6 @@ translation_source: "llm"
 
 打开或关闭 LCD 背光。当 `/lcd` 中的 LCD 被禁用时，命令会失败并提示 `lcd is disabled`。请参阅 [LCD 触摸屏](../../hardware/lcd-touchscreen.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="state" typ="enum (off | on)">`on` 打开 LCD 背光，`off` 关闭背光。屏幕内容保持不变，触摸屏幕会再次打开背光。</ArgTableRow>
 </ArgTable>

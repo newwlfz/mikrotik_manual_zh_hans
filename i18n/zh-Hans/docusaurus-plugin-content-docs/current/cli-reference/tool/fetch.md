@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 从控制台或脚本中下载和上传文件，并发起 HTTP 请求。详情请参阅 [Fetch](./fetch.md) 指南。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="url" typ="string">资源的完整 URL，例如 https://download.mikrotik.com/routeros/7.19/CHANGELOG 或 ftp://user:password@192.168.88.2/conf.rsc。URL 的 scheme 决定模式，ftp/sftp URL 可以携带凭据。可替代单独的 address 和 src-path 参数。无法在 URL 内指定 VRF：在 http://192.168.88.2@vrf1/ 中，@ 之后的部分会被当作主机名。VRF 请使用 address 参数指定。</ArgTableRow>
 <ArgTableRow arg="output" typ="enum (none | file | user | user-with-headers)">
 决定获取的数据的存储位置。
@@ -82,7 +82,7 @@ HTTPS 的 TLS 证书验证。
 <ArgTableRow arg="http-version" typ="enum (http1_1 | http2 | http2-forced)">HTTP 协议版本。HTTP2 仅在 ARM64 和 x86/CHR 设备上受支持。默认值：http1_1。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (none | connecting | requesting | downloading | uploading | finished | failed)">fetch 操作的当前状态。</ArgTableRow>
 <ArgTableRow arg="code" typ="num">服务器返回的 HTTP 状态码。</ArgTableRow>
 <ArgTableRow arg="downloaded" typ="num">下载量，单位为 KiB，向下取整；有数据到达时至少为 1（7 字节和 2047 字节均显示为 1）。使用 `output=user` 时，该数量存储在 `data` 中；将 `[:len ($r->"data")]` 与限制值比较，以检测响应体是否被截断。</ArgTableRow>

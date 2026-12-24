@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 User Manager 的常规设置，即 RouterOS 的 RADIUS 服务器。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">启用 User Manager。默认值：`no`。</ArgTableRow>
 <ArgTableRow arg="authentication-port" typ="num">用于认证请求的 UDP 端口。默认值：1812。</ArgTableRow>
 <ArgTableRow arg="accounting-port" typ="num">用于计费请求的 UDP 端口。默认值：1813。</ArgTableRow>

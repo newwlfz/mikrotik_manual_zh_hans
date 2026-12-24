@@ -19,7 +19,7 @@ translation_source: "llm"
 
 在调整设备对准时显示链路状态。设备交换帧的频率高于正常工作状态，数值刷新也更快。设备进入该模式后，链路会中断数秒钟。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="connected" typ="bool">链路是否已建立。</ArgTableRow>
 <ArgTableRow arg="frequency" typ="num">链路频率，单位为 MHz。</ArgTableRow>
 <ArgTableRow arg="remote-address" typ="multi { array-id, remote-address: macAddr

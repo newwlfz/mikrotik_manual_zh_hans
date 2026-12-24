@@ -17,12 +17,12 @@ translation_source: "llm"
 
 完整文档请参阅 [Socksify](../../network-management/socks/socksify.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled（默认设置）</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">socksify 服务记录的名称。</ArgTableRow>
 <ArgTableRow arg="connection-timeout" typ="num">在连接建立期间等待 SOCKS 服务器和目的地的时间（秒，0 至 3000），超时后将中止并报错。设置为 0 可禁用超时。默认：`60`。</ArgTableRow>
 <ArgTableRow arg="port" typ="num">服务监听的本地 TCP 端口；`socksify` NAT 动作会将拦截的连接重定向到此端口。默认：`952`。</ArgTableRow>

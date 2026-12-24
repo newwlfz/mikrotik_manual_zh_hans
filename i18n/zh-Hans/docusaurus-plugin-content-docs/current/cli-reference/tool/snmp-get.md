@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 从 SNMP 代理检索一个 OID，例如用于测试路由器是否响应 SNMP 查询，如 [SNMP 指南](../snmp.md) 所述。要一次检索整个子树，请使用 `/tool/snmp-walk`。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="oid" typ="object { oid: string
  }">要读取的 OID，例如 `1.3.6.1.2.1.1.5.0`。</ArgTableRow>
 <ArgTableRow arg="next" typ="bool">设置后，将获取 MIB 树中紧跟在给定 OID 之后的 OID（使用 GETNEXT 而不是 GET）。</ArgTableRow>
@@ -30,7 +30,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="encryption-protocol" typ="enum (DES | AES | AES256)">SNMPv3 加密协议：`DES`、`AES` 或 `AES256`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="oid" typ="string">代理返回的值的 OID。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (null | integer | counter | gauge | timeticks | unsigned-integer | octet-string | opaque | object-id | ip-address | counter-64bit | no-such-object | no-such-instance | end-of-mib-view)">代理返回的值类型。</ArgTableRow>
 <ArgTableRow arg="value" typ="string">代理返回的值。</ArgTableRow>

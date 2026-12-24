@@ -14,6 +14,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 关闭指定 PoE out 端口上的 PoE 输出供电，持续 `duration`，然后再将其开启。在电源循环期间，监视器会显示 `poe-out-status: power-cycle`，日志中会记录一条 `power_reset` 警告。参见 [PoE](../../../../hardware/poe-out.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="duration" typ="time">断电持续时间。范围：`0s..1m`。默认值：`5s`。</ArgTableRow>
 </ArgTable>

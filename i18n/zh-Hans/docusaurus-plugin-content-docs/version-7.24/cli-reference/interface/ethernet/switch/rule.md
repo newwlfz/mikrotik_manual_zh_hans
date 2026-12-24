@@ -20,7 +20,7 @@ translation_source: "llm"
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="switch" typ="enum" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id, port: enum
  }" syscap="!crs_prestera"></ArgTableRow>

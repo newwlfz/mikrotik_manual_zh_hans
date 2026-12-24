@@ -18,7 +18,7 @@ translation_source: "llm"
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (passive | active) { passive:0, active:1 }"></ArgTableRow>
 <ArgTableRow arg="interval" typ="num"></ArgTableRow>
 <ArgTableRow arg="window" typ="num"></ArgTableRow>

@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/l2tp-ether/monitor 
 **类型：** 命令
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">当前连接状态。</ArgTableRow>
 <ArgTableRow arg="circuit-id" typ="string">L2TPv3 电路标识符。</ArgTableRow>
 <ArgTableRow arg="cookie-length" typ="num">L2TPv3 cookie 长度。</ArgTableRow>

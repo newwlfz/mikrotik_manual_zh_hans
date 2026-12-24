@@ -13,13 +13,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 交换机规则表 (ACL)：交换机芯片对每个接收到的数据包依次检查的有序规则列表，直到有规则匹配。只有第一条匹配的规则会作用于数据包，不带动作参数的规则表示接受该数据包。规则数量和可用参数取决于交换机芯片，请参阅 [交换芯片功能](../../../../bridging-and-switching/switch-chip-features.md) 和 [Marvell Prestera 交换芯片功能](../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">Disabled：该规则未被使用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">Invalid：该规则无法放入交换芯片，因此未被使用。条件更多的规则会占用更多硬件空间。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">Dynamic：该规则由 DHCP snooping 等功能创建。其注释中写明了该功能的名称。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="switch" typ="enum" mandatory="1">匹配规则适用的交换机组。</ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id, port: enum
  }" syscap="!crs_prestera">匹配规则将应用于入站流量的交换机接口。可以选择多个端口和[硬件卸载的 bonding](../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md#bonding) 接口。`switch1-cpu` 端口无法选择。如果 `ports` 留空，规则适用于所有交换机接口。</ArgTableRow>
@@ -87,7 +87,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="rate" typ="num">为匹配的流量设置入口流量限制（比特/秒）。在 Atheros8327 和 QCA8337 交换芯片上，只有前 32 个规则槽位可以使用该功能。范围：`0..4294967295`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="packets" typ="num" syscap="crs_prestera">该规则匹配的数据包数量。使用 `print stats` 显示，使用 `reset-counters` 清除。</ArgTableRow>
 <ArgTableRow arg="bytes" typ="num" syscap="crs_prestera">该规则匹配的字节数。使用 `print stats` 显示，使用 `reset-counters` 清除。</ArgTableRow>
 <ArgTableRow arg="internal-priority" typ="num"></ArgTableRow>

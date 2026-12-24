@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 启动 device-mode 配置更改。该更改会在按下按钮或重新上电后生效，并重启设备；如果在 `activation-timeout` 内未确认，则会被取消。普通重启也会取消该更改。不带参数运行 `update` 会取消待处理的更新；当已有更新待处理时，带参数运行 `update` 会取消该待处理更新，且自身不会应用。请参阅 [Device mode](../../../system-information-and-utilities.md) 指南。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="mode" typ="enum">
 要应用的 Device-mode。指定 `mode` 会替换整个 device-mode 配置，但同一命令中给出的其他参数除外；省略的功能将采用新模式的默认值。
 - `advanced` - 以前称为 `enterprise`。
@@ -45,6 +45,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="activation-timeout" typ="time">等待物理确认（按下按钮或重新上电）的时长，超时后更新将被取消。同时设置更新在三次尝试失败后被拒绝时 `attempt-count` 的重置窗口长度。范围：00:00:10 至 1d00:00:00。默认：5m。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="update" typ="string">待处理更新的状态及其确认剩余时间；没有待处理更新时为空。</ArgTableRow>
 </ArgTable>

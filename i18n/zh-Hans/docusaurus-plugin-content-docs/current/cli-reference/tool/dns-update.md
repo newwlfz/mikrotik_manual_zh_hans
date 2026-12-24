@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 向区域的权威 DNS 服务器发送一次动态 DNS 更新（RFC 2136），该更新使用 TSIG hmac-md5 密钥签名，并将该区域中的名称指向一个 IPv4 地址。该更新替换该名称的 A 记录。服务器接受更新时，该命令不输出任何内容。请参阅 [DNS 更新](../../diagnostics-monitoring-and-troubleshooting/dynamic-dns.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="dns-server" typ="ipAddr">`zone` 的权威 DNS 服务器的 IPv4 地址。更新通过其 TCP 端口 53 进行。</ArgTableRow>
 <ArgTableRow arg="zone" typ="string">保存该名称的 DNS 区域，例如 `example.com`。</ArgTableRow>
 <ArgTableRow arg="name" typ="string">要更新的名称，相对于 `zone`：`name=office` 与 `zone=example.com` 搭配可更新 `office.example.com`。如果再次添加完整名称到该区域，而名称带有结尾的点，则会失败并报错 `failure: bad name`。</ArgTableRow>

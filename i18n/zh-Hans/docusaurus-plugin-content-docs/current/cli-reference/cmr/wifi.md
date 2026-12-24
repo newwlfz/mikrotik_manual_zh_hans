@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 WiFi 网络定义，复制到所选设备。其参数扩展了标准 RouterOS `/interface/wifi` 配置参数。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">WiFi 网络已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="labels" typ="object" unset="1">使用标签选择将 WiFi 网络复制到的设备。支持使用 + 和 - 符号分别作为 AND 和 AND NOT 运算符；如果未提供符号，则使用 OR 运算符。</ArgTableRow>
 <ArgTableRow arg="vlan-id" typ="num" unset="1">应用于该网络的 VLAN ID：无（默认）或 1-4095。</ArgTableRow>
 <ArgTableRow arg="mlo" typ="bool" unset="1">启用 MLO（多链路操作）。</ArgTableRow>

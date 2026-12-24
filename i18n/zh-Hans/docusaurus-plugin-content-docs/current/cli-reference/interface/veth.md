@@ -15,12 +15,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 虚拟以太网接口，用于将 Container 连接到 RouterOS。veth 的一端是 RouterOS 接口，另一端是使用该 veth 的 Container 的网络接口，其名称与 veth 相同，并使用 `container-mac-address`。地址、网关和 DHCP 设置在 Container 内部配置。仅当使用它的 Container 运行时，veth 才运行。参阅 [VETH](./veth.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">Disabled：未使用该 veth。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">Running：使用该 veth 的 Container 正在运行。未运行该 Container 时，MAC 地址显示为 `00:00:00:00:00:00`，并且 veth 上的路由器地址无效。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">veth 的名称。在 Container 内部，该接口使用相同的名称。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">veth 在路由器一端的 MAC 地址。对于 `dhcp=yes` 的 veth，DHCP Server 会看到此地址，因此 Container 的静态租约使用该地址。留空时，在 Container 启动时自动设置。</ArgTableRow>
 <ArgTableRow arg="container-mac-address" typ="macAddr">veth 容器端的 MAC 地址，即容器内部接口的地址。为空时，容器启动时会自动设置。</ArgTableRow>
@@ -31,6 +31,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="dhcp" typ="bool">使用 `yes` 时，RouterOS 会为 Container 在 veth 上运行 DHCP Client，并在 Container 内部应用租约（地址和默认路由）。DHCP Server 看到的是 veth 的 `mac-address` 和主机名 `<identity>-<veth name>`。Container 的 DNS 服务器来自 Container 设置，而不是来自 DHCP。默认：否。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="dhcp-address" typ="address (flags=46/)">当 `dhcp=yes` 时，DHCP Client 为 Container 租用的地址。</ArgTableRow>
 </ArgTable>

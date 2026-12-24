@@ -15,11 +15,11 @@ translation_source: "tm"
 
 DHCP Client 可向 DHCP Server 发送的选项。客户端发送其 `dhcp-options` 属性中列出的选项。详情请参阅 [DHCP Client](/docs/network-management/dhcp/client)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">预定义选项。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">选项名称，用于客户端的 `dhcp-options` 属性。</ArgTableRow>
 <ArgTableRow arg="code" typ="alt { number: num [1 .. 254]
 , option: enum (hostname | vendor-specific | vendor-class-id | client-id) { hostname:12, vendor-specific:43, vendor-class-id:60, client-id:61 }
@@ -32,6 +32,6 @@ DHCP Client 可向 DHCP Server 发送的选项。客户端发送其 `dhcp-option
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="raw-value" typ="string">该选项值按发送时的原样，以十六进制表示。</ArgTableRow>
 </ArgTable>

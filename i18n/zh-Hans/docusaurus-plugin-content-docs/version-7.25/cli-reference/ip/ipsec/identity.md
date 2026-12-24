@@ -15,12 +15,12 @@ translation_source: "tm"
 
 identity 是特定于远程对端的配置参数。identity 的主要用途是处理认证并验证对端的完整性。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">该项是否为动态创建。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="peer" typ="enum" mandatory="1">对等体名称。</ArgTableRow>
 <ArgTableRow arg="auth-method" typ="enum (pre-shared-key | digital-signature | eap | eap-radius | pre-shared-key-xauth | rsa-key | rsa-signature-hybrid)">
 身份验证方式：

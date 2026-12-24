@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ca-cert" typ="enum" mandatory="1">用于对请求进行签名的权威证书。</ArgTableRow>
 <ArgTableRow arg="next-ca-cert" typ="enum (none) { none:0 }"></ArgTableRow>
 <ArgTableRow arg="path" typ="string" mandatory="1">URL 中服务器的路径，例如 `/scep/example`。</ArgTableRow>

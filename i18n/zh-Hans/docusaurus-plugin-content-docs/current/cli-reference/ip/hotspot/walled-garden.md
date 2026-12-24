@@ -12,12 +12,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/ip/hotspot/walled-garden` 菜单列出设备在登录前可以发出的 HTTP 请求。`/ip/hotspot/walled-garden/ip` 的规则在此处显示为动态条目。请参阅 [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该规则已禁用。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">该规则是动态的。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="server" typ="super { !
 , server: enum
  }">规则适用的 HotSpot 服务器。</ArgTableRow>
@@ -40,7 +40,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="action" typ="enum (allow | deny)">`allow` - 请求无需登录即可通过。`deny` - 请求需要登录。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="dst-address" typ="super { !
 , range: ipRange
  }">Web 服务器的 IP 地址。</ArgTableRow>

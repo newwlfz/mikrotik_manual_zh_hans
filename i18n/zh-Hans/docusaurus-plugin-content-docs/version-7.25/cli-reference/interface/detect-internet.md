@@ -15,7 +15,7 @@ translation_source: "llm"
 
 Detect Internet 设置会根据接口链路、经由该接口的路由，以及 `cloud.mikrotik.com` 是否通过该接口在 UDP 端口 30000 上响应，为 `detect-interface-list` 中的每个接口确定一个状态（参见 [`state`](/docs/cli-reference/interface/state)），并将这些接口添加到此处设置的 LAN、WAN 和 internet 接口列表中。参见 [检测互联网](../../diagnostics-monitoring-and-troubleshooting/detect-internet.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="detect-interface-list" typ="enum">Detect Internet 监听的接口列表。`none` 会关闭 Detect Internet。默认值：none。</ArgTableRow>
 <ArgTableRow arg="lan-interface-list" typ="enum">用于将处于 `lan` 状态的接口作为动态成员加入的接口列表，注释为 `LAN detected`。默认值：none。</ArgTableRow>
 <ArgTableRow arg="wan-interface-list" typ="enum">用于将处于 `wan` 状态的接口作为动态成员加入的接口列表，注释为 `WAN detected`。默认值：none。</ArgTableRow>

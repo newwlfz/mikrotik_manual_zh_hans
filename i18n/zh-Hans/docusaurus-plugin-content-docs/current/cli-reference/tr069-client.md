@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 TR-069（CWMP）客户端设置，用于将路由器连接到自动配置服务器（ACS）。仅当安装了 `tr069-client` 软件包时，此菜单才可用。有关配置方法以及路由器支持的 RPC，请参阅 [TR-069](../management-tools/tr-069.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">启用 CWMP 客户端。与 `acs-url` 一起启用后，客户端会与 ACS 启动会话。默认：`no`。</ArgTableRow>
 <ArgTableRow arg="acs-url" typ="string">ACS 的 URL，使用 `http://` 或 `https://`，例如 `https://acs.example.com:7547/`。在 `check-certificate=yes` 的 HTTPS 场景下，证书存储中必须包含为 ACS 证书签名的 CA 证书。更改 URL 会使下一次 Inform 携带 `0 BOOTSTRAP` 事件，因此新的 ACS 会将路由器视为新设备。映射到 `Device.ManagementServer.URL`。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum"></ArgTableRow>
@@ -30,7 +30,7 @@ TR-069（CWMP）客户端设置，用于将路由器连接到自动配置服务�
 <ArgTableRow arg="check-certificate" typ="enum (yes | no)">验证 ACS 的 HTTPS 证书：该证书必须由证书存储中的 CA 签名，且其名称必须与 `acs-url` 中的主机匹配。设为 `no` 时，路由器会连接到该 URL 上的任意 HTTPS 服务器，并向其发送 `username` 和 `password`。默认：`yes`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (disabled | initializing | error | waiting-url | running)">
 客户端状态：
 - `disabled` - `enabled=no`。

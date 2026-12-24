@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** Directory
 已完成或正在运行的测试的原始统计数据，按测量序列、端口和数据流分别列出。请参阅 [Traffic Generator](../../../../diagnostics-monitoring-and-troubleshooting.md) 指南。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="seq" typ="enum (TOT) { TOT:0xffffffff }">测量序列号，或 TOT 表示总计。</ArgTableRow>
 <ArgTableRow arg="port" typ="composite { p: enum (TOT) { TOT:0xffffffff }
 , interface: iface_enum

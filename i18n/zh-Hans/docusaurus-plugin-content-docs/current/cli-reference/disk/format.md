@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **条件：** !smips
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="file-system" typ="enum (fat32 | ext4 | btrfs | xfs | wipe | wipe-quick | exfat | discard | discard-secure)">
 What filesystem to format the disk.
 - `ext4` - Format with ext4; the default for most use cases.
@@ -29,6 +29,6 @@ What filesystem to format the disk.
 <ArgTableRow arg="mbr-partition-table" typ="bool">在格式化过程中将 MBR 分区表写入磁盘。若不启用，磁盘将没有分区表；之后可使用 `add type=partition` 创建分区，这些分区存储在 GUID 分区表中。默认：no。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="output" typ="string">格式化进度：`mkfs` 命令行及其输出、进度百分比或字节计数器，以及最后的 `format done` 行。</ArgTableRow>
 </ArgTable>

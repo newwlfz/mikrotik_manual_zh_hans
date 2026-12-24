@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 用户的活动会话和已结束会话。仅当路由器发送计费信息时，才会列出会话。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="A" typ="active">请提供需要翻译的文档内容。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="user" typ="enum">用户名称。</ArgTableRow>
 <ArgTableRow arg="acct-session-id" typ="string">来自路由器的会话 ID。</ArgTableRow>
 <ArgTableRow arg="acct-multi-session-id" typ="string"></ArgTableRow>

@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** 命令
 对 USB 端口执行断电重启：断电 `duration` 后重新上电（无需重启路由器即可复位工作异常的调制解调器和驱动器）。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="duration" typ="time">重新启用 USB 前的断电持续时间</ArgTableRow>
 <ArgTableRow arg="bus" typ="num">USB 总线编号（如 `/system/resource/hardware` 所示）</ArgTableRow>
 <ArgTableRow arg="slot" typ="num">总线上的 USB 插槽编号</ArgTableRow>

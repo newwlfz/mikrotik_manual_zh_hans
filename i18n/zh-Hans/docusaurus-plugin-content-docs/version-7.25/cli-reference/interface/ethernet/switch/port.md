@@ -18,7 +18,7 @@ translation_source: "tm"
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ingress-customer-tpid-override" typ="num">入方向客户 TPID 覆盖允许接受带有自定义客户标签 TPID 的特定帧。默认值对应 802.1Q 帧的标签。</ArgTableRow>
 <ArgTableRow arg="egress-customer-tpid-override" typ="num">出方向客户 TPID 覆盖允许对带有客户标签的出方向帧进行自定义识别。默认值对应 802.1Q 帧的标签。</ArgTableRow>
 <ArgTableRow arg="ingress-service-tpid-override" typ="num">入方向服务 TPID 覆盖允许接受带有自定义服务标签 TPID 的特定帧。默认值对应 802.1AD 帧的服务标签。</ArgTableRow>
@@ -367,7 +367,7 @@ translation_source: "tm"
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="vlan-mode" typ="enum (disabled | fallback | check | secure) { disabled:0, fallback:1, check:2, secure:3 }" syscap="oldswitch">更改入口流量针对 VLAN Table 进行 VLAN 查找的机制。`disabled` - 完全禁止对 VLAN Table 的检查，不会丢弃任何流量。`fallback` - 对带标签流量检查 VLAN Table，转发所有不带标签的流量。`check` - 检查带标签流量，丢弃所有不带标签的流量。`secure` - 检查带标签流量，丢弃所有不带标签的流量，入口端口和出口端口都必须存在于 VLAN Table 中，否则流量将被丢弃。</ArgTableRow>
 <ArgTableRow arg="vlan-header" typ="enum (leave-as-is | always-strip | add-if-missing) { leave-as-is:0, always-strip:1, add-if-missing:2 }" syscap="oldswitch">设置对端口出方向流量执行的操作。`add-if-missing`：使用入口端口的 `default-vlan-id` 添加 VLAN 标签，用于 trunk 端口。`always-strip`：移除 VLAN 标签，用于 access 端口。`leave-as-is`：不添加或移除 VLAN 标签，用于 hybrid 端口。</ArgTableRow>
 <ArgTableRow arg="default-vlan-id" typ="num" syscap="oldswitch">为端口上所有未带标签的入方向流量添加具有指定 VLAN ID 的 VLAN 标签。应将此设置与 `vlan-header=always-strip` 配合使用，以将端口配置为 access 端口。对于 hybrid 端口，使用 `default-vlan-id` 为未带标签的流量添加标签。如果两个端口具有相同的 `default-vlan-id`，则不会添加 VLAN 标签，因为交换芯片假定流量在 access 端口之间转发。</ArgTableRow>

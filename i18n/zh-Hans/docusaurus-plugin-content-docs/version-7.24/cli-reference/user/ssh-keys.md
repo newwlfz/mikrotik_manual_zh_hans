@@ -13,7 +13,7 @@ translation_source: "llm"
 ## user/ssh-keys
 **类型：** 目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="user" typ="enum"></ArgTableRow>
 <ArgTableRow arg="key" typ="string">仅用于添加新密钥</ArgTableRow>
 </ArgTable>

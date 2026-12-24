@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 L2TP 隧道密钥，按客户端地址。完整指南请参阅 [PPP AAA](../../authentication-authorization-accounting/ppp-aaa.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="alt { address: ipPrefix
 , ipv6-address: ip6Prefix
  }">L2TP 客户端的地址或网络，这些客户端必须使用该密钥。</ArgTableRow>

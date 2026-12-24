@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 DHCP 服务器选项组，可通过 `dhcp-option-set` 一同分配给网络、服务器、租约或匹配器。详情请参阅 [DHCP Server](/docs/cli-reference/ip/dhcp-server/option/docs/network-management/dhcp/server)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">选项集的名称。</ArgTableRow>
 <ArgTableRow arg="options" typ="multi { array-id, option: enum
  }" mandatory="1">该选项集中的选项（`/ip/dhcp-server/option`）。</ArgTableRow>

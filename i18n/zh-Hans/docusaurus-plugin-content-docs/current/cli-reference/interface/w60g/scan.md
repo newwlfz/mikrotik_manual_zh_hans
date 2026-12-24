@@ -19,11 +19,11 @@ translation_source: "llm"
 
 在接口支持的频率上搜索接入点。扫描期间接口链路处于断开状态。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="R" typ="routeros">接入点运行 RouterOS。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="macAddr">接入点的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="ssid" typ="string">无线网络的名称。</ArgTableRow>
 <ArgTableRow arg="frequency" typ="string">接入点的频率，单位为 MHz。</ArgTableRow>

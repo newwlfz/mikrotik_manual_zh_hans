@@ -15,11 +15,11 @@ translation_source: "tm"
 
 打包规则将接口的出站数据包聚合为更大的数据包，可选压缩，并在接收端解包。两台路由器都需要在该接口上启用邻居发现。路由器通过打包链路发起的 TCP 连接会失败，详情请参阅 [IP Packing](/docs/system-information-and-utilities/ip-packing)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">打包规则已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">用于聚合或压缩出站数据包以及解包入站数据包的接口。路由器仅向通过邻居发现通告支持解包的邻居进行打包，因此两台路由器上的此接口都必须运行邻居发现。两台路由器必须进行对称配置。</ArgTableRow>
 <ArgTableRow arg="packing" typ="enum (none | simple | compress-headers | compress-all) { none:0x00, simple:0x01, compress-headers:0x03, compress-all:0x07 }">
 对出站数据包执行的操作：

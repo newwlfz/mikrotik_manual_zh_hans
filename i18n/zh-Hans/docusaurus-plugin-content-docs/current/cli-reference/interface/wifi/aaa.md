@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 AAA 配置文件：接入点如何为 MAC 地址认证和计费与 RADIUS 服务器通信。在接口或配置上通过 `aaa=` 指定配置文件，也可以内联方式设置其参数，如 `aaa.<parameter>`。在格式参数中，`a` 和 `A` 分别表示客户端 MAC 地址的一位十六进制数字（小写和大写），`i` 和 `I` 表示 AP 接口 MAC 地址的一位十六进制数字，`N` 表示接口名称，`S` 表示 SSID。其他所有字符均按原样使用。请参阅 [WiFi](../wireless.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">配置文件已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="username-format" typ="string" unset="1">AP 在 MAC 地址认证中发送给 RADIUS 服务器的 User-Name 属性格式。默认：`AA:AA:AA:AA:AA:AA`。</ArgTableRow>
 <ArgTableRow arg="password-format" typ="string" unset="1">AP 计算 MAC 地址认证的 User-Password 属性时所用值的格式。默认：空。</ArgTableRow>

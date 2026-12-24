@@ -23,7 +23,7 @@ translation_source: "llm"
 <ArgTableRow arg="R" typ="running"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="profile" typ="enum" syscap="crs_prestera">默认分配给入口数据包的 QoS 配置。</ArgTableRow>
 <ArgTableRow arg="map" typ="enum" syscap="crs_prestera">QoS 数据包到配置的映射。</ArgTableRow>
 <ArgTableRow arg="trust-l2" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">信任 Layer 2 报头（PCP）以进行 QoS 映射。</ArgTableRow>

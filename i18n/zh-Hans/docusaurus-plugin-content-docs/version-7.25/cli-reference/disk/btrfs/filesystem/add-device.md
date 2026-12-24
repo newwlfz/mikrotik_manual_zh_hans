@@ -15,6 +15,6 @@ translation_source: "llm"
 **系统能力：** storage
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="device" typ="enum">要添加到 Btrfs 文件系统的磁盘槽位，例如 `nvme9`。添加设备后，使用所需配置文件（例如 `data-profile=raid1`）运行 [`balance-start`](./balance-start.md)，该设备才会实际用于存储冗余；否则该设备仅列在 `devs` 下。</ArgTableRow>
 </ArgTable>

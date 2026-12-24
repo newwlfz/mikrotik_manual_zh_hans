@@ -11,14 +11,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## routing/ospf/lsa
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="S" typ="self-originated">该 LSA 是否由路由器自身发起。</ArgTableRow>
 <ArgTableRow arg="F" typ="flushing">flushing</ArgTableRow>
 <ArgTableRow arg="W" typ="wraparound">wraparound</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">此 LSA 所属的 OSPF 实例。</ArgTableRow>
 <ArgTableRow arg="area" typ="enum">该 LSA 所属的区域。</ArgTableRow>
 <ArgTableRow arg="link" typ="address (flags=4i)">对于 OSPFv3 链路 LSA，表示该 LSA 所属的接口。</ArgTableRow>

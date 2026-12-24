@@ -21,7 +21,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="C" typ="cisco-bgp-signaled">cisco-bgp-signaled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口的名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">三层最大传输单元。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">接口的静态 MAC 地址。未设置时自动生成。</ArgTableRow>
@@ -47,7 +47,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="bridge-pvid" typ="num" unset="1">分配给动态网桥接口的端口 VLAN ID（pvid）。仅当网桥的 `vlan-filtering` 设置为 `yes` 时生效。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="bgp-vpls" typ="enum">用于创建动态 VPLS 接口的 [BGP VPLS](./vpls.md) 实例的名称（RFC 4761 第 3.2 节）。</ArgTableRow>
 <ArgTableRow arg="bgp-vpls-prfx" typ="string">用于创建动态 VPLS 接口的 [BGP VPLS](./vpls.md) 实例的前缀（RFC 4761 第 3.2 节）。</ArgTableRow>
 </ArgTable>

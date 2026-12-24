@@ -13,7 +13,7 @@ translation_source: "llm"
 ## ipv6/dhcp-relay/routes
 **类型：** 目录
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="relay" typ="enum"></ArgTableRow>
 <ArgTableRow arg="prefix" typ="ip6Prefix"></ArgTableRow>
 <ArgTableRow arg="peer-address" typ="ip6Addr">用作网关</ArgTableRow>

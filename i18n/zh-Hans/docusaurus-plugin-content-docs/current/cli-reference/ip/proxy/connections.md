@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 Web Proxy 已打开的连接。每个来自客户端的连接和每个到服务器的连接各占一行。代理在响应后保持到服务器的连接打开，并将其用于后续请求。概述请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="S" typ="server">服务器。从代理到服务器的连接。</ArgTableRow>
 <ArgTableRow arg="C" typ="client">客户端。从客户端到代理的连接。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="src-address" typ="alt { ip4: ipAddr
 , ip6: ip6Addr
  }">该连接所服务的请求对应的客户端地址。</ArgTableRow>

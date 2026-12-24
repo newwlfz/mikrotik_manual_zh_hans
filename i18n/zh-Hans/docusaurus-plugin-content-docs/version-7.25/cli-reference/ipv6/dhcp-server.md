@@ -15,13 +15,13 @@ translation_source: "tm"
 
 DHCPv6 Server 向客户端委派 IPv6 前缀（DHCPv6-PD）并分配 IPv6 地址。前缀和地址来自 IPv6 地址池或静态绑定（`/ipv6/dhcp-server/binding`）。有关概述和配置示例，请参阅 [DHCPv6 Server](/docs/network-management/dhcp/dhcpv6-server)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">已动态创建 DHCPv6 Server。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">DHCPv6 Server 已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">DHCPv6 Server 配置无效。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">DHCPv6 Server 的名称。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">DHCPv6 Server 监听的接口。</ArgTableRow>
 <ArgTableRow arg="prefix-pool" typ="alt { prefix-pool-static: enum (static-only) { static-only:0xffffffff }
@@ -59,6 +59,6 @@ DHCPv6 Server 向客户端委派 IPv6 前缀（DHCPv6-PD）并分配 IPv6 地址
 <ArgTableRow arg="ignore-ia-na-bindings" typ="bool">是否忽略地址请求（IA_NA）并视同客户端的消息中未包含此类请求，从而只分配前缀。若不启用，即使服务器没有地址池，也会对每个地址请求应答无可用地址，这可能导致同时请求地址和前缀的客户端持续发送请求。默认：no。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="duid" typ="string">服务器的 DUID。路由器为其 DHCPv6 客户端使用相同的 DUID。</ArgTableRow>
 </ArgTable>

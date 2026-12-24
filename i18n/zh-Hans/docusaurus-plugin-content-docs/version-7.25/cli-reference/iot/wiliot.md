@@ -14,7 +14,7 @@ translation_source: "llm"
 **软件包：** iot
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="spoof-gps" typ="bool"></ArgTableRow>
 <ArgTableRow arg="lat" typ="num"></ArgTableRow>
 <ArgTableRow arg="long" typ="num"></ArgTableRow>

@@ -20,7 +20,7 @@ translation_source: "llm"
 <ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="schedule" typ="enum (strict-priority | low-priority-group | high-priority-group) { strict-priority:0, low-priority-group:1, high-priority-group:2 }">按流量类的严格优先级或组内轮询调度发送</ArgTableRow>
 <ArgTableRow arg="weight" typ="num">优先级组的权重值</ArgTableRow>
 <ArgTableRow arg="queue-buffers" typ="alt { queue-buffers-pct: num [ .. 100]
@@ -31,7 +31,7 @@ translation_source: "llm"
 <ArgTableRow arg="ecn" typ="bool" syscap="!prestera-ac3">显式拥塞通知 - ECN 标记</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="tx-manager" typ="enum"></ArgTableRow>
 <ArgTableRow arg="traffic-class" typ="num"></ArgTableRow>
 <ArgTableRow arg="wred-actual" typ="bool" syscap="!prestera-ac3">实际 WRED 值</ArgTableRow>

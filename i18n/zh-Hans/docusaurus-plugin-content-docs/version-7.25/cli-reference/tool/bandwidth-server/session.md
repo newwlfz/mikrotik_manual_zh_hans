@@ -15,7 +15,7 @@ translation_source: "tm"
 
 在本路由器的带宽测试服务器（[`/tool/bandwidth-server`](/docs/cli-reference/tool)）上运行的测试，从服务器角度看：`send` 表示服务器发送。测试结束时，会话即消失。详见 [带宽测试](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="client" typ="alt { ip: ipAddr
 , ipv6: ip6Addr
  }">客户端地址。IPv4 客户端显示为 IPv4 映射的 IPv6 地址，例如 `::ffff:192.0.2.1`。</ArgTableRow>

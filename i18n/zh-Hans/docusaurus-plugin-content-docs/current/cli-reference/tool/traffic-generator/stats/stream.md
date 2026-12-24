@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** Directory
 统计已完成或正在运行的测试，按流排序，输出与快速模式相同。请参阅 [Traffic Generator](../../../../diagnostics-monitoring-and-troubleshooting.md) 指南。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="seq" typ="enum (TOT) { TOT:0xffffffff }">测量序号，或使用 TOT 表示汇总。</ArgTableRow>
 <ArgTableRow arg="id" typ="enum (TOT) { TOT:0xffffffff }">流 ID，或使用 TOT 表示所有流的汇总。</ArgTableRow>
 <ArgTableRow arg="tx-packet" typ="num">传输的数据包总数。</ArgTableRow>

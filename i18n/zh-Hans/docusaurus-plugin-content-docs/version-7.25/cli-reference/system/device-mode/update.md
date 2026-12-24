@@ -13,7 +13,7 @@ translation_source: "llm"
 ## system/device-mode/update 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="mode" typ="enum">要应用的设备模式：basic、home、advanced 或 ros。</ArgTableRow>
 <ArgTableRow arg="flagged" typ="bool">设置为 no 以退出标记状态。需要物理确认。</ArgTableRow>
 <ArgTableRow arg="flagging-enabled" typ="bool">启用或禁用针对可疑代码的配置分析。默认：yes。</ArgTableRow>
@@ -39,6 +39,6 @@ translation_source: "llm"
 <ArgTableRow arg="activation-timeout" typ="time">取消更新前等待物理确认（按下复位按钮或重新上电）的时间。范围：00:00:10 至 1d00:00:00。默认：5m。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="update" typ="string">待处理 Device-mode 更新的状态消息。提示用户通过断电或按下按钮进行确认。</ArgTableRow>
 </ArgTable>

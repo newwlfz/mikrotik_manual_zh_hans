@@ -19,7 +19,7 @@ translation_source: "llm"
 私钥支持 PEM 或 PKCS#8 格式。
 :::
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="private-key-file" typ="file">PEM 或 PKCS#8 格式的 RSA/Ed25519 私钥文件的名称。</ArgTableRow>
 <ArgTableRow arg="passphrase" typ="string">私钥密码短语。</ArgTableRow>
 </ArgTable>

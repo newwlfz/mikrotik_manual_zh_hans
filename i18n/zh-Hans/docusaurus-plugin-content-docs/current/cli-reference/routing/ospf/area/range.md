@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="A" typ="advertise">advertise</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="area" typ="enum" mandatory="1">与此范围关联的 OSPF 区域。</ArgTableRow>
 <ArgTableRow arg="prefix" typ="address (flags=46/)" mandatory="1">此范围的网络前缀。</ArgTableRow>
 <ArgTableRow arg="advertise" typ="bool">是否创建汇总 LSA 并将其通告到相邻区域。使用 `yes` 时，ABR 会为该范围通告一条汇总，并为活动范围安装黑洞路由。使用 `no` 时，该范围内的任何内容都不会通告到区域之外。</ArgTableRow>

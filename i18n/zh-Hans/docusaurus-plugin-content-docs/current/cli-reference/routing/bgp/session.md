@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 BGP 会话：每个会话的只读状态，即已建立、尚未连接或已断开。当对端应答时，RouterOS 会创建条目，并按连接将其命名为 `<connection>-<n>`。会话中断后，该条目仍会保留，但不带 `E` 标志，通过该会话接收的路由也会被移除。禁用连接会移除该条目。大多数值复制该会话当前生效的连接参数。请参阅[对等会话](../../../user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="E" typ="established">会话已建立。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">会话名称：连接名称和一个数字，例如 `toR2-1`。</ArgTableRow>
 <ArgTableRow arg="instance" typ="enum">该会话所属的 BGP 实例。</ArgTableRow>
 <ArgTableRow arg="remote.address" typ="address (flags=46iv+:)">对端地址。在未编号连接上，为对端的 IPv6 链路本地地址加上接口，例如 `fe80::4054:43ff:fe1c:5ad9%ether3`。</ArgTableRow>

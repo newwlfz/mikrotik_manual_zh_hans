@@ -27,7 +27,7 @@ Egress VLAN Tag 表包含 4096 个条目，用于 VLAN 标记选择。
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="vlan-id" typ="num" mandatory="1">在出方向打上标签的 VLAN ID。</ArgTableRow>
 <ArgTableRow arg="tagged-ports" typ="multi { array-id }">在出方向打上标签的端口。</ArgTableRow>
 </ArgTable>

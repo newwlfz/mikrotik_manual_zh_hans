@@ -16,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="dscp-for-yellow" typ="num">Policer 黄色数据包的 DSCP 重映射值。</ArgTableRow>
 <ArgTableRow arg="pcp-for-yellow" typ="num">Policer 黄色数据包的 PCP 重映射值。</ArgTableRow>
 <ArgTableRow arg="dei-for-yellow" typ="num">Policer 黄色数据包的 DEI 重映射值。</ArgTableRow>

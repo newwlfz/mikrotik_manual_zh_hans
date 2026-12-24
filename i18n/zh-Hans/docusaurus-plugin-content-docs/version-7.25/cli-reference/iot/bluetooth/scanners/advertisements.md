@@ -14,7 +14,7 @@ translation_source: "tm"
 **软件包：** iot
 **类型：** 目录
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="device" typ="enum"></ArgTableRow>
 <ArgTableRow arg="pdu-type" typ="enum (adv-ind | adv-direct-ind | adv-scan-ind | adv-noconn-ind | scan-rsp | unknown) { adv-ind:0, adv-direct-ind:1, adv-scan-ind:2, adv-noconn-ind:3, scan-rsp:4, unknown:5 }"></ArgTableRow>
 <ArgTableRow arg="time" typ="date"></ArgTableRow>

@@ -19,7 +19,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">接口名称，将包含在 mesh 中。</ArgTableRow>
 <ArgTableRow arg="mesh" typ="iface_enum" mandatory="1">该端口所属的 Mesh 接口。</ArgTableRow>
 <ArgTableRow arg="path-cost" typ="num">接口的路径开销，路由协议用它来确定“最佳”路径。默认值：`10`。</ArgTableRow>
@@ -33,7 +33,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="active-port-type" typ="enum (wireless | WDS | ethernet-mesh | ethernet-bridge | ethernet-mixed) { wireless:1, WDS:2, ethernet-mesh:3, ethernet-bridge:4, ethernet-mixed:5 }">实际使用的端口类型和状态。</ArgTableRow>
 <ArgTableRow arg="dr-address" typ="macAddr"></ArgTableRow>
 </ArgTable>

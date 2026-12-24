@@ -15,7 +15,7 @@ translation_source: "tm"
 
 通过此菜单，可以从本地主软件包服务器镜像软件包（适用于所有架构）。下载的软件包保存在根目录下的 `packs` 文件夹中。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">是否启用从本地软件包服务器定期检查和下载软件包。</ArgTableRow>
 <ArgTableRow arg="primary-server" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
@@ -28,6 +28,6 @@ translation_source: "tm"
 <ArgTableRow arg="password" typ="string">访问本地软件包服务器的密码。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="software-id" typ="string">设备的软件 ID。</ArgTableRow>
 </ArgTable>

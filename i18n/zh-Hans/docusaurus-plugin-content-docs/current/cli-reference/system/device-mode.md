@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 当前 Device-mode 设置。模式和各项功能的开关在启动时生效，只能通过 [`update`](./device-mode/update.md) 更改，且需要物理确认。详情请参阅 [Device mode](./device-mode.md) 指南。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="mode" typ="enum">
 当前设备模式。
 - `advanced` - 适用于 CCR 和 1100 系列设备；此前称为 `enterprise`。

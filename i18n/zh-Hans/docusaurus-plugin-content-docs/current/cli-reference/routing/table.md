@@ -18,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="U" typ="used">used</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">路由表的名称。</ArgTableRow>
 <ArgTableRow arg="fib" typ="switch" unset="1">指示该表中的路由是否会安装到 [FIB](../../user-guides/routing-and-networking-protocols/routing-decision.md#forwarding-information-base) 中的标志。</ArgTableRow>
 </ArgTable>

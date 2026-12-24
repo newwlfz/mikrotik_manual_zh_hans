@@ -15,7 +15,7 @@ translation_source: "llm"
 
 该命令用于监控 bonding 接口和 bonding 端口。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="mode" typ="enum (balance-rr | active-backup | balance-xor | broadcast | 802.3ad | balance-tlb | balance-alb) { balance-rr:0, active-backup:1, balance-xor:2, broadcast:3, 802.3ad:4, balance-tlb:5, balance-alb:6 }">当前使用的 bonding 模式。</ArgTableRow>
 <ArgTableRow arg="active-ports" typ="multi { array-id, port: iface_enum
  }">显示活动的 bonding 端口。</ArgTableRow>

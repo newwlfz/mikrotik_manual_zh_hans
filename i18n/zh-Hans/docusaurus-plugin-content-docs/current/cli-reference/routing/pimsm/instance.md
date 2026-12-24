@@ -19,7 +19,7 @@ instance 菜单定义 PIM-SM 的主要设置。该 instance 随后用于所有�
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="vrf" typ="enum">用于控制连接的 VRF 名称。</ArgTableRow>
 <ArgTableRow arg="name" typ="string">实例名称。</ArgTableRow>
 <ArgTableRow arg="afi" typ="enum (ip | ipv6)">

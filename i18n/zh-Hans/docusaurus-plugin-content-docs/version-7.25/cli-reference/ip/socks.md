@@ -15,7 +15,7 @@ translation_source: "tm"
 
 SOCKS 代理服务器在其 TCP 端口接受 SOCKS 客户端连接，并将其转发至所请求的目标，同时应用 [`access`](/docs/cli-reference/ip/access) 规则和可选的 [`users`](/docs/cli-reference/ip/users) 身份验证。有关详细信息，请参阅 [SOCKS](/docs/network-management/socks)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">是否运行 SOCKS 代理服务器。默认：`no`。</ArgTableRow>
 <ArgTableRow arg="port" typ="num">代理监听的 TCP 端口。默认：`1080`。</ArgTableRow>
 <ArgTableRow arg="connection-idle-timeout" typ="time">空闲的代理连接被终止前的时间。默认：`2m`。</ArgTableRow>

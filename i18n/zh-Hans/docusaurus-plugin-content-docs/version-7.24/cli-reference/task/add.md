@@ -13,7 +13,7 @@ translation_source: "llm"
 ## task/add
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="source" typ="string">应在后台执行的命令</ArgTableRow>
 <ArgTableRow arg="switch-to" typ="switch">立即切换到后台视图</ArgTableRow>
 <ArgTableRow arg="append" typ="switch">将输出追加到文件</ArgTableRow>

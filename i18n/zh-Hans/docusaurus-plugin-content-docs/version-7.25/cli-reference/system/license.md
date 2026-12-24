@@ -13,7 +13,7 @@ translation_source: "llm"
 ## system/license
 **类型：** 设置目录
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="software-id" typ="string" syscap="nochr">MikroTik 硬件和 x86 系统的唯一标识符，用于授权许可。绑定到设备存储。</ArgTableRow>
 <ArgTableRow arg="old-software-id" typ="string" syscap="nochr">上一软件 ID，在 ID 发生变化时显示。</ArgTableRow>
 <ArgTableRow arg="nlevel" typ="num" syscap="nochr">许可级别编号（0-6）。</ArgTableRow>

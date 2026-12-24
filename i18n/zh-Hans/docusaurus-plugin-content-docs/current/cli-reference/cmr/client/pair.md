@@ -14,12 +14,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 启动与 CMR 服务器的配对过程。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="username" typ="string" unset="1">CMR 服务器用户名。</ArgTableRow>
 <ArgTableRow arg="password" typ="string" unset="1">CMR 服务器密码。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="address (flags=46v)">CMR 服务器 IP 地址。</ArgTableRow>
 <ArgTableRow arg="status" typ="string">配对状态。</ArgTableRow>
 </ArgTable>

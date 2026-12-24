@@ -12,11 +12,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 当在 [`/ip/proxy`](/docs/cli-reference/ip/proxy/docs/cli-reference/ip/proxy) 中通过 `parent-proxy` 和 `parent-proxy-port` 设置父代理时，以下规则决定哪些请求直接发送到服务器。代理从上到下依次检查规则，第一条匹配的规则决定请求走向。未匹配任何规则的请求经父代理发送。若未设置父代理，所有请求均直接发送到服务器，该列表无效。匹配器的工作方式与 [`/ip/proxy/access`](./access.md) 相同。在匹配器值前添加 `!` 即可取反，例如 `src-address=!192.168.88.0/24`。示例请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled。该规则不被使用。新建规则默认启用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="src-address" typ="super { !
 , range: alt { ip4: ipRange
 , ip6: ip6Prefix
@@ -59,6 +59,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="hits" typ="num">该规则匹配的请求数。可使用 [`reset-counters`](./direct/reset-counters.md) 或 [`reset-counters-all`](./direct/reset-counters-all.md) 重置该计数。</ArgTableRow>
 </ArgTable>

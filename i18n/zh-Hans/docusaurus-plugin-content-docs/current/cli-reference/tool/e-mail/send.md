@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 通过 [`/tool/e-mail`](/docs/cli-reference/tool/e-mail/docs/cli-reference/tool/e-mail) 中的 SMTP 服务器发送一封电子邮件消息。命令参数会覆盖此邮件的服务器设置。结果显示在 `/tool/e-mail` 的 `last-status` 中。参阅 [电子邮件](../../../system-information-and-utilities.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="server" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
 , fqdn: string

@@ -20,7 +20,7 @@ translation_source: "tm"
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ports" typ="multi { array-id }" mandatory="1">VLAN 转换规则匹配的交换机端口。</ArgTableRow>
 <ArgTableRow arg="service-vlan-format" typ="enum (untagged-or-tagged | priority-tagged-or-tagged | tagged | any) { untagged-or-tagged:0, priority-tagged-or-tagged:1, tagged:2, any:3 }">VLAN 转换规则适用的带服务标签的帧类型。</ArgTableRow>
 <ArgTableRow arg="service-vid" typ="num">与服务标签的 VLAN ID 匹配。</ArgTableRow>

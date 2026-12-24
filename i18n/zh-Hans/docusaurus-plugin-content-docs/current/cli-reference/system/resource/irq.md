@@ -11,15 +11,15 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** Directory
 按中断源统计的 IRQ 计数器。使用 `cpu=auto` 时，IRQ 处理按中断计数进行均衡（NAPI 辅助）；仅在需要时将 IRQ 绑定到固定核心。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="o" typ="read-only">只读（CPU 分配由硬件固定）</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="cpu" typ="num">IRQ 绑定到的 CPU；`auto` 允许调度程序根据中断计数进行均衡</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="irq" typ="num">IRQ 标识号</ArgTableRow>
 <ArgTableRow arg="users" typ="object { user: alt { interface: iface_enum
 , other: string

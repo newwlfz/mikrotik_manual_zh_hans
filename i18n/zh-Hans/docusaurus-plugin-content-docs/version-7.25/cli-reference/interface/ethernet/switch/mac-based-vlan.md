@@ -23,7 +23,7 @@ translation_source: "llm"
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="src-mac-address" typ="macAddr" mandatory="1">匹配基于 MAC 的 VLAN 规则的源 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="new-service-vid" typ="num">对于匹配的数据包，新的服务 VLAN ID 将替换原来的服务 VLAN ID。</ArgTableRow>
 <ArgTableRow arg="new-customer-vid" typ="num">对于匹配的数据包，新的客户 VLAN ID 将替换原来的服务 VLAN ID。如果设置为 4095，则丢弃流量。</ArgTableRow>

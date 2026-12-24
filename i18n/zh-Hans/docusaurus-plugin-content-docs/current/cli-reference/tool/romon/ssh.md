@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 无需任何 IP 连通性，通过 [RoMON](../../../management-tools.md) 覆盖网络建立到路由器的 SSH 会话。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="macAddr">要连接的路由器的 RoMON ID（MAC 地址）</ArgTableRow>
 <ArgTableRow arg="command" typ="string">在远程路由器上运行的命令，而不是交互式会话</ArgTableRow>
 <ArgTableRow arg="user" typ="string">用于登录远程路由器的用户账户</ArgTableRow>

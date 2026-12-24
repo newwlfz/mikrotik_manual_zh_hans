@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 私钥支持 PEM 或 PKCS#8 格式。
 :::
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="private-key-file" typ="file">PEM 或 PKCS#8 格式的私有 RSA、Ed25519 或 ECDSA 密钥文件名。接受 P-256、P-384 和 P-521 曲线上的 ECDSA 密钥。</ArgTableRow>
 <ArgTableRow arg="passphrase" typ="string">私钥密码短语。</ArgTableRow>
 </ArgTable>

@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **软件包：** wireless-rep
 **类型：** 命令
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="ranges" typ="multi { array-id, range: string
  }"></ArgTableRow>
 <ArgTableRow arg="tx-chains" typ="ubit (0, 1, 2, 3)">用于发送的天线。默认值：0。</ArgTableRow>

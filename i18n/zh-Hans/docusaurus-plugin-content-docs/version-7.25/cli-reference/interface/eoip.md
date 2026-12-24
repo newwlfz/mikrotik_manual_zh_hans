@@ -15,12 +15,12 @@ translation_source: "tm"
 
 [Ethernet over IP (EoIP)](/docs/virtual-private-networks/eoip) 隧道是一种 MikroTik RouterOS 协议，用于通过 IP 网络在两台路由器之间创建以太网隧道。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">第 3 层最大传输单元。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">接口的媒体访问控制编号。地址编号管理机构 IANA 允许自由使用 00:00:5E:80:00:00 - 00:00:5E:FF:FF:FF 范围内的 MAC 地址。</ArgTableRow>
@@ -54,7 +54,7 @@ keepalive 参数设置隧道运行标志的保持时间间隔，即使隧道远�
 <ArgTableRow arg="loop-protect-disable-time" typ="time">设置检测到环路时禁用所选接口的时长。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num">隧道的实际最大传输单元。</ArgTableRow>
 <ArgTableRow arg="l2mtu" typ="num">[二层最大传输单元](/docs/hardware/mtu-in-routeros)。EoIP 不可配置。</ArgTableRow>
 <ArgTableRow arg="current-remote-address" typ="ipAddr">远程端的当前 IPv4 地址。</ArgTableRow>

@@ -18,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">接口所加入的实例。</ArgTableRow>
 <ArgTableRow arg="interfaces" typ="object { interface: iface_enum
  }" unset="1">模板适用的接口。多个接口以逗号分隔，例如 `lo,bridge`。</ArgTableRow>

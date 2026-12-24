@@ -18,6 +18,6 @@ translation_source: "llm"
 
 连接到处于可连接状态的 Bluetooth 设备。如果无法建立连接，该命令会以 `Connection failed` 结束。请参阅 [Bluetooth](../../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="pdev" typ="enum">要连接的设备：地址或 [`peripheral-devices`](../peripheral-devices.md) 中某个条目的名称。扫描器必须先收到该设备：不在该列表中的地址会被拒绝。</ArgTableRow>
 </ArgTable>

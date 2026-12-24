@@ -18,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="chain" typ="enum" mandatory="1">规则所属的链的名称。链中的规则按顺序执行。到达链末尾仍未 `accept` 的路由将被拒绝。</ArgTableRow>
 <ArgTableRow arg="rule" typ="remote">路由过滤语法中的规则，例如 `if (dst-len > 24) { reject }`。存在语法错误的规则不会被添加：命令会打印错误。</ArgTableRow>
 </ArgTable>

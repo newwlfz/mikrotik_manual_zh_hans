@@ -17,7 +17,7 @@ translation_source: "llm"
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="list" typ="enum" mandatory="1">参考名称。</ArgTableRow>
 <ArgTableRow arg="communities" typ="object">以 `admin:value1:value2` 格式表示的大团体列表，其中每个部分可为整数 [0..4294967295]。</ArgTableRow>
 <ArgTableRow arg="regexp" typ="string">用于匹配团体的正则表达式匹配器。仅包含 regexp 参数的团体集合不能用于追加或删除团体。</ArgTableRow>

@@ -20,7 +20,7 @@ translation_source: "llm"
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="new-dscp" typ="num">DSCP 到 DSCP 映射条目的新 DSCP 值。</ArgTableRow>
 </ArgTable>
 

@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 [Ethernet over IP (EoIP)](./eoip.md) 隧道是一种 MikroTik RouterOS 协议，用于通过 IP 网络在两台路由器之间创建以太网隧道。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">隧道名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">三层最大传输单元。默认值：`auto` — 路由器会从路径 MTU 中扣除 EoIP/IPv6 开销（在 1500 字节路径上 actual-mtu 为 1444）。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">接口的媒体访问控制编号。可接受任意值；自动生成的地址为本地管理地址。IANA 允许自由使用从 00:00:5E:80:00:00 到 00:00:5E:FF:FF:FF 的范围（私有单播）。</ArgTableRow>
@@ -51,7 +51,7 @@ Keepalive 默认启用（`10s,10`）。设置为禁用值（`0,0`、`off`、`non
 <ArgTableRow arg="loop-protect-disable-time" typ="time">检测到环路时接口被禁用的时长。`0` 表示永久禁用接口。默认：`5m`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num">隧道的实际最大传输单元。</ArgTableRow>
 <ArgTableRow arg="l2mtu" typ="num">[Layer2 最大传输单元](../../hardware/mtu-in-routeros.md)。EoIP 不可配置；显示为 65535。</ArgTableRow>
 <ArgTableRow arg="current-remote-address" typ="ip6Addr">隧道发送到的 IPv6 地址。当 `remote-address` 为 DNS 名称时，该地址即该名称解析到的地址。</ArgTableRow>

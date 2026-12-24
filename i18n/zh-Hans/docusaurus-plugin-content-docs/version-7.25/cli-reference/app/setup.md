@@ -17,7 +17,7 @@ translation_source: "llm"
 
 启动设置向导，该向导可自动完成 App 系统的网络、存储和镜像仓库配置。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="disk" typ="enum (none)">为应用安装选择的存储磁盘</ArgTableRow>
 <ArgTableRow arg="lan-bridge" typ="iface_enum { none }">为 Container 网络选择的 LAN 网桥接口</ArgTableRow>
 <ArgTableRow arg="router-ip-alt" typ="alt { router-ip-enum: enum

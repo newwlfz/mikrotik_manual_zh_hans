@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 NAT-PMP 服务的接口分配：连接 Internet 的接口（`external`）和 NAT-PMP 客户端所连接的接口（`internal`）。该列表仅接受一个外部接口（`only one external interface can be added to the list`）。请参阅 [NAT-PMP 指南页面](../../../firewall-and-quality-of-service.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">已禁用。该接口不被 NAT-PMP 使用。新建条目默认启用。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">接口名称。在 `internal` 接口上，服务监听客户端请求，并在组播组 224.0.0.1、UDP 端口 5350 上发送外部地址通告。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (external | internal)" mandatory="1">
 NAT-PMP 接口角色：

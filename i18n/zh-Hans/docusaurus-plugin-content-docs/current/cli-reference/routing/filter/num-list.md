@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="list" typ="enum" mandatory="1">列表的名称。名称相同的条目组成一个列表。</ArgTableRow>
 <ArgTableRow arg="range" typ="range">数字或数字范围，例如 `100-1500`。</ArgTableRow>
 </ArgTable>

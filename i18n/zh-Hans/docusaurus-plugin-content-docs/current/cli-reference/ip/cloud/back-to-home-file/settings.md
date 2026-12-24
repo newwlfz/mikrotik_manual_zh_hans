@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 File Share 服务状态：DNS 名称、证书以及与中继服务器的连接。该服务在第一个共享项添加到 [`/ip/cloud/back-to-home-file`](../back-to-home-file.md) 时启动，在最后一个共享项被删除时停止。有关说明，请参阅 [File Share 的工作原理](../../../../network-management/cloud/file-share.md#how-file-share-works)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="prefer-relay-code" typ="string">首选中继区域的代码，来自 `relay-regions`，例如 `EUR1`。当该值为空时，路由器根据往返时间（`relay-rtts`）选择中继。默认：空。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">当至少存在一个共享且服务正在运行时为 `yes`。删除最后一个共享后，该值变为 `no`。</ArgTableRow>
 <ArgTableRow arg="dns-name" typ="string">共享通过以下名称提供服务：`<serial>.routingthecloud.net`，序列号使用小写。当路由器使用中继时，该名称解析到中继。</ArgTableRow>
 <ArgTableRow arg="status" typ="string">

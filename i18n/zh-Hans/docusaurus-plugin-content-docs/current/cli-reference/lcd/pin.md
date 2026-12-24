@@ -19,7 +19,7 @@ translation_source: "llm"
 
 用于保护可更改路由器的 LCD 菜单的 PIN。参见 [LCD 触摸屏](../../hardware/lcd-touchscreen.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="pin-number" typ="string">LCD 在重启路由器、重置配置或添加地址前要求输入的 PIN。必须为四位数字。默认值：1234。</ArgTableRow>
 <ArgTableRow arg="hide-pin-number" typ="bool">LCD 是否使用星号隐藏输入的 PIN 数字。默认值：否。</ArgTableRow>
 </ArgTable>

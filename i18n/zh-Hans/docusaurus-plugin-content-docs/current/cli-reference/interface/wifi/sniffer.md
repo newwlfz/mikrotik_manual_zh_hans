@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 在 Wi-Fi 接口的信道上捕获 802.11 帧，并显示、保存到 pcap 文件，或通过 TZSP 流式传输这些帧。第一个参数为接口，`duration` 用于在指定时间后停止。无线射频需要 `sniffer` 硬件能力。请参阅 [WiFi](../wireless.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="stream-address" typ="address (flags=46v)">使用 TZSP 协议将捕获的帧流式传输到的目标地址。默认：none（不进行流式传输）。</ArgTableRow>
 <ArgTableRow arg="stream-rate" typ="num">TZSP 流的速率上限（每秒帧数）。</ArgTableRow>
 <ArgTableRow arg="stream-port" typ="num" unset="1"></ArgTableRow>

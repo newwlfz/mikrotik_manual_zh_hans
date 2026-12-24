@@ -13,7 +13,7 @@ translation_source: "llm"
 ## ip/ipsec/settings
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="xauth-use-radius" typ="bool">是否对 XAuth 用户使用 RADIUS 客户端。该属性仅适用于使用 IKEv1 交换模式的对等体。</ArgTableRow>
 <ArgTableRow arg="accounting" typ="bool">是否向 RADIUS 服务器发送 RADIUS 计费请求。使用 EAP Radius（auth-method=eap-radius）或带 XAuth 身份验证方法的预共享密钥（auth-method=pre-shared-key-xauth）时适用。</ArgTableRow>
 <ArgTableRow arg="interim-update" typ="time">连续两次 RADIUS 计费 Interim 更新之间的间隔。必须启用计费。</ArgTableRow>

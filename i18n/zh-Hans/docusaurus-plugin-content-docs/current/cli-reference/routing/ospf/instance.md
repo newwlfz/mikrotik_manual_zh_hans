@@ -18,7 +18,7 @@ OSPF 实例保存协议版本、router ID、重分发和过滤设置。区域、
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">OSPF 实例的名称。区域通过此名称引用该实例。</ArgTableRow>
 <ArgTableRow arg="version" typ="enum (2 | 3)">该实例将运行的 OSPF 版本（IPv4 使用 v2，IPv6 使用 v3）。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum">该 OSPF 实例所运行的 VRF 表。</ArgTableRow>

@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **系统能力：** storage
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">该条目是文件系统的根子卷，显示为 `<FS_ROOT>`；它随文件系统自动创建。</ArgTableRow>
 <ArgTableRow arg="S" typ="snapshot">该子卷是使用 `parent` 参数创建的快照。</ArgTableRow>
 <ArgTableRow arg="r" typ="read-only">该子卷为只读。</ArgTableRow>
@@ -21,7 +21,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="M" typ="mounted">子卷挂载在其 `mountpoint` 下（`mount=yes`）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="fs" typ="enum" mandatory="1">子卷所属 Btrfs 文件系统的标签，如 [`filesystem`](./filesystem.md) 中所示。</ArgTableRow>
 <ArgTableRow arg="parent" typ="enum">Subvolume the new subvolume is created from. With `parent`, the new subvolume becomes a snapshot of the parent and shares its content at the time of creation. See [Btrfs 子卷和快照](../../../storage/btrfs/snapshots.md).</ArgTableRow>
 <ArgTableRow arg="name" typ="string">子卷的名称。类似路径的名称（例如 `Snapshots/backup-10`）会将子卷置于另一个子卷内；此时 `top-level` 显示包含它的子卷。</ArgTableRow>
@@ -30,7 +30,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="mountpoint" typ="string">子卷所挂载的挂载点，相对于文件系统挂载点。默认为子卷名称。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="top-level" typ="enum">子卷所在的顶级子卷，例如 `Snapshots`；当子卷直接位于文件系统根目录下时为 `<FS_ROOT>`。</ArgTableRow>
 <ArgTableRow arg="fullname" typ="string">子卷在文件系统中的完整路径，例如 `Snapshots/backup-10`。</ArgTableRow>
 <ArgTableRow arg="uuid" typ="string">子卷的 UUID。</ArgTableRow>

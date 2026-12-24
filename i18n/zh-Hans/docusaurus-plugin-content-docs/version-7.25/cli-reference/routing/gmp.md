@@ -17,7 +17,7 @@ translation_source: "llm"
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interfaces" typ="object { interface: iface_enum
  }">接口名称，支持多个接口和接口列表。</ArgTableRow>
 <ArgTableRow arg="groups" typ="object { group: address (flags=46)

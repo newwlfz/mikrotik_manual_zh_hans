@@ -15,12 +15,12 @@ translation_source: "tm"
 
 静态 DNS 条目。路由器自行应答对这些名称的查询，无需向上游服务器查询，也将这些条目应用于上游 CNAME 应答的目标。对于已有静态条目的名称，其他记录类型的查询会发送至上游服务器，路由器转发该应答；当上游服务器无此记录时，路由器以 NOERROR 应答且不包含任何记录。每个名称和记录类型仅创建一个匹配条目：当多个条目匹配时，列表顺序不决定由哪个条目应答。示例请参阅 [DNS](/docs/network-management/dns)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">该条目由另一服务添加，而非用户添加。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">该条目已禁用，路由器会忽略它。新条目处于启用状态。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">条目的域名。路由器在匹配前会将查询名称转换为小写，因此匹配不区分大小写。</ArgTableRow>
 <ArgTableRow arg="regexp" typ="string">用于匹配查询名称的正则表达式，替代 `name`。路由器会将其与小写形式的名称进行匹配，因此请使用小写编写该表达式：包含大写字母的表达式永远不会匹配。路由器不会为正则表达式条目创建 PTR 记录。不要让正则表达式与同一名称的其他条目重叠：列表顺序并不决定多个匹配条目中哪一个作出应答。在命令行中，反斜杠写为 `\\`，`$` 写为 `\$`；例如，`regexp="^host[0-9]+\\.example\\.com\$"` 存储为 `^host[0-9]+\.example\.com$`。使用 `print` 检查存储的值。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (NXDOMAIN | A | NS | CNAME | MX | TXT | AAAA | SRV | FWD) { NXDOMAIN:65281, A:1, NS:2, CNAME:5, MX:15, TXT:16, AAAA:28, SRV:33, FWD:65280 }">

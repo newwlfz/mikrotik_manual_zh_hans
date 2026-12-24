@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 数据包嗅探器设置：捕获的数据包（`filter-*` 设置）、保存位置（内存和文件），以及是否流式传输到 TZSP 接收器。[`start`](./sniffer/start.md) 和 [`quick`](./sniffer/quick.md) 未指定过滤参数时，使用已保存的过滤条件。指定过滤参数时，仅使用本次运行指定的过滤条件；已保存的过滤条件不适用，且不会更改。详情请参阅 [数据包嗅探器](../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="only-headers" typ="bool">仅保存数据包头部，不保存载荷。数据包列表仍会显示原始数据包大小。默认：no。</ArgTableRow>
 <ArgTableRow arg="memory-limit" typ="num">用于捕获数据包的内存，单位为 KiB（10..4294967295）。超出部分按 `memory-scroll` 的设置处理。默认：100KiB。</ArgTableRow>
 <ArgTableRow arg="memory-scroll" typ="bool">达到 `memory-limit` 时的处理方式：`yes` 用新数据包替换最旧的数据包，因此内存中保留的是最新的数据包；`no` 保留最先捕获的数据包，不再保存后续数据包。默认：yes。</ArgTableRow>
@@ -123,6 +123,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="quick-show-frame" typ="bool">未指定 `show-frame` 参数时，[`quick`](./sniffer/quick.md) 是否显示帧内容。默认：no。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="running" typ="bool">嗅探器运行期间为 `yes`。</ArgTableRow>
 </ArgTable>

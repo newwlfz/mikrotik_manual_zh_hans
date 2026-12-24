@@ -15,11 +15,11 @@ translation_source: "tm"
 
 Scheduler 条目在设定的日期和时间、按设定的间隔重复、系统启动时或选定的工作日运行 RouterOS 命令或 `/system/script` 条目。示例及下次运行时间的计算方法，请参阅 [Scheduler](/docs/system-information-and-utilities/scheduler) 指南。`reset` 命令会清除 `on-event`，并将 `interval` 设置为 `0s`；该命令不会重置 `run-count`。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">已禁用的条目；启用前不会运行。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">条目名称。其运行时产生的日志消息将其称为 `scheduler:<name>`。</ArgTableRow>
 <ArgTableRow arg="start-date" typ="date">首次运行日期，格式为 `YYYY-MM-DD`（年份范围 1970..2106）。默认值：添加条目时的日期。</ArgTableRow>
 <ArgTableRow arg="start-time" typ="alt { startup: enum (startup) { startup:0xffffffff }
@@ -47,7 +47,7 @@ Scheduler 条目在设定的日期和时间、按设定的间隔重复、系统�
  }">这些命令运行时使用的策略。如果缺少某个策略，命令会在日志中失败并显示 `not enough permissions (9)`。详情请参阅 [脚本权限](/docs/developer-guides/scripting#script-permissions)。默认值：添加该条目的用户的策略，限于 `ftp`、`reboot`、`read`、`write`、`policy`、`test`、`password`、`sniff`、`sensitive` 和 `romon`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="owner" typ="string">添加该条目的用户。</ArgTableRow>
 <ArgTableRow arg="run-count" typ="num">自上次启动以来的运行次数。重启后重置为 0。</ArgTableRow>
 <ArgTableRow arg="next-run" typ="date">下次运行的日期和时间。没有待运行的任务时为空：运行后的 `interval=0s` 条目、`interval=0s` 的 `startup` 条目，或带有 `days=never` 的条目。</ArgTableRow>

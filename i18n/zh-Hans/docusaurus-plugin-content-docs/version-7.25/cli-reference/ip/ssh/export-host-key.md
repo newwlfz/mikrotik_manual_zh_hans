@@ -21,7 +21,7 @@ translation_source: "llm"
 导出 SSH 主机密钥需要 “sensitive” 用户策略。
 :::
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="key-file-prefix" typ="string">生成文件的前缀：例如 `my` 会为 RSA 主机密钥生成 `my_rsa.pem`（私钥）和 `my_rsa_pub.pem`（公钥），或为 Ed25519 主机密钥生成 `my_ed25519.pem` 和 `my_ed25519_pub.pem`。两个文件均为 PKCS#8 PEM 格式。</ArgTableRow>
 <ArgTableRow arg="passphrase" typ="string">私钥密码短语。</ArgTableRow>
 </ArgTable>

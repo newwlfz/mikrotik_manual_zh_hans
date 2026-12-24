@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 IPv6 防火墙地址列表是 IPv6 地址和前缀的命名集合，IPv6 filter、NAT、Mangle 和 raw 规则通过 `src-address-list` 和 `dst-address-list` 与该集合匹配。条目可在此处添加，也可通过规则动作 `add-src-to-address-list` 和 `add-dst-to-address-list` 添加，还可由列表中的 DNS 名称添加。这些动作会将数据包传递到下一条规则。IPv6 列表与 [`/ip/firewall/address-list`](./address-list.md) 中的 IPv4 列表相互独立，即使列表名称相同也是如此。参阅 [地址列表](../../../firewall-and-quality-of-service/firewall/address-lists.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">已禁用：条目保留在列表中，但不会匹配。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">动态：该条目带有超时时间，或是通过 `dynamic=yes`、带有时限的防火墙规则、`none-dynamic`、解析后的 DNS 名称或其他功能（DNS、DHCP Server）添加的。动态条目不会保存在配置或导出中，重启后会被清除。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="list" typ="enum" mandatory="1">地址列表的名称。使用新名称会创建列表。规则通过 `src-address-list` 和 `dst-address-list` 匹配该列表。</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { address: ip6Prefix
 , dns-name: string
@@ -27,6 +27,6 @@ IPv6 防火墙地址列表是 IPv6 地址和前缀的命名集合，IPv6 filter�
 <ArgTableRow arg="dynamic" typ="bool">设置为 `yes` 时，条目为动态（`D`）且无超时：不会保存在配置中，重启后会清除。默认值：no。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="creation-time" typ="date">条目的创建时间。静态条目在重启后保留此时间；导入的条目则采用导入时的时间。</ArgTableRow>
 </ArgTable>

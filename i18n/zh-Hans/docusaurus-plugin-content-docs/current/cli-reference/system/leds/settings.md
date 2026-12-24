@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 全局 LED 设置。详情请参阅 [LED 深色模式](../resource/hardware.md#turn-off-all-leds-led-dark-mode)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="all-leds-off" typ="enum (never | immediate | after-1min | after-1h) { never:0, immediate:1, after-1min:60, after-1h:3600 }">
 是否以及何时关闭设备的所有 LED（LED 暗色模式）。不支持该功能的设备会拒绝更改，并返回 `This feature is not supported on this board!`；部分设备会保持某些 LED 常亮，详情请参阅[设备列表](../resource/hardware.md#indoor-devices)：
 - `never`（默认）- LED 保持点亮。

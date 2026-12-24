@@ -15,12 +15,12 @@ translation_source: "llm"
 
 完整文档请参阅 [Socksify](../../network-management/socks/socksify.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled（默认设置）</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">Socksify 服务的名称</ArgTableRow>
 <ArgTableRow arg="connection-timeout" typ="num">连接建立期间等待 SOCKS 代理或目标响应的秒数，超时后中止并报错。设置为 0 可禁用超时（默认值：**60s**）</ArgTableRow>
 <ArgTableRow arg="port" typ="num">Socksify 服务使用的 TCP 端口（默认值：**952**）</ArgTableRow>

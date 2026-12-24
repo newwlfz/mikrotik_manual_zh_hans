@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 从本地软件包服务器下载已安装在路由器上且与路由器架构匹配的软件包。下载的软件包会保存在根目录中，并在下次重启时安装。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="download-beta" typ="bool">是否包含 beta 版本。若不包含，则不会下载服务器上的 beta 版本。</ArgTableRow>
 <ArgTableRow arg="reboot-after-download" typ="bool">所有软件包下载完成后是否自动重启设备。</ArgTableRow>
 </ArgTable>

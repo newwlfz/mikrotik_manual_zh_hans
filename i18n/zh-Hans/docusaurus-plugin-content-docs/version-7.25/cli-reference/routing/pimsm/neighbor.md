@@ -16,12 +16,12 @@ translation_source: "llm"
 
 neighbor 菜单显示所有检测到的、正在运行 PIM 的邻居及其状态。该菜单包含动态和只读条目。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="R" typ="designated-router">该邻居是网段上选举出的指定路由器（DR）。</ArgTableRow>
 <ArgTableRow arg="J" typ="join-tracking">该邻居支持加入跟踪。它会在 Hello 消息的 LAN Prune Delay 选项中设置 Tracking（T）位。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">此邻居所在 PIM 实例的名称。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46i)">显示邻居的 IP 地址以及检测到该邻居的本地接口。</ArgTableRow>
 <ArgTableRow arg="priority" typ="num">指示邻居的优先级值。</ArgTableRow>

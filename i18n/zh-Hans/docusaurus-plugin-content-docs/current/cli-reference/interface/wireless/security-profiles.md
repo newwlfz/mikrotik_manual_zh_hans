@@ -19,7 +19,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">安全配置文件的名称。</ArgTableRow>
 <ArgTableRow arg="mode" typ="enum (none | static-keys-optional | static-keys-required | dynamic-keys) { none:0, static-keys-optional:1, static-keys-required:2, dynamic-keys:3 }">
 安全配置文件的加密模式。

@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 Interworking 配置文件：AP 通告的 IEEE 802.11u Interworking 和 Hotspot 2.0（Release 1）信息。Beacon 帧和 Probe Response 帧携带 Interworking 元素（`network-type`、`internet`、`esr`、`uesa`、`venue`、`hessid`）、Roaming Consortium 元素以及 Hotspot 2.0 Indication。其余参数为 ANQP 元素，客户端会在关联前查询这些元素。在接口或配置配置文件上使用 `interworking=` 分配配置文件，或将参数以内联方式设置为 `interworking.<parameter>`。请参阅 [WiFi6 互通](../../../wireless/wifi/interworking-for-wifi6.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该配置文件已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="network-type" typ="enum (private | private-with-guest | public-chargeable | public-free | personal-device | emergency-only | test | wildcard) { private:0, private-with-guest:1, public-chargeable:2, public-free:3, personal-device:4, emergency-only:5, test:14, wildcard:15 }" unset="1">
 AP 在 Interworking 元素中通告的接入网络类型。客户端发送携带所需类型的探测请求，并且只接收来自该类型 AP 的响应，除非请求 `wildcard`。

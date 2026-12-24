@@ -15,12 +15,12 @@ translation_source: "llm"
 
 DNS 缓存中的所有记录，包括路由器为静态条目创建的 PTR 记录，以及解析器内部保留的记录。概述请参阅 [DNS](../../../../network-management/dns.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="S" typ="static">该记录来自 [`/ip/dns/static`](../static.md) 中的静态条目，例如为静态 `A` 或 `AAAA` 条目创建的 PTR 记录。</ArgTableRow>
 <ArgTableRow arg="N" typ="negative">缓存的否定应答：名称或记录类型不存在。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">记录的域名。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (A | NS | MD | MF | CNAME | SOA | MB | MG | MR | NULL | WKS | PTR | HINFO | MINFO | MX | TXT | AAAA | SRV) { A:1, NS:2, MD:3, MF:4, CNAME:5, SOA:6, MB:7, MG:8, MR:9, NULL:10, WKS:11, PTR:12, HINFO:13, MINFO:14, MX:15, TXT:16, AAAA:28, SRV:33 }">记录类型。</ArgTableRow>
 <ArgTableRow arg="data" typ="alt { address: ipAddr

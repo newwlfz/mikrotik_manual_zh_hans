@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 显示单个 MST 实例的网桥端口角色和状态。详情请参阅 [Spanning Tree Protocol](../../../../../bridging-and-switching/user-guides/spanning-tree-protocol.md#check-the-mstp-status)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="port" typ="iface_enum">条目的网桥端口。</ArgTableRow>
 <ArgTableRow arg="status" typ="enum (inactive | in-bridge | in-bridge | disabled)">
 当前端口状态。

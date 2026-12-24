@@ -19,7 +19,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">条目适用的接口。</ArgTableRow>
 <ArgTableRow arg="bandwidth" typ="num" unset="1">接口上 TE 隧道可预留的带宽，单位为比特/秒。</ArgTableRow>
 <ArgTableRow arg="k-factor" typ="num" unset="1"></ArgTableRow>
@@ -35,7 +35,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }" unset="1"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="remaining-bw" typ="num">未被隧道预留的带宽。</ArgTableRow>
 <ArgTableRow arg="remaining-bw-prios" typ="multi { array-id, remaining-bw-prio: num
  }"></ArgTableRow>

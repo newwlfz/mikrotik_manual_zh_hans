@@ -15,7 +15,7 @@ translation_source: "llm"
 
 从路由器根目录中的文件导入 SSH 公钥，并将其分配给用户。支持的格式：OpenSSH 单行格式、PKCS#1 PEM（“BEGIN RSA PUBLIC KEY”）和 PKCS#8/SPKI PEM（“BEGIN PUBLIC KEY”）。完整指南请参阅[用户](../../../authentication-authorization-accounting/user.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="public-key-file" typ="file">路由器根目录中密钥文件的名称。</ArgTableRow>
 <ArgTableRow arg="user" typ="enum">要分配该密钥的系统用户。</ArgTableRow>
 <ArgTableRow arg="info" typ="string">密钥的自由文本标签。</ArgTableRow>

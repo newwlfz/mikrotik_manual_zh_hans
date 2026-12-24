@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 连接跟踪所保存的 IPv6 连接列表。所有属性均为只读。请参阅[连接跟踪](../../../firewall-and-quality-of-service/connection-tracking.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="E" typ="expected">该连接由连接助手（`/ip/firewall/service-port`）预期，例如 FTP 会话的数据连接。</ArgTableRow>
 <ArgTableRow arg="S" typ="seen-reply">目标已回复：该连接已在两个方向上看到数据包。</ArgTableRow>
 <ArgTableRow arg="A" typ="assured">该连接已确保：当连接列表已满时，该连接不会被提前删除。</ArgTableRow>
@@ -26,7 +26,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="h" typ="uses-helper">由 `/ip/firewall/service-port` 的连接助手处理该连接。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="protocol" typ="enum ()">连接协议。</ArgTableRow>
 <ArgTableRow arg="src-address" typ="ip6Addr">连接的源 IP 地址。</ArgTableRow>
 <ArgTableRow arg="src-port" typ="num">连接的源端口。</ArgTableRow>

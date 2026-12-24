@@ -20,7 +20,7 @@ translation_source: "llm"
 <ArgTableRow arg="I" typ="inactive"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="switch" typ="enum">安装该规则的控制器名称。</ArgTableRow>
 <ArgTableRow arg="version" typ="num">安装该流表项的交换机的 OpenFlow 协议版本。</ArgTableRow>
 <ArgTableRow arg="match" typ="string">流表项所匹配的匹配字段。</ArgTableRow>

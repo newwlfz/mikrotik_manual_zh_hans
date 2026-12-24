@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 上次运行 [`start`](./start.md) 捕获的数据包，保存在内存中，在嗅探器停止后保留 10 分钟，或保留至下次启动。`time` 以秒为单位计数，从捕获开始计时，显示精确到微秒。参阅 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="time" typ="num">数据包相对于捕获开始的时间偏移，单位为秒，精度为微秒。</ArgTableRow>
 <ArgTableRow arg="num" typ="num">数据包序号，第一个捕获的数据包从 0 开始编号。</ArgTableRow>
 <ArgTableRow arg="direction" typ="enum (rx | tx) { rx:0, tx:1 }">数据包相对于路由器的方向，`rx` 表示接收，`tx` 表示发送。</ArgTableRow>

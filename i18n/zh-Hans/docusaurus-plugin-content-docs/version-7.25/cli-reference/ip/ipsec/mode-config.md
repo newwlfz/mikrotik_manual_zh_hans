@@ -31,12 +31,12 @@ Cisco Unity Split DNS 属性（属性类型 28675）和 RFC8598 属性（属性�
 不能同时使用 `system-dns` 和 `static-dns`；ROS 仅可使用一个 DNS。
 :::
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">是否为默认项。</ArgTableRow>
 <ArgTableRow arg="R" typ="responder">该项是否作为响应方。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">mode-config 条目名称。</ArgTableRow>
 <ArgTableRow arg="responder" typ="bool">指定该配置作为发起方（客户端）还是响应方（服务器）工作。发起方会向响应方请求 mode-config 参数。</ArgTableRow>
 <ArgTableRow arg="system-dns" typ="bool">启用该选项后，DNS 地址将取自 /ip/dns。</ArgTableRow>

@@ -13,7 +13,7 @@ translation_source: "llm"
 ## tool/graphing 
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="store-every" typ="enum (5min | hour | 24hours) { 5min:1, hour:2, 24hours:3 }"></ArgTableRow>
 <ArgTableRow arg="page-refresh" typ="enum (never) { never:0x0 }">刷新 HTML 页面的频率（以秒为单位）</ArgTableRow>
 </ArgTable>

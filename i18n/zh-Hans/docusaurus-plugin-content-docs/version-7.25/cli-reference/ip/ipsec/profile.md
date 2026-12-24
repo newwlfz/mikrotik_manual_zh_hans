@@ -15,11 +15,11 @@ translation_source: "tm"
 
 配置文件定义了在 Phase 1 期间用于 IKE 协商的参数集。这些参数可与其他对等体配置共享。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">是否为默认项。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="hash-algorithm" typ="enum (md5 | sha1 | sha256 | sha384 | sha512)">哈希算法。</ArgTableRow>
 <ArgTableRow arg="prf-algorithm" typ="enum (auto | sha1 | sha256 | sha384 | sha512)">PRF 算法（仅 IKEv2）。</ArgTableRow>

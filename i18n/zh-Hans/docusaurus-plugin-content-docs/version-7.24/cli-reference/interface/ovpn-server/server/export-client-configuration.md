@@ -13,7 +13,7 @@ translation_source: "llm"
 ## interface/ovpn-server/server/export-client-configuration
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="server" typ="enum"></ArgTableRow>
 <ArgTableRow arg="server-address" typ="string">客户端用于连接此 VPN 服务器的公网 IP 地址或 DNS 名称</ArgTableRow>
 <ArgTableRow arg="ca-certificate" typ="file">客户端 ovpn 配置使用的 CA 证书</ArgTableRow>

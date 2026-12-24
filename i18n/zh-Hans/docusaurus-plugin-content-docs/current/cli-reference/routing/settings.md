@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## routing/settings
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="single-process" typ="bool">启用后，所有路由相关进程会合并为一个路由进程，以减少 RAM 占用。使用默认 `input.affinity` 和 `output.affinity` 的 BGP 会话仍拥有各自的进程。禁用时，路由相关进程会单独运行，在某些环境中可提高性能和稳定性。默认情况下，仅 RAM 不超过 64 MB 的设备启用 single-process。此更改需要重启才能生效。</ArgTableRow>
 <ArgTableRow arg="dynamic-in-chain" typ="enum" unset="1">用于处理所有动态添加路由的链名称。</ArgTableRow>
 <ArgTableRow arg="connected-in-chain" typ="enum" unset="1">用于处理 `connected` 路由的链名称。</ArgTableRow>

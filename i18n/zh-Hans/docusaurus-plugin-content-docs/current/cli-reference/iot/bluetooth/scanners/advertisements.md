@@ -17,7 +17,7 @@ translation_source: "llm"
 
 扫描器已收到的广播报告。该列表最多保存 1024 条报告：列表满时，每条新报告都会替换最旧的一条。可使用 `print where` 按任意属性过滤该列表。[`clear`](./advertisements/clear.md) 会清空该列表。请参阅 [Bluetooth](../../../../internet-of-things.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="device" typ="enum">接收该报告的 Bluetooth 设备。</ArgTableRow>
 <ArgTableRow arg="pdu-type" typ="enum (adv-ind | adv-direct-ind | adv-scan-ind | adv-noconn-ind | scan-rsp | unknown) { adv-ind:0, adv-direct-ind:1, adv-scan-ind:2, adv-noconn-ind:3, scan-rsp:4, unknown:5 }">广播的 PDU 类型：`adv-ind`、`adv-direct-ind`、`adv-scan-ind`、`adv-noconn-ind`、`scan-rsp` 或 `unknown`。</ArgTableRow>
 <ArgTableRow arg="time" typ="date">收到该报告的日期和时间。</ArgTableRow>

@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 显示 MST 实例的状态：该实例的区域根网桥，以及此网桥上该实例的根端口。请参阅 [Spanning Tree Protocol](../../../../bridging-and-switching/user-guides/spanning-tree-protocol.md#check-the-mstp-status)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="state" typ="enum (disabled | disabled | enabled | enabled)">显示网桥接口处于启用还是禁用状态。</ArgTableRow>
 <ArgTableRow arg="identifier" typ="num">MST 实例标识符。</ArgTableRow>
 <ArgTableRow arg="current-mac-address" typ="macAddr">网桥的当前 MAC 地址。</ArgTableRow>

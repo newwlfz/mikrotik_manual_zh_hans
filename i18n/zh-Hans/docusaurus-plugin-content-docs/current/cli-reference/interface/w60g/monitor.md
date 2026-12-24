@@ -19,7 +19,7 @@ translation_source: "llm"
 
 显示链路的当前状态。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="connected" typ="bool">链路是否已连通。</ArgTableRow>
 <ArgTableRow arg="frequency" typ="num">链路的频率，单位为 MHz。</ArgTableRow>
 <ArgTableRow arg="remote-address" typ="multi { array-id, remote-address: macAddr

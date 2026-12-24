@@ -15,7 +15,7 @@ translation_source: "tm"
 
 跟踪到目标主机的路径：发送 TTL 递增的探测数据包，并列出作出响应的路由器，提供每一跳的丢包和往返统计信息。该跟踪每秒重复一次，直至手动停止、`count` 轮次完成或 `duration` 结束。有关示例以及如何解读结果，请参阅 [Traceroute](/docs/diagnostics-monitoring-and-troubleshooting/traceroute)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="address (flags=46viD)">目标的 IP 或 IPv6 地址，或 DNS 名称。名称由路由器的 DNS 解析器解析。请参阅 [address flags](/docs/cli-reference/tool/traceroute#address-flags)。</ArgTableRow>
 <ArgTableRow arg="port" typ="num">使用 `protocol=udp` 的探测数据包的目标 UDP 端口。每个探测数据包都使用相同的端口。默认值：33434。</ArgTableRow>
 <ArgTableRow arg="size" typ="num">每个探测数据包作为完整 IP 数据包的大小（以字节为单位），包括 IP 头部。默认值：28，即不带有效载荷的 IPv4 探测数据包。</ArgTableRow>
@@ -37,7 +37,7 @@ translation_source: "tm"
 <ArgTableRow arg="interface" typ="iface_enum">用于发送探测的接口。当没有经过该接口的路由覆盖目标时，路由器会将目标视为直接连接在该接口上，并为其发送 ARP 请求。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="object { address: alt { name: string
 , address: ip6Addr
  }

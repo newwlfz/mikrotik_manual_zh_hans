@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** 目录
 带计数器和状态的接口列表。每个接口行统计自身的数据包和字节数；以 `fp` 开头的数值表示该流量中 Fast Path 所占的比例（由 CPU 精简转发的流量；硬件卸载的流量不计入其中），`tx-queue-drop` 统计因接口队列而丢弃的数据包数。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">dynamic（自动创建）</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
@@ -21,13 +21,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="w" typ="power-limited">power-limited（在 PoE-out 板上功率预算生效）</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口名称</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">Configured MTU: the IP (Layer-3) MTU, the largest IP packet the interface sends without fragmentation. See [RouterOS 中的 MTU](../hardware/mtu-in-routeros.md).</ArgTableRow>
 <ArgTableRow arg="l2mtu" typ="num">配置的二层 MTU：接口发送的不含 MAC 头的最大帧。VLAN 接口的 L2MTU 比其父接口低 4 字节。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="default-name" typ="string">接口的出厂名称</ArgTableRow>
 <ArgTableRow arg="type" typ="string">接口类型</ArgTableRow>
 <ArgTableRow arg="actual-mtu" typ="num">生效的 MTU（硬件/驱动程序协商）</ArgTableRow>

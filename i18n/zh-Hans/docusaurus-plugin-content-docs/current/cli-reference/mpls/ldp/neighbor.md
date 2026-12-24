@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 已发现和静态配置的 LDP 邻居。动态邻居无法删除：要重启其会话，请禁用并启用 LDP 实例。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
@@ -28,13 +28,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="d" typ="on-demand">下游按需标签分发。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="transport" typ="address (flags=46vi)" mandatory="1">远端传输地址。</ArgTableRow>
 <ArgTableRow arg="send-targeted" typ="bool" unset="1">指定是否尝试发送定向 hello，用于定向（非直连）LDP 会话。</ArgTableRow>
 <ArgTableRow arg="tcp-md5-key" typ="string" unset="1">用于以 [RFC 2385](https://www.rfc-editor.org/rfc/rfc2385) 中所述的 TCP MD5 签名认证与该邻居的 LDP 会话的 TCP 连接的密钥。对于该邻居，此密钥会覆盖 LDP 实例的 [`tcp-md5-key`](/docs/cli-reference/mpls/ldp/docs/cli-reference/mpls/ldp#tcp-md5-key)。会话两端必须使用相同的密钥。留空则使用实例密钥。更改密钥会终止与该邻居的会话。最多 80 个字符。密钥属于敏感信息：`print` 会将其隐藏，`/export` 也不会将其包含在内，除非指定 `show-sensitive`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="peer" typ="object { peer-id: composite { id: ipAddr
 , namespace: num
  }

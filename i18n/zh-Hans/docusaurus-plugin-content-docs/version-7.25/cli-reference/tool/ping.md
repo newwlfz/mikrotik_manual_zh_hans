@@ -15,7 +15,7 @@ translation_source: "tm"
 
 向主机发送 ICMP 回显请求（IPv4）或 ICMPv6 回显请求（IPv6），并显示每次回复的往返时间、TTL 和状态，然后显示摘要。`/ping` 是 `/tool/ping` 的简写形式。使用 `arp-ping` 或 `nd-ping` 时，路由器改为发送 ARP 请求或 IPv6 邻居请求；将 MAC 地址指定为 `address` 时，发送 MAC Ping。在脚本中，该命令返回回复数量。完整文档请参阅 [Ping](/docs/diagnostics-monitoring-and-troubleshooting/ping)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="address (flags=46v%Dm)">要 Ping 的主机：IPv4 或 IPv6 地址、DNS 名称，或用于 MAC Ping 的 MAC 地址。路由器使用自身的 DNS 设置解析名称。IPv6 链路本地地址和 MAC 地址以接口作为后缀，例如 `fe80::1%ether1` 或 `00:11:22:33:44:55%ether1`；不带后缀的 MAC Ping 会从所有接口发出。详情请参阅[地址标志](/docs/cli-reference/tool/ping#address-flags)。</ArgTableRow>
 <ArgTableRow arg="interval" typ="time">两次请求之间的时间，`00:00:00.010..00:00:05`（10 ms 至 5 s）。晚于该间隔到达的应答视为超时。默认值：1s。</ArgTableRow>
 <ArgTableRow arg="size" typ="num">每个请求的大小（以字节为单位），按包含 IP 头的整个 IP 数据包计算，IPv4 为 `28..65535`，IPv6 为 `48..65535`。`size=1500` 是 Ethernet 链路上的全尺寸数据包。大于出接口 MTU 的请求会被分片，除非设置了 `do-not-fragment`。默认值：56。</ArgTableRow>
@@ -32,7 +32,7 @@ translation_source: "tm"
 <ArgTableRow arg="vrf" typ="enum">ping 运行所在的 VRF。仅接受 VRF；为策略路由而存在的路由表会被拒绝，并提示 `input does not match any value of vrf`。默认：main。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="seq" typ="num">该行所回应的请求编号。对多播请求的回复共享同一个编号。</ArgTableRow>
 <ArgTableRow arg="host" typ="alt { ipv6-address: ip6Addr
 , mac-address: macAddr

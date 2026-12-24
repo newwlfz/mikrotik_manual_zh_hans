@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/snmp` 菜单用于启用 SNMP 代理并设置其常规行为：用于向 SNMPv3 客户端标识路由器的引擎 ID、代理应答所使用的地址和 VRF，以及 Trap 的发送方式。该代理默认关闭。实际可进行读写的团体（community）在 `/snmp/community` 菜单中定义。配置示例请参阅 [SNMP 指南](./snmp.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">SNMP 代理是否应答查询并发送 trap。默认值：no。</ArgTableRow>
 <ArgTableRow arg="contact" typ="string">管理联系人信息，任何采集器均可读取。默认值：空。</ArgTableRow>
 <ArgTableRow arg="location" typ="string">管理位置信息，任何采集器均可读取。默认值：空。</ArgTableRow>
@@ -43,6 +43,6 @@ trap 协议的版本。
 <ArgTableRow arg="vrf" typ="enum">SNMP 代理运行所在的 VRF。到达其他 VRF 的请求不会得到回复。默认：`main`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="engine-id" typ="string">代理的完整 SNMP engine ID：前缀 `80003a8c04` 后接以 ASCII 十六进制表示的 `engine-id-suffix` 值；后缀为空时使用自动生成的 ID。SNMPv3 客户端使用该值寻址代理，并在每个请求中都包含该值。</ArgTableRow>
 </ArgTable>

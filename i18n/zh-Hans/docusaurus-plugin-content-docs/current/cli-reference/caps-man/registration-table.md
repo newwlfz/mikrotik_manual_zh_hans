@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 连接到 CAPs 的客户端。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum">客户端的 CAP 接口。</ArgTableRow>
 <ArgTableRow arg="ssid" typ="string">客户端所连接的 SSID。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">客户端的 MAC 地址。</ArgTableRow>

@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 移除配置，重启路由器并应用默认配置（如果已安装自定义默认配置脚本，则应用该脚本）。在交互式会话中，命令会先询问 `Dangerous! Reset anyway? [y/N]:`。用户将被删除，`admin` 会恢复默认密码；文件会保留。请参阅[配置管理](../../getting-started/configuration-management.md#reset-the-configuration)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="keep-users" typ="bool">保留用户及其密码。</ArgTableRow>
 <ArgTableRow arg="keep-apps" typ="bool"></ArgTableRow>
 <ArgTableRow arg="no-defaults" typ="bool">复位后不会应用默认配置。</ArgTableRow>

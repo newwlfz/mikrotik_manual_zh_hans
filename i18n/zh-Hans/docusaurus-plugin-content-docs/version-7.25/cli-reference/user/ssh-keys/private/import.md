@@ -15,7 +15,7 @@ translation_source: "llm"
 
 从路由器根目录的文件中导入 SSH 私钥。支持的格式包括：PKCS#1 PEM RSA（“BEGIN RSA PRIVATE KEY”）、PKCS#8（“BEGIN PRIVATE KEY”）和加密的 PKCS#8（“BEGIN ENCRYPTED PRIVATE KEY”，需要 `passphrase`）。OpenSSH 格式的私钥（“BEGIN OPENSSH PRIVATE KEY”）会被拒绝。完整指南请参阅 [用户](../../../../authentication-authorization-accounting/user.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="private-key-file" typ="file">路由器根目录中的密钥文件名。</ArgTableRow>
 <ArgTableRow arg="user" typ="enum">拥有该密钥的系统用户。</ArgTableRow>
 <ArgTableRow arg="passphrase" typ="string">加密密钥文件的密码短语。</ArgTableRow>

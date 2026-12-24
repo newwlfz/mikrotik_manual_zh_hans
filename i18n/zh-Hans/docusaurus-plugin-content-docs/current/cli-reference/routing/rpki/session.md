@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 RPKI 组的 RTR 会话状态：每个已启用的 `/routing/rpki` 条目各占一行。请参阅 [RPKI](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="group" typ="enum">RPKI 会话组。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46i)">验证器的地址。</ArgTableRow>
 <ArgTableRow arg="port" typ="num">验证器的 TCP 端口。</ArgTableRow>

@@ -16,13 +16,13 @@ translation_source: "llm"
 
 [ZeroTier](../virtual-private-networks/zerotier.md) 网络 hypervisor 是一个独立的网络虚拟化引擎，实现以太网虚拟化层。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="online">实例是否在线。</ArgTableRow>
 <ArgTableRow arg="F" typ="tcp-fallback">TCP 回退是否处于激活状态。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">实例名称。</ArgTableRow>
 <ArgTableRow arg="disabled" typ="bool">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="port" typ="num">实例监听的端口号。</ArgTableRow>
@@ -36,7 +36,7 @@ translation_source: "llm"
  }">用于故障转移的备用接口优先级。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="identity.public" typ="string">实例的公共标识。</ArgTableRow>
 <ArgTableRow arg="state" typ="string">实例的当前状态。</ArgTableRow>
 <ArgTableRow arg="moons" typ="multi { array-id, moon: string

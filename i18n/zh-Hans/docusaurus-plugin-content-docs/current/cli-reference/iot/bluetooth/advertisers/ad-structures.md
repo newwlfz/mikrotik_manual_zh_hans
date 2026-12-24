@@ -18,7 +18,7 @@ translation_source: "llm"
 
 AD 结构：[广播者](../advertisers.md) 广播的有效载荷片段。在此处创建这些结构，然后在广播者的 `ad-structures` 属性中列出它们的名称。删除结构也会将其从广播者中移除。请参阅 [Bluetooth](../../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">AD 结构的名称。广播者通过此名称引用该结构。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (short-local-name | complete-local-name | service-data | manufacturer-data) { short-local-name:8, complete-local-name:9, service-data:22, manufacturer-data:255 }" mandatory="1">
 AD 结构的类型。它设置结构的类型八位组以及 `data` 的格式。

@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 为该配置文件在指定的日期和时间段关联限制。如果配置文件中的限制未覆盖某个时间，则其用户无法登录。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="profile" typ="enum" mandatory="1">配置文件的名称。</ArgTableRow>
 <ArgTableRow arg="limitation" typ="enum" mandatory="1">限制的名称。</ArgTableRow>
 <ArgTableRow arg="from-time" typ="time">限制开始的时间。默认值：`0s`。</ArgTableRow>

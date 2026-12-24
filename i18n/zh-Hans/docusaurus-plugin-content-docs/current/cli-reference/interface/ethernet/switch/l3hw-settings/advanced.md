@@ -15,7 +15,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 未经 MikroTik 技术支持或 MikroTik 认证路由工程师指示，不建议更改高级 L3HW 设置。应用不正确的设置可能导致 L3HW 无法正常工作。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="route-queue-limit-high" typ="num" syscap="!switch-marvell">当 [`route-queue-size`](/docs/cli-reference/interface/ethernet/switch/l3hw-settings/docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor#route-queue-size) 超过此值时，交换机驱动程序将停止路由索引。降低此值可加快路由处理速度，但会增加路由在 RouterOS 中出现与写入硬件内存之间的延迟。设置为 **0** 时，只要处理队列中存在任何路由就会禁用路由索引——CPU 使用效率最高，但硬件卸载前的延迟最长。仅适用于只有静态路由的场景。不建议与路由协议（如 BGP 或 OSPF）一起使用，尤其是在路由表频繁变化时。</ArgTableRow>
 <ArgTableRow arg="route-queue-limit-low" typ="num" syscap="!switch-marvell">当 [`route-queue-size`](/docs/cli-reference/interface/ethernet/switch/l3hw-settings/docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor#route-queue-size) 降至该值时，重新启用路由索引。该值不得超过上限。设置为 **0** 会指示交换机驱动程序在下一次硬件卸载尝试之前处理所有待处理路由。虽然这是期望的行为，但在持续收到 BGP 路由更新时，可能会完全阻塞硬件卸载。</ArgTableRow>
 <ArgTableRow arg="shwp-reset-counter" typ="num">在路由表发生此数量的更改后，重置最短硬件前缀（SHWP）并尝试进行完整路由表卸载。  

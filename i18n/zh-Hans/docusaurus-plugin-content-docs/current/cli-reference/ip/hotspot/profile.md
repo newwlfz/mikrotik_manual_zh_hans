@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/ip/hotspot/profile` 菜单列出服务器配置文件。配置文件保存 HotSpot 服务器共享的设置：登录页面的地址和 DNS 名称、登录方式、HTML 目录以及 RADIUS 设置。请参阅 [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">默认配置文件。无法删除。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="hotspot-address" typ="ipAddr">HotSpot 服务的 IP 地址，即登录页面的地址。</ArgTableRow>
 <ArgTableRow arg="dns-name" typ="string">登录页面的 DNS 名称。路由器会将该名称解析为 HotSpot 地址并提供给客户端。留空时，登录页面使用 IP 地址。</ArgTableRow>

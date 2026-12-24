@@ -15,6 +15,6 @@ translation_source: "llm"
 **系统能力：** storage
 **类型：** 命令
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="output" typ="string">修复工具的输出，末尾为类似 `...: clean, 12/61056 files, 139612/244140 blocks` 的摘要行。</ArgTableRow>
 </ArgTable>

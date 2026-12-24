@@ -18,11 +18,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">端口的描述性名称。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">与该端口关联的接口名称。必填。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="first-header" typ="enum (mac | vlan | ip | udp | raw | ipv6 | tcp) { mac:1, vlan:2, ip:3, udp:4, raw:5, ipv6:6, tcp:7 }">从该接口发出的数据包的建议首个报头。可用于创建数据包模板。</ArgTableRow>
 </ArgTable>

@@ -19,7 +19,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 导出 SSH 主机密钥需要 “sensitive” 用户策略。
 :::
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="key-file-prefix" typ="string">生成文件的前缀：例如，`my` 会为 RSA 主机密钥生成 `my_rsa.pem`（私钥）和 `my_rsa_pub.pem`（公钥），为 Ed25519 生成 `my_ed25519.pem` 和 `my_ed25519_pub.pem`，或为任意 ECDSA 曲线生成 `my_ecdsa.pem` 和 `my_ecdsa_pub.pem`。两个文件均为 PKCS#8 PEM 格式。</ArgTableRow>
 <ArgTableRow arg="passphrase" typ="string">私钥密码短语。</ArgTableRow>
 </ArgTable>

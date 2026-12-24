@@ -13,14 +13,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 在以太网链路上创建 MACsec 接口，并查看其安全通道（SC）和安全关联（SA）统计信息。接口可以携带 `comment`，新接口默认启用。RouterOS 在两端对等设备上使用匹配的静态 CAK 和 CKN 值；不支持自动 dot1x 密钥下发。`tx-sc-*` 和 `rx-sc-*` 行是每个 SC 的聚合计数器，而 `tx-sa-*` 和 `rx-sa-*` 行是各个 SA 槽位的数组。有关配置、MTU、协商和故障排查，请参阅 [MACsec](./macsec.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="inactive">MACsec 接口未处于活动状态。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">MACsec 接口已通过配置禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">MACsec 接口正在运行。</ArgTableRow>
 <ArgTableRow arg="H" typ="hw-offloaded">该接口的 MACsec 处理已主动卸载到受支持的硬件。该标志并不仅仅表示硬件具备相应能力。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">MACsec 接口的名称。默认：`macsec1`。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">MACsec 接口上流量的最大传输单元，单位为字节。MACsec L2MTU 自动设置为父接口 L2MTU 减去 32 字节的 MACsec 开销，无法直接更改。默认：`1468`。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">用于创建 MACsec 的父以太网接口。一个父接口只能供一个 MACsec 接口使用。若父接口已属于某个网桥，则会生成无效的 MACsec 接口，详细信息为 `Interface is already a slave`；此时应将 MACsec 接口添加到网桥。</ArgTableRow>
@@ -29,7 +29,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="profile" typ="enum">提供有序加密套件列表和密钥服务器优先级的 MACsec 配置文件。默认值：`default`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">
 当前 MACsec 接口状态。
 - `disabled` - 接口已禁用。

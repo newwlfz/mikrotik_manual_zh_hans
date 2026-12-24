@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 发送给 DHCP Client 的设置。服务器向客户端发送包含客户端地址的网络条目的设置。详情请参阅 [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">网络是动态创建的。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="composite { address: ipAddr
 , netmask: num [ .. 32]
  }">此条目适用的网络，例如 `192.168.88.0/24`。</ArgTableRow>

@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 队列类型：用于排队算法的具名设置集合。Simple queues、queue trees 和 interface queues 均会使用它们。请参阅[队列类型](../../firewall-and-quality-of-service/queues/queue-types.md)指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">默认队列类型。可以更改其设置，但无法删除。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">队列类型的名称。</ArgTableRow>
 <ArgTableRow arg="kind" typ="enum (bfifo | pfifo | red | sfq | pcq | mq-pfifo | none | codel | fq-codel | cake) { bfifo:1, pfifo:2, red:3, sfq:4, pcq:5, mq-pfifo:6, none:7, codel:8, fq-codel:9, cake:10 }" mandatory="1">Queuing algorithm of the type. `none` means no software queue. See [队列类型](../../firewall-and-quality-of-service/queues/queue-types.md) for a description of each kind.</ArgTableRow>
 <ArgTableRow arg="bfifo-limit" typ="num">队列大小（字节）。默认值：`15000`。</ArgTableRow>

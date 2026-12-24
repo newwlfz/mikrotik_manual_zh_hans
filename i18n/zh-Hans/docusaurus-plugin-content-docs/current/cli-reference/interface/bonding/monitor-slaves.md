@@ -18,12 +18,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="P" typ="partner">partner</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="bond" typ="iface_enum">要监控的绑定接口。</ArgTableRow>
 <ArgTableRow arg="once" typ="bool">只显示一次监控输出，而不是持续显示。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="port" typ="iface_enum">已使用的绑定端口。</ArgTableRow>
 <ArgTableRow arg="key" typ="num">显示本地 LACP 聚合密钥。低 6 位根据各端口的链路速率和双工模式自动分配。高 10 位可通过 lacp-user-key 设置手动指定。</ArgTableRow>
 <ArgTableRow arg="flags" typ="string">

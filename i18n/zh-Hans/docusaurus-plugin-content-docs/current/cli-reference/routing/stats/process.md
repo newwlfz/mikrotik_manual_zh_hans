@@ -16,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="A" typ="abandoned">abandoned</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="tasks" typ="multi { task: string
  }">在该进程中运行的路由任务，例如 `fib`、`ospf` 或 `bgp-IP-192.0.2.1`。</ArgTableRow>
 <ArgTableRow arg="private-mem-blocks" typ="num">私有内存只能由分配它的任务使用。</ArgTableRow>

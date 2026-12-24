@@ -21,7 +21,7 @@ translation_source: "llm"
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum { all }" mandatory="1">用于 RoMON 的接口名称或接口列表。</ArgTableRow>
 <ArgTableRow arg="forbid" typ="bool">匹配的接口是允许还是禁止加入 RoMON 网络。</ArgTableRow>
 <ArgTableRow arg="cost" typ="num">端口的开销。所有具体端口条目的优先级都高于 `interface=all` 的通配符条目。</ArgTableRow>

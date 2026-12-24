@@ -18,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="Y" typ="managed">managed</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="alt { interface: iface_enum
 , interface-list: enum
  }" mandatory="1">要添加到网桥的接口或接口列表。</ArgTableRow>

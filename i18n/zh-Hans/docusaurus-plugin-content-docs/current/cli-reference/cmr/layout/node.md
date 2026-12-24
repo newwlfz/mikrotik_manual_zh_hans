@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 拓扑中特定节点的配置。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">节点名称。</ArgTableRow>
 <ArgTableRow arg="layout" typ="enum" mandatory="1">节点将显示所在的布局名称。</ArgTableRow>
 <ArgTableRow arg="device" typ="enum" unset="1">节点在拓扑中将代表的设备名称。与 `target-layout` 参数互斥。</ArgTableRow>

@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 显示以太网接口的链路状态，对于 SFP 和 QSFP 接口，还会显示模块信息和诊断信息。详情请参阅 [Monitor](../../../wired-connections.md#monitor)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口的名称。</ArgTableRow>
 <ArgTableRow arg="status" typ="enum (unknown | link-ok | no-link | initializing | auto-init-failed)">
 接口的当前链路状态。

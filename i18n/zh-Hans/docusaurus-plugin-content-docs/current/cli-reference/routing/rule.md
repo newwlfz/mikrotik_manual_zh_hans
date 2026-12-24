@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="*" typ="default">default</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="src-address" typ="address (flags=64iv/)" unset="1">要匹配的源地址。</ArgTableRow>
 <ArgTableRow arg="dst-address" typ="address (flags=64iv/)" unset="1">要匹配的目标地址。</ArgTableRow>
 <ArgTableRow arg="routing-mark" typ="enum" unset="1">匹配特定的路由标记。</ArgTableRow>

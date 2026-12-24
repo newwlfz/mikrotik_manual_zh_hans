@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `wireless` 软件包的 CAPsMAN 设置。参见 [CAPsMAN 的工作原理](../../wireless/abgn/capsman/ap-controller-capsman.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">是否在此路由器上运行 CAPsMAN。默认：否。</ArgTableRow>
 <ArgTableRow arg="certificate" typ="enum (none | auto) { auto:0 }">
 CAPsMAN 用于与 CAP 建立 DTLS 连接的证书。
@@ -37,7 +37,7 @@ CAPsMAN 何时将 CAP 升级到与自身相同的 RouterOS 版本。
 <ArgTableRow arg="require-peer-certificate" typ="bool">CAPsMAN 是否拒绝没有其证书颁发机构所签发证书的 CAP。启用后，CAP 无法获取其第一个证书；更改该设置会重新连接所有 CAP。默认：否。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="generated-certificate" typ="enum (none)">CAPsMAN 为 `certificate=auto` 创建的证书。</ArgTableRow>
 <ArgTableRow arg="generated-ca-certificate" typ="enum (none)">CAPsMAN 为 `ca-certificate=auto` 创建的证书颁发机构。</ArgTableRow>
 </ArgTable>

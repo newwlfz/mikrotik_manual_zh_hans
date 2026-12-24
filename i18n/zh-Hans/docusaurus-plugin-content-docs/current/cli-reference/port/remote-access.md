@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 通过网络远程访问串行设备：RouterOS 将 `/port` 列表中的某个端口与网络中的对端连接。该端口必须空闲；请先从串行控制台释放 `serial0`。详情请参阅 [端口](../../hardware/ports.md#access-a-serial-device-remotely)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">该条目处于非活动状态。</ArgTableRow>
 <ArgTableRow arg="A" typ="active">客户端已连接；`active-peer` 和 `active-peer-port` 显示该客户端。</ArgTableRow>
@@ -21,7 +21,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="L" typ="logging-active">数据正在记录到 `log-file`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="port" typ="enum">来自 `/port` 列表的端口名称。</ArgTableRow>
 <ArgTableRow arg="channel" typ="num">要使用的端口通道，`0..4294967295`。如果该端口只有一个通道，则通道号始终为 `0`。默认值：`0`。</ArgTableRow>
 <ArgTableRow arg="remote-addresses" typ="object { peer-spec: super { addr0: address (flags=46/)
@@ -43,7 +43,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="log-file" typ="string">记录通信内容的日志文件名称。留空（默认）将禁用日志记录。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="active-peer" typ="ip6Addr">已连接客户端的地址。</ArgTableRow>
 <ArgTableRow arg="active-peer-port" typ="num">已连接客户端的源端口。</ArgTableRow>
 </ArgTable>

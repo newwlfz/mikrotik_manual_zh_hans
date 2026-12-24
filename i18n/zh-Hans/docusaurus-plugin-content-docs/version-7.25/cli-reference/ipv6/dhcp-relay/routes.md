@@ -15,7 +15,7 @@ translation_source: "llm"
 
 启用了 `store-relayed-bindings=yes` 的 DHCPv6 中继从服务器回复中找到的绑定。中继通过客户端为每个委派前缀添加路由。详情请参阅 [DHCP Relay](../../../network-management/dhcp/relay.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="relay" typ="enum">检测到该绑定的 DHCPv6 中继。</ArgTableRow>
 <ArgTableRow arg="prefix" typ="ip6Prefix">委派的前缀或分配的地址。</ArgTableRow>
 <ArgTableRow arg="peer-address" typ="ip6Addr">客户端的地址，通常为其链路本地地址，用作该路由的网关。</ArgTableRow>

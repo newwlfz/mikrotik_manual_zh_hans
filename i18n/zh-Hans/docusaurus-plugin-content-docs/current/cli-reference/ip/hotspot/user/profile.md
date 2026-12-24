@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/ip/hotspot/user/profile` 菜单列出用户配置文件。配置文件包含用户共享的设置：速率限制、超时时间、设备数量、地址列表以及登录和注销脚本。请参阅 [HotSpot](../../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">默认配置文件。无法删除。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="address-pool" typ="enum (none) { none:0 }">HotSpot 地址转换中，该配置文件的用户获取地址所使用的 IP 地址池。默认：`none`。</ArgTableRow>
 <ArgTableRow arg="session-timeout" typ="time">用户被注销前的时间。用户可再次登录。`0s` - 无限制。</ArgTableRow>

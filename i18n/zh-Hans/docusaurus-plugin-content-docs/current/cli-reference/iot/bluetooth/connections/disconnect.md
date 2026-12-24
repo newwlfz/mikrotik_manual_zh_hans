@@ -18,6 +18,6 @@ translation_source: "llm"
 
 断开与已连接的 Bluetooth 设备的连接。请参阅 [Bluetooth](../../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="pdev" typ="enum ()">已连接的设备：其地址或名称见 [`peripheral-devices`](../peripheral-devices.md)。</ArgTableRow>
 </ArgTable>

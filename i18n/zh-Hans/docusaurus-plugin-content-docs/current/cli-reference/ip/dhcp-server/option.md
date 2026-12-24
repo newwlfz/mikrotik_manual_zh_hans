@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 DHCP Server 可发送的附加选项。使用 `dhcp-option` 将其分配给网络、服务器或租约，或将其分组为选项集。当同一选项在多个级别设置时，租约优先于服务器，服务器优先于网络。示例请参阅 [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">选项的名称，在分配选项时使用。</ArgTableRow>
 <ArgTableRow arg="code" typ="alt { number: num [1 .. 254]
 , option: enum (vendor-specific) { vendor-specific:43 }
@@ -34,6 +34,6 @@ DHCP Server 可发送的附加选项。使用 `dhcp-option` 将其分配给网�
 <ArgTableRow arg="force" typ="bool">是否在客户端未于参数请求列表（option 55）中请求该选项时仍发送该选项。不启用时，仅向请求该选项的客户端发送。默认值：no。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="raw-value" typ="string">发送时的选项值，以十六进制表示。依赖客户端或网络的变量仅在发送该选项时填入。</ArgTableRow>
 </ArgTable>

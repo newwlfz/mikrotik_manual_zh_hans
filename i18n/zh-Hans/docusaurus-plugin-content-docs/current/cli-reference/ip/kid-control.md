@@ -12,14 +12,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 Kid Control 的 Profiles：每天允许的时间以及孩子设备的速率限制。参见 [Kid Control](./kid-control.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该配置文件已禁用，不会限制其设备。</ArgTableRow>
 <ArgTableRow arg="P" typ="paused">该配置文件已暂停：其设备已被阻止。</ArgTableRow>
 <ArgTableRow arg="B" typ="blocked">该配置文件中的设备现已被阻止。</ArgTableRow>
 <ArgTableRow arg="L" typ="rate-limited">该配置文件中的设备现已被限速。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">配置文件的名称，通常为子项的名称。</ArgTableRow>
 <ArgTableRow arg="sun" typ="multi { time: composite { start: time [0 .. 86400]
 , end: time [0 .. 86400]

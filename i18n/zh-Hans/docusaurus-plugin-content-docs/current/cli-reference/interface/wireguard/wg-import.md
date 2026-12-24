@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/wireguard/wg-import
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="config-file" typ="file">包含要导入的 WireGuard 配置的文件路径。</ArgTableRow>
 <ArgTableRow arg="config-string" typ="string">要直接导入的 WireGuard 配置字符串。自 RouterOS 7.19 版本起可用。</ArgTableRow>
 </ArgTable>

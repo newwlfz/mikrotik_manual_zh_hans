@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 根据参数构建路由过滤规则，并以注释 `added by filter-wizard` 将其添加到链的末尾。该命令会打印它添加的规则，或打印错误，错误还会以 `route` 和 `error` 主题记录到日志中。值前面的 `!` 会对匹配条件取反，例如 `dst=!192.0.2.0/24` 得到 `dst != 192.0.2.0/24`。请参阅[路由选择与过滤](../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="chain" typ="enum">添加规则的链。</ArgTableRow>
 <ArgTableRow arg="dst" typ="super { !
 , dst: alt { dst-list: enum
@@ -178,6 +178,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="rpki-verify" typ="enum" unset="1">在当前链中启用来自指定 RPKI 组的 RPKI 验证</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="result" typ="string">向导添加的规则，或错误。</ArgTableRow>
 </ArgTable>

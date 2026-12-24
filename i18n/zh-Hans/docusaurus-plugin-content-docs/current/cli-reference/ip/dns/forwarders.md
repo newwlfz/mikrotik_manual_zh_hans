@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 用于静态 `FWD` 条目的上游服务器命名组：将 [`/ip/dns/static`](./static.md) 中条目的 `forward-to` 设置为转发器名称。每个查询在 `dns-servers` 和 `doh-servers` 中依次选择下一台服务器（轮询）。无响应的服务器不会被跳过：分配给它的查询在 `query-total-timeout` 后会以 SERVFAIL 失败，因此仅列出可正常工作的服务器。示例请参阅 [DNS](../../../network-management.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">转发器已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">转发器的名称，在静态 `FWD` 条目中用作 `forward-to`。</ArgTableRow>
 <ArgTableRow arg="dns-servers" typ="multi { address (flags=46D)
  }">转发器的 DNS 服务器，以 IP 地址或 DNS 名称表示，例如 `dns-servers=1.1.1.1,8.8.8.8`。</ArgTableRow>

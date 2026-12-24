@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **系统能力：** storage
 **类型：** 目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (receive | send)" mandatory="1">
 Direction of the Btrfs transfer:
 - `receive` - receive a Btrfs send stream at `file`, for example the destination side of a snapshot backup between two RouterOS devices.
@@ -32,7 +32,7 @@ Transfers use the SSH user key authentication of `/user/ssh-keys`. See [Btrfs �
 <ArgTableRow arg="ssh-user" typ="string">在远程设备上用于身份验证的 SSH 用户；必须在远程设备上为 `ssh-user` 导入本地用户的 SSH 密钥。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="bytes" typ="num">到目前为止已传输的字节数。</ArgTableRow>
 <ArgTableRow arg="status" typ="string">传输状态，例如 `done`，或错误消息。</ArgTableRow>
 </ArgTable>

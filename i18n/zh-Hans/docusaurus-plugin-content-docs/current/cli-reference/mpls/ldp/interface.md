@@ -18,7 +18,7 @@ LDP 发送 Hello 报文并发现邻居的接口。在连接到其他 LDP 路由�
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="enum ()" mandatory="1">LDP 将在其中侦听数据的接口或接口列表名称。</ArgTableRow>
 <ArgTableRow arg="hello-interval" typ="time" unset="1">路由器在指定接口上发送的 hello 数据包之间的时间间隔。默认值为 5s。</ArgTableRow>
 <ArgTableRow arg="hold-time" typ="time" unset="1">指定在接口上发现邻居后，将其声明为不可达之前的时间间隔。默认值为 15s。</ArgTableRow>

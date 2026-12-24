@@ -14,11 +14,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 路由器作为客户端连接的 MQTT 代理（服务器）。使用 [`connect`](./connect.md) 建立连接，或由 `auto-connect` 保持连接。已连接的代理无法删除：请先断开连接。示例请参阅 [MQTT](../../../internet-of-things.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="W" typ="遗嘱消息已启用">代理条目包含遗嘱（已设置 `will-topic` 和 `will-message`）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">代理条目的名称。`connect`、`disconnect`、`publish`、`subscribe` 和 `unsubscribe` 命令以及订阅均通过此名称引用该代理。</ArgTableRow>
 <ArgTableRow arg="address" typ="string" mandatory="1">代理的 IP 地址或主机名。</ArgTableRow>
 <ArgTableRow arg="port" typ="num">代理的 TCP 端口，`0..4294967295`。`ssl=yes` 不会改变该端口：请设置代理的 TLS 端口，通常为 8883。默认：1883。</ArgTableRow>
@@ -36,6 +36,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="parallel-scripts-limit" typ="num">此代理的订阅中可同时运行的 `on-message` 脚本数量，`3..1000`。达到限制时，新消息不会启动其脚本：该消息仍会被添加到接收列表中，并且日志中会显示 `Too many broker scripts already running`。当大量消息到达时，较低的限值可降低 CPU 负载。默认：3。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="connected" typ="bool">路由器是否与代理保持已打开的连接。</ArgTableRow>
 </ArgTable>

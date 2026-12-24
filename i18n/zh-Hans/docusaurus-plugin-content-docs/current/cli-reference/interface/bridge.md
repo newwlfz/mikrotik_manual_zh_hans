@@ -26,7 +26,7 @@ translation_source: "llm"
 <ArgTableRow arg="R" typ="running">running</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">网桥接口的名称。默认值：bridgeN。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">
 最大传输单元。默认情况下，网桥使用所有关联网桥端口中的最低 MTU 值。没有任何网桥端口时，网桥的默认 MTU 值为 1500。该值可手动设置，但不得超过网桥的 L2MTU 或最低的网桥端口 L2MTU。如果添加的新网桥端口其 L2MTU 小于网桥的 `actual-mtu`（由 `mtu` 属性设置），则手动设置的值将被忽略，网桥将按 `mtu=auto` 已设置的方式运行。
@@ -182,7 +182,7 @@ RouterOS 使用的常见地址：
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num">网桥当前实际使用的 MTU 值，当设置 `mtu=auto` 时，该值派生自关联网桥端口中的最低 MTU 值。</ArgTableRow>
 <ArgTableRow arg="l2mtu" typ="num">网桥可发送的不含 MAC 头的帧的最大大小。网桥会自动将此值设置为所有关联网桥端口中最低的 L2MTU 值。该值无法手动更改。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">网桥接口当前使用的 MAC 地址。该地址根据 `auto-mac` 自动选择，或通过 `admin-mac` 手动设置。</ArgTableRow>

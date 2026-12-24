@@ -13,7 +13,7 @@ translation_source: "llm"
 ## routing/igmp-proxy 
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="robustness" typ="num">IGMP Proxy 的 robustness 值，用作查询的重传次数和丢失数据包的容忍度。未单独设置 robustness 的接口将继承该值。</ArgTableRow>
 <ArgTableRow arg="query-interval" typ="time">通过下游接口发送 IGMP Query 报文的频率。</ArgTableRow>
 <ArgTableRow arg="query-response-interval" typ="time">等待 IGMP Query 报文响应的时间长度。</ArgTableRow>

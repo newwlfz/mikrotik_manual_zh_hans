@@ -22,7 +22,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="map" typ="enum">映射表的名称。如果未设置，将修改标准（内置）映射表。</ArgTableRow>
 <ArgTableRow arg="dscp" typ="multi { dscp-range: range [0 .. 63]
  }" mandatory="1">用于查找的 DSCP 值。</ArgTableRow>

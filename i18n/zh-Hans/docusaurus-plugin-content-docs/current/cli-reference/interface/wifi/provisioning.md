@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="radio-mac" typ="macAddr" unset="1">匹配具有此 MAC 地址的射频，如 `/interface/wifi/radio` 所示。</ArgTableRow>
 <ArgTableRow arg="identity-regexp" typ="string" unset="1">匹配系统标识与此正则表达式匹配的 CAP 的射频。</ArgTableRow>
 <ArgTableRow arg="common-name-regexp" typ="string" unset="1">匹配证书通用名称与此正则表达式匹配的 CAP 的射频。`/interface/wifi/capsman/remote-cap` 显示通用名称。</ArgTableRow>

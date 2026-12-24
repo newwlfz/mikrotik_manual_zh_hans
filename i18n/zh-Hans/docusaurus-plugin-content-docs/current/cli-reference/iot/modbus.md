@@ -17,7 +17,7 @@ translation_source: "llm"
 
 Modbus 服务的设置。请参阅 [Modbus](./modbus.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="disabled" typ="bool">Modbus 服务是否被禁用。默认值：yes。</ArgTableRow>
 <ArgTableRow arg="hardware-port" typ="enum">该服务使用的 `/port` 中的端口。默认值：modbus。</ArgTableRow>
 <ArgTableRow arg="tcp-port" typ="num">设备用于 Modbus TCP 通信的 TCP 端口。范围：1..65535。默认值：502。</ArgTableRow>

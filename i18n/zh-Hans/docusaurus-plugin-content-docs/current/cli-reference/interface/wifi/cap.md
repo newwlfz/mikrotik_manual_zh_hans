@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 由 CAPsMAN 管理的接入点的 CAP 设置。请参阅 [WiFi CAPsMAN](./capsman.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">该接入点是否作为 CAP 工作。CAP 模式（`/system/reset-configuration caps-mode=yes`）可启用该功能。默认值：no。</ArgTableRow>
 <ArgTableRow arg="discovery-interfaces" typ="multi { array-id, interface: iface_enum
  }" unset="1">CAP 通过二层发现查找 CAPsMAN 所使用的接口。CAP 会连接到在其中找到的任意 CAPsMAN。CAP 模式会设置 `bridgeLocal`。</ArgTableRow>
@@ -36,7 +36,7 @@ CAP 的证书。
 <ArgTableRow arg="mld-datapath" typ="enum" unset="1">CAPsMAN 在 CAP 上创建的 MLD 接口的数据路径。CAP 模式会设置 `capdp`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="requested-certificate" typ="enum (none)">CAP 在执行 `certificate=request` 后收到的证书，例如 `CAP-48A98AE02BFE`。</ArgTableRow>
 <ArgTableRow arg="locked-caps-man-common-name" typ="string">CAP 所锁定到的 CAPsMAN 的证书通用名称（`lock-to-caps-man=yes`）。</ArgTableRow>
 <ArgTableRow arg="current-caps-man-address" typ="address (flags=46mi)">CAP 所连接的 CAPsMAN 的地址。</ArgTableRow>

@@ -37,7 +37,7 @@ CRS 交换机支持灵活的多级隔离功能，可用于用户访问控制、�
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ports" typ="multi { array-id }">隔离/泄漏端口。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (src | dst) { src:0, dst:1 }">
 隔离/泄漏条目的查找类型：
@@ -60,18 +60,18 @@ CRS 交换机支持灵活的多级隔离功能，可用于用户访问控制、�
 
 端口隔离：限制端口进入的流量可以转发到的交换机端口。隔离仅在同一交换机芯片的端口之间生效。请参阅 [交换芯片功能](../../../../bridging-and-switching/switch-chip-features.md) 的端口隔离章节。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid">无效：交换芯片不使用该设置。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="forwarding-override" typ="multi { array-id, port: alt { port: enum
 , interface-list: enum
  }
  }">入站流量转发到的交换端口。交换端口名称和接口列表可以组合使用：所有指定接口列表中的端口都会添加到显式列出的端口。接口列表只会添加端口，无法从解析后的集合中排除端口。该设置仅影响入站流量：未设置 `forwarding-override` 的端口可以向所有交换端口发送数据包。在 Marvell Prestera 交换芯片上，空值（`forwarding-override=""`）不转发到任何端口，使用 `unset` 可移除隔离。硬件卸载的 bonding 接口不会在此菜单中列出，请在每个 bond 成员端口上设置该属性。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">交换端口名称。</ArgTableRow>
 <ArgTableRow arg="switch" typ="enum">端口所属的交换组。</ArgTableRow>
 <ArgTableRow arg="current-forwarding-override" typ="multi { array-id, port: enum

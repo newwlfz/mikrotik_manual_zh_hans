@@ -13,13 +13,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 [IPIP](./ipip.md)（IP-in-IP）是 RFC 2003 中定义的隧道协议，用于在外层 IPv4 报头中封装 IPv4 数据包。外层报头使用 IP 协议号 4，防火墙通过 `protocol=ipencap` 匹配该协议。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">接口是否为动态创建。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">IPIP 隧道的三层最大传输单元。默认值：`auto`，此时将 `actual-mtu` 设置为底层接口的 MTU 减去 20 字节（用于外部 IPv4 头部）。固定值会覆盖此计算结果。</ArgTableRow>
 <ArgTableRow arg="local-address" typ="ipAddr">路由器上供 IPIP 隧道使用的 IP 地址。远端路由器必须能够到达该地址，并将其作为 `remote-address`。</ArgTableRow>
@@ -43,7 +43,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="allow-fast-path" typ="bool">是否允许 FastPath 处理。默认：`yes`。使用 IPsec 隧道时必须禁用。启用 FastPath 后，已建立流的数据包可绕过防火墙，因此规则计数器不会显示每个数据包。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num">隧道的实际最大传输单元：隧道可接受的最大内部数据包。`mtu=auto` 时，该值跟随底层接口的 MTU 减去外层报头大小，并在启用 IPsec 时变小。</ArgTableRow>
 <ArgTableRow arg="current-remote-address" typ="ipAddr">远端的当前 IP 地址。</ArgTableRow>
 </ArgTable>

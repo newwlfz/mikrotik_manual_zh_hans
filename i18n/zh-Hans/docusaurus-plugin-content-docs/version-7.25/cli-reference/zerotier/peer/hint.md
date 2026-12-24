@@ -14,11 +14,11 @@ translation_source: "llm"
 **包：** zerotier
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum" mandatory="1">ZeroTier 实例名称。</ArgTableRow>
 <ArgTableRow arg="identity" typ="string" mandatory="1">对等端的 ZeroTier 身份。</ArgTableRow>
 <ArgTableRow arg="addresses" typ="multi { array-id, array-id, address: composite { addr: address (flags=46)

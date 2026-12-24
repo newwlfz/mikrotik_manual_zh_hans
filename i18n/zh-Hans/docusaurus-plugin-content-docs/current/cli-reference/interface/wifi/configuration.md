@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 配置文件：接口的运行设置，例如 mode、SSID、country 和发射功率，以及该接口使用的其他配置文件。在接口上通过 `configuration=` 分配配置文件。在接口上设置的值优先于分配给该接口的配置文件，后者优先于配置配置文件中的值，后者优先于分配给该配置文件的配置文件。请参阅 [WiFi](../wireless.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该配置文件已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="security" typ="enum" unset="1">此配置配置文件使用的[安全配置文件](./security.md)。</ArgTableRow>
 <ArgTableRow arg="interworking" typ="enum" unset="1">此配置配置文件使用的[互通配置文件](./interworking.md)。</ArgTableRow>

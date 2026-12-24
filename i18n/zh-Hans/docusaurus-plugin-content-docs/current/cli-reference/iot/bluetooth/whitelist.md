@@ -18,11 +18,11 @@ translation_source: "llm"
 
 当扫描器的 `filter-policy` 为 `whitelist` 时，扫描器接受的广播者地址（参见 [`scanners`](./scanners.md)）。条目可以带有注释，该注释会在条目匹配的广播报告中显示为 `filter-comment`。参见 [Bluetooth](../../../internet-of-things.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用，扫描器不会使用它。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="device" typ="enum" mandatory="1">该条目所适用的 Bluetooth 设备，来自 [`/iot/bluetooth`](/docs/cli-reference/iot/bluetooth/docs/cli-reference/iot/bluetooth)。</ArgTableRow>
 <ArgTableRow arg="address-type" typ="enum (public | random | any) { public:0, random:1, any:2 }" mandatory="1">
 广播者必须使用的地址类型。

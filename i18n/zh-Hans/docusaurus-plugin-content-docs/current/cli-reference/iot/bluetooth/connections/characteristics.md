@@ -18,7 +18,7 @@ translation_source: "llm"
 
 已连接设备所支持的特征。请参阅 [Bluetooth](../../../../internet-of-things.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">特征名称，例如 `Device Name`。</ArgTableRow>
 <ArgTableRow arg="uuid" typ="string">特征的 UUID，例如 `2a00`。`read`、`write`、`subscribe` 和 `unsubscribe` 命令使用该值。</ArgTableRow>
 <ArgTableRow arg="handle" typ="num"></ArgTableRow>

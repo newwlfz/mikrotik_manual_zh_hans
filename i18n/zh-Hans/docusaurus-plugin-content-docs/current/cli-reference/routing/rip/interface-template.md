@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum" mandatory="1">该模板所属的 RIP 实例。</ArgTableRow>
 <ArgTableRow arg="interfaces" typ="object { interface: iface_enum
  }" unset="1">RIP 运行所在的接口或接口列表。</ArgTableRow>

@@ -18,7 +18,7 @@ translation_source: "llm"
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="multihop" typ="bool"></ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum"></ArgTableRow>
 <ArgTableRow arg="remote-address" typ="address (flags=46i)"></ArgTableRow>

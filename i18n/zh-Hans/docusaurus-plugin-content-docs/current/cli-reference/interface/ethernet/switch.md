@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 CRS1xx 和 2xx 系列交换机的全局参数。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">交换机的名称。</ArgTableRow>
 <ArgTableRow arg="bridge-type" typ="enum (customer-vid-used-as-lookup-vid | service-vid-used-as-lookup-vid) { customer-vid-used-as-lookup-vid:0, service-vid-used-as-lookup-vid:1 }">定义将哪个 VLAN 标签用作 Lookup-VID。Lookup-VID 是所有基于 VLAN 的查找所使用的 VLAN 键。</ArgTableRow>
 <ArgTableRow arg="drop-if-no-vlan-assignment-on-ports" typ="multi { array-id }">如果未应用基于 MAC 或基于协议的 VLAN 分配，也未应用 Ingress VLAN Translation，则这些端口会丢弃帧。</ArgTableRow>
@@ -101,7 +101,7 @@ IPv4 组播桥接的查找模式。
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">交换芯片的名称，例如 `switch1`。其他交换菜单通过该名称引用芯片（`switch=switch1`）。</ArgTableRow>
 <ArgTableRow arg="mirror-source" typ="iface_enum { none:0 }" syscap="switch-mirror1">选择单个镜像源端口。入站和出站流量将发送到 `mirror-target` 端口。`mirror-target` 端口必须属于同一交换机。Marvell Prestera 交换芯片没有此属性：请在 `/interface/ethernet/switch/port` 中使用 `mirror-ingress` 和 `mirror-egress` 选择源端口。默认值：`none`。</ArgTableRow>
 <ArgTableRow arg="mirror-target" typ="iface_enum { none:0, cpu:0xffffffff }" syscap="switch-mirror-prestera">
@@ -124,7 +124,7 @@ IPv4 组播桥接的查找模式。
 <ArgTableRow arg="qos-hw-offloading" typ="bool" deprecated="1" syscap="crs_prestera">服务质量硬件卸载。已弃用，在受支持的交换机芯片上始终启用。保留该值是为了向后兼容。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum">交换机芯片的型号，例如 `Marvell-98DX3236` 或 `Atheros-8327`。</ArgTableRow>
 <ArgTableRow arg="driver-rx-byte" typ="multi { counter: num
  }"></ArgTableRow>

@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 按下 Reset 按钮时运行脚本。请参阅 [模式按钮和复位按钮](../resource/hardware.md#mode-and-reset-buttons)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">启用或禁用按钮。默认值：`no`。</ArgTableRow>
 <ArgTableRow arg="hold-time" typ="composite { min: time [0 .. 60]
 , max: time [0 .. 60]

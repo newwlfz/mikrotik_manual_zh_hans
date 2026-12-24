@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 配置设备的风扇和温度监控行为。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="fan-full-speed-temp" typ="num">设置风扇转速提升至最大可能 RPM 的温度值。风扇控制器从 CPU、PHY、switch 和 SFP 读取温度，并根据温度最高的组件调整风扇转速。范围：-273..65。默认：65。</ArgTableRow>
 <ArgTableRow arg="fan-target-temp" typ="num">设置温度最高组件的目标温度。风扇控制器调整风扇行为，使温度保持在目标范围内。范围：-273..65。默认：58。</ArgTableRow>
 <ArgTableRow arg="fan-min-speed-percent" typ="num">设置风扇转速的最低百分比，使风扇转速不低于该值。默认值因风扇控制器芯片而异；当前设备默认为 12。范围：0..100。</ArgTableRow>
@@ -29,7 +29,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="cpu-overtemp-startup-delay" typ="time">设置启动后延迟多久启用过温监控。默认：1m。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="active-fan" typ="enum (auxiliary | main | none) { auxiliary:0, main:1, none:2 }">当前正在使用的风扇。</ArgTableRow>
 <ArgTableRow arg="active-fan2" typ="enum (auxiliary | main | none) { auxiliary:0, main:1, none:2 }">当前正在使用的第二个风扇。</ArgTableRow>
 </ArgTable>

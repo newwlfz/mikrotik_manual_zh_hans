@@ -18,7 +18,7 @@ translation_source: "llm"
 <ArgTableRow arg="R" typ="responder">responder</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="responder" typ="bool">对端应请求或发送配置</ArgTableRow>
 <ArgTableRow arg="system-dns" typ="bool">向对端发送系统 DNS 服务器</ArgTableRow>

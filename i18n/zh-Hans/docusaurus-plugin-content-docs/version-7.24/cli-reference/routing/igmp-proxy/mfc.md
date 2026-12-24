@@ -24,7 +24,7 @@ RouterOS 支持 IGMP Proxy 的静态组播转发规则。如果添加了静态�
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="group" typ="ipAddr" mandatory="1">该规则适用的组播组地址。</ArgTableRow>
 <ArgTableRow arg="source" typ="ipAddr" mandatory="1">组播数据源地址。</ArgTableRow>
 <ArgTableRow arg="upstream-interface" typ="iface_enum" mandatory="1">接收流数据的接口。</ArgTableRow>
@@ -32,7 +32,7 @@ RouterOS 支持 IGMP Proxy 的静态组播转发规则。如果添加了静态�
  }">接收到的流将仅发送到列出的接口。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="active-downstream-interfaces" typ="multi { interface: iface_enum
  }">数据包流通过该接口从路由器发出。</ArgTableRow>
 <ArgTableRow arg="bytes" typ="num">接收到的组播流量总量。</ArgTableRow>

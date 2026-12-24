@@ -14,12 +14,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 候选 rendezvous point（RP）设置。候选 RP 会向 bootstrap router（BSR）通告自身，BSR 将其加入 RP 集合，并发送给所有 PIM 路由器。请参阅 [PIM-SM](../../../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该候选者已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">该候选者处于非活动状态。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">PIM 实例。</ArgTableRow>
 <ArgTableRow arg="group" typ="address (flags=46/)">该候选者作为 RP 服务的组播组范围。默认值：`224.0.0.0/4`。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46i)">候选 RP 的地址及其接口，例如 `10.0.0.1%lo`。地址必须指明接口。</ArgTableRow>

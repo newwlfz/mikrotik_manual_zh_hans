@@ -15,7 +15,7 @@ translation_source: "llm"
 
 完整文档请参阅 [Wake on LAN](../../system-information-and-utilities/wake-on-lan.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum">发送 Magic Packet 的接口</ArgTableRow>
 <ArgTableRow arg="mac" typ="macAddr">目标计算机的 MAC 地址</ArgTableRow>
 </ArgTable>

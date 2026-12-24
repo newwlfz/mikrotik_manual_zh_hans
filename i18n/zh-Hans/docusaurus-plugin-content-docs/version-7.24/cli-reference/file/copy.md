@@ -13,6 +13,6 @@ translation_source: "llm"
 ## file/copy 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="file">目标文件名</ArgTableRow>
 </ArgTable>

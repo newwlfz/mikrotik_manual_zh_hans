@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 路由器向其 BGP 对等体发送的路由（只读），每条路由和每个会话各占一个条目。`print` 显示前缀、会话和下一跳，`print detail` 还会显示已发送的属性。该列表不需要 `output.keep-sent-attributes`。请参阅[对等会话](../../../user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="peer" typ="enum">路由发送到的会话，例如 `toR2-1`。</ArgTableRow>
 <ArgTableRow arg="dst" typ="address (flags=46/R)">目标前缀。</ArgTableRow>
 <ArgTableRow arg="afi" typ="enum (ip | ipv6 | l2vpn | l2vpn-cisco | vpnv4 | vpnv6)">路由的地址族。</ArgTableRow>

@@ -16,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="chain" typ="ubit (forward, output)" unset="1">
 - `forward` - 路由器进行标签交换的数据包。
 - `output` - 路由器在添加标签后发送的数据包。
@@ -26,6 +26,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="set-mark" typ="enum" unset="1">要添加的数据包标记。以接口为父级的队列树可以对这些标记的数据包进行排队。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="packets" typ="num">匹配该规则的数据包数量。</ArgTableRow>
 </ArgTable>

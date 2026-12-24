@@ -10,7 +10,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## ip/firewall/calea
 **类型：** 目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="filter" typ="alt { all: enum (all) { all:0 }
 , static: enum (static | dynamic)
 , chain: enum (prerouting | input | forward | output | postrouting) { prerouting:1, input:2, forward:3, output:4, postrouting:5 }

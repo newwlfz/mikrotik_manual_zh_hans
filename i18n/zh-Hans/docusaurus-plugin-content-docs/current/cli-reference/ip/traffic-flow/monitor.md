@@ -15,7 +15,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 - 根据文档说明 `duration` 等参数的用法，或帮你编写流量流（Traffic Flow）导出相关的配置脚本。
 需要哪一项，直接告诉我即可。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="finished-flows" typ="num">已过期并导出的流数量</ArgTableRow>
 <ArgTableRow arg="active-flows" typ="num">当前缓存中的流数量</ArgTableRow>
 <ArgTableRow arg="unmanaged-packets" typ="num">未能计入任何受跟踪流的数据包</ArgTableRow>

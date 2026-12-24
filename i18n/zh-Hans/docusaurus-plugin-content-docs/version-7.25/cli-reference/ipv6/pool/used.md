@@ -13,7 +13,7 @@ translation_source: "llm"
 ## ipv6/pool/used 
 **类型：** 目录
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="pool" typ="enum">从中保留前缀的地址池名称。</ArgTableRow>
 <ArgTableRow arg="prefix" typ="ip6Prefix">从地址池中分配给客户端的 IPv6 前缀。</ArgTableRow>
 <ArgTableRow arg="owner" typ="string">保留该前缀的对象（“DHCP”等）。</ArgTableRow>

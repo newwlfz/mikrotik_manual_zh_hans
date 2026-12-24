@@ -15,13 +15,13 @@ translation_source: "tm"
 
 DHCP Server 为客户端分配 IPv4 地址和网络设置。它从 IP 地址池租出地址，发送 `/ip/dhcp-server/network` 中匹配条目的设置，还可分配静态租约（`/ip/dhcp-server/lease`）。有关概述和配置示例，请参阅 [DHCP Server](/docs/network-management/dhcp/server)。有关 DHCP 的工作原理，请参阅 [DHCP](/docs/network-management/dhcp)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">DHCP Server 已动态创建。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">DHCP Server 已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">DHCP Server 配置无效，例如其接口没有 IP 地址。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">DHCP Server 的名称。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">DHCP 服务器监听的接口。该接口必须具有 IP 地址，否则服务器无效。一个接口上只能运行一个用于直连客户端的服务器；同一接口上的更多服务器必须各自具有不同的 `relay` 地址。</ArgTableRow>
 <ArgTableRow arg="relay" typ="ipAddr">

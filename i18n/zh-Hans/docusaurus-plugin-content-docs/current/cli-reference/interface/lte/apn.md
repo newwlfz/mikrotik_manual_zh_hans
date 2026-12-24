@@ -16,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="*" typ="default">default</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="apn" typ="string" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="use-peer-dns" typ="bool"></ArgTableRow>

@@ -14,11 +14,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 射频配置会复制到所选设备。这些参数扩展了标准 RouterOS `/interface/wifi` 射频配置参数。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">无线电配置已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="labels" typ="object" unset="1">使用标签选择将无线电配置复制到的设备。支持使用 + 和 - 符号分别作为 AND 和 AND NOT 运算符；如果未提供符号，则使用 OR 运算符。</ArgTableRow>
 <ArgTableRow arg="configuration.country" typ="enum" unset="1">国家代码。</ArgTableRow>
 <ArgTableRow arg="configuration.chains" typ="ubit (0, 1, 2, 3, 4, 5, 6, 7)" unset="1">要使用的无线电链。</ArgTableRow>

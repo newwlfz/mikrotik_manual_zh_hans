@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 User Manager 数据库的位置和大小。该数据库不属于系统备份的一部分：使用 `save` 和 `load`。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="db-path" typ="string">数据库文件所在的文件夹。默认值：`/user-manager5`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="found-legacy-db-path" typ="string">路由器上找到的 RouterOS v6 User Manager 数据库所在的文件夹。将其用作 `migrate-legacy-db` 的 `database-path`。</ArgTableRow>
 <ArgTableRow arg="db-size" typ="num">数据库大小。</ArgTableRow>
 <ArgTableRow arg="free-disk-space" typ="num">包含该数据库的磁盘上的可用空间。</ArgTableRow>

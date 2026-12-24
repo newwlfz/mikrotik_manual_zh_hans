@@ -18,7 +18,7 @@ translation_source: "llm"
 <ArgTableRow arg="I" typ="inactive"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="switch" typ="enum">安装该组的控制器名称。</ArgTableRow>
 <ArgTableRow arg="id" typ="num">组的标识符。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (all | select | indirect | ff)">决定动作桶处理方式的组类型：all、select、indirect 或 fast failover。</ArgTableRow>

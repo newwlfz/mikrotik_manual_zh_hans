@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** 设置目录
 Traffic-Flow（兼容 NetFlow/IPFIX）配置。使用 `enabled=yes` 启用它，并在 [`target`](./traffic-flow/target.md) 下添加导出目标。流仅经过路由器的 CPU 路径，因此无法导出 HW-offloaded 流量。请参阅 [Traffic Flow](./traffic-flow.md) 指南。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">启用或禁用 Traffic-Flow 服务</ArgTableRow>
 <ArgTableRow arg="interfaces" typ="multi { array-id, interface-or-list: alt { interface: iface_enum { local:0, all:0xFFFFFFFF }
 , interface-list: enum

@@ -12,13 +12,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 DHCPv6 客户端从 DHCPv6 Server 请求 IPv6 地址、委派前缀（DHCPv6-PD）或其他设置。概述和配置示例请参阅 [DHCPv6 客户端](../../network-management/dhcp/dhcpv6-client.md)。如需了解 DHCPv6 与 IPv4 DHCP 的区别，请参阅 [DHCP](../../network-management/dhcp.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">DHCPv6 客户端是动态创建的。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">DHCPv6 客户端已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">DHCPv6 客户端配置无效。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">客户端运行所在的接口。收到的地址会作为动态 /128 地址添加到该接口上。</ArgTableRow>
 <ArgTableRow arg="request" typ="ubit (info, address, prefix)" mandatory="1">
 客户端向服务器请求的内容。一个客户端可以请求其中的多项：
@@ -66,7 +66,7 @@ DHCPv6 客户端从 DHCPv6 Server 请求 IPv6 地址、委派前缀（DHCPv6-PD�
 <ArgTableRow arg="custom-iana-id" typ="num">用于地址请求（IA_NA）的身份关联标识符（IAID），而不是从客户端接口派生的标识符。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (stopped | searching... | requesting... | bound | renewing... | rebinding... | stopping... | declining... | error | idle | requesting-info... | confirming...)">
 客户端当前状态：
 - `searching...` - 发送 Solicit 消息并等待服务器。

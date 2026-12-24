@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 拓扑配置；拓扑本身只能在 GUI 中显示，无法在 CLI 中显示。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">布局/拓扑的名称。</ArgTableRow>
 <ArgTableRow arg="scale" typ="num" unset="1">背景图片缩放比例（百分比）。默认：100。</ArgTableRow>
 <ArgTableRow arg="file" typ="string" unset="1">背景图片选择。</ArgTableRow>

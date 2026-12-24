@@ -15,7 +15,7 @@ translation_source: "tm"
 
 通过 [`/tool/e-mail`](/docs/cli-reference/tool) 中的 SMTP 服务器发送一封电子邮件消息。命令参数会覆盖此邮件的服务器设置。结果显示在 `/tool/e-mail` 的 `last-status` 中。参阅 [电子邮件](/docs/system-information-and-utilities/e-mail)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="server" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
 , fqdn: string

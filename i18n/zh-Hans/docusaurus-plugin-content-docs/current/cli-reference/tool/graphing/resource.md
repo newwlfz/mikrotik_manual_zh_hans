@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 CPU、内存和磁盘使用率图表（`/graphs/cpu/`、`/graphs/ram/` 和 `/graphs/hdd/`，位于路由器的 Web 页面上）的规则，以及哪些客户端可查看这些图表。添加规则前，不会绘制任何图表。可以添加多个规则，每条规则都有其自己的 `allow-address`；当任意规则允许客户端的地址时，该客户端即可查看这些图表。资源规则不会开放接口或队列图表。参阅 [图表绘制](../../../diagnostics-monitoring-and-troubleshooting.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">禁用规则：不显示其图表。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="allow-address" typ="alt { ip-prefix: ipPrefix
 , ipv6-prefix: ip6Prefix
  }">可在路由器的 `/graphs/` 网页上查看 CPU、内存和磁盘图表的客户端的 IPv4 或 IPv6 前缀。这些页面无需登录。更改立即生效。如需允许多个前缀，请为每个前缀添加一条规则。默认：0.0.0.0/0（所有 IPv4 地址）。</ArgTableRow>

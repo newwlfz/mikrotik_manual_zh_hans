@@ -27,7 +27,7 @@ Cisco VPLS 基于 BGP 的自动发现（draft-ietf-l2vpn-signaling-08）。
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" unset="1"></ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum" unset="1"></ArgTableRow>
 <ArgTableRow arg="rd" typ="address (flags=R)" unset="1">指定附加到 VPLS NLRI 的值，以便接收路由器能够区分否则可能看起来相同的通告。这意味着每个 VPLS 都必须使用唯一的 route-distinguisher。对于构成某个 VPLS 的所有路由器，不必为该 VPLS 使用相同的 route distinguisher，因为 distinguisher 不用于判断某个 BGP NLRI 是否与特定 VPLS 相关（此用途使用 Route Target 属性），但不同 VPLS 必须具有不同的 distinguisher。接受 3 种格式。[阅读更多>>](../../../user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target.md)</ArgTableRow>

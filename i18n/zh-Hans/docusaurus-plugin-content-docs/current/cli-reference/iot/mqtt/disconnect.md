@@ -14,6 +14,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 使用 MQTT `DISCONNECT` 数据包关闭与代理的连接。代理不会发布遗嘱消息。使用 `auto-connect=yes` 时，路由器在此命令之后不会重新连接。详情请参阅 [MQTT](../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="broker" typ="enum ()">Broker 条目名称。</ArgTableRow>
 </ArgTable>

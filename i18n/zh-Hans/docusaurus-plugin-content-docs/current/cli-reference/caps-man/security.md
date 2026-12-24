@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 CAP 接口的安全配置文件。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="authentication-types" typ="ubit (wpa-psk, wpa2-psk, wpa-eap, wpa2-eap)" unset="1">允许的认证类型：`wpa-psk`、`wpa2-psk`、`wpa-eap`、`wpa2-eap`。</ArgTableRow>
 <ArgTableRow arg="encryption" typ="ubit (aes-ccm, tkip)" unset="1">单播加密算法：`aes-ccm`、`tkip`。</ArgTableRow>

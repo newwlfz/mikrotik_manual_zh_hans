@@ -19,7 +19,7 @@ translation_source: "llm"
 
 显示与某个站点之间链路的当前状态。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="connected" typ="bool">链路是否连通。</ArgTableRow>
 <ArgTableRow arg="remote" typ="macAddr">站点的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="tx-mode" typ="enum (dmg | edmg-cb1 | edmg-cb2 | edmg-cb1-long-ldpc | edmg-cb2-long-ldpc) { dmg:0, edmg-cb1:1, edmg-cb2:2, edmg-cb1-long-ldpc:3, edmg-cb2-long-ldpc:4 }"></ArgTableRow>

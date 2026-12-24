@@ -14,11 +14,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 用户组。组用于设置允许的认证方法及其用户的属性。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">内置组。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">组的名称。</ArgTableRow>
 <ArgTableRow arg="allowed-auth-methods" typ="ubit (pap, chap, mschap1, mschap2, eap-tls, eap-mschap2, eap-ttls-pap, eap-ttls-chap, eap-ttls-mschap1, eap-ttls-mschap2, eap-peap-mschap2)"></ArgTableRow>
 <ArgTableRow arg="offered-eap-methods" typ="ubit (tls, ttls, peap, mschap2)"></ArgTableRow>
@@ -30,6 +30,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }">在 Access-Accept 中为该组用户发送的属性，格式为 `Name:value`，以逗号分隔。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="default-name" typ="string">内置组的原始名称。</ArgTableRow>
 </ArgTable>

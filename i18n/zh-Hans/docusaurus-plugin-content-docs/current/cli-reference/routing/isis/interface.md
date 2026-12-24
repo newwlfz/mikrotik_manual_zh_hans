@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">接口所属的实例。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum">接口。</ArgTableRow>
 <ArgTableRow arg="ptp" typ="switch">仅在点对点链路中显示。</ArgTableRow>

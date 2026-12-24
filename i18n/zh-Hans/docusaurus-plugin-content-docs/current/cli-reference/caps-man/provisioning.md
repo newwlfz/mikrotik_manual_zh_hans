@@ -19,7 +19,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="radio-mac" typ="macAddr">匹配具有此 MAC 地址的无线电；`00:00:00:00:00:00` 匹配所有无线电。默认值：00:00:00:00:00:00。</ArgTableRow>
 <ArgTableRow arg="hw-supported-modes" typ="multi { array-id, hw-supported-mode: enum (a | a-turbo | an | ac | b | g | g-turbo | gn) { a:1, a-turbo:2, an:3, ac:5, b:0x11, g:0x12, g-turbo:0x13, gn:0x14 }
  }">匹配支持这些无线模式的无线电，例如 `ac` 用于 802.11ac 无线电，`gn` 用于 2.4 GHz 802.11n 无线电。</ArgTableRow>

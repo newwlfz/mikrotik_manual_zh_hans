@@ -19,7 +19,7 @@ translation_source: "llm"
 <ArgTableRow arg="A" typ="advertise">advertise</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="area" typ="enum" mandatory="1">与此范围关联的 OSPF 区域。</ArgTableRow>
 <ArgTableRow arg="prefix" typ="address (flags=46/)" mandatory="1">此范围的网络前缀。</ArgTableRow>
 <ArgTableRow arg="advertise" typ="bool">是否创建汇总 LSA 并将其通告到相邻区域。</ArgTableRow>

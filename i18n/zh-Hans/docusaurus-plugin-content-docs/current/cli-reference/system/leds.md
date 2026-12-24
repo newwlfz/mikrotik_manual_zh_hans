@@ -12,12 +12,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 设备的每个 LED 所表示的含义。每个 LED 最多属于一个条目；设备的默认条目带有 `*` 标志，`reset` 可将条目恢复为默认值。详情请参阅 [LEDs](./leds.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用。</ArgTableRow>
 <ArgTableRow arg="*" typ="default">设备的默认条目。`/system/leds/reset` 会将其恢复为默认设置。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (interface-status | interface-receive | interface-transmit | interface-activity | wireless-signal-strength | wireless-status | modem-signal | modem-technology | flash-access | interface-speed | interface-speed-1G | interface-speed-25G | interface-speed-2.5G | interface-speed-100G | poe-out | ap-cap | on | off | fan-fault | poe-fault | gps-valid | align-left | align-right | align-up | align-down)" mandatory="1">
 LED 所显示状态的状态类型：
 - `interface-status` - 接口状态变化时点亮 LED。

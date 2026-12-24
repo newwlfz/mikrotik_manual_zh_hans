@@ -13,6 +13,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 显示自定义默认配置脚本（如果已安装）。自定义脚本会替换 MikroTik 的默认配置：在重置配置时运行（`/system/reset-configuration`，即 TR-069 FactoryReset RPC）。可通过 Netinstall 或 TR-069 Download RPC（`X MIKROTIK Factory Configuration File`）安装。下载该脚本后，`/system/default-configuration/print` 仍会显示 MikroTik 的脚本，而 `/export` 的开头会有一条注释，说明已安装自定义脚本。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="custom-script" typ="string">自定义默认配置脚本的文本。未安装时为空。</ArgTableRow>
 </ArgTable>

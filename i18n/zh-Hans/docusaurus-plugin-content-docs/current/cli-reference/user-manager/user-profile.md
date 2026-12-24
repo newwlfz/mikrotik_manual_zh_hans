@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 用户配置文件。一个用户可以有多个配置文件，但一次只使用其中一个。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="user" typ="enum" mandatory="1">用户名称。</ArgTableRow>
 <ArgTableRow arg="profile" typ="enum" mandatory="1">配置文件名称。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="state" typ="enum (waiting | running | running-active | used)">
 - `waiting` - 配置文件已设置 `starts-when=first-auth`，但用户尚未登录。
 - `running-active` - 用户当前正在使用的配置文件。

@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 由路由器自身的 ZeroTier 控制器托管的网络。配置示例请参阅 [在 hAP ax³ 上自托管 ZeroTier 控制器](../../virtual-private-networks/zerotier-controller.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">控制器是否处于非活动状态。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="disabled" typ="bool">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="instance" typ="enum" mandatory="1">ZeroTier 实例名称。</ArgTableRow>
 <ArgTableRow arg="name" typ="string" mandatory="1">网络名称。成员在 `/zerotier/interface` 中将其视为 `network-name`。</ArgTableRow>

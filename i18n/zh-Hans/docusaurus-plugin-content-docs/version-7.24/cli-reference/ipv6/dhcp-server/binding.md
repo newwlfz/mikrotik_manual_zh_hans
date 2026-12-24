@@ -20,7 +20,7 @@ translation_source: "llm"
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="alt { prefix: ip6Prefix
  }">为客户端分配单个地址或前缀</ArgTableRow>
 <ArgTableRow arg="duid" typ="string" mandatory="1">十六进制字符串</ArgTableRow>

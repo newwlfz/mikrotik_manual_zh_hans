@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 Kid Control 的设备。设备通过其 MAC 地址识别。该列表还会以动态条目的形式显示路由器已发现的其他设备。请参阅 [Kid Control](../../../firewall-and-quality-of-service.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该设备条目已禁用。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">该条目为动态条目：路由器已发现但未添加到配置文件中的设备。</ArgTableRow>
 <ArgTableRow arg="B" typ="blocked">该设备现已被阻止。</ArgTableRow>
@@ -20,7 +20,7 @@ Kid Control 的设备。设备通过其 MAC 地址识别。该列表还会以动
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="all" typ="switch"></ArgTableRow>
 <ArgTableRow arg="static" typ="switch"></ArgTableRow>
 <ArgTableRow arg="dynamic" typ="switch"></ArgTableRow>
@@ -29,7 +29,7 @@ Kid Control 的设备。设备通过其 MAC 地址识别。该列表还会以动
 <ArgTableRow arg="user" typ="enum () { :0xffffffff }" mandatory="1">设备所属的 `/ip/kid-control` 配置文件。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="ip-address" typ="object { server: alt { ip: ipAddr
 , ipv6: ip6Addr
  }

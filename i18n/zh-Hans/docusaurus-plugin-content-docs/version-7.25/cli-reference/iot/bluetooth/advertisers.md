@@ -18,7 +18,7 @@ translation_source: "llm"
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="min-interval" typ="num"></ArgTableRow>
 <ArgTableRow arg="max-interval" typ="num"></ArgTableRow>
 <ArgTableRow arg="own-address-type" typ="enum (public | random-static | rpa-fallback-to-public | rpa-fallback-to-random)">AdvA 字段中使用的地址类型</ArgTableRow>

@@ -13,7 +13,7 @@ translation_source: "tm"
 ## ip/firewall/raw 
 **类型：** Directory
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="all" typ="switch"></ArgTableRow>
 <ArgTableRow arg="static" typ="switch"></ArgTableRow>
 <ArgTableRow arg="dynamic" typ="switch"></ArgTableRow>

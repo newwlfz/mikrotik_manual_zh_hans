@@ -18,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">流量监控条目的名称</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">监视其速率的接口</ArgTableRow>
 <ArgTableRow arg="traffic" typ="enum (transmitted | received) { transmitted:1, received:2 }">监视方向：`transmitted` 或 `received`</ArgTableRow>

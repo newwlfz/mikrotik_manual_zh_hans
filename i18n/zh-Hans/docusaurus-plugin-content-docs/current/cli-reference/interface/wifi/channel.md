@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 信道配置文件：接口所使用的频段、信道宽度和频率。可通过在接口或配置文件中设置 `channel=` 来分配配置文件，也可内联设置其参数，如 `channel.<parameter>`。请参阅 [WiFi](../wireless.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该配置文件已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="frequency" typ="object" unset="1">在 AP 模式下，接口从中选择控制信道的频率（MHz）。在 station 模式下，接口用于扫描 AP 的频率。接受一个或多个以逗号分隔的值或范围，格式为 `start-end:step`，例如 `2412`、`2412,2432,2472` 或 `5180-5240:20,5500-5580:20`。未设置时，接口使用射频支持且监管域允许的所有频率。</ArgTableRow>
 <ArgTableRow arg="secondary-frequency" typ="multi { array-id, secondary-frequency: alt { secondary-frequency-disable: enum (disabled)

@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 RouterBOARD 设备的 USB 设置。这些设置仅出现在具备相应硬件的板卡上（可切换的 USB 路由、micro USB 端口）；在其他板卡上，`print` 不显示任何内容。详情请参阅 [USB 功能](../../../hardware/usb-features.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (USB-type-A | mini-PCIe | auto)">
 在支持 USB 端口路由切换的板卡上，共享 USB 线路的路由方式：
 - `auto`（默认）：RouterOS 启动时检查 mini-PCIe 插槽中是否存在 USB 设备。若存在，则使用 mini-PCIe 插槽中的设备；若不存在，则使用外部 USB Type-A 端口。

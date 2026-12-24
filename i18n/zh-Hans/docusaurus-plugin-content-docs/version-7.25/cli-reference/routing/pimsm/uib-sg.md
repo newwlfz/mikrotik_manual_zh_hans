@@ -14,12 +14,12 @@ translation_source: "tm"
 **条件：** !smips
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="K" typ="keepalive">keepalive</ArgTableRow>
 <ArgTableRow arg="S" typ="spt-bit">SPT（最短路径树）位指示转发是基于 (S,G) 最短路径树还是基于 (*,G) 树进行的。在源特定树构建期间，路由器可能保持 (S,G) 状态，但仍在基于 (*,G) 状态转发。当 SPT 位为 false 时，仅使用 (*,G) 转发状态转发从 S 到 G 的数据包。当 SPT 位为 true 时，同时使用 (*,G) 和 (S,G) 转发状态。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">创建该组播组所在的 PIM 实例名称。</ArgTableRow>
 <ArgTableRow arg="group" typ="address (flags=46i)">该组播组的地址。</ArgTableRow>
 <ArgTableRow arg="source" typ="address (flags=46i)">该组播组的源 IP 地址。</ArgTableRow>

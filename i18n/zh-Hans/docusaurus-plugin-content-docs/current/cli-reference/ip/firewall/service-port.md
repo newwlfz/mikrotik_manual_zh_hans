@@ -16,13 +16,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ports" typ="multi { port: num [0 .. 65535]
  }">服务使用的端口号。</ArgTableRow>
 <ArgTableRow arg="sip-direct-media" typ="bool">是否启用 SIP 直连媒体。</ArgTableRow>
 <ArgTableRow arg="sip-timeout" typ="time">SIP 超时值。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">服务名称。</ArgTableRow>
 </ArgTable>

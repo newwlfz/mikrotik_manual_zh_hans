@@ -10,13 +10,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/pppoe-client 
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">接口是否无效。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">PPPoE 接口的名称；如果未指定，则由 RouterOS 生成。</ArgTableRow>
 <ArgTableRow arg="max-mtu" typ="num">最大传输单元：客户端通过 PPPoE 链路发送的最大数据包大小，单位为字节。使用 `auto`（默认值）时，在 1500 字节的以太网链路上为 1492，若服务器接受的值更小则取更小值。详情请参阅 [MTU](../../virtual-private-networks/pppoe.md)。</ArgTableRow>
 <ArgTableRow arg="max-mru" typ="num">最大接收单元：客户端通过 PPPoE 链路接收的最大数据包大小，单位为字节。使用 `auto`（默认值）时，在 1500 字节的以太网链路上为 1492。</ArgTableRow>

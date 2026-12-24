@@ -15,7 +15,7 @@ translation_source: "llm"
 
 SSH 服务器设置（加密算法、转发、身份验证）以及路由器作为 SSH 客户端连接时如何验证远程服务器的设置。完整指南请参阅 [SSH](../../management-tools/ssh.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ciphers" typ="multi { array-id, cipher: enum (aes-gcm | aes-ctr | aes-cbc | 3des-cbc | null | auto)
  }">允许的加密算法列表。</ArgTableRow>
 <ArgTableRow arg="forwarding-enabled" typ="enum (no | local | remote | both)">控制允许的 SSH 转发方法：`no` - 禁用 SSH 转发；`local` - 允许 SSH 客户端从服务器（路由器）发起连接，此项还控制动态转发；`remote` - 允许 SSH 客户端在服务器（路由器）上监听并转发传入连接；`both` - 同时允许本地转发和远程转发方法。</ArgTableRow>
@@ -29,6 +29,6 @@ SSH 服务器设置（加密算法、转发、身份验证）以及路由器作�
 <ArgTableRow arg="host-key-type" typ="enum (rsa | ed25519) { rsa:0, ed25519:3 }">主机密钥类型。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="host-key-fingerprint" typ="string">当前主机密钥的指纹。可用于验证是否正在连接到正确的路由器。</ArgTableRow>
 </ArgTable>

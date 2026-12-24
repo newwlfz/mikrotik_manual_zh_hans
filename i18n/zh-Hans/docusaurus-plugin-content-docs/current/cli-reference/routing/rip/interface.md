@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 运行 RIP 的接口，由接口模板创建。只读。请参阅 [RIP](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">接口的 RIP 实例。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum">接口的名称。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46)">RIP 在接口上使用的地址：IPv4 地址，或用于 RIPng 的链路本地地址。</ArgTableRow>

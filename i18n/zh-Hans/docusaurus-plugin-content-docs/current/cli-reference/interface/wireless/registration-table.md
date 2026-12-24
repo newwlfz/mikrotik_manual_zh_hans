@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 客户端连接到接入点；在 station 设备上，则是它所连接的接入点。请参阅[无线接口](../../../wireless/abgn/wireless-interface.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum">无线客户端所关联的无线接口的名称。</ArgTableRow>
 <ArgTableRow arg="radio-name" typ="string">对端的 radio 名称。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">已注册客户端的 MAC 地址。</ArgTableRow>

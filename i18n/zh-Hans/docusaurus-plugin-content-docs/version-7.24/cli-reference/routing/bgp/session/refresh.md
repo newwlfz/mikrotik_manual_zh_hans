@@ -16,6 +16,6 @@ translation_source: "llm"
 
 向指定的 BGP 会话发送路由刷新。用于触发远端对等体重新发送所有路由。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="afi" typ="enum (ip | ipv6 | l2vpn | vpnv4)">指定向哪个地址族发送路由刷新。</ArgTableRow>
 </ArgTable>

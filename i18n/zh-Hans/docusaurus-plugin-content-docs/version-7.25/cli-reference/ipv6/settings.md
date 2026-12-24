@@ -19,7 +19,7 @@ translation_source: "tm"
 更改 IPv6 设置不会动态删除现有的 SLAAC 配置，需要重启路由器。
 :::
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="disable-ipv6" typ="bool">全局禁用或启用 IPv6。禁用后，可阻止生成链路本地地址。</ArgTableRow>
 <ArgTableRow arg="forward" typ="bool">启用或禁用接口间的数据包转发。</ArgTableRow>
 <ArgTableRow arg="multipath-hash-policy" typ="enum (l3 | l4 | l3-inner) { l3:0, l4:1, l3-inner:2 }">
@@ -50,7 +50,7 @@ translation_source: "tm"
 </ArgTable>
 Fasttrack 和 fastpath 的值为自该功能上次启用或系统重启以来的累计值。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="ipv6-fast-path-active" typ="bool">表示 IPv6 快速路径功能当前是否处于活动状态。</ArgTableRow>
 <ArgTableRow arg="ipv6-fast-path-packets" typ="num">通过 IPv6 快速路径处理的数据包总数。</ArgTableRow>
 <ArgTableRow arg="ipv6-fast-path-bytes" typ="num">通过 IPv6 快速路径处理的字节总数。</ArgTableRow>

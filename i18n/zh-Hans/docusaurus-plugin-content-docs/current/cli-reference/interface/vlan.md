@@ -13,13 +13,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 VLAN 接口在父接口上发送和接收 IEEE 802.1Q 标记帧（或在使用 `use-service-tag=yes` 时接收 IEEE 802.1ad 帧）。每个 VLAN 接口在地址、路由和防火墙方面都是独立的接口。有关示例和 Q-in-Q，请参阅 [VLAN](/docs/cli-reference/interface/docs/bridging-and-switching/vlan)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">接口已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口正在运行。VLAN 接口仅在其父接口运行时才会运行。</ArgTableRow>
 <ArgTableRow arg="H" typ="hw-offloaded">hw-offloaded</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">三层最大传输单元，范围为 68 到 VLAN 接口的 `l2mtu`。设置更大的值会失败并提示 `cannot set mtu bigger than l2mtu`。默认值：1500。</ArgTableRow>
 <ArgTableRow arg="forced-mac-address" typ="macAddr">VLAN 接口的静态 MAC 地址。未设置时，接口使用其父接口的 MAC 地址。</ArgTableRow>
@@ -49,7 +49,7 @@ VLAN 所基于的父接口。在一个 VLAN 接口上再创建 VLAN 接口会添
 <ArgTableRow arg="loop-protect-disable-time" typ="time">检测到环路时接口被禁用的时长。`0` 表示永久禁用接口。默认：`5m`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="l2mtu" typ="num">VLAN 接口的二层 MTU：父接口的 `l2mtu` 减去 VLAN 标签的 4 字节。详情请参阅 [RouterOS 中的 MTU](../../hardware/mtu-in-routeros.md)。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">接口的 MAC 地址：父接口的 MAC 地址；若已设置 `forced-mac-address`，则使用该值。</ArgTableRow>
 <ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">

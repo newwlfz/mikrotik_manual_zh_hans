@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 与 Wi-Fi 接口关联的客户端，包含信号、速率和计数器。删除条目会解除该客户端的认证，随后客户端会重新关联。请参阅 [WiFi](../wireless.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="A" typ="authorized">客户端已成功通过认证。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum">客户端关联的接口。</ArgTableRow>
 <ArgTableRow arg="ssid" typ="string">客户端所连接的 SSID。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">客户端的 MAC 地址。</ArgTableRow>

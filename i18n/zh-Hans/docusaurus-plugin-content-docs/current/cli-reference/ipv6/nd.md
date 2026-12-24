@@ -18,7 +18,7 @@ IPv6 邻居发现（ND）协议已配置。
 <ArgTableRow arg="*" typ="default">default</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum { all:0 }">
 运行邻居发现的接口。
 -all - 在所有运行中的接口上运行 ND。

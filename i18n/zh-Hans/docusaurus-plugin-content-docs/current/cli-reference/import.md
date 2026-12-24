@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 逐行运行脚本文件（`.rsc`），例如用 `export` 生成的配置。import 会把内容加入现有配置，并在第一条失败的行处停止；该行之前的行仍保持生效。请参阅[配置管理](../getting-started/configuration-management.md#import-a-configuration)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="file-name" typ="file">要运行的脚本文件。</ArgTableRow>
 <ArgTableRow arg="from-line" typ="num">从文件的该行开始执行 import。仅在 `verbose=yes` 时有效；否则路由器会警告 `from-line parameter does not work for non-verbose import` 并运行整个文件。</ArgTableRow>
 <ArgTableRow arg="verbose" typ="enum (no | yes | progress)">为 `yes` 时，在执行每一行之前打印其行号（`#line N`），因此输出会显示 import 停止的位置。为 `no` 时不打印行直接运行文件。</ArgTableRow>

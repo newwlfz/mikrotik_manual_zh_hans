@@ -13,7 +13,7 @@ translation_source: "tm"
 ## ipv6/address 
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
@@ -23,7 +23,7 @@ translation_source: "tm"
 <ArgTableRow arg="d" typ="deprecated">deprecated</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="composite { address: ip6Addr
 , netmask: [ num [ .. 128]]
  }">
@@ -44,7 +44,7 @@ IPv6 地址。如果指定了 `from-pool` 参数，地址也可以从地址池�
 <ArgTableRow arg="auto-link-local" typ="bool">如果要在接口上手动添加链路本地地址，可通过该设置覆盖自动生成的 IPv6 链路本地地址。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-interface" typ="iface_enum">设置该地址的实际接口。例如，如果地址配置在以太网接口上，且该以太网接口已加入网桥，则实际接口为网桥，而不是以太网接口。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum">指示该 IP 地址与哪个 VRF 关联。</ArgTableRow>
 <ArgTableRow arg="valid" typ="alt { valid: enum (forever) { forever:-1 }

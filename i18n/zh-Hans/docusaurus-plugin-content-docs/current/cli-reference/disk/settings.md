@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **条件：** !smips
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="default-mount-point-template" typ="string">新增磁盘和分区在添加时使用的挂载点模板，用于替代其自身的 `mount-point-template`。模板变量与磁盘项上的变量相同（`[slot]`、`[model]`、`[serial]`、`[fw-version]`、`[fs-label]`、`[fs-uuid]`、`[fs]`）。默认：[slot]。</ArgTableRow>
 <ArgTableRow arg="auto-smb-sharing" typ="bool">新增磁盘或分区是否自动获得 SMB 共享（请参阅 SMB 页面）。后续格式化创建的新项也会获得该共享，新增的 `tmpfs` 文件夹同样如此。某些路由器（例如 hAP ax²）的默认配置将其设置为 `yes`，因此新磁盘和文件夹会在 LAN 上共享。默认：no。</ArgTableRow>
 <ArgTableRow arg="auto-smb-user" typ="enum">由 `auto-smb-sharing=yes` 创建的自动 SMB 共享的默认用户。默认：guest。</ArgTableRow>

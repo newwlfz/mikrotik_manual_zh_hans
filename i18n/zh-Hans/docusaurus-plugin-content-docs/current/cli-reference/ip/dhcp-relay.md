@@ -12,12 +12,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 DHCP Relay 将其接口上客户端的 DHCP 请求转发到其他网络中的 DHCP Server，并将响应返回给客户端。新建的 DHCP Relay 默认禁用；添加后启用。概述和示例请参阅 [DHCP Relay](../../network-management/dhcp/relay.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">中继已禁用。新建的中继默认处于禁用状态。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">中继配置无效。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">中继的名称。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">中继用于监听来自客户端的 DHCP 请求的接口。</ArgTableRow>
 <ArgTableRow arg="dhcp-server-vrf" typ="enum">访问 DHCP 服务器所用的 VRF。当其与 `interface` 的 VRF 不同时，必须将服务器发送到 `local-address` 的回复引入此 VRF，例如通过 dst-nat 规则。默认值：main。</ArgTableRow>

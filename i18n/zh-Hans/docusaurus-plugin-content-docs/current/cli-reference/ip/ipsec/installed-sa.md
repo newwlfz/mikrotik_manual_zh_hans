@@ -12,14 +12,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 该菜单提供已安装的安全关联的信息，包括密钥。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="S" typ="seen-traffic">流量是否已通过该 SA。</ArgTableRow>
 <ArgTableRow arg="H" typ="hw-aead">是否使用硬件 AEAD 加速。</ArgTableRow>
 <ArgTableRow arg="A" typ="AH">SA 是否使用 AH 协议。</ArgTableRow>
 <ArgTableRow arg="E" typ="ESP">SA 是否使用 ESP 协议。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="spi" typ="num">安全参数索引值。</ArgTableRow>
 <ArgTableRow arg="state" typ="enum (larval | mature | dying | dead) { larval:0, mature:1, dying:2, dead:3 }">当前 SA 状态。</ArgTableRow>
 <ArgTableRow arg="auth-algorithm" typ="enum (none | md5 | sha1 | sha256 | sha512) { none:0, md5:2, sha1:3, sha256:5, sha512:7 }">认证算法。</ArgTableRow>
@@ -42,7 +42,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="replay" typ="num">重放窗口大小。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="src-address" typ="super { src-address: alt { ipv6: ip6Addr
 , ip: ipAddr
  }

@@ -15,7 +15,7 @@ translation_source: "llm"
 
 打开到此路由器的 MAC Telnet 会话。MAC WinBox 连接不在列表中。示例请参阅 [MAC 服务器](../../../management-tools/mac-server.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum">会话到达时所经过的接口。</ArgTableRow>
 <ArgTableRow arg="src-address" typ="macAddr">客户端的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="uptime" typ="time">会话已打开的时长。</ArgTableRow>

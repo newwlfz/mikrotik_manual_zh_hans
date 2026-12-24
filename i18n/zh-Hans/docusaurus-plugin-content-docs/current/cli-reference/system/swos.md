@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 SwOS 双启动交换机的 SwOS 设置，从 RouterOS 进行管理：这些是 SwOS 在下次启动进入 SwOS 后所使用的地址、身份和访问设置。请参阅 [Marvell Prestera 交换芯片功能](../../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address-acquisition-mode" typ="enum (dhcp-with-fallback | static | dhcp-only) { dhcp-with-fallback:0, static:1, dhcp-only:2 }">
 SwOS 如何获取 IP 地址。
 - `dhcp-with-fallback`（默认）- 在前 10 秒内尝试 DHCP Client。如果请求不成功，则使用 `static-ip-address`。

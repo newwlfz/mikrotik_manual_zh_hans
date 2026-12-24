@@ -15,12 +15,12 @@ translation_source: "llm"
 
 防火墙地址列表是 IPv4 地址、前缀和范围的命名集合，filter、NAT、Mangle 和 raw 规则通过 `src-address-list` 和 `dst-address-list` 与之匹配。在此添加条目，也可使用 `add-src-to-address-list` 和 `add-dst-to-address-list` 规则动作添加，或从列表中的 DNS 名称添加。这些动作将数据包传递到下一条规则。IPv6 地址位于 [`/ipv6/firewall/address-list`](./address-list.md) 中。参阅 [地址列表](../../../firewall-and-quality-of-service/firewall/address-lists.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">已禁用：条目仍保留在列表中，但不会被匹配。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">动态：该条目带有超时，或通过 `dynamic=yes`、带时间的防火墙规则或 `none-dynamic` 添加，或来自已解析的 DNS 名称，或由其他功能（DNS、DHCP Server）添加。动态条目不保存在配置或导出文件中，重启后会清除。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="list" typ="enum" mandatory="1">地址列表的名称。使用新名称将创建该列表。规则使用 `src-address-list` 和 `dst-address-list` 匹配该列表。</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { address: ipRange
 , dns-name: string
@@ -29,6 +29,6 @@ translation_source: "llm"
 <ArgTableRow arg="dynamic" typ="bool">取值为 `yes` 时，该条目为动态条目（`D`）且无超时：它不会保存在配置中，重启会将其清除。默认值：no。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="creation-time" typ="date">条目的创建时间。静态条目在重启后仍保留此时间；导入的条目则使用导入时的时间。</ArgTableRow>
 </ArgTable>

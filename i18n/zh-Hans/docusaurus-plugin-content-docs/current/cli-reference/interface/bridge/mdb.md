@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="group" typ="address (flags=46m)" mandatory="1">条目的 IPv4、IPv6 或 MAC 组播地址。无法为链路本地组播组 224.0.0.0/24 和 ff02::1 创建静态条目，因为这些数据包始终在所有端口和 VLAN 上泛洪。</ArgTableRow>
 <ArgTableRow arg="interface" typ="multi { array-id, interface: iface_enum
  }" mandatory="1">组播组向其转发的网桥端口。</ArgTableRow>
@@ -25,7 +25,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="vid" typ="num">创建 MDB 条目所在的 VLAN ID。该属性仅在启用 `vlan-filtering` 时适用。未指定 VLAN ID 时，条目以 shared-VLAN 模式工作，并适用于特定端口的所有已定义 VLAN ID。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="on-interface" typ="multi { array-id, interface: iface_enum
  }">已订阅组播组的网桥端口。</ArgTableRow>
 </ArgTable>

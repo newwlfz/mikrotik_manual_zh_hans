@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **条件：** !smips
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="enum (no | auto | yes)">
 内置 SMB 服务器是否运行：
 - `no` - 服务器已禁用。
@@ -24,6 +24,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }">SMB 服务监听的接口。默认值：全部。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">SMB 服务器的实际状态，例如 `enabled`。</ArgTableRow>
 </ArgTable>

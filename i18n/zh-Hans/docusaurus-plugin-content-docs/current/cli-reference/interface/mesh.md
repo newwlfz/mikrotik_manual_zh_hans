@@ -17,7 +17,7 @@ HWMP+ mesh 接口。请参阅 [HWMP+ 网状网络](../../wireless/abgn/hwmpplus-
 <ArgTableRow arg="R" typ="running">running</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">最大传输单元大小。默认：`1500`。</ArgTableRow>
 <ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">地址解析协议设置。默认：`enabled`。</ArgTableRow>

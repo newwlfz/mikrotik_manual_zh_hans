@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 对另一台 RouterOS 设备的带宽测试服务器运行带宽测试（[`/tool/bandwidth-server`](./bandwidth-server.md)），每秒打印一次结果，直到 `duration` 结束或手动停止。该测试在单向或双向发送 TCP 或 UDP 流量；服务器必须已启用，且可通过 TCP 端口 2000 和从其 `allocate-udp-ports-from` 开始的 UDP 端口访问，并必须开启 `bandwidth-test` Device mode（参见 [Device mode](../system/device-mode.md)）。服务器在 [`/tool/bandwidth-server/session`](./bandwidth-server/session.md) 中列出正在运行的测试。如需在一次运行中测量延迟和 TCP 与 UDP 的两个方向，请使用 [`/tool/speed-test`](./speed-test.md)。参见 [带宽测试](./bandwidth-test.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="address (flags=46viD)">服务器的 IPv4 或 IPv6 地址。链路本地 IPv6 地址需要指定接口，例如 `fe80::1%ether1`。</ArgTableRow>
 <ArgTableRow arg="protocol" typ="enum (udp | tcp) { udp:0, tcp:1 }">
 发送的流量：
@@ -37,7 +37,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="random-data" typ="bool">是否用随机的不可压缩数据填充载荷，以免对流量进行压缩的链路显示出高于实际承载速率的速率。这会增加两端的 CPU 开销。默认：否。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (connecting | can not start test | can not connect | remote is busy | test unsupported | running | disconnected | authentication failed | done testing) { connecting:0, can not start test:1, can not connect:2, remote is busy:3, test unsupported:4, running:5, disconnected:6, authentication failed:7, done testing:8 }">
 测试状态：
 - `connecting` - 客户端正在连接到服务器。

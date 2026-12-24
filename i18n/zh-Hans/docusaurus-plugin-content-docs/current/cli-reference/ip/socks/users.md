@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 SOCKS5 用户名/密码认证用户，适用于 [`/ip/socks`](/docs/cli-reference/ip/socks/docs/cli-reference/ip/socks) 的 `auth-method=password` 设置。新建用户默认启用。详情请参阅 [SOCKS](../../../network-management.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">禁用。用户无法通过身份验证。新建用户默认启用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">用于 SOCKS5 身份验证的用户名。</ArgTableRow>
 <ArgTableRow arg="password" typ="string" mandatory="1">用于 SOCKS5 身份验证的密码。不在 `print` 输出中显示。</ArgTableRow>
 <ArgTableRow arg="only-one" typ="bool"></ArgTableRow>

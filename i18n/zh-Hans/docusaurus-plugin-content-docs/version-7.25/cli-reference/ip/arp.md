@@ -19,7 +19,7 @@ translation_source: "tm"
 ARP 条目的默认最大数量取决于设备中安装的 RAM 大小。可使用命令 “`/ip/settings/set max-neighbor-entries=`x” 调整该值，详情请参阅 [IPv4 设置](/docs/cli-reference/ip/settings)。
 :::
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">ARP 条目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">条目是否无效。</ArgTableRow>
 <ArgTableRow arg="H" typ="dhcp">ARP 条目是否由 DHCP Server 添加。</ArgTableRow>
@@ -28,14 +28,14 @@ ARP 条目的默认最大数量取决于设备中安装的 RAM 大小。可使�
 <ArgTableRow arg="C" typ="complete">当 ARP 的 `status` 为 permanent、reachable、stale、probe 或 delay 时，ARP 条目中包含 complete 标志。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="ipAddr">要映射的 IP 地址。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">要映射到的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">IP 地址所分配到的接口名称。</ArgTableRow>
 <ArgTableRow arg="published" typ="bool">针对单个 IP 地址的静态 proxy-arp 条目。当收到针对该特定 IP 地址的 ARP 查询时，设备将使用自己的 MAC 地址进行响应。无需在接口本身上设置 proxy-arp 来代理所有 MAC 地址。只有当设备具有通往目标的活动路由时，接口才会响应 ARP 请求。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">
 显示 ARP 条目的状态。
 - `delay` - 邻居条目验证当前被延迟。

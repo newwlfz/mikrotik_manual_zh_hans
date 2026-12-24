@@ -19,7 +19,7 @@ translation_source: "llm"
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="switch" typ="enum" mandatory="1">要分配 MAC 地址的交换机名称。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">主机的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id, port: alt { port: enum

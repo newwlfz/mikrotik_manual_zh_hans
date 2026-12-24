@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 该菜单可查看 RouterBOARD 设备的基本硬件和固件信息。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="routerboard" typ="bool">指示设备是否为 RouterBOARD 设备。</ArgTableRow>
 <ArgTableRow arg="board-name" typ="string">设备的产品名称，例如 `hAP ac^3`。</ArgTableRow>
 <ArgTableRow arg="model" typ="string">RouterBOARD 型号。</ArgTableRow>

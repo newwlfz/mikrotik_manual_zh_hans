@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **软件包：** wireless-rep
 **类型：** 目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enable-nstreme" typ="bool">是否将网卡切换到 nstreme 模式。默认：`no`。</ArgTableRow>
 <ArgTableRow arg="enable-polling" typ="bool">是否对客户端使用轮询。默认：`yes`。</ArgTableRow>
 <ArgTableRow arg="disable-csma" typ="bool">使用轮询时禁用 CSMA/CA（性能更佳）。默认：`no`。</ArgTableRow>
@@ -26,6 +26,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="framer-limit" typ="num">最大帧大小。默认值：`3200`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">将应用该设置的接口名称。只读。</ArgTableRow>
 </ArgTable>

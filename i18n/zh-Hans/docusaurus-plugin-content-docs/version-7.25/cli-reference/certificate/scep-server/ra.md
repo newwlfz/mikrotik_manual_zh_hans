@@ -18,7 +18,7 @@ translation_source: "llm"
 <ArgTableRow arg="C" typ="smart-card-key">smart-card-key</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="server-url" typ="string" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="template" typ="enum" mandatory="1"></ArgTableRow>

@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 Datapath 配置文件：CAP 接口的客户端流量如何转发。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">接口的 MTU。</ArgTableRow>
 <ArgTableRow arg="l2mtu" typ="num">接口的二层 MTU。</ArgTableRow>

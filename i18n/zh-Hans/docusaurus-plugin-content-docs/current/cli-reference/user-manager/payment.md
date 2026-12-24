@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 用户针对配置文件的付款。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="user" typ="enum">付款的用户。</ArgTableRow>
 <ArgTableRow arg="profile" typ="enum">用户购买的配置文件。</ArgTableRow>
 <ArgTableRow arg="price" typ="num">付款金额。</ArgTableRow>

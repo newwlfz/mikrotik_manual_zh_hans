@@ -15,13 +15,13 @@ translation_source: "tm"
 
 DHCP Client 从 DHCP Server 获取接口的 IPv4 地址和网络设置。概述和配置示例请参阅 [DHCP Client](/docs/network-management/dhcp/client)。DHCP 的工作原理请参阅 [DHCP](/docs/network-management/dhcp)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">DHCP Client 已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">DHCP Client 配置无效。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">DHCP Client 是动态创建的。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">DHCP Client 的名称。如果未设置，RouterOS 会生成一个名称，例如 `client1`。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">DHCP Client 运行的接口。收到的 IP 地址会作为动态地址添加到该接口。</ArgTableRow>
 <ArgTableRow arg="add-default-route" typ="enum (no | yes | special-classless)">
@@ -68,7 +68,7 @@ DHCP Client 从 DHCP Server 获取接口的 IPv4 地址和网络设置。概述�
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="custom-source-mac-address" typ="macAddr">DHCP 客户端使用的自定义源 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="custom-hostname-suffix" typ="string">追加到发送给 DHCP 服务器的主机名后的后缀。</ArgTableRow>
 <ArgTableRow arg="status" typ="enum (stopped | searching... | requesting... | bound | renewing... | rebinding... | error) { stopped:0, searching...:1, requesting...:2, bound:3, renewing...:4, rebinding...:5, error:6 }">

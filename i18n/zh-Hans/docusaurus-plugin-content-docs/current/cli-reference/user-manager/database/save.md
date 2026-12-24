@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 将数据库保存到 `.umb` 文件。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="file">文件名。会自动添加 `.umb` 扩展名。</ArgTableRow>
 <ArgTableRow arg="overwrite" typ="bool">替换同名文件。省略该参数时，若文件已存在，命令将执行失败。</ArgTableRow>
 </ArgTable>

@@ -13,13 +13,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 查看并配置远程 VXLAN 隧道端点（VTEP）。静态条目为广播、未知单播和组播流量提供头端复制，并可携带 `comment`；动态条目可由 EVPN 提供。转发和配置示例请参阅 [VXLAN 指南](../../../bridging-and-switching.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">该 VTEP 条目是否为动态，而不是静态配置。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">该 VTEP 条目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="H" typ="hw-offloaded">该 VTEP 条目是否在支持的设备上进行了硬件卸载。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">该远程 VTEP 条目所属的 VXLAN 接口的名称。</ArgTableRow>
 <ArgTableRow arg="remote-ip" typ="alt { address: ipAddr
 , ipv6-address: ip6Addr

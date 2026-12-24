@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 路由器通过 SMTP 服务器发送电子邮件时使用的设置，包括服务器和端口、TLS 模式、证书验证、发件人地址和登录用户名。除非命令中覆盖了这些设置，否则 `/tool/e-mail/send` 会在每封邮件中使用这些设置。参阅 [电子邮件](./e-mail.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="server" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
 , fqdn: string
@@ -37,7 +37,7 @@ TLS 证书验证：
 <ArgTableRow arg="tls-version" typ="enum (any | only-1.2 | only-1.3 | min-1.2 | min-1.3)">最低 TLS 版本，默认 min-1.2</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="last-status" typ="enum (none | resolving-dns | in-progress | failed | succeeded)">上次电子邮件发送尝试的状态：结束时为 `succeeded` 或 `failed`。</ArgTableRow>
 <ArgTableRow arg="last-address" typ="alt { ip: ipAddr
 , ipv6: ip6Addr

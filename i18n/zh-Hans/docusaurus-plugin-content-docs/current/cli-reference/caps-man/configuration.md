@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **软件包：** wireless-rep
 **类型：** Directory
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">Channel Group Profile 的描述性名称</ArgTableRow>
 <ArgTableRow arg="security" typ="enum" unset="1">来自 `/caps-man/security` 的安全配置名称。默认值：none。</ArgTableRow>
 <ArgTableRow arg="datapath" typ="enum" unset="1">从 Datapath 名称（`/caps-man/datapath`）中获取的用户自定义列表</ArgTableRow>

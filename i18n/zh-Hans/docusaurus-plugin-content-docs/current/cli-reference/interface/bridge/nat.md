@@ -10,7 +10,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/bridge/nat 
 **类型：** Directory
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="all" typ="switch">显示所有规则条目。</ArgTableRow>
 <ArgTableRow arg="static" typ="switch">仅显示静态配置的规则。</ArgTableRow>
 <ArgTableRow arg="dynamic" typ="switch">仅显示动态创建的规则。</ArgTableRow>

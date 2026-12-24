@@ -13,6 +13,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **系统能力：** storage
 **类型：** Command
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="output" typ="string">该磁盘的完整 smartctl 输出。</ArgTableRow>
 </ArgTable>

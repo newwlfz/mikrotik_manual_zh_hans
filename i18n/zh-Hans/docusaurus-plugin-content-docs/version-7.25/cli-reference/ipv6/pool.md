@@ -20,7 +20,7 @@ IP 地址池用于定义可供各种 RouterOS 工具使用的 IPv6 前缀，例�
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">池名称。</ArgTableRow>
 <ArgTableRow arg="prefix" typ="ip6Prefix"></ArgTableRow>
 <ArgTableRow arg="from-pool" typ="enum">用于动态获取前缀的另一个池名称。</ArgTableRow>

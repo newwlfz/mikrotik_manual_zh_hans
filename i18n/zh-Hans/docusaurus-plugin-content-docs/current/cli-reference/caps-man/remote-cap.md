@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 已连接到此 CAPsMAN 的 CAP。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="state" typ="string">连接状态；已连接的 CAP 显示为 `Run`。</ArgTableRow>
 <ArgTableRow arg="name" typ="string">CAP 的标识符：其证书的通用名称，或在无证书时方括号中的基础 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="radios" typ="num">CAP 的射频数量。</ArgTableRow>

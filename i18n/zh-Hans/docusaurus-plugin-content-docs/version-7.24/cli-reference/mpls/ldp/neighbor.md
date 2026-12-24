@@ -16,7 +16,7 @@ translation_source: "llm"
 
 已发现和静态配置的 LDP 邻居列表。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
@@ -30,12 +30,12 @@ translation_source: "llm"
 <ArgTableRow arg="d" typ="on-demand">Downstream On Demand 标签分发。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="transport" typ="address (flags=46vi)" mandatory="1">远端传输地址。</ArgTableRow>
 <ArgTableRow arg="send-targeted" typ="bool" unset="1">指定是否尝试发送定向 hello，用于定向（非直连）LDP 会话。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="peer" typ="object { peer-id: composite { id: ipAddr
 , namespace: num
  }

@@ -12,6 +12,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **软件包：** rose-storage
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">路由器是否运行 rsync 守护进程以接受来自其他路由器的 [`sync`](./sync.md) 传输；接收端设备必须启用。默认：否。</ArgTableRow>
 </ArgTable>

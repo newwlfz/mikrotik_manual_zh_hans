@@ -20,7 +20,7 @@ translation_source: "llm"
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" unset="1"></ArgTableRow>
 <ArgTableRow arg="instance" typ="enum" mandatory="1">此 EVPN 所分配的 BGP 实例。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum" unset="1">此 EVPN 实例将使用的 VRF 表名称。</ArgTableRow>

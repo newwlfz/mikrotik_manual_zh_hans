@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/bridge/vlan/mvrp 
 **类型：** 目录
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="bridge" typ="iface_enum">MVRP 属性所属的网桥接口。</ArgTableRow>
 <ArgTableRow arg="port" typ="iface_enum">MVRP 属性所属的网桥端口。</ArgTableRow>
 <ArgTableRow arg="vlan-id" typ="num">跟踪该 MVRP 属性所对应的 VLAN ID。</ArgTableRow>

@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 代理在其缓存中查找的请求计数。有关缓存的概述，请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="successes" typ="num">由缓存直接应答的请求。</ArgTableRow>
 <ArgTableRow arg="not-found" typ="num">请求的对象不在缓存中。</ArgTableRow>
 <ArgTableRow arg="non-cacheable" typ="num">由于请求方法（例如 `POST` 和 `HEAD`），代理不会在缓存中查找的请求。</ArgTableRow>

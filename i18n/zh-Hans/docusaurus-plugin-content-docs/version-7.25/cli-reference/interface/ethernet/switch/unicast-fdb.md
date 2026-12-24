@@ -23,7 +23,7 @@ translation_source: "tm"
 <ArgTableRow arg="A" typ="active"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="mac-address" typ="macAddr" mandatory="1">当目的 MAC 或源 MAC 与表项匹配时，action 命令会应用于该数据包。</ArgTableRow>
 <ArgTableRow arg="port" typ="alt { port: enum
 , trunk: enum

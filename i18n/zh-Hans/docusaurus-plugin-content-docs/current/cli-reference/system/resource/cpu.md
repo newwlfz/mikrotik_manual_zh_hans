@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** Directory
 系统资源计数器中各 CPU 的使用率明细。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="cpu" typ="string">显示其使用率的 CPU 的标识号</ArgTableRow>
 <ArgTableRow arg="load" typ="num">CPU 使用率（百分比）</ArgTableRow>
 <ArgTableRow arg="irq" typ="num">IRQ 使用率（百分比）</ArgTableRow>

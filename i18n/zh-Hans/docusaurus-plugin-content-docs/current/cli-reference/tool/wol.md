@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 完整文档请参阅 [Wake on LAN](../../system-information-and-utilities/wake-on-lan.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum">用于发送魔法数据包的接口，例如 LAN 网桥。指定接口后，路由器会在该接口上向广播 MAC 地址发送一个以太网帧（EtherType `0x0842`）。不指定接口时，路由器会通过默认路由向 `255.255.255.255` 的端口 9 发送 UDP 数据包；在大多数路由器上，默认路由就是互联网连接。</ArgTableRow>
 <ArgTableRow arg="mac" typ="macAddr">要唤醒的计算机的 MAC 地址。魔法数据包中会包含该地址 16 次。</ArgTableRow>
 </ArgTable>

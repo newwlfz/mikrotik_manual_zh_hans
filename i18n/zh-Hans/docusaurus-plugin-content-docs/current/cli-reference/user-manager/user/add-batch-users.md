@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 创建使用随机用户名和密码的用户。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="username-length" typ="num">名称中随机字符的数量。</ArgTableRow>
 <ArgTableRow arg="number-of-users" typ="num">要创建的用户数量。</ArgTableRow>
 <ArgTableRow arg="username-prefix" typ="string">每个名称开头的文本。</ArgTableRow>

@@ -12,11 +12,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** 目录
 通过 PCI、USB 或 SCSI 总线检测到的硬件设备。在没有此类总线的板卡上为空（例如 hAP ax²）。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="inactive">inactive：设备存在但未激活</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="device-name" typ="string">设备固件报告的名称（name 列细化）</ArgTableRow>
 <ArgTableRow arg="location" typ="string">设备在系统拓扑中的位置</ArgTableRow>
 <ArgTableRow arg="parent" typ="enum">父总线或控制器</ArgTableRow>

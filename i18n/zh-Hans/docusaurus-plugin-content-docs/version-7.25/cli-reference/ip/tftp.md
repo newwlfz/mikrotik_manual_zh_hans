@@ -15,11 +15,11 @@ translation_source: "tm"
 
 TFTP 服务器的访问规则。只要存在至少一条规则，服务器即运行（`/ip/service` 中 UDP 端口 69 上的动态 `tftpd` 条目）。系统按顺序检查每项请求与规则的匹配情况，第一条与客户端地址和请求文件名匹配的规则决定处理结果；未匹配任何规则的请求将被拒绝，并返回 `permission denied!`。参阅 [TFTP](/docs/system-information-and-utilities/tftp)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该规则已禁用，不会使用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ip-addresses" typ="object { ip-addresses: alt { ip6: ip6Prefix
 , ip: ipRange
  }
@@ -37,6 +37,6 @@ TFTP 服务器的访问规则。只要存在至少一条规则，服务器即运
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="hits" typ="num">该规则响应的请求数量。</ArgTableRow>
 </ArgTable>

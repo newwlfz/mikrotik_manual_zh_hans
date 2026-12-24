@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **条件：** !smips
 **类型：** 命令
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="io-ops" typ="num">自上次 `reset-counters` 以来的 I/O 操作总数。</ArgTableRow>
 <ArgTableRow arg="io-errors" typ="num">I/O 错误总数。</ArgTableRow>
 <ArgTableRow arg="slot" typ="string">正在监控的磁盘。</ArgTableRow>

@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 列出告警规则的状态告警处于活动状态的设备，并为每个设备显示状态标志（参见以下标志）。事件告警不会保持活动状态，因此不会列出任何设备。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="p" typ="remote-pending">控制器请求配对。</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">设备未激活。</ArgTableRow>
 <ArgTableRow arg="S" typ="stale">无连接（已过期）。</ArgTableRow>
@@ -23,6 +23,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="U" typ="upgrade-available">有可用的较新更新。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="on-only" typ="bool">仅显示告警规则处于启用状态的设备。</ArgTableRow>
 </ArgTable>

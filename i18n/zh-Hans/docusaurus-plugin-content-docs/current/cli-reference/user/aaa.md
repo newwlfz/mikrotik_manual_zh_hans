@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 管理登录的 AAA 设置：向 RADIUS 服务器进行身份验证，并对管理会话进行 RADIUS 记账。完整指南请参阅 [用户](../../authentication-authorization-accounting.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="use-radius" typ="bool">通过 RADIUS 服务器对管理登录进行身份验证；必须存在一条带有 `service=login` 的 [`/radius`](../radius.md) 条目。首先查询本地用户数据库——RADIUS 仅用于本地未找到的用户名。Access-Accept 中的 `Mikrotik-Group` 属性用于选择本地组。通过 RADIUS 进行 SSH 登录的密码身份验证使用 MS-CHAPv2。默认：否。</ArgTableRow>
 <ArgTableRow arg="accounting" typ="bool">在管理会话登录和注销时发送 RADIUS 计费 Start 和 Stop 消息。管理会话计费不携带带宽计数器。默认：是。</ArgTableRow>
 <ArgTableRow arg="interim-update" typ="time">活动会话的 Interim-Update 计费消息之间的间隔。默认：0s。</ArgTableRow>

@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/ip/hotspot/host` 菜单列出 HotSpot 服务器所看到的设备，无论其是否已登录。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="S" typ="static">静态主机。</ArgTableRow>
 <ArgTableRow arg="H" typ="DHCP">主机从 DHCP Server 获取了地址。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">动态主机。</ArgTableRow>
@@ -20,7 +20,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="P" typ="bypassed">该主机会被 IP 绑定绕过。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="mac-address" typ="macAddr">设备的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="address" typ="ipAddr">设备使用的 IP 地址。</ArgTableRow>
 <ArgTableRow arg="to-address" typ="ipAddr">HotSpot 将设备地址转换到的 IP 地址。可以与 `address` 相同。</ArgTableRow>

@@ -13,7 +13,7 @@ translation_source: "llm"
 ## interface/ppp-client/at-chat 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="input" typ="string">向调制解调器发送命令，并等待任意输出后再返回</ArgTableRow>
 </ArgTable>
 

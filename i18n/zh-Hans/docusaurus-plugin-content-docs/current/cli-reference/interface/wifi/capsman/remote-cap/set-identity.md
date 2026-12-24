@@ -13,6 +13,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 设置所选 CAP 的系统标识。CAP 会保持连接；使用 `%I` 生成的接口名称会保留旧标识，直到 CAP 再次完成配置。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">新的 CAP 标识。</ArgTableRow>
 </ArgTable>

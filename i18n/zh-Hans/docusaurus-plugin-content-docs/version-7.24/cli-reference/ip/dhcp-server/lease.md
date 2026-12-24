@@ -20,7 +20,7 @@ translation_source: "llm"
 <ArgTableRow arg="B" typ="blocked">blocked</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="alt { ip-address: ipAddr
 , pool: enum
  }"></ArgTableRow>
@@ -51,7 +51,7 @@ translation_source: "llm"
 <ArgTableRow arg="agent-remote-id" typ="string">若非空，则即使 MAC 或 client-id 不同，也使用它按 Option 82 匹配租约</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (waiting | testing | declined | offered | bound | authorizing | conflict) { waiting:0, testing:1, declined:2, offered:3, bound:4, authorizing:5 }"></ArgTableRow>
 <ArgTableRow arg="expires-after" typ="time"></ArgTableRow>
 <ArgTableRow arg="last-seen" typ="alt { symbolic-names: enum (never | sometime) { never:0xffffffff, sometime:0xfffffffe }

@@ -18,12 +18,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="D" typ="dhcp">dhcp</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum">用于执行扫描的接口。未指定 `address-range` 时，路由器会将接口上看到的第一个数据包所在的 /24 网段作为扫描范围并对其进行扫描，因此该子网中的主机会显示出来，即使它们没有发送任何数据。</ArgTableRow>
 <ArgTableRow arg="address-range" typ="ipRange">要扫描的地址：可以是前缀（如 `192.168.88.0/24`）、范围（如 `192.168.88.1-192.168.88.254`），或单个地址。在直连子网上，路由器通过 ARP 请求发现主机；在其他网络上，则通过 ICMP 回显请求发现主机。同时指定 `interface` 时，路由器会扫描该范围。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="ipAddr">主机的地址。该范围内的路由器自身地址也会列出。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">主机的 MAC 地址，来自其 ARP 应答。仅适用于直连子网上的主机。</ArgTableRow>
 <ArgTableRow arg="time" typ="num">对 ICMP 回显请求的响应时间。主机不响应 Ping 时为空。</ArgTableRow>

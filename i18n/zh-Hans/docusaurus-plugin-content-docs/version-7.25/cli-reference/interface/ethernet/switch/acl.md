@@ -25,7 +25,7 @@ translation_source: "tm"
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="table" typ="enum (ingress | egress) { ingress:0, egress:1 }">选择用于入方向或出方向数据包的策略表。</ArgTableRow>
 <ArgTableRow arg="invert-match" typ="bool">反转整个 ACL 规则的匹配结果。</ArgTableRow>
 <ArgTableRow arg="src-ports" typ="multi { array-id }">匹配物理源端口或 trunk。</ArgTableRow>

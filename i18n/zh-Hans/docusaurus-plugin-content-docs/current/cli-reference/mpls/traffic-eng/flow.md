@@ -14,14 +14,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 起始于、途经或终止于路由器的 RSVP-TE 会话。请参阅[流量工程](../../../user-guides/routing-and-networking-protocols.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="N" typ="ingress">路由器是会话的头端。</ArgTableRow>
 <ArgTableRow arg="E" typ="egress">路由器是会话的尾端。</ArgTableRow>
 <ArgTableRow arg="F" typ="forwarding"></ArgTableRow>
 <ArgTableRow arg="R" typ="reservation">该会话具有预留。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="vrf" typ="enum"></ArgTableRow>
 <ArgTableRow arg="session" typ="string">RSVP 会话：目标地址、隧道 ID 和源地址。</ArgTableRow>
 <ArgTableRow arg="sender" typ="string">会话的发送方及其 LSP ID。</ArgTableRow>

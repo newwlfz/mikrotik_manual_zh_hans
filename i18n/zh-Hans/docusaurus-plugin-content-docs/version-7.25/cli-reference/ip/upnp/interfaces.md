@@ -15,12 +15,12 @@ translation_source: "tm"
 
 UPnP 服务的接口分配：连接 Internet 的接口（`external`）和本地 UPnP 客户端连接的接口（`internal`）。每个外部接口都各有一个 WANConnectionDevice 服务，因此可同时启用多个外部接口。详情请参阅 [UPnP 指南页面](/docs/firewall-and-quality-of-service/upnp)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled。该接口不被 UPnP 使用。新建条目创建为启用状态。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">接口名称。在 `internal` 接口上，控制服务监听其地址的 TCP 端口 2828，SSDP 通告也从该接口发出。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (external | internal) { external:1, internal:2 }" mandatory="1">
 UPnP 接口角色：

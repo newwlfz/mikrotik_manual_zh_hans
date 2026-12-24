@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## certificate/import 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">导入证书的名称。</ArgTableRow>
 <ArgTableRow arg="file-name" typ="file">要导入的文件。导入后该文件将被删除。</ArgTableRow>
 <ArgTableRow arg="pem" typ="string">从粘贴的 PEM 字符串导入证书或私钥；提供 passphrase 时，接受加密的私钥</ArgTableRow>

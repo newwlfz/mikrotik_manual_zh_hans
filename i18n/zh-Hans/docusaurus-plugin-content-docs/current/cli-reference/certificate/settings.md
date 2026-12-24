@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## certificate/settings
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="builtin-trust-store" typ="alt { all-none: enum (default | all | untrusted)
 , component: ubit (ipsec, wpa-eap, capsman, fetch, sstp, ovpn, mqtt, email, netwatch, radius, container, userman, lora, wiliot, openflow, tr069, dot1x, dns, www, api, reverse-proxy, logging)
  }">RouterOS 提供的 CA 证书</ArgTableRow>

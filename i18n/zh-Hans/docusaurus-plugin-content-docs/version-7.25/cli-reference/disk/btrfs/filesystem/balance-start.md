@@ -15,7 +15,7 @@ translation_source: "llm"
 **系统能力：** storage
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="data-profile" typ="enum (single | dup | raid0 | raid1 | raid1c3 | raid1c4 | raid10)">要将 `data` 块转换成的配置文件：`single` 只存储一份数据（仅在单设备上有意义），`dup` 在同一设备上存储两份，`raid*` 配置文件将数据分布到多个设备上。在 [`add-device`](./add-device.md) 之后更改配置文件，可将单盘文件系统变为 Btrfs RAID，例如 `data-profile=raid1`。</ArgTableRow>
 <ArgTableRow arg="metadata-profile" typ="enum (single | dup | raid0 | raid1 | raid1c3 | raid1c4 | raid10)">要将 `meta`（元数据）块转换成的配置文件。元数据相比数据量很小，因此 `dup`（单设备时的默认值）或 `raid1` 是常见选择。</ArgTableRow>
 <ArgTableRow arg="system-profile" typ="enum (single | dup | raid0 | raid1 | raid1c3 | raid1c4 | raid10)">要将 `system` 块转换成的配置文件；请保持与 `metadata-profile` 相同。</ArgTableRow>

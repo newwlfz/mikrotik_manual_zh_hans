@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 针对 PPP 用户的 RADIUS 认证与计费。完整指南请参阅 [PPP AAA](../../authentication-authorization-accounting/ppp-aaa.md) 和 [RADIUS](../radius.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="use-radius" typ="bool">路由器是否向 RADIUS 服务器查询在路由器上没有密钥的用户。必须存在一个带有 `service=ppp` 的 [`/radius`](../radius.md) 条目。默认：否。</ArgTableRow>
 <ArgTableRow arg="accounting" typ="bool">路由器是否为 PPP 会话发送 RADIUS 计费请求。默认：是。</ArgTableRow>
 <ArgTableRow arg="use-circuit-id-in-nas-port-id" typ="bool"></ArgTableRow>

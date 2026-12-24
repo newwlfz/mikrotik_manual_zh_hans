@@ -15,7 +15,7 @@ translation_source: "llm"
 
 显示当前通过单个接口的流量，按地址、协议、端口和 DSCP 分组为流，并显示每个流双向的速率。Torch 在防火墙之前查看数据包，并在运行期间关闭 IP fast path。持续运行，直至使用 Ctrl-C 停止或 `duration` 结束。示例和输出解读请参阅 [Torch](../../diagnostics-monitoring-and-troubleshooting/torch.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum">要监视的接口。可以省略 `interface=` 直接给出名称，例如 `/tool/torch bridge`。</ArgTableRow>
 <ArgTableRow arg="src-address" typ="super { !
 , src-address: ipPrefix
@@ -39,7 +39,7 @@ translation_source: "llm"
 <ArgTableRow arg="cpu" typ="num">使用 `any` 时，添加 `CPU` 列：每个处理过该流数据包的 CPU 各占一行。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="cpu" typ="num">处理该行数据包的 CPU。在 `cpu=any` 时显示。</ArgTableRow>
 <ArgTableRow arg="vlan-id" typ="num">流的 VLAN ID。父接口上的标记帧会显示该值；在 VLAN 接口本身上，帧不带标签，因此不显示该列。</ArgTableRow>
 <ArgTableRow arg="mac-protocol" typ="enum ()">流的 MAC 协议，例如 `ip`。</ArgTableRow>

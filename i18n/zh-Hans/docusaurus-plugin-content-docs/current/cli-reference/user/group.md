@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 用户组定义授予成员的权限（策略）。内置用户组 `read`、`write` 和 `full` 不可删除。完整指南请参阅 [用户](../../authentication-authorization-accounting.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">组名称。</ArgTableRow>
 <ArgTableRow arg="policy" typ="multi { array-id, array-id, policy: super { !
 , policy: enum

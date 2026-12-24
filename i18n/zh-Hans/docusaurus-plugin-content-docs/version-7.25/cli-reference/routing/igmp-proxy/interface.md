@@ -21,7 +21,7 @@ translation_source: "llm"
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum { all:0 }">接口的名称。</ArgTableRow>
 <ArgTableRow arg="upstream" typ="bool">如果接口朝向组播树的根，则称为“上游”接口。IGMP 转发路由器必须恰好配置一个上游接口。上游接口用于发送 IGMP 成员关系请求。</ArgTableRow>
 <ArgTableRow arg="threshold" typ="num">最小 TTL。接收到的 TTL 值低于此值的数据包将被忽略</ArgTableRow>
@@ -35,7 +35,7 @@ translation_source: "llm"
 <ArgTableRow arg="last-member-query-interval" typ="time">该接口上组特定查询的超时时间。覆盖 `/routing/igmp-proxy` 菜单中的全局 last-member-query-interval 设置。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="state.querier" typ="bool">该接口当前是否为选出的 IGMP 查询器。</ArgTableRow>
 <ArgTableRow arg="state.source-ip-address" typ="ipAddr">该接口用于发送 IGMP 报文的源 IP 地址。</ArgTableRow>
 <ArgTableRow arg="state.rx-bytes" typ="num">该接口接收的多播流量总量，单位为字节。</ArgTableRow>

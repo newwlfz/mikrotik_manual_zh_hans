@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 此菜单列出 OpenFlow 客户端的配置。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">条目的参考名称</ArgTableRow>
 <ArgTableRow arg="datapath-id" typ="super { number: num [0 .. 65535]
 , [mac-address] /macAddr
@@ -39,7 +39,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="isolate-controllers" typ="bool" unset="1">是否将已配置的控制器彼此隔离。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="openflow-fast-path-packets" typ="num">发送到快速路径的数据包数量。</ArgTableRow>
 <ArgTableRow arg="openflow-fast-path-bytes" typ="num">发送到快速路径的字节数。</ArgTableRow>
 </ArgTable>

@@ -19,7 +19,7 @@ translation_source: "llm"
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="routing-table" typ="enum" unset="1">路由表的名称，用于安装路由。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum" unset="1">VRF 中 BGP 连接运行所在的名称。默认始终使用“main”路由表。</ArgTableRow>

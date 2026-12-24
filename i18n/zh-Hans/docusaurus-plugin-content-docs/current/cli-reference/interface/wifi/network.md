@@ -12,12 +12,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 网络：一个 SSID 及其设置，RouterOS 会在每个与 `labels` 匹配的射频上将其转换为动态接口，并在适用多链路操作时额外创建一个 MLD 接口。更改会立即应用到接口，无需预配。诸如 country 之类的每个射频的设置请前往 [network radio](./network/radio.md)。请参阅 [WiFi](../wireless.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="Y" typ="managed">managed</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">网络已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="mlo" typ="bool" unset="1">网络是否使用 Multi-Link Operation：其在同一 `ml-group` 的射频上的接口会加入到一个 MLD 接口中。更改该选项会断开该网络的客户端连接。详情请参阅 [多链路操作（MLO）](../../../wireless/wifi/multi-link-operation.md)。默认：是。</ArgTableRow>
 <ArgTableRow arg="labels" typ="object" unset="1">运行该网络的射频：当射频具有其中一个标签时即匹配。每个射频都有其频段（`2ghz`、`5ghz`、`6ghz`）和 MAC 地址的标签；标签前的 `-` 用于排除具有该标签的射频。默认：全部。</ArgTableRow>
 <ArgTableRow arg="ssid" typ="string" unset="1">Wi-Fi 网络名称。</ArgTableRow>

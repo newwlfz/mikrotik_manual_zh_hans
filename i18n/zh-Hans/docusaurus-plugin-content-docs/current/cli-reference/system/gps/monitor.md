@@ -18,7 +18,7 @@ translation_source: "llm"
 
 显示从 GPS 接收器收到的数据。参见 [GPS](../../../mobile-networking.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="date-and-time" typ="date">从 GPS 收到的日期和时间。</ArgTableRow>
 <ArgTableRow arg="latitude" typ="string">纬度，格式由 `coordinate-format` 设定；无定位结果时为 `none`。</ArgTableRow>
 <ArgTableRow arg="longitude" typ="string">经度，格式由 `coordinate-format` 设定；无定位结果时为 `none`。</ArgTableRow>

@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 已保存的订阅。路由器每次连接到代理时都会订阅此列表中的每个主题。[`subscribe`](./subscribe.md) 命令会添加条目并立即订阅。使用 `add` 在此处添加的条目会在下次连接时送达代理。接收到的消息位于 [`recv`](./subscriptions/recv.md)。详情请参阅 [MQTT](../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="broker" typ="enum ()">broker 条目的名称。</ArgTableRow>
 <ArgTableRow arg="topic" typ="string">订阅的主题。允许使用通配符 `+` 和 `#`。</ArgTableRow>
 <ArgTableRow arg="qos" typ="num">路由器为此订阅请求的最大服务质量：0、1 或 2。默认：0。</ArgTableRow>

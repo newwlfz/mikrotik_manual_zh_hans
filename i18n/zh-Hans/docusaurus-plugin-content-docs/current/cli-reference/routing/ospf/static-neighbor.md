@@ -18,7 +18,7 @@ OSPF 邻居的静态配置。在非广播多路访问网络中为必需项。
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="area" typ="enum" mandatory="1">邻居所属区域的名称。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46i)" mandatory="1">单播 IP 地址以及可用于到达邻居 IP 的接口。例如，`address=1.2.3.4%ether1` 表示 IP 为 `1.2.3.4` 的邻居可通过 `ether1` 接口到达。</ArgTableRow>
 <ArgTableRow arg="instance-id" typ="num"></ArgTableRow>

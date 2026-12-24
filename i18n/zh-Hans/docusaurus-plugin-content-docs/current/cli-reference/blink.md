@@ -14,6 +14,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 根据型号，使设备上的其中一个 LED 闪烁。最可能是 USR LED。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="duration" typ="time">闪烁持续时间（秒）</ArgTableRow>
 </ArgTable>

@@ -14,11 +14,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 为所选设备启动升级（作业）。升级将作为作业在 [`/cmr/upgrade/job`](../upgrade/job.md) 中运行，并具有相同的作业状态和结果计数器。在控制台上，该命令会显示作业中的设备及其状态，直到按下 <kbd>Control</kbd>+<kbd>C</kbd> 或 `duration` 指定的时间结束；作业会在服务器上继续运行。使用 `order` 时，标签组会依次升级；请将其他设备通过其连接的设备（如交换机和网关）列在最后。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="L" typ="controller">包含 CMR 服务器本身（自客户端）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="labels" typ="object" unset="1">使用标签选择要升级的设备。支持 + 和 - 符号分别作为 AND 和 AND NOT 运算符；如果未提供符号，则使用 OR 运算符。</ArgTableRow>
 <ArgTableRow arg="order" typ="object" unset="1">执行顺序（按标签）。</ArgTableRow>
 <ArgTableRow arg="channel" typ="alt" unset="1">升级通道（`long-term`、`stable`、`testing` 或 `development`）或固定版本，例如 `channel=7.24.4`。未设置时，每台设备按照自身的升级通道升级，即 `/cmr/device` 中显示的 `channel` 值。</ArgTableRow>

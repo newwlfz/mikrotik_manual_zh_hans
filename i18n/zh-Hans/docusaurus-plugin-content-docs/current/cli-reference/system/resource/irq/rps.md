@@ -13,10 +13,10 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** Directory
 Receive Packet Steering (RPS) 条目：每个条目为其接口启用 RPS（该接口接收路径的数据包处理工作由软件分摊到各 CPU 核心）。有关 RPS 何时能带来收益，请参阅[资源指南](../../../../diagnostics-monitoring-and-troubleshooting.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">禁用条目（此接口的 RPS 转向已关闭）</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">接收路径已转向的接口</ArgTableRow>
 </ArgTable>

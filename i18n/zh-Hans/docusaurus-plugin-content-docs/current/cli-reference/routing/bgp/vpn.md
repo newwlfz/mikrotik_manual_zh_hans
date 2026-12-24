@@ -14,12 +14,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 L3VPN VPNv4/VPNv6 实例配置。每个条目使用路由区分符和导出路由目标，将 VRF 的路由作为 VPN 路由导出，并将路由目标位于其导入列表中的 VPN 路由导入到该 VRF。VPN 路由通过承载 VPN 地址族（`afi=vpnv4`）的 BGP 连接交换，也可在同一路由器的 VRF 之间交换，无需 BGP 会话。请参阅 [VRF](../../ip/vrf.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">该条目处于非活动状态，例如因为其 VRF 已禁用（此时该条目会显示注释 `vrf not active`）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" unset="1">VPN 条目的名称。该名称会出现在其导出和导入的路由的 `belongs-to` 值中。</ArgTableRow>
 <ArgTableRow arg="instance" typ="enum" mandatory="1">该 VPN 分配到的实例名称。</ArgTableRow>
 <ArgTableRow arg="route-distinguisher" typ="string" mandatory="1">添加到导出路由的路由区分符，格式为 `<AS>:<number>`、`<AS>L:<number>` 或 `<IPv4 address>:<number>`（例如 `65000:1`、`4200000001:1` 或 `1.1.1.1:111`）。不超过 65535 的 AS 号生成带 4 字节编号的 type 0 RD。大于 65535 的 AS 号，或带 `L` 的 AS 号，生成带 2 字节编号的 type 2 RD。路由区分符使来自不同 VPN 的相同前缀路由成为相互独立的 VPN 路由，因此租户可以使用重叠的 IP 地址范围。如果两个 PE 上的值相同，BGP 会为两者都导出的前缀选出一条最佳路由，且每个 PE 都优先选择自身导出的路由。如果每个 PE（每个站点）上的值不同，则两条路由都会保留并导入 VRF，此时另一站点的路由作为候选等待。MLAG 对中的 RD 也应保持唯一。详情请参阅 [路由区分符和路由目标](../../../user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target.md)。</ArgTableRow>

@@ -20,7 +20,7 @@ translation_source: "tm"
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="switch" typ="enum" mandatory="1">匹配规则适用的交换机组。</ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id, port: enum
  }" syscap="!crs_prestera">匹配规则将应用于入站流量的交换机接口。可选择多个端口和支持 [硬件卸载的绑定](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-feature-support) 接口。注意，无法选择 `switch1-cpu` 端口。如果 `ports` 属性留空，规则将应用于所有交换机接口。</ArgTableRow>

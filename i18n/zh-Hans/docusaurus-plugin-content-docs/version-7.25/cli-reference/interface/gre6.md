@@ -20,7 +20,7 @@ translation_source: "tm"
 <ArgTableRow arg="R" typ="running">running</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">隧道名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">第 3 层最大传输单元。</ArgTableRow>
 <ArgTableRow arg="local-address" typ="ip6Addr">用于本地隧道端的 IPV6 地址。</ArgTableRow>

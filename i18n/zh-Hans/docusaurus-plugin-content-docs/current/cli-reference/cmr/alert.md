@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 告警规则定义条件，并在 CMR 控制器上执行其操作。设备规则通过 `labels` 选择设备。状态告警在配置的所有状态条件均匹配期间保持活动，并在变为活动状态时执行一次操作。只有在条件停止匹配、随后再次匹配之后，才会再次触发。事件告警对每次匹配的发生执行操作，从不会保持活动状态，也不会计入活动告警计数器。一条规则可包含多个状态条件，但最多只能包含一个事件条件。大多数告警按设备生效；`upgrade-job-done` 是针对整个升级作业的系统事件。有关条件、操作和告警范围，请参阅 [CMR - 告警规则](../../management-tools.md#alert-rules)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">告警规则已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" unset="1">警报规则的名称。</ArgTableRow>
 <ArgTableRow arg="labels" typ="object" unset="1">
 按标签选择该告警规则适用的设备。支持使用 + 和 - 符号分别作为 AND 和 AND NOT 运算符；如果未提供符号，则使用 OR 运算符。
@@ -157,7 +157,7 @@ Webhook 使用的 HTTP 方法：
  }" unset="1">分配给告警的类别。类别是分组标签：服务器根据规则的条件分配一个类别（例如 `performance`、`availability`、`version`、`network` 或 `logging`），可将其改为任意值。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="devices" typ="num">告警规则匹配的设备数量（即由 `labels` 选中的设备）。当规则覆盖所有设备时，该计数包含控制器本身。</ArgTableRow>
 <ArgTableRow arg="devices-on" typ="num">处于活动状态的告警设备数量。事件发生不会计入此数量。</ArgTableRow>
 <ArgTableRow arg="fired" typ="num">该告警已触发的总次数。</ArgTableRow>

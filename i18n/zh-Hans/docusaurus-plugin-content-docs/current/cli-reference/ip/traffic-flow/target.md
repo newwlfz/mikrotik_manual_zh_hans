@@ -16,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="src-address" typ="alt { ip: ipAddr
 , ipv6: ip6Addr
  }">导出数据包的源地址。`0.0.0.0` 表示自动检测：路由器使用出站接口的源地址</ArgTableRow>

@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 连接到此 CAPsMAN 的 CAP。请参阅 [WiFi CAPsMAN](../../wireless.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="address (flags=46mi)">指定 CAP 的连接地址：IP 地址，或用于二层连接的 MAC 地址和接口。</ArgTableRow>
 <ArgTableRow arg="identity" typ="string">CAP 的系统标识。</ArgTableRow>
 <ArgTableRow arg="board-name" typ="string">CAP 的型号。</ArgTableRow>

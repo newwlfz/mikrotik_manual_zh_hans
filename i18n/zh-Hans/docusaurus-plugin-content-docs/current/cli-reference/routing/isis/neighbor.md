@@ -17,7 +17,7 @@ IS-IS 邻接关系。只读。
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">邻接的实例。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum">邻接的本地接口。</ArgTableRow>
 <ArgTableRow arg="level-type" typ="enum (l1 | l2)">广播链路上邻接的级别：`l1` 或 `l2`。</ArgTableRow>

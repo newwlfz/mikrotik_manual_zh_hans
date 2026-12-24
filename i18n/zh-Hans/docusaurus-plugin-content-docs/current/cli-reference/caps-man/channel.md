@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 CAP 射频的信道配置文件。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="frequency" typ="multi { array-id, frequency: num
  }" unset="1">控制信道的频率，单位为 MHz。留空时，CAPsMAN 会选择占用最少的频率。</ArgTableRow>

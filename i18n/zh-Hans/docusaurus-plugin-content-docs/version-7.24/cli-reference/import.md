@@ -13,7 +13,7 @@ translation_source: "llm"
 ## import 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="file-name" typ="file">## .rsc 文件</ArgTableRow>
 <ArgTableRow arg="from-line" typ="num"></ArgTableRow>
 <ArgTableRow arg="verbose" typ="enum (no | yes | progress)"></ArgTableRow>

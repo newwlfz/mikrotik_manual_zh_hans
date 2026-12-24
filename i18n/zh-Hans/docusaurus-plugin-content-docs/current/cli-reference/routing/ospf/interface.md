@@ -18,7 +18,7 @@ OSPF 接口。路由器根据[接口模板](./interface-template.md)创建动态
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum" unset="1">此 OSPF 接口所运行的接口。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=4i)" unset="1">接口的地址，后接 `%` 和接口名称。</ArgTableRow>
 <ArgTableRow arg="area" typ="enum">此接口所属的 OSPF 区域。</ArgTableRow>
@@ -54,7 +54,7 @@ OSPF 接口。路由器根据[接口模板](./interface-template.md)创建动态
 <ArgTableRow arg="vlink-neighbor-id" typ="ipAddr" unset="1">指定应通过虚拟链路连接的邻居的 **router-id**。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="state" typ="enum (down | loopback | ptp | passive | waiting | standby | dr-other | bdr | dr)">当前接口状态。常见值：`waiting`（在广播或 NBMA 网络上接口启用后、DR 选举前等待失效间隔期间）、`dr`、`bdr`、`dr-other`（广播和 NBMA 网络）、`ptp`（点对点类型、`ptmp-broadcast` 和虚链路）和 `passive`（`passive` 接口）。</ArgTableRow>
 <ArgTableRow arg="dr" typ="ipAddr">广播和 NBMA 网络上的指定路由器：OSPFv2 为其接口地址，OSPFv3 为其 Router ID。</ArgTableRow>
 <ArgTableRow arg="bdr" typ="ipAddr">广播和 NBMA 网络上的备份指定路由器：OSPFv2 为其接口地址，OSPFv3 为其 Router ID。</ArgTableRow>

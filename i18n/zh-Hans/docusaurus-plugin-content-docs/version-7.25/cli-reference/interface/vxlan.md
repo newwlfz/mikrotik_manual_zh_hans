@@ -19,7 +19,7 @@ translation_source: "llm"
 <ArgTableRow arg="H" typ="hw-offloaded">hw-offloaded</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="mtu" typ="num"></ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr"></ArgTableRow>

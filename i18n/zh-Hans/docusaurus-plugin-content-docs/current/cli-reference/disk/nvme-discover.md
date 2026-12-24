@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **系统能力：** storage
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="ipAddr">NVMe over TCP 控制器的 IP 地址。</ArgTableRow>
 <ArgTableRow arg="port" typ="num">控制器发现服务的 TCP 端口。默认值：4420。</ArgTableRow>
 <ArgTableRow arg="host-name" typ="string">该路由器向控制器提供的 Host NQN，用于标识以及基于主机的访问控制。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="nqn" typ="string">控制器所公开子系统的 NVMe Qualified Name。</ArgTableRow>
 </ArgTable>

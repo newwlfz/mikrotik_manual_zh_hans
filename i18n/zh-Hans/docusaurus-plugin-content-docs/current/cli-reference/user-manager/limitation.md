@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 配置文件的限制集合：速度、流量和时间。限制通过 `/user-manager/profile-limitation` 关联到配置文件。流量和时间限制会将用户的全部会话合并计算，并在路由器发送计费更新时进行检查。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">限制的名称。</ArgTableRow>
 <ArgTableRow arg="download-limit" typ="num">用户可下载的字节数。默认值：0（无限制）。</ArgTableRow>
 <ArgTableRow arg="upload-limit" typ="num">用户可上传的字节数。默认值：0（无限制）。</ArgTableRow>

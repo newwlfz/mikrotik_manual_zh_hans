@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 在 Wi-Fi 接口的频率上监控频谱，并在控制台中绘制，频谱图的每个区间占一行。第一个参数为接口，另外还接受 `duration`、`interval` 和 `freeze-frame-interval`。它与 `spectral-history` 共用数据源和大部分参数。它需要无线模块的 `hw-caps` 中具备 `spectral` 能力，wifi-qcom 无线模块具备该能力。wifi-qcom-be 无线模块会报告“spectral not supported”，wifi-qcom-ac 和 wifi-mediatek 无线模块也不支持。请参阅 [WiFi](../wireless.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="resolution" typ="enum (312khz | 625khz | 1.25mhz | 2.5mhz | 5mhz | 10mhz | 20mhz | 40mhz | 80mhz) { 312khz:312, 625khz:625, 1.25mhz:1250, 2.5mhz:2500, 5mhz:5000, 10mhz:10000, 20mhz:20000, 40mhz:40000, 80mhz:80000 }">扫描的频率步进。</ArgTableRow>
 <ArgTableRow arg="data" typ="enum (min | max | avg) { min:0, max:1, avg:2 }">
 每个间隔内条形图显示的值。
@@ -34,7 +34,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="show-interference" typ="bool">输出是否显示已分类的干扰。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="freq" typ="num">频谱图分桶的频率。</ArgTableRow>
 <ArgTableRow arg="magn" typ="num">分桶的幅度，单位为 dBm。</ArgTableRow>
 <ArgTableRow arg="peak" typ="num">桶的峰值。</ArgTableRow>

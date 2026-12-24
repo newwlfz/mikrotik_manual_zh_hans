@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 RP 集合：引导路由器（BSR）按组范围分发的候选 RP。只读。请参阅 [PIM-SM](../../../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">PIM 实例。</ArgTableRow>
 <ArgTableRow arg="group" typ="address (flags=46/v)">组播组范围。</ArgTableRow>
 <ArgTableRow arg="rp.address" typ="object { address: address (flags=46)

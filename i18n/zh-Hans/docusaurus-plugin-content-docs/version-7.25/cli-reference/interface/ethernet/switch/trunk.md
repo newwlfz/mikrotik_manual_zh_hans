@@ -21,7 +21,7 @@ Cloud Router Switch 中的 Trunking 提供静态链路聚合组，并具备硬�
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">Trunk 组的名称。</ArgTableRow>
 <ArgTableRow arg="member-ports" typ="multi { array-id, port: enum
  }" mandatory="1">Trunk 组的成员端口。</ArgTableRow>

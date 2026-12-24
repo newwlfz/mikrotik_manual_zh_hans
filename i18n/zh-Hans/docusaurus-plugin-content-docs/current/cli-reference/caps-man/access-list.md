@@ -18,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="mac-address" typ="macAddr" unset="1">客户端的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="mac-address-mask" typ="macAddr" unset="1">`mac-address` 的掩码，例如 `FF:FF:FF:00:00:00`，用于匹配前三个字节。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum { any:0 }" unset="1">客户端连接的接口。</ArgTableRow>

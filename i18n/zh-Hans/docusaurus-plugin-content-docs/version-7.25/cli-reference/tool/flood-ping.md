@@ -16,7 +16,7 @@ translation_source: "llm"
 
 向一个主机发送一系列 ICMP echo 请求，仅显示总数。在 SMIPS 设备上不可用。需要 `traffic-gen` device-mode 功能；缺少该功能时，命令将报错 `failure: not allowed by device-mode`。示例请参阅 [Flood Ping](../../diagnostics-monitoring-and-troubleshooting/flood-ping.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
  }">要 Ping 的主机的 IPv4 或 IPv6 地址。</ArgTableRow>
@@ -25,7 +25,7 @@ translation_source: "llm"
 <ArgTableRow arg="timeout" typ="time">等待每个回复的时间，`00:00:00.010..00:00:05`（10 ms 至 5 s）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="sent" typ="num">发送的请求数。</ArgTableRow>
 <ArgTableRow arg="received" typ="num">收到的应答数。与 `sent` 的差值即为丢包数。</ArgTableRow>
 <ArgTableRow arg="min-rtt" typ="time">本次运行的最短往返时间。</ArgTableRow>

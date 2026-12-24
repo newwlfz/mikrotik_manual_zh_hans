@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 有关 CMR-Client 及其用法的概述，请参阅 [CMR-Client](./client.md) 文档。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">CMR 客户端是否启用。默认：否。</ArgTableRow>
 <ArgTableRow arg="peer-id" typ="string" unset="1">CMR 服务器的唯一 CMR 专用设备标识符。</ArgTableRow>
 <ArgTableRow arg="local-id" typ="string" unset="1">唯一的 CMR 专用设备标识符。</ArgTableRow>
@@ -28,7 +28,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="vrf" typ="enum" unset="1"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">当前 CMR-client 状态。</ArgTableRow>
 <ArgTableRow arg="controller-identity" typ="string">CMR 服务器标识。</ArgTableRow>
 <ArgTableRow arg="controller-address" typ="address (flags=46iv)">CMR 服务器 IP 地址。</ArgTableRow>

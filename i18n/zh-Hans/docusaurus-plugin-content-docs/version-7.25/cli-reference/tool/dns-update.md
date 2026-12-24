@@ -15,7 +15,7 @@ translation_source: "llm"
 
 向区域的权威 DNS 服务器发送一次动态 DNS 更新（RFC 2136），该更新使用 TSIG hmac-md5 密钥签名，并将该区域中的名称指向一个 IPv4 地址。该更新替换该名称的 A 记录。服务器接受更新时，该命令不输出任何内容。请参阅 [DNS 更新](../../diagnostics-monitoring-and-troubleshooting/dynamic-dns.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="dns-server" typ="ipAddr">对 `zone` 具有权威的 DNS 服务器的 IPv4 地址。更新会发送到其 TCP 端口 53。</ArgTableRow>
 <ArgTableRow arg="zone" typ="string">包含该名称的 DNS 区域，例如 `example.com`。</ArgTableRow>
 <ArgTableRow arg="name" typ="string">要更新的名称，相对于 `zone`：`name=office` 配合 `zone=example.com` 会更新 `office.example.com`。完整名称会再次添加到区域中，而带有尾随点的名称会失败并返回 `failure: bad name`。</ArgTableRow>

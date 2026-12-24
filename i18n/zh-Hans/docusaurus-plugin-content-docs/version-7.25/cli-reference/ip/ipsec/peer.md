@@ -15,13 +15,13 @@ translation_source: "llm"
 
 对等体配置设置用于在 IKE 守护进程之间建立连接。此连接随后用于协商 SA 的密钥和算法。交换模式是两个对等体之间的唯一标识符，即只要使用不同的 exchange-mode，就可存在多个具有相同 remote-address 的对等体配置。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">该项是否为动态创建。</ArgTableRow>
 <ArgTableRow arg="R" typ="responder">该对等端是否仅作为响应方（侦听传入请求）而不发起连接。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">对等端名称。</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { prefix6: ip6Prefix
 , prefix4: ipPrefix
@@ -39,7 +39,7 @@ IKEv2 忽略的参数：`proposal-check`、`compatibility-options`、`lifebytes`
 <ArgTableRow arg="ppk-secret" typ="string">当此对等端没有一次性密钥/psk 时使用的静态 PPK 密钥，其 ID 为 "static-ppk-secret"；请确保该密钥具有 256 位熵。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="current-address" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
  }">对端的当前远程地址。</ArgTableRow>

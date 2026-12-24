@@ -18,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="mac-address" typ="macAddr">规则匹配具有指定 MAC 地址的客户端。值 *00:00:00:00:00:00* 始终匹配。默认值：`00:00:00:00:00:00`。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum { any:0 }">规则适用的无线接口。`any` 匹配所有无线接口。默认值：`any`。</ArgTableRow>
 <ArgTableRow arg="signal-range" typ="composite { min: num [-120 .. 120]

@@ -18,7 +18,7 @@ translation_source: "llm"
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="group" typ="enum" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="password" typ="string" mandatory="1"></ArgTableRow>

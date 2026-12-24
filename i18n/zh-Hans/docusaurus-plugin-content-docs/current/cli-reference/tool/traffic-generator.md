@@ -11,14 +11,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** Settings Directory
 流量生成器的整体设置和命令。请参阅[流量生成器](./traffic-generator.md)指南。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="test-id" typ="num">测试会话的 ID。`start` 和 `quick` 命令接受 `test-id` 以覆盖该值。默认值：0。</ArgTableRow>
 <ArgTableRow arg="measure-out-of-order" typ="bool">是否测量并报告乱序到达的接收数据包。在多核设备上启用时，单个流只使用一个 CPU 核心。默认值：多核设备为 no，单核设备为 yes。</ArgTableRow>
 <ArgTableRow arg="latency-distribution-max" typ="time">延迟分布测量的最大延迟范围。RouterOS 根据该值推导 `latency-distribution-measure-interval` 的范围。默认值：100us。</ArgTableRow>
 <ArgTableRow arg="stats-samples-to-keep" typ="num">保留的统计样本数量。默认值：100。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="running" typ="bool">流量生成器当前是否正在运行。</ArgTableRow>
 <ArgTableRow arg="latency-distribution-samples" typ="num">latency-distribution-measure-interval 被划分成的单个延迟范围的数量。</ArgTableRow>
 <ArgTableRow arg="latency-distribution-measure-interval" typ="string">当前使用的总延迟测量范围，例如 0-2.67us。</ArgTableRow>

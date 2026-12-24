@@ -13,7 +13,7 @@ translation_source: "llm"
 ## interface/ovpn-server/server/export-client-configuration
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="server" typ="enum">要从中导出配置的 OVPN 服务器名称。</ArgTableRow>
 <ArgTableRow arg="server-address" typ="string">客户端连接此 VPN 服务器所使用的公网 IP 地址或 DNS 名称。</ArgTableRow>
 <ArgTableRow arg="ca-certificate" typ="file">客户端 OVPN 配置使用的 CA 证书。</ArgTableRow>
@@ -21,6 +21,6 @@ translation_source: "llm"
 <ArgTableRow arg="client-cert-key" typ="file">客户端 OVPN 配置使用的客户端私钥。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="progress" typ="string">导出进度状态。</ArgTableRow>
 </ArgTable>

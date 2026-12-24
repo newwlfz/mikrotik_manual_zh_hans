@@ -14,14 +14,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 路由器用于收到的带标签数据包的标签交换条目。请参阅 [LDP](./ldp.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="L" typ="ldp">该条目来自 LDP。</ArgTableRow>
 <ArgTableRow arg="P" typ="vpn"></ArgTableRow>
 <ArgTableRow arg="T" typ="traffic-eng"></ArgTableRow>
 <ArgTableRow arg="V" typ="vpls">该条目是 VPLS 接口的伪线标签。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="label" typ="enum (expl-null | alert | expl-null6 | impl-null) { expl-null:0, alert:1, expl-null6:2, impl-null:3 }">该条目的入标签。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (ldp | vpn | traffic-eng | vpls)"></ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum">前缀的 VRF。</ArgTableRow>

@@ -12,13 +12,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/ip/hotspot/user` 菜单列出由路由器自身的 HotSpot 进行认证的用户，并显示其限制和计数器。请参阅 [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">默认条目 `default-trial`。该条目保存试用用户的计数器和限制。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">该用户已禁用。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">用户为动态用户，例如试用用户。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="server" typ="enum (all) { all:0 }">用户可登录的 HotSpot 服务器。默认值：`all`。</ArgTableRow>
 <ArgTableRow arg="name" typ="string" mandatory="1">用户名。对于 `mac` 登录方式，为设备的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="password" typ="string">用户的密码。</ArgTableRow>
@@ -34,7 +34,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="limit-bytes-total" typ="num">用户在所有会话中可发送和接收的总字节数。达到该值时，用户会被注销且无法登录。`0` 表示无限制。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="uptime" typ="time">用户在所有会话中的已登录时长。</ArgTableRow>
 <ArgTableRow arg="bytes-in" typ="num">从用户处接收的字节数，统计所有会话。</ArgTableRow>
 <ArgTableRow arg="bytes-out" typ="num">发送给用户的字节数，所有会话总计。</ArgTableRow>

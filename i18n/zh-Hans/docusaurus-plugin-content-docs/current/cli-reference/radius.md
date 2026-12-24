@@ -12,11 +12,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 路由器服务用于认证和计费的 RADIUS 服务器。条目按列表顺序使用。完整指南请参阅 [RADIUS](./radius.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用，不会被使用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="service" typ="ubit (ppp, login, hotspot, wireless, dhcp, ipsec, dot1x)">
 使用此服务器的 Router 服务。每个服务也各有自己的设置来启用 RADIUS。
 - `ppp` - PPP 服务器。
@@ -57,6 +57,6 @@ Access-Request 的应答是否必须包含 Message-Authenticator 属性。无论
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">条目最近一次连接错误，例如 `error: Connection refused`。使用 `protocol=radsec` 时，TLS 连接的状态：`connecting`、`performing TLS handshake`、`TLS connected`，或错误，例如 `connect:Connection refused` 或 `client certificate required`。</ArgTableRow>
 </ArgTable>

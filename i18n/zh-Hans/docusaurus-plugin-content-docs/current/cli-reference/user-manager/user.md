@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 User Manager 的用户。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">已禁用。用户无法登录。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">用户名称。</ArgTableRow>
 <ArgTableRow arg="password" typ="string">用户的密码。</ArgTableRow>
 <ArgTableRow arg="otp-secret" typ="string">用于基于时间的一次性密码的密钥，采用 Base32 格式。设置后，用户必须在密码后附加当前的六位验证码。每个验证码仅可用于一次登录。</ArgTableRow>

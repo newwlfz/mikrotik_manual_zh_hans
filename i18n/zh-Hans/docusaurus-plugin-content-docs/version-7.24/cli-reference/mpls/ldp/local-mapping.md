@@ -16,7 +16,7 @@ translation_source: "llm"
 
 此子菜单显示在路由器中本地绑定到路由的标签。如果无意动态使用 LDP，也可在此菜单中配置静态映射。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">绑定是否处于活动状态，以及能否将其选为转发候选。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">该条目是否为动态添加。</ArgTableRow>
@@ -26,7 +26,7 @@ translation_source: "llm"
 <ArgTableRow arg="V" typ="vpls">vpls</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="vrf" typ="enum" unset="1">此映射所属的 VRF 表名称。</ArgTableRow>
 <ArgTableRow arg="dst-address" typ="address (flags=46/)" unset="1" mandatory="1">标签分配到的目标前缀。</ArgTableRow>
 <ArgTableRow arg="label" typ="alt { label-enum: enum (expl-null | alert | expl-null6 | impl-null) { expl-null:0, alert:1, expl-null6:2, impl-null:3 }
@@ -34,7 +34,7 @@ translation_source: "llm"
  }" mandatory="1">分配给目标的标签编号。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="adv-path" typ="string"></ArgTableRow>
 <ArgTableRow arg="peers" typ="object { peer-id: composite { id: ipAddr
 , namespace: num

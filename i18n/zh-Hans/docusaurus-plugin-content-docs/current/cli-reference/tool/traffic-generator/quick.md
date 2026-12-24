@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** Command
 启动流量生成器，将统计信息打印到终端并汇总延迟/抖动报告。参数会覆盖流和数据包模板中配置的值；如果某个参数只指定了一个报头，则该值会按倍数应用到其他报头。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="entries-to-show" typ="num">打印到终端的每个状态行的数量。</ArgTableRow>
 <ArgTableRow arg="test-id" typ="num">测试会话 ID（请参阅通用 traffic-generator 菜单）。</ArgTableRow>
 <ArgTableRow arg="measure-out-of-order" typ="bool">是否为该测试测量并报告乱序接收的数据包。</ArgTableRow>
@@ -38,7 +38,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }">覆盖要发送的数据包数量。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="seq" typ="enum (TOT) { TOT:0xffffffff }">测量序号，或使用 TOT 表示总计。</ArgTableRow>
 <ArgTableRow arg="id" typ="enum (TOT) { TOT:0xffffffff }">流 ID，或使用 TOT 表示各流的汇总。</ArgTableRow>
 <ArgTableRow arg="tx-packet" typ="num">已发送的数据包总数。</ArgTableRow>

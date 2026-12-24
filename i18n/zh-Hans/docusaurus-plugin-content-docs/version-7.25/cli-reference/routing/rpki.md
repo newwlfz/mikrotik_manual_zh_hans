@@ -17,7 +17,7 @@ translation_source: "tm"
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="group" typ="enum">分配给数据库的组。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46)">RTR 服务器地址。</ArgTableRow>
 <ArgTableRow arg="port" typ="num">RTR 服务器端口。</ArgTableRow>

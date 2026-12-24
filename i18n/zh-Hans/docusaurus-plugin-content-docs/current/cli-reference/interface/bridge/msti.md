@@ -12,12 +12,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 运行 MSTP 的网桥的 MST 实例。每个实例对 VLAN ID 进行分组，使 MSTP 区域内的每个 VLAN 组都能拥有各自的区域根网桥和路径。关于 MSTP 如何使用这些实例，请参阅 [Spanning Tree Protocol](../../../bridging-and-switching/user-guides/spanning-tree-protocol.md#mst-instances)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">动态条目。RouterOS 为每个 MSTP 网桥添加 MSTI0 条目（标识符 0），其中包含网桥优先级以及所有未被其他实例映射的 VLAN ID。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="identifier" typ="num" mandatory="1">MST 实例标识符，取值范围为 1 到 31。该标识符仅在 MSTP 区域内有效：其他区域可以将同一标识符映射到其他 VLAN。</ArgTableRow>
 <ArgTableRow arg="bridge" typ="iface_enum" mandatory="1">该 MST 实例所属的网桥。</ArgTableRow>
 <ArgTableRow arg="priority" typ="alt { priority: enum (0x0000 | 0x1000 | 0x2000 | 0x3000 | 0x4000 | 0x5000 | 0x6000 | 0x7000 | 0x8000 | 0x9000 | 0xa000 | 0xb000 | 0xc000 | 0xd000 | 0xe000 | 0xf000) { 0x0000:0x0000, 0x1000:0x1000, 0x2000:0x2000, 0x3000:0x3000, 0x4000:0x4000, 0x5000:0x5000, 0x6000:0x6000, 0x7000:0x7000, 0x8000:0x8000, 0x9000:0x9000, 0xa000:0xa000, 0xb000:0xb000, 0xc000:0xc000, 0xd000:0xd000, 0xe000:0xe000, 0xf000:0xf000 }

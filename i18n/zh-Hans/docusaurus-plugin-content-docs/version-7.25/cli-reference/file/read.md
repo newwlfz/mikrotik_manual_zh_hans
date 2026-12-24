@@ -15,12 +15,12 @@ translation_source: "llm"
 
 读取文件内容的一部分，并将其以字符串形式通过 `data` 返回。该功能适用于任意大小的文件，`contents` 属性则限制为略低于 60 KiB。参阅 [文件](../../system-information-and-utilities/files.md#read-file-contents) 指南。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="file" typ="file">要读取的文件名。</ArgTableRow>
 <ArgTableRow arg="chunk-size" typ="num">从文件中读取的块大小。必填。范围：1..32768。</ArgTableRow>
 <ArgTableRow arg="offset" typ="num">开始读取文件的偏移量。超出文件末尾的块会被缩短；偏移量超过文件末尾则失败。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="data" typ="string">返回的读取数据为字符串。</ArgTableRow>
 </ArgTable>

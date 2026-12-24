@@ -13,7 +13,7 @@ translation_source: "llm"
 ## interface/ppp-client/firmware-upgrade
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="upgrade" typ="bool">执行升级或仅检查</ArgTableRow>
 <ArgTableRow arg="firmware-file" typ="file">升级镜像的路径或 URL</ArgTableRow>
 <ArgTableRow arg="update-channel" typ="enum (stable | testing)">固件更新通道</ArgTableRow>

@@ -15,7 +15,7 @@ translation_source: "tm"
 **软件包：** container
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="disk" typ="enum (none)">全局设置，用于指定执行存储操作时使用的磁盘</ArgTableRow>
 <ArgTableRow arg="router-ip" typ="ipAddr">手动指定可访问当前 RouterOS 设备的 IP 地址</ArgTableRow>
 <ArgTableRow arg="lan-bridge" typ="iface_enum { none }">手动指定代表局域网（LAN）的网桥接口。</ArgTableRow>
@@ -31,7 +31,7 @@ translation_source: "tm"
  }">自定义应用商店的 URL。必须指向一个 YAML 数组，其中每个应用为一个元素</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="assumed-router-ip" typ="ipAddr">自动检测到的 RouterOS 设备的网络 IP 地址</ArgTableRow>
 <ArgTableRow arg="assumed-lan-bridge" typ="iface_enum { none }">自动检测到的用于 LAN 连接的网桥接口</ArgTableRow>
 <ArgTableRow arg="assumed-media-path" typ="file">默认媒体存储路径，通常位于系统磁盘上</ArgTableRow>

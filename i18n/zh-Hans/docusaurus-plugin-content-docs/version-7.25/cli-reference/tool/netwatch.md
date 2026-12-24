@@ -17,7 +17,7 @@ translation_source: "tm"
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">Netwatch 探测的名称。</ArgTableRow>
 <ArgTableRow arg="host" typ="address (flags=46viD)" mandatory="1">要探测的服务器的 IP 地址或域名。请参阅[地址标志](/docs/cli-reference/tool/netwatch#address-flags)</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (simple | icmp | tcp-conn | http-get | https-get | dns)">
@@ -66,7 +66,7 @@ translation_source: "tm"
 <ArgTableRow arg="dns-server" typ="address (flags=46)" unset="1">探测应向其发送请求的 DNS 服务器；如果未指定，将使用 `/ip/dns` 中的值。该参数仅适用于 [**DNS**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#dns-probe) 探测类型。请参阅[地址标志](/docs/cli-reference/tool/netwatch#address-flags)</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (unknown | down | up)" unset="1">探测的当前状态。</ArgTableRow>
 <ArgTableRow arg="since" typ="date">上次发生状态变更的时间。</ArgTableRow>
 <ArgTableRow arg="done-tests" typ="num">已完成的探测测试总数。</ArgTableRow>

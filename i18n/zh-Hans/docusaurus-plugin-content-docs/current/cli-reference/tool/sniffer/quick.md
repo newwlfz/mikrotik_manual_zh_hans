@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 实时显示匹配的数据包，直到使用 <kbd>Q</kbd> 停止或达到 `duration` 指定的时长。过滤参数为 [`/tool/sniffer`](/docs/cli-reference/tool/sniffer/docs/cli-reference/tool/sniffer) 的 `filter-*` 设置（不带 `filter-` 前缀），`vlan-id` 对应 `filter-vlan`。未指定过滤参数时，应用已保存的过滤条件；指定过滤参数时，仅应用指定的过滤条件，已保存的设置不变。嗅探器正在运行时，`quick` 无法运行（`already running`）。`proplist` 用于选择列，例如 `proplist=interface,time,dir,src-address,dst-address,protocol,size`。详情请参阅 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="rows" typ="num">输出中显示的最大数据包数量。默认值：`quick-rows` 设置（20）。</ArgTableRow>
 <ArgTableRow arg="show-frame" typ="bool">是否在输出中显示原始帧内容。默认值：`quick-show-frame` 设置（no）。</ArgTableRow>
 <ArgTableRow arg="interface" typ="object { interface: iface_enum
@@ -113,7 +113,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }">筛选：仅捕获大小或字节大小范围匹配的数据包。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum">捕获该数据包的接口。</ArgTableRow>
 <ArgTableRow arg="time" typ="num">数据包相对于捕获开始的时间偏移，单位为秒，精度为微秒。</ArgTableRow>
 <ArgTableRow arg="num" typ="num">数据包序号，第一个捕获的数据包从 0 开始编号。</ArgTableRow>

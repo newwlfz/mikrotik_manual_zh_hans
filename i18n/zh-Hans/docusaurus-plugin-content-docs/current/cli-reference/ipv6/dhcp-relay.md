@@ -12,12 +12,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 DHCPv6 relay 将其接口上客户端的 DHCPv6 消息封装为 Relay-Forward 消息并转发至 DHCPv6 服务器，并将服务器的 Relay-Reply 消息回送至客户端。概览请参阅 [DHCP Relay](../../network-management/dhcp/relay.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">中继已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">中继配置无效。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">中继的名称。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">中继用于监听来自客户端消息的接口。</ArgTableRow>
 <ArgTableRow arg="dhcp-server" typ="object { server: alt { interface-address: composite { address6: ip6Addr

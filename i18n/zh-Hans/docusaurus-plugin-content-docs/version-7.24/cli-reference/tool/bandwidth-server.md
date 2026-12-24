@@ -13,7 +13,7 @@ translation_source: "llm"
 ## tool/bandwidth-server
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool"></ArgTableRow>
 <ArgTableRow arg="authenticate" typ="bool"></ArgTableRow>
 <ArgTableRow arg="allocate-udp-ports-from" typ="num">UDP 端口范围的起始值</ArgTableRow>

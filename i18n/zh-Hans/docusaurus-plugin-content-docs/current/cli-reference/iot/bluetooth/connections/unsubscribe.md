@@ -18,7 +18,7 @@ translation_source: "llm"
 
 取消订阅已连接设备的特征值。参见 [Bluetooth](../../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="uuid" typ="enum ()">特征的 UUID，如 [`characteristics`](./characteristics.md) 中所列。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (notification | indication) { notification:0x01, indication:0x02 }"></ArgTableRow>
 <ArgTableRow arg="pdev" typ="enum ()">已连接的设备：其地址，或其在 [`peripheral-devices`](../peripheral-devices.md) 中的名称。</ArgTableRow>

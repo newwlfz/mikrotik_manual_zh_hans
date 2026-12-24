@@ -15,7 +15,7 @@ translation_source: "llm"
 
 [SSH 客户端](../../management-tools/ssh.md#ssh-client) 用于连接远程主机。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="alt { ip: ipAddr
 , ipv6-address: composite { ip6: ip6Addr
 , interface: [ iface_enum]

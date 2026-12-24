@@ -16,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="L" typ="local">local</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="cap" typ="string"></ArgTableRow>
 <ArgTableRow arg="radio-mac" typ="macAddr">射频的 MAC 地址。Provisioning 规则和接口使用该地址来匹配射频。</ArgTableRow>
 <ArgTableRow arg="tx-chains" typ="ubit ()">射频可发送的链。</ArgTableRow>

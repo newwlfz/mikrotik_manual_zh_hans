@@ -15,6 +15,6 @@ translation_source: "llm"
 
 应用已计划的更改并重启设备。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ignore-missing" typ="bool" unset="1">仅升级 RouterOS 主软件包，跳过缺失或未上传的软件包。</ArgTableRow>
 </ArgTable>

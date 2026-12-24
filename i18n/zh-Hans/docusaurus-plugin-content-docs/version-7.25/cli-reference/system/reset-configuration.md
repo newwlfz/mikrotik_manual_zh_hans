@@ -13,7 +13,7 @@ translation_source: "llm"
 ## system/reset-configuration 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="keep-users" typ="bool"></ArgTableRow>
 <ArgTableRow arg="keep-apps" typ="bool"></ArgTableRow>
 <ArgTableRow arg="no-defaults" typ="bool"></ArgTableRow>

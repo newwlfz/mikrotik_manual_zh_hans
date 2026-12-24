@@ -13,7 +13,7 @@ translation_source: "llm"
 ## interface/ovpn-client/import-ovpn-configuration
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="file-name" typ="file">.ovpn 客户端配置文件</ArgTableRow>
 <ArgTableRow arg="skip-cert-import" typ="bool">如果用户手动添加了证书信息，则忽略 ovpn 文件中的证书信息</ArgTableRow>
 <ArgTableRow arg="key-passphrase" typ="string"></ArgTableRow>

@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 如果拓扑中节点之间的链路已被删除或最初未生成，该命令将根据端口数据自动生成这些链路。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="labels" typ="object" unset="1">使用标签选择需要重建链路的设备。支持使用 + 和 - 符号分别作为 AND 和 AND NOT 运算符；如果未提供符号，则使用 OR 运算符。（默认值：**all**）</ArgTableRow>
 <ArgTableRow arg="devices" typ="multi { array-id, device: enum
  }" unset="1">选择需要重建链路的特定设备。</ArgTableRow>

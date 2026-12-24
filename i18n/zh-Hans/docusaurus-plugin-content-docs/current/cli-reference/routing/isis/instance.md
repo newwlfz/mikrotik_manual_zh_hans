@@ -18,7 +18,7 @@ IS-IS 实例。一个实例保存路由器的区域和 system ID，以及两个�
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">实例的名称。接口模板会引用该名称。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum"></ArgTableRow>
 <ArgTableRow arg="afi" typ="ubit (ip, ipv6)">实例路由的地址族：`ip`、`ipv6` 或两者（`afi=ip,ipv6`）。两个地址族使用相同的邻接关系。IPv6 路由使用邻居的链路本地地址作为网关。</ArgTableRow>

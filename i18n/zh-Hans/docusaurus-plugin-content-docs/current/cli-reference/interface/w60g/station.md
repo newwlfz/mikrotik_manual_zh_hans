@@ -18,12 +18,12 @@ translation_source: "llm"
 
 以 `bridge` 或 `ap-bridge` 模式连接到此设备的站点所对应的接口。站点首次连接时，RouterOS 会添加一个接口，并在站点断开连接后保留该接口。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">接口已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">站点已连接。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口名称，第一个站点为 `wlan60-station-1`。</ArgTableRow>
 <ArgTableRow arg="parent" typ="iface_enum">站点所连接的 60 GHz 接口。</ArgTableRow>
 <ArgTableRow arg="remote-address" typ="macAddr">站点 60 GHz 接口的 MAC 地址。</ArgTableRow>

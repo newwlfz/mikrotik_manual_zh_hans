@@ -13,7 +13,7 @@ translation_source: "llm"
 ## tool/e-mail/send 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="server" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
 , fqdn: string

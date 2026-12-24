@@ -13,7 +13,7 @@ translation_source: "llm"
 ## console/settings
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="sanitize-names" typ="bool">将文件和脚本名称中的保留字符（\ / : * ? |）替换为下划线。</ArgTableRow>
 <ArgTableRow arg="log-script-errors" typ="bool">将后台脚本的失败写入日志</ArgTableRow>
 <ArgTableRow arg="tab-width" typ="num">全屏编辑器中的默认制表符宽度</ArgTableRow>

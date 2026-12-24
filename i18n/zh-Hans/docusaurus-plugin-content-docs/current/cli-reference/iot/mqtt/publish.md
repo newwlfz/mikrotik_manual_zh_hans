@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 向代理上的主题发布消息。示例请参阅 [MQTT](../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="broker" typ="enum ()">要发布到的消息代理条目的名称。</ArgTableRow>
 <ArgTableRow arg="topic" typ="string">消息的主题，最多 16384 个字符。不允许使用通配符 `+` 和 `#`：否则命令会失败并提示 `Invalid topic`。</ArgTableRow>
 <ArgTableRow arg="message" typ="string">消息（有效载荷），最多 32768 个字符。</ArgTableRow>

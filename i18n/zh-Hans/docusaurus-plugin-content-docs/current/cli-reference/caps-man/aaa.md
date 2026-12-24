@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 CAPsMAN 的 RADIUS 设置，用于 MAC 认证和计费。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="mac-format" typ="string">客户端 MAC 地址在 MAC 认证和 MAC 计费请求的 User-Name 中的写法。默认：XX:XX:XX:XX:XX:XX。</ArgTableRow>
 <ArgTableRow arg="mac-mode" typ="enum (as-username | as-username-and-password) { as-username:0, as-username-and-password:1 }">
 MAC 认证请求的密码。

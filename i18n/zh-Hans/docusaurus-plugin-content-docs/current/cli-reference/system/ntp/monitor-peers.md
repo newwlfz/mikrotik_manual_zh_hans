@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 持续显示客户端视角下的时间源，并在原地更新。启用 `use-local-clock` 时，也会包含本地参考时钟（127.127.1.0）。详见 [NTP](../../../system-information-and-utilities.md) 指南。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="string">关联类型，例如 `ucast-client` 表示单播服务器。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46)">来自服务器列表的对等体地址，或 127.127.1.0 表示本地参考时钟。</ArgTableRow>
 <ArgTableRow arg="refid" typ="string">参考 ID：对等体的时间源（通常是该对等体自身的上游源地址）。在对等体未同步时为空。</ArgTableRow>

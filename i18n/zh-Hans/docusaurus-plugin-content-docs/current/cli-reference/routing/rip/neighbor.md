@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 此路由器从中接收 RIP 更新的路由器。只读。要以单播方式向路由器发送更新，请在 `/routing/rip/static-neighbor` 中添加该路由器。请参阅 [RIP](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">邻居是动态的：当收到某台路由器的更新时，该路由器就会作为邻居出现。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">接收邻居更新的 RIP 实例。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46i)">邻居的地址及其接口，例如 `10.0.12.2%ether2`。</ArgTableRow>
 <ArgTableRow arg="routes" typ="num">从邻居接收到的路由数量。可以为 0，例如当邻居没有可通告的路由时。</ArgTableRow>

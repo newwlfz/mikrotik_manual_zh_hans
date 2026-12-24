@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/l2tp-server/server
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">启用或禁用 L2TP 服务器。</ArgTableRow>
 <ArgTableRow arg="max-mtu" typ="num">最大传输单元。L2TP 接口在不发生数据包分片的情况下可发送的最大数据包大小。</ArgTableRow>
 <ArgTableRow arg="max-mru" typ="num">最大接收单元。L2TP 接口在不发生数据包分片的情况下可接收的最大数据包大小。</ArgTableRow>

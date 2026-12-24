@@ -17,11 +17,11 @@ translation_source: "tm"
 
 每个 Bluetooth 设备的广播者设置。已启用的广播者会发送广播数据包，其载荷由选定的 [`ad-structures`](/docs/cli-reference/iot/bluetooth/advertisers/ad-structures) 构建。菜单中每个 Bluetooth 设备对应一个条目。请参阅 [Bluetooth](/docs/internet-of-things)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">广播者已禁用，设备不会发送任何广播数据包。广播者默认禁用。使用 `enable` 或 `disabled=no` 启用它。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="min-interval" typ="num">广播数据包之间的最小间隔，单位为毫秒。该值不能大于 `max-interval`。范围：20..10240。默认值：1280ms。</ArgTableRow>
 <ArgTableRow arg="max-interval" typ="num">广播数据包之间的最大间隔，单位为毫秒。数据包每隔 `min-interval` 到 `max-interval` 毫秒广播一次。范围：20..10240。默认值：2560ms。</ArgTableRow>
 <ArgTableRow arg="own-address-type" typ="enum (public | random-static | rpa-fallback-to-public | rpa-fallback-to-random)">
@@ -47,7 +47,7 @@ translation_source: "tm"
  }">组成广播数据包载荷（AdvData）的 [`ad-structures`](/docs/cli-reference/iot/bluetooth/advertisers/ad-structures) 名称，以逗号分隔。总大小超过广播类型限制的列表将被拒绝。默认值：空。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="device" typ="enum">广播器设置所属的蓝牙设备，来自 [`/iot/bluetooth`](/docs/cli-reference/iot/bluetooth/docs/cli-reference/iot/bluetooth)。</ArgTableRow>
 <ArgTableRow arg="ad-size" typ="num">所选 AD 结构的总大小，单位为字节。每个结构占用的字节数为数据长度加 2 字节，分别用于长度和类型。</ArgTableRow>
 </ArgTable>

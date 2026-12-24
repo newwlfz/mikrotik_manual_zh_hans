@@ -10,12 +10,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/l2tp-client {#interfacel2tp-client}
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口的描述性名称。</ArgTableRow>
 <ArgTableRow arg="max-mtu" typ="num">最大传输单元。L2TP 接口在不发生数据包分片的情况下可发送的最大数据包大小。</ArgTableRow>
 <ArgTableRow arg="max-mru" typ="num">最大接收单元。L2TP 接口在不发生数据包分片的情况下可接收的最大数据包大小。</ArgTableRow>

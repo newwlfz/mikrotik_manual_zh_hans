@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 接入点所通告的 IEEE 802.11u 互通（interworking）和 Hotspot 2.0 信息。请参阅[互通配置文件](./interworking-profiles.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">Interworking 配置文件名称。</ArgTableRow>
 <ArgTableRow arg="network-type" typ="enum (private | private-with-guest | public-chargeable | public-free | personal-device | emergency-only | test | wildcard) { private:0, private-with-guest:1, public-chargeable:2, public-free:3, personal-device:4, emergency-only:5, test:14, wildcard:15 }">
 有关网络接入类型的信息。客户端发送探测请求帧，并将 network-type 设置为感兴趣的值。它只会收到具有相同值的接入点的回复（`wildcard` 情况除外）。

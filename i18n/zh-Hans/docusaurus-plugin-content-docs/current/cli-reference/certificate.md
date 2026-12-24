@@ -23,7 +23,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="active" typ="switch"></ArgTableRow>
 <ArgTableRow arg="inactive" typ="switch"></ArgTableRow>
 <ArgTableRow arg="name" typ="string">存储中证书或模板的名称。</ArgTableRow>
@@ -52,7 +52,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="days-valid" typ="num">证书自签发之时起的有效天数。默认：`365`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="ca-crl-host" typ="string">该机构发布其证书吊销列表的主机。</ArgTableRow>
 <ArgTableRow arg="ca" typ="enum">在此路由器上签发该证书的机构。</ArgTableRow>
 <ArgTableRow arg="scep-url" typ="string">证书注册来源 SCEP 服务器的 URL。</ArgTableRow>

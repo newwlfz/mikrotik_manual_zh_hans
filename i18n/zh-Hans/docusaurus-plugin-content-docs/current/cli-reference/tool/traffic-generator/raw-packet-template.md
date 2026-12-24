@@ -16,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">RAW 数据包模板的描述性名称。</ArgTableRow>
 <ArgTableRow arg="port" typ="enum">数据包发出时经过的端口（来自 port 菜单）的名称。</ArgTableRow>
 <ArgTableRow arg="header" typ="string">以十六进制字符串表示的 RAW 数据包头；它完整定义头部栈。</ArgTableRow>
@@ -45,6 +45,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="compute-checksum-from-offset" typ="num">计算 2 字节校验和的起始字节偏移量；例如 14 表示跳过以太网头。no-checksum 用于禁用校验和。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="header-length" typ="num">数据包头部的总长度，单位为字节。</ArgTableRow>
 </ArgTable>

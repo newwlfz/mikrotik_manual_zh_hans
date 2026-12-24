@@ -14,13 +14,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 拓扑中特定链路的配置。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="layout" typ="enum" mandatory="1">用于显示该链接的布局名称。</ArgTableRow>
 <ArgTableRow arg="node1" typ="enum" mandatory="1">链接中第一个节点的名称。</ArgTableRow>
 <ArgTableRow arg="node2" typ="enum" mandatory="1">链接中第二个节点的名称。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="links" typ="multi { array-id, array-id, link: super { port1: object
 , [port2] --object
  }

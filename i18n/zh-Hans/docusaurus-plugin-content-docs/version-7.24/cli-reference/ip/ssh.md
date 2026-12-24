@@ -13,7 +13,7 @@ translation_source: "llm"
 ## ip/ssh
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ciphers" typ="multi { array-id, cipher: enum (aes-gcm | aes-ctr | aes-cbc | 3des-cbc | null | auto)
  }">允许的加密算法列表</ArgTableRow>
 <ArgTableRow arg="forwarding-enabled" typ="enum (no | local | remote | both)">控制允许哪些转发</ArgTableRow>

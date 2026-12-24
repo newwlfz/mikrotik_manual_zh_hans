@@ -15,7 +15,7 @@ translation_source: "llm"
 
 下载本地软件包服务器上所有可用且兼容（与设备架构匹配）的软件包。下载的软件包保存在根目录中。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="download-beta" typ="bool">下载所有兼容软件包时是否包含 beta 软件包。</ArgTableRow>
 <ArgTableRow arg="reboot-after-download" typ="bool">所有软件包下载完成后是否自动重启设备。</ArgTableRow>
 </ArgTable>

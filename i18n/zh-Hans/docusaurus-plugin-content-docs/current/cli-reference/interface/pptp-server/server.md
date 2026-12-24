@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 [PPTP](../../../virtual-private-networks/pptp.md) 服务器的全局设置。启用后，服务器监听 TCP 端口 1723。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">定义 PPTP 服务器是否启用。默认值：`no`。</ArgTableRow>
 <ArgTableRow arg="max-mtu" typ="num">最大传输单元：服务器通过 PPTP 隧道发送的最大数据包。隧道建立时采用客户端与服务器两个值中的较小者。默认值：`1450`。</ArgTableRow>
 <ArgTableRow arg="max-mru" typ="num">最大接收单元：服务器通过 PPTP 隧道接收的最大数据包。默认值：`1450`。</ArgTableRow>

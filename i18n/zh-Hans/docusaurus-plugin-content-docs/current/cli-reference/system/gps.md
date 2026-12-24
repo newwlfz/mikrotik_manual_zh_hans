@@ -17,7 +17,7 @@ translation_source: "llm"
 
 GPS 接收器的设置。请参阅 [GPS](./gps.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">是否启用 GPS。默认：no。</ArgTableRow>
 <ArgTableRow arg="port" typ="alt { serial: enum (none)
 , interface: iface_enum

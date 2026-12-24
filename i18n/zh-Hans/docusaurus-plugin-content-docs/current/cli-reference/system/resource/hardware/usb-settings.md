@@ -13,6 +13,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** 设置目录
 全局 USB 子系统设置。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="authorization" typ="bool">在 USB 设备可用前要求逐设备授权（`authorization=yes`）</ArgTableRow>
 </ArgTable>

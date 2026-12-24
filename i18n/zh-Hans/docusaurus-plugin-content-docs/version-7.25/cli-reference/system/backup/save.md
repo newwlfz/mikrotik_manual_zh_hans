@@ -15,7 +15,7 @@ translation_source: "llm"
 
 该命令将配置保存为二进制 [备份文件](../../../getting-started/configuration-management/backup.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="file">备份文件的文件名。</ArgTableRow>
 <ArgTableRow arg="password" typ="string">加密备份文件的密码。自 RouterOS v6.43 起，如果未提供密码，备份文件不加密。</ArgTableRow>
 <ArgTableRow arg="dont-encrypt" typ="bool">禁用备份文件加密。自 RouterOS v6.43 起，如果未提供密码，备份文件不加密。</ArgTableRow>

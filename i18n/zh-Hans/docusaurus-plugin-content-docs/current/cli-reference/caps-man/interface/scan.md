@@ -28,7 +28,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="rounds" typ="num"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="macAddr"></ArgTableRow>
 <ArgTableRow arg="ssid" typ="string">SSID（服务集标识符）是在信标中广播的无线网络名称。</ArgTableRow>
 <ArgTableRow arg="channel" typ="string">取自 Channel 名称的用户自定义列表（`/caps-man/channels`）</ArgTableRow>

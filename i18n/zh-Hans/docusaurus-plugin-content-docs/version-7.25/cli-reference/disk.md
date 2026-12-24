@@ -14,7 +14,7 @@ translation_source: "tm"
 **Conditions:** !smips
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">设备已禁用，不会被使用。</ArgTableRow>
 <ArgTableRow arg="A" typ="acquired">acquired</ArgTableRow>
 <ArgTableRow arg="E" typ="empty">插槽为空，未插入磁盘。执行 `eject` 后，插槽将保持为空，直到使用 `scan` 重新扫描磁盘或重新插入磁盘。</ArgTableRow>
@@ -37,7 +37,7 @@ translation_source: "tm"
 <ArgTableRow arg="o" typ="self-encryption-supported">该驱动器支持 TCG-Opal 自加密，但尚未启用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (raid | nvme-tcp | iscsi | nfs | smb | partition | tmpfs | ramdisk | crypted | sshfs | file | hardware)" mandatory="1">
 - `hardware` - 连接到路由器的物理磁盘，例如插入 USB、SATA 或 NVMe 插槽的磁盘。
 - `partition` - 硬件磁盘上的分区（参见 `parent`）。
@@ -133,7 +133,7 @@ translation_source: "tm"
 <ArgTableRow arg="file-offset" typ="num">块设备在文件中起始的偏移量，例如 `file-offset=0`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="slot-default" typ="string">设备的默认槽位名称，在未设置自定义 `slot` 名称时显示。</ArgTableRow>
 <ArgTableRow arg="fs-label" typ="string">文件系统的标签。格式化时会自动将其设置为 `<slot>-fs`，除非向 `/disk format` 提供了 `label`。</ArgTableRow>
 <ArgTableRow arg="fs-uuid" typ="string">文件系统的 UUID，例如 `58470fe2-...`。</ArgTableRow>

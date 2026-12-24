@@ -14,11 +14,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 上游信息库：(*,G) 表项，每个接收者加入的组对应一个，并包含该组的汇聚点（RP）。(S,G) 表项位于 [`uib-sg`](./uib-sg.md) 中。这些菜单仅包含只读表项。请参阅 [PIM-SM](../../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="R" typ="rp-local">路由器本身即为该组的汇聚点（Rendezvous Point，RP）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">创建组播组所在的 PIM 实例的名称。</ArgTableRow>
 <ArgTableRow arg="group" typ="address (flags=46i)">组播组地址。</ArgTableRow>
 <ArgTableRow arg="rp" typ="address (flags=46i)">该组的 Rendezvous Point 地址。</ArgTableRow>

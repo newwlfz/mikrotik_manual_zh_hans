@@ -23,13 +23,13 @@ translation_source: "tm"
 <ArgTableRow arg="R" typ="router">router</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="ip6Addr">邻居的 IPv6 地址。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum">此邻居所连接的接口名称。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">要添加设备的 MAC 地址。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">
 缓存条目的状态：
 - **noarp** - 邻居条目有效。RouterOS 不会验证此条目，但在其生命周期到期时可以将其删除。

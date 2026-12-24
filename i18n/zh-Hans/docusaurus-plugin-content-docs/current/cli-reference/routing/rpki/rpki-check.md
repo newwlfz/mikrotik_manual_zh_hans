@@ -13,13 +13,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 检查前缀和源 AS 是否符合 RPKI 组的 ROA 数据（前缀源验证），并输出状态。请参阅 [RPKI](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="prefix" typ="address (flags=46/)">要检查的 IPv4 或 IPv6 前缀。</ArgTableRow>
 <ArgTableRow arg="group" typ="enum">用于其数据的 RPKI 组。</ArgTableRow>
 <ArgTableRow arg="origin-as" typ="num">待检查的 Origin AS。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="result" typ="string">
 - `valid` - ROA 覆盖该前缀，其源 AS 与该前缀一致，且最大长度不短于该前缀。
 - `invalid` - 有 ROA 覆盖该前缀，但没有一个 ROA 对该源 AS 和前缀长度有效。

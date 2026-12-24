@@ -18,7 +18,7 @@ translation_source: "llm"
 
 订阅已连接设备的某个特征值。设备随后发送的值列在 [`async-data`](./async-data.md) 中。请参阅 [Bluetooth](../../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="uuid" typ="enum ()">特征的 UUID，如 [`characteristics`](./characteristics.md) 中所列。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (notification | indication) { notification:0x01, indication:0x02 }"></ArgTableRow>
 <ArgTableRow arg="pdev" typ="enum ()">已连接设备：其地址或在 [`peripheral-devices`](../peripheral-devices.md) 中的名称。</ArgTableRow>

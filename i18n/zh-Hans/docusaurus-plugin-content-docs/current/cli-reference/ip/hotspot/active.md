@@ -12,12 +12,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/ip/hotspot/active` 菜单列出已登录的用户。删除条目即可将用户注销。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="R" typ="radius">会话由 RADIUS 服务器进行认证。</ArgTableRow>
 <ArgTableRow arg="B" typ="blocked">在广告展示之前，该用户的网络访问被阻止。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="server" typ="enum">用户登录所在的 HotSpot 服务器。</ArgTableRow>
 <ArgTableRow arg="user" typ="string">用户名。</ArgTableRow>
 <ArgTableRow arg="domain" typ="string">用户的域（当域与用户名分开时）。</ArgTableRow>

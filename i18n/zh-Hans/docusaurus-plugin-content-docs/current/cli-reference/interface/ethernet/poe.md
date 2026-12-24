@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 每个 PoE 端口的 PoE 设置。每个端口独立控制。更改后的设置会导出到 `/interface ethernet poe` 部分。详情请参阅 [PoE](../../../hardware/poe-out.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口的名称。</ArgTableRow>
 <ArgTableRow arg="poe-out" typ="enum (off | auto-on | forced-on) { off:0, auto-on:1, forced-on:2 }" syscap="poe">
 端口的 PoE 输出模式。无论采用哪种模式，短路保护和过载保护始终开启：
@@ -37,6 +37,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }" syscap="poe">按此间隔定期对 PoE out 端口进行断电重启（关闭电源 5 秒后再开启）。与 Ping Watchdog 无关。默认值：`none`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="port-type" typ="enum (poe-out | poe-in | poe-in/poe-out) { poe-out:0, poe-in:1, poe-in/poe-out:2 }" syscap="(poe or poe-in)">端口支持 PoE out、PoE in 还是两者均支持（`poe-out`、`poe-in`、`poe-in/poe-out`）。</ArgTableRow>
 </ArgTable>

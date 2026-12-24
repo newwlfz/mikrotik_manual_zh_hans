@@ -11,12 +11,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/pppoe-server/server 
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">服务器配置是否无效。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="service-name" typ="string">PPPoE 服务名称。服务器接受发送 PADI 消息且其中的服务名称与此设置匹配的客户端，或者 PADI 消息中的 service-name 字段未设置的客户端。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum { <l2tp>:0xfffffffe }" mandatory="1">客户端所连接的接口。</ArgTableRow>
 <ArgTableRow arg="max-mtu" typ="num">最大传输单元。最佳值为隧道所运行接口的 MTU 减去 20（因此，对于 1500 字节的 Ethernet 链路，将 MTU 设置为 1480，以避免数据包分片）。</ArgTableRow>

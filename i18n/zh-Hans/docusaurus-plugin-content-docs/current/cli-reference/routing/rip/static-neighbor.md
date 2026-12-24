@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">发送更新的 RIP 实例。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46i)">邻居的地址。</ArgTableRow>
 </ArgTable>

@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 设备上所有无线接口共享的设置。请参阅 [WiFi](../../wireless.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="external-antenna" typ="bool" unset="1">在同时具备内部天线和外部天线连接器的设备（如 LtAP ax）上，设置设备是否使用外部天线连接器而非内部天线。默认：no。</ArgTableRow>
 <ArgTableRow arg="wifi-band" typ="enum (2.4GHz | 5GHz)" unset="1">
 多频段无线设备的频段。

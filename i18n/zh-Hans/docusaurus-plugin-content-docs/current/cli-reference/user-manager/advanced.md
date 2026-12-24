@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 网页设置以及 PayPal 支付的设置。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="web-private-username" typ="string">Web 服务器 `/um/PRIVATE/` 文件夹的用户名，该文件夹中存放生成的凭据和报告。当该文件夹为空时，无法打开。</ArgTableRow>
 <ArgTableRow arg="web-private-password" typ="string">`/um/PRIVATE/` 文件夹的密码。</ArgTableRow>
 <ArgTableRow arg="paypal-allow" typ="bool">允许用户在网页上使用 PayPal 购买配置文件。默认值：`no`。</ArgTableRow>

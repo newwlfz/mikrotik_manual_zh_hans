@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 基于 x86 (i386) 设备的硬件健康监控。使用 `/system/health/print` 读取传感器数值。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="state-after-reboot" typ="enum (disabled | enabled)">启用或禁用重启后的硬件健康监控。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="core" typ="num">CPU 核心电压。</ArgTableRow>
 <ArgTableRow arg="3.3v" typ="num">3.3 V 供电线路电压。</ArgTableRow>
 <ArgTableRow arg="5v" typ="num">5 V 供电线路电压。</ArgTableRow>
@@ -51,7 +51,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 非 x86 设备上的硬件健康监控。使用 `/system/health/print` 列出每个受监控参数的名称、当前值和类型。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">被监控参数的名称，例如 `voltage`、`cpu-temperature` 或 `fan1-speed`。</ArgTableRow>
 <ArgTableRow arg="value" typ="alt { valuet: num
 , valuer: num

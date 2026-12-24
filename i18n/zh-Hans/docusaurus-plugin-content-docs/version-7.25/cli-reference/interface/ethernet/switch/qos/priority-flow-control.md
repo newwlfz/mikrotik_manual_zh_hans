@@ -23,7 +23,7 @@ translation_source: "llm"
 <ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">PFC 配置文件的用户定义名称。</ArgTableRow>
 <ArgTableRow arg="traffic-class" typ="multi { array-id, tc: num [ .. 7]
  }" mandatory="1">已启用 PFC 的流量类别列表。</ArgTableRow>

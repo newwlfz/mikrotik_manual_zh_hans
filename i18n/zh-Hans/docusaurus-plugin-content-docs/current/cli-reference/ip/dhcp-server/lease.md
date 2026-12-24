@@ -12,14 +12,14 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 DHCP Server 的租约。客户端从地址池获取地址时创建动态租约；静态租约可为特定客户端指定固定地址、地址池或专属设置。详情请参阅 [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该租约已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="radius">该租约由 RADIUS 服务器分配。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">该租约为动态租约：它是在客户端从地址池获取地址时创建的。使用 `make-static` 将其转换为静态租约。</ArgTableRow>
 <ArgTableRow arg="B" typ="blocked">客户端已被阻止（`block-access=yes`），不会收到服务器的回复。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="alt { ip-address: ipAddr
 , pool: enum
  }">静态租约的 IP 地址，或用于为客户端分配地址的 IP 地址池名称。使用 `0.0.0.0` 时，使用服务器的地址池。</ArgTableRow>
@@ -53,7 +53,7 @@ DHCP Server 的租约。客户端从地址池获取地址时创建动态租约�
 <ArgTableRow arg="agent-remote-id" typ="string">设置后，即使 MAC 地址或客户端 ID 不同，租约也会匹配其中继代理信息（选项 82）包含此 remote ID 的请求。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (waiting | testing | declined | offered | bound | authorizing | conflict) { waiting:0, testing:1, declined:2, offered:3, bound:4, authorizing:5 }">
 租约状态：
 - `waiting` - 未使用的静态租约。

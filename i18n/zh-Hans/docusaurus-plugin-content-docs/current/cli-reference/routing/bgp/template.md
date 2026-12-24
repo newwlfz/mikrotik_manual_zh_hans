@@ -20,7 +20,7 @@ BGP 模板：连接通过其 `templates` 参数继承的参数集。连接菜单
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">模板的名称。连接在其 `templates` 参数中引用该模板。内置模板的名称为 `default`。</ArgTableRow>
 <ArgTableRow arg="routing-table" typ="enum" unset="1">用于安装路由的路由表名称。覆盖实例参数。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum" unset="1">BGP 连接所使用的 VRF 名称。默认使用“main”路由表。</ArgTableRow>

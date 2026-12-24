@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 连接跟踪的设置和状态。请参阅 [连接跟踪](../../../../firewall-and-quality-of-service/connection-tracking.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="enum (auto | yes | no) { auto:0, yes:1, no:2 }">
 连接跟踪是否生效。
 - `auto`（默认）：在路由器启用 filter、Mangle 或 NAT 规则之前，连接跟踪处于关闭状态，IPv4 和 IPv6 分别判断。仅配置 RAW 规则不会启动连接跟踪。
@@ -42,7 +42,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="generic-timeout" typ="time">连接跟踪没有自带超时的协议（例如 IPIP）的连接超时。默认值：10m。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="active-ipv4" typ="bool">连接跟踪当前是否对 IPv4 生效。</ArgTableRow>
 <ArgTableRow arg="active-ipv6" typ="bool">连接跟踪当前是否对 IPv6 生效。</ArgTableRow>
 <ArgTableRow arg="max-entries" typ="num">连接列表可容纳的条目数。该值取决于 RAM 容量。路由器启动时不会创建最大大小的列表：列表会按需增长，只要有可用的空闲 RAM，最多可增长到 1048576 个条目。</ArgTableRow>

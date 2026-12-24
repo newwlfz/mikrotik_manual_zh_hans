@@ -15,7 +15,7 @@ translation_source: "llm"
 
 [`ssh-exec`](../../management-tools/ssh.md#run-remote-commands-from-scripts) 命令是一种非交互式 SSH 命令，可通过脚本和调度器在远程设备上执行命令。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="alt { ip: ipAddr
 , ipv6-address: composite { ip6: ip6Addr
 , interface: [ iface_enum]
@@ -33,7 +33,7 @@ translation_source: "llm"
 <ArgTableRow arg="output-to-file" typ="string">将输出写入文件而不是 `output` 变量。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="exit-code" typ="num">远程命令 shell 报告的退出代码；命令执行时为 `0`。连接或身份验证失败会中止 `ssh-exec` 本身，而不是返回。</ArgTableRow>
 <ArgTableRow arg="output" typ="string">返回远程执行命令的输出。</ArgTableRow>
 </ArgTable>

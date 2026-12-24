@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 从启用了 WPS 的 AP 获取认证信息并连接到该 AP。第一个参数为 interface，`duration`（未找到 AP 时的超时时间，默认不限制）和 `interval`（输出更新间隔，默认 1 秒）。请参阅 [WiFi](../wireless.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ssid" typ="string">仅连接具有此 SSID 的 AP。默认值：none。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">仅连接具有此 MAC 地址（BSSID）的 AP。默认值：none。</ArgTableRow>
 <ArgTableRow arg="create-profile" typ="string"></ArgTableRow>

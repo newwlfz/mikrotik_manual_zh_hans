@@ -12,12 +12,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 队列树：对按数据包标记选择的单向流量进行速率限制，可作用于接口或全局。请参阅[队列树](../../firewall-and-quality-of-service/queues/queue-tree.md)指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">队列已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">队列无效且未在使用中。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">队列的名称。</ArgTableRow>
 <ArgTableRow arg="parent" typ="enum (global) { global:0xfffff4 }" mandatory="1">队列附加的位置：接口、`global` 或其他队列树条目。</ArgTableRow>
 <ArgTableRow arg="packet-mark" typ="multi { array-id, packet-mark: enum
@@ -32,7 +32,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="bucket-size" typ="num">HTB 令牌桶的大小，以 `max-limit` 的倍数表示。请参阅 [HTB](../../firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md)。默认：`0.1`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="bytes" typ="num">通过该队列的字节数。</ArgTableRow>
 <ArgTableRow arg="packets" typ="num">通过该队列的数据包数。</ArgTableRow>
 <ArgTableRow arg="dropped" typ="num">该队列丢弃的数据包数。</ArgTableRow>

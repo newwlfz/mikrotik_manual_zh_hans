@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 显示订阅上收到的最后一条消息，并在有新消息到达时刷新。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="data" typ="string">消息。</ArgTableRow>
 <ArgTableRow arg="time" typ="date">路由器收到消息时。</ArgTableRow>
 <ArgTableRow arg="topic" typ="string">消息发布到的主题。</ArgTableRow>

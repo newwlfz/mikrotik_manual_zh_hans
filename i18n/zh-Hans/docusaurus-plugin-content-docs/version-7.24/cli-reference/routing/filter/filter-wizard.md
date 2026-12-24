@@ -13,7 +13,7 @@ translation_source: "llm"
 ## routing/filter/filter-wizard 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="chain" typ="enum"></ArgTableRow>
 <ArgTableRow arg="dst" typ="super { !
 , dst: alt { dst-list: enum

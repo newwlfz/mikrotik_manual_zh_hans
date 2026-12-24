@@ -18,7 +18,7 @@ TE 隧道路径：由头端使用 CSPF 计算的动态路径，或显式跳列�
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">路径的名称，用于隧道的 `primary-path` 和 `secondary-paths`。</ArgTableRow>
 <ArgTableRow arg="use-cspf" typ="bool" unset="1">头端是否根据 OSPF 的 TE 信息使用 CSPF 计算路径。</ArgTableRow>
 <ArgTableRow arg="setup-priority" typ="num" unset="1"></ArgTableRow>

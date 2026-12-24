@@ -15,7 +15,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 启动交互式设置向导。该向导用于选择应用磁盘、LAN 网桥，以及应用 URL 和端口转发所使用的路由器 IP 地址。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="disk" typ="enum (none)">应用程序安装所用的已选存储磁盘</ArgTableRow>
 <ArgTableRow arg="lan-bridge" typ="iface_enum { none }">Container 网络所用的已选 LAN 网桥接口</ArgTableRow>
 <ArgTableRow arg="router-ip-alt" typ="alt { router-ip-enum: enum

@@ -13,6 +13,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 复制文件或目录。目录将连同全部内容递归复制。详情请参阅 [文件](../../system-information-and-utilities/files.md#copy-a-file-or-directory) 指南。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="file">复制操作的目标名称。可包含路径，以便复制到其他目录。</ArgTableRow>
 </ArgTable>

@@ -22,7 +22,7 @@ BGP 连接。一个连接描述一个对等体，或一组可能连接的对等�
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">连接名称。其会话命名为 `<name>-<n>`，例如 `toR2-1`。</ArgTableRow>
 <ArgTableRow arg="instance" typ="enum" mandatory="1">该连接所属的 BGP 实例（AS 号和路由器 ID）。</ArgTableRow>
 <ArgTableRow arg="remote.address" typ="address (flags=46i/+:)" unset="1">用于连接和/或监听的远端地址。单个对等体使用单个地址。前缀与 `listen=yes` 一起使用时，接受来自该前缀中任意地址的会话（动态会话）。对于 BGP unnumbered 连接，将其留空并将 `local.address` 设置为某个接口，该连接会通过 IPv6 邻居发现在该接口上找到其唯一的对等体。</ArgTableRow>
@@ -102,6 +102,6 @@ When not set, each session gets a process of its own. The output follows the inp
 <ArgTableRow arg="input.limit-process-routes-ipv6" typ="enum (10 | 100 | 1000 | 10000 | 100000 | 1000000 | 10000000) { 10:10, 100:100, 1000:1000, 10000:10000, 100000:100000, 1000000:1000000, 10000000:10000000 }" unset="1">尝试将接收到的 IPv6 路由数量限制为指定数量。该数量并不代表对等体将安装到路由表中的确切路由数。如果达到限制，必须使用 BGP 会话“clear”命令重置该标志。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="local.default-address" typ="address (flags=46i:)">当未设置 `local.address` 时，路由器为连接选择的本地地址（对于未编号连接，为接口的 IPv6 链路本地地址）。</ArgTableRow>
 </ArgTable>

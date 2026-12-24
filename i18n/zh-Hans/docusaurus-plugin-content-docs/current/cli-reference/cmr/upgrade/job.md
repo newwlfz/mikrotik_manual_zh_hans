@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 一个升级作业对应一次升级运行。作业由升级规则创建，其参数在创建时从规则复制，且为只读。计划作业仅在启动时解析其设备列表，因此对计划作业执行 `show-devices` 可能为空。删除排队中或处理中的作业即可取消它。作业状态将变为 `cancelled`。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">任务已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="rule">由升级规则创建的任务。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="labels" typ="object" unset="1">任务覆盖的设备，按标签选择。对于由 `/cmr/device/upgrade` 按编号选择设备而启动的任务，该字段为空。</ArgTableRow>
 <ArgTableRow arg="order" typ="object">标签组的执行顺序，与 `continue-order` 配合使用。</ArgTableRow>
 <ArgTableRow arg="channel" typ="alt">作业安装的升级通道或固定版本。当每台设备按其自身的升级通道升级时，该项为空。</ArgTableRow>

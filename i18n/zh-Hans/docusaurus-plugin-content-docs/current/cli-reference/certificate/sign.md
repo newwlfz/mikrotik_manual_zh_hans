@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## certificate/sign 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="ca-crl-host" typ="multi { array-id, host: string
  }">将 CRL URL 添加到已创建的证书</ArgTableRow>

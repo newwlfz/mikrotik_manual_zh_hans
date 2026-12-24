@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">流的描述性名称。</ArgTableRow>
 <ArgTableRow arg="port" typ="enum">流传输所经过的端口名称（来自 port 菜单）。通常取自数据包模板；可在此处覆盖。</ArgTableRow>
 <ArgTableRow arg="id" typ="num">用于在统计信息和 start/quick 命令中标识流的流 ID。省略时，RouterOS 会分配最小的空闲 ID。值 TOT 保留用于总计。</ArgTableRow>
@@ -29,6 +29,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="tx-template" typ="enum" mandatory="1">数据包模板（来自 packet-template 或 raw-packet-template）的名称，用作数据包内容来源。必填。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="default-port" typ="enum">此流发送所使用的端口，取自数据包模板。</ArgTableRow>
 </ArgTable>

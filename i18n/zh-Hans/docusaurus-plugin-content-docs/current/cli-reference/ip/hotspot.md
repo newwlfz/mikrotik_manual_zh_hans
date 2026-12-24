@@ -12,13 +12,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/ip/hotspot` 菜单列出路由器的 HotSpot 服务器。一个服务器运行在一个接口上。使用 [`/ip/hotspot/setup`](./hotspot/setup.md) 创建服务器及其所需的配置。请参阅 [HotSpot](../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">服务器已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">服务器无效，例如其接口不存在。</ArgTableRow>
 <ArgTableRow arg="S" typ="HTTPS">服务器配置文件使用 `https` 登录方式。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">HotSpot 服务器的名称。</ArgTableRow>
 <ArgTableRow arg="interface" typ="alt { interface: iface_enum
 , interface: iface_enum
@@ -37,7 +37,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="addresses-per-mac" typ="enum (unlimited) { unlimited:0 }">一个 MAC 地址在此服务器上可以使用的 IP 地址数量。默认值：`2`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="ip-of-dns-name" typ="ipAddr">服务器配置文件的 `dns-name` 为客户端解析到的 IP 地址。</ArgTableRow>
 <ArgTableRow arg="proxy-status" typ="string">此服务器的 HotSpot 服务状态，例如 `running`。</ArgTableRow>
 </ArgTable>

@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled">Disabled.</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">路由器的名称。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46/)" mandatory="1">路由器请求所来自的 IPv4 或 IPv6 地址。</ArgTableRow>
 <ArgTableRow arg="protocol" typ="enum (udp | radsec)">`udp` 或 `radsec`（RADIUS over TLS，TCP 端口 2083）。默认：`udp`。</ArgTableRow>

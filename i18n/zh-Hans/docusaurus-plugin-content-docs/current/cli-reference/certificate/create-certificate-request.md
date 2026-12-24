@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 从模板创建证书请求和私钥。写入文件 `certificate-request.pem` 和 `certificate-request_key.pem`。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="template" typ="enum">用于创建请求的模板。</ArgTableRow>
 <ArgTableRow arg="key-passphrase" typ="string">用于加密私钥文件的密码短语。</ArgTableRow>
 <ArgTableRow arg="challenge-passphrase" typ="string"></ArgTableRow>

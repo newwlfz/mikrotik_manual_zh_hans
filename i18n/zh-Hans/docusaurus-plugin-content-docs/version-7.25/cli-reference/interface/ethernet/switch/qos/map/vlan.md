@@ -24,7 +24,7 @@ translation_source: "llm"
 <ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="map" typ="enum">映射表的名称。</ArgTableRow>
 <ArgTableRow arg="pcp" typ="multi { pcp-range: range [0 .. 7]
  }" mandatory="1">用于查找的 VLAN 优先级（PCP）值。</ArgTableRow>

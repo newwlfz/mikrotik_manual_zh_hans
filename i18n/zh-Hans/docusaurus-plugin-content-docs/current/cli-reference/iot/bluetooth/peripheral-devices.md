@@ -18,7 +18,7 @@ translation_source: "tm"
 
 扫描器已收到其广播的 Bluetooth 设备，并包含 MikroTik、iBeacon 和 Eddystone 载荷的解码内容。条目由扫描器创建，因此列表遵循其 `filter-policy`：在白名单策略下，仅列出白名单中的设备。如果超过一分钟未收到来自该设备的广播，则移除该条目，除非 `persist=yes`。以 `mtik-`、`ibeacon-` 和 `eddy-` 开头的属性仅对发送该载荷类型的设备显示。请参阅 [Bluetooth](/docs/internet-of-things)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address-type" typ="enum (public | random) { public:0, random:1 }" mandatory="1">设备的地址类型：`public` 或 `random`。</ArgTableRow>
 <ArgTableRow arg="address" typ="macAddr" mandatory="1">设备的 Bluetooth 地址。</ArgTableRow>
 <ArgTableRow arg="name" typ="string">条目名称，用于在列表中查找设备。在 `find` 中以及 [`connections`](/docs/cli-reference/iot/bluetooth/connections) 命令的 `pdev` 参数中，可使用该名称代替地址。默认值：设备的地址。</ArgTableRow>
@@ -30,7 +30,7 @@ translation_source: "tm"
 <ArgTableRow arg="mtik-key" typ="string">标签用于其加密 MikroTik 载荷的加密密钥，32 个十六进制字符。其他值会被拒绝，并提示 `Key not valid`。默认：空。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="rssi" typ="num">最近一次收到的广播的信号强度，单位为 dBm。</ArgTableRow>
 <ArgTableRow arg="last-data" typ="string">最近一次收到的广播的广播数据，采用十六进制格式。</ArgTableRow>
 <ArgTableRow arg="last-seen" typ="date">最后接收到的广播的日期和时间。</ArgTableRow>

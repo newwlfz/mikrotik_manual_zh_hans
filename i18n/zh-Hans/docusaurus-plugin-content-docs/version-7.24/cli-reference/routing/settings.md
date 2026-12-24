@@ -13,7 +13,7 @@ translation_source: "llm"
 ## routing/settings
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="single-process" typ="bool">启用后，所有与路由相关的进程将合并为单个路由进程，以减少 RAM 占用。禁用后，与路由相关的进程将分别运行，在某些设置下可提升性能和稳定性。默认情况下，仅 RAM 为 64 MB 或更少的设备启用单进程模式。此更改需要重启才能生效。</ArgTableRow>
 <ArgTableRow arg="dynamic-in-chain" typ="enum" unset="1">用于处理所有动态添加路由的链名称。</ArgTableRow>
 <ArgTableRow arg="connected-in-chain" typ="enum" unset="1">用于处理 `connected` 路由的链名称。</ArgTableRow>

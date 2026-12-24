@@ -19,6 +19,6 @@ translation_source: "llm"
 
 将当前 LCD 画面以 BMP 图像的形式保存到路由器的文件列表中。当在 `/lcd` 中禁用 LCD 时，该操作会失败并提示 `lcd is disabled`。详情请参阅 [LCD 触摸屏](../../hardware/lcd-touchscreen.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="file-name" typ="string">要保存的文件名，按原样写入；不会添加扩展名。若同名文件已存在，将被覆盖。必需。</ArgTableRow>
 </ArgTable>

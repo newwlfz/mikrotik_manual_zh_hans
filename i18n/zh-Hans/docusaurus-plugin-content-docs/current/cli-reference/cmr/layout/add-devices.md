@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 该命令用于将多个设备批量添加到拓扑中。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="labels" typ="object" unset="1">使用标签选择应添加到拓扑中的设备。支持用 + 和 - 符号分别表示 AND 和 AND NOT 运算符；如果未提供符号，则使用 OR 运算符。（默认值：**all**）</ArgTableRow>
 <ArgTableRow arg="devices" typ="multi { array-id, device: enum
  }" unset="1">选择应添加到拓扑中的特定设备。</ArgTableRow>

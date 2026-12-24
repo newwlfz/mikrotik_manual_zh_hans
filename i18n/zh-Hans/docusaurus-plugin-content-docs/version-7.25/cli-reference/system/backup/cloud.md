@@ -15,7 +15,7 @@ translation_source: "llm"
 
 此设备的备份存储在 MikroTik 云服务器上。每个设备只有一个备份槽位。此菜单中的所有命令（包括 `print`）均连接到 `cloud2.mikrotik.com`。示例请参阅 [云备份](../../../network-management/cloud/cloud-backup.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">备份的名称，通过 `upload-file` 中的 `name` 设置。若未指定 `dst-file`，`download-file` 会将备份保存为 `<name>.backup`。</ArgTableRow>
 <ArgTableRow arg="size" typ="num">加密备份文件的大小。</ArgTableRow>
 <ArgTableRow arg="ros-version" typ="string">创建该备份的 RouterOS 版本。</ArgTableRow>

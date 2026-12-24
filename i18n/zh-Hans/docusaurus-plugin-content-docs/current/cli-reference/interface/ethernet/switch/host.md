@@ -14,12 +14,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 交换芯片主机表（MAC 地址到端口的映射）的静态条目，包含用于匹配帧的动作。该菜单仅存在于具有自身主机表的交换芯片上，Marvell Prestera 交换芯片不使用该菜单，而是使用网桥主机表（`/interface/bridge/host`）。详情请参阅[交换芯片功能](../../../../bridging-and-switching/switch-chip-features.md)的主机表章节。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">动态：由交换芯片学习到的条目，或网桥主机表的静态条目。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">无效：交换芯片不使用该条目。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="switch" typ="enum" mandatory="1">要分配 MAC 地址的交换机名称。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">主机的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id, port: alt { port: enum
@@ -34,6 +34,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="share-vlan-learned" typ="bool">静态主机 MAC 地址查找使用共享 VLAN 学习（SVL）还是独立 VLAN 学习（IVL）。对于不支持 IVL 或已禁用 IVL 的 VLAN 条目（在 `/interface/ethernet/switch/vlan` 中为 `independent-learning=no`），使用 SVL。默认：`no`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="timeout" typ="time">动态条目从主机表中移除之前的剩余时间。动态条目在交换机最后一次从该 MAC 地址收到帧后约 5 分钟超时。</ArgTableRow>
 </ArgTable>

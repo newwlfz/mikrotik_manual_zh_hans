@@ -14,11 +14,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 该菜单列出负责在 OpenFlow 端口之间转发数据包的已安装流。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="inactive">该条目处于非活动状态。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="switch" typ="enum">安装该规则的控制器名称。</ArgTableRow>
 <ArgTableRow arg="version" typ="num">安装该流表项的交换机的 OpenFlow 协议版本。</ArgTableRow>
 <ArgTableRow arg="match" typ="string">流表项所匹配的匹配字段。</ArgTableRow>

@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** 设置目录
 选择 IPFIX 流记录中包含的字段。某行设置为 `yes` 时，将按流导出该字段。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="nat-events" typ="bool">包含流的 NAT 位掩码（事件标志）</ArgTableRow>
 <ArgTableRow arg="first-forwarded" typ="bool">包含流中首个转发数据包的时间戳</ArgTableRow>
 <ArgTableRow arg="last-forwarded" typ="bool">包含流中最后一个转发数据包的时间戳</ArgTableRow>

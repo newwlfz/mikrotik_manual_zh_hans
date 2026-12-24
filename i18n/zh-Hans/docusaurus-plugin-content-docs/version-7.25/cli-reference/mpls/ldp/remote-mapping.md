@@ -16,14 +16,14 @@ translation_source: "llm"
 
 子菜单显示从其他路由器接收的路由的标签绑定。如果无意动态使用 LDP，可以配置静态映射。该表用于构建转发表。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">绑定是否处于活动状态，以及是否可被选为转发候选。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">条目是否为动态添加。</ArgTableRow>
 <ArgTableRow arg="V" typ="vpls">vpls</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="vrf" typ="enum" unset="1">该映射所属的 VRF 表名称。</ArgTableRow>
 <ArgTableRow arg="dst-address" typ="address (flags=46/)" mandatory="1">为该标签分配的目标前缀。</ArgTableRow>
 <ArgTableRow arg="label" typ="alt { label-enum: enum (expl-null | alert | expl-null6 | impl-null) { expl-null:0, alert:1, expl-null6:2, impl-null:3 }

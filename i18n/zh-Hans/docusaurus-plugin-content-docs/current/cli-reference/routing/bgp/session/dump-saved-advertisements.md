@@ -14,6 +14,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 将指定 BGP 会话中已保存的通告导出到 \*.pcap 文件。需要在该连接上启用 `output.keep-sent-attributes=yes`。若未启用，命令将失败并提示 `output.keep-sent-attributes not enabled`。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="save-to" typ="string">用于存储 PCAP 数据的文件名。</ArgTableRow>
 </ArgTable>

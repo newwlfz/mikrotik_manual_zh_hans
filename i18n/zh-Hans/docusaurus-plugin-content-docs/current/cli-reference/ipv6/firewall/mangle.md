@@ -10,7 +10,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## ipv6/firewall/mangle
 **类型：** 目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="chain" typ="enum" mandatory="1">指定要将规则添加到哪个链。如果输入的名称与已定义链的名称不匹配，则将创建新链。</ArgTableRow>
 <ArgTableRow arg="action" typ="enum (accept | jump | return | log | passthrough | add-src-to-address-list | add-dst-to-address-list | sniff-tzsp | sniff-pc | drop | mark-packet | mark-connection | mark-routing | change-mss | change-dscp | set-priority | change-hop-limit | snpt | dnpt) { accept:0, jump:1, return:2, log:3, passthrough:4, add-src-to-address-list:5, add-dst-to-address-list:6, sniff-tzsp:7, sniff-pc:8, drop:10, mark-packet:30, mark-connection:31, mark-routing:36, change-mss:32, change-dscp:33, set-priority:37, change-hop-limit:38, snpt:43, dnpt:44 }">
 匹配规则的数据包所要执行的操作：

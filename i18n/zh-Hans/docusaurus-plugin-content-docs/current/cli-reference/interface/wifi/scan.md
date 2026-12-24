@@ -13,17 +13,17 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 扫描接入点并列出找到的接入点，同时显示 SSID、信道、安全性和信号。其参数与 `frequency-scan` 相同：接口、`duration` 和 `freeze-frame-interval`。请参阅 [WiFi](../wireless.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="A" typ="active">过去 30 秒内收到的来自 AP 的信标。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="rounds" typ="num">命令退出前对已扫描频率进行遍历的次数。</ArgTableRow>
 <ArgTableRow arg="save-file" typ="string">用于保存输出结果的文件名。</ArgTableRow>
 <ArgTableRow arg="frequency" typ="object" unset="1">要扫描的频率，格式与 [channel profile](./channel.md) 中的 `frequency` 相同。默认值：所有受支持的频率。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="macAddr">AP 的 MAC 地址（BSSID）。</ArgTableRow>
 <ArgTableRow arg="ssid" typ="string">AP 的 SSID。</ArgTableRow>
 <ArgTableRow arg="channel" typ="string">AP 的控制信道频率、其无线标准以及控制信道和扩展信道的布局。</ArgTableRow>

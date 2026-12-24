@@ -15,7 +15,7 @@ translation_source: "tm"
 
 网络时间协议（NTP）客户端设置。客户端将路由器的时钟与一个或多个 NTP 服务器同步。静态服务器在 `servers` 中设置，或在 [servers](/docs/cli-reference/system/ntp/client/servers) 列表中设置；当 `use-peer-ntp` 启用时，DHCP Client 会动态添加服务器。参阅 [NTP](/docs/system-information-and-utilities/ntp) 指南。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">启用 NTP 客户端。禁用时，`status` 为 `stopped`。默认：否。</ArgTableRow>
 <ArgTableRow arg="mode" typ="enum (unicast | broadcast | multicast | manycast)">
 客户端从服务器获取时间的方式：
@@ -29,7 +29,7 @@ translation_source: "tm"
 <ArgTableRow arg="vrf" typ="enum">用于与服务器通信的 VRF。默认：main。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="freq-drift" typ="num">本地时钟的估计频率漂移，单位为 PPM。使用 [`reset-freq-drift`](/docs/cli-reference/system/ntp/client/reset-freq-drift) 重置。</ArgTableRow>
 <ArgTableRow arg="status" typ="enum (stopped | waiting | synchronized | using-local-clock)">
 当前客户端状态：

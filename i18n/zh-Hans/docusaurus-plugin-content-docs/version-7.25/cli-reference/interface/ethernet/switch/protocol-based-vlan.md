@@ -21,7 +21,7 @@ Protocol Based VLAN 表用于按端口为相关协议数据包分配 VID 和 QoS
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="frame-type" typ="enum (ethernet | rfc-1042 | llc) { ethernet:0, rfc-1042:1, llc:2 }">匹配帧的封装类型。</ArgTableRow>
 <ArgTableRow arg="protocol" typ="alt { protocol: enum ()
 , protocol-number: num [ .. 65535]

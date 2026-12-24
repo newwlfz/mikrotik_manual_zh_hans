@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 网络的每射频设置：为匹配 `labels` 的射频配置国家/地区、链、功率和信道设置，并为这些射频添加额外标签。请参阅 [WiFi](../../wireless.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="Y" typ="managed">managed</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">该条目已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="labels" typ="object" unset="1">应用这些设置的射频：当射频具有其中一个标签时即匹配。未设置标签时，设置应用于所有射频。</ArgTableRow>
 <ArgTableRow arg="extra-labels" typ="multi { array-id, label: string
  }" unset="1">为匹配的射频添加更多标签，供网络的 `labels` 使用。</ArgTableRow>

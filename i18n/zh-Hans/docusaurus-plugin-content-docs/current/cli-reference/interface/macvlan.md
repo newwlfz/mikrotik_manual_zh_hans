@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 [MACVLAN](./macvlan.md) 接口在父接口上添加具有独立 MAC 地址的虚拟接口。多个 MACVLAN 接口可以共用同一个父接口。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">接口的 MAC 地址。未设置时，RouterOS 会生成一个地址并将其保存在配置中，因此重启后该地址保持不变。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">三层最大传输单元。默认值：`1500`。该值不能高于父接口的 MTU；如果父接口的 MTU 较低，请在创建接口时设置 `mtu`。</ArgTableRow>
@@ -34,7 +34,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="loop-protect-disable-time" typ="time">检测到环路时接口被禁用的时长。`0` 表示永久禁用接口。默认：`5m`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="l2mtu" typ="num">[二层最大传输单元](../../hardware/mtu-in-routeros.md)。</ArgTableRow>
 <ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">
 接口的 Loop Protect 状态。

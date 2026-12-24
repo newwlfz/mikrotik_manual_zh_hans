@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 从云服务器下载备份：按列表中的编号下载本设备的备份（`number=0`），或按 `secret-download-key` 下载任意备份。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="secret-download-key" typ="string">要下载的备份密钥，在该备份的上传路由器上显示为 `secret-download-key`。使用该密钥可将备份下载到另一台路由器。</ArgTableRow>
 <ArgTableRow arg="action" typ="enum (download | download-and-apply)">
 备份的处理方式：
@@ -24,6 +24,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="password" typ="string">备份的密码，用于 `action=download-and-apply`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">命令的进度：运行期间显示 `working...`，完成时显示 `finished`，或显示错误消息，例如来自云服务器的错误消息。</ArgTableRow>
 </ArgTable>

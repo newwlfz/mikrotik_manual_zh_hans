@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 将 RouterOS v6 的 User Manager 数据库迁移至当前 User Manager 的数据库：用户、配置文件、限制条件、它们之间的关联以及路由器。请参阅 [升级到 v7](../../../getting-started/upgrading-to-v7.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="database-path" typ="file">存放 RouterOS v6 User Manager 数据库的文件夹，例如 `user-manager`。`/user-manager/database` 的 `found-legacy-db-path` 值显示路由器找到的文件夹。</ArgTableRow>
 <ArgTableRow arg="overwrite" typ="bool">是否在迁移前删除当前数据库的数据。未设置 `overwrite=yes` 时，如果当前数据库已包含数据，命令会报错并停止。</ArgTableRow>
 </ArgTable>

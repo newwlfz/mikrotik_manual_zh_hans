@@ -12,6 +12,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **包：** rose-storage
 **类型：** 命令
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">被监控条目的同步状态，例如 `in sync`、`making control connection to <ip>` 或 `initializing transfer`。</ArgTableRow>
 </ArgTable>

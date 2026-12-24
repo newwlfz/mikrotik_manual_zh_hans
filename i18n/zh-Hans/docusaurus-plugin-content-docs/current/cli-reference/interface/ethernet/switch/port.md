@@ -15,7 +15,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ingress-customer-tpid-override" typ="num">入方向客户 TPID 覆盖允许接受带有自定义客户标签 TPID 的特定帧。默认值对应 802.1Q 帧的标签。</ArgTableRow>
 <ArgTableRow arg="egress-customer-tpid-override" typ="num">出方向客户 TPID 覆盖允许对带有客户标签的出方向帧进行自定义识别。默认值对应 802.1Q 帧的标签。</ArgTableRow>
 <ArgTableRow arg="ingress-service-tpid-override" typ="num">入方向服务 TPID 覆盖允许接受带有自定义服务标签 TPID 的特定帧。默认值对应 802.1AD 帧的服务标签。</ArgTableRow>
@@ -361,12 +361,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 交换机芯片的端口。端口具有哪些属性取决于交换机芯片型号，请参阅 [交换机芯片功能](../../../../bridging-and-switching/switch-chip-features.md) 和 [Marvell Prestera 交换机芯片功能](../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="R" typ="running">Running：端口已建立链路。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="vlan-mode" typ="enum (disabled | fallback | check | secure) { disabled:0, fallback:1, check:2, secure:3 }" syscap="oldswitch">
 更改入站流量针对 VLAN 表（`/interface/ethernet/switch/vlan`）的 VLAN 查找机制。仅适用于此菜单中带有 VLAN 表的交换芯片（QCA8337、Atheros8327、Atheros8316、Atheros8227、Atheros7240）。
 - `disabled`（默认）：完全禁用入站流量对 VLAN 表的检查。在入站端口上设置时不会丢弃任何流量。
@@ -393,7 +393,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">此端口的第 3 层硬件卸载。设为 `no` 时，仅禁用与该端口之间的硬件路由；该端口仍可参与 FastTrack 连接卸载。需同时在入口端口和出口端口上设置：若仅入口端口设为 `no`，硬件仍可路由这些数据包。详情请参阅 [L3 硬件卸载](../../../../bridging-and-switching/l3-hardware-offloading.md)。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">交换机端口的名称。</ArgTableRow>
 <ArgTableRow arg="switch" typ="enum">端口所属的交换机芯片。</ArgTableRow>
 <ArgTableRow arg="driver-rx-byte" typ="multi { counter: num

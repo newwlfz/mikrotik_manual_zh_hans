@@ -12,12 +12,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 在此菜单中执行的命令仅在路由器重启后生效。在此之前，可自由安排或撤销已设置的操作。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该软件包已禁用，或尚未安装（带有 `A`）。</ArgTableRow>
 <ArgTableRow arg="A" typ="available">该软件包可在下载服务器上获取，但尚未安装。运行 `/system/package/update/check-for-updates` 后，它会在列表中显示；`enable` 和 `apply-changes` 会下载并安装它。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">软件包的名称。</ArgTableRow>
 <ArgTableRow arg="version" typ="string">软件包的版本。</ArgTableRow>
 <ArgTableRow arg="build-time" typ="date">包的构建日期和时间。</ArgTableRow>

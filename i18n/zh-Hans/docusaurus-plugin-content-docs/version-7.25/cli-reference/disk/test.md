@@ -14,13 +14,13 @@ translation_source: "tm"
 **Conditions:** !smips
 **类型：** Command
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="N" typ="initializing">测试正在初始化（准备、清除缓存），尚未开始读取或写入。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">测试正在运行。</ArgTableRow>
 <ArgTableRow arg="F" typ="failed">测试失败。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="disk" typ="multi { array-id, disk: enum
  }">要测试的磁盘或分区。</ArgTableRow>
 <ArgTableRow arg="block-size" typ="num">单个读或写块的大小。默认：64 KiB。</ArgTableRow>
@@ -39,7 +39,7 @@ translation_source: "tm"
 <ArgTableRow arg="entries-to-show" typ="num">要保留并显示的最新结果行数量。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="seq" typ="enum (TOT) { TOT:0xffffffff }">结果行的序号；`TOT` 行汇总所有线程。</ArgTableRow>
 <ArgTableRow arg="rate" typ="num">该行的当前吞吐量。</ArgTableRow>
 <ArgTableRow arg="iops" typ="num">每秒输入/输出操作次数。</ArgTableRow>

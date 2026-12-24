@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 由该 CMR 服务器管理的设备。设备一旦连接到服务器，就会出现在列表中，并在配对获批前带有 **P** 标志。服务器本身显示为带有 **L** 标志的设备。使用此菜单中的命令对设备群执行操作，例如 `run-script`、`upgrade`、`reboot` 或 `pair`。关于设备如何连接和配对，请参阅 [CMR](../../management-tools.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="P" typ="pending">配对待处理。</ArgTableRow>
 <ArgTableRow arg="p" typ="remote-pending">控制器请求配对。</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">设备未激活。</ArgTableRow>
@@ -23,7 +23,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="U" typ="upgrade-available">设备的升级通道提供的版本与已安装的版本不同。提供的版本也可能早于已安装的版本。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ids" typ="object { ids: super { his-id: string
 , [our-id] [ /string]
  }
@@ -39,7 +39,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="identity" typ="string">设备的系统标识（可编辑）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="peer" typ="enum">该设备连接到的管理对端。</ArgTableRow>
 <ArgTableRow arg="board" typ="string">板卡名称。</ArgTableRow>
 <ArgTableRow arg="version" typ="string">设备的 RouterOS 版本。</ArgTableRow>

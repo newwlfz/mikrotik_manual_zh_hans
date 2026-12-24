@@ -19,7 +19,7 @@ Cloud Router Switch 支持 256 个 RFDB 表项。每个 RFDB 表项均可通过�
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="mac-address" typ="macAddr" mandatory="1">保留 FDB 表项的匹配 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="action" typ="enum (forward | redirect-to-cpu | copy-to-cpu | drop) { forward:0, redirect-to-cpu:1, copy-to-cpu:2, drop:3 }">
 RFDB 表项的动作。

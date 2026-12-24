@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 用户总计。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="total-uptime" typ="time">该用户所有会话的总时长。</ArgTableRow>
 <ArgTableRow arg="total-download" typ="num">所有会话中发送给用户的字节数。</ArgTableRow>
 <ArgTableRow arg="total-upload" typ="num">所有会话中从用户接收的字节数。</ArgTableRow>

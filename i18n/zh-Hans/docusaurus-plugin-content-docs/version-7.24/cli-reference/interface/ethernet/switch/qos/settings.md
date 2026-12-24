@@ -14,7 +14,7 @@ translation_source: "llm"
 **系统能力：** rbswitch 和 crs_prestera
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="multicast-buffers" typ="num">组播流量的最大数据包缓冲区数量（占缓冲区总内存的百分比）</ArgTableRow>
 <ArgTableRow arg="mirror-buffers" typ="num" syscap="!prestera-cpss">镜像流量的最大数据包缓冲区数量（占缓冲区总内存的百分比）</ArgTableRow>
 <ArgTableRow arg="mirror-profile" typ="enum">应用于镜像数据包的 QoS 配置文件</ArgTableRow>

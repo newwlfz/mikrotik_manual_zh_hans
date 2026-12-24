@@ -12,11 +12,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 允许、拒绝、重定向或更改代理客户端请求的规则，适用于 HTTP 和 HTTPS（`CONNECT`）请求。代理按从上到下的顺序检查规则，第一条匹配的规则决定处理结果。未匹配任何规则的请求将被允许。未设置匹配条件的规则匹配所有请求。在匹配器值前加上 `!` 前缀可对其取反，例如 `src-address=!192.168.88.0/24`。示例请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled。该规则不被使用。新建规则默认启用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="src-address" typ="super { !
 , range: alt { ip4: ipRange
 , ip6: ip6Prefix
@@ -62,6 +62,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="action-data" typ="string">重定向 URL 或追加 URL。当 `action=redirect` 时，表示将客户端重定向到的 URL，例如 `http://intranet.example.com/blocked.html`。当 `action=url-append` 时，表示原样追加到所请求 URL 末尾的文本，不加分隔符。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="hits" typ="num">该规则匹配的请求数。可使用 [`reset-counters`](./access/reset-counters.md) 或 [`reset-counters-all`](./access/reset-counters-all.md) 重置该计数。</ArgTableRow>
 </ArgTable>

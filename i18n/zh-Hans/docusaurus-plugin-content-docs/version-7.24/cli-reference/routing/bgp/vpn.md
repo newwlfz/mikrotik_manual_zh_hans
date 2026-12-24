@@ -21,7 +21,7 @@ L3VPN VPNv4/VPNv6 实例配置
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" unset="1"></ArgTableRow>
 <ArgTableRow arg="instance" typ="enum" mandatory="1">该 VPN 分配到的实例名称。</ArgTableRow>
 <ArgTableRow arg="route-distinguisher" typ="string" mandatory="1">指定附加到路由上的值，以便接收路由器能够区分否则可能看起来相同的通告。用于区分使用重叠 IP 范围的租户。还可用于简化 Virtual Network 内的收敛和冗余。MLAG 对的 RD 也应保持唯一。</ArgTableRow>

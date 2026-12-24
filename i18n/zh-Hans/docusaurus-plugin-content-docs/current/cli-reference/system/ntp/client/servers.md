@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 客户端的 NTP 服务器。静态条目在此处添加，或在 [`/system/ntp/client`](/docs/cli-reference/system/ntp/client/docs/cli-reference/system/ntp/client) 中通过 `servers` 添加；从 DHCP 学习到的条目（DHCP Client 启用 `use-peer-ntp=yes` 时）为动态条目。详情请参阅 [NTP](../../../../system-information-and-utilities.md) 指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">动态条目，从 DHCP 学习。动态条目无法编辑。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="address (flags=46D)" mandatory="1">NTP 服务器的 IP 地址或域名。IPv4 和 IPv6 地址可带有 `@vrf` 后缀，链路本地 IPv6 地址可带有 `%interface` 后缀。域名通过 `/ip/dns` 解析，结果显示在 `resolved-address` 中。</ArgTableRow>
 <ArgTableRow arg="min-poll" typ="num">对该服务器两次查询之间的最短间隔，以 2 的幂次（秒）表示（6 表示每 64 s 一次）。必须小于 `max-poll`。范围：3..17。默认值：6。</ArgTableRow>
 <ArgTableRow arg="max-poll" typ="num">发往该服务器的查询之间的最长间隔，以 2 的幂次表示秒数（10 表示 1024 秒）。范围：3..17。默认值：10。</ArgTableRow>
@@ -26,6 +26,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="auth-key" typ="enum (none) { none:0 }">用于验证该服务器回复的密钥，取自 [`/system/ntp/key`](../key.md)。未通过验证的回复会被拒绝（crypto NAK），客户端也不会进行同步。默认值：none。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="resolved-address" typ="address (flags=46)">`address` 中的域名所解析到的 IP 地址。</ArgTableRow>
 </ArgTable>

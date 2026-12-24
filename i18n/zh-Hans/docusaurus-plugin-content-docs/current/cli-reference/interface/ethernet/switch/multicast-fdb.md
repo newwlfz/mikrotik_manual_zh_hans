@@ -20,7 +20,7 @@ CRS125 交换芯片在 MFDB 中最多支持 1024 个条目，用于组播转发�
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="alt { mac-address: macAddr
 , ip-address: ipAddr
  }" mandatory="1">用于匹配组播数据包的 IP 地址或 MAC 地址。</ArgTableRow>

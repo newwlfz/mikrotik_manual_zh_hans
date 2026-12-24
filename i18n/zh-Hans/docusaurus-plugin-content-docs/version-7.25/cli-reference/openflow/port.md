@@ -22,13 +22,13 @@ translation_source: "llm"
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="enum ()" mandatory="1">由 OpenFlow 控制的接口名称。</ArgTableRow>
 <ArgTableRow arg="switch" typ="enum" mandatory="1">能够控制该端口的交换机名称。</ArgTableRow>
 <ArgTableRow arg="port-id" typ="num">在流规则中用于标识接口的端口 ID。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="tx-bytes" typ="num">接口上传输的字节数。</ArgTableRow>
 <ArgTableRow arg="tx-packets" typ="num">接口上传输的数据包数量。</ArgTableRow>
 <ArgTableRow arg="rx-bytes" typ="num">接口上接收的字节数。</ArgTableRow>

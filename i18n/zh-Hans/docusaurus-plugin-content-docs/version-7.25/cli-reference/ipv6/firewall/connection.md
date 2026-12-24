@@ -26,7 +26,7 @@ translation_source: "tm"
 <ArgTableRow arg="h" typ="uses-helper">uses-helper</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="protocol" typ="enum ()">连接协议。</ArgTableRow>
 <ArgTableRow arg="src-address" typ="ip6Addr">连接的源 IP 地址。</ArgTableRow>
 <ArgTableRow arg="src-port" typ="num">连接的源端口。</ArgTableRow>

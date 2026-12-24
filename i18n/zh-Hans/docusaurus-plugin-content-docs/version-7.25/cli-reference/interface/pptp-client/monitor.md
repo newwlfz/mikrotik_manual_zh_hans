@@ -13,7 +13,7 @@ translation_source: "llm"
 ## interface/pptp-client/monitor
 **类型：** 命令
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">当前连接状态。</ArgTableRow>
 <ArgTableRow arg="uptime" typ="time">连接运行时间。</ArgTableRow>
 <ArgTableRow arg="encoding" typ="string">使用的加密编码。</ArgTableRow>

@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **软件包：** container
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="disk" typ="enum (none)">用于存放应用镜像、数据和下载内容的磁盘。设置向导会设置该磁盘。默认：无。</ArgTableRow>
 <ArgTableRow arg="router-ip" typ="ipAddr">客户端访问路由器所使用的 IP 地址。应用在生成的 URL 和端口转发规则中使用该地址。默认：无。未配置该地址即启用应用时，应用会等待，状态为 `status=waiting for router ip to be configured`。</ArgTableRow>
 <ArgTableRow arg="lan-bridge" typ="iface_enum { none }">用作 LAN 的网桥。默认网络为 `lan` 的应用会将其 VETH 接口连接到该网桥。默认：无。</ArgTableRow>
@@ -28,7 +28,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }">自定义应用商店的 URL。每个 URL 必须返回应用定义的 YAML 数组。默认：无。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="assumed-router-ip" typ="ipAddr">自动检测到的路由器 IP 地址（如果可用）。</ArgTableRow>
 <ArgTableRow arg="assumed-lan-bridge" typ="iface_enum { none }">自动检测到的 LAN 网桥（如果可用）。</ArgTableRow>
 <ArgTableRow arg="assumed-media-path" typ="file">所选应用磁盘上的默认媒体目录。</ArgTableRow>

@@ -18,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="R" typ="running">running</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">隧道名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">隧道的 Layer3 最大传输单元。默认值：`auto`——路由器会从出接口 MTU 中减去 44 字节的 GRE/IPv6 开销（在 1500 字节的接口上，actual-mtu 为 1456）。</ArgTableRow>
 <ArgTableRow arg="local-address" typ="ip6Addr">用于本地隧道端的 IPV6 地址。</ArgTableRow>
@@ -40,7 +40,7 @@ keepalive 参数用于设置路由器检查隧道对端的频率：路由器每�
 <ArgTableRow arg="ipsec-secret" typ="string" syscap="security">指定密钥时，路由器会向 remote-address 添加一个带预共享密钥和策略的动态 IPsec 对等体（默认情况下，phase2 使用 sha1/aes128cbc）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num">隧道的实际最大传输单元。</ArgTableRow>
 <ArgTableRow arg="current-remote-address" typ="ip6Addr">隧道发送到的 IPv6 地址。当 `remote-address` 为 DNS 名称时，该地址即该名称解析到的地址。</ArgTableRow>
 </ArgTable>

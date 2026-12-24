@@ -18,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="vlan-id" typ="num" mandatory="1">VLAN 成员条目的 VLAN ID。</ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id }" mandatory="1">VLAN 的成员端口。</ArgTableRow>
 <ArgTableRow arg="svl" typ="bool">
@@ -38,12 +38,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 保留在此菜单中的交换机芯片（QCA8337、Atheros8327、Atheros8316、Atheros8227、Atheros7240）的 VLAN 表。每个条目将 VLAN ID 映射到可承载该 VLAN 的端口。`/interface/ethernet/switch/port` 中的 `vlan-mode` 和 `vlan-header` 属性决定端口如何使用该表。其他交换机芯片改用网桥 VLAN 过滤。详情请参阅 [交换芯片功能](../../../../bridging-and-switching/switch-chip-features.md) 的 VLAN 表一节。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">Disabled：该条目未使用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">Invalid：该条目未被交换芯片使用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="switch" typ="enum" mandatory="1">相应 VLAN 条目所属的交换机名称。</ArgTableRow>
 <ArgTableRow arg="vlan-id" typ="num" mandatory="1">VLAN 成员条目的 VLAN ID。范围：0..4095。</ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id, port: enum

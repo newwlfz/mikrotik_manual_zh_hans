@@ -17,7 +17,7 @@ translation_source: "tm"
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="type" typ="enum (qkd | hkdf)"></ArgTableRow>
 <ArgTableRow arg="key-size" typ="num">以 bit 为单位</ArgTableRow>
@@ -30,7 +30,7 @@ translation_source: "tm"
 <ArgTableRow arg="hkdf-hash" typ="enum (sha256 | sha512)"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="qkd-cache-state" typ="num">缓存中当前未使用的密钥数量</ArgTableRow>
 <ArgTableRow arg="qkd-total-keys-received" typ="num">已接收密钥的总数</ArgTableRow>
 </ArgTable>

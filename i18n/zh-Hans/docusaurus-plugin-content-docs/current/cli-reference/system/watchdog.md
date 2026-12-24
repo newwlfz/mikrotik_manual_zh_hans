@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 当系统停止响应（软件 Watchdog 定时器）时，或当某个 IP 地址不再回复 Ping 请求（Ping Watchdog）时，重新启动路由器，并在软件故障后生成支持输出文件。详情请参阅 [Watchdog](./watchdog.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="watch-address" typ="alt { ip: ipAddr
 , ipv6: composite { address: ip6Addr
 , interface: [ iface_enum]

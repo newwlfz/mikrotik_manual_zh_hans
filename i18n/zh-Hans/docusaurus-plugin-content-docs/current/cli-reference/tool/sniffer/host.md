@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 上次捕获的流量中涉及的地址，以及各地址的速率和字节数。参阅 [数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="ipAddr">在捕获的数据包中看到的地址。</ArgTableRow>
 <ArgTableRow arg="rate" typ="composite { in: num
 , out: num

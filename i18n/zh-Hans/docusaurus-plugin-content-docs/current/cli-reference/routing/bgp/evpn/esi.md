@@ -14,11 +14,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 已设置 `esi` 的 bonding 接口的以太网段，用于 EVPN 多归属（只读）。请参阅 [EVPN](../../../../user-guides/routing-and-networking-protocols/unicast.md) 页面。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="inactive">Ethernet 段条目处于非活动状态。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="esi" typ="object { esi-value: super { byte0: string
 , [byte1] :string
 , [byte2] :string

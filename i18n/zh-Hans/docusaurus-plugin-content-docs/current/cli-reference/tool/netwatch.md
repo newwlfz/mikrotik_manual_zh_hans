@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">Netwatch 探测项的名称；命名探测项在日志行中通过该名称识别（未命名探测项则记录其类型和主机）。</ArgTableRow>
 <ArgTableRow arg="host" typ="address (flags=46viD)" mandatory="1">要探测的服务器的 IP 地址或域名。接受带 VRF 后缀的地址（`192.0.2.1@vrf1`）和带接口后缀的链路本地 IPv6 地址（`fe80::1%ether1`）。对于 `dns` 探测项，这是要解析的域名。参见[地址标志](../../cli-reference.md#address-flags)</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (simple | icmp | tcp-conn | http-get | https-get | dns)">
@@ -71,7 +71,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="thr-resolve-time" typ="time" unset="1"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (unknown | down | up)" unset="1">探测的当前状态。</ArgTableRow>
 <ArgTableRow arg="since" typ="date">上次发生状态变更的时间。</ArgTableRow>
 <ArgTableRow arg="done-tests" typ="num">已完成的探测测试总数。</ArgTableRow>

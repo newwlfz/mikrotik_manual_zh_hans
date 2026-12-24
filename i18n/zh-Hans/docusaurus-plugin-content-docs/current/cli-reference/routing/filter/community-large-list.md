@@ -15,7 +15,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="list" typ="enum" mandatory="1">引用名称</ArgTableRow>
 <ArgTableRow arg="communities" typ="object">大团体列表，格式如下：`admin:value1:value2`，其中每一段可以是 [0..4294967295] 范围内的整数。</ArgTableRow>
 <ArgTableRow arg="regexp" typ="string">用于匹配 community 的正则表达式匹配器。正则表达式条目用于匹配，也供 `delete`/`filter` 使用。`append`/`set` 只使用具体的 community 值。</ArgTableRow>

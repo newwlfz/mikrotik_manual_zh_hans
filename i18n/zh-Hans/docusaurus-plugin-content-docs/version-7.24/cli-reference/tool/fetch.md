@@ -13,7 +13,7 @@ translation_source: "llm"
 ## tool/fetch
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="url" typ="string"></ArgTableRow>
 <ArgTableRow arg="output" typ="enum (none | file | user | user-with-headers)">数据输出位置，适用于所有协议</ArgTableRow>
 <ArgTableRow arg="http-method" typ="enum (get | post | put | delete | head | patch)"></ArgTableRow>

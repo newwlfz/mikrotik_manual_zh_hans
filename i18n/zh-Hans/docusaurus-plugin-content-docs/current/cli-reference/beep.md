@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 使内置扬声器发出蜂鸣声。仅在配备蜂鸣器的设备上受支持。请在 [mikrotik.com](https://mikrotik.com) 查看设备页面。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="frequency" typ="num">声音频率（Hz）</ArgTableRow>
 <ArgTableRow arg="length" typ="time">声音持续时间（秒）</ArgTableRow>
 </ArgTable>

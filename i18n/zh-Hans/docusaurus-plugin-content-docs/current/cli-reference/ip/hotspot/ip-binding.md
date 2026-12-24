@@ -13,13 +13,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/ip/hotspot/ip-binding` 菜单用于设置 HotSpot 如何处理单个设备：允许其免登录通过、阻止其访问，或转换其地址。请参阅 [HotSpot](../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该绑定已禁用。</ArgTableRow>
 <ArgTableRow arg="P" typ="bypassed">该绑定的 `type=bypassed`。</ArgTableRow>
 <ArgTableRow arg="B" typ="blocked">该绑定的 `type=blocked`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="mac-address" typ="macAddr">设备的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="address" typ="ipRange">设备的 IP 地址或地址范围。</ArgTableRow>
 <ArgTableRow arg="to-address" typ="ipAddr">设备地址所转换到的 IP 地址。</ArgTableRow>

@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** Command
 显示 PTP 配置文件实例的详细状态和同步精度，`monitor <number or name>`。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">PTP 配置实例的名称</ArgTableRow>
 <ArgTableRow arg="clock-id" typ="string">本地时钟的标识符</ArgTableRow>
 <ArgTableRow arg="priority1" typ="num">grandmaster 选举中的本地 priority1 值</ArgTableRow>

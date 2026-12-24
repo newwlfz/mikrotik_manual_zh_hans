@@ -10,7 +10,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## ipv6/firewall/nat
 **类型：** 目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="static" typ="switch">`print` 的开关：仅列出静态规则，即添加到配置中的规则。</ArgTableRow>
 <ArgTableRow arg="dynamic" typ="switch">`print` 的开关：仅列出动态规则，即路由器自行添加的规则。</ArgTableRow>
 <ArgTableRow arg="chain" typ="enum" mandatory="1">指定要将规则添加到哪个链。如果输入的名称与已定义链的名称不匹配，则将创建新链。</ArgTableRow>

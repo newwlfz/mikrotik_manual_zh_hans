@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `wireless` 包中的无线接口：物理射频，以及通过 `master-interface` 添加的虚拟接口。关于模式、列表与安全配置文件如何协同工作，请参阅[无线接口](../../wireless/abgn/wireless-interface.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">接口已禁用。`reset-configuration` 会禁用该接口。</ArgTableRow>
 <ArgTableRow arg="R" typ="running"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口的名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">Default: `1500`.</ArgTableRow>
 <ArgTableRow arg="l2mtu" typ="num"></ArgTableRow>

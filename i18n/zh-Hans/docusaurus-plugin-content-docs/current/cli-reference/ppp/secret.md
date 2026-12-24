@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 路由器的 PPP 用户。所有 PPP 服务器都使用此列表。完整指南请参阅 [PPP AAA](../../authentication-authorization-accounting/ppp-aaa.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该 secret 已禁用，无法用于登录。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">用户名称。</ArgTableRow>
 <ArgTableRow arg="service" typ="enum (any | async | pptp | pppoe | l2tp | ovpn | sstp) { any:0, async:1, pptp:2, pppoe:3, l2tp:5, ovpn:6, sstp:7 }">用户可登录的 PPP 服务器：`async`、`pptp`、`pppoe`、`l2tp`、`ovpn` 或 `sstp`。登录到其他服务器将被拒绝。默认：任意。</ArgTableRow>
 <ArgTableRow arg="caller-id" typ="string">用户必须从其连接的地址。对于 L2TP 和 PPTP，为客户端 IP 地址；对于 PPPoE，为大写形式的 MAC 地址。从其他地址登录将被拒绝。默认：空，任意地址。</ArgTableRow>
@@ -35,7 +35,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="limit-bytes-out" typ="num">用户在单个会话中可下载的字节数。达到该值时，路由器会断开用户连接。默认值：0，无限制。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="last-logged-out" typ="date">用户上次断开连接的时间。</ArgTableRow>
 <ArgTableRow arg="last-caller-id" typ="string">用户上次连接时使用的地址。</ArgTableRow>
 <ArgTableRow arg="last-disconnect-reason" typ="enum (peer-request | hung-up | idle-timeout | session-timeout | reset | reboot | port-error | nas-error | nas-request) { peer-request:1, hung-up:2, idle-timeout:4, session-timeout:5, reset:6, reboot:7, port-error:8, nas-error:9, nas-request:10 }">上次断开连接的原因，例如 `peer-request`（客户端断开连接）、`session-timeout`，或 `nas-request`（会话已在路由器上移除）。</ArgTableRow>

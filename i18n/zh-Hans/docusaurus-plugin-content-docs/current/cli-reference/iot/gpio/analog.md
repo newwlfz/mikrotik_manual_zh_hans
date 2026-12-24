@@ -19,11 +19,11 @@ translation_source: "llm"
 
 模拟输入引脚及其测量电压。请参阅 [GPIO](../../../internet-of-things.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="offset" typ="num">以毫伏为单位的值，叠加到测量电压上，用于补偿导线上的电压降。可为负值。默认值：0mV。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">引脚名称。</ArgTableRow>
 <ArgTableRow arg="value" typ="num">引脚上的测量电压加上 `offset`，以毫伏为单位。</ArgTableRow>
 </ArgTable>

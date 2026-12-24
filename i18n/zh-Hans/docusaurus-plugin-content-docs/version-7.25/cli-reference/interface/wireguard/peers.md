@@ -13,12 +13,12 @@ translation_source: "llm"
 ## interface/wireguard/peers 
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">对等端是否为动态创建。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">该对等端所属的 WireGuard 接口的名称。</ArgTableRow>
 <ArgTableRow arg="name" typ="string">为对等端添加一个名称，该名称在 WireGuard 日志中用作引用。自 RouterOS 7.15 版本起可用。</ArgTableRow>
 <ArgTableRow arg="public-key" typ="string">由私钥计算得出的 base64 公钥。对等端使用公钥相互认证。</ArgTableRow>
@@ -46,7 +46,7 @@ translation_source: "llm"
 <ArgTableRow arg="responder" typ="bool">指定对等端是连接的发起方还是仅作为响应方。用于作为客户端设备服务器的 WireGuard 设备。否则，路由器会反复尝试连接 endpoint-address 或 current-endpoint-address。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="current-endpoint-address" typ="address (flags=46)">来自对等端的已正确通过身份验证的数据包的最新源 IP 地址。</ArgTableRow>
 <ArgTableRow arg="current-endpoint-port" typ="num">来自对等端的已正确通过身份验证的数据包的最新源 IP 端口。</ArgTableRow>
 <ArgTableRow arg="rx" typ="num">从对端接收的总字节数。</ArgTableRow>

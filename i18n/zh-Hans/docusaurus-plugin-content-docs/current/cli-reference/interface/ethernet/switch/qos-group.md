@@ -19,7 +19,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">QoS 组的名称。</ArgTableRow>
 <ArgTableRow arg="pcp" typ="num">QoS 组的新 PCP 值。</ArgTableRow>
 <ArgTableRow arg="dei" typ="num">QoS 组的新 DEI 值。</ArgTableRow>

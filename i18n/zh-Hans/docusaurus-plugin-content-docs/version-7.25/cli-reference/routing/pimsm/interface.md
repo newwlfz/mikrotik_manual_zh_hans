@@ -16,7 +16,7 @@ translation_source: "llm"
 
 接口菜单显示当前参与 PIM 的所有接口及其状态。该菜单包含由已定义的接口模板创建的动态和只读条目。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="P" typ="pim-enabled">该接口已启用 PIM。</ArgTableRow>
 <ArgTableRow arg="G" typ="gmp-enabled">该接口已配置用于 GMP（IGMP/MLD）运行。</ArgTableRow>
@@ -24,7 +24,7 @@ translation_source: "llm"
 <ArgTableRow arg="J" typ="join-tracking">该接口已启用加入跟踪。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">该接口所属的 PIM 实例。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum">接口的名称。</ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46)">PIM 在此接口上使用的 IP 地址。</ArgTableRow>

@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 使用此命令，可通过服务器设备上 RouterBOARD 的物理 reset 按钮完成设备配对。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="multi { array-id, interface: iface_enum
  }" unset="1">选择用于搜索 CMR 客户端的接口或接口列表。默认：全部。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="state" typ="string">设备配对状态。</ArgTableRow>
 <ArgTableRow arg="error" typ="string" unset="1">配对不成功时的错误信息。</ArgTableRow>
 <ArgTableRow arg="peer" typ="multi { array-id, mac: macAddr

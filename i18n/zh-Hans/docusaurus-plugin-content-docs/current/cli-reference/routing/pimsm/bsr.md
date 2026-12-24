@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 此路由器针对每个作用域所知的引导路由器（BSR）：当自身为当选 BSR 时，即为自身；否则为从引导消息中学习到的 BSR。只读。请在 [`candidate`](./bsr/candidate.md) 和 [`rp-candidate`](./bsr/rp-candidate.md) 中配置候选。详情请参阅 [PIM-SM](../../../user-guides/routing-and-networking-protocols/multicast/pim-sm.md) 页面。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">该条目为动态。此菜单中的所有条目均为动态。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">PIM 实例。</ArgTableRow>
 <ArgTableRow arg="scope4" typ="address (flags=4/)" unset="1">BSR 服务的 IPv4 组播地址范围，例如 `224.0.0.0/4`。</ArgTableRow>
 <ArgTableRow arg="scope6" typ="num" unset="1"></ArgTableRow>

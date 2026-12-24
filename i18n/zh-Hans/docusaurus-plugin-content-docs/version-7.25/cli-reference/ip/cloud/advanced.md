@@ -15,6 +15,6 @@ translation_source: "llm"
 
 高级 DDNS 设置。概述请参阅 [DDNS](../../../network-management/cloud.md#ddns)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="use-local-address" typ="bool">DNS 名称是否指向路由器的本地地址而非公网地址。设置为 `yes` 时，`dns-name` 解析为路由器发送请求所用的地址，例如 NAT 后的私有地址，而 `public-address` 仍显示公网地址。默认值：no。</ArgTableRow>
 </ArgTable>

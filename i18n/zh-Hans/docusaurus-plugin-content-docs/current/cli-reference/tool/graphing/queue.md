@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 选择哪些简单队列绘制图表，以及哪些客户端可在路由器的 `/graphs/` 网页上查看其流量图的规则（`/graphs/queue/<queue>/`，名称为 URL 编码形式）。未添加规则前，不绘制任何图表。当队列规则允许客户端地址，或在 `allow-target=yes` 时其地址位于队列的 `target` 中，客户端即可查看该队列的图表。队列规则不开放接口或资源图表。图表以 `In` 显示流向目标的流量（下载），以 `Out` 显示来自目标的流量（上传），并显示占队列 `max-limit` 的比例。详情请参阅 [绘制图表](../../../diagnostics-monitoring-and-troubleshooting.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">禁用规则：不显示其图表。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="simple-queue" typ="enum (all) { all:0 }">要绘制成图的简单队列，按名称指定。`all` 会绘制所有简单队列的图，也包括之后添加的队列以及 PPP 用户的动态队列。无法更改现有规则的队列（`Can't change queue, please create new config`）：请删除该规则并添加新规则。默认值：all。</ArgTableRow>
 <ArgTableRow arg="allow-address" typ="alt { ip-prefix: ipPrefix
 , ipv6-prefix: ip6Prefix

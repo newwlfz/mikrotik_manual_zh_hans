@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## certificate/export-certificate 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="export-passphrase" typ="string">用于加密所导出私钥的口令。如果不提供该口令，则仅导出证书。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (pem | pkcs12)">
 导出的格式。

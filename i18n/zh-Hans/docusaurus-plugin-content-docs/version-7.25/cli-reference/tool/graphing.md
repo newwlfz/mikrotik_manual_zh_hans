@@ -15,7 +15,7 @@ translation_source: "tm"
 
 通用绘图设置：收集的数据写入系统存储的频率，以及图表网页的刷新频率。绘制哪些内容、哪些用户可以查看，由 [`interface`](/docs/cli-reference/tool/graphing/interface)、[`queue`](/docs/cli-reference/tool/graphing/queue) 和 [`resource`](/docs/cli-reference/tool/graphing/resource) 中的规则决定；路由器默认没有配置任何规则。详情请参阅 [绘图](/docs/diagnostics-monitoring-and-troubleshooting/graphing)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="store-every" typ="enum (5min | hour | 24hours) { 5min:1, hour:2, 24hours:3 }">
 路由器将 `store-on-disk=yes` 规则所收集的数据写入系统存储的频率。间隔越长，写入存储的频率越低。从 RouterOS 重启后，会保留自上次写入以来收集的数据。
 - `5min`（默认）- 每 5 分钟。

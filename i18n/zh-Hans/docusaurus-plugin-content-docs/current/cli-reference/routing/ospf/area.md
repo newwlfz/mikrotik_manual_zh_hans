@@ -17,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="T" typ="transit-capable">transit-capable</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">区域名称</ArgTableRow>
 <ArgTableRow arg="instance" typ="enum" mandatory="1">该区域所属的 OSPF 实例的名称。</ArgTableRow>
 <ArgTableRow arg="area-id" typ="ipAddr">OSPF 区域标识符。如果路由器在多个区域中包含网络，则必须始终存在一个 `area-id=0.0.0.0` 的区域（骨干区域）。骨干区域始终包含所有区域边界路由器。骨干区域负责在非骨干区域之间分发路由信息。骨干区域必须连续，即不得存在断开的部分。但是，区域边界路由器无需与骨干区域物理连接——可通过虚链路模拟与其连接。</ArgTableRow>

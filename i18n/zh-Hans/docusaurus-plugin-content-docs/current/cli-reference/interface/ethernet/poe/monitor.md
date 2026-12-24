@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 显示指定端口的 PoE 状态；`monitor [find]` 显示所有端口。当端口为 PD 供电时，会显示电压、电流、功率和 power pair 字段。详情请参阅 [PoE](../../../../hardware/poe-out.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口的名称。</ArgTableRow>
 <ArgTableRow arg="port-type" typ="enum (poe-out | poe-in | poe-in/poe-out) { poe-out:0, poe-in:1, poe-in/poe-out:2 }" syscap="(poe or poe-in)">接口是否支持 PoE 输出、PoE 输入或两者兼有（`poe-out`、`poe-in`、`poe-in/poe-out`）。</ArgTableRow>
 <ArgTableRow arg="poe-out" typ="enum (off | auto-on | forced-on | forced-on-a | forced-on-bt) { off:0, auto-on:1, forced-on:2, forced-on-a:3, forced-on-bt:4 }" syscap="poe">已配置的 PoE 输出模式。</ArgTableRow>

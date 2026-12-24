@@ -12,11 +12,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 Steering 配置文件：AP 如何借助 802.11k 邻居报告和 802.11v BSS 转换管理请求，向其客户端推荐更优的 AP。在接口或配置模板上使用 `steering=` 指定配置文件，或通过 `steering.<parameter>` 内联设置其参数。请参阅 [WiFi](../wireless.md) 和[在接入点之间引导客户端](../../../wireless/wifi/configuring-steering.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该配置文件已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="neighbor-group" typ="multi { array-id, neighbor-group: string
  }" unset="1">邻居组：该 AP 在邻居报告和 BSS 转换管理请求中，将该组中的其他 AP 列为漫游候选。默认情况下，RouterOS 会为具有相同 SSID 和认证设置的 AP 创建动态组，并将 5 GHz AP 列为优先于 2.4 GHz AP。使用 EAP 时不会创建动态组：请自行定义该组。</ArgTableRow>

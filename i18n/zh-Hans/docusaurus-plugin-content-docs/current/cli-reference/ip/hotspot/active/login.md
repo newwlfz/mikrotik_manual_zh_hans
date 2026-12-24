@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/ip/hotspot/active/login` 命令可在没有登录页面的情况下，为 `/ip/hotspot/host` 中的设备执行登录。例如：`/ip/hotspot/active/login user=anna password=ChangeMe-1 ip=192.168.88.254`。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ip" typ="ipAddr">设备的 IP 地址。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">设备的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="user" typ="string">用户名。</ArgTableRow>

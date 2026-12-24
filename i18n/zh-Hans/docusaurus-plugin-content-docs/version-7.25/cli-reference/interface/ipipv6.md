@@ -15,12 +15,12 @@ translation_source: "tm"
 
 [IPIP](/docs/virtual-private-networks/ipip)（IP-in-IP）是 RFC 2003 定义的简单隧道协议，通过在另一个 IP 标头中封装 IP 数据包，在两个端点之间传输流量。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">第 3 层最大传输单元。</ArgTableRow>
 <ArgTableRow arg="local-address" typ="ip6Addr">路由器上供 IPIP 隧道使用的 IP 地址。</ArgTableRow>
@@ -43,7 +43,7 @@ keepalive 参数设置隧道运行标志的保持时间间隔，即使隧道远�
 <ArgTableRow arg="ipsec-secret" typ="string" syscap="security">指定密钥时，路由器会向 remote-address 添加一个带预共享密钥和策略的动态 IPsec 对等体（默认情况下，phase2 使用 sha1/aes128cbc）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num">隧道的实际最大传输单元。</ArgTableRow>
 <ArgTableRow arg="current-remote-address" typ="ip6Addr">远端的当前 IP 地址。</ArgTableRow>
 </ArgTable>

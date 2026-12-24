@@ -12,13 +12,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 创建并配置 Virtual eXtensible Local Area Network (VXLAN) 接口，用于在路由式 IPv4 或 IPv6 底层网络之上构建二层覆盖网络。接口可携带 `comment`。有关转发、配置示例和硬件卸载的信息，请参阅 [VXLAN 指南](./vxlan.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">VXLAN 接口是否已禁用。新接口默认启用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">VXLAN 接口是否正在运行。</ArgTableRow>
 <ArgTableRow arg="H" typ="hw-offloaded">VXLAN 接口是否在受支持的设备上启用了硬件卸载。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">VXLAN 接口的名称。默认值：`vxlan1`。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">VXLAN 接口的最大传输单元。VXLAN 在 IPv4 上增加 50 字节开销，在 IPv6 上增加 70 字节；每个内部 802.1Q 标签再增加 4 字节。确保封装的以太网帧适合底层 MTU，或减小帧或 VXLAN 的 MTU，以防止分片和数据包丢失。默认：`1500`。</ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr">VXLAN 接口的静态 MAC 地址。如果未设置，RouterOS 会分配一个随机生成的地址，该地址在接口被禁用并重新启用后仍然保留。默认：自动生成。</ArgTableRow>
@@ -91,7 +91,7 @@ RCO 在 Internet-Draft `draft-herbert-vxlan-rco-00` 和 `draft-herbert-remotecsu
 <ArgTableRow arg="loop-protect-disable-time" typ="time">检测到环路时接口被禁用的时长。`0` 表示永久禁用接口。默认：`5m`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="l2mtu" typ="num">只读的第 2 层最大传输单元。如果没有关联的多播 `interface`，则该值为 `65535`。当关联接口提供自身的 L2MTU 时，VXLAN 会针对 IPv4 底层网络减去 50 字节，或针对 IPv6 减去 70 字节。如果 `mtu` 不适合关联接口，请减小 `mtu`。</ArgTableRow>
 <ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">
 接口的 Loop Protect 状态。

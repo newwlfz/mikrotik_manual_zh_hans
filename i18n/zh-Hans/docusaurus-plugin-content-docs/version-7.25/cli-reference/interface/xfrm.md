@@ -17,12 +17,12 @@ XFRM 接口提供基于路由的 IPsec 端点。将 IPsec 策略组绑定到该�
 
 配置示例请参阅 [基于路由的 IPsec 与 XFRM 接口](../../virtual-private-networks/ipsec.md#route-based-ipsec-with-xfrm-interfaces)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">接口是否已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。当使用该接口的 IPsec SA 建立时，该标志会出现。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">三层最大传输单元。默认值：`1400`。</ArgTableRow>
 </ArgTable>

@@ -17,7 +17,7 @@ IPv6 邻居发现代理允许路由器或主机代表其他节点响应邻居发
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="ip6Addr">代理接管的 IPv6 地址。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum">代理针对该 IPv6 地址运行所在的接口。</ArgTableRow>
 </ArgTable>

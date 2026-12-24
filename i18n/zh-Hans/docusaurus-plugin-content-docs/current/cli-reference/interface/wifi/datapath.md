@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 数据路径配置：Wi-Fi 接口的流量去向（网桥、VLAN、接口列表），以及使用 CAPsMAN 时的处理位置。请参阅 [WiFi](../wireless.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该配置文件已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="bridge" typ="iface_enum { none }" unset="1">要将接口作为网桥端口添加到的网桥。使用 `traffic-processing=on-cap` 时，为 CAP 的网桥；流量处理位于 CAPsMAN 时，为 CAPsMAN 的网桥。</ArgTableRow>
 <ArgTableRow arg="bridge-cost" typ="num" unset="1">接口的网桥端口开销。默认值：10。</ArgTableRow>

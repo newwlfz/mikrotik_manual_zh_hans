@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/ip/hotspot/walled-garden/ip` 菜单按地址、协议和端口列出设备在登录前可发送的数据包。每条规则都会作为动态规则添加到防火墙中。请参阅 [HotSpot](../../../../authentication-authorization-accounting/hotspot-captive-portal.md) 指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该规则已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">该规则无效。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="server" typ="super { !
 , server: enum
  }">规则适用的 HotSpot 服务器。</ArgTableRow>

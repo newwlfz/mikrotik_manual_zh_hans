@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 将特定 IP 地址池中的地址分配给请求中包含匹配 DHCP 选项的客户端，例如厂商类标识符或主机名。具有静态租约的客户端即使被匹配器匹配，也仍保留其静态租约。示例请参阅 [DHCP Server](/docs/cli-reference/ip/dhcp-server/docs/network-management/dhcp/server)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">匹配器已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">匹配器名称。</ArgTableRow>
 <ArgTableRow arg="server" typ="enum (all)" mandatory="1">匹配器所适用的 DHCP 服务器，或使用 `all` 表示所有服务器。</ArgTableRow>
 <ArgTableRow arg="address-pool" typ="enum (static-only)">用于为匹配客户端分配地址的 IP 地址池。</ArgTableRow>

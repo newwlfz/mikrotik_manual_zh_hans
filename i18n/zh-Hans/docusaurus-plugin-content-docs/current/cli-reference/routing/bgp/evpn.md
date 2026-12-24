@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 EVPN 实例。每个条目将一个 BGP 实例关联到一个 VNI 或一个 VNI 范围。RouterOS 使用这些 VNI 控制 VXLAN 接口：它会将其他叶子节点的 VTEP 作为动态表项添加，并将其背后的 MAC 地址添加到网桥主机表。示例请参阅 [EVPN](./evpn.md) 页面。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">EVPN 条目已禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" unset="1">EVPN 条目名称。在 `set` 和 `remove` 中使用 `[find name=...]` 引用该条目。</ArgTableRow>
 <ArgTableRow arg="instance" typ="enum" mandatory="1">此 EVPN 分配到的 BGP 实例。自动路由区分符使用实例的 `router-id`，自动路由目标使用其 AS 号。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum" unset="1">此 EVPN 实例将使用的 VRF 表名称。</ArgTableRow>

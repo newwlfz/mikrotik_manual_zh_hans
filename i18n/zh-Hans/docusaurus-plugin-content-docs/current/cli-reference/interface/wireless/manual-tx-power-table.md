@@ -19,6 +19,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">要应用 tx 功率的无线接口名称。</ArgTableRow>
 </ArgTable>

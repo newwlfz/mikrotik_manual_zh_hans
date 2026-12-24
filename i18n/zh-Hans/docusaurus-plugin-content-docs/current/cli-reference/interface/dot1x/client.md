@@ -19,7 +19,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum" mandatory="1">客户端的以太网接口。</ArgTableRow>
 <ArgTableRow arg="eap-methods" typ="multi { method: enum (eap-tls | eap-ttls | eap-peap | eap-mschapv2) { eap-tls:13, eap-ttls:21, eap-peap:25, eap-mschapv2:26 }
  }" mandatory="1">客户端的 EAP 方法：`eap-mschapv2`、`eap-peap`、`eap-ttls`、`eap-tls`。可以列出多个方法。</ArgTableRow>
@@ -36,7 +36,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string">
 - `authenticated` - 身份验证成功。
 - `authenticating` - 已连接到认证器，身份验证正在进行中。

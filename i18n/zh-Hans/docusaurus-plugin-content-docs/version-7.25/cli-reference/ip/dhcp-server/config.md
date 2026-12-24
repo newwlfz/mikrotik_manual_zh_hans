@@ -15,7 +15,7 @@ translation_source: "llm"
 
 所有 DHCP Server 共用的设置：租约保存频率和 RADIUS 计费。详情请参阅 [DHCP Server](../../../network-management/dhcp/server.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="store-leases-disk" typ="alt { symbolic-names: enum (immediately | never) { immediately:0, never:0xffffffff }
 , time-interval: time
  }">租约保存到磁盘的频率：时间间隔、`immediately` 或 `never`。降低保存频率可减少对闪存的写入。默认值：5m。</ArgTableRow>

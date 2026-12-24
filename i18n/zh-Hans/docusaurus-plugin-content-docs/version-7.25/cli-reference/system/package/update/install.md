@@ -15,6 +15,6 @@ translation_source: "llm"
 
 下载并安装最新可用的 RouterOS 软件包，然后自动重启。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ignore-missing" typ="bool" unset="1">仅安装 RouterOS 主包，跳过缺失或未上传的包。</ArgTableRow>
 </ArgTable>

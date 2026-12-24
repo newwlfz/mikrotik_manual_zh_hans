@@ -23,7 +23,7 @@ translation_source: "llm"
 <ArgTableRow arg="*" typ="default">default</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="peer" typ="multi { array-id, peer: enum
  }">auto 会激活对等体并建立连接，与分流策略配合使用</ArgTableRow>
 <ArgTableRow arg="tunnel" typ="bool"></ArgTableRow>

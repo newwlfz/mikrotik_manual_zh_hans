@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 [IPIP](./ipip.md)（IP-in-IP）将 IPv4 数据包封装在外层 IPv6 报头中。外层报头使用 next header 4（IPIP），内层数据包仍为 IPv4。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">隧道三层最大传输单元。默认值：`auto`，会将 `actual-mtu` 设置为底层接口的 MTU 减去外部 IPv6 首部的 40 字节。固定值会覆盖此计算结果。</ArgTableRow>
 <ArgTableRow arg="local-address" typ="ip6Addr">隧道使用的路由器上的 IPv6 地址。远端路由器必须将此地址作为其 `remote-address` 并能访问到该地址。</ArgTableRow>
@@ -41,7 +41,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="ipsec-secret" typ="string" syscap="security">指定 secret 时，路由器会使用默认 IPsec 提议，向 remote-address 添加带有预共享密钥和针对隧道数据包的传输模式策略的动态 IPsec 对等体。Keepalive 数据包同样受到保护。两端需要相同的 secret。此菜单没有 `allow-fast-path` 属性，因此无需 FastPath 步骤。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num">隧道的实际最大传输单元：隧道可接受的最大内部数据包。`mtu=auto` 时，该值跟随底层接口的 MTU 减去外层报头大小，并在启用 IPsec 时变小。</ArgTableRow>
 <ArgTableRow arg="current-remote-address" typ="ip6Addr">当前远端 IPv6 地址。</ArgTableRow>
 </ArgTable>

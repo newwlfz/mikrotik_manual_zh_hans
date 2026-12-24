@@ -13,13 +13,13 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 配置更改列表，可从任意会话（CLI、GUI 或 API）进行。`/undo` 和 `/redo` 会撤销或重新应用上一次更改；每再执行一次 `/undo` 会撤销其之前的那次更改。该列表保留最近 100 次更改，并在路由器重启时清空。安全模式开启时所做的更改会以 `F` 标志保留，如果安全模式会话在没有解除安全模式的情况下结束，这些更改将被撤销。请参阅[配置管理](../../getting-started/configuration-management.md#undo-and-redo-changes)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="U" typ="undoable">可使用 `/undo` 撤销该更改。</ArgTableRow>
 <ArgTableRow arg="R" typ="redoable">该更改已撤销，可使用 `/redo` 再次应用。</ArgTableRow>
 <ArgTableRow arg="F" typ="floating-undo">该更改是在安全模式下进行的。如果安全模式会话在未释放安全模式的情况下结束，则该更改会被撤销。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="redo" typ="cfg">再次应用该更改的命令。</ArgTableRow>
 <ArgTableRow arg="undo" typ="cfg">用于撤销该更改的命令。</ArgTableRow>
 <ArgTableRow arg="action" typ="string">更改的描述，例如 `filter rule added`。</ArgTableRow>

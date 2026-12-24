@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** 设置目录
 路由器的整体资源使用情况与身份信息：运行时间、内存、磁盘、版本、板卡。请参阅 [Resource](./resource.md) 指南。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="uptime" typ="time">自启动以来经过的时间间隔</ArgTableRow>
 <ArgTableRow arg="version" typ="string">已安装的 RouterOS 版本号</ArgTableRow>
 <ArgTableRow arg="build-time" typ="string">已安装的 RouterOS 版本构建时间</ArgTableRow>

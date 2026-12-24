@@ -20,7 +20,7 @@ translation_source: "llm"
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">条目的参考名称</ArgTableRow>
 <ArgTableRow arg="datapath-id" typ="super { number: num [0 .. 65535]
 , [mac-address] /macAddr
@@ -37,7 +37,7 @@ translation_source: "llm"
 <ArgTableRow arg="isolate-controllers" typ="bool" unset="1">是否将已配置的控制器彼此隔离。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="openflow-fast-path-packets" typ="num">发送到快速路径的数据包数量。</ArgTableRow>
 <ArgTableRow arg="openflow-fast-path-bytes" typ="num">发送到快速路径的字节数量。</ArgTableRow>
 </ArgTable>

@@ -15,7 +15,7 @@ translation_source: "llm"
 
 将现有私钥之一的公钥导出到文件。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="key" typ="enum">要导出的 RSA 密钥的名称。</ArgTableRow>
 <ArgTableRow arg="file-name" typ="string">要将公钥导出到的文件名。</ArgTableRow>
 </ArgTable>

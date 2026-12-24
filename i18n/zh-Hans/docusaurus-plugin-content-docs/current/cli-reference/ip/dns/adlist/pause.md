@@ -13,6 +13,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 在指定时间内停止所有 adlist 的拦截功能，例如 `/ip/dns/adlist/pause duration=10m`。时间到期后，拦截将自动恢复。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="duration" typ="time">停止阻止的持续时间。`duration=0` 用于结束当前暂停。</ArgTableRow>
 </ArgTable>

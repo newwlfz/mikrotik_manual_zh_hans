@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 路由器在内存中保留的日志条目包括：默认的 `memory` 缓冲区、其他内存操作的缓冲区和磁盘操作中的最新条目。`/log/print` 列出每个缓冲区的条目；`where buffer=<action name>` 将输出限制为其中一个缓冲区，`follow` 持续打印新条目，`follow-only` 仅打印新条目，`with-extra-info` 追加额外字段，`file=<name>` 将输出保存到 `<name>.txt`。`/log/info`、`/log/warning`、`/log/error` 和 `/log/debug` 命令添加一条主题为 `script` 和对应级别的消息，与脚本中的 `:log` 相同。保留哪些消息由 [`/system/logging`](./system/logging.md) 中的规则决定。参阅 [日志](/docs/cli-reference/docs/diagnostics-monitoring-and-troubleshooting/log)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="buffer" typ="enum">条目所属的缓冲区：默认缓冲区为 `memory`，也可以是其他内存动作或磁盘动作的名称。磁盘动作的最新条目会显示在此处，重启后则显示其活动文件的条目。不带过滤条件的 `/log/print` 会列出所有缓冲区，因此传递给多个动作的消息会按动作各显示一次。</ArgTableRow>
 <ArgTableRow arg="time" typ="date">添加该条目的日期和时间。</ArgTableRow>
 <ArgTableRow arg="topics" typ="multi { array-id, topic: enum

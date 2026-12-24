@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 升级规则描述选定设备（按标签）何时升级以及升级到哪个通道。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">规则已禁用。</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">规则为动态规则。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" unset="1">升级规则的名称。</ArgTableRow>
 <ArgTableRow arg="labels" typ="object" unset="1">使用标签选择该规则涵盖的设备。支持用 + 和 - 符号分别作为 AND 和 AND NOT 运算符；如果未提供符号，则使用 OR 运算符。如果省略，则该规则涵盖所有已连接的设备。默认值：`all`。</ArgTableRow>
 <ArgTableRow arg="order" typ="object">执行顺序（按标签）。当 `fail-policy=continue-order` 时为必填项。</ArgTableRow>

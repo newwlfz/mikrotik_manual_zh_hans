@@ -24,7 +24,7 @@ translation_source: "llm"
 <ArgTableRow arg="R" typ="running"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="profile" typ="enum" syscap="crs_prestera">默认分配给入口数据包的 QoS 配置文件。在非信任端口（`trust-l2=ignore`、`trust-l3=ignore`）上，它适用于所有入口数据包。在信任端口上，它仅适用于信任标头未覆盖的数据包（启用 `trust-l3` 时的非 IP 数据包，启用 `trust-l2` 时的未标记数据包）；映射查找失败时使用 `default` 配置文件。有关信任表，请参阅 [QoS 页面](../../../../../bridging-and-switching/quality-of-service.md#port-profile-and-map-relation)。默认值：`default`。</ArgTableRow>
 <ArgTableRow arg="map" typ="enum" syscap="crs_prestera">用于可信数据包的 QoS 数据包到配置文件映射表。在仅支持内置映射的 98DX3236 交换芯片上，用户定义的映射保持未激活状态（`I` 标志）。默认值：`default`。</ArgTableRow>
 <ArgTableRow arg="trust-l2" typ="enum (ignore | trust | keep) { ignore:0, trust:1, keep:2 }" syscap="crs_prestera">

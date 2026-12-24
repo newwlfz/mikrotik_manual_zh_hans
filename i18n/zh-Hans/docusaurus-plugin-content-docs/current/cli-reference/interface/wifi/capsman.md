@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 管理接入点（CAP）的路由器的 CAPsMAN 设置。请参阅 [WiFi CAPsMAN](./capsman.md) 和 [使用 CAPsMAN 的办公室 Wi-Fi](../../../wireless/wifi/capsman/office-network.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="enum (yes | no)">是否在此路由器上运行 CAPsMAN。默认：否。</ArgTableRow>
 <ArgTableRow arg="interfaces" typ="multi { array-id, interface: iface_enum
  }" unset="1">CAPsMAN 响应 CAPs 二层发现的接口。默认：all。</ArgTableRow>
@@ -33,7 +33,7 @@ CAPsMAN 何时将 CAP 升级到与自身相同的 RouterOS 版本。
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="generated-ca-certificate" typ="enum (none)">CAPsMAN 为 `ca-certificate=auto` 创建的证书颁发机构。</ArgTableRow>
 <ArgTableRow arg="generated-certificate" typ="enum (none)">CAPsMAN 为 `certificate=auto` 创建的证书。</ArgTableRow>
 </ArgTable>

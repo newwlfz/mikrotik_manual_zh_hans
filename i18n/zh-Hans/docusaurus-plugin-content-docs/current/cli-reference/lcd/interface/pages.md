@@ -19,11 +19,11 @@ translation_source: "llm"
 
 All Interface Graph 屏幕的页面。最多 5 页。请参阅 [LCD 触摸屏](../../../hardware/lcd-touchscreen.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">显示物理接口的内置页面。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interfaces" typ="multi { array-id, interface: iface_enum
  }" mandatory="1">页面上显示的接口，1 到 12。每个接口都必须在 `/lcd/interface` 中有对应条目。</ArgTableRow>
 </ArgTable>

@@ -14,13 +14,13 @@ translation_source: "llm"
 **软件包：** zerotier
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">接口是否为动态创建。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">接口的简短名称。</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
@@ -33,7 +33,7 @@ translation_source: "llm"
 <ArgTableRow arg="allow-default" typ="bool">网络可以覆盖系统默认路由（强制 VPN 模式）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="mac-address" typ="macAddr">ZeroTier 接口的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">接口的最大传输单元。</ArgTableRow>
 <ArgTableRow arg="bridge" typ="bool">接口是否充当网桥。</ArgTableRow>

@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 Container 用于在路由器上运行 Linux 容器镜像（OCI）。必须安装 `container` 软件包，并在 device-mode 中启用 Container 功能。请参阅 [Container](../containers.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="S" typ="stopped">Container 已停止。</ArgTableRow>
 <ArgTableRow arg="N" typ="starting">Container 正在启动。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">Container 正在运行。</ArgTableRow>
@@ -26,7 +26,7 @@ Container 用于在路由器上运行 Linux 容器镜像（OCI）。必须安装
 <ArgTableRow arg="U" typ="unhealthy">健康检查失败。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="file" typ="file">用于创建 Container 的镜像归档，例如通过 `podman save` 或 `/container/save` 生成。</ArgTableRow>
 <ArgTableRow arg="remote-image" typ="string">从注册表下载的镜像，例如 `pihole/pihole` 或 `nginx:alpine`。注册表在 `/container/config` 中设置。</ArgTableRow>
 <ArgTableRow arg="ignore-remote-image-change" typ="bool"></ArgTableRow>
@@ -114,7 +114,7 @@ Container 用于在路由器上运行 Linux 容器镜像（OCI）。必须安装
 <ArgTableRow arg="healthcheck-status" typ="string">上次健康检查的结果和命令的输出，例如 `good, output:`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="tag" typ="string">完整的镜像引用，例如 `registry-1.docker.io/library/nginx:alpine`。</ArgTableRow>
 <ArgTableRow arg="os" typ="string">镜像的操作系统。</ArgTableRow>
 <ArgTableRow arg="arch" typ="string">镜像的架构，例如 `amd64`。</ArgTableRow>

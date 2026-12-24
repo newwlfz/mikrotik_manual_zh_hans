@@ -15,7 +15,7 @@ translation_source: "llm"
 
 用于 NTP 身份验证的对称密钥，通过密钥 ID 在 [`/system/ntp/client/servers`](./client/servers.md) 和 [`/system/ntp/server`](./server.md) 中选中。密钥值属于敏感信息：不会在 `print` 输出中显示，也不会保存在 `export` 输出中。详情请参阅 [NTP](../../../system-information-and-utilities/ntp.md) 指南。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="key-id" typ="num" mandatory="1">密钥标识符，在客户端和服务器配置中由 `auth-key` 引用。</ArgTableRow>
 <ArgTableRow arg="key-val" typ="string" mandatory="1">共享密钥。不会包含在 `export` 输出中。</ArgTableRow>
 </ArgTable>

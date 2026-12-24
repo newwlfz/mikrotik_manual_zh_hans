@@ -13,12 +13,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 [Generic Routing Encapsulation (GRE)](./gre.md) 是由 Cisco 开发的一种隧道协议，用于在 IP 网络上封装多种网络层协议。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="R" typ="running">接口是否正在运行。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">隧道名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">隧道的三层最大传输单元。默认值：`auto` — 路由器从出接口的 MTU 中减去 24 字节的 GRE/IP 开销（在 1500 字节的接口上，actual-mtu 为 1476）。</ArgTableRow>
 <ArgTableRow arg="local-address" typ="ipAddr">用于本地隧道端的 IP 地址。如设置为 0.0.0.0，则使用出接口的 IP 地址。</ArgTableRow>
@@ -41,7 +41,7 @@ keepalive 参数用于设置路由器检查隧道对端的频率：路由器每�
 <ArgTableRow arg="allow-fast-path" typ="bool">是否允许 FastPath 处理。使用 IPsec 隧道时必须禁用。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num">隧道的实际最大传输单元。</ArgTableRow>
 <ArgTableRow arg="current-remote-address" typ="ipAddr">隧道发送到的 IP 地址。当 `remote-address` 为 DNS 名称时，该地址即名称解析所得的结果。</ArgTableRow>
 </ArgTable>

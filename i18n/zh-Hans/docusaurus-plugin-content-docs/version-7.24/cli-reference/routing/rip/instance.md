@@ -19,7 +19,7 @@ RIP 路由的最大度量值为 15。度量值大于 15 被视为“无穷大”
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">实例名称。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum">用于连接的 VRF 名称。</ArgTableRow>
 <ArgTableRow arg="afi" typ="enum (ip | ipv6)"></ArgTableRow>

@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 全局 IGMP Proxy 查询器设置。[`interface`](./igmp-proxy/interface.md) 中的下游接口会使用这些设置，除非该接口设置了自己的值。请参阅 [IGMP Proxy](./igmp-proxy.md) 页面。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="robustness" typ="num">IGMP Proxy 的健壮性值，用作查询的重传次数和丢包容忍度。未单独设置健壮性值的接口继承此值。默认：2。</ArgTableRow>
 <ArgTableRow arg="query-interval" typ="time">向下游接口发送 IGMP Query 消息的频率。未单独设置该值的接口继承此值。默认：2m5s。</ArgTableRow>
 <ArgTableRow arg="query-response-interval" typ="time">等待 IGMP Query 消息响应的时长。默认：10s。</ArgTableRow>

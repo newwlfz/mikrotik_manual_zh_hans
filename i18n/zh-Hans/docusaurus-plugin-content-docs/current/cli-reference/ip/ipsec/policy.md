@@ -16,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 在隧道模式下，所有数据包都会进行 IPIP 封装，其新的 IP 头中的 src-address 和 dst-address 会被设置为该策略的 sa-src-address 和 sa-dst-address 值。如果不使用隧道模式（即使用传输模式），则只有源地址和目的地址分别与 sa-src-address 和 sa-dst-address 相同的数据包才能由该策略处理。传输模式只能处理由 IPsec 对等体（即建立了安全关联的主机）发起并以其为目的地的数据包。要加密网络之间（或网络与主机之间）的流量，必须使用隧道模式。
 :::
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="T" typ="template">该项是否为用于分配给动态对等体的模板。</ArgTableRow>
 <ArgTableRow arg="B" typ="backup">该项是否包含在备份中。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">该项是否已禁用。</ArgTableRow>
@@ -26,7 +26,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="*" typ="default">是否为默认项。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="peer" typ="multi { array-id, peer: enum
  }">应用策略的对等体名称。</ArgTableRow>
 <ArgTableRow arg="tunnel" typ="bool">是否使用隧道模式。</ArgTableRow>
@@ -63,7 +63,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="template" typ="bool">该策略是否为模板。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="active-interface" typ="iface_enum">用于建立 SA 的接口。</ArgTableRow>
 <ArgTableRow arg="ph2-count" typ="num">阶段 2 交换的次数。</ArgTableRow>
 <ArgTableRow arg="ph2-state" typ="enum (spawning | starting | ready-to-send | getspi-sent | getspi-done | msg1-sent | ready-to-establish | commiting | adding-sa | established | expired | no-phase2) { spawning:0, starting:1, ready-to-send:2, getspi-sent:3, getspi-done:4, msg1-sent:5, ready-to-establish:6, commiting:7, adding-sa:8, established:9, expired:10, no-phase2:11 }">当前阶段 2 状态。</ArgTableRow>

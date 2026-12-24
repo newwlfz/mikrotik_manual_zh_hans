@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 多播接收者（组管理协议）。每个条目都会让其接口像主机一样加入多播组：IGMP 用于 IPv4 组，MLD 用于 IPv6 组。可用它来测试多播路由和 IGMP/MLD 侦听。详情请参阅 [组管理协议](../../user-guides/routing-and-networking-protocols/multicast/group-management-protocol.md) 页面。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该条目已禁用。禁用条目会使其接口离开所属组。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interfaces" typ="object { interface: iface_enum
  }">接口的名称，支持多个接口和接口列表。</ArgTableRow>
 <ArgTableRow arg="groups" typ="object { group: address (flags=46)

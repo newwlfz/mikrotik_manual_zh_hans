@@ -20,7 +20,7 @@ translation_source: "llm"
 <ArgTableRow arg="R" typ="rp-local">rp-local</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">创建组播组所在的 PIM 实例名称。</ArgTableRow>
 <ArgTableRow arg="group" typ="address (flags=46i)">组播组的地址。</ArgTableRow>
 <ArgTableRow arg="rp" typ="address (flags=46i)">该组的 Rendezvous Point 地址。</ArgTableRow>

@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 NTP 服务器设置。该服务器响应网络上 NTP 客户端的时间查询；提供的时间为路由器自身同步到的时间。参阅 [NTP](../../../system-information-and-utilities.md) 指南。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">启用 NTP 服务器。默认：否。</ArgTableRow>
 <ArgTableRow arg="broadcast" typ="bool">定期向 `broadcast-addresses` 中的地址发送时间。默认：否。</ArgTableRow>
 <ArgTableRow arg="multicast" typ="bool">以组播方式向本地网络分发时间。默认：否。</ArgTableRow>

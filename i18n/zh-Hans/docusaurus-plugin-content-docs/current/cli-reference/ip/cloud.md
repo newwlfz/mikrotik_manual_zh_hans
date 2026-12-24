@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 MikroTik 云服务的设置：DDNS 名称、启动时的时间更新和 Back To Home（远程回家）。路由器向 `cloud2.mikrotik.com` 的 UDP 端口 15252 发送请求。概述和示例请参阅 [Cloud](./cloud.md) 和 [Back To Home](../../network-management/cloud/back-to-home.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ddns-enabled" typ="enum (auto | yes)">
 路由器是否向云服务器注册 DNS 名称（`dns-name`）并使其持续指向路由器的公网地址。
 - `auto`（默认）- 仅当 Back To Home 启用（`back-to-home-vpn=enabled`）时才开启 DDNS。DDNS 关闭时，路由器会请求云服务器删除该名称，名称将在几分钟内停止解析。
@@ -30,7 +30,7 @@ Back To Home 是否运行。
 <ArgTableRow arg="vpn-prefer-relay-code" typ="string" syscap="cloud-vpn">要使用的中继区域代码，取自 `vpn-relay-regions`，例如 `EUR1`。为空时，路由器使用往返时间最短的中继（`vpn-relay-rtts`）。默认：空。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="public-address" typ="ipAddr">云服务器所看到的该路由器的公网 IPv4 地址，即路由器请求的源地址。位于 NAT 后面时，该地址为 NAT 设备的地址。在收到云服务器的首次回复后显示，即使只运行时间更新时也会显示。</ArgTableRow>
 <ArgTableRow arg="public-address-ipv6" typ="ip6Addr">云服务器所看到的该路由器的公网 IPv6 地址。当路由器通过 IPv6 访问云服务器时显示。</ArgTableRow>
 <ArgTableRow arg="dns-name" typ="string">路由器的 DNS 名称：小写的序列号后接 `.sn.mynetname.net`。在名称注册后显示。该名称解析为 `public-address`，或在 [`advanced`](./cloud/advanced.md) 中设置 `use-local-address=yes` 时解析为路由器的本地地址，生存时间为 60 秒。</ArgTableRow>

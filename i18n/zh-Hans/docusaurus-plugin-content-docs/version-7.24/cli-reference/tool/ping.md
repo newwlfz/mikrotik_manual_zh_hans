@@ -15,7 +15,7 @@ translation_source: "llm"
 
 完整文档请参阅 [Ping](../../diagnostics-monitoring-and-troubleshooting/ping.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="address (flags=46v%Dm)">目标主机的 IP 地址或 DNS 名称。详情请参阅 [address flags](./ping.md#address-flags)</ArgTableRow>
 <ArgTableRow arg="interval" typ="time">ICMP echo 请求之间的时间间隔</ArgTableRow>
 <ArgTableRow arg="size" typ="num">ICMP 数据负载的大小（以字节为单位）</ArgTableRow>
@@ -32,7 +32,7 @@ translation_source: "llm"
 <ArgTableRow arg="vrf" typ="enum">用于路由 Ping 请求的 VRF 表</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="seq" typ="num">Ping 响应的序列号</ArgTableRow>
 <ArgTableRow arg="host" typ="alt { ipv6-address: ip6Addr
 , mac-address: macAddr

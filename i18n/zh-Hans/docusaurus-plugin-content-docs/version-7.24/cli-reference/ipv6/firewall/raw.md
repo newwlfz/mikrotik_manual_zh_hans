@@ -13,7 +13,7 @@ translation_source: "tm"
 ## ipv6/firewall/raw 
 **类型：** Directory
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="chain" typ="enum" mandatory="1">指定要将规则添加到哪个链。如果输入的名称与已定义链的名称不匹配，则将创建新链。</ArgTableRow>
 <ArgTableRow arg="action" typ="enum (accept | jump | return | log | passthrough | add-src-to-address-list | add-dst-to-address-list | drop | notrack) { accept:0, jump:1, return:2, log:3, passthrough:4, add-src-to-address-list:5, add-dst-to-address-list:6, drop:10, notrack:42 }">当数据包与规则匹配时要执行的操作：`accept` - 接受数据包。数据包不会传递给下一条防火墙规则。`add-dst-to-address-list` - 将目标地址添加到由 `address-list` 参数指定的地址列表。`add-src-to-address-list` - 将源地址添加到由 `address-list` 参数指定的地址列表。`drop` - 丢弃数据包。`jump` - 跳转到由 `jump-target` 参数值指定的用户定义链。`log` - 向系统日志添加一条消息，其中包含以下数据：in-interface、out-interface、src-mac、protocol、src-ip:port->dst-ip:port 以及数据包长度。数据包匹配后，会传递给列表中的下一条规则，类似于 `passthrough`。`notrack` - 跳过数据包的连接跟踪。`passthrough` - 如果数据包与规则匹配，则增加计数器并转到下一条规则（用于统计）。`return` - 将控制权传递回发生跳转的链。</ArgTableRow>
 <ArgTableRow arg="jump-target" typ="enum ()">要跳转到的目标链名称。仅当 `action=jump` 时适用。</ArgTableRow>

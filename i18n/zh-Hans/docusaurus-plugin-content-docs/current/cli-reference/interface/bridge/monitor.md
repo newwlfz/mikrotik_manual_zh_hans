@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/bridge/monitor 
 **类型：** 命令
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="state" typ="enum (disabled | disabled | enabled | enabled)">显示网桥接口是启用还是禁用。</ArgTableRow>
 <ArgTableRow arg="current-mac-address" typ="macAddr">网桥当前的 MAC 地址。</ArgTableRow>
 <ArgTableRow arg="bridge-id" typ="composite { prio: num

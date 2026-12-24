@@ -19,7 +19,7 @@ translation_source: "llm"
 
 将 LCD 切换到指定的屏幕。当 LCD 在 `/lcd` 中被禁用时，操作会失败并提示 `lcd is disabled`。请参阅 [LCD 触摸屏](../../hardware/lcd-touchscreen.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="screen" typ="enum (main-menu | interfaces | stats | stat-slideshow | informative-slideshow | log | stats-all | wireless-info)">
 要显示的屏幕：
 - `main-menu` - 主菜单。

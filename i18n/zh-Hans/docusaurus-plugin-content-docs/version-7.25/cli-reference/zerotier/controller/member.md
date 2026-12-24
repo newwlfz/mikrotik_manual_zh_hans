@@ -14,14 +14,14 @@ translation_source: "llm"
 **软件包：** zerotier
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">成员是否处于非活动状态。</ArgTableRow>
 <ArgTableRow arg="A" typ="authorized">成员是否已获得授权。</ArgTableRow>
 <ArgTableRow arg="B" typ="bridge">成员是否充当网桥。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="disabled" typ="bool">项目是否已禁用。</ArgTableRow>
 <ArgTableRow arg="name" typ="string">成员的名称。</ArgTableRow>
 <ArgTableRow arg="network" typ="enum" mandatory="1">成员所属的网络。</ArgTableRow>
@@ -32,7 +32,7 @@ translation_source: "llm"
  }">分配给成员的 IP 地址。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="lost" typ="bool">与成员的连接是否丢失。</ArgTableRow>
 <ArgTableRow arg="last-seen" typ="time">距上次看到成员的时间。</ArgTableRow>
 </ArgTable>

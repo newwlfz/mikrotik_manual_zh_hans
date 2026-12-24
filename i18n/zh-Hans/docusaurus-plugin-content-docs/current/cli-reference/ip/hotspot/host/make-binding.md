@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 `/ip/hotspot/host/make-binding` 命令会从主机在 `/ip/hotspot/ip-binding` 中创建一条条目。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="comment" typ="string">新绑定的注释。</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (regular | bypassed | blocked) { regular:0, bypassed:1, blocked:2 }">新绑定的类型，请参阅 `/ip/hotspot/ip-binding`。</ArgTableRow>
 </ArgTable>

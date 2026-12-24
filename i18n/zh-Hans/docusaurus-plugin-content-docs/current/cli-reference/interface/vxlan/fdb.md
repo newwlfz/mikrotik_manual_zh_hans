@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 查看 VXLAN 转发数据库（FDB），该数据库将学习到的内部 MAC 地址映射到远程 VTEP 地址，以便进行单播转发。有关学习和转发的详细信息，请参阅 [VXLAN 指南](../../../bridging-and-switching.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="remote-ip" typ="alt { address: ipAddr
 , ipv6-address: ip6Addr
  }">学习到该 MAC 地址的远程 VTEP 的 IPv4 或 IPv6 地址。</ArgTableRow>

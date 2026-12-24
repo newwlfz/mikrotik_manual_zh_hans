@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 活动代理连接的只读列表。代理连接打开期间，条目持续存在。详情请参阅 [SOCKS](../../../network-management.md)。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="src-address" typ="composite { address: alt { addr-ipv4: ipAddr
 , addr-ipv6: ip6Addr
  }
@@ -35,6 +35,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="rx" typ="num">此连接上从目标接收到的字节数。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="user" typ="enum">客户端用于认证的 [`users`](./users.md) 中的用户名。当 `auth-method=none` 时为空。</ArgTableRow>
 </ArgTable>

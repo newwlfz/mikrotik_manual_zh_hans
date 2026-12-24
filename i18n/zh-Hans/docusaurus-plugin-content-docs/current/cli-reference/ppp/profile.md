@@ -13,11 +13,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 PPP 配置文件：由 [`/ppp/secret`](./secret.md) 中的用户以及使用该配置文件的 PPP 服务器和客户端共享的设置。完整指南请参阅 [PPP AAA](../../authentication-authorization-accounting/ppp-aaa.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">内置配置文件（`default` 或 `default-encryption`）。无法删除。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="local-address" typ="alt { pool: enum
 , address: ipAddr

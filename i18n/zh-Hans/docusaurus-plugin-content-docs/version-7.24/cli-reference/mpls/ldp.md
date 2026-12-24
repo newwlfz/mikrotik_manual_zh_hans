@@ -19,7 +19,7 @@ translation_source: "llm"
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="lsr-id" typ="ipAddr" unset="1">唯一标签交换路由器的 ID。</ArgTableRow>
 <ArgTableRow arg="path-vector-limit" typ="num" unset="1">用于环路检测的最大路径向量限制。与 `loop-detect` 属性配合使用。</ArgTableRow>
 <ArgTableRow arg="hop-limit" typ="num" unset="1">用于环路检测的最大跳数限制。与 `loop-detect` 属性配合使用。</ArgTableRow>

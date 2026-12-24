@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 统计代理在应答客户端之前向服务器重新验证的缓存对象。重新验证对象时，代理发送带 `If-Modified-Since` 或 `If-None-Match` 的条件请求。每个计数器统计一种原因。有关缓存的概述，请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="url-requests" typ="num">URL 带有查询字符串的对象。代理会在每次请求时重新验证这些对象。</ArgTableRow>
 <ArgTableRow arg="request-max-age" typ="num"></ArgTableRow>
 <ArgTableRow arg="expired" typ="num"></ArgTableRow>

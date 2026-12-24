@@ -20,7 +20,7 @@ translation_source: "llm"
 <ArgTableRow arg="A" typ="available"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">包名称。</ArgTableRow>
 <ArgTableRow arg="version" typ="string">包版本。</ArgTableRow>
 <ArgTableRow arg="build-time" typ="date">包的构建日期和时间。</ArgTableRow>

@@ -18,7 +18,7 @@ IS-IS 链路状态数据库：各层级所有路由器的 LSP。只读。
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">保存该 LSP 的实例。</ArgTableRow>
 <ArgTableRow arg="level" typ="enum (l1 | l2)">LSP 的级别：`l1` 或 `l2`。</ArgTableRow>
 <ArgTableRow arg="lsp-id" typ="string">LSP ID：发起路由器的系统 ID、伪节点字节（`00` 表示路由器本身，其他值表示其作为 DIS 的广播链路的伪节点 LSP）和分片号。</ArgTableRow>

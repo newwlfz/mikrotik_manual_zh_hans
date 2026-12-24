@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 为用户规划。在 `/user-manager` 中配合 `use-profiles=yes` 使用。在 `/user-manager/user-profile` 中为用户分配配置文件。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">配置文件名称。</ArgTableRow>
 <ArgTableRow arg="validity" typ="alt { validity: enum (unlimited) { unlimited:0 }
 , validity: time

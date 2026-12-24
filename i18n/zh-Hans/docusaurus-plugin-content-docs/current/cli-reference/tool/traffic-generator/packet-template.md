@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** 目录
 根据头部参数构建数据流的数据包内容：MAC、VLAN、IPv4/IPv6、UDP 和 TCP 字段，以及有效载荷。许多头部字段值在可推导时会被假定；假定值只读，编辑模板时会重新推导。请参阅 [Traffic Generator](../../../diagnostics-monitoring-and-troubleshooting.md) 指南。
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">数据包模板的描述性名称。</ArgTableRow>
 <ArgTableRow arg="header-stack" typ="multi { header: enum (mac | vlan | ip | udp | raw | ipv6 | tcp) { mac:1, vlan:2, ip:3, udp:4, raw:5, ipv6:6, tcp:7 }
  }">生成数据包中的头部顺序：mac（Ethernet，14 字节）、vlan（802.1Q 标签，4 字节）、ip（IPv4，20 字节）、udp（UDP，8 字节）、raw（以十六进制字符串表示的任意字节）、ipv6（IPv6，40 字节）、tcp（TCP）。大多数头部类型可以出现多次；每个数据包最多可包含两个 IP 头部和一个 UDP 头部。顺序限制遵循协议规则（例如，VLAN 头部只能跟在 mac 头部或其他 VLAN 头部之后）。</ArgTableRow>
@@ -105,7 +105,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="compute-checksum-from-offset" typ="num">计算 2 字节校验和的起始字节偏移；例如 14 表示跳过以太网头。no-checksum 禁用校验和。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="assumed-port" typ="enum (none) { none:0xffffffff }">假定的数据包发送端口，仅在设置接口时推导得出。</ArgTableRow>
 <ArgTableRow arg="assumed-interface" typ="iface_enum">假定数据包发出的接口。</ArgTableRow>
 <ArgTableRow arg="assumed-mac-src" typ="multi { mac: macAddr

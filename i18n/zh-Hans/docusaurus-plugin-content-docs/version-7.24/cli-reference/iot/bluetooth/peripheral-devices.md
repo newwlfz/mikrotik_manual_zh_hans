@@ -22,7 +22,7 @@ translation_source: "llm"
 <ArgTableRow arg="mtik-key" typ="string"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="rssi" typ="num"></ArgTableRow>
 <ArgTableRow arg="last-data" typ="string">十六进制格式的广播数据</ArgTableRow>
 <ArgTableRow arg="last-seen" typ="date"></ArgTableRow>
