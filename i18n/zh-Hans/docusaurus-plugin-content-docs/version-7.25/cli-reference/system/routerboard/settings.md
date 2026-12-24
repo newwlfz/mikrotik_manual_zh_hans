@@ -44,7 +44,7 @@ device-mode 设置用于限制双启动设备的 SwOS/RouterOS 切换。要启�
 对 CPU 或内存进行超频不在保修范围内。如果怀疑超频导致性能问题，请在联系支持前将两个频率恢复为标称值。
 :::
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="auto-upgrade" typ="bool">是否在 RouterOS 升级后自动升级固件。最新固件将在额外重启后应用。</ArgTableRow>
 <ArgTableRow arg="baud-rate" typ="enum (115200 | 57600 | 38400 | 19200 | 9600 | 4800 | 2400 | 1200) { 115200:0, 57600:1, 38400:2, 19200:3, 9600:4, 4800:5, 2400:6, 1200:7 }">如果已安装板载 RS232，选择其速度（单位为 bit/s）。**off** 选项禁用串行接口。</ArgTableRow>
 <ArgTableRow arg="boot-delay" typ="time">启动时等待按键的时间。</ArgTableRow>

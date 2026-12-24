@@ -26,11 +26,11 @@ Columns: INSTANCE, ZT-ADDRESS, LATENCY, ROLE
 
 在更宽的终端中，列表还会显示 `PATH` 列：通往每个节点的路径，包含其标志（例如 `active,preferred`）、节点的 IP 地址和 UDP 端口（例如 `50.7.73.34/9993`），以及自上次从该节点接收数据包和向其发送数据包以来经过的时间（例如 `recvd:4s526ms,sent:9s766ms`）。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="B" typ="bonded">该对端是否已绑定。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">ZeroTier 实例名称。</ArgTableRow>
 <ArgTableRow arg="zt-address" typ="string">对等节点的 ZeroTier 地址。</ArgTableRow>
 <ArgTableRow arg="bonded" typ="bool">对等节点是否已绑定。</ArgTableRow>

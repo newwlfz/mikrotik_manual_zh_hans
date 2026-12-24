@@ -125,7 +125,7 @@ pfc3-resume-threshold:        10 240
              pfc3-use:     2 184 200 
 ```
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">端口名称。</ArgTableRow>
 <ArgTableRow arg="switch" typ="enum">交换芯片名称。</ArgTableRow>
 <ArgTableRow arg="egress-rate-queue0-actual" typ="num" syscap="switch-rate">交换机用于队列 0 的出口速率：`egress-rate-queue0`；如果启用 PFC 的流量类别未设置速率，则使用链路速率。</ArgTableRow>

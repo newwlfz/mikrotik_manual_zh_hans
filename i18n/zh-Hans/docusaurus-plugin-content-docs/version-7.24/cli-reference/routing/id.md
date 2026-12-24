@@ -26,13 +26,13 @@ Columns: NAME, DYNAMIC-ID, SELECT-DYNAMIC-ID, SELECT-FROM-VRF
 
 ```
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">如果获取有效 ID 时出现问题，则该项可能会变为非活动状态。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="id" typ="ipAddr" unset="1">显式设置 Router ID。如果未设置 Router ID，RouterOS 可以从已配置的 IP 地址中选择一个。请参阅 `select-dynamic-id` 和 `select-from-vrf`。</ArgTableRow>
 <ArgTableRow arg="select-dynamic-id" typ="ubit (any, only-static, only-loopback, only-vrf, only-active, lowest)" unset="1">
@@ -47,6 +47,6 @@ Columns: NAME, DYNAMIC-ID, SELECT-DYNAMIC-ID, SELECT-FROM-VRF
 <ArgTableRow arg="select-from-vrf" typ="enum" unset="1">用于 ID 选举时选择 IP 地址的 VRF。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="dynamic-id" typ="ipAddr">当前选中的 ID。</ArgTableRow>
 </ArgTable>

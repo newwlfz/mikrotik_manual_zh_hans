@@ -73,7 +73,7 @@ c - connect, s - static, r - rip, b - bgp, o - ospf, d - dhcp, v - vpn, m - mode
 
 ```
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="F" typ="filtered">A 标志表示该路由是否已被路由过滤器过滤，并被排除在最佳路由之外。</ArgTableRow>
 <ArgTableRow arg="U" typ="unreachable">A 标志表示该路由的下一跳是否不可达。</ArgTableRow>
@@ -98,7 +98,7 @@ c - connect, s - static, r - rip, b - bgp, o - ospf, d - dhcp, v - vpn, m - mode
 <ArgTableRow arg="B" typ="blackhole">该标志指示是否为 blackhole 路由。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="afi" typ="enum (bad | ip | ipv6 | l2vpn | vpnv4 | vpnv6 | l2vpn-cisco | mip4 | mip6 | link | l2vpn-link | evpn)" unset="1">该路由所属的地址族。</ArgTableRow>
 <ArgTableRow arg="contribution" typ="enum (filtered | unreachable | candidate | best-candidate | active)">显示参与选举过程的路由状态，例如“filtered, active, candidate”。</ArgTableRow>
 <ArgTableRow arg="dst-address" typ="address (flags=46i/SR)"></ArgTableRow>

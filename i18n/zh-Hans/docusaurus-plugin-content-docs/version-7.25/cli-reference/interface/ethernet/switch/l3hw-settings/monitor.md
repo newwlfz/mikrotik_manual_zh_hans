@@ -36,7 +36,7 @@ translation_source: "llm"
     vxlan-mtu-packet-drop: 0
 ```
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="state" typ="enum (ok | stopping | starting | fib-failure | net-failure | switch-failure | fasttrack-failure | out-of-memory) { ok:0, stopping:1, starting:2, fib-failure:3, net-failure:4, switch-failure:5, fasttrack-failure:6, out-of-memory:0xFFFFFFF4 }">L3HW 驱动的当前状态。</ArgTableRow>
 <ArgTableRow arg="ipv4-routes-total" typ="num">交换机驱动处理的 IPv4 路由总数。</ArgTableRow>
 <ArgTableRow arg="ipv4-routes-hw" typ="num">硬件卸载的 IPv4 路由数。</ArgTableRow>

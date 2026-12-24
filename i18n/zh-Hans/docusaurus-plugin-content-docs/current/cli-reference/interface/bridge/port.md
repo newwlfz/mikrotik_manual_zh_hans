@@ -163,7 +163,7 @@ STP 用于确定根端口的端口优先级，MSTP 也用它确定区域之间�
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="parent" typ="enum">该端口所展开自的接口列表名称。该字段仅存在于由 `interface-list` 条目创建的动态端口上，通过接口名称添加的端口不含该字段。</ArgTableRow>
 <ArgTableRow arg="status" typ="enum (inactive | in-bridge | in-bridge | disabled)">
 当前端口状态。

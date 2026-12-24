@@ -42,7 +42,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
      lossless-pool-byte-use: 0 
 ```
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="total-packet-cap" typ="num" syscap="!switch-marvell">数据包总容量。设备可在所有队列中存储的硬件数据包描述符的最大数量。</ArgTableRow>
 <ArgTableRow arg="total-packet-use" typ="num" syscap="!switch-marvell">数据包总使用量。当前驻留在硬件内存中的数据包描述符数量。</ArgTableRow>
 <ArgTableRow arg="total-byte-cap" typ="num">发送内存总容量。</ArgTableRow>

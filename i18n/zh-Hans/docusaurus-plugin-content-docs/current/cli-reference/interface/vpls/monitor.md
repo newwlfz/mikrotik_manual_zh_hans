@@ -26,7 +26,7 @@ transport-nexthop: 10.0.11.201
 imposed-labels: 800000
 ```
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="remote-label" typ="num">远程对端为此伪线分配的 MPLS 标签（RFC 4447 第 5.1 节）。</ArgTableRow>
 <ArgTableRow arg="local-label" typ="num">本地为此伪线分配的 MPLS 标签（RFC 4447 第 5.1 节）。</ArgTableRow>
 <ArgTableRow arg="remote-status" typ="ubit (not-forwarding, attachment-circuit-rx-fault, attachment-circuit-tx-fault, pw-rx-fault, pw-tx-fault)">通过 LDP 状态信令从远程对端接收的伪线状态（RFC 4447 第 5.4 节）。</ArgTableRow>

@@ -27,11 +27,11 @@ Columns: INSTANCE, ZT-ADDRESS, LATENCY, ROLE, PATH
 4 zt1       159924d630  130ms    LEAF    active,preferred,34.121.192.xx/21002,recvd:3s990ms,sent:3s990ms
 ```
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="B" typ="bonded">对端是否已绑定。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="instance" typ="enum">ZeroTier 实例名称。</ArgTableRow>
 <ArgTableRow arg="zt-address" typ="string">对等端的 ZeroTier 地址。</ArgTableRow>
 <ArgTableRow arg="bonded" typ="bool">对等端是否已绑定。</ArgTableRow>

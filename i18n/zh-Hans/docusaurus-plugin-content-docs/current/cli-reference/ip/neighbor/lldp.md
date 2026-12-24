@@ -37,7 +37,7 @@ Columns: INTERFACE, ADDRESS4, ADDRESS6, MAC-ADDRESS, LLDP-CHASSIS-ID, LLDP-PORT-
    bridge1   
 ```
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="multi { interface: iface_enum
  }">发现 LLDP 邻居的接口。</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { address4: ipAddr

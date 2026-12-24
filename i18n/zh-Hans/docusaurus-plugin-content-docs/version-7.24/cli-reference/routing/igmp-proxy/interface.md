@@ -34,7 +34,7 @@ Flags: X - disabled, I - inactive, D - dynamic; U - upstream
 <ArgTableRow arg="U" typ="upstream">upstream</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum { all:0 }">接口名称。</ArgTableRow>
 <ArgTableRow arg="threshold" typ="num">最小 TTL。接收到的 TTL 值低于此值的数据包将被忽略</ArgTableRow>
 <ArgTableRow arg="alternative-subnets" typ="multi { numbers: super { as: ipAddr
@@ -44,7 +44,7 @@ Flags: X - disabled, I - inactive, D - dynamic; U - upstream
 <ArgTableRow arg="upstream" typ="bool">如果接口朝向组播树的根，则称为“上游”接口。IGMP 转发路由器必须恰好配置一个上游接口。上游接口用于发送 IGMP 成员关系请求。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="querier" typ="bool">接口是否充当 IGMP 查询器。</ArgTableRow>
 <ArgTableRow arg="source-ip-address" typ="ipAddr">接口检测到的源 IP。</ArgTableRow>
 <ArgTableRow arg="rx-bytes" typ="num">接口上接收到的组播流量总量。</ArgTableRow>

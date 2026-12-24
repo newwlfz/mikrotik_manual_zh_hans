@@ -28,7 +28,7 @@ translation_source: "llm"
  5 Local     10.0.11.202     00:17:5A:90:66:08 c7200      Cisco I...
 ```
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="multi { interface: iface_enum
  }">发现的设备所连接的接口名称。同时显示主接口和实际从接口。</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { address4: ipAddr
