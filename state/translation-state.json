@@ -65794,7 +65794,7 @@
     "reason": "cjk-regression",
     "budget": 55,
     "rebuilt": 5,
-    "at": "2026-12-24T11:21:29+00:00"
+    "at": "2026-12-24T11:51:15+00:00"
    }
   },
   "docs/cli-reference/interface/wireguard/peers.md": {
@@ -96011,5 +96011,5 @@
    }
   }
  },
- "generated_at": "2026-12-24T11:22:48+00:00"
+ "generated_at": "2026-12-24T11:52:13+00:00"
 }
