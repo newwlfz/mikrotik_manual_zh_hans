@@ -65792,9 +65792,9 @@
    "rules_version": "db03b183177d0c4a",
    "refresh_blocked": {
     "reason": "cjk-regression",
-    "budget": 55,
+    "budget": 69,
     "rebuilt": 5,
-    "at": "2026-12-24T17:53:06+00:00"
+    "at": "2026-12-24T18:23:31+00:00"
    }
   },
   "docs/cli-reference/interface/wireguard/peers.md": {
@@ -96011,5 +96011,5 @@
    }
   }
  },
- "generated_at": "2026-12-24T17:54:08+00:00"
+ "generated_at": "2026-12-24T18:24:53+00:00"
 }
