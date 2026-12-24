@@ -2,10 +2,7 @@
 title: "LtAP kit 系列\" 中的 \"LtAP\" 是产品名，需保留原文；\"kit-series\" 中的 \"series\" 可译为\"系列\"。原题 \"LtAP kit-series\" 是产品型号名称，应逐字保留，不翻译。"
 slug: /ltap-kit-series
 source: https://manual.mikrotik.com/hardware/ltap-kit-series
-captured_at: '2026-12-23T17:12:37.001Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-24T07:49:32.659Z'
 sidebar_label: "LtAP kit 系列\" 中的 \"LtAP\" 是产品名，需保留原文；\"kit-series\" 中的 \"series\" 可译为\"系列\"。原题 \"LtAP kit-series\" 是产品型号名称，应逐字保留，不翻译。"
 ---
 

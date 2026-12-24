@@ -2,7 +2,10 @@
 title: "Intercell"
 slug: /intercell
 source: https://manual.mikrotik.com/hardware/intercell
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-24T09:31:18.467Z"
+translation_provider: "com"
+translation_model: "Xing4.1-Preview"
 ---
 
 ![Intercell 10 B38+B39 outdoor LTE base station.](/img/16dc8e4c820a14bb.jpg)

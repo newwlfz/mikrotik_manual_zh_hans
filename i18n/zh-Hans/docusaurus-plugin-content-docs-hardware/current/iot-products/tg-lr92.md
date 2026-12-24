@@ -2,10 +2,7 @@
 title: "TG-LR92"
 slug: /tg-lr92
 source: https://manual.mikrotik.com/hardware/tg-lr92
-captured_at: '2026-12-23T17:12:37.001Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 本指南可下载为 <a href="/assets/files/tg-lr92-8a6d0117f62f9c262e34369cb2d654fe.pdf" target="_blank" rel="noopener">PDF 文件</a>。

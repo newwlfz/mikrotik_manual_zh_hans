@@ -3,13 +3,10 @@ title: "文档更新 - 2026 年 9 月 15 日"
 date: 2026-09-15T00:00:00.000Z
 slug: /changelog-2026-09-15
 source: https://manual.mikrotik.com/changelog/changelog-2026-09-15
-captured_at: '2026-12-23T17:13:24.406Z'
+captured_at: '2026-12-24T07:50:15.627Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
 sidebar_label: "文档更新 - 2026 年 9 月 15 日"
 ---
 

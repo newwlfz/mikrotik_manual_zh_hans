@@ -2,10 +2,7 @@
 title: "hEX PoE"
 slug: /hex-poe
 source: https://manual.mikrotik.com/hardware/hex-poe
-captured_at: '2026-12-23T17:12:37.001Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 本指南可下载为 <a href="/assets/files/hex-poe-2f5edcc9b1722016007068f3a6317967.pdf" target="_blank" rel="noopener">PDF 文件</a>。

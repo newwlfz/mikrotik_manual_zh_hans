@@ -2,10 +2,7 @@
 title: "hAP mini"
 slug: /hap-mini
 source: https://manual.mikrotik.com/hardware/hap-mini
-captured_at: '2026-12-23T17:12:37.001Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 本指南可下载为 <a href="/assets/files/hap-mini-443ea785f1aaffd818ba6c4e4a43f2cd.pdf" target="_blank" rel="noopener">PDF 文件</a>。

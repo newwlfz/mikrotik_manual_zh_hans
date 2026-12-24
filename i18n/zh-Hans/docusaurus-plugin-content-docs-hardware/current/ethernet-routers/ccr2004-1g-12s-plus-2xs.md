@@ -2,10 +2,7 @@
 title: "CCR2004-1G-12S+2XS"
 slug: /ccr2004-1g-12s-plus-2xs
 source: https://manual.mikrotik.com/hardware/ccr2004-1g-12s-plus-2xs
-captured_at: '2026-12-23T17:12:37.001Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ccr2004-1g-12s-plus-2xs-36704d1a98cc36a878dee14427dc2b2c.pdf" target="_blank" rel="noopener">PDF 文件</a>。

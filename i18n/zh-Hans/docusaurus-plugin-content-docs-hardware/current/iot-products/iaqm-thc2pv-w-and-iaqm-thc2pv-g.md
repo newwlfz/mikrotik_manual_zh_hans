@@ -2,7 +2,10 @@
 title: "IAQM-THC2PV-W 和 IAQM-THC2PV-G"
 slug: /iaqm-thc2pv-w-and-iaqm-thc2pv-g
 source: https://manual.mikrotik.com/hardware/iaqm-thc2pv-w-and-iaqm-thc2pv-g
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-24T09:31:18.467Z"
+translation_provider: "com"
+translation_model: "Xing4.1-Preview"
 sidebar_label: "IAQM-THC2PV-W 和 IAQM-THC2PV-G"
 ---
 

@@ -2,10 +2,7 @@
 title: "GPEN11"
 slug: /gpen11
 source: https://manual.mikrotik.com/hardware/gpen11
-captured_at: '2026-12-23T17:12:37.001Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 本指南可下载为 <a href="/assets/files/gpen11-383c2ea3bcb6c39f09559ea70f36a9ac.pdf" target="_blank" rel="noopener">PDF 文件</a>。

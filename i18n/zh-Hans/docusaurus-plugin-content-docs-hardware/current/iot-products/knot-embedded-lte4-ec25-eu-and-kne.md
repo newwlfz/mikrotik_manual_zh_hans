@@ -2,7 +2,10 @@
 title: "KNOT Embedded LTE4 EC25-EU&KNe"
 slug: /knot-embedded-lte4-ec25-eu-and-kne
 source: https://manual.mikrotik.com/hardware/knot-embedded-lte4-ec25-eu-and-kne
-captured_at: '2026-12-23T17:12:37.001Z'
+captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-24T09:31:18.467Z"
+translation_provider: "com"
+translation_model: "Xing4.1-Preview"
 ---
 
 本指南可下载为 <a href="/assets/files/knot-embedded-lte4-ec25-eu-and-kne-1113311d8358f69531fb894713b38b2a.pdf" target="_blank" rel="noopener">PDF 文件</a>。

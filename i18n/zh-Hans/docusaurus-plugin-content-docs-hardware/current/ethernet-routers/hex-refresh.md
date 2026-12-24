@@ -2,10 +2,7 @@
 title: "hEX 升级版"
 slug: /hex-refresh
 source: https://manual.mikrotik.com/hardware/hex-refresh
-captured_at: '2026-12-23T17:12:37.001Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-24T07:49:32.659Z'
 sidebar_label: "hEX 升级版"
 ---
 

@@ -2,10 +2,7 @@
 title: "Chateau LTE6-US"
 slug: /chateau-lte6-us
 source: https://manual.mikrotik.com/hardware/chateau-lte6-us
-captured_at: '2026-12-23T17:12:37.001Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 ![Chateau LTE6-US](/img/da26ad150e7e6e72.jpg)

@@ -2,10 +2,7 @@
 title: "R11e-LR9G"
 slug: /r11e-lr9g
 source: https://manual.mikrotik.com/hardware/r11e-lr9g
-captured_at: '2026-12-23T17:12:37.001Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+captured_at: '2026-12-24T07:49:32.659Z'
 ---
 
 本指南可下载为 <a href="/assets/files/r11e-lr9g-53967cbc5df54a2266a0515317a062b3.pdf" target="_blank" rel="noopener">PDF 文件</a>。

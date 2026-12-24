@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-23T22:17:36.334Z",
- "finished_at": "2026-12-23T22:20:53.240Z",
+ "started_at": "2026-12-24T09:31:21.137Z",
+ "finished_at": "2026-12-24T09:35:35.345Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -25,18 +25,18 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4772,
+  "unchanged": 4364,
   "baselined": 0,
   "created": 136,
   "preserved": 0,
-  "stale": 1,
+  "stale": 409,
   "rechecked": 0,
-  "rebuilt": 0,
+  "rebuilt": 408,
   "blocked": 1,
   "dirty": true,
-  "tmHits": 0,
-  "reusedOverlay": 0,
-  "pendingBlocks": 0,
+  "tmHits": 13402,
+  "reusedOverlay": 46,
+  "pendingBlocks": 1185,
   "blocked_pages": [
    "docs/cli-reference/interface/wireguard/peers/show-client-config.md"
   ]
@@ -90,6 +90,6 @@
   "completion": 0,
   "calls": 0
  },
- "model": "subq-savant-1.4-free",
+ "model": "Xing4.1-Preview",
  "error": null
 }
