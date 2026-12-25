@@ -2,10 +2,6 @@
 title: "host"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/host
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T02:17:05.621Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 **系统能力：** rbswitch 和 oldswitch
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
@@ -34,6 +30,6 @@ translation_source: "llm"
 <ArgTableRow arg="share-vlan-learned" typ="bool">静态主机 MAC 地址查找是使用共享 VLAN 学习（SVL）还是独立 VLAN 学习（IVL）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="timeout" typ="time"></ArgTableRow>
 </ArgTable>

@@ -2,6 +2,9 @@
 title: "container"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/container
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **软件包：** container
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="S" typ="stopped"></ArgTableRow>
 <ArgTableRow arg="N" typ="starting"></ArgTableRow>
 <ArgTableRow arg="R" typ="running"></ArgTableRow>
@@ -23,7 +26,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 <ArgTableRow arg="U" typ="unhealthy"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="file" typ="file"></ArgTableRow>
 <ArgTableRow arg="remote-image" typ="string"></ArgTableRow>
 <ArgTableRow arg="ignore-remote-image-change" typ="bool"></ArgTableRow>
@@ -102,7 +105,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 <ArgTableRow arg="healthcheck-status" typ="string"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="tag" typ="string"></ArgTableRow>
 <ArgTableRow arg="os" typ="string"></ArgTableRow>
 <ArgTableRow arg="arch" typ="string"></ArgTableRow>

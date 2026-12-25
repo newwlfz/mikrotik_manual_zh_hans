@@ -3,9 +3,6 @@ sidebar_key: "cli-reference/iot/mqtt"
 title: "mqtt"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/mqtt
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
 ---
 
 -----------

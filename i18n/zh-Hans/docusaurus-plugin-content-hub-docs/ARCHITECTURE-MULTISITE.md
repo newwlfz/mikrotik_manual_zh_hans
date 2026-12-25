@@ -1,5 +1,8 @@
 ---
 
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 # 多站点架构：一个中心，每种语言一个仓库 {#multi-site-architecture-one-hub-one-repository-per-language}

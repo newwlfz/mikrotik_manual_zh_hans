@@ -4,9 +4,6 @@ sidebar_position: 2
 title: "copy-to"
 source: https://manual.mikrotik.com/docs/cli-reference/partitions/copy-to
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
 ---
 
 -----------
@@ -18,6 +15,6 @@ translation_model: "subq-savant-1.4-free"
 
 将正在运行的 RouterOS 及其配置复制到指定分区。该分区之前存储的数据将被删除。详情请参阅[分区](../../system-information-and-utilities.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string"></ArgTableRow>
 </ArgTable>

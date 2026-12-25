@@ -2,10 +2,6 @@
 title: "ssh"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/ssh
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T02:17:05.621Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -22,7 +18,7 @@ SSH 服务器设置（加密算法、转发、身份验证）以及路由器作�
 <ArgTableRow arg="password-authentication" typ="enum (yes | no | yes-if-no-key)">当为用户配置了公钥认证时，是否允许密码登录。</ArgTableRow>
 <ArgTableRow arg="publickey-authentication-options" typ="enum (none | touch-required | verify-required)">公钥认证选项。`touch-required` 选项使使用 FIDO 身份验证器算法的公钥认证始终要求签名证明有物理在场的用户明确确认了认证（通常通过触摸身份验证器）。`verify-required` 选项要求 FIDO 密钥签名证明用户已验证，例如通过使用 PIN 码。</ArgTableRow>
 <ArgTableRow arg="strong-crypto" typ="bool">使用更强的加密和 HMAC 算法，使用更大的 DH 素数并禁用较弱的素数：使用 256 位和 192 位加密代替 128 位，禁用 null 加密，使用 sha256 进行哈希代替 sha1，禁用 md5，使用 2048 位素数进行 Diffie-Hellman 交换代替 1024 位。</ArgTableRow>
-<ArgTableRow arg="known-hosts-validation" typ="bool">当路由器作为 SSH 客户端连接时（fetch SFTP、[`/system/ssh`](./ssh.md)、[`/system/ssh-exec`](../system/ssh-exec.md)），根据 [`known-hosts`](./ssh/known-hosts.md) 中存储的密钥验证服务器的主机密钥。启用验证且未存储匹配的密钥时，交互式客户端会显示服务器的指纹并询问 `do you want to trust this host key?`，而非交互式命令会失败并提示 `host key not trusted`。新安装默认启用验证；升级的路由器保留之前的值。默认：yes。</ArgTableRow>
+<ArgTableRow arg="known-hosts-validation" typ="bool">当路由器作为 SSH 客户端连接时（fetch SFTP、[`/system/ssh`](./ssh/known-hosts.md)、[`/system/ssh-exec`](./ssh.md)），根据 [`known-hosts`](../system/ssh-exec.md) 中存储的密钥验证服务器的主机密钥。启用验证且未存储匹配的密钥时，交互式客户端会显示服务器的指纹并询问 `do you want to trust this host key?`，而非交互式命令会失败并提示 `host key not trusted`。新安装默认启用验证；升级的路由器保留之前的值。默认：yes。</ArgTableRow>
 <ArgTableRow arg="known-hosts-trusted-subnets" typ="object { subnets: ip6Prefix
  }">即使启用了 `known-hosts-validation`，对于地址属于这些子网的服务器也跳过主机密钥验证。所列子网之外的主机仍会被验证。</ArgTableRow>
 <ArgTableRow arg="host-key-size" typ="enum (1024 | 1536 | 2048 | 4096 | 8192) { 1024:1024, 1536:1536, 2048:2048, 4096:4096, 8192:8192 }">重新生成主机密钥时的 RSA 密钥大小。</ArgTableRow>

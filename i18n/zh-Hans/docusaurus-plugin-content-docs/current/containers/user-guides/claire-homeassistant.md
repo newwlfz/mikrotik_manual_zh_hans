@@ -10,10 +10,6 @@ tags:
   - 'thread'
 source: https://manual.mikrotik.com/docs/containers/user-guides/claire-homeassistant
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "在 hAP be³ Media 上将 Claire 与 Home Assistant 配对"
 ---
 

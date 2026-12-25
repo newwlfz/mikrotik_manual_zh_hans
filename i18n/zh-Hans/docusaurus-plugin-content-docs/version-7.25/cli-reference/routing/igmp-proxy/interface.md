@@ -2,10 +2,6 @@
 title: "interface"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/igmp-proxy/interface
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T02:17:05.621Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 
 配置路由器上哪些接口将作为 IGMP Proxy 接口参与。如果某个接口未配置为 IGMP Proxy 接口，则在该接口上接收到的所有 IGMP 流量都将被忽略。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>

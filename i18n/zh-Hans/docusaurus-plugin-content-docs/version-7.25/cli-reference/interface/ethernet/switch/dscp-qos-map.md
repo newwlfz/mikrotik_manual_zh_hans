@@ -16,7 +16,7 @@ translation_source: "llm"
 
 全局 DSCP 到 QOS 映射表用于将数据包的 DSCP 映射到表中配置的新 QoS 属性。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
@@ -27,7 +27,7 @@ translation_source: "llm"
 <ArgTableRow arg="priority" typ="num">DSCP to QoS mapping 条目的 internal priority 新值。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="dscp" typ="num"></ArgTableRow>
 <ArgTableRow arg="hex" typ="num"></ArgTableRow>
 </ArgTable>

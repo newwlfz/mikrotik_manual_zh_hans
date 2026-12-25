@@ -3,6 +3,9 @@ title: "LHGG LTE7 kit"
 slug: /lhgg-lte7-kit
 source: https://manual.mikrotik.com/hardware/lhgg-lte7-kit
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 ![LHGG LTE7 kit](/img/7168997f2c51455b.webp)

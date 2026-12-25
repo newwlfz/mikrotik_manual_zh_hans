@@ -4,6 +4,9 @@ sidebar_position: 1
 title: "WWAN 和 GNSS 优先级自动化"
 source: https://manual.mikrotik.com/docs/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 sidebar_label: "WWAN 和 GNSS 优先级自动化"
 ---
 

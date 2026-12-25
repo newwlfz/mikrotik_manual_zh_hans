@@ -3,6 +3,9 @@ title: "Cube 60G ac"
 slug: /cube-60g-ac
 source: https://manual.mikrotik.com/hardware/cube-60g-ac
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 本指南可下载为 <a href="/assets/files/cube-60g-ac-7e3dd676a4ff5db95f246423cacbfc1a.pdf" target="_blank" rel="noopener">PDF 文件</a>。

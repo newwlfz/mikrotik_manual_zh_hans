@@ -4,6 +4,9 @@ sidebar_position: 10
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/monitor
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -12,7 +15,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **软件包：** wireless-rep
 **类型：** 命令
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (disabled | searching-for-network | connected-to-ess | initializing | searching-for-frequency | radar-detecting | running-ap | tkip-countermeasures | nstreme-dual-slave) { disabled:0, searching-for-network:1, connected-to-ess:2, initializing:3, searching-for-frequency:100, radar-detecting:101, running-ap:102, tkip-countermeasures:103, nstreme-dual-slave:200 }"></ArgTableRow>
 <ArgTableRow arg="status-reason" typ="string"></ArgTableRow>
 <ArgTableRow arg="channel" typ="string"></ArgTableRow>

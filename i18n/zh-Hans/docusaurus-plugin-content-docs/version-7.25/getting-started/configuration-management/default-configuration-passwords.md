@@ -4,9 +4,9 @@ description: "查找刚出厂或完全重置后的 MikroTik RouterOS 设备的�
 source: https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management/default-configuration-passwords
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "默认配置密码"
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-25T02:54:45.496Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "iceman-contributor-free"
 translation_source: "memory"
 ---
 

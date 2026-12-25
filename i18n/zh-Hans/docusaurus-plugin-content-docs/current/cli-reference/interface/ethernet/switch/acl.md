@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/interface/ethernet/switch/acl"
 title: "acl"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/acl
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -17,7 +20,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 受硬件限制，无法在特定端口上匹配广播/多播流量。请使用端口隔离、在入站端口丢弃流量，或使用 VLAN 过滤，以防止转发某些广播/多播流量。
 :::
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>

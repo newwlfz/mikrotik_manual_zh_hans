@@ -4,6 +4,10 @@ sidebar_position: 9
 title: "provisioning"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/provisioning
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
+translation_source: "tm"
 ---
 
 -----------
@@ -15,7 +19,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 为 CAP 的 radio 分配接口的规则。CAPsMAN 使用第一条与 radio 匹配的规则。当没有规则匹配时，它会创建已启用的静态接口，且不附带任何配置。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 

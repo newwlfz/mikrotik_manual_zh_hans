@@ -2,10 +2,6 @@
 title: "connection"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/bgp/connection
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -18,7 +14,7 @@ translation_source: "llm"
 
 除连接相关参数外，此菜单还直接显示模板相关参数，便于在简单场景（无需模板时）中配置。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
@@ -93,6 +89,6 @@ Configure input multi-core processing. Read more in [路由协议多核支持](.
 <ArgTableRow arg="input.limit-process-routes-ipv6" typ="enum (10 | 100 | 1000 | 10000 | 100000 | 1000000 | 10000000) { 10:10, 100:100, 1000:1000, 10000:10000, 100000:100000, 1000000:1000000, 10000000:10000000 }" unset="1">尝试将接收到的 IPv6 路由数量限制为指定数量。该数量并不代表对等体将安装到路由表中的确切路由数。如果达到限制，必须使用 BGP 会话“clear”命令重置该标志。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="local.default-address" typ="address (flags=46i:)"></ArgTableRow>
 </ArgTable>

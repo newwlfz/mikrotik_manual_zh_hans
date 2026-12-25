@@ -23,7 +23,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="no-key-export" typ="bool">禁止导出私钥</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="certificates-imported" typ="num"></ArgTableRow>
 <ArgTableRow arg="private-keys-imported" typ="num"></ArgTableRow>
 <ArgTableRow arg="files-imported" typ="num"></ArgTableRow>

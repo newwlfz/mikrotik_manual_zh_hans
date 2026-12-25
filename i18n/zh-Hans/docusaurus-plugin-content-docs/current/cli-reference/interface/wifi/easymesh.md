@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/interface/wifi/easymesh"
 title: "easymesh"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/easymesh
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/wifi/easymesh 
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="enum (yes | no)"></ArgTableRow>
 <ArgTableRow arg="role" typ="enum (agent | controller | controller-and-agent)" unset="1"></ArgTableRow>
 <ArgTableRow arg="bridge" typ="iface_enum" unset="1"></ArgTableRow>
@@ -20,7 +23,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="dpp-onboarding" typ="bool" unset="1"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="bhaul-ssid" typ="string" unset="1"></ArgTableRow>
 <ArgTableRow arg="bhaul-passphrase" typ="string" unset="1"></ArgTableRow>
 <ArgTableRow arg="bhaul-authentication-types" typ="ubit (wpa-psk, wpa2-psk, wpa-eap, wpa2-eap, wpa3-psk, wpa3-eap)" unset="1"></ArgTableRow>

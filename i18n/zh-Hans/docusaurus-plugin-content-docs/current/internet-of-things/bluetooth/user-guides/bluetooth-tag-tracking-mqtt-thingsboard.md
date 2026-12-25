@@ -9,6 +9,9 @@ tags:
   - 'thingsboard'
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 sidebar_label: "使用 MQTT 和 ThingsBoard 实现 Bluetooth 标签跟踪"
 ---
 

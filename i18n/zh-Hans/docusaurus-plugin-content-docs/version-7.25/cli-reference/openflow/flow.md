@@ -16,7 +16,7 @@ translation_source: "llm"
 
 该菜单列出负责在 OpenFlow 端口之间转发数据包的已安装流。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="inactive"></ArgTableRow>
 </ArgTable>
 

@@ -15,7 +15,7 @@ translation_source: "llm"
 
 参与 [RoMON 网络](../../../management-tools/romon.md#configuration) 的端口。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">default</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>

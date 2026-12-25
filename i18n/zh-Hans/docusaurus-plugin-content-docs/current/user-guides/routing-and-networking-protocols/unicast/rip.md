@@ -8,6 +8,9 @@ tags:
   - 'rip'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rip
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 RIP（Routing Information Protocol）是一种距离矢量路由协议。每台路由器大约每 30 秒向其邻居发送路由，邻居将更新到达接口的开销（默认为 1）加到度量值中。度量值为 16 的路由不可达，因此 RIP 适用于任何路径都不超过 15 跳的网络。

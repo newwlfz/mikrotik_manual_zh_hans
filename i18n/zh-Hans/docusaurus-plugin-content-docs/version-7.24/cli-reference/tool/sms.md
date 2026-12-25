@@ -2,10 +2,6 @@
 title: "sms"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/tool/sms
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -29,7 +25,7 @@ translation_source: "llm"
 <ArgTableRow arg="remove-sent-sms-after-send" typ="bool">当调制解调器自动存储已发送短信时，该选项很有用</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (off | running)"></ArgTableRow>
 <ArgTableRow arg="last-ussd" typ="string"></ArgTableRow>
 </ArgTable>

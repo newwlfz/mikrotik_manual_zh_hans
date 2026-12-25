@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/system/routerboard/usb"
 title: "usb"
 source: https://manual.mikrotik.com/docs/cli-reference/system/routerboard/usb
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -27,7 +30,7 @@ micro USB 端口模式（RB2011 系列、CRS1xx 系列、mAP）：
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="auto-type" typ="enum (USB-type-A | mini-PCIe)"></ArgTableRow>
 <ArgTableRow arg="bootstrap" typ="enum (host-mode | device-mode) { host-mode:0, device-mode:1 }"></ArgTableRow>
 </ArgTable>

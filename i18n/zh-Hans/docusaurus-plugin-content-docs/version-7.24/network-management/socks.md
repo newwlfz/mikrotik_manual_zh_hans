@@ -7,6 +7,9 @@ tags:
   - 'proxy'
 source: https://manual.mikrotik.com/docs/7.24/network-management/socks
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 本节介绍 SOCKS 功能。可使用本节内容在 RouterOS 上配置 SOCKS 代理行为和 socksify 规则。

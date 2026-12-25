@@ -2,6 +2,9 @@
 title: "packet-template"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/tool/traffic-generator/packet-template
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -9,7 +12,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 ## tool/traffic-generator/packet-template {#tooltraffic-generatorpacket-template}
 **类型：** 目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="header-stack" typ="multi { header: enum (mac | vlan | ip | udp | raw | ipv6 | tcp) { mac:1, vlan:2, ip:3, udp:4, raw:5, ipv6:6, tcp:7 }
  }"></ArgTableRow>
@@ -102,7 +105,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="compute-checksum-from-offset" typ="num"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="assumed-port" typ="enum (none) { none:0xffffffff }"></ArgTableRow>
 <ArgTableRow arg="assumed-interface" typ="iface_enum"></ArgTableRow>
 <ArgTableRow arg="assumed-mac-src" typ="multi { mac: macAddr

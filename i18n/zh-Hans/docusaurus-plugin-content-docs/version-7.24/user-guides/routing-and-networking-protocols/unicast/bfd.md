@@ -5,6 +5,9 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bfd
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 **Bidirectional Forwarding Detection**（**BFD**）是一种低开销、短时协议，用于检测两个转发引擎之间双向路径上的故障。这包括物理接口、子接口、数据链路，并尽可能包括转发引擎本身，且所有这些都具有极低时延。它独立于介质、数据协议和路由协议运行。

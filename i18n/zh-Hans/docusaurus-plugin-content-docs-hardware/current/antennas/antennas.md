@@ -3,6 +3,9 @@ title: "天线"
 slug: /antennas
 source: https://manual.mikrotik.com/hardware/antennas
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 sidebar_label: "天线"
 ---
 

@@ -3,6 +3,9 @@ title: "CRS328-4C-20S-4S+RM"
 slug: /crs328-4c-20s-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs328-4c-20s-4s-plus-rm
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 ![CRS328-4C-20S-4S+RM](/img/9b881b49523c4a97.jpg)

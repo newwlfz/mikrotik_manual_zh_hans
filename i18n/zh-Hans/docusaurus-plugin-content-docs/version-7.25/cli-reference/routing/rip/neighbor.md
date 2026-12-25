@@ -15,7 +15,7 @@ translation_source: "llm"
 
 该子菜单用于定义要与其交换路由信息的邻居路由器。通常，如果网络内的组播工作正常，则无需添加邻居。如果交换路由信息时出现问题，可以将邻居路由器添加到列表中。这会强制路由器使用常规单播数据包与邻居交换路由信息。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 

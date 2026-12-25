@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/routing/ospf/area"
 title: "area"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/area
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## routing/ospf/area 
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
@@ -33,6 +36,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="transit-capable" typ="bool"></ArgTableRow>
 </ArgTable>

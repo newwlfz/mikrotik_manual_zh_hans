@@ -4,6 +4,9 @@ sidebar_position: 5
 title: "settings"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/settings
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -20,7 +23,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="allow-fast-path" typ="enum (yes | no)">启用或禁用 MPLS 快速路径支持。默认值：yes。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="mpls-fast-path-packets" typ="num"></ArgTableRow>
 <ArgTableRow arg="mpls-fast-path-bytes" typ="num"></ArgTableRow>
 </ArgTable>

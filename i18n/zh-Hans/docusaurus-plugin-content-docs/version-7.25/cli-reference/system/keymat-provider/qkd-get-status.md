@@ -17,7 +17,7 @@ translation_source: "llm"
 <ArgTableRow arg="sae-id" typ="string">如果未指定，将使用 peer-sae-id。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="source-kme-id" typ="string"></ArgTableRow>
 <ArgTableRow arg="target-kme-id" typ="string"></ArgTableRow>
 <ArgTableRow arg="master-sae-id" typ="string"></ArgTableRow>

@@ -4,6 +4,9 @@ sidebar_position: 1
 title: "client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/dot1x/client
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -14,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 路由器作为 802.1X 请求方并向网络进行身份验证的端口。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>

@@ -13,7 +13,7 @@ translation_source: "llm"
 ## ip/ipsec/policy
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="T" typ="template">template</ArgTableRow>
 <ArgTableRow arg="B" typ="backup">backup</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
@@ -50,7 +50,7 @@ translation_source: "llm"
 <ArgTableRow arg="template" typ="bool"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="ph2-count" typ="num"></ArgTableRow>
 <ArgTableRow arg="ph2-state" typ="enum (spawning | starting | ready-to-send | getspi-sent | getspi-done | msg1-sent | ready-to-establish | commiting | adding-sa | established | expired | no-phase2) { spawning:0, starting:1, ready-to-send:2, getspi-sent:3, getspi-done:4, msg1-sent:5, ready-to-establish:6, commiting:7, adding-sa:8, established:9, expired:10, no-phase2:11 }"></ArgTableRow>
 </ArgTable>

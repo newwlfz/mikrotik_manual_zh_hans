@@ -4,6 +4,9 @@ sidebar_position: 15
 title: "port-isolation"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port-isolation
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -31,7 +34,7 @@ CRS 交换机支持灵活的多级隔离功能，可用于用户访问控制、�
 
 将应用于出站数据包。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>

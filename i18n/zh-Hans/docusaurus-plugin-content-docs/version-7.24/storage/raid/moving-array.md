@@ -4,9 +4,9 @@ description: "本页说明如何将 RAID 5 阵列从旧设备迁移到新设备�
 source: https://manual.mikrotik.com/docs/7.24/storage/raid/moving-array
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "将 RAID 阵列迁移到其他设备"
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-25T02:54:45.496Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "iceman-contributor-free"
 translation_source: "memory"
 ---
 

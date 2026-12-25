@@ -7,6 +7,9 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/unicast/is-is
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 IS-IS（Intermediate System - Intermediate System）协议是一种内部网关协议（IGP），用于在单个自治系统内分发 IP 路由信息。

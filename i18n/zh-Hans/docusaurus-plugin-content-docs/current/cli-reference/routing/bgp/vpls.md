@@ -4,6 +4,9 @@ sidebar_position: 7
 title: "vpls"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/vpls
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -20,7 +23,7 @@ Cisco VPLS 基于 BGP 的自动发现（draft-ietf-l2vpn-signaling-08）。
 
 为基于 BGP 的 VPLS 支持多个导入/导出的路由目标扩展团体（同时支持 RFC 4761 和 draft-ietf-l2vpn-signaling-08）。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>
@@ -51,6 +54,6 @@ Cisco VPLS 基于 BGP 的自动发现（draft-ietf-l2vpn-signaling-08）。
 <ArgTableRow arg="bridge-pvid" typ="num" unset="1">分配给动态网桥接口的端口 VLAN ID（pvid）。仅当网桥的 `vlan-filtering` 设置为 `yes` 时生效。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="current-peers" typ="string"></ArgTableRow>
 </ArgTable>

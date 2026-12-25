@@ -3,9 +3,6 @@ title: "GESP+POE-IN"
 slug: /gesp-plus-poe-in
 source: https://manual.mikrotik.com/hardware/gesp-plus-poe-in
 captured_at: '2026-12-24T07:49:32.659Z'
-translated_at: "2026-12-24T09:31:18.467Z"
-translation_provider: "com"
-translation_model: "Xing4.1-Preview"
 ---
 
 本指南可下载为 <a href="/assets/files/gesp-plus-poe-in-552292d2b9489499c4811d3a9064786e.pdf" target="_blank" rel="noopener">PDF 文件</a>。

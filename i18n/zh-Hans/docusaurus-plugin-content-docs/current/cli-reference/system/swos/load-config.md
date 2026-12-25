@@ -4,9 +4,6 @@ sidebar_position: 1
 title: "load-config"
 source: https://manual.mikrotik.com/docs/cli-reference/system/swos/load-config
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
 ---
 
 -----------
@@ -16,6 +13,6 @@ translation_model: "subq-savant-1.4-free"
 **系统能力：** swos
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="file" typ="file"></ArgTableRow>
 </ArgTable>

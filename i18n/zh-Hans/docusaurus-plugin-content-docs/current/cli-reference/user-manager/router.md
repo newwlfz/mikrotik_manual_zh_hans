@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/user-manager/router"
 title: "router"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/router
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -13,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 可向 User Manager 发送请求的路由器（NAS）。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">Disabled.</ArgTableRow>
 </ArgTable>
 

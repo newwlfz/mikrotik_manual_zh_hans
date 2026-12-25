@@ -7,6 +7,9 @@ tags:
   - 'rest-api'
 source: https://manual.mikrotik.com/docs/7.25/developer-guides/rest-api
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 REST API 通过 HTTP 提供对 RouterOS 命令行的访问。每个菜单对应 `/rest` 下的 URL：`/ip/address` 菜单为 `https://192.168.88.1/rest/ip/address`。JSON 请求可读取、创建、更改和删除配置，并可运行任意控制台命令。脚本、监控系统、自动化工具和 Web 仪表板使用该 API 在不依赖 WinBox 或 SSH 的情况下管理路由器。

@@ -3,6 +3,9 @@ title: "hAP ac3"
 slug: /hap-ac3
 source: https://manual.mikrotik.com/hardware/hap-ac3
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 本指南可下载为 <a href="/assets/files/hap-ac3-ac4a68263c5a1a9480ee244cc095f3a2.pdf" target="_blank" rel="noopener">PDF 文件</a>。

@@ -14,7 +14,7 @@ translation_source: "llm"
 **系统能力：** rbswitch 和 crs_prestera
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
@@ -25,6 +25,6 @@ translation_source: "llm"
 <ArgTableRow arg="name" typ="string" mandatory="1">QoS Map 名称</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="hw-id" typ="num"></ArgTableRow>
 </ArgTable>

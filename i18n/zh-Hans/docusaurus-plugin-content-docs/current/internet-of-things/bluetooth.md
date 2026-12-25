@@ -8,10 +8,6 @@ tags:
   - 'packet-structure'
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:52:34.777Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "蓝牙"
 ---
 

@@ -6,6 +6,9 @@ tags:
   - 'homeassistant'
 source: https://manual.mikrotik.com/docs/7.25/containers/user-guides/container-homeassistant
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 RouterOS 引入 **Container** 功能后，可以直接在路由器上运行各类服务器。对于希望尽量减少网络中设备数量的用户来说，这一点尤其有价值。无需在单独的机器上部署服务器，现在可以将其托管在路由器内部。

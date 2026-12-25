@@ -2,10 +2,6 @@
 title: "state"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/detect-internet/state
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "tm"
 ## interface/detect-internet/state 
 **类型：** Directory
 
-Detect Internet 监视的每个接口的只读状态（[`/interface/detect-internet`](/docs/cli-reference/interface) 中 `detect-interface-list` 的接口）。详情请参阅 [Detect Internet](/docs/diagnostics-monitoring-and-troubleshooting/detect-internet)。
+Detect Internet 监视的每个接口的只读状态（[`/interface/detect-internet`](../../interface.md) 中 `detect-interface-list` 的接口）。详情请参阅 [检测互联网](../../../diagnostics-monitoring-and-troubleshooting/detect-internet.md)。
 
 <ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="iface_enum">被监视的接口。</ArgTableRow>

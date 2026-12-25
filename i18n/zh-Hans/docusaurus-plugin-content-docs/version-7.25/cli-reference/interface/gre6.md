@@ -2,20 +2,16 @@
 title: "gre6"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/gre6
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## interface/gre6 
-**类型：** Directory
+**类型：** 目录
 
-[Generic Routing Encapsulation (GRE)](/docs/virtual-private-networks/gre) 是由 Cisco 开发的一种隧道协议，用于在 IP 网络上封装多种网络层协议。
+[Generic Routing Encapsulation (GRE)](../../virtual-private-networks/gre.md) 是由 Cisco 开发的一种隧道协议，用于在 IP 网络上封装多种网络层协议。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="R" typ="running">running</ArgTableRow>
 </ArgTable>
@@ -43,7 +39,7 @@ keepalive 参数设置隧道运行标志的保持时间间隔，即使隧道远�
 <ArgTableRow arg="ipsec-secret" typ="string" syscap="security">指定密钥时，路由器会向 remote-address 添加一个带预共享密钥和策略的动态 IPsec 对等体（默认情况下，phase2 使用 sha1/aes128cbc）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num"></ArgTableRow>
 <ArgTableRow arg="current-remote-address" typ="ip6Addr"></ArgTableRow>
 </ArgTable>

@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/interface/ethernet/switch/unicast-fdb"
 title: "unicast-fdb"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/unicast-fdb
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -13,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 单播转发表最多支持 16K 条 MAC 表项。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
@@ -46,6 +49,6 @@ UFDB 表项的操作。
 <ArgTableRow arg="qos-group" typ="enum (none) { none:0xffffffff }">在 QoS group 菜单中定义的 QoS 组。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="age" typ="num"></ArgTableRow>
 </ArgTable>

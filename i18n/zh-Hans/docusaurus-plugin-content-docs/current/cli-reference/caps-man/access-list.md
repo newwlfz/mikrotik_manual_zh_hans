@@ -4,6 +4,9 @@ sidebar_position: 2
 title: "access-list"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/access-list
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -14,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 决定哪些客户端可以连接到 CAPs 的规则。CAPsMAN 使用第一条匹配的规则；如果没有匹配的规则，则接受该客户端。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 

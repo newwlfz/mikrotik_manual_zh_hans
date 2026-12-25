@@ -2,18 +2,14 @@
 title: "eoip"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/eoip
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## interface/eoip 
-**类型：** Directory
+## interface/eoip
+**类型：** 目录
 
-[Ethernet over IP (EoIP)](/docs/virtual-private-networks/eoip) 隧道是一种 MikroTik RouterOS 协议，用于通过 IP 网络在两台路由器之间创建以太网隧道。
+[Ethernet over IP (EoIP)](../../virtual-private-networks/eoip.md) 隧道是一种 MikroTik RouterOS 协议，用于通过 IP 网络在两台路由器之间创建以太网隧道。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">项目是否已禁用。</ArgTableRow>
@@ -44,7 +40,7 @@ keepalive 参数设置隧道运行标志的保持时间间隔，即使隧道远�
 </ArgTableRow>
 <ArgTableRow arg="ipsec-secret" typ="string" syscap="security">指定密钥时，路由器会向 remote-address 添加一个带预共享密钥和策略的动态 IPsec 对等体（默认情况下，phase2 使用 sha1/aes128cbc）。</ArgTableRow>
 <ArgTableRow arg="allow-fast-path" typ="bool">是否允许 FastPath 处理。使用 IPsec 隧道时必须禁用。</ArgTableRow>
-<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[地址解析协议](/docs/getting-started/networking-fundamentals#arp-and-tying-it-all-together)模式。</ArgTableRow>
+<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[地址解析协议](../../getting-started/networking-fundamentals.md#arp-and-tying-it-all-together)模式。</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }">ARP 条目超时的时间间隔。</ArgTableRow>
@@ -56,7 +52,7 @@ keepalive 参数设置隧道运行标志的保持时间间隔，即使隧道远�
 
 <ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num">隧道的实际最大传输单元。</ArgTableRow>
-<ArgTableRow arg="l2mtu" typ="num">[二层最大传输单元](/docs/hardware/mtu-in-routeros)。EoIP 不可配置。</ArgTableRow>
+<ArgTableRow arg="l2mtu" typ="num">[二层最大传输单元](../../hardware/mtu-in-routeros.md)。EoIP 不可配置。</ArgTableRow>
 <ArgTableRow arg="current-remote-address" typ="ipAddr">远程端的当前 IPv4 地址。</ArgTableRow>
 <ArgTableRow arg="loop-protect-status" typ="enum (off | on | disabled) { off:1, on:2, disabled:3 }">
 Loop Protect 状态：

@@ -4,6 +4,9 @@ sidebar_position: 1
 title: "bss"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/easymesh/bss
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -11,11 +14,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/wifi/easymesh/bss
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="A" typ="active"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="almac" typ="macAddr"></ArgTableRow>
 <ArgTableRow arg="radio-mac" typ="macAddr"></ArgTableRow>
 <ArgTableRow arg="bssid" typ="macAddr"></ArgTableRow>

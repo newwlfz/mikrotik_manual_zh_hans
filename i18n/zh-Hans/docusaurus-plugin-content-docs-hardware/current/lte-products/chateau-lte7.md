@@ -3,6 +3,9 @@ title: "Chateau LTE7"
 slug: /chateau-lte7
 source: https://manual.mikrotik.com/hardware/chateau-lte7
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 ![Chateau LTE7](/img/6377b78b1bf1ee45.jpg)

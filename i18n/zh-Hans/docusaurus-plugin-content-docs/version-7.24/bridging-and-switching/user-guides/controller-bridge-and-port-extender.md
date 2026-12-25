@@ -8,9 +8,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/controller-bridge-and-port-extender
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "网桥控制器与端口扩展器"
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-25T02:54:45.496Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "iceman-contributor-free"
 translation_source: "memory"
 ---
 
@@ -136,7 +136,7 @@ CB 和 PE 的配置可以覆盖邻居发现设置，例如，如果级联端口�
 
 |  |  |
 | :-- | :-- |
-| <img decoding="async" loading="lazy" alt="CB 单播 3" src="/assets/images/controller-bridge-and-port-extender-02-c9b2dd45ed582b2c8780f52805fd11bc.webp" width="822" height="613"/><br/> |  |
+| <img decoding="async" loading="lazy" alt="CB Unicast 3" src="/img/0b036b8c3624374c.webp" width="822" height="613"/><br/> |  |
 
 ![CB Broadcast 2](/img/c463f4757394bb7b.webp) 
 

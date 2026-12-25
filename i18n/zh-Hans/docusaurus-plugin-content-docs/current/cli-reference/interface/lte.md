@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **条件：** !smips
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="R" typ="running">running</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
@@ -37,7 +37,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }">NR 频段</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="default-name" typ="string"></ArgTableRow>
 <ArgTableRow arg="advertised-mtu" typ="num"></ArgTableRow>
 </ArgTable>

@@ -6,6 +6,9 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.25/containers/veth
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 veth（虚拟以太网）是一对相互连接的以太网端点。一端是 `/interface/veth` 中的 RouterOS 接口；另一端是 container 的网络接口。在 container 内部，该接口使用 veth 的名称和 `container-mac-address`。veth 的地址、网关和 DHCP 设置在 container 内部应用，不在路由器上应用。

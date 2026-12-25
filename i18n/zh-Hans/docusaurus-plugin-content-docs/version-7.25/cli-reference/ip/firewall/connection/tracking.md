@@ -2,6 +2,9 @@
 title: "tracking"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/firewall/connection/tracking
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -9,7 +12,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 ## ip/firewall/connection/tracking
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="enum (auto | yes | no) { auto:0, yes:1, no:2 }"></ArgTableRow>
 <ArgTableRow arg="tcp-syn-sent-timeout" typ="time"></ArgTableRow>
 <ArgTableRow arg="tcp-syn-received-timeout" typ="time"></ArgTableRow>
@@ -29,7 +32,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 <ArgTableRow arg="generic-timeout" typ="time"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="active-ipv4" typ="bool"></ArgTableRow>
 <ArgTableRow arg="active-ipv6" typ="bool"></ArgTableRow>
 <ArgTableRow arg="max-entries" typ="num"></ArgTableRow>

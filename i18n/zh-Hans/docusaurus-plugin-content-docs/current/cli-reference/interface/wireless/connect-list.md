@@ -4,6 +4,9 @@ sidebar_position: 5
 title: "connect-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/connect-list
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -14,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 站点选择接入点时检查的规则，以及接入点建立 WDS 链路前检查的规则。参见 [Connect list](../../../wireless/abgn/wireless-interface.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 

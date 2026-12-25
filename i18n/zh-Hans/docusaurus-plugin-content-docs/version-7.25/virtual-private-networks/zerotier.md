@@ -6,6 +6,9 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/zerotier
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 [ZeroTier](https://docs.zerotier.com/) 网络虚拟机管理程序是一个自包含的网络虚拟化引擎，它在加密安全的全球点对点网络之上实现了类似 VXLAN 的以太网虚拟化层。它提供与企业级 SDN 交换机相当的高级网络虚拟化和管理能力，并且可跨越局域网和广域网，连接几乎任何类型的应用或设备。

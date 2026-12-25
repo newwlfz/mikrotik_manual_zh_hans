@@ -2,6 +2,9 @@
 title: "lease"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/dude/ros/lease
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,14 +13,14 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **软件包：** dude
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="R" typ="radius"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 <ArgTableRow arg="B" typ="blocked"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="device" typ="enum" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="address" typ="alt { ip-address: ipAddr
 , prefix: ip6Addr
@@ -40,7 +43,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 <ArgTableRow arg="dhcp-option-set" typ="enum (none)"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (waiting | testing | busy | offered | bound | authorizing) { waiting:0, testing:1, busy:2, offered:3, bound:4, authorizing:5 }"></ArgTableRow>
 <ArgTableRow arg="expires-after" typ="time"></ArgTableRow>
 <ArgTableRow arg="last-seen" typ="alt { symbolic-names: enum (never | sometime) { never:0xffffffff, sometime:0xfffffffe }

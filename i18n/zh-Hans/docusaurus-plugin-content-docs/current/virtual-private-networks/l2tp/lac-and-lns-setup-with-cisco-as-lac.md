@@ -9,9 +9,6 @@ tags:
   - 'ppp'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
 sidebar_label: "以 Cisco 作为 LAC 的 LAC 和 LNS 配置"
 ---
 

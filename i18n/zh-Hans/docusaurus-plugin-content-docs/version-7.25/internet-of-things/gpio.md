@@ -6,6 +6,9 @@ tags:
   - 'iot'
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/gpio
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 ***说明**：访问 GPIO 设置前，请确认已提前安装 **iot** [软件包](../getting-started/installation-and-upgrade/packages.md)。*

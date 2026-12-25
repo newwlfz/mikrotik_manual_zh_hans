@@ -4,6 +4,9 @@ sidebar_position: 2
 title: "connection"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -16,7 +19,7 @@ BGP 连接。一个连接描述一个对等体，或一组可能连接的对等�
 
 除连接相关参数外，此菜单还直接显示模板相关参数，便于在简单场景（无需模板时）中配置。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>

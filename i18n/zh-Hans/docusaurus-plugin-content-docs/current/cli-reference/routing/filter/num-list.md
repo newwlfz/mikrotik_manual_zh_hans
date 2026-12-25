@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 数字列表。AS 路径正则表达式使用列表 `[[:list:]]`，例如 `^[[:list:]]`；数值匹配器使用 `in list`，例如 `if (bgp-input-remote-as in list)`。参见[路由选择与过滤](../../../user-guides/routing-and-networking-protocols/route-selection-and-filtering.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 

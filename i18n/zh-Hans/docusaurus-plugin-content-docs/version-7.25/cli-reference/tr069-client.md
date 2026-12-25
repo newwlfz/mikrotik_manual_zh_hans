@@ -2,10 +2,6 @@
 title: "tr069-client"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tr069-client
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T02:17:05.621Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------

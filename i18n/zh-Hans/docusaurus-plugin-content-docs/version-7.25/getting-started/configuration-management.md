@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "配置管理"
-translated_at: "2026-12-22T02:17:05.621Z"
+translated_at: "2026-12-25T02:54:45.496Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_model: "iceman-contributor-free"
+translation_source: "memory"
 ---
 
 本文介绍用于配置管理的一组命令。
@@ -139,9 +139,9 @@ Hijacking Safe Mode from someone - unroll/release/don't take it [u/r/d]:
 
 ## 系统备份与恢复 {#system-backup-and-restore}
 
-[系统备份](/docs/getting-started/configuration-management/backup)是以二进制格式完整克隆路由器配置的方式。
+[系统备份](./configuration-management/backup.md)是以二进制格式完整克隆路由器配置的方式。
 
-有关备份与恢复的更多信息，请参阅[此处](/docs/getting-started/configuration-management/backup)。
+有关备份与恢复的更多信息，请参阅[此处](./configuration-management/backup.md)。
 
 ## 配置的导出与导入 {#configuration-export-and-import}
 
@@ -152,7 +152,7 @@ RouterOS 支持以纯文本格式导出和导入部分配置。该方法可用�
 :::danger
 Export 命令不会导出系统用户密码、已安装的证书、SSH 密钥、Dude 或 User-manager 数据库。
 
-[已安装的证书](/docs/authentication-authorization-accounting/certificates#export-certificate)、[Dude](/docs/management-tools/dude) 和 [User Manager](/docs/authentication-authorization-accounting/user-manager#database) 数据库必须手动导出，再导入到新设备。
+[已安装的证书](../authentication-authorization-accounting/certificates.md#export-certificate)、[Dude](../management-tools/dude.md) 和 [用户管理器](../authentication-authorization-accounting/user-manager.md#database) 数据库必须手动导出，再导入到新设备。
 
 系统用户密码和用户 SSH 密钥无法导出。
 
@@ -168,7 +168,7 @@ Export 命令不会导出系统用户密码、已安装的证书、SSH 密钥、
 | **compact** | 仅输出已修改的配置。从 v6rc1 开始，“export compact” 成为默认行为，因此 “export” 和 “export compact” 现在会产生相同的输出。 |
 | **file** | 将配置导出到指定文件。未指定文件时，导出输出会打印到终端。 |
 | **path** | 该参数允许从路由器的整体配置中纳入或排除特定的配置菜单。 |
-| **show-sensitive** | 显示敏感信息，例如密码、密钥等。默认情况下，敏感信息会被隐藏。[包含敏感参数的菜单列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters) |
+| **show-sensitive** | 显示敏感信息，例如密码、密钥等。默认情况下，敏感信息会被隐藏。[包含敏感参数的菜单列表](./configuration-management/list-of-menus-with-sensitive-parameters.md) |
 | **terse** | 使用该参数时，export 命令会将配置输出为独立行上的完整命令，每行都包含相应的菜单路径。 |
 | **verbose** | 使用该参数时，export 命令会输出全部配置参数和项目，包括默认值。 |
 
@@ -234,7 +234,7 @@ Note:
 
 以下是包含默认系统条目的所有菜单列表
 
-| Menu | Default Entry |
+| 菜单 | 默认条目 |
 | :-- | :-- |
 | `/interface/wireless/security-profiles` | default |
 | `/ppp/profile` | "default", "default-encryption" |
@@ -368,14 +368,14 @@ if ($i = $t) do={
 
 RouterOS 允许使用 `/system/reset-configuration` 命令重置配置。
 
-此命令会清除路由器的全部配置，并将其恢复为出厂默认设置，包括登录名和密码（用户名为 'admin'，密码为空；对于某些型号，则为贴纸上的用户密码和无线密码）。有关默认配置的更多详细信息，[请参阅列表](/docs/getting-started/configuration-management/default-configurations)。
+此命令会清除路由器的全部配置，并将其恢复为出厂默认设置，包括登录名和密码（用户名为 'admin'，密码为空；对于某些型号，则为贴纸上的用户密码和无线密码）。有关默认配置的更多详细信息，[请参阅列表](./configuration-management/default-configurations.md)。
 
 执行配置重置命令后，路由器将重启并加载默认配置。从 7.13 版本开始，重置后将显示许可证提示，并提供查看最终用户许可协议的选项。
 
 :::tip
 重置前会保存现有配置的备份文件。这样，如果误执行了重置，也可以轻松恢复之前的任意配置。
 
-**注意：** 如果路由器是使用 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) 安装的，并且将某个脚本指定为初始配置，则重置命令在清除配置后会执行该脚本。若要阻止此行为，必须重新安装路由器。
+**注意：** 如果路由器是使用 [Netinstall](./installation-and-upgrade/netinstall.md) 安装的，并且将某个脚本指定为初始配置，则重置命令在清除配置后会执行该脚本。若要阻止此行为，必须重新安装路由器。
 :::
 
 使用以下参数可覆盖默认重置行为：

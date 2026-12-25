@@ -5,6 +5,9 @@ title: "MQTT/HTTPS 和 AWS 配置"
 description: "使用基于 HTTPS 的 MQTT 将 MikroTik 蓝牙标签数据转发到 Amazon AWS，涵盖 AWS 账户设置、证书和消息代理配置。"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 sidebar_label: "MQTT/HTTPS 和 AWS 配置"
 ---
 

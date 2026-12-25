@@ -8,6 +8,9 @@ tags:
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/vpls
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 虚拟专用局域网服务（VPLS）接口是一种隧道接口，与 [EoIP](../../../virtual-private-networks/eoip.md) 接口类似，通过 MPLS 网络在客户站点之间转发透明以太网段。每个 VPLS 接口对应通往一台远端路由器的一条伪线。每台运营商边缘（PE）路由器上的网桥将客户端口连接到通往其他站点的伪线。

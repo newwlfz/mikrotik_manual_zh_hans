@@ -16,7 +16,7 @@ translation_source: "llm"
 
 全局 DSCP 到 DSCP 映射表用于将数据包的原始 DSCP 映射为表中配置的新 DSCP 值。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
@@ -24,7 +24,7 @@ translation_source: "llm"
 <ArgTableRow arg="new-dscp" typ="num">DSCP 到 DSCP 映射条目的新 DSCP 值。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="original-dscp" typ="num"></ArgTableRow>
 <ArgTableRow arg="hex" typ="num"></ArgTableRow>
 </ArgTable>

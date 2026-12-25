@@ -3,9 +3,6 @@ title: "LHG 60G"
 slug: /lhg-60g
 source: https://manual.mikrotik.com/hardware/lhg-60g
 captured_at: '2026-12-24T07:49:32.659Z'
-translated_at: "2026-12-24T09:31:18.467Z"
-translation_provider: "com"
-translation_model: "Xing4.1-Preview"
 ---
 
 本指南可下载为 <a href="/assets/files/lhg-60g-d834c6f77e358b33f6d3fd47663765b4.pdf" target="_blank" rel="noopener">PDF 文件</a>。

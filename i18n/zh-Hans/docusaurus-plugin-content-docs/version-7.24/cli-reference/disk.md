@@ -2,6 +2,9 @@
 title: "disk"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/disk
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 **条件：** !smips
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="A" typ="acquired">acquired</ArgTableRow>
 <ArgTableRow arg="E" typ="empty">empty</ArgTableRow>
@@ -33,7 +36,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="o" typ="self-encryption-supported">self-encryption-supported</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (raid | nvme-tcp | iscsi | nfs | smb | partition | tmpfs | ramdisk | crypted | sshfs | file | hardware)" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="slot" typ="string"></ArgTableRow>
 <ArgTableRow arg="parent" typ="enum ()"></ArgTableRow>
@@ -97,7 +100,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="file-offset" typ="num"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="slot-default" typ="string"></ArgTableRow>
 <ArgTableRow arg="fs-label" typ="string"></ArgTableRow>
 <ArgTableRow arg="fs-uuid" typ="string"></ArgTableRow>

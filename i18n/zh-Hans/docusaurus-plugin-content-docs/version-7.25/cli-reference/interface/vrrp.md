@@ -2,16 +2,12 @@
 title: "vrrp"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/vrrp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## interface/vrrp 
-**类型：** Directory
+**类型：** 目录
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">VRRP 接口已由用户禁用。</ArgTableRow>
@@ -26,7 +22,7 @@ translation_source: "tm"
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">VRRP 接口名称。</ArgTableRow>
-<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[地址解析协议](/docs/getting-started/networking-fundamentals#arp-and-tying-it-all-together)模式。</ArgTableRow>
+<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[地址解析协议](../../getting-started/networking-fundamentals.md#arp-and-tying-it-all-together)模式。</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }">在未收到来自 IP 的数据包后，ARP 记录在 ARP 表中保留的时长。值 `auto` 等于 IP/Settings 中 `arp-timeout` 的值，默认为 30s。</ArgTableRow>

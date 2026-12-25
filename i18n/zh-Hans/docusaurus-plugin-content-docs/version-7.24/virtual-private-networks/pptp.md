@@ -6,6 +6,9 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/pptp
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Point-to-Point Tunneling Protocol（PPTP）是一种旧式 VPN 协议，用于为远程访问连接封装 PPP 流量。许多操作系统和网络设备都广泛支持 PPTP，因此在以兼容性为先的环境中，部署和配置都非常简单。

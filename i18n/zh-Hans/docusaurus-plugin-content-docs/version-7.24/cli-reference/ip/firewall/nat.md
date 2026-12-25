@@ -2,16 +2,12 @@
 title: "nat"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/firewall/nat
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## ip/firewall/nat 
-**类型：** Directory
+**类型：** 目录
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="all" typ="switch"></ArgTableRow>
@@ -34,7 +30,7 @@ translation_source: "tm"
 - `same` - 为每个连接从提供的地址范围中为特定客户端分配相同的源/目标 IP 地址。最常用于期望同一客户端的多个连接使用相同客户端地址的服务。
 - `netmap` - 在一组 IP 地址与另一组 IP 地址之间创建静态 1:1 映射。常用于将公共 IP 地址分配给专用网络上的主机。
 - `endpoint-independent-nat` - 使用与端点无关的映射和过滤。仅适用于 UDP 协议。
-- `socksify` - 通过 SOCKS 代理服务器路由由防火墙规则指定的流量。需要 `socks5-server` 和 `socks5-port` 参数或 `socksify-service` 参数。[socksify 相关信息](/docs/network-management/socks/socksify)
+- `socksify` - 通过 SOCKS 代理服务器路由由防火墙规则指定的流量。需要 `socks5-server` 和 `socks5-port` 参数或 `socksify-service` 参数。[socksify 相关信息](../../../network-management/socks/socksify.md)
 </ArgTableRow>
 <ArgTableRow arg="jump-target" typ="enum ()">要跳转到的目标链名称。仅当 `action=jump` 时适用。</ArgTableRow>
 <ArgTableRow arg="to-addresses" typ="super { min: ipRange

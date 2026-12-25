@@ -4,6 +4,9 @@ sidebar_position: 2
 title: "适用于 iOS 设备的 MikroTik Beacon Manager"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 sidebar_label: "适用于 iOS 设备的 MikroTik Beacon Manager"
 ---
 

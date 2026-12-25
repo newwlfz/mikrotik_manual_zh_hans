@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/interface/dot1x/server"
 title: "server"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/dot1x/server
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -13,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 路由器作为 802.1X 认证器的端口。端口仅允许 EAPOL 帧通过，直到其上的设备通过 RADIUS 服务器完成认证（`/radius` 条目，`service=dot1x`）。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>

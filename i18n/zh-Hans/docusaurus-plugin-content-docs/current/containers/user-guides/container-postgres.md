@@ -9,6 +9,9 @@ tags:
   - 'container'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-postgres
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 PostgreSQL 是一款功能强大且广泛使用的 SQL 数据库引擎，为众多应用提供核心支撑，涵盖从小型 Web 项目到企业级系统。本指南将引导你完成在 RouterOS 上安装并运行 PostgreSQL 所需的关键步骤。此外，本指南还提供设置 pgAdmin 所需的说明——pgAdmin 是一个功能丰富、基于 Web 的界面，可让你轻松管理 PostgreSQL 数据库。

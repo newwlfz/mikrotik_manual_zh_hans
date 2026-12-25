@@ -8,10 +8,6 @@ tags:
   - 'bonding'
 source: https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptmp-cli-example
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "PtMP CLI 故障切换示例"
 ---
 
@@ -21,14 +17,14 @@ sidebar_label: "PtMP CLI 故障切换示例"
 
 ## 连接到设备 {#connect-to-the-device}
 
-本示例从空配置开始。要删除当前配置，请使用以下命令：
+该示例从空配置开始。要删除当前配置，请使用以下命令：
 
 ```ros
 /system/reset-configuration no-defaults=yes
 ```
 
 :::warning
-此命令会清除设备配置。如有需要，请先[备份](../../getting-started/configuration-management/backup.md)。
+该命令会清除设备配置。如需保留，请先进行[备份](../../getting-started/configuration-management/backup.md)。
 :::
 
 执行此重置后，设备没有 IP 地址。请使用 WinBox 通过其 MAC 地址连接到设备，或在同一网络中的另一台 RouterOS 设备上使用 MAC Telnet：
@@ -39,7 +35,7 @@ sidebar_label: "PtMP CLI 故障切换示例"
    /ip/neighbor/print
    ```
 
-2. 连接到该地址并登录：
+2. 连接到此地址并登录：
 
    ```ros
    /tool/mac-telnet C4:AD:34:84:EE:5D
@@ -96,7 +92,7 @@ sidebar_label: "PtMP CLI 故障切换示例"
     disabled=no
 ```
 
-将 `country` 设置为设备使用所在的国家。
+将 `country` 设置为使用设备所在的国家。
 
 :::note
 室外 5 GHz 信道可能需要雷达检测。检测期间，接入点上的 `/interface/wireless/monitor wlan1` 会显示状态 `radar-detecting`，此时备份链路不可用。请等待状态变为 `running-ap`。
@@ -134,7 +130,7 @@ sidebar_label: "PtMP CLI 故障切换示例"
 
 备用接口也可以是以太网接口。
 
-每个块的最后一条命令会将 `ether1` 加入网桥。此时会话可能会断开。若发生这种情况，请重新连接设备。
+每个块的最后一条命令都会将 `ether1` 桥接。此时会话可能会断开。如果发生这种情况，请重新连接设备。
 
 :::warning
 无线链路处于连接状态时，请勿让各设备的以太网端口保持在同一个网络中。以太网网络与无线链路会形成环路，ping 可能经由网线而不是无线链路通过。
@@ -155,4 +151,4 @@ sidebar_label: "PtMP CLI 故障切换示例"
 
 在所有设备上设置管理员密码。
 
-如果链路无法正常工作，请参阅 W60G 页面的[故障排查部分](/docs/wireless/w60g/docs/wireless/w60g#troubleshoot)。
+如果链路无法正常工作，请参阅 W60G 页面的[故障排除部分](/docs/wireless/w60g/docs/wireless/w60g#troubleshoot)。

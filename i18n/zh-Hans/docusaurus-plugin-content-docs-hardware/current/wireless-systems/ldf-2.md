@@ -3,6 +3,9 @@ title: "LDF 2"
 slug: /ldf-2
 source: https://manual.mikrotik.com/hardware/ldf-2
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 ![LDF 2](/img/6c7660fdb10c5220.webp)

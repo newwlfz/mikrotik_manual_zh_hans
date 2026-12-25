@@ -2,10 +2,6 @@
 title: "port-isolation"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/port-isolation
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -33,7 +29,7 @@ CRS 交换机支持灵活的多级隔离功能，可用于用户访问控制、�
 
 将应用于出站数据包。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
@@ -60,16 +56,16 @@ CRS 交换机支持灵活的多级隔离功能，可用于用户访问控制、�
 **系统能力：** rbswitch
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="forwarding-override" typ="multi { array-id, port: enum
  }"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="switch" typ="enum"></ArgTableRow>
 </ArgTable>

@@ -1,5 +1,8 @@
 ---
 
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 # Hub → 语言仓库扇出与跨仓库一致性断言 {#hub--language-repository-fan-out-and-cross-repository-consistency-assertions}

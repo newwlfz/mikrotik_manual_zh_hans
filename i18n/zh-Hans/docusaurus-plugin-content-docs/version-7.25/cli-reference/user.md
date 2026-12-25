@@ -2,28 +2,24 @@
 title: "user"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/user
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## user 
-**类型：** Directory
+## user
+**类型：** 目录
 
-路由器管理用户账号。每个用户恰好属于一个 [组](/docs/cli-reference/group)，该组授予用户拥有的权限（策略）。完整说明请参阅 [用户](/docs/authentication-authorization-accounting/user)。
+路由器管理用户账号。每个用户恰好属于一个 [组](/docs/7.25/cli-reference/group)，该组授予用户拥有的权限（策略）。完整说明请参阅 [用户](../authentication-authorization-accounting/user.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
-<ArgTableRow arg="E" typ="expired">已通过 [`/user/expire-password`](/docs/cli-reference/user/expire-password) 使密码过期。用户在下一次交互式登录时会被要求设置新密码；设置新密码后将清除该标志。</ArgTableRow>
+<ArgTableRow arg="E" typ="expired">已通过 [`/user/expire-password`](./user/expire-password.md) 使密码过期。用户在下一次交互式登录时会被要求设置新密码；设置新密码后将清除该标志。</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">用户账户已被禁用，无法登录。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1">登录用户名。允许使用字母、数字以及字符 `_` `.` `#` `-` `@`；名称必须以字母或数字结尾，且不能以 `.` 或 `-` 开头。</ArgTableRow>
 <ArgTableRow arg="group" typ="enum" mandatory="1">为用户授予权限（策略）的用户组。</ArgTableRow>
-<ArgTableRow arg="password" typ="string" mandatory="1">登录密码。可接受任意字符，包括空格、符号和 UTF-8。显式设置为空值（`password=""`）时，允许使用空密码登录。若已设置复杂度策略，则应用 [`/user/settings`](/docs/cli-reference/settings) 中的策略。</ArgTableRow>
+<ArgTableRow arg="password" typ="string" mandatory="1">登录密码。可接受任意字符，包括空格、符号和 UTF-8。显式设置为空值（`password=""`）时，允许使用空密码登录。若已设置复杂度策略，则应用 [`/user/settings`](/docs/7.25/cli-reference/settings) 中的策略。</ArgTableRow>
 <ArgTableRow arg="inactivity-timeout" typ="time">空闲超时时间，超过该时间后将对交互式控制台会话应用 `inactivity-policy`。范围为 00:01:00 至 1d00:00:00。默认值：10m。</ArgTableRow>
 <ArgTableRow arg="inactivity-policy" typ="enum (none | logout | lockscreen)">
 当 `inactivity-timeout` 到期时执行的操作：

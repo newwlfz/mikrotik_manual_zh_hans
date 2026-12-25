@@ -16,7 +16,7 @@ translation_source: "llm"
 
 将 VLAN 优先级（802.1p PCP/DEI 字段）匹配到 QoS 配置文件。默认情况下，所有值均匹配到默认 QoS 配置文件。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

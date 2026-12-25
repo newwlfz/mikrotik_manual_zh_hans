@@ -3,9 +3,6 @@ title: "RBM33G"
 slug: /rbm33g
 source: https://manual.mikrotik.com/hardware/rbm33g
 captured_at: '2026-12-24T07:49:32.659Z'
-translated_at: "2026-12-24T09:31:18.467Z"
-translation_provider: "com"
-translation_model: "Xing4.1-Preview"
 ---
 
 ![RBM33G](/img/c3cd190322c3d0c9.jpg)

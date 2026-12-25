@@ -1,5 +1,8 @@
 ---
 
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 # LLM 配置（翻译） {#llm-configuration-translation}

@@ -6,6 +6,9 @@ tags:
   - 'bridging'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/eoip
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Ethernet over IP（EoIP）隧道是 MikroTik RouterOS 的一种协议，用于在 IP 网络上于两台路由器之间建立以太网隧道。它基于 GRE 封装（RFC 1701），可让以太网帧通过路由式 IP 基础设施传输，从而在远程站点之间有效扩展二层网络。

@@ -4,6 +4,9 @@ sidebar_position: 11
 title: "flat-snoop"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/flat-snoop
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -13,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 扫描 AP 和站点：监控频率使用情况，并显示哪些设备使用各频率。相比 `scan`，它提供更详细的邻近 AP 信息，以及按频率统计的站点和 AP 数量概览。以接口作为第一个参数，并接受 `duration` 和 `freeze-frame-interval`（默认 1s）。请参阅 [WiFi](../wireless.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="M" typ="mikrotik-oui"></ArgTableRow>
 <ArgTableRow arg="L" typ="locally-administered-address"></ArgTableRow>
 <ArgTableRow arg="B" typ="multicast-address"></ArgTableRow>
@@ -28,7 +31,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="num" typ="num"></ArgTableRow>
 <ArgTableRow arg="type" typ="enum (freq | bss | sta)"></ArgTableRow>
 <ArgTableRow arg="address" typ="macAddr"></ArgTableRow>

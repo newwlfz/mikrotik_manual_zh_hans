@@ -4,6 +4,9 @@ sidebar_position: 1
 title: "access-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/access-list
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -14,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 接入点在客户端连接时检查的规则：接受或拒绝该客户端，并设置其连接参数。请参阅 [Access list](../../../wireless/abgn/wireless-interface.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 

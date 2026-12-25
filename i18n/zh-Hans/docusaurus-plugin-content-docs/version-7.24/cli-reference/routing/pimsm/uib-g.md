@@ -16,7 +16,7 @@ translation_source: "llm"
 
 上游信息库菜单显示任意源组播 (*,G) 与特定源组播 (S,G) 组及其状态。这些菜单仅包含只读条目。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="R" typ="rp-local">rp-local</ArgTableRow>
 </ArgTable>
 

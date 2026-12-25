@@ -4,6 +4,9 @@ sidebar_position: 3
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/isis/interface
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -13,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 运行 IS-IS 的接口，由 [`/routing/isis/interface-template`](./interface-template.md) 创建，包含正在使用的链路类型、定时器和度量值。只读。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>
 

@@ -2,21 +2,17 @@
 title: "traceroute"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/traceroute
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## tool/traceroute 
-**类型：** Command
+## tool/traceroute
+**类型：** 命令
 
-跟踪到目标主机的路径：发送 TTL 递增的探测数据包，并列出作出响应的路由器，提供每一跳的丢包和往返统计信息。该跟踪每秒重复一次，直至手动停止、`count` 轮次完成或 `duration` 结束。有关示例以及如何解读结果，请参阅 [Traceroute](/docs/diagnostics-monitoring-and-troubleshooting/traceroute)。
+跟踪到目标主机的路径：发送 TTL 递增的探测数据包，并列出作出响应的路由器，提供每一跳的丢包和往返统计信息。该跟踪每秒重复一次，直至手动停止、`count` 轮次完成或 `duration` 结束。有关示例以及如何解读结果，请参阅 [Traceroute](../../diagnostics-monitoring-and-troubleshooting/traceroute.md)。
 
 <ArgTable c1="参数" c2="类型" c3="描述">
-<ArgTableRow arg="address" typ="address (flags=46viD)">目标的 IP 或 IPv6 地址，或 DNS 名称。名称由路由器的 DNS 解析器解析。请参阅 [address flags](/docs/cli-reference/tool/traceroute#address-flags)。</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46viD)">目标的 IP 或 IPv6 地址，或 DNS 名称。名称由路由器的 DNS 解析器解析。请参阅 [address flags](./traceroute.md#address-flags)。</ArgTableRow>
 <ArgTableRow arg="port" typ="num">使用 `protocol=udp` 的探测数据包的目标 UDP 端口。每个探测数据包都使用相同的端口。默认值：33434。</ArgTableRow>
 <ArgTableRow arg="size" typ="num">每个探测数据包作为完整 IP 数据包的大小（以字节为单位），包括 IP 头部。默认值：28，即不带有效载荷的 IPv4 探测数据包。</ArgTableRow>
 <ArgTableRow arg="dscp" typ="num">在探测数据包的 IP 头部中设置的 DSCP 值。</ArgTableRow>

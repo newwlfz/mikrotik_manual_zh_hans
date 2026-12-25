@@ -2,20 +2,16 @@
 title: "bonding"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/bonding
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## interface/bonding 
-**类型：** Directory
+## interface/bonding
+**类型：** 目录
 
-[Bonding](/docs/high-availability-solutions/bonding) 用于高可用性解决方案中。
+[绑定](../../high-availability-solutions/bonding.md) 用于高可用性解决方案中。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled.</ArgTableRow>
 <ArgTableRow arg="R" typ="running">running.</ArgTableRow>
 </ArgTable>
@@ -23,8 +19,8 @@ translation_source: "tm"
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">bonding 接口的名称。</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">最大传输单元，单位为字节。必须小于或等于 bonding 从接口的最小 L2MTU 值。</ArgTableRow>
-<ArgTableRow arg="forced-mac-address" typ="macAddr">默认情况下，bonding 接口将使用第一个选定从接口的 MAC 地址。此属性允许为 bond 接口配置静态 MAC 地址（全零、广播或组播地址不适用）。RouterOS 会自动更改从接口的 MAC 地址，并将在 [`/interface/ethernet`](/docs/cli-reference/interface/ethernet) 配置导出中可见</ArgTableRow>
-<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[地址解析协议](/docs/getting-started/networking-fundamentals#arp-and-tying-it-all-together)模式。</ArgTableRow>
+<ArgTableRow arg="forced-mac-address" typ="macAddr">默认情况下，bonding 接口将使用第一个选定从接口的 MAC 地址。此属性允许为 bond 接口配置静态 MAC 地址（全零、广播或组播地址不适用）。RouterOS 会自动更改从接口的 MAC 地址，并将在 [`/interface/ethernet`](./ethernet.md) 配置导出中可见</ArgTableRow>
+<ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[地址解析协议](../../getting-started/networking-fundamentals.md#arp-and-tying-it-all-together)模式。</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
  }">未从该 IP 收到数据包后，ARP 记录在 ARP 表中保留的时长。值 auto 等于 IP/Settings 中 arp-timeout 的值，默认为 30s。</ArgTableRow>
@@ -65,7 +61,7 @@ translation_source: "tm"
 - `encap-3-and-4` - 此策略在流量分配方面与 layer-3-and-4 方法类似，但还会通过一个处理过程分析封装数据包的头部。如果使用封装协议（如隧道），它可能会选择内层头部而非外层头部。当 6to4、GRE、GRE6、IPIP、IPIP6、PPPoE 或 PPTP 等隧道运行在 bonding 接口上时，RouterOS 可以使用此功能。
 </ArgTableRow>
 <ArgTableRow arg="min-links" typ="num">需要多少个活动从链路才能使 bonding 激活。</ArgTableRow>
-<ArgTableRow arg="mlag-id" typ="num">更改 bonding 接口的 [MLAG](/docs/high-availability-solutions/multi-chassis-link-aggregation-group) ID。两台对等设备上应使用相同的 MLAG ID，才能成功创建单个 MLAG。[`mlag-peer-port`](/docs/cli-reference/interface/bridge#mlag-peer-port) 不应配置 MLAG ID。</ArgTableRow>
+<ArgTableRow arg="mlag-id" typ="num">更改 bonding 接口的 [MLAG](../../high-availability-solutions/multi-chassis-link-aggregation-group.md) ID。两台对等设备上应使用相同的 MLAG ID，才能成功创建单个 MLAG。[`mlag-peer-port`](./bridge.md#mlag-peer-port) 不应配置 MLAG ID。</ArgTableRow>
 <ArgTableRow arg="lacp-user-key" typ="num">指定端口键的高 10 位。低 6 位根据各端口的链路速率和双工模式自动分配。</ArgTableRow>
 <ArgTableRow arg="lacp-mode" typ="enum (passive | active) { passive:0, active:1 }">
 指定端口以主动方式还是被动方式参与 LACP。

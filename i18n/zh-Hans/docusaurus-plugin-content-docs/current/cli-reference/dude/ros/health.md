@@ -4,9 +4,6 @@ sidebar_position: 3
 title: "health"
 source: https://manual.mikrotik.com/docs/cli-reference/dude/ros/health
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
 ---
 
 -----------
@@ -15,7 +12,7 @@ translation_model: "subq-savant-1.4-free"
 **软件包：** dude
 **类型：** 目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="device" typ="enum" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="fan-mode" typ="enum (manual | auto) { manual:0, auto:1 }"></ArgTableRow>
 <ArgTableRow arg="use-fan" typ="enum (auxiliary | main) { auxiliary:0, main:1 }"></ArgTableRow>
@@ -29,7 +26,7 @@ translation_model: "subq-savant-1.4-free"
 <ArgTableRow arg="psu2-state" typ="enum (ok | fail) { ok:0, fail:1 }"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="active-fan" typ="enum (auxiliary | main | none) { auxiliary:0, main:1, none:2 }"></ArgTableRow>
 <ArgTableRow arg="active-fan2" typ="enum (auxiliary | main | none) { auxiliary:0, main:1, none:2 }"></ArgTableRow>
 <ArgTableRow arg="voltage" typ="num"></ArgTableRow>

@@ -7,6 +7,9 @@ tags:
   - 'nstreme'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 本节介绍 MikroTik **802.11 a/b/g/n** 设备（以及任何运行 `wireless` 软件包的 802.11ac 设备），这些设备通过 **`/interface/wireless`** 菜单（**`wireless`** 驱动程序包）进行配置——在基于 MIPS 的设备上，这是唯一可用的选项。

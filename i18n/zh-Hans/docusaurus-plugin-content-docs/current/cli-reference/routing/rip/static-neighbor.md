@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 对于组播无法到达邻居的链路，由以单播方式接收更新的邻居处理。未设置 `mode` 时，接口也会发送组播更新。`mode=strict` 的接口仅向静态邻居发送更新。被动接口不发送任何内容。请参阅 [RIP](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 

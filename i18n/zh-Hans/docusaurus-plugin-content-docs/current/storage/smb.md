@@ -7,6 +7,9 @@ tags:
   - 'smb'
 source: https://manual.mikrotik.com/docs/storage/smb
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 RouterOS 内置 **SMB 服务器**，用于与网络客户端共享路由器上的文件夹；同时提供 **SMB 客户端**，可将远程 SMB 共享挂载为磁盘。两者都属于基础系统，无需 [Storage 软件包](../storage.md)。

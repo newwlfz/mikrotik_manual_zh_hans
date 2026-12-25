@@ -4,6 +4,9 @@ sidebar_position: 1
 title: "queue"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -24,7 +27,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 在某些设备型号上，受硬件限制，在一个队列上启用 ECN 会同时打开所有队列上支持 ECN 的数据包的 CE 标记。此时，尽管 `ecn=no`，仍为 `ecn-actual=yes`。
 :::
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 <ArgTableRow arg="I" typ="inactive"></ArgTableRow>
 <ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>

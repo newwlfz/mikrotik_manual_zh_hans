@@ -3,6 +3,9 @@ title: "wAP LR9 kit"
 slug: /wap-lr9-kit
 source: https://manual.mikrotik.com/hardware/wap-lr9-kit
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 本指南可下载为 <a href="/assets/files/wap-lr9-kit-3d7d7f8e49c81c538a25bb1d03075c0e.pdf" target="_blank" rel="noopener">PDF 文件</a>。

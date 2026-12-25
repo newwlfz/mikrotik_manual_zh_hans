@@ -2,10 +2,6 @@
 title: "webserver"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/service/webserver
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T02:17:05.621Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ip/service/webserver
 **类型：** 设置目录
 
-单独启用或禁用路由器 Web 服务器的各个部分，HTTP（`-plain` 设置，由 `www` 服务提供）和 HTTPS（`-secure` 设置，由 `www-ssl` 服务提供）的设置分别独立。所有部分默认启用。禁用的部分返回 `403 Forbidden`，其他部分继续工作，因此例如可以只通过 HTTPS 提供 REST API，而不提供 WebFig。Web 服务器的端口、允许的地址和证书在 [`/ip/service`](/docs/cli-reference/ip) 中设置。有关 REST API，请参阅 [REST API](../../../developer-guides/rest-api.md)。
+单独启用或禁用路由器 Web 服务器的各个部分，HTTP（`-plain` 设置，由 `www` 服务提供）和 HTTPS（`-secure` 设置，由 `www-ssl` 服务提供）的设置分别独立。所有部分默认启用。禁用的部分返回 `403 Forbidden`，其他部分继续工作，因此例如可以只通过 HTTPS 提供 REST API，而不提供 WebFig。Web 服务器的端口、允许的地址和证书在 [`/ip/service`](/docs/7.25/cli-reference/ip) 中设置。有关 REST API，请参阅 [REST API](../../../developer-guides/rest-api.md)。
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="index-plain" typ="bool">通过 HTTP 提供主页（登录页面）以及 `/favicon.png` 等静态文件。仅当 `webfig-plain` 和 `graphs-plain` 也设置为 `no` 时才会生效；此时，主页、静态文件和未知路径通过 HTTP 返回 403，而 REST API 仍可正常使用。默认值：yes。</ArgTableRow>

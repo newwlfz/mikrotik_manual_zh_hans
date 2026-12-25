@@ -4,6 +4,9 @@ sidebar_position: 24
 title: "stats"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/stats
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -13,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **系统能力：** musicswitch
 **类型：** 设置目录
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="driver-rx-byte" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="driver-rx-packet" typ="multi { counter: num

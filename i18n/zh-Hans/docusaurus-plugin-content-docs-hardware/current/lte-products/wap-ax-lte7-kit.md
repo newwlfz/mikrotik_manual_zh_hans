@@ -3,9 +3,6 @@ title: "wAP ax LTE7 kit"
 slug: /wap-ax-lte7-kit
 source: https://manual.mikrotik.com/hardware/wap-ax-lte7-kit
 captured_at: '2026-12-24T07:49:32.659Z'
-translated_at: "2026-12-24T09:31:18.467Z"
-translation_provider: "com"
-translation_model: "Xing4.1-Preview"
 ---
 
 ![wAP ax LTE7 kit front view](/img/ab28db28cb8aebf8.webp) ![wAP ax LTE7 kit rear with the mounting plate and cooling fins](/img/3f5b27411dbd2efd.webp)

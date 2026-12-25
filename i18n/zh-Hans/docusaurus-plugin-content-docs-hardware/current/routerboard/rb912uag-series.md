@@ -3,6 +3,9 @@ title: "RB912UAG-series"
 slug: /rb912uag-series
 source: https://manual.mikrotik.com/hardware/rb912uag-series
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 ![RB912UAG-series](/img/0a33cf47745dd39e.jpg)

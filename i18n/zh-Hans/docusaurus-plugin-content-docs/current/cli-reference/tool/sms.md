@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/tool/sms"
 title: "sms"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/sms
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -26,7 +29,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="remove-sent-sms-after-send" typ="bool">当调制解调器自动存储已发送短信时，该选项很有用</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (off | running)"></ArgTableRow>
 <ArgTableRow arg="last-ussd" typ="string"></ArgTableRow>
 </ArgTable>

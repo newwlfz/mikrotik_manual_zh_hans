@@ -7,6 +7,9 @@ tags:
   - 'firmware-upgrade'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/routerboot
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 RouterBOOT 负责在 MikroTik 硬件设备（如接入点、路由器和其他型号）中启动 RouterOS。由于 MikroTik 在各地推出了许多新的硬件系列，因此无论在此处还是其他地方，只要使用 RouterBOARD 这一术语，它也同样适用于所有运行 RouterOS 的其他硬件系列。

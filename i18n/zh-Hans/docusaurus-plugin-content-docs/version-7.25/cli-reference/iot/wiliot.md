@@ -25,7 +25,7 @@ translation_source: "llm"
 <ArgTableRow arg="features" typ="ubit (gateway, bridge)">支持的 Wiliot 功能</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string"></ArgTableRow>
 <ArgTableRow arg="gateway-id" typ="string"></ArgTableRow>
 <ArgTableRow arg="type" typ="string"></ArgTableRow>

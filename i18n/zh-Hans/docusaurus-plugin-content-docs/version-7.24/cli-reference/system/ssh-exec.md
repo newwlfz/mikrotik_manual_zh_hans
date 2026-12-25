@@ -30,7 +30,7 @@ translation_source: "llm"
 <ArgTableRow arg="output-to-file" typ="string">将输出写入文件，而不是写入 'output' 变量</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="exit-code" typ="num"></ArgTableRow>
 <ArgTableRow arg="output" typ="string"></ArgTableRow>
 </ArgTable>

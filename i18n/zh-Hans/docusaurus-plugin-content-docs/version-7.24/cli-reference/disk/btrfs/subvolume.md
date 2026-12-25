@@ -2,6 +2,9 @@
 title: "subvolume"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/disk/btrfs/subvolume
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -11,7 +14,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 **系统能力：** storage
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">default</ArgTableRow>
 <ArgTableRow arg="S" typ="snapshot">snapshot</ArgTableRow>
 <ArgTableRow arg="r" typ="read-only">read-only</ArgTableRow>
@@ -19,7 +22,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="M" typ="mounted">mounted</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="fs" typ="enum" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="parent" typ="enum"></ArgTableRow>
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
@@ -28,7 +31,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="mountpoint" typ="string"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="top-level" typ="enum"></ArgTableRow>
 <ArgTableRow arg="fullname" typ="string"></ArgTableRow>
 <ArgTableRow arg="uuid" typ="string"></ArgTableRow>

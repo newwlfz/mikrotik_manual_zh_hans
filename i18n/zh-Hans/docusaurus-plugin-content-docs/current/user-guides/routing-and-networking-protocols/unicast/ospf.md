@@ -7,6 +7,9 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 OSPF（Open Shortest Path First）是一种链路状态内部网关协议（IGP）。RouterOS 运行用于 IPv4 的 OSPF 版本 2 和用于 IPv6 的 OSPF 版本 3。每个版本都是独立的实例，拥有各自的区域、邻居和链路状态数据库。

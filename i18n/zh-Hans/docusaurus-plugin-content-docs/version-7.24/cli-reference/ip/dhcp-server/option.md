@@ -22,6 +22,6 @@ translation_source: "llm"
 <ArgTableRow arg="force" typ="bool">在回复中始终包含该选项</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="raw-value" typ="string"></ArgTableRow>
 </ArgTable>

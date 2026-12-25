@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/interface/wireless"
 title: "wireless"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -239,7 +242,7 @@ Nv2 接入点的下行/上行比率模式。请参阅 [Nv2](../../wireless/abgn/
 <ArgTableRow arg="skip-dfs-channels" typ="enum (disabled | all | 10min-cac)">这些值用于跳过所有 DFS 信道，或专门跳过 5600-5650MHz 范围内的 DFS CAC 信道，该范围内的检测可能长达 10 分钟。默认：`disabled`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="default-name" typ="string"></ArgTableRow>
 <ArgTableRow arg="interface-type" typ="enum (virtual | Atheros AR5212 | Atheros AR5211 | Atheros AR5210 | Prism | Atheros AR5213 | Atheros AR5413 | Atheros 11N | Atheros AR9271 | Atheros AR9300 | Atheros AR92xx | Atheros AR9888 | IPQ4019 | QCA9984 | QCA9888) { virtual:0, Atheros AR5212:1, Atheros AR5211:2, Atheros AR5210:3, Prism:4, Atheros AR5213:5, Atheros AR5413:6, Atheros 11N:7, Atheros AR9271:8, Atheros AR9300:9, Atheros AR92xx:10, Atheros AR9888:11, IPQ4019:12, QCA9984:13, QCA9888:14 }"></ArgTableRow>
 <ArgTableRow arg="pci-info" typ="string"></ArgTableRow>

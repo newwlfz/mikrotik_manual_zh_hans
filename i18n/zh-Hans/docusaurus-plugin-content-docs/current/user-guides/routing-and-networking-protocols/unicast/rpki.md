@@ -9,6 +9,9 @@ tags:
   - 'aspa'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rpki
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 资源公钥基础设施（RPKI）允许 IP 地址块持有者发布哪个自治系统（AS）被授权为该地址块始发路由。发布的对象是路由起源授权（ROA）：前缀、最大前缀长度和起源 AS。自治系统提供商授权（ASPA）对象列出客户 AS 的提供商 AS。

@@ -2,18 +2,14 @@
 title: "matcher"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dhcp-server/matcher
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## ip/dhcp-server/matcher 
-**类型：** Directory
+## ip/dhcp-server/matcher
+**类型：** 目录
 
-将特定 IP 地址池中的地址分配给请求中包含匹配 DHCP 选项的客户端，例如厂商类标识符或主机名。具有静态租约的客户端即使被匹配器匹配，也仍保留其静态租约。示例请参阅 [DHCP Server](/docs/network-management/dhcp/server)。
+将特定 IP 地址池中的地址分配给请求中包含匹配 DHCP 选项的客户端，例如厂商类标识符或主机名。具有静态租约的客户端即使被匹配器匹配，也仍保留其静态租约。示例请参阅 [DHCP Server](../../../network-management/dhcp/server.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">匹配器已禁用。</ArgTableRow>

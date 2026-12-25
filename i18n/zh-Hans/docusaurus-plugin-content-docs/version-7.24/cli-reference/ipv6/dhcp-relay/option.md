@@ -13,7 +13,7 @@ translation_source: "llm"
 ## ipv6/dhcp-relay/option 
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">default</ArgTableRow>
 </ArgTable>
 
@@ -24,6 +24,6 @@ translation_source: "llm"
 <ArgTableRow arg="only-if-mac-available" typ="bool">仅当数据包源自客户端（而非其他中继）且可推断 MAC 地址时，才会添加该选项。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="raw-value" typ="string"></ArgTableRow>
 </ArgTable>

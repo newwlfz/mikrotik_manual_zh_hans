@@ -13,7 +13,7 @@ translation_source: "llm"
 ## ipv6/dhcp-server/binding
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="R" typ="radius">radius</ArgTableRow>
@@ -42,7 +42,7 @@ translation_source: "llm"
 <ArgTableRow arg="queue-type" typ="enum"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="active-server" typ="enum (none)"></ArgTableRow>
 <ArgTableRow arg="status" typ="enum (waiting | offered | bound)"></ArgTableRow>
 <ArgTableRow arg="expires-after" typ="time"></ArgTableRow>

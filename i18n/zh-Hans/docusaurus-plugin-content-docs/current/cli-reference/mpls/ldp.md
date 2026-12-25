@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/mpls/ldp"
 title: "ldp"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/ldp
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -13,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 LDP 实例。实例用于设置 LSR ID、传输地址和地址族。请参阅 [LDP](./ldp.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>

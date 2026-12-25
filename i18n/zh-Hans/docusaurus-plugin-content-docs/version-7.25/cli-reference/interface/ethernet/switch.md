@@ -2,18 +2,14 @@
 title: "switch"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## interface/ethernet/switch 
-**Conditions:** !smips
+**条件：** !smips
 **系统能力：** musicswitch
-**类型：** Settings Directory
+**类型：** 设置目录
 
 CRS1xx 和 2xx 系列交换机的全局参数。
 
@@ -90,7 +86,7 @@ IPv4 组播桥接的查找模式。
 <ArgTableRow arg="bypass-l2-security-check-filter-for" typ="ubit (eapol, ripv1, dhcpv4, dhcpv6, igmp, mld, arp, nd, pppoe-discovery)">从策略规则安全检查中排除的协议（arp、dhcpv4、dhcpv6、eapol、igmp、mld、nd、pppoe-discovery、ripv1）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (QCA-8513L | QCA-8519 | QCA-8511) { QCA-8513L:9, QCA-8519:11, QCA-8511:12 }"></ArgTableRow>
 </ArgTable>
 
@@ -100,14 +96,14 @@ IPv4 组播桥接的查找模式。
 
 搭载 Marwell Prestera 芯片的交换机的全局参数。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="mirror-source" typ="iface_enum { none:0 }" syscap="switch-mirror1">选择单个镜像源端口。入口和出口流量将发送到 `mirror-target` 端口。注意，`mirror-target` 端口必须属于同一交换机。</ArgTableRow>
-<ArgTableRow arg="mirror-target" typ="iface_enum { none:0, cpu:0xffffffff }" syscap="switch-mirror-prestera">选择单个镜像目标端口。来自 [`mirror-egress`](/docs/cli-reference/interface/ethernet/port/port#mirror-egress)、[`mirror-ingress`](/docs/cli-reference/interface/ethernet/port/port#mirror-ingress) 和 [`mirror`](/docs/cli-reference/interface/ethernet/switch/rule#mirror) 的镜像数据包将发送到所选端口。</ArgTableRow>
+<ArgTableRow arg="mirror-target" typ="iface_enum { none:0, cpu:0xffffffff }" syscap="switch-mirror-prestera">选择单个镜像目标端口。来自 [`mirror-egress`](/docs/7.25/cli-reference/interface/ethernet/port/port#mirror-egress)、[`mirror-ingress`](/docs/7.25/cli-reference/interface/ethernet/port/port#mirror-ingress) 和 [`mirror`](./switch/rule.md#mirror) 的镜像数据包将发送到所选端口。</ArgTableRow>
 <ArgTableRow arg="mirror-egress-target" typ="enum (none) { none:0 }" syscap="switch-mv88e6xxx">选择单个镜像出向目标端口。来自 `mirror-egress` 的镜像数据包（请参阅端口菜单中的该属性）将发送到所选端口。</ArgTableRow>
 <ArgTableRow arg="rspan" typ="bool" syscap="switch-mirror-prestera">在 `mirror-target` 上启用远程交换机端口分析器（RSPAN）功能。标记为入向或出向镜像的流量通过指定的远程分析器 VLAN 传输——`rspan-egress-vlan-id` 和 `rspan-ingress-vlan-id`。</ArgTableRow>
 <ArgTableRow arg="rspan-ingress-vlan-id" typ="num" syscap="switch-mirror-prestera">选择标记为入向流量的 VLAN ID。仅在启用 `rspan` 时适用。</ArgTableRow>
@@ -118,7 +114,7 @@ IPv4 组播桥接的查找模式。
 <ArgTableRow arg="qos-hw-offloading" typ="bool" syscap="crs_prestera">服务质量硬件卸载。允许为指定的交换机芯片启用 QoS（如果该芯片支持 QoS）。关闭此设置后，不会完全恢复到之前的功能。建议在禁用后重启设备。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (ADMtek | IC-Plus-175C | IC-Plus-178C | IC-Plus-175D | Atheros-8316 | Atheros-7240 | Atheros-8227 | Atheros-8327 | Atheros-8236 | QCA-8513L | Atheros-8327N | QCA-8519 | QCA-8511 | QCA-8337 | MediaTek-MT7621 | Realtek-RTL8367 | Marvell-98DX3236 | Marvell-98DX8216 | Marvell-98DX8208 | Marvell-98DX8332 | Marvell-98DX8212 | Marvell-98DX3257 | IPQ-PPE | Marvell-98DX8525 | Marvell-98PX1012 | Marvell-98DX4310 | Marvell-98DX224S | Marvell-98DX226S | Marvell-88E6393X | Marvell-98DX3255 | Marvell-88E6191X | Marvell-98DX2528 | Marvell-98CX8410 | Marvell-88E6341 | MediaTek-MT7531 | Marvell-88E6190 | Marvell-98DX7335 | Marvell-98DX3510 | Marvell-98DX3550 | MediaTek-MT7531AE | Marvell-98DX1508M | IPQ-9570 | Marvell-98DX3530 | Marvell-98DX4550 | QCA-8386 | EN7523 | Marvell-98DX2521 | Marvell-98DX2556 | Marvell-98DX2588 | Marvell-98DX7335M) { ADMtek:0, IC-Plus-175C:1, IC-Plus-178C:2, IC-Plus-175D:3, Atheros-8316:4, Atheros-7240:5, Atheros-8227:6, Atheros-8327:7, Atheros-8236:8, QCA-8513L:9, Atheros-8327N:10, QCA-8519:11, QCA-8511:12, QCA-8337:13, MediaTek-MT7621:14, Realtek-RTL8367:15, Marvell-98DX3236:16, Marvell-98DX8216:17, Marvell-98DX8208:18, Marvell-98DX8332:19, Marvell-98DX8212:20, Marvell-98DX3257:21, IPQ-PPE:22, Marvell-98DX8525:23, Marvell-98PX1012:24, Marvell-98DX4310:25, Marvell-98DX224S:26, Marvell-98DX226S:27, Marvell-88E6393X:28, Marvell-98DX3255:29, Marvell-88E6191X:30, Marvell-98DX2528:31, Marvell-98CX8410:32, Marvell-88E6341:33, MediaTek-MT7531:34, Marvell-88E6190:35, Marvell-98DX7335:36, Marvell-98DX3510:37, Marvell-98DX3550:38, MediaTek-MT7531AE:39, Marvell-98DX1508M:40, IPQ-9570:41, Marvell-98DX3530:42, Marvell-98DX4550:43, QCA-8386:44, EN7523:45, Marvell-98DX2521:46, Marvell-98DX2556:47, Marvell-98DX2588:48, Marvell-98DX7335M:49 }"></ArgTableRow>
 <ArgTableRow arg="driver-rx-byte" typ="multi { counter: num
  }"></ArgTableRow>

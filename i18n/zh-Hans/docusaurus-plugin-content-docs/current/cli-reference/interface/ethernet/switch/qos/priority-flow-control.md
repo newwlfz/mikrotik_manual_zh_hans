@@ -4,6 +4,9 @@ sidebar_position: 4
 title: "priority-flow-control"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -14,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 [PFC](../../../../../bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc) 配置按配置文件组织。不同交换机端口可分配至不同的 PFC 配置文件。硬件 Tx 管理器的最大数量取决于交换机芯片型号。名为“**disabled**”的内置配置文件无法更改。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="inactive"></ArgTableRow>
@@ -35,6 +38,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }">当已入队数据包的总大小降至低于 **pause-threshold** 此数值时，发送恢复帧（XON）。例如，当 `pause-threshold=128KiB` 且 `resume-threshold=32KiB` 时，恢复帧会在 96 KiB 时发送。已入队数据包按入口端口计数。仅在 **tx=yes** 时生效。该值不能超过 **pause-threshold**。该值可以以字节为单位显式指定，也可以表示为无损池的百分比（以 `/interface/ethernet/switch/qos/monitor` 中的 `lossless-pool-byte-cap` 为基准）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="hw-id" typ="num"></ArgTableRow>
 </ArgTable>

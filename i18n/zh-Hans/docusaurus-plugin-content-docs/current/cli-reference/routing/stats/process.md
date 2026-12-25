@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/routing/stats/process"
 title: "process"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/stats/process
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -12,7 +15,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 路由进程：每个进程对应一个条目，其中包含该进程运行的路由任务、内存使用量和 CPU 时间。BGP 会话显示为 `bgp-IP-<address>`（输入）和 `bgp-output-<address>`（输出）任务，位于 `bgp-remote-<n>` 进程中；或者根据 BGP affinity 设置，位于主进程中。完整列表包含许多列：在窄终端上，`print` 仅显示最前面的几列，而 `print detail` 会显示全部列。任务列表和示例输出请参阅[路由协议多核支持](../../../user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="A" typ="abandoned">abandoned</ArgTableRow>
 </ArgTable>
 

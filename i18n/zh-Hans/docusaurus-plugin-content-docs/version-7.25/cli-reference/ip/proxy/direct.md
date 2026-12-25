@@ -2,18 +2,14 @@
 title: "direct"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/proxy/direct
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## ip/proxy/direct 
-**类型：** Directory
+## ip/proxy/direct
+**类型：** 目录
 
-当在 [`/ip/proxy`](/docs/cli-reference/ip) 中通过 `parent-proxy` 和 `parent-proxy-port` 设置父代理时，以下规则决定哪些请求直接发送到服务器。代理从上到下依次检查规则，第一条匹配的规则决定请求走向。未匹配任何规则的请求经父代理发送。若未设置父代理，所有请求均直接发送到服务器，该列表无效。匹配器的工作方式与 [`/ip/proxy/access`](/docs/cli-reference/ip/proxy/access) 相同。在匹配器值前添加 `!` 即可取反，例如 `src-address=!192.168.88.0/24`。示例请参阅 [Web Proxy](/docs/network-management/proxy/web-proxy)。
+当在 [`/ip/proxy`](/docs/7.25/cli-reference/ip) 中通过 `parent-proxy` 和 `parent-proxy-port` 设置父代理时，以下规则决定哪些请求直接发送到服务器。代理从上到下依次检查规则，第一条匹配的规则决定请求走向。未匹配任何规则的请求经父代理发送。若未设置父代理，所有请求均直接发送到服务器，该列表无效。匹配器的工作方式与 [`/ip/proxy/access`](./access.md) 相同。在匹配器值前添加 `!` 即可取反，例如 `src-address=!192.168.88.0/24`。示例请参阅 [Web Proxy](../../../network-management/proxy/web-proxy.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled。该规则不被使用。新建规则默认启用。</ArgTableRow>
@@ -36,7 +32,7 @@ translation_source: "tm"
  }">服务器的端口，对于 HTTPS 请求则为 `CONNECT` 隧道的端口。可为单个端口、端口范围或以逗号分隔的列表，例如 `dst-port=!443`。</ArgTableRow>
 <ArgTableRow arg="local-port" typ="super { !
 , port: num [0 .. 65535]
- }">请求到达的代理端口。当 [`/ip/proxy`](/docs/cli-reference/ip) 中的 `port` 列出多个端口时使用。</ArgTableRow>
+ }">请求到达的代理端口。当 [`/ip/proxy`](/docs/7.25/cli-reference/ip) 中的 `port` 列出多个端口时使用。</ArgTableRow>
 <ArgTableRow arg="dst-host" typ="super { !
 , host: string
  }">
@@ -63,5 +59,5 @@ translation_source: "tm"
 </ArgTable>
 
 <ArgTable c1="只读参数" c2="类型" c3="描述">
-<ArgTableRow arg="hits" typ="num">该规则匹配的请求数。可使用 [`reset-counters`](/docs/cli-reference/ip/proxy/reset-counters) 或 [`reset-counters-all`](/docs/cli-reference/ip/proxy/reset-counters-all) 重置该计数。</ArgTableRow>
+<ArgTableRow arg="hits" typ="num">该规则匹配的请求数。可使用 [`reset-counters`](/docs/7.25/cli-reference/ip/proxy/reset-counters) 或 [`reset-counters-all`](/docs/7.25/cli-reference/ip/proxy/reset-counters-all) 重置该计数。</ArgTableRow>
 </ArgTable>

@@ -3,9 +3,6 @@ title: "CRS320-8P-8B-4S+RM"
 slug: /crs320-8p-8b-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs320-8p-8b-4s-plus-rm
 captured_at: '2026-12-24T07:49:32.659Z'
-translated_at: "2026-12-24T09:31:18.467Z"
-translation_provider: "com"
-translation_model: "Xing4.1-Preview"
 ---
 
 ![CRS320-8P-8B-4S+RM](/img/a9bb18c725c83d36.jpg)

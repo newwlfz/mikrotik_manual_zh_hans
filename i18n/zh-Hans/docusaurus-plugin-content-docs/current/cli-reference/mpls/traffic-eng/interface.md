@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 运行 RSVP-TE 的接口，以及隧道可预留的带宽和 TE 度量值。OSPF 会在 TE 区域内泛洪这两项信息。请参阅[流量工程](../../../user-guides/routing-and-networking-protocols.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">Disabled.</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>

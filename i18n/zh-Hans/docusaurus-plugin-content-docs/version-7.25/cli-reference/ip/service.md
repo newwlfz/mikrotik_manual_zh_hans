@@ -2,18 +2,14 @@
 title: "service"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/service
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## ip/service 
-**类型：** Directory
+**类型：** 目录
 
-路由器的管理和服务监听器包括 WinBox、SSH、Telnet、FTP、Web 服务器（HTTP 使用 `www`，HTTPS 使用 `www-ssl`）、API（`api`、`api-ssl`）和反向代理。每个条目设置服务接受客户端连接的端口、地址和 VRF，以及 TLS 服务的证书。不能添加服务，只能更改和禁用现有服务。该列表还显示动态条目：包括其他功能和 Container 正在监听的端口，以及与该服务已建立的连接。Web 服务器的组成部分（WebFig、REST API 和图表）见 [`/ip/service/webserver`](/docs/cli-reference/ip/service/webserver)。概述和 RouterOS 使用的端口列表见 [服务](/docs/system-information-and-utilities/services)。
+路由器的管理和服务监听器包括 WinBox、SSH、Telnet、FTP、Web 服务器（HTTP 使用 `www`，HTTPS 使用 `www-ssl`）、API（`api`、`api-ssl`）和反向代理。每个条目设置服务接受客户端连接的端口、地址和 VRF，以及 TLS 服务的证书。不能添加服务，只能更改和禁用现有服务。该列表还显示动态条目：包括其他功能和 Container 正在监听的端口，以及与该服务已建立的连接。Web 服务器的组成部分（WebFig、REST API 和图表）见 [`/ip/service/webserver`](./service/webserver.md)。概述和 RouterOS 使用的端口列表见 [服务](../../system-information-and-utilities/services.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">由 RouterOS 创建的动态条目：其他功能或 Container 正在监听的端口（例如 `btest`、`discover`、`resolver`、`dhcp`、`upnp`），或与 `c` 标志一同显示的、已建立的到服务的连接。</ArgTableRow>
@@ -32,7 +28,7 @@ translation_source: "tm"
 , address: ip6Prefix
  }
  }">允许使用该服务的客户端的 IPv4 和 IPv6 前缀。来自其他地址的客户端仍可建立 TCP 连接，但路由器随后会关闭连接而不为该客户端提供服务，因此端口仍可见。若要对不受信任的网络隐藏服务，还需在防火墙 input 链中丢弃相应流量。留空表示任意地址。默认值：空。</ArgTableRow>
-<ArgTableRow arg="certificate" typ="enum (none) { none:0 }">服务向 TLS 客户端出示的证书。适用于 `www-ssl`、`api-ssl` 和 `reverse-proxy`。设为 `none` 时，`www-ssl` 和 `api-ssl` 仅接受匿名 Diffie-Hellman 密码套件：连接会被加密，但路由器不会证明其身份，浏览器和 cURL 等工具无法连接。请为 HTTPS 设置证书。对于 `reverse-proxy`，自身未配置证书的规则将使用该证书（参见 [`/ip/reverse-proxy`](/docs/cli-reference/ip/reverse-proxy)）。默认值：none。</ArgTableRow>
+<ArgTableRow arg="certificate" typ="enum (none) { none:0 }">服务向 TLS 客户端出示的证书。适用于 `www-ssl`、`api-ssl` 和 `reverse-proxy`。设为 `none` 时，`www-ssl` 和 `api-ssl` 仅接受匿名 Diffie-Hellman 密码套件：连接会被加密，但路由器不会证明其身份，浏览器和 cURL 等工具无法连接。请为 HTTPS 设置证书。对于 `reverse-proxy`，自身未配置证书的规则将使用该证书（参见 [`/ip/reverse-proxy`](./reverse-proxy.md)）。默认值：none。</ArgTableRow>
 <ArgTableRow arg="tls-version" typ="enum (any | only-1.2) { any:0, only-1.2:2 }">
 服务接受的 TLS 版本。适用于 TLS 服务。
 - `any`（默认）：TLS 1.0、1.1 和 1.2。

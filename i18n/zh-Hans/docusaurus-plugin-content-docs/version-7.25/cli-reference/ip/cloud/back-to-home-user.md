@@ -2,10 +2,6 @@
 title: "back-to-home-user"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/cloud/back-to-home-user
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 **系统能力：** cloud-vpn
 **类型：** Directory
 
-Back To Home（远程回家） 用户。每个用户都是 `back-to-home-vpn` 接口的 WireGuard 客户端，拥有各自独立的密钥和地址，路由器会为其添加一个动态 peer。Back To Home 应用会为其建立的每个隧道创建一个用户：`name` 是手机的型号标识符，例如 `iPhone18,1`，comment 是应用中显示的隧道名称。多个用户可以同名。[`show-client-config`](/docs/cli-reference/ip/cloud/back-to-home-user/show-client-config) 会输出用户的客户端配置。仅在 Back To Home 运行时（`vpn-status: running`）才能添加用户；否则，`add` 将失败并显示 `back-to-home vpn not enabled`。在 [`/ip/cloud`](/docs/cli-reference/ip) 中撤销 Back To Home（`back-to-home-vpn=revoked-and-disabled`）将删除所有用户。概览请参阅 [Back To Home](/docs/network-management/cloud/back-to-home)。
+Back To Home（远程回家） 用户。每个用户都是 `back-to-home-vpn` 接口的 WireGuard 客户端，拥有各自独立的密钥和地址，路由器会为其添加一个动态 peer。Back To Home 应用会为其建立的每个隧道创建一个用户：`name` 是手机的型号标识符，例如 `iPhone18,1`，comment 是应用中显示的隧道名称。多个用户可以同名。[`show-client-config`](./back-to-home-user/show-client-config.md) 会输出用户的客户端配置。仅在 Back To Home 运行时（`vpn-status: running`）才能添加用户；否则，`add` 将失败并显示 `back-to-home vpn not enabled`。在 [`/ip/cloud`](/docs/7.25/cli-reference/ip) 中撤销 Back To Home（`back-to-home-vpn=revoked-and-disabled`）将删除所有用户。概览请参阅 [Back To Home](../../../network-management/cloud/back-to-home.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该用户已禁用。</ArgTableRow>

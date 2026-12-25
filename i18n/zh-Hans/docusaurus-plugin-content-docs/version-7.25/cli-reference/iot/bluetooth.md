@@ -2,6 +2,9 @@
 title: "bluetooth"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/iot/bluetooth
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,17 +13,17 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **软件包：** iot
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="offline"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="random-static-address" typ="macAddr"></ArgTableRow>
 <ArgTableRow arg="antenna" typ="enum (internal | external) { internal:0, external:1 }"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="public-address" typ="macAddr"></ArgTableRow>
 <ArgTableRow arg="rx-bytes" typ="num"></ArgTableRow>
 <ArgTableRow arg="tx-bytes" typ="num"></ArgTableRow>

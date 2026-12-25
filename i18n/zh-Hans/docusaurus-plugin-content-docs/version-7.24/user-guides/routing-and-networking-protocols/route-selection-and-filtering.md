@@ -8,9 +8,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/route-selection-and-filtering
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "路由选择与过滤"
-translated_at: "2026-12-23T16:32:16.838Z"
+translated_at: "2026-12-25T02:54:45.496Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "iceman-contributor-free"
 translation_source: "memory"
 ---
 

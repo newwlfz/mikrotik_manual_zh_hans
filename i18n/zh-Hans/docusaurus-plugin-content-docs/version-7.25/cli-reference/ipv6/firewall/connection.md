@@ -2,10 +2,6 @@
 title: "connection"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ipv6/firewall/connection
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T02:17:05.621Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "tm"
 ## ipv6/firewall/connection
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="E" typ="expected">expected</ArgTableRow>
 <ArgTableRow arg="S" typ="seen-reply">seen-reply</ArgTableRow>
 <ArgTableRow arg="A" typ="assured">assured</ArgTableRow>

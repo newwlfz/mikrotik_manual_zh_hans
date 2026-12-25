@@ -6,6 +6,9 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/containers/veth
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 VETH（Virtual Ethernet，虚拟以太网）是一种虚拟网络接口，可为 Container 提供网络连接。它充当虚拟以太网端口，将 RouterOS 连接到 Container，使 Container 能够与其他接口和网络通信。

@@ -2,10 +2,6 @@
 title: "dhcp-client"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ipv6/dhcp-client
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ipv6/dhcp-client 
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
@@ -55,7 +51,7 @@ translation_source: "llm"
 <ArgTableRow arg="custom-iana-id" typ="num"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (stopped | searching... | requesting... | bound | renewing... | rebinding... | stopping... | declining... | error | idle | requesting-info... | confirming...)"></ArgTableRow>
 <ArgTableRow arg="duid" typ="string"></ArgTableRow>
 <ArgTableRow arg="dhcp-server-v6" typ="ip6Addr"></ArgTableRow>

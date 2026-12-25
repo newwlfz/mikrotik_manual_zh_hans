@@ -11,7 +11,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **系统能力：** pwrlink
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="R" typ="running"></ArgTableRow>
 <ArgTableRow arg="S" typ="slave"></ArgTableRow>

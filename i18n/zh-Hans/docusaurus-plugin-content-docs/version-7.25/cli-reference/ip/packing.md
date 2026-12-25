@@ -2,18 +2,14 @@
 title: "packing"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/packing
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## ip/packing 
-**类型：** Directory
+**类型：** 目录
 
-打包规则将接口的出站数据包聚合为更大的数据包，可选压缩，并在接收端解包。两台路由器都需要在该接口上启用邻居发现。路由器通过打包链路发起的 TCP 连接会失败，详情请参阅 [IP Packing](/docs/system-information-and-utilities/ip-packing)。
+打包规则将接口的出站数据包聚合为更大的数据包，可选压缩，并在接收端解包。两台路由器都需要在该接口上启用邻居发现。路由器通过打包链路发起的 TCP 连接会失败，详情请参阅 [IP 打包](../../system-information-and-utilities/ip-packing.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">打包规则已禁用。</ArgTableRow>

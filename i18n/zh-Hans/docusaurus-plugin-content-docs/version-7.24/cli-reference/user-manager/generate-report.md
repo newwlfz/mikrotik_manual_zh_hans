@@ -2,6 +2,9 @@
 title: "generate-report"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/user-manager/generate-report
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 **软件包：** userman-5
 **类型：** Command
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="columns" typ="ubit (username, session-start, session-end, user-ip, calling-station-id, uptime, download, upload, acct-session-id, nas-ip-address, nas-port-type, nas-port-id, terminate-cause, nas-identifier)"></ArgTableRow>
 <ArgTableRow arg="report-template" typ="enum"></ArgTableRow>
 </ArgTable>

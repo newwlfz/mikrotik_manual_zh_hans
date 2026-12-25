@@ -3,10 +3,6 @@ sidebar_key: "cli-reference/iot/bluetooth/connections/async-data"
 title: "async-data"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/connections/async-data
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -17,7 +13,7 @@ translation_source: "llm"
 
 数据来自路由器通过 [`subscribe`](./subscribe.md) 订阅的特征。[`clear`](./async-data/clear.md) 会清空该列表。请参阅 [Bluetooth](../../../../internet-of-things.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="pdev" typ="string"></ArgTableRow>
 <ArgTableRow arg="uuid" typ="string"></ArgTableRow>
 <ArgTableRow arg="data-text" typ="string"></ArgTableRow>

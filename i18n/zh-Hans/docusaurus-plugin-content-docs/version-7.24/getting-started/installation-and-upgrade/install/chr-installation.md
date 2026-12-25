@@ -7,10 +7,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CHR：安装"
-translated_at: "2026-12-23T14:46:08.431Z"
+translated_at: "2026-12-25T02:54:45.496Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_model: "iceman-contributor-free"
+translation_source: "memory"
 ---
 
 ## 概述与系统要求 {#overview-and-system-requirements}

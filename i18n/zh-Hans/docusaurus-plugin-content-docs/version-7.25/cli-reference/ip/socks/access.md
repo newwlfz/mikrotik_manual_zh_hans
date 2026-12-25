@@ -2,18 +2,14 @@
 title: "access"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/socks/access
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## ip/socks/access 
-**类型：** Directory
+**类型：** 目录
 
-服务器在连接请求的目标地址之前评估访问控制列表。按顺序检查规则，第一个匹配的规则决定结果。不匹配任何规则的请求会被允许，因此空列表允许所有请求，限制性列表需要在末尾添加一条 `deny` 规则。有关详细信息，请参阅 [SOCKS](/docs/network-management/socks)。
+服务器在连接请求的目标地址之前评估访问控制列表。按顺序检查规则，第一个匹配的规则决定结果。不匹配任何规则的请求会被允许，因此空列表允许所有请求，限制性列表需要在末尾添加一条 `deny` 规则。有关详细信息，请参阅 [SOCKS](../../../network-management/socks.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled。不使用该规则。</ArgTableRow>
@@ -34,7 +30,7 @@ translation_source: "tm"
 , dst-ipv6: ip6Prefix
 , dst-domain: string
  }
- }">客户端请求的目标：IP 地址、地址范围或域名。域名仅匹配按名称请求该目标的客户端（SOCKS5 域名地址类型）。[`socksify`](/docs/cli-reference/ip/socksify) 客户端始终按 IP 地址请求，因此域名规则不会匹配经 socksify 处理的流量。</ArgTableRow>
+ }">客户端请求的目标：IP 地址、地址范围或域名。域名仅匹配按名称请求该目标的客户端（SOCKS5 域名地址类型）。[`socksify`](../socksify.md) 客户端始终按 IP 地址请求，因此域名规则不会匹配经 socksify 处理的流量。</ArgTableRow>
 <ArgTableRow arg="dst-port" typ="super { !
 , min: num [0 .. 65535]
 , [max] -num [0 .. 65535]

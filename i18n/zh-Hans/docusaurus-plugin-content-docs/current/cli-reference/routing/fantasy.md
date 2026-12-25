@@ -4,6 +4,9 @@ sidebar_position: 4
 title: "fantasy"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/fantasy
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -15,7 +18,7 @@ Fantasy 菜单是一种为测试目的生成大量路由的便捷方式。与脚
 
 Fantasy 使用基于哈希后的路由序列号、种子和其他参数的随机生成器。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
 </ArgTable>

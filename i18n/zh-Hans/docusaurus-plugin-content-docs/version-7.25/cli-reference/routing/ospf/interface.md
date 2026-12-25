@@ -2,18 +2,14 @@
 title: "interface"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/ospf/interface
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## routing/ospf/interface 
-**类型：** Directory
+## routing/ospf/interface
+**类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
@@ -47,7 +43,7 @@ translation_source: "tm"
 <ArgTableRow arg="vlink-neighbor-id" typ="ipAddr" unset="1">指定应通过虚拟链路连接的邻居的 **router-id**。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="state" typ="enum (down | loopback | ptp | passive | waiting | standby | dr-other | bdr | dr)"></ArgTableRow>
 <ArgTableRow arg="dr" typ="ipAddr"></ArgTableRow>
 <ArgTableRow arg="bdr" typ="ipAddr"></ArgTableRow>

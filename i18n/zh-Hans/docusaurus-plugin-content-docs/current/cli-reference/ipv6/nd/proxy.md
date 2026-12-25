@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 IPv6 邻居发现代理允许路由器或主机代表其他节点响应邻居发现（[RFC 4861](https://tools.ietf.org/html/rfc4861)）消息，从而让不同网段之间如同处于同一链路一样通信。在 RouterOS 中，代理可针对单个 IPv6 地址启用，并按接口生效。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 

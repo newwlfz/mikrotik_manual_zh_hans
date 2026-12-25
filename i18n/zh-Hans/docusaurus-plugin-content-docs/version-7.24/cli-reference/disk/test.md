@@ -2,6 +2,9 @@
 title: "test"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/disk/test
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,13 +13,13 @@ captured_at: '2026-12-12T06:36:03.410Z'
 **条件：** !smips
 **类型：** 命令
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="N" typ="initializing">initializing</ArgTableRow>
 <ArgTableRow arg="R" typ="running">running</ArgTableRow>
 <ArgTableRow arg="F" typ="failed">failed</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="disk" typ="multi { array-id, disk: enum
  }"></ArgTableRow>
 <ArgTableRow arg="block-size" typ="num"></ArgTableRow>
@@ -27,7 +30,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="entries-to-show" typ="num"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="seq" typ="enum (TOT) { TOT:0xffffffff }"></ArgTableRow>
 <ArgTableRow arg="rate" typ="num"></ArgTableRow>
 <ArgTableRow arg="iops" typ="num"></ArgTableRow>

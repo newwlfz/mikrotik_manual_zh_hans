@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/ip/pool"
 title: "pool"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/pool
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -19,7 +22,7 @@ IP 地址池用于定义可供各种 RouterOS 工具使用的 IP 地址范围，
 <ArgTableRow arg="next-pool" typ="enum (none) { none:0 }">当从没有空闲地址的地址池中获取 IP 地址，且已设置 next-pool 属性时，将从下一个地址池中获取 IP 地址。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="total" typ="num"></ArgTableRow>
 <ArgTableRow arg="used" typ="num"></ArgTableRow>
 <ArgTableRow arg="available" typ="num"></ArgTableRow>

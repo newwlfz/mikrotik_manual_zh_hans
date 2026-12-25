@@ -7,6 +7,9 @@ tags:
   - 'dhcpv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 动态主机配置协议（DHCP）会自动向主机分配 IP 地址和其他网络设置，因此无需手动配置主机。DHCP 服务器管理一组地址，并在限定时间内将这些地址连同子网掩码、默认网关和 DNS 服务器等设置一起租用给客户端。

@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 命令用于监控各个 bonding 端口。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="A" typ="active">active</ArgTableRow>
 <ArgTableRow arg="P" typ="partner">partner</ArgTableRow>
 </ArgTable>

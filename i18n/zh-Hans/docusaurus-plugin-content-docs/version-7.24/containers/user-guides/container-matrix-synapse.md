@@ -7,6 +7,9 @@ tags:
   - 'matrix'
 source: https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-matrix-synapse
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Matrix 是一种去中心化的通信协议。每个 Matrix 服务器都独立运行，维护自己的用户集合，并定义自己的规则和策略。

@@ -2,18 +2,14 @@
 title: "bridge"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/bridge
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T02:51:25.099Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
 ---
 
 -----------
 
 ## interface/bridge 
-**类型：** Directory
+**类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="Y" typ="managed">managed</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
@@ -92,7 +88,7 @@ peer port 可配置为单个以太网接口或绑定接口。但建议使用绑�
 默认值：yes。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num"></ArgTableRow>
 <ArgTableRow arg="l2mtu" typ="num"></ArgTableRow>
 <ArgTableRow arg="mac-address" typ="macAddr"></ArgTableRow>

@@ -4,6 +4,9 @@ sidebar_position: 23
 title: "shaper"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/shaper
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -14,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 流量整形（traffic shaping）用于限制从接口发出的数据流的速率和突发大小。整形器通过令牌桶实现。如果数据包超过最大速率或突发大小，即令牌不足以发送该数据包，则该数据包会被缓存在缓冲区中，直到有足够的令牌再将其发送出去。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>

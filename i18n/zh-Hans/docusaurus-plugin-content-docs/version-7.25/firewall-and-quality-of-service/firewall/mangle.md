@@ -7,6 +7,9 @@ tags:
   - 'packet-marking'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/firewall/mangle
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Mangle 是一种“标记器”，它用特殊标记为数据包打上标记，以供后续处理使用。RouterOS 中的许多其他功能都会使用这些标记，例如队列树、NAT、路由。它们根据数据包的标记来识别数据包，并据此进行处理。Mangle 标记仅存在于路由器内部，不会跨网络传输。

@@ -16,7 +16,7 @@ translation_source: "llm"
 
 该菜单列出由 OpenFlow 控制的端口。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="inactive"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>

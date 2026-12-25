@@ -15,7 +15,7 @@ translation_source: "llm"
 
 在此菜单中执行的命令仅在路由器重启后生效。在此之前，可自由安排或撤销已设置的操作。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="A" typ="available"></ArgTableRow>
 </ArgTable>

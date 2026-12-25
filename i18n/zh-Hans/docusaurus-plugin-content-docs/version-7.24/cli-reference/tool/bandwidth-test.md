@@ -2,6 +2,9 @@
 title: "bandwidth-test"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/tool/bandwidth-test
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -9,7 +12,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 ## tool/bandwidth-test 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="address (flags=46viD)"></ArgTableRow>
 <ArgTableRow arg="protocol" typ="enum (udp | tcp) { udp:0, tcp:1 }"></ArgTableRow>
 <ArgTableRow arg="local-udp-tx-size" typ="range"></ArgTableRow>
@@ -24,7 +27,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="random-data" typ="bool"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="enum (connecting | can not start test | can not connect | remote is busy | test unsupported | running | disconnected | authentication failed | done testing) { connecting:0, can not start test:1, can not connect:2, remote is busy:3, test unsupported:4, running:5, disconnected:6, authentication failed:7, done testing:8 }"></ArgTableRow>
 <ArgTableRow arg="duration" typ="time"></ArgTableRow>
 <ArgTableRow arg="tx-current" typ="num"></ArgTableRow>

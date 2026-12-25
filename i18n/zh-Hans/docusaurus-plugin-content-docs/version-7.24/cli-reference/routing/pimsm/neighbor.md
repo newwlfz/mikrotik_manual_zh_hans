@@ -2,10 +2,6 @@
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/pimsm/neighbor
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 
 neighbor 菜单显示所有检测到的、正在运行 PIM 的邻居及其状态。该菜单包含动态和只读条目。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="R" typ="designated-router">designated-router</ArgTableRow>
 <ArgTableRow arg="J" typ="join-tracking">join-tracking</ArgTableRow>
 </ArgTable>

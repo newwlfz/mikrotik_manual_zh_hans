@@ -7,6 +7,9 @@ tags:
   - 'authentication'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/dot1x
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Dot1X 是 IEEE 802.1X 标准在 RouterOS 中的实现。其主要目的是通过 EAP over LAN（也称为 EAPOL）提供基于端口的网络访问控制。802.1X 由申请者（supplicant，客户端）、认证者（authenticator，服务器）和认证服务器（RADIUS 服务器）组成。RouterOS 同时支持认证者侧和申请者侧，并且在安装 [用户管理器](./user-manager.md) 软件包后也支持认证服务器。申请者支持的 EAP 方法包括 EAP-TLS、EAP-TTLS、EAP-MSCHAPv2 和 PEAPv0/EAP-MSCHAPv2。

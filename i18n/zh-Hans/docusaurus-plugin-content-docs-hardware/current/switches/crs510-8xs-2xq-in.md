@@ -3,6 +3,9 @@ title: "CRS510-8XS-2XQ-IN"
 slug: /crs510-8xs-2xq-in
 source: https://manual.mikrotik.com/hardware/crs510-8xs-2xq-in
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 ![CRS510-8XS-2XQ-IN](/img/da327122ff8856a5.jpg)

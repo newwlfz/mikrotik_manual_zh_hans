@@ -27,7 +27,7 @@ translation_source: "llm"
 <ArgTableRow arg="certificate-verification" typ="enum (no | yes | yes-without-crl)">TLS 证书验证</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="last-status" typ="enum (none | resolving-dns | in-progress | failed | succeeded)"></ArgTableRow>
 <ArgTableRow arg="last-address" typ="alt { ip: ipAddr
 , ipv6: ip6Addr

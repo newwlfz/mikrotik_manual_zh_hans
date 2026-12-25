@@ -2,24 +2,20 @@
 title: "netwatch"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/netwatch
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## tool/netwatch 
-**类型：** Directory
+## tool/netwatch
+**类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">Netwatch 探测的名称。</ArgTableRow>
-<ArgTableRow arg="host" typ="address (flags=46viD)" mandatory="1">要探测的服务器的 IP 地址或域名。请参阅[地址标志](/docs/cli-reference/tool/netwatch#address-flags)</ArgTableRow>
+<ArgTableRow arg="host" typ="address (flags=46viD)" mandatory="1">要探测的服务器的 IP 地址或域名。请参阅[地址标志](./netwatch.md#address-flags)</ArgTableRow>
 <ArgTableRow arg="type" typ="enum (simple | icmp | tcp-conn | http-get | https-get | dns)">
 探测类型（默认值：**“simple”**）：
 - simple - 简化的 ICMP 探测，选项少于“ICMP”类型，用于向后兼容旧版 Netwatch
@@ -29,7 +25,7 @@ translation_source: "tm"
 - https-get - 执行 HTTPS Get 请求，并测试一系列正确响应
 - dns - 对域名执行指定的 DNS 查询
 </ArgTableRow>
-<ArgTableRow arg="src-address" typ="address (flags=46)" unset="1">Netwatch 尝试用于访问主机的源 IP 地址。如果路由器上未配置该地址或该地址已丢失，则主机会被视为“down”。请参阅[地址标志](/docs/cli-reference/tool/netwatch#address-flags)</ArgTableRow>
+<ArgTableRow arg="src-address" typ="address (flags=46)" unset="1">Netwatch 尝试用于访问主机的源 IP 地址。如果路由器上未配置该地址或该地址已丢失，则主机会被视为“down”。请参阅[地址标志](./netwatch.md#address-flags)</ArgTableRow>
 <ArgTableRow arg="interval" typ="time" unset="1">探测测试之间的时间间隔。（默认值：**10s**）</ArgTableRow>
 <ArgTableRow arg="timeout" typ="time" unset="1">等待响应的最长时间限制。（默认值：**3s**）</ArgTableRow>
 <ArgTableRow arg="start-delay" typ="time" unset="1">开始探测前等待的时间。（默认值：**3s**）（在添加、启用或系统启动时，且 "startup-delay" 值小于 "start-delay" 值的情况下）</ArgTableRow>
@@ -42,28 +38,28 @@ translation_source: "tm"
  }" unset="1">当探测状态从“Up”变为“Down”时执行的脚本。</ArgTableRow>
 <ArgTableRow arg="test-script" typ="alt { script: string
  }" unset="1">每次探测测试结束时执行的脚本。</ArgTableRow>
-<ArgTableRow arg="packet-interval" typ="time" unset="1">ICMP 请求数据包的发送间隔时间。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**50ms**）</ArgTableRow>
-<ArgTableRow arg="packet-count" typ="num" unset="1">单次测试中发送的 ICMP 数据包总数。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**10**）</ArgTableRow>
-<ArgTableRow arg="packet-size" typ="num" unset="1">IP ICMP 数据包的总大小。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**50**）</ArgTableRow>
-<ArgTableRow arg="ttl" typ="num" unset="1">手动设置 ICMP 数据包的 time to live 值。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**255**）</ArgTableRow>
-<ArgTableRow arg="accept-icmp-time-exceeded" typ="bool" unset="1">是否将 ICMP “time exceeded” 消息视为有效响应。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**no**）</ArgTableRow>
-<ArgTableRow arg="early-success-detection" typ="bool" unset="1">如果已经确定主机将被判定为“Down”，Netwatch 不会等待所有数据包处理完毕后再更改探测状态。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**no**）</ArgTableRow>
-<ArgTableRow arg="early-failure-detection" typ="bool" unset="1">如果已经确定主机将被判定为“Down”，Netwatch 不会等待所有数据包处理完毕后再更改探测状态。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**no**）</ArgTableRow>
-<ArgTableRow arg="thr-max" typ="time" unset="1">rtt-max 的失败阈值。（高于 thr-max 的值即视为探测失败）该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**1s**）</ArgTableRow>
-<ArgTableRow arg="thr-avg" typ="time" unset="1">rtt-avg 的失败阈值。（往返时间平均值）该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**100ms**）</ArgTableRow>
-<ArgTableRow arg="thr-stdev" typ="time" unset="1">rtt-stdev 的失败阈值。（往返时间的标准差）该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**250ms**）</ArgTableRow>
-<ArgTableRow arg="thr-jitter" typ="time" unset="1">rtt-jitter 的失败阈值。（往返时间的抖动（= max - min））该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**1s**）</ArgTableRow>
-<ArgTableRow arg="thr-loss-percent" typ="num" unset="1">丢包百分比的失败阈值（丢包百分比）。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**85%**）</ArgTableRow>
-<ArgTableRow arg="thr-loss-count" typ="num" unset="1">丢包计数的失败阈值（丢包数量）。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。（默认值：**4294967295（最大值）**）</ArgTableRow>
-<ArgTableRow arg="port" typ="num" unset="1">TCP 端口。该参数仅适用于 [**TCP-conn**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#tcp-conn-probe) 和 [**HTTP/S-GET**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#http-get-probe) 探测类型。（默认值：**80**（TCP-conn、HTTP-GET）和 **443**（HTTPS-GET））</ArgTableRow>
-<ArgTableRow arg="thr-tcp-conn-time" typ="time" unset="1">tcp-connect-time 的失败阈值，该配置使用微秒；如果未指定时间单位（s/m/h），日志和状态页面将以毫秒为单位显示相同的值。该参数仅适用于 [**TCP-conn**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#tcp-conn-probe) 探测类型。（默认值：**1s**）</ArgTableRow>
-<ArgTableRow arg="thr-http-time" typ="time" unset="1">http-resp-time 的失败阈值。该参数仅适用于 [**HTTP/S-GET**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#http-get-probe) 探测类型。（默认值：**10s**）</ArgTableRow>
+<ArgTableRow arg="packet-interval" typ="time" unset="1">ICMP 请求数据包的发送间隔时间。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**50ms**）</ArgTableRow>
+<ArgTableRow arg="packet-count" typ="num" unset="1">单次测试中发送的 ICMP 数据包总数。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**10**）</ArgTableRow>
+<ArgTableRow arg="packet-size" typ="num" unset="1">IP ICMP 数据包的总大小。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**50**）</ArgTableRow>
+<ArgTableRow arg="ttl" typ="num" unset="1">手动设置 ICMP 数据包的 time to live 值。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**255**）</ArgTableRow>
+<ArgTableRow arg="accept-icmp-time-exceeded" typ="bool" unset="1">是否将 ICMP “time exceeded” 消息视为有效响应。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**no**）</ArgTableRow>
+<ArgTableRow arg="early-success-detection" typ="bool" unset="1">如果已经确定主机将被判定为“Down”，Netwatch 不会等待所有数据包处理完毕后再更改探测状态。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**no**）</ArgTableRow>
+<ArgTableRow arg="early-failure-detection" typ="bool" unset="1">如果已经确定主机将被判定为“Down”，Netwatch 不会等待所有数据包处理完毕后再更改探测状态。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**no**）</ArgTableRow>
+<ArgTableRow arg="thr-max" typ="time" unset="1">rtt-max 的失败阈值。（高于 thr-max 的值即视为探测失败）该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**1s**）</ArgTableRow>
+<ArgTableRow arg="thr-avg" typ="time" unset="1">rtt-avg 的失败阈值。（往返时间平均值）该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**100ms**）</ArgTableRow>
+<ArgTableRow arg="thr-stdev" typ="time" unset="1">rtt-stdev 的失败阈值。（往返时间的标准差）该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**250ms**）</ArgTableRow>
+<ArgTableRow arg="thr-jitter" typ="time" unset="1">rtt-jitter 的失败阈值。（往返时间的抖动（= max - min））该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**1s**）</ArgTableRow>
+<ArgTableRow arg="thr-loss-percent" typ="num" unset="1">丢包百分比的失败阈值（丢包百分比）。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**85%**）</ArgTableRow>
+<ArgTableRow arg="thr-loss-count" typ="num" unset="1">丢包计数的失败阈值（丢包数量）。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。（默认值：**4294967295（最大值）**）</ArgTableRow>
+<ArgTableRow arg="port" typ="num" unset="1">TCP 端口。该参数仅适用于 [**TCP-conn**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#tcp-conn-probe) 和 [**HTTP/S-GET**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#http-get-probe) 探测类型。（默认值：**80**（TCP-conn、HTTP-GET）和 **443**（HTTPS-GET））</ArgTableRow>
+<ArgTableRow arg="thr-tcp-conn-time" typ="time" unset="1">tcp-connect-time 的失败阈值，该配置使用微秒；如果未指定时间单位（s/m/h），日志和状态页面将以毫秒为单位显示相同的值。该参数仅适用于 [**TCP-conn**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#tcp-conn-probe) 探测类型。（默认值：**1s**）</ArgTableRow>
+<ArgTableRow arg="thr-http-time" typ="time" unset="1">http-resp-time 的失败阈值。该参数仅适用于 [**HTTP/S-GET**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#http-get-probe) 探测类型。（默认值：**10s**）</ArgTableRow>
 <ArgTableRow arg="http-codes" typ="multi { http-response-range: range [100 .. 599]
- }" unset="1">被接受为探测“Up”状态的 HTTP 响应状态码范围。请参阅 [mozilla-http-status](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) 或 [RFC7231](https://datatracker.ietf.org/doc/html/rfc7231#section-6)。该参数仅适用于 [**HTTP/S-GET**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#http-get-probe) 探测类型。（默认值：**100-299**）</ArgTableRow>
-<ArgTableRow arg="certificate" typ="enum (none) { none:0 }" unset="1">用于主机验证的本地存储证书。该参数仅适用于 [**HTTPS-GET**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#https-get-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="check-certificate" typ="bool" unset="1">启用基于本地证书存储的信任链验证。该参数仅适用于 [**HTTPS-GET**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#https-get-probe) 探测类型。（默认值：**no**）</ArgTableRow>
-<ArgTableRow arg="record-type" typ="enum (A | AAAA | MX | NS)" unset="1">将用于 DNS 探测的记录类型。该参数仅适用于 [**DNS**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#dns-probe) 探测类型。（默认值：**A**）</ArgTableRow>
-<ArgTableRow arg="dns-server" typ="address (flags=46)" unset="1">探测应向其发送请求的 DNS 服务器；如果未指定，将使用 `/ip/dns` 中的值。该参数仅适用于 [**DNS**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#dns-probe) 探测类型。请参阅[地址标志](/docs/cli-reference/tool/netwatch#address-flags)</ArgTableRow>
+ }" unset="1">被接受为探测“Up”状态的 HTTP 响应状态码范围。请参阅 [mozilla-http-status](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) 或 [RFC7231](https://datatracker.ietf.org/doc/html/rfc7231#section-6)。该参数仅适用于 [**HTTP/S-GET**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#http-get-probe) 探测类型。（默认值：**100-299**）</ArgTableRow>
+<ArgTableRow arg="certificate" typ="enum (none) { none:0 }" unset="1">用于主机验证的本地存储证书。该参数仅适用于 [**HTTPS-GET**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#https-get-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="check-certificate" typ="bool" unset="1">启用基于本地证书存储的信任链验证。该参数仅适用于 [**HTTPS-GET**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#https-get-probe) 探测类型。（默认值：**no**）</ArgTableRow>
+<ArgTableRow arg="record-type" typ="enum (A | AAAA | MX | NS)" unset="1">将用于 DNS 探测的记录类型。该参数仅适用于 [**DNS**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#dns-probe) 探测类型。（默认值：**A**）</ArgTableRow>
+<ArgTableRow arg="dns-server" typ="address (flags=46)" unset="1">探测应向其发送请求的 DNS 服务器；如果未指定，将使用 `/ip/dns` 中的值。该参数仅适用于 [**DNS**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#dns-probe) 探测类型。请参阅[地址标志](./netwatch.md#address-flags)</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="只读参数" c2="类型" c3="描述">
@@ -71,22 +67,22 @@ translation_source: "tm"
 <ArgTableRow arg="since" typ="date">上次发生状态变更的时间。</ArgTableRow>
 <ArgTableRow arg="done-tests" typ="num">已完成的探测测试总数。</ArgTableRow>
 <ArgTableRow arg="failed-tests" typ="num">失败的探测测试总数。</ArgTableRow>
-<ArgTableRow arg="sent-count" typ="num">上次探测测试期间发送的 ICMP 数据包数量。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="response-count" typ="num">上次探测测试期间接收到的 ICMP 响应数据包数量。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="loss-count" typ="num">最近一次探测测试期间丢失的 ICMP 响应数据包数量。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="loss-percent" typ="num">最近一次探测测试期间丢失的 ICMP 响应数据包百分比。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="rtt-avg" typ="time">平均往返时间。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="rtt-min" typ="time">最小往返时间。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="rtt-max" typ="time">最大往返时间。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="rtt-jitter" typ="time">往返时间的抖动（= 最大值 - 最小值）。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="rtt-stdev" typ="time">往返时间的标准差。该参数仅适用于 [**ICMP**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#icmp-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="tcp-connect-time" typ="time">建立 TCP 连接所需的时间。该参数仅适用于 [**TCP-conn**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#tcp-conn-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="http-status-code" typ="num">HTTP 响应状态码（200 OK、404 Not Found 等）。请参阅 [mozilla-http-status](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) 或 [RFC7231](https://datatracker.ietf.org/doc/html/rfc7231#section-6)。该参数仅适用于 [**HTTP/S-GET**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#http-get-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="http-resp-time" typ="time">HTTP/S 服务器在收到请求后发送响应所花费的时间，通常以毫秒为单位。该参数仅适用于 [**HTTP/S-GET**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#http-get-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="ip" typ="ipAddr">IPv4 IP 地址：A 记录类型探测的结果。该参数仅适用于 [**DNS**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#dns-probe) 探测类型。</ArgTableRow>
-<ArgTableRow arg="ip6" typ="ip6Addr">IPv6 IP 地址：AAAA 记录类型探测的结果。该参数仅适用于 [**DNS**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#dns-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="sent-count" typ="num">上次探测测试期间发送的 ICMP 数据包数量。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="response-count" typ="num">上次探测测试期间接收到的 ICMP 响应数据包数量。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="loss-count" typ="num">最近一次探测测试期间丢失的 ICMP 响应数据包数量。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="loss-percent" typ="num">最近一次探测测试期间丢失的 ICMP 响应数据包百分比。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="rtt-avg" typ="time">平均往返时间。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="rtt-min" typ="time">最小往返时间。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="rtt-max" typ="time">最大往返时间。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="rtt-jitter" typ="time">往返时间的抖动（= 最大值 - 最小值）。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="rtt-stdev" typ="time">往返时间的标准差。该参数仅适用于 [**ICMP**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#icmp-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="tcp-connect-time" typ="time">建立 TCP 连接所需的时间。该参数仅适用于 [**TCP-conn**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#tcp-conn-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="http-status-code" typ="num">HTTP 响应状态码（200 OK、404 Not Found 等）。请参阅 [mozilla-http-status](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) 或 [RFC7231](https://datatracker.ietf.org/doc/html/rfc7231#section-6)。该参数仅适用于 [**HTTP/S-GET**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#http-get-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="http-resp-time" typ="time">HTTP/S 服务器在收到请求后发送响应所花费的时间，通常以毫秒为单位。该参数仅适用于 [**HTTP/S-GET**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#http-get-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="ip" typ="ipAddr">IPv4 IP 地址：A 记录类型探测的结果。该参数仅适用于 [**DNS**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#dns-probe) 探测类型。</ArgTableRow>
+<ArgTableRow arg="ip6" typ="ip6Addr">IPv6 IP 地址：AAAA 记录类型探测的结果。该参数仅适用于 [**DNS**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#dns-probe) 探测类型。</ArgTableRow>
 <ArgTableRow arg="name-servers" typ="multi { array-id, name-servers: string
- }">名称服务器：NS 记录类型探测的结果。该参数仅适用于 [**DNS**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#dns-probe) 探测类型。</ArgTableRow>
+ }">名称服务器：NS 记录类型探测的结果。该参数仅适用于 [**DNS**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#dns-probe) 探测类型。</ArgTableRow>
 <ArgTableRow arg="mail-servers" typ="multi { array-id, mail-servers: string
- }">邮件服务器及其优先级：MX 记录类型探测的结果。该参数仅适用于 [**DNS**](/docs/diagnostics-monitoring-and-troubleshooting/netwatch#dns-probe) 探测类型。</ArgTableRow>
+ }">邮件服务器及其优先级：MX 记录类型探测的结果。该参数仅适用于 [**DNS**](../../diagnostics-monitoring-and-troubleshooting/netwatch.md#dns-probe) 探测类型。</ArgTableRow>
 </ArgTable>

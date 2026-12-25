@@ -4,9 +4,6 @@ sidebar_position: 5
 title: "save-config-to"
 source: https://manual.mikrotik.com/docs/cli-reference/partitions/save-config-to
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
 ---
 
 -----------
@@ -18,6 +15,6 @@ translation_model: "subq-savant-1.4-free"
 
 将运行配置复制到指定分区。该分区上的其他内容保持不变。请参阅 [Partitions](../../system-information-and-utilities.md)。
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="status" typ="string"></ArgTableRow>
 </ArgTable>

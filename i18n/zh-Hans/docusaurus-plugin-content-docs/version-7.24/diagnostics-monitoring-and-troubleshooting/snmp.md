@@ -7,6 +7,9 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/snmp
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 简单网络管理协议（SNMP）是一种互联网标准协议，用于监视和管理 IP 网络中的设备。可与 Cacti、MRTG 或 The Dude 等监控工具配合使用，以收集、可视化并绘制系统数据图表。

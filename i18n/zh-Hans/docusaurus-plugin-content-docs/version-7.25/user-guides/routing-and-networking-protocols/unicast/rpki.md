@@ -6,6 +6,9 @@ tags:
   - 'bgp'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/unicast/rpki
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 RouterOS 实现了 [`RFC 8210`](https://tools.ietf.org/html/rfc8210) 中定义的用于 RPKI 到路由器协议（RPKI to Router Protocol，RTR）的 Resource Public Key Infrastructure（RPKI）。RTR 是一种轻量级、低内存占用的协议，用于从 RPKI 验证器获取前缀校验数据。验证器配置示例请参阅 [RIPE 博客](https://blog.apnic.net/2019/10/28/how-to-installing-an-rpki-validator/)。

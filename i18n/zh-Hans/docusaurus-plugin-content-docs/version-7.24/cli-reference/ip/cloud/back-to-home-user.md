@@ -2,6 +2,9 @@
 title: "back-to-home-user"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/cloud/back-to-home-user
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,12 +13,12 @@ captured_at: '2026-12-12T06:36:03.410Z'
 **系统能力：** cloud-vpn
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="A" typ="active">active</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="expires" typ="alt { expires: enum (never) { never:0xFFFFFFFF }
 , interval: time
@@ -28,7 +31,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="file-access-path" typ="string"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="client-address" typ="multi { address: address (flags=46/)
  }"></ArgTableRow>
 <ArgTableRow arg="file-access-token" typ="string"></ArgTableRow>

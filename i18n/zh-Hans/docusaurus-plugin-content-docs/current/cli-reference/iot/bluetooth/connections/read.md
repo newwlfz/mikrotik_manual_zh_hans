@@ -23,7 +23,7 @@ translation_source: "llm"
 <ArgTableRow arg="pdev" typ="enum ()">已连接设备：其地址，或其在 [`peripheral-devices`](../peripheral-devices.md) 中的名称。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="value" typ="string"></ArgTableRow>
 <ArgTableRow arg="hex" typ="string"></ArgTableRow>
 <ArgTableRow arg="bytes" typ="multi { array-id, value: num

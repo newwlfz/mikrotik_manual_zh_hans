@@ -9,6 +9,9 @@ tags:
   - 'wireless-protocols'
 source: https://manual.mikrotik.com/docs/wireless/user-guides/wireless-station-modes
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 sidebar_label: "无线站点模式"
 ---
 

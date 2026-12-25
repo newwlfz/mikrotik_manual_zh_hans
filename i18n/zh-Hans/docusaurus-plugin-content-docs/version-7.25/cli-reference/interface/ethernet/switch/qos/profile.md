@@ -2,10 +2,6 @@
 title: "profile"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/qos/profile
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 
 QoS 配置文件决定转发/路由数据包的优先级字段值（PCP、DSCP）。拥塞避免/解除基于 QoS 配置文件。每个数据包根据入方向交换机端口的 QoS 设置（参见 `/in/eth/sw/port`）被分配一个 QoS 配置文件。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
@@ -32,6 +28,6 @@ QoS 配置文件决定转发/路由数据包的优先级字段值（PCP、DSCP�
 <ArgTableRow arg="automap" typ="bool">自动将 PCP 或 DSCP 值匹配的数据包映射到此 QoS 配置文件。仅适用于**受信任**端口。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="hw-id" typ="num"></ArgTableRow>
 </ArgTable>

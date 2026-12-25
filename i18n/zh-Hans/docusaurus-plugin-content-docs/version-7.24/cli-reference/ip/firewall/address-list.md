@@ -2,10 +2,6 @@
 title: "address-list"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/firewall/address-list
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -19,7 +15,7 @@ translation_source: "llm"
 
 动作为 `add-src-to-address-list` 或 `add-dst-to-address-list` 的防火墙规则在 passthrough 模式下运行，这意味着匹配的数据包将传递给后续防火墙规则。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>

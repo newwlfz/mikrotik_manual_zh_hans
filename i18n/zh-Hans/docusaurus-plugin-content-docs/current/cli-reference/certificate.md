@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/certificate"
 title: "certificate"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## certificate
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="K" typ="private-key">private-key</ArgTableRow>
 <ArgTableRow arg="L" typ="crl">crl</ArgTableRow>
 <ArgTableRow arg="C" typ="smart-card-key">smart-card-key</ArgTableRow>

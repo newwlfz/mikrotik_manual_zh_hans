@@ -4,6 +4,9 @@ sidebar_position: 3
 title: "instance"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/pimsm/instance
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -14,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 instance 菜单定义 PIM-SM 的主要设置。该 instance 随后用于所有其他与 PIM 相关的配置，如 interface-template、static RP 和 Bootstrap Router。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>

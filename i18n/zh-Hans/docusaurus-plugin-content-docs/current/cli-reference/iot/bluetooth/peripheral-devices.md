@@ -4,24 +4,20 @@ sidebar_position: 4
 title: "peripheral-devices"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/peripheral-devices
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:52:34.777Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## iot/bluetooth/peripheral-devices 
-**软件包：** iot
-**类型：** Directory
+## iot/bluetooth/peripheral-devices {#iotbluetoothperipheral-devices}
+**包：** iot
+**类型：** 目录
 
-扫描器已收到其广播的 Bluetooth 设备，并包含 MikroTik、iBeacon 和 Eddystone 载荷的解码内容。条目由扫描器创建，因此列表遵循其 `filter-policy`：在白名单策略下，仅列出白名单中的设备。如果超过一分钟未收到来自该设备的广播，则移除该条目，除非 `persist=yes`。以 `mtik-`、`ibeacon-` 和 `eddy-` 开头的属性仅对发送该载荷类型的设备显示。请参阅 [Bluetooth](/docs/internet-of-things)。
+扫描器已收到其广播的 Bluetooth 设备，并包含 MikroTik、iBeacon 和 Eddystone 载荷的解码内容。条目由扫描器创建，因此列表遵循其 `filter-policy`：在白名单策略下，仅列出白名单中的设备。如果超过一分钟未收到来自该设备的广播，则移除该条目，除非 `persist=yes`。以 `mtik-`、`ibeacon-` 和 `eddy-` 开头的属性仅对发送该载荷类型的设备显示。请参阅 [Bluetooth](../../../internet-of-things.md)。
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address-type" typ="enum (public | random) { public:0, random:1 }" mandatory="1">设备的地址类型：`public` 或 `random`。</ArgTableRow>
 <ArgTableRow arg="address" typ="macAddr" mandatory="1">设备的 Bluetooth 地址。</ArgTableRow>
-<ArgTableRow arg="name" typ="string">条目名称，用于在列表中查找设备。在 `find` 中以及 [`connections`](/docs/cli-reference/iot/bluetooth/connections) 命令的 `pdev` 参数中，可使用该名称代替地址。默认值：设备的地址。</ArgTableRow>
+<ArgTableRow arg="name" typ="string">条目名称，用于在列表中查找设备。在 `find` 中以及 [`connections`](./connections.md) 命令的 `pdev` 参数中，可使用该名称代替地址。默认值：设备的地址。</ArgTableRow>
 <ArgTableRow arg="persist" typ="bool">
 设备停止广播后，该条目是否仍保留在列表中。
 - `no`（默认）- 超过一分钟未收到广播时，删除该条目。

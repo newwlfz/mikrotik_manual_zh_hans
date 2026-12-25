@@ -14,7 +14,7 @@ translation_source: "llm"
 **系统能力：** rbswitch and crs_prestera and !prestera-ac3
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="inactive"></ArgTableRow>
@@ -35,6 +35,6 @@ translation_source: "llm"
  }">当已排队数据包的总大小降低到该阈值时，发送恢复帧（XON）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="hw-id" typ="num"></ArgTableRow>
 </ArgTable>

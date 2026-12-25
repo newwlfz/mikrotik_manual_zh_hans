@@ -2,10 +2,6 @@
 title: "queue"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/qos/tx-manager/queue
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -26,7 +22,7 @@ translation_source: "tm"
 在某些设备型号上，受硬件限制，在一个队列上启用 ECN 会同时打开所有队列上支持 ECN 的数据包的 CE 标记。此时，尽管 `ecn=no`，仍为 `ecn-actual=yes`。
 :::
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 <ArgTableRow arg="I" typ="inactive"></ArgTableRow>
 <ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
@@ -43,8 +39,8 @@ translation_source: "tm"
 <ArgTableRow arg="queue-buffers" typ="alt { queue-buffers-pct: num [ .. 100]
 , queue-buffers-byte: num [1536 .. 67108864]
  }" syscap="!prestera-cpss">分配给该队列的硬件 Tx 缓冲区数量。除 **auto** 之外的任何值都不按端口数量进行缩放，即该值会在与 Tx Manager 关联的端口之间拆分。以百分比给出时，表示 tx-manager 的 queue-buffers 值的百分比。</ArgTableRow>
-<ArgTableRow arg="use-shared-buffers" typ="bool" syscap="!prestera-cpss">允许队列在 **queue-buffers** 已满时使用共享缓冲区池。如果队列已满且共享缓冲区被禁用，数据包会被丢弃。如果启用了共享缓冲区，则队列最多可从共享池中使用 **shared-packet-cap** 或 **shared-poolX-packet-cap** 个数据包（详情请参阅 [QoS 设置](/docs/cli-reference/interface/ethernet/switch/qos/settings)）。</ArgTableRow>
-<ArgTableRow arg="wred" typ="bool" syscap="!prestera-ac3">为指定队列启用/禁用 [Weighted Random Early Detection](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred)。</ArgTableRow>
+<ArgTableRow arg="use-shared-buffers" typ="bool" syscap="!prestera-cpss">允许队列在 **queue-buffers** 已满时使用共享缓冲区池。如果队列已满且共享缓冲区被禁用，数据包会被丢弃。如果启用了共享缓冲区，则队列最多可从共享池中使用 **shared-packet-cap** 或 **shared-poolX-packet-cap** 个数据包（详情请参阅 [QoS 设置](../settings.md)）。</ArgTableRow>
+<ArgTableRow arg="wred" typ="bool" syscap="!prestera-ac3">为指定队列启用/禁用 [Weighted Random Early Detection](../../../../../../bridging-and-switching/quality-of-service.md#weighted-random-early-detection-wred)。</ArgTableRow>
 <ArgTableRow arg="ecn" typ="bool" syscap="!prestera-ac3">启用/禁用对发送数据包的 ECN 标记。</ArgTableRow>
 </ArgTable>
 

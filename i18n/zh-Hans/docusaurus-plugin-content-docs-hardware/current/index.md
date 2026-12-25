@@ -3,9 +3,6 @@ title: "硬件指南"
 sidebar_position: 1
 source: https://manual.mikrotik.com/hardware/
 captured_at: '2026-12-24T07:49:32.659Z'
-translated_at: "2026-12-24T09:31:18.467Z"
-translation_provider: "com"
-translation_model: "Xing4.1-Preview"
 sidebar_label: "硬件指南"
 ---
 

@@ -4,9 +4,6 @@ sidebar_position: 5
 title: "restart"
 source: https://manual.mikrotik.com/docs/cli-reference/app/restart
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
 ---
 
 -----------

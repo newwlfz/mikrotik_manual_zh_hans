@@ -2,18 +2,14 @@
 title: "queue"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/graphing/queue
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## tool/graphing/queue 
-**类型：** Directory
+**类型：** 目录
 
-选择哪些简单队列绘制图表，以及哪些客户端可在路由器的 `/graphs/` 网页上查看其流量图的规则（`/graphs/queue/<queue>/`，名称为 URL 编码形式）。未添加规则前，不绘制任何图表。当队列规则允许客户端地址，或在 `allow-target=yes` 时其地址位于队列的 `target` 中，客户端即可查看该队列的图表。队列规则不开放接口或资源图表。图表以 `In` 显示流向目标的流量（下载），以 `Out` 显示来自目标的流量（上传），并显示占队列 `max-limit` 的比例。详情请参阅 [绘制图表](/docs/diagnostics-monitoring-and-troubleshooting/graphing)。
+选择哪些简单队列绘制图表，以及哪些客户端可在路由器的 `/graphs/` 网页上查看其流量图的规则（`/graphs/queue/<queue>/`，名称为 URL 编码形式）。未添加规则前，不绘制任何图表。当队列规则允许客户端地址，或在 `allow-target=yes` 时其地址位于队列的 `target` 中，客户端即可查看该队列的图表。队列规则不开放接口或资源图表。图表以 `In` 显示流向目标的流量（下载），以 `Out` 显示来自目标的流量（上传），并显示占队列 `max-limit` 的比例。详情请参阅 [绘制图表](../../../diagnostics-monitoring-and-troubleshooting/graphing.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">禁用规则：不显示其图表。</ArgTableRow>
@@ -25,7 +21,7 @@ translation_source: "tm"
 , ipv6-prefix: ip6Prefix
  }">可在路由器的 `/graphs/` 网页上查看此规则所对应队列图的客户端的 IPv4 或 IPv6 前缀。这些页面无需登录。更改立即生效。要允许多个前缀，请为每个前缀添加一条规则。默认值：0.0.0.0/0（所有 IPv4 地址）。</ArgTableRow>
 <ArgTableRow arg="store-on-disk" typ="bool">
-- `yes`（默认） - 将收集的数据保存在系统存储中：重启后图表仍然存在。数据每隔 [`store-every`](/docs/cli-reference/tool) 写入一次。
+- `yes`（默认） - 将收集的数据保存在系统存储中：重启后图表仍然存在。数据每隔 [`store-every`](/docs/7.25/cli-reference/tool) 写入一次。
 - `no` - 仅将数据保存在 RAM 中：重启后图表从空数据开始。
 </ArgTableRow>
 <ArgTableRow arg="allow-target" typ="bool">

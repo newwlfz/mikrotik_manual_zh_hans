@@ -2,16 +2,12 @@
 title: "identity"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/ipsec/identity
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## ip/ipsec/identity 
-**类型：** Directory
+## ip/ipsec/identity
+**类型：** 目录
 
 identity 是特定于远程对端的配置参数。identity 的主要用途是处理认证并验证对端的完整性。
 

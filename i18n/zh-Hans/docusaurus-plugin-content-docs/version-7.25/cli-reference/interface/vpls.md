@@ -2,10 +2,6 @@
 title: "vpls"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/vpls
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T02:17:05.621Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 
 所有 VPLS 接口的列表。该菜单还会显示动态创建的基于 BGP 的 VPLS 接口。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="R" typ="running">running</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
@@ -46,6 +42,6 @@ translation_source: "llm"
 </ArgTable>
 
 <ArgTable c1="只读参数" c2="类型" c3="描述">
-<ArgTableRow arg="bgp-vpls" typ="enum">用于创建动态 VPLS 接口的 [BGP VPLS](/docs/routing/bgp/vpls) 实例的名称（RFC 4761 第 3.2 节）。</ArgTableRow>
-<ArgTableRow arg="bgp-vpls-prfx" typ="string">用于创建动态 VPLS 接口的 [BGP VPLS](/docs/routing/bgp/vpls) 实例的前缀（RFC 4761 第 3.2 节）。</ArgTableRow>
+<ArgTableRow arg="bgp-vpls" typ="enum">用于创建动态 VPLS 接口的 [BGP VPLS](/docs/7.25/routing/bgp/vpls) 实例的名称（RFC 4761 第 3.2 节）。</ArgTableRow>
+<ArgTableRow arg="bgp-vpls-prfx" typ="string">用于创建动态 VPLS 接口的 [BGP VPLS](/docs/7.25/routing/bgp/vpls) 实例的前缀（RFC 4761 第 3.2 节）。</ArgTableRow>
 </ArgTable>

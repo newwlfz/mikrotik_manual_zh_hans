@@ -8,9 +8,6 @@ tags:
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos/gpen21
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
 sidebar_label: "GPEN21 系列手册"
 ---
 

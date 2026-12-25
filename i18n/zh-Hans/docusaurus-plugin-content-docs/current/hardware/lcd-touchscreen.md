@@ -9,10 +9,6 @@ tags:
   - 'configuration'
 source: https://manual.mikrotik.com/docs/hardware/lcd-touchscreen
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "LCD 触摸屏"
 ---
 

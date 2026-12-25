@@ -2,17 +2,13 @@
 title: "disk"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/disk
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## disk 
-**Conditions:** !smips
-**类型：** Directory
+## disk
+**条件：** !smips
+**类型：** 目录
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">设备已禁用，不会被使用。</ArgTableRow>
@@ -42,14 +38,14 @@ translation_source: "tm"
 - `hardware` - 连接到路由器的物理磁盘，例如插入 USB、SATA 或 NVMe 插槽的磁盘。
 - `partition` - 硬件磁盘上的分区（参见 `parent`）。
 - `file` - 作为块设备挂载的文件（loop），例如交换文件或已挂载的 `.iso` / `.squashfs` 镜像。
-- `tmpfs` - 位于 RAM 中的文件夹，参见 [Tmpfs](/docs/storage/tmpfs)。
-- `ramdisk` - 用作块设备的部分 RAM，参见 [Ramdisk](/docs/storage/ramdisk)（storage 软件包）。
-- `raid` - 由多个磁盘构建的 RAID 阵列，参见 [RAID](/docs/storage/raid)（storage 软件包）。
-- `crypted` - dm-crypt 加密块设备，参见 [Encrypted storage](/docs/storage/encrypted-storage)（storage 软件包）。
-- `nvme-tcp` - 通过 NVMe over TCP 挂载的磁盘，参见 [NVMe over TCP](/docs/storage/nvme-over-tcp)（storage 软件包）。
-- `iscsi` - 作为磁盘挂载的 iSCSI 目标，参见 [iSCSI](/docs/storage/iscsi)（storage 软件包）。
-- `nfs` - 作为磁盘挂载的 NFS 共享，参见 [NFS](/docs/storage/nfs)（storage 软件包）。
-- `smb` - 作为磁盘挂载的 SMB 共享，参见 [SMB](/docs/storage/smb)（storage 软件包）。
+- `tmpfs` - 位于 RAM 中的文件夹，参见 [Tmpfs](../storage/tmpfs.md)。
+- `ramdisk` - 用作块设备的部分 RAM，参见 [Ramdisk](../storage/ramdisk.md)（storage 软件包）。
+- `raid` - 由多个磁盘构建的 RAID 阵列，参见 [RAID](../storage/raid.md)（storage 软件包）。
+- `crypted` - dm-crypt 加密块设备，参见 [加密存储（dm-crypt）](../storage/encrypted-storage.md)（storage 软件包）。
+- `nvme-tcp` - 通过 NVMe over TCP 挂载的磁盘，参见 [NVMe over TCP](../storage/nvme-over-tcp.md)（storage 软件包）。
+- `iscsi` - 作为磁盘挂载的 iSCSI 目标，参见 [iSCSI](../storage/iscsi.md)（storage 软件包）。
+- `nfs` - 作为磁盘挂载的 NFS 共享，参见 [NFS](../storage/nfs.md)（storage 软件包）。
+- `smb` - 作为磁盘挂载的 SMB 共享，参见 [SMB](../storage/smb.md)（storage 软件包）。
 - `sshfs` - 通过 SSH 挂载的远程文件夹。
 </ArgTableRow>
 <ArgTableRow arg="slot" typ="string">磁盘项的名称，通常基于设备物理连接的位置，例如 `nvme1` 或 `usb1`。该名称会自动分配，也可以手动设置。其他命令和 `parent` 通过此名称引用该磁盘。</ArgTableRow>
@@ -63,14 +59,14 @@ translation_source: "tm"
 - `[fs-label]` - 文件系统标签。
 - `[fs-uuid]` - 文件系统 UUID。
 - `[fs]` - 文件系统类型。
-变量可以组合使用，例如 `[model]-[fs]`。空模板会被拒绝，执行 `unset mount-point-template` 可恢复默认值 `[slot]`。新添加磁盘的默认值由 [`settings`](/docs/cli-reference/settings) 中的 `default-mount-point-template` 设置。详情请参阅 [Disks](/docs/hardware/disks)。
+变量可以组合使用，例如 `[model]-[fs]`。空模板会被拒绝，执行 `unset mount-point-template` 可恢复默认值 `[slot]`。新添加磁盘的默认值由 [`settings`](/docs/7.25/cli-reference/settings) 中的 `default-mount-point-template` 设置。详情请参阅 [磁盘](../hardware/disks.md)。
 </ArgTableRow>
 <ArgTableRow arg="mount-filesystem" typ="bool">设备文件系统是否已挂载，从而其文件可在 `/file` 中访问。`mount-filesystem=no` 会卸载文件系统，这是执行 `/disk check` 或 `/disk repair` 之前所必需的。默认值：yes。</ArgTableRow>
 <ArgTableRow arg="mount-read-only" typ="bool">已挂载的文件系统是否为只读。默认值：no。</ArgTableRow>
 <ArgTableRow arg="compress" typ="bool">设备文件系统挂载时是否启用压缩。仅 `btrfs` 文件系统支持；在其他文件系统上设置时，RouterOS 会报告 `compression only available for btrfs`。默认值：no。</ArgTableRow>
 <ArgTableRow arg="partition-number" typ="num">父磁盘上的分区号，例如第一个分区为 `partition-number=1`。</ArgTableRow>
 <ArgTableRow arg="partition-offset" typ="num">分区在磁盘上的起始偏移量，单位为字节。用它调整分区的起始位置。</ArgTableRow>
-<ArgTableRow arg="partition-size" typ="num">分区大小，以字节为单位。未设置时，分区将占用磁盘上的剩余空间。请参阅 [Disks](/docs/hardware/disks)。</ArgTableRow>
+<ArgTableRow arg="partition-size" typ="num">分区大小，以字节为单位。未设置时，分区将占用磁盘上的剩余空间。请参阅 [磁盘](../hardware/disks.md)。</ArgTableRow>
 <ArgTableRow arg="raid-type" typ="enum (0 | 1 | 4 | 5 | 6 | linear) { 0:0, 1:1, 4:4, 5:5, 6:6 }" syscap="storage">
 阵列的 RAID 级别：
 - `0` - 条带化：数据均匀分布于所有磁盘，无容错能力，性能最佳。
@@ -79,7 +75,7 @@ translation_source: "tm"
 - `5` - 块级条带化，奇偶校验数据分布式存储，可承受一块磁盘故障。
 - `6` - 块级条带化，双奇偶校验，可承受两块磁盘故障。
 - `linear` - 磁盘合并为一块大磁盘，无冗余。
-详情请参阅 [RAID](/docs/storage/raid)。
+详情请参阅 [RAID](../storage/raid.md)。
 </ArgTableRow>
 <ArgTableRow arg="raid-device-count" typ="num" syscap="storage">RAID 阵列中的设备（磁盘）数量，在创建阵列时设置。</ArgTableRow>
 <ArgTableRow arg="raid-max-component-size" typ="num" syscap="storage">RAID 阵列中单个设备的最大大小。</ArgTableRow>
@@ -87,48 +83,48 @@ translation_source: "tm"
 <ArgTableRow arg="raid-master" typ="enum (none)" syscap="storage">磁盘所属的 RAID 块设备。在成员磁盘上将其与 `raid-role` 一起设置，以将这些磁盘添加到通过 `add type=raid ...` 创建的阵列中。在 RAID 项本身上，该值为 `none`。</ArgTableRow>
 <ArgTableRow arg="raid-role" typ="num" syscap="storage">磁盘在 RAID 阵列中的位置，通过 `raid-master` 设置，从 0 开始；或设为 `spare` 以将该磁盘标记为热备盘。</ArgTableRow>
 <ArgTableRow arg="raid-member-failed" typ="bool" syscap="storage">将磁盘标记为 RAID 阵列中的故障盘。用于需要更换未故障磁盘的情况。</ArgTableRow>
-<ArgTableRow arg="nvme-tcp-export" typ="bool" syscap="storage">设备是否导出为 NVMe over TCP 目标，以便其他设备挂载。默认值：否。详情请参阅 [NVMe over TCP](/docs/storage/nvme-over-tcp)。</ArgTableRow>
-<ArgTableRow arg="nvme-tcp-server-port" typ="num" syscap="storage">NVMe over TCP 服务器接受发起端连接的端口。详情请参阅 [NVMe over TCP](/docs/storage/nvme-over-tcp)。</ArgTableRow>
-<ArgTableRow arg="nvme-tcp-server-nqn" typ="string" syscap="storage">导出设备的 NVMe 限定名（NQN），供发起端连接时使用。详情请参阅 [NVMe over TCP](/docs/storage/nvme-over-tcp)。</ArgTableRow>
-<ArgTableRow arg="nvme-tcp-server-allow-host-name" typ="string" syscap="storage">允许连接到 NVMe over TCP 服务器的主机名，用于基于主机的访问控制。详情请参阅 [NVMe over TCP](/docs/storage/nvme-over-tcp)。</ArgTableRow>
-<ArgTableRow arg="nvme-tcp-server-password" typ="string" syscap="storage">NVMe-over-TCP 服务器要求 initiator 提供的密码。请参阅 [NVMe over TCP](/docs/storage/nvme-over-tcp)。</ArgTableRow>
-<ArgTableRow arg="nvme-tcp-address" typ="ipAddr" syscap="storage">在 `nvme-tcp` 客户端上，要挂载的 NVMe-over-TCP target（主机）的 IP 地址。请参阅 [NVMe over TCP](/docs/storage/nvme-over-tcp)。</ArgTableRow>
-<ArgTableRow arg="nvme-tcp-nqn" typ="string" syscap="storage">在 `nvme-tcp` 客户端上，服务器上要挂载的 target 的 NVMe Qualified Name（NQN）。请参阅 [NVMe over TCP](/docs/storage/nvme-over-tcp)。</ArgTableRow>
-<ArgTableRow arg="nvme-tcp-host-name" typ="string" syscap="storage">`nvme-tcp` initiator（客户端）用于标识自身的主机名；在服务器上用于标识和身份验证。请参阅 [NVMe over TCP](/docs/storage/nvme-over-tcp)。</ArgTableRow>
-<ArgTableRow arg="nvme-tcp-password" typ="string" syscap="storage">用于对与服务器的 NVMe over TCP 连接进行身份验证的密码。请参阅 [NVMe over TCP](/docs/storage/nvme-over-tcp)。</ArgTableRow>
-<ArgTableRow arg="nvme-tcp-port" typ="num" syscap="storage">NVMe over TCP 目标侦听来自发起端连接的端口。默认值：4420。请参阅 [NVMe over TCP](/docs/storage/nvme-over-tcp)。</ArgTableRow>
-<ArgTableRow arg="iscsi-export" typ="bool" syscap="storage">是否将该设备导出为 iSCSI 目标。默认值：no。请参阅 [iSCSI](/docs/storage/iscsi)。</ArgTableRow>
-<ArgTableRow arg="iscsi-server-port" typ="num" syscap="storage">iSCSI 服务器侦听的端口。请参阅 [iSCSI](/docs/storage/iscsi)。</ArgTableRow>
-<ArgTableRow arg="iscsi-server-iqn" typ="string" syscap="storage">iSCSI 服务器的 iSCSI 限定名（IQN），默认为 `iqn.2000-02.com.mikrotik:<slot>`。详情请参阅 [iSCSI](/docs/storage/iscsi)。</ArgTableRow>
-<ArgTableRow arg="iscsi-port" typ="num" syscap="storage">iSCSI 目标端监听来自发起端连接的端口。默认：3260。详情请参阅 [iSCSI](/docs/storage/iscsi)。</ArgTableRow>
-<ArgTableRow arg="iscsi-address" typ="ipAddr" syscap="storage">在 `iscsi` 客户端上，要挂载的 iSCSI 目标端（主机）的 IP 地址。详情请参阅 [iSCSI](/docs/storage/iscsi)。</ArgTableRow>
-<ArgTableRow arg="iscsi-iqn" typ="string" syscap="storage">在 `iscsi` 客户端上，要挂载的目标的 iSCSI 限定名（IQN）。详情请参阅 [iSCSI](/docs/storage/iscsi)。</ArgTableRow>
-<ArgTableRow arg="nfs-sharing" typ="bool" syscap="storage">是否通过 NFS 共享该设备，以便网络客户端可以挂载。默认：否。请参阅 [NFS](/docs/storage/nfs)。</ArgTableRow>
-<ArgTableRow arg="nfs-address" typ="ipAddr" syscap="storage">在 `nfs` 客户端上要挂载的 NFS 服务器 IP 地址。请参阅 [NFS](/docs/storage/nfs)。</ArgTableRow>
-<ArgTableRow arg="nfs-share" typ="string" syscap="storage">在 `nfs` 客户端上要挂载的 NFS 服务器文件夹。请参阅 [NFS](/docs/storage/nfs)。</ArgTableRow>
-<ArgTableRow arg="smb-sharing" typ="bool">设备挂载时是否通过内置 SMB 服务器（`/ip/smb`）共享。在 [`settings`](/docs/cli-reference/settings) 中设置 `auto-smb-sharing=yes` 时会自动启用。默认：否。</ArgTableRow>
-<ArgTableRow arg="smb-server-user" typ="enum ()">此磁盘自动创建共享的 SMB 用户；新磁盘的默认值取自 [`settings`](/docs/cli-reference/settings) 中的 `auto-smb-user`。</ArgTableRow>
+<ArgTableRow arg="nvme-tcp-export" typ="bool" syscap="storage">设备是否导出为 NVMe over TCP 目标，以便其他设备挂载。默认值：否。详情请参阅 [NVMe over TCP](../storage/nvme-over-tcp.md)。</ArgTableRow>
+<ArgTableRow arg="nvme-tcp-server-port" typ="num" syscap="storage">NVMe over TCP 服务器接受发起端连接的端口。详情请参阅 [NVMe over TCP](../storage/nvme-over-tcp.md)。</ArgTableRow>
+<ArgTableRow arg="nvme-tcp-server-nqn" typ="string" syscap="storage">导出设备的 NVMe 限定名（NQN），供发起端连接时使用。详情请参阅 [NVMe over TCP](../storage/nvme-over-tcp.md)。</ArgTableRow>
+<ArgTableRow arg="nvme-tcp-server-allow-host-name" typ="string" syscap="storage">允许连接到 NVMe over TCP 服务器的主机名，用于基于主机的访问控制。详情请参阅 [NVMe over TCP](../storage/nvme-over-tcp.md)。</ArgTableRow>
+<ArgTableRow arg="nvme-tcp-server-password" typ="string" syscap="storage">NVMe-over-TCP 服务器要求 initiator 提供的密码。请参阅 [NVMe over TCP](../storage/nvme-over-tcp.md)。</ArgTableRow>
+<ArgTableRow arg="nvme-tcp-address" typ="ipAddr" syscap="storage">在 `nvme-tcp` 客户端上，要挂载的 NVMe-over-TCP target（主机）的 IP 地址。请参阅 [NVMe over TCP](../storage/nvme-over-tcp.md)。</ArgTableRow>
+<ArgTableRow arg="nvme-tcp-nqn" typ="string" syscap="storage">在 `nvme-tcp` 客户端上，服务器上要挂载的 target 的 NVMe Qualified Name（NQN）。请参阅 [NVMe over TCP](../storage/nvme-over-tcp.md)。</ArgTableRow>
+<ArgTableRow arg="nvme-tcp-host-name" typ="string" syscap="storage">`nvme-tcp` initiator（客户端）用于标识自身的主机名；在服务器上用于标识和身份验证。请参阅 [NVMe over TCP](../storage/nvme-over-tcp.md)。</ArgTableRow>
+<ArgTableRow arg="nvme-tcp-password" typ="string" syscap="storage">用于对与服务器的 NVMe over TCP 连接进行身份验证的密码。请参阅 [NVMe over TCP](../storage/nvme-over-tcp.md)。</ArgTableRow>
+<ArgTableRow arg="nvme-tcp-port" typ="num" syscap="storage">NVMe over TCP 目标侦听来自发起端连接的端口。默认值：4420。请参阅 [NVMe over TCP](../storage/nvme-over-tcp.md)。</ArgTableRow>
+<ArgTableRow arg="iscsi-export" typ="bool" syscap="storage">是否将该设备导出为 iSCSI 目标。默认值：no。请参阅 [iSCSI](../storage/iscsi.md)。</ArgTableRow>
+<ArgTableRow arg="iscsi-server-port" typ="num" syscap="storage">iSCSI 服务器侦听的端口。请参阅 [iSCSI](../storage/iscsi.md)。</ArgTableRow>
+<ArgTableRow arg="iscsi-server-iqn" typ="string" syscap="storage">iSCSI 服务器的 iSCSI 限定名（IQN），默认为 `iqn.2000-02.com.mikrotik:<slot>`。详情请参阅 [iSCSI](../storage/iscsi.md)。</ArgTableRow>
+<ArgTableRow arg="iscsi-port" typ="num" syscap="storage">iSCSI 目标端监听来自发起端连接的端口。默认：3260。详情请参阅 [iSCSI](../storage/iscsi.md)。</ArgTableRow>
+<ArgTableRow arg="iscsi-address" typ="ipAddr" syscap="storage">在 `iscsi` 客户端上，要挂载的 iSCSI 目标端（主机）的 IP 地址。详情请参阅 [iSCSI](../storage/iscsi.md)。</ArgTableRow>
+<ArgTableRow arg="iscsi-iqn" typ="string" syscap="storage">在 `iscsi` 客户端上，要挂载的目标的 iSCSI 限定名（IQN）。详情请参阅 [iSCSI](../storage/iscsi.md)。</ArgTableRow>
+<ArgTableRow arg="nfs-sharing" typ="bool" syscap="storage">是否通过 NFS 共享该设备，以便网络客户端可以挂载。默认：否。请参阅 [NFS](../storage/nfs.md)。</ArgTableRow>
+<ArgTableRow arg="nfs-address" typ="ipAddr" syscap="storage">在 `nfs` 客户端上要挂载的 NFS 服务器 IP 地址。请参阅 [NFS](../storage/nfs.md)。</ArgTableRow>
+<ArgTableRow arg="nfs-share" typ="string" syscap="storage">在 `nfs` 客户端上要挂载的 NFS 服务器文件夹。请参阅 [NFS](../storage/nfs.md)。</ArgTableRow>
+<ArgTableRow arg="smb-sharing" typ="bool">设备挂载时是否通过内置 SMB 服务器（`/ip/smb`）共享。在 [`settings`](/docs/7.25/cli-reference/settings) 中设置 `auto-smb-sharing=yes` 时会自动启用。默认：否。</ArgTableRow>
+<ArgTableRow arg="smb-server-user" typ="enum ()">此磁盘自动创建共享的 SMB 用户；新磁盘的默认值取自 [`settings`](/docs/7.25/cli-reference/settings) 中的 `auto-smb-user`。</ArgTableRow>
 <ArgTableRow arg="smb-server-password" typ="string">此磁盘自动创建共享的 SMB 用户的密码。</ArgTableRow>
 <ArgTableRow arg="smb-server-encryption" typ="bool">到此磁盘 SMB 共享的连接是否必须加密。</ArgTableRow>
-<ArgTableRow arg="smb-address" typ="ipAddr">`smb` 客户端要挂载的 SMB 服务器的 IP 地址。请参阅 [SMB](/docs/storage/smb)。</ArgTableRow>
-<ArgTableRow arg="smb-share" typ="string">要在服务器上挂载的共享名称，位于 `smb` 客户端。请参阅 [SMB](/docs/storage/smb)。</ArgTableRow>
-<ArgTableRow arg="smb-user" typ="string">用于身份验证的 SMB 用户，位于 `smb` 客户端。请参阅 [SMB](/docs/storage/smb)。</ArgTableRow>
+<ArgTableRow arg="smb-address" typ="ipAddr">`smb` 客户端要挂载的 SMB 服务器的 IP 地址。请参阅 [SMB](../storage/smb.md)。</ArgTableRow>
+<ArgTableRow arg="smb-share" typ="string">要在服务器上挂载的共享名称，位于 `smb` 客户端。请参阅 [SMB](../storage/smb.md)。</ArgTableRow>
+<ArgTableRow arg="smb-user" typ="string">用于身份验证的 SMB 用户，位于 `smb` 客户端。请参阅 [SMB](../storage/smb.md)。</ArgTableRow>
 <ArgTableRow arg="smb-password" typ="string">SMB 用户的密码，位于 `smb` 客户端。</ArgTableRow>
 <ArgTableRow arg="smb-encryption" typ="bool">与远程 SMB 共享的连接是否加密，位于 `smb` 客户端。</ArgTableRow>
-<ArgTableRow arg="media-sharing" typ="bool">挂载时是否通过 DLNA 媒体服务器（`/ip/media`）共享该设备。在 [`settings`](/docs/cli-reference/settings) 中设置 `auto-media-sharing=yes` 后将自动启用。默认：否。</ArgTableRow>
+<ArgTableRow arg="media-sharing" typ="bool">挂载时是否通过 DLNA 媒体服务器（`/ip/media`）共享该设备。在 [`settings`](/docs/7.25/cli-reference/settings) 中设置 `auto-media-sharing=yes` 后将自动启用。默认：否。</ArgTableRow>
 <ArgTableRow arg="media-interface" typ="iface_enum { none }">该磁盘共享时 DLNA 媒体服务器使用的接口，与 `media-sharing=yes` 一同设置。</ArgTableRow>
-<ArgTableRow arg="tmpfs-max-size" typ="num">`tmpfs` 文件夹的最大大小，使用十进制单位（`100M` 即 100 000 000 字节）。该文件夹仅对存储在其中的文件占用 RAM。未设置大小（读取为 `0`）时，文件夹最多可增长至约一半的 RAM。RouterOS 会累加所有 tmpfs 文件夹的最大大小，将未设置 `tmpfs-max-size` 的文件夹按一半 RAM 计算；当总量超过路由器可提供的容量时，会拒绝新的大小设置（`too much memory requested for tmpfs/ramdisk`）。`print` 中显示的大小会向上取整为完整的 4 KiB 内存页。新值立即生效，对已挂载的文件夹同样如此。重启或断电时，`tmpfs` 中的内容会丢失。详情请参阅 [Tmpfs](/docs/storage/tmpfs)。默认：未设置。</ArgTableRow>
-<ArgTableRow arg="ramdisk-size" typ="num" syscap="storage">使用 `type=ramdisk` 创建的 RAM 块设备大小，向上取整为 16 KiB 的倍数。添加 ramdisk 时不会预留 RAM。重启或断电会将其清空：ramdisk 仍然存在，但为空且没有文件系统，因此需重新格式化。需要 `rose-storage` 软件包。详情请参阅 [Ramdisk](/docs/storage/ramdisk)。</ArgTableRow>
-<ArgTableRow arg="crypted-backend" typ="enum (none)" syscap="storage">要使用 `type=crypted` 加密的驱动器或分区。请参阅 [加密存储](/docs/storage/encrypted-storage)。</ArgTableRow>
-<ArgTableRow arg="encryption-key" typ="string" syscap="storage">用于解密 `crypted` 设备的密钥。请参阅 [加密存储](/docs/storage/encrypted-storage)。</ArgTableRow>
-<ArgTableRow arg="self-encryption-password" typ="string" syscap="storage">在受支持（SED）驱动器上启用 TCG-Opal 自加密的密码；取消设置即禁用自加密。请参阅 [自加密驱动器](/docs/storage/self-encrypting-drives)。</ArgTableRow>
-<ArgTableRow arg="sshfs-address" typ="string">用于 `type=sshfs` 的待挂载 SSH 服务器的地址（IP 地址或主机名）。请参阅 [SSHFS](/docs/storage/sshfs)。</ArgTableRow>
-<ArgTableRow arg="sshfs-port" typ="num">用于 `type=sshfs` 的待连接 SSH 服务器的端口（默认：22）。请参阅 [SSHFS](/docs/storage/sshfs)。</ArgTableRow>
-<ArgTableRow arg="sshfs-user" typ="string">用于 `type=sshfs` 的登录远程 SSH 服务器所用的用户。请参阅 [SSHFS](/docs/storage/sshfs)。</ArgTableRow>
-<ArgTableRow arg="sshfs-password" typ="string">用于 `type=sshfs` 的远程 SSH 用户的密码。请参阅 [SSHFS](/docs/storage/sshfs)。</ArgTableRow>
-<ArgTableRow arg="sshfs-path" typ="string">远程 SSH 服务器上要挂载的路径，用于 `type=sshfs`。请参阅 [SSHFS](/docs/storage/sshfs)。</ArgTableRow>
-<ArgTableRow arg="swap" typ="bool">将该设备用作交换空间。交换空间仅由 Container 使用，其可用大小限制为设备 RAM 的 10 倍。适用于整块磁盘或分区，或使用 `type=file` 的文件。详情请参阅 [Disks](/docs/hardware/disks)。</ArgTableRow>
-<ArgTableRow arg="file-path" typ="file">以块设备方式通过 `type=file` 挂载的文件的路径和名称，例如交换文件（`swap=yes`）或挂载的 `.iso` / `.squashfs` 镜像。删除磁盘条目不会删除该文件。详情请参阅 [Disks](/docs/hardware/disks)。</ArgTableRow>
+<ArgTableRow arg="tmpfs-max-size" typ="num">`tmpfs` 文件夹的最大大小，使用十进制单位（`100M` 即 100 000 000 字节）。该文件夹仅对存储在其中的文件占用 RAM。未设置大小（读取为 `0`）时，文件夹最多可增长至约一半的 RAM。RouterOS 会累加所有 tmpfs 文件夹的最大大小，将未设置 `tmpfs-max-size` 的文件夹按一半 RAM 计算；当总量超过路由器可提供的容量时，会拒绝新的大小设置（`too much memory requested for tmpfs/ramdisk`）。`print` 中显示的大小会向上取整为完整的 4 KiB 内存页。新值立即生效，对已挂载的文件夹同样如此。重启或断电时，`tmpfs` 中的内容会丢失。详情请参阅 [Tmpfs](../storage/tmpfs.md)。默认：未设置。</ArgTableRow>
+<ArgTableRow arg="ramdisk-size" typ="num" syscap="storage">使用 `type=ramdisk` 创建的 RAM 块设备大小，向上取整为 16 KiB 的倍数。添加 ramdisk 时不会预留 RAM。重启或断电会将其清空：ramdisk 仍然存在，但为空且没有文件系统，因此需重新格式化。需要 `rose-storage` 软件包。详情请参阅 [Ramdisk](../storage/ramdisk.md)。</ArgTableRow>
+<ArgTableRow arg="crypted-backend" typ="enum (none)" syscap="storage">要使用 `type=crypted` 加密的驱动器或分区。请参阅 [加密存储](../storage/encrypted-storage.md)。</ArgTableRow>
+<ArgTableRow arg="encryption-key" typ="string" syscap="storage">用于解密 `crypted` 设备的密钥。请参阅 [加密存储](../storage/encrypted-storage.md)。</ArgTableRow>
+<ArgTableRow arg="self-encryption-password" typ="string" syscap="storage">在受支持（SED）驱动器上启用 TCG-Opal 自加密的密码；取消设置即禁用自加密。请参阅 [自加密驱动器](../storage/self-encrypting-drives.md)。</ArgTableRow>
+<ArgTableRow arg="sshfs-address" typ="string">用于 `type=sshfs` 的待挂载 SSH 服务器的地址（IP 地址或主机名）。请参阅 [SSHFS](../storage/sshfs.md)。</ArgTableRow>
+<ArgTableRow arg="sshfs-port" typ="num">用于 `type=sshfs` 的待连接 SSH 服务器的端口（默认：22）。请参阅 [SSHFS](../storage/sshfs.md)。</ArgTableRow>
+<ArgTableRow arg="sshfs-user" typ="string">用于 `type=sshfs` 的登录远程 SSH 服务器所用的用户。请参阅 [SSHFS](../storage/sshfs.md)。</ArgTableRow>
+<ArgTableRow arg="sshfs-password" typ="string">用于 `type=sshfs` 的远程 SSH 用户的密码。请参阅 [SSHFS](../storage/sshfs.md)。</ArgTableRow>
+<ArgTableRow arg="sshfs-path" typ="string">远程 SSH 服务器上要挂载的路径，用于 `type=sshfs`。请参阅 [SSHFS](../storage/sshfs.md)。</ArgTableRow>
+<ArgTableRow arg="swap" typ="bool">将该设备用作交换空间。交换空间仅由 Container 使用，其可用大小限制为设备 RAM 的 10 倍。适用于整块磁盘或分区，或使用 `type=file` 的文件。详情请参阅 [磁盘](../hardware/disks.md)。</ArgTableRow>
+<ArgTableRow arg="file-path" typ="file">以块设备方式通过 `type=file` 挂载的文件的路径和名称，例如交换文件（`swap=yes`）或挂载的 `.iso` / `.squashfs` 镜像。删除磁盘条目不会删除该文件。详情请参阅 [磁盘](../hardware/disks.md)。</ArgTableRow>
 <ArgTableRow arg="file-size" typ="num">创建 `type=file` 设备时文件的大小，例如 `file-size=1G`。</ArgTableRow>
 <ArgTableRow arg="file-offset" typ="num">块设备在文件中起始的偏移量，例如 `file-offset=0`。</ArgTableRow>
 </ArgTable>
@@ -157,7 +153,7 @@ translation_source: "tm"
 <ArgTableRow arg="nvme-tcp-server-secret" typ="string" syscap="storage">NVMe-over-TCP 服务器用于验证来自发起端的连接的密钥。</ArgTableRow>
 <ArgTableRow arg="nvme-tcp-secret" typ="string" syscap="storage">用于验证连接到 NVMe-over-TCP 服务器的密钥。</ArgTableRow>
 <ArgTableRow arg="sshfs-local-user" typ="string">运行 SSHFS 挂载所使用的本地 RouterOS 用户，例如 `admin`。只读。</ArgTableRow>
-<ArgTableRow arg="io-ops" typ="num">设备上的 I/O 操作总数，如 [`monitor-traffic`](/docs/cli-reference/monitor-traffic) 所示。</ArgTableRow>
+<ArgTableRow arg="io-ops" typ="num">设备上的 I/O 操作总数，如 [`monitor-traffic`](/docs/7.25/cli-reference/monitor-traffic) 所示。</ArgTableRow>
 <ArgTableRow arg="io-errors" typ="num">设备上的 I/O 错误总数。</ArgTableRow>
 <ArgTableRow arg="read-ops" typ="num">读取操作总数。</ArgTableRow>
 <ArgTableRow arg="read-ops-per-second" typ="num">每秒读取操作数。</ArgTableRow>
@@ -180,7 +176,7 @@ translation_source: "tm"
 <ArgTableRow arg="discard-time" typ="time">丢弃操作花费的时间。</ArgTableRow>
 <ArgTableRow arg="flush-ops" typ="num">刷新操作总数。</ArgTableRow>
 <ArgTableRow arg="flush-time" typ="time">刷新操作所花费的时间。</ArgTableRow>
-<ArgTableRow arg="temperature" typ="num">驱动器温度，单位为摄氏度，由 S.M.A.R.T.（storage 软件包）报告。请参阅 [S.M.A.R.T. 信息](/docs/hardware/disks/smart)指南和 [`smart-info`](/docs/cli-reference/disk/smart-info)。</ArgTableRow>
+<ArgTableRow arg="temperature" typ="num">驱动器温度，单位为摄氏度，由 S.M.A.R.T.（storage 软件包）报告。请参阅 [S.M.A.R.T. 信息](../hardware/disks/smart.md)指南和 [`smart-info`](./disk/smart-info.md)。</ArgTableRow>
 <ArgTableRow arg="temperatures" typ="multi { array-id, slot: num
  }">驱动器各传感器的温度（摄氏度），每个传感器槽位对应一个条目。</ArgTableRow>
 <ArgTableRow arg="critical-warning" typ="ubit (spare-space, temperature, reliability-degraded, read-only, volatile-backup-failed)">驱动器报告的严重警告位掩码：`spare-space`（可用备用空间低于 `available-spare-threshold`）、`temperature`（温度超出范围）、`reliability-degraded`、`read-only`（设备进入只读模式）和 `volatile-backup-failed`。</ArgTableRow>

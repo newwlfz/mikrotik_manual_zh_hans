@@ -5,6 +5,9 @@ tags:
   - 'mpls'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/mpls
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 MPLS 即 MultiProtocol Label Switching。MPLS 不使用 IP 路由，而是根据附加到数据包上的标签来决定数据包的转发（出接口和下一跳路由器），而不是依据 IP 头中的字段（例如目的地址）和路由表。这种方式加快了转发过程，因为下一跳查找比路由查找（查找最长匹配前缀）更简单。

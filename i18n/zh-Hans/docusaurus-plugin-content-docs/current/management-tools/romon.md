@@ -9,6 +9,9 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/romon
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 RoMON（Router Management Overlay Network）在路由器之间构建独立的 MAC 层对等发现和数据转发网络。RoMON 数据包使用 EtherType 0x88bf 和目的组播 MAC 01:80:c2:00:88:bf，并且独立于 L2 或 L3 配置进行处理：即使路由器的 IP 配置、路由或防火墙出现故障，仍可通过 RoMON 访问该路由器。这使得 RoMON 成为进入配置错误路由器的恢复路径，每次经过一个覆盖跳。

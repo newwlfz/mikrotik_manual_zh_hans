@@ -9,9 +9,6 @@ tags:
   - 'stp'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/multi-chassis-link-aggregation-group
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
 sidebar_label: "多机箱链路聚合组"
 ---
 

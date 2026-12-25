@@ -2,6 +2,9 @@
 title: "cloud"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/cloud
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -9,7 +12,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 ## ip/cloud
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ddns-enabled" typ="enum (auto | yes)"></ArgTableRow>
 <ArgTableRow arg="ddns-update-interval" typ="alt { ddns-update-interval: enum (none) { none:0 }
 , ddns-update-interval: time [1m .. ]
@@ -19,7 +22,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="vpn-prefer-relay-code" typ="string" syscap="cloud-vpn"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="public-address" typ="ipAddr"></ArgTableRow>
 <ArgTableRow arg="public-address-ipv6" typ="ip6Addr"></ArgTableRow>
 <ArgTableRow arg="dns-name" typ="string"></ArgTableRow>

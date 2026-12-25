@@ -2,16 +2,12 @@
 title: "filter"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/firewall/filter
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## ip/firewall/filter 
-**类型：** Directory
+## ip/firewall/filter
+**类型：** 目录
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="all" typ="switch"></ArgTableRow>
@@ -44,7 +40,7 @@ translation_source: "tm"
 - `tcp-reset` - 发送设置了 RST 标志的 TCP 段。
 - `icmp-admin-prohibited` - 发送 ICMP 地址禁止消息。ICMP 类型 3，代码 13
 </ArgTableRow>
-<ArgTableRow arg="hw-offload" typ="bool" syscap="crs_prestera">启用或禁用 [FastTrack 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading#offloading-fasttrack-connections)。仅在[支持 FastTrack 卸载的交换机](/docs/bridging-and-switching/l3-hardware-offloading)上以及设置了 `action=fasttrack-connection` 时受支持。</ArgTableRow>
+<ArgTableRow arg="hw-offload" typ="bool" syscap="crs_prestera">启用或禁用 [FastTrack 硬件卸载](../../../bridging-and-switching/l3-hardware-offloading.md#offloading-fasttrack-connections)。仅在[支持 FastTrack 卸载的交换机](../../../bridging-and-switching/l3-hardware-offloading.md)上以及设置了 `action=fasttrack-connection` 时受支持。</ArgTableRow>
 <ArgTableRow arg="tcp-flags" typ="super { !,
 , flags: multi { array-id, array-id, flag: super { !
 , flag: enum (fin | syn | rst | psh | ack | urg | ece | cwr) { fin:0, syn:1, rst:2, psh:3, ack:4, urg:5, ece:6, cwr:7 }

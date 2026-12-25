@@ -30,7 +30,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="nexthop" typ="address (flags=46i)" mandatory="1"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="peer" typ="object { peer-id: composite { id: ipAddr
 , namespace: num
  }

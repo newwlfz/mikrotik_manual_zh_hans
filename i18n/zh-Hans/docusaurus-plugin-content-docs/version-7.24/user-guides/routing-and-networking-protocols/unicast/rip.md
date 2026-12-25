@@ -6,6 +6,9 @@ tags:
   - 'rip'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/rip
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 MikroTik RouterOS 实现 RIP 版本 2（RFC 2453）。不支持版本 1（RFC 1058）。

@@ -9,6 +9,9 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Internet Group Management Protocol（IGMP）Proxy 将 IPv4 多播从一个上游接口转发到下游接口，无需多播路由协议。在以下方面，它遵循 [RFC 4605](https://www.rfc-editor.org/rfc/rfc4605) 基于 IGMP 的转发模型：

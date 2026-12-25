@@ -8,9 +8,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "用户管理器"
-translated_at: "2026-12-23T16:32:16.838Z"
+translated_at: "2026-12-25T02:54:45.496Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "iceman-contributor-free"
 translation_source: "memory"
 ---
 

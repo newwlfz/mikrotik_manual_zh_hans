@@ -2,10 +2,6 @@
 title: "area"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/ospf/area
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "tm"
 ## routing/ospf/area 
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
@@ -24,7 +20,7 @@ translation_source: "tm"
 <ArgTableRow arg="name" typ="string">区域名称</ArgTableRow>
 <ArgTableRow arg="instance" typ="enum" mandatory="1">该区域所属的 OSPF 实例的名称。</ArgTableRow>
 <ArgTableRow arg="area-id" typ="ipAddr">OSPF 区域标识符。如果路由器在多个区域中包含网络，则必须始终存在一个 `area-id=0.0.0.0` 的区域（骨干区域）。骨干区域始终包含所有区域边界路由器。骨干区域负责在非骨干区域之间分发路由信息。骨干区域必须连续，即不得存在断开的部分。但是，区域边界路由器无需与骨干区域物理连接——可通过虚链路模拟与其连接。</ArgTableRow>
-<ArgTableRow arg="type" typ="enum (default | stub | nssa)">区域类型。有关区域类型的详情，请参阅 [OSPF 用户指南](/docs/user-guides/routing-and-networking-protocols/unicast/ospf)。</ArgTableRow>
+<ArgTableRow arg="type" typ="enum (default | stub | nssa)">区域类型。有关区域类型的详情，请参阅 [OSPF 用户指南](../../../user-guides/routing-and-networking-protocols/unicast/ospf.md)。</ArgTableRow>
 <ArgTableRow arg="no-summaries" typ="switch">标志参数，设置后该区域将不会在存根区域中泛洪汇总 LSA。</ArgTableRow>
 <ArgTableRow arg="default-cost" typ="num" unset="1">注入到该区域的 LSA 的默认开销。如果未设置该值，则不会生成存根区域 type-3 默认 LSA。</ArgTableRow>
 <ArgTableRow arg="nssa-translator" typ="enum (candidate | no | yes)" unset="1">
@@ -35,6 +31,6 @@ translation_source: "tm"
 </ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="transit-capable" typ="bool"></ArgTableRow>
 </ArgTable>

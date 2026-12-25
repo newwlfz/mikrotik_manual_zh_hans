@@ -2,10 +2,6 @@
 title: "upnp"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/upnp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ip/upnp
 **类型：** 设置目录
 
-Universal Plug and Play （UPnP） 服务设置。该服务在每个[内部接口](/docs/cli-reference/ip/interfaces)的 UDP 端口 1900 上响应 SSDP 发现，在 TCP 端口 2828 上响应控制连接。此菜单中的任何更改都会重启服务：所有动态端口映射将被删除，客户端必须重新请求。配置示例请参阅 [UPnP 指南页面](../../firewall-and-quality-of-service/upnp.md)。
+Universal Plug and Play （UPnP） 服务设置。该服务在每个[内部接口](/docs/7.25/cli-reference/ip/interfaces)的 UDP 端口 1900 上响应 SSDP 发现，在 TCP 端口 2828 上响应控制连接。此菜单中的任何更改都会重启服务：所有动态端口映射将被删除，客户端必须重新请求。配置示例请参阅 [UPnP 指南页面](../../firewall-and-quality-of-service/upnp.md)。
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">启用 UPnP 服务。默认：no。</ArgTableRow>

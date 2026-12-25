@@ -8,9 +8,6 @@ tags:
   - 'publish-subscribe'
 source: https://manual.mikrotik.com/docs/internet-of-things/mqtt
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
 ---
 
 MQTT 是 OASIS 和 ISO 的开放标准，是一种轻量级的发布-订阅协议，用于在设备之间传输消息。典型的 MQTT 部署包含三种角色：

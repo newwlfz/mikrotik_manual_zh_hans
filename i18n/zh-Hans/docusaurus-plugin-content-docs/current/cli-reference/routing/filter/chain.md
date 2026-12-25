@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 可在 BGP/OSPF 或其他路由协议配置中引用的过滤规则链动态列表。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 </ArgTable>

@@ -14,7 +14,7 @@ translation_source: "tm"
 **系统能力：** musicswitch
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
@@ -38,7 +38,7 @@ translation_source: "tm"
 **系统能力：** rbswitch and oldswitch
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>

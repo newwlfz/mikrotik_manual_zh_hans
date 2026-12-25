@@ -3,6 +3,9 @@ title: "cAP"
 slug: /cap
 source: https://manual.mikrotik.com/hardware/cap
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 本指南可下载为 <a href="/assets/files/cap-327b1ccd87567d9c12fb6e7dc6e6e159.pdf" target="_blank" rel="noopener">PDF 文件</a>。

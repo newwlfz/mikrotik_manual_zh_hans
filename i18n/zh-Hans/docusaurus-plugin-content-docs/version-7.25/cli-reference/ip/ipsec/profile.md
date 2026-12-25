@@ -2,16 +2,12 @@
 title: "profile"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/ipsec/profile
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## ip/ipsec/profile 
-**类型：** Directory
+## ip/ipsec/profile
+**类型：** 目录
 
 配置文件定义了在 Phase 1 期间用于 IKE 协商的参数集。这些参数可与其他对等体配置共享。
 

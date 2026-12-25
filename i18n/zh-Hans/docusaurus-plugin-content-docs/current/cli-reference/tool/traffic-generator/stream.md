@@ -12,7 +12,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **类型：** Directory
 定义生成的流量流：速率、数据包大小、数据包模板和 CPU 核心绑定。请参阅 [Traffic Generator](../../../diagnostics-monitoring-and-troubleshooting.md) 指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
 </ArgTable>

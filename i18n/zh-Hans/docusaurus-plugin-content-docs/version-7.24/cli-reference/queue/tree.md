@@ -2,6 +2,9 @@
 title: "tree"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/queue/tree
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -9,12 +12,12 @@ captured_at: '2026-12-12T06:36:03.410Z'
 ## queue/tree 
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="parent" typ="enum (global) { global:0xfffff4 }" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="packet-mark" typ="multi { array-id, packet-mark: enum
@@ -29,7 +32,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="bucket-size" typ="num"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="bytes" typ="num"></ArgTableRow>
 <ArgTableRow arg="packets" typ="num"></ArgTableRow>
 <ArgTableRow arg="dropped" typ="num"></ArgTableRow>

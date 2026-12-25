@@ -2,6 +2,9 @@
 title: "process"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/stats/process
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -33,11 +36,11 @@ Columns: TASKS, PRIVATE-MEM-BLOCKS, SHARED-MEM-BLOCKS, PSS, RSS, VMS, RETIRED, I
 12 Global memory                           256.0KiB                                        global     0     0  
 ```
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="A" typ="abandoned">abandoned</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="tasks" typ="multi { task: string
  }"></ArgTableRow>
 <ArgTableRow arg="private-mem-blocks" typ="num"></ArgTableRow>

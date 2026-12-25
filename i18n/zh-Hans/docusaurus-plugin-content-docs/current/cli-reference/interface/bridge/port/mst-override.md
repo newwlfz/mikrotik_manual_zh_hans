@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/interface/bridge/port/mst-override"
 title: "mst-override"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/mst-override
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -24,6 +27,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="internal-path-cost" typ="num">该端口在 MST 实例中的路径开销。在朝向区域根网桥的端口上设置：优先选择路径开销较低的端口。未设置值时，端口将根据接口速率和网桥 `port-cost-mode` 使用自动路径开销。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="debug-info" typ="string"></ArgTableRow>
 </ArgTable>

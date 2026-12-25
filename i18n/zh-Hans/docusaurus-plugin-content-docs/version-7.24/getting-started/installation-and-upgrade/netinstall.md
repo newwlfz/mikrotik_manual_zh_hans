@@ -5,6 +5,9 @@ tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/netinstall
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Netinstall 是一款用于在 MikroTik 设备上安装和重新安装 RouterOS 的工具。它可用于恢复无法访问的设备、执行全新安装，或在系统损坏或配置错误时重新安装 RouterOS。

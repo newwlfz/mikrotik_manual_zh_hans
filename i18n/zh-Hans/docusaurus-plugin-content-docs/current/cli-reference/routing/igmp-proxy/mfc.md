@@ -4,9 +4,9 @@ sidebar_position: 2
 title: "mfc"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/igmp-proxy/mfc
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
+translated_at: "2026-12-25T02:54:45.496Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "iceman-contributor-free"
 translation_source: "tm"
 ---
 
@@ -20,7 +20,7 @@ translation_source: "tm"
 
 RouterOS 支持 IGMP Proxy 的静态组播转发规则。如果添加了静态规则，该组的所有动态规则都将被忽略。仅当配置了 IGMP-proxy 接口（应设置上游和下游接口）时，这些规则才会生效，否则这些规则不会生效。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="A" typ="active">active</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>

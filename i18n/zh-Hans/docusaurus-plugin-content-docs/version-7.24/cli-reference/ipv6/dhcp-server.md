@@ -2,10 +2,6 @@
 title: "dhcp-server"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ipv6/dhcp-server
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## ipv6/dhcp-server
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
@@ -48,6 +44,6 @@ translation_source: "llm"
 <ArgTableRow arg="ignore-ia-na-bindings" typ="bool">服务器将忽略客户端发送消息中的 IA_NA 选项，并将其视为消息中不含这些选项。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="duid" typ="string"></ArgTableRow>
 </ArgTable>

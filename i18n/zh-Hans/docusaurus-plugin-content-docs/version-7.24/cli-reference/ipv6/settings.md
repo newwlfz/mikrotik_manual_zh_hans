@@ -2,16 +2,12 @@
 title: "settings"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ipv6/settings
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## ipv6/settings 
-**类型：** Settings Directory
+**类型：** 设置目录
 
 该菜单用于配置各种与 IPv6 相关的内核参数和系统级网络参数。这些设置控制操作系统如何处理 IP 流量和网络通信。
 
@@ -23,14 +19,14 @@ translation_source: "tm"
 <ArgTableRow arg="disable-ipv6" typ="bool">全局禁用或启用 IPv6。禁用后，可阻止生成链路本地地址。</ArgTableRow>
 <ArgTableRow arg="forward" typ="bool">启用或禁用接口间的数据包转发。</ArgTableRow>
 <ArgTableRow arg="multipath-hash-policy" typ="enum (l3 | l4 | l3-inner) { l3:0, l4:1, l3-inner:2 }">
-为 [ECMP](/docs/user-guides/routing-and-networking-protocols/routing-decision#multipath-ecmp-routes) 路由指定 IPv6 哈希策略：
+为 [ECMP](../../user-guides/routing-and-networking-protocols/routing-decision.md#multipath-ecmp-routes) 路由指定 IPv6 哈希策略：
 - l3 - 对源 IP、目的 IP、流标签和 IP 协议进行三层哈希。
 - l3-inner - 进行三层哈希，或在可用时进行内层三层哈希。
 - l4 - 对源 IP、目的 IP、IP 协议、源端口和目的端口进行四层哈希。
-启用 [L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading) 后，由硬件转发的 ECMP 使用交换机芯片自身的哈希掩码，该掩码对 TCP/UDP 包含 L4 端口；所配置的策略会被忽略。FastTrack 卸载的连接遵循内核 FIB 查找，并可能选择不同的 nexthop。[FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 按 L3 缓存路由。
+启用 [L3 硬件卸载](../../bridging-and-switching/l3-hardware-offloading.md) 后，由硬件转发的 ECMP 使用交换机芯片自身的哈希掩码，该掩码对 TCP/UDP 包含 L4 端口；所配置的策略会被忽略。FastTrack 卸载的连接遵循内核 FIB 查找，并可能选择不同的 nexthop。[FastPath](../../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path) 按 L3 缓存路由。
 </ArgTableRow>
 <ArgTableRow arg="accept-redirects" typ="bool">接受或拒绝 ICMP 重定向消息。在主机上启用，在路由器上禁用。</ArgTableRow>
-<ArgTableRow arg="accept-router-advertisements" typ="enum (no | yes-if-forwarding-disabled | yes) { no:0, yes-if-forwarding-disabled:1, yes:2 }">控制是否接受路由器通告（RA）消息。启用后，路由器使用[无状态地址配置](/docs/system-information-and-utilities/neighbor-discovery)获取地址。</ArgTableRow>
+<ArgTableRow arg="accept-router-advertisements" typ="enum (no | yes-if-forwarding-disabled | yes) { no:0, yes-if-forwarding-disabled:1, yes:2 }">控制是否接受路由器通告（RA）消息。启用后，路由器使用[无状态地址配置](../../system-information-and-utilities/neighbor-discovery.md)获取地址。</ArgTableRow>
 <ArgTableRow arg="accept-router-advertisements-on" typ="enum">指定用于监听传入路由器通告（RA）的接口。</ArgTableRow>
 <ArgTableRow arg="disable-link-local-address" typ="bool">对非 VPN 接口禁用自动生成链路本地地址。需要手动配置链路本地地址时使用。</ArgTableRow>
 <ArgTableRow arg="stale-neighbor-detect-interval" typ="num">设置系统检查过期 IPv6 邻居条目并对其进行探测以验证可达性的间隔。</ArgTableRow>
@@ -46,7 +42,7 @@ translation_source: "tm"
 - 1024 MiB 或更高时为 16384
 将值设置为高于默认值会增加内存耗尽的风险。
 </ArgTableRow>
-<ArgTableRow arg="allow-fast-path" typ="bool">为 IPv6 流量启用 [Fast Path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path)。</ArgTableRow>
+<ArgTableRow arg="allow-fast-path" typ="bool">为 IPv6 流量启用 [Fast Path](../../firewall-and-quality-of-service/packet-flow-in-routeros.md#fast-path)。</ArgTableRow>
 </ArgTable>
 Fasttrack 和 fastpath 的值为自该功能上次启用或系统重启以来的累计值。
 

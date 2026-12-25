@@ -6,6 +6,9 @@ tags:
   - 'nat'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/upnp
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 MikroTik RouterOS 支持 Universal Plug and Play（UPnP）架构，可在个人计算机与联网设备或家用电器之间实现透明的点对点网络连接。

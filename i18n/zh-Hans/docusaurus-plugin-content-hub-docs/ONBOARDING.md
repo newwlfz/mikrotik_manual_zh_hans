@@ -1,5 +1,8 @@
 ---
 
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 # 添加新语言：维护者操作手册 {#adding-a-new-language-maintainer-runbook}

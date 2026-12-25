@@ -3,19 +3,15 @@ sidebar_key: "cli-reference/iot/bluetooth/advertisers"
 title: "advertisers"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/advertisers
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:52:34.777Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## iot/bluetooth/advertisers 
+## iot/bluetooth/advertisers
 **软件包：** iot
-**类型：** Directory
+**类型：** 目录
 
-每个 Bluetooth 设备的广播者设置。已启用的广播者会发送广播数据包，其载荷由选定的 [`ad-structures`](/docs/cli-reference/iot/bluetooth/advertisers/ad-structures) 构建。菜单中每个 Bluetooth 设备对应一个条目。请参阅 [Bluetooth](/docs/internet-of-things)。
+每个 Bluetooth 设备的广播者设置。已启用的广播者会发送广播数据包，其载荷由选定的 [`ad-structures`](./advertisers/ad-structures.md) 构建。菜单中每个 Bluetooth 设备对应一个条目。请参阅 [Bluetooth](../../../internet-of-things.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">广播者已禁用，设备不会发送任何广播数据包。广播者默认禁用。使用 `enable` 或 `disabled=no` 启用它。</ArgTableRow>
@@ -44,7 +40,7 @@ translation_source: "tm"
 - `no` - 扩展广播。有效载荷最大可达 191 字节，主信道和次信道同时使用。蓝牙芯片仅支持传统广播的设备会以 `only legacy payloads supported` 拒绝该值。
 </ArgTableRow>
 <ArgTableRow arg="ad-structures" typ="multi { array-id, structure: enum
- }">组成广播数据包载荷（AdvData）的 [`ad-structures`](/docs/cli-reference/iot/bluetooth/advertisers/ad-structures) 名称，以逗号分隔。总大小超过广播类型限制的列表将被拒绝。默认值：空。</ArgTableRow>
+ }">组成广播数据包载荷（AdvData）的 [`ad-structures`](./advertisers/ad-structures.md) 名称，以逗号分隔。总大小超过广播类型限制的列表将被拒绝。默认值：空。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="只读参数" c2="类型" c3="描述">

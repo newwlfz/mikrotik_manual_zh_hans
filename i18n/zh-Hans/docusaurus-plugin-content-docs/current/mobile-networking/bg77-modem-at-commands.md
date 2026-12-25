@@ -3,6 +3,9 @@ sidebar_key: "mobile-networking/bg77-modem-at-commands"
 title: "BG77 调制解调器 AT 命令"
 source: https://manual.mikrotik.com/docs/mobile-networking/bg77-modem-at-commands
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 sidebar_label: "BG77 调制解调器 AT 命令"
 ---
 

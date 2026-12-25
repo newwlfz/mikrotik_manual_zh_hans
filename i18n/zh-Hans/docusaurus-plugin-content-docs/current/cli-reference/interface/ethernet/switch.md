@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/interface/ethernet/switch"
 title: "switch"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -87,7 +90,7 @@ IPv4 组播桥接的查找模式。
 <ArgTableRow arg="bypass-l2-security-check-filter-for" typ="ubit (eapol, ripv1, dhcpv4, dhcpv6, igmp, mld, arp, nd, pppoe-discovery)">从策略规则安全检查中排除的协议（arp、dhcpv4、dhcpv6、eapol、igmp、mld、nd、pppoe-discovery、ripv1）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum"></ArgTableRow>
 </ArgTable>
 
@@ -97,7 +100,7 @@ IPv4 组播桥接的查找模式。
 
 设备的交换芯片，每个芯片一个条目，包含镜像和三层硬件卸载设置。芯片具有哪些属性取决于其型号，请参阅 [交换芯片功能](../../../bridging-and-switching/switch-chip-features.md) 和 [Marvell Prestera 交换芯片功能](../../../bridging-and-switching/marvell-prestera-switch-chip-features.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 

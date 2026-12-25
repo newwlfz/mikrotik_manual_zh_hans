@@ -2,10 +2,6 @@
 title: "ingress-vlan-translation"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "tm"
 
 入方向 VLAN 转换表最多支持每个端口 15 个条目。可以从数据包头部选择一个或多个字段，用于在入方向 VLAN 转换表中查找。第一个匹配条目中配置的 S-VLAN 或 C-VLAN（或两者）将分配给该数据包。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
@@ -51,7 +47,7 @@ translation_source: "tm"
 </ArgTable>
 下表列出了会触发已设置特定 VLAN 格式的规则的流量；请注意，带有 VLAN ID 0 标签的流量属于特殊情况，也会被纳入考虑。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
 | **any** | Accepts:Untagged trafficTagged trafficTagged traffic with priority setVLAN 0 trafficVLAN 0 traffic with priority set |
 | **priority-tagged-or-tagged** | Accepts:Tagged trafficTagged traffic with priority setVLAN 0 trafficVLAN 0 traffic with priority set |

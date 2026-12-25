@@ -4,6 +4,9 @@ sidebar_position: 2
 title: "instance"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/ospf/instance
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -13,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 OSPF 实例保存协议版本、router ID、重分发和过滤设置。区域、接口模板和静态邻居通过名称引用该实例。请参阅 [OSPF 配置指南](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>

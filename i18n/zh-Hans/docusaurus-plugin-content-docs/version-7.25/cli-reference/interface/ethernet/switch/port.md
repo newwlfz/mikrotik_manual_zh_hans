@@ -2,10 +2,6 @@
 title: "port"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/port
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 **系统能力：** musicswitch
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
@@ -100,7 +96,7 @@ translation_source: "tm"
 <ArgTableRow arg="policy-drop-counter-includes" typ="ubit (ingress-policing, ingress-acl, egress-policing, egress-acl)">用于统计交换机端口 policy-drop-packet 计数器丢弃的数据包数量的自定义 include。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="ingress-customer-tpid" typ="num"></ArgTableRow>
 <ArgTableRow arg="egress-customer-tpid" typ="num"></ArgTableRow>
@@ -362,7 +358,7 @@ translation_source: "tm"
 **系统能力：** rbswitch
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="R" typ="running"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
@@ -383,7 +379,7 @@ translation_source: "tm"
 <ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">三层硬件卸载。通过此端口进行硬件路由。仅在设置为 `no` 时禁用往返此特定端口的硬件路由。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="switch" typ="enum"></ArgTableRow>
 <ArgTableRow arg="driver-rx-byte" typ="multi { counter: num

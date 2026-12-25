@@ -14,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 将 DSCP 值匹配到 QoS 配置文件。带有 `automap=yes` 的配置文件会为其 DSCP 值添加动态条目（`D` 标志）；针对相同值的静态条目会替换该动态条目。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

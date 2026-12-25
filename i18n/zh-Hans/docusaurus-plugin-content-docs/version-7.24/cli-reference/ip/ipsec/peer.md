@@ -13,7 +13,7 @@ translation_source: "llm"
 ## ip/ipsec/peer
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="R" typ="responder">responder</ArgTableRow>
@@ -36,7 +36,7 @@ translation_source: "llm"
 <ArgTableRow arg="ppk-secret" typ="string">具有 “static-ppk-secret” ID 的静态 PPK 密钥，在对等端不存在一次性密钥/psk 时使用；确保该密钥具有 256 位熵</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="current-address" typ="alt { ipv6: ip6Addr
 , ip: ipAddr
  }"></ArgTableRow>

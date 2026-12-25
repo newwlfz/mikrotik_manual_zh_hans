@@ -2,6 +2,9 @@
 title: "settings"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/poe/settings
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **系统能力：**（poe 或 poe-in）和 poesettings
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ether1-poe-in-long-cable" typ="bool" syscap="poeattiny"></ArgTableRow>
 <ArgTableRow arg="psu-max-power" typ="num" syscap="poepwrchg"></ArgTableRow>
 <ArgTableRow arg="psu1-max-power" typ="num" syscap="poepwrchg"></ArgTableRow>
@@ -24,7 +27,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 <ArgTableRow arg="poe-in-max-power" typ="num" syscap="poepwrchg"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="version" typ="string" syscap="poeattiny"></ArgTableRow>
 <ArgTableRow arg="routerboard-max-self-power" typ="num" syscap="poepwrchg"></ArgTableRow>
 <ArgTableRow arg="routerboard-max-total-power" typ="num" syscap="poepwrchg"></ArgTableRow>

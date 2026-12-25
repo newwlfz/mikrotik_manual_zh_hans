@@ -6,6 +6,9 @@ tags:
   - 'tunnel'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/ipip
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 IPIP（IP-in-IP）是 RFC 2003 中定义的一种简单隧道协议，它将 IP 数据包封装在另一个 IP 首部中，以便在两个端点之间传输流量。在 RouterOS 中，可使用 IPIP 跨越中间 IP 网络在路由器之间创建点对点隧道。

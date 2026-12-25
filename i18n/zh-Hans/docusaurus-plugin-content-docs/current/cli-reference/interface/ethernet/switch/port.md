@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/interface/ethernet/switch/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -11,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **系统能力：** musicswitch
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
@@ -97,7 +100,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="policy-drop-counter-includes" typ="ubit (ingress-policing, ingress-acl, egress-policing, egress-acl)">用于统计交换机端口 policy-drop-packet 计数器丢弃的数据包数量的自定义 include。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="ingress-customer-tpid" typ="num"></ArgTableRow>
 <ArgTableRow arg="egress-customer-tpid" typ="num"></ArgTableRow>

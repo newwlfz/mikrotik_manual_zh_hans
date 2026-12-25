@@ -18,7 +18,7 @@ translation_source: "llm"
 
 用于限制哪些地址可以通过 Modbus TCP 发送哪些功能码的规则。请参阅 [Modbus](../../../internet-of-things.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 

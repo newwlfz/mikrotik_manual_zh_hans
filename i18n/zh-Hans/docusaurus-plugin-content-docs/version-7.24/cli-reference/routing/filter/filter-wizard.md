@@ -2,10 +2,6 @@
 title: "filter-wizard"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/filter/filter-wizard
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -172,6 +168,6 @@ translation_source: "llm"
 <ArgTableRow arg="rpki-verify" typ="enum" unset="1">在当前链中启用来自指定 RPKI 组的 RPKI 验证</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="result" typ="string"></ArgTableRow>
 </ArgTable>

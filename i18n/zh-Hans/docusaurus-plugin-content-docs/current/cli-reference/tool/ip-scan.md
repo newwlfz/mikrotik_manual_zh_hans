@@ -4,6 +4,9 @@ sidebar_position: 10
 title: "ip-scan"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/ip-scan
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -14,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 查找网络中的主机，仅支持 IPv4。指定 `address-range` 时，路由器会探测该范围内的每个地址，并列出应答的主机；仅指定 `interface` 时，它会将接口上看到的第一个数据包的 /24 作为范围，并扫描该子网。扫描会持续运行，直到你停止它，或运行 `duration` 指定的时长。示例请参阅 [IP Scan](./ip-scan.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dhcp">dhcp</ArgTableRow>
 </ArgTable>
 

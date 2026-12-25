@@ -5,6 +5,9 @@ tags:
   - 'macsec'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/macsec
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 MACsec（Media Access Control Security）协议是 Ethernet 网络中采用的一种标准安全技术，用于确保通过物理介质传输的数据的机密性、完整性和真实性。MACsec 由 IEEE 802.1AE 标准定义。

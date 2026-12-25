@@ -2,6 +2,9 @@
 title: "scan"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/caps-man/interface/scan
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 **软件包：** wireless-rep
 **类型：** 命令
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="A" typ="active"></ArgTableRow>
 <ArgTableRow arg="P" typ="privacy"></ArgTableRow>
 <ArgTableRow arg="R" typ="routeros-network"></ArgTableRow>
@@ -20,13 +23,13 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="B" typ="bridge"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum"></ArgTableRow>
 <ArgTableRow arg="save-file" typ="string"></ArgTableRow>
 <ArgTableRow arg="rounds" typ="num"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="macAddr"></ArgTableRow>
 <ArgTableRow arg="ssid" typ="string"></ArgTableRow>
 <ArgTableRow arg="channel" typ="string"></ArgTableRow>

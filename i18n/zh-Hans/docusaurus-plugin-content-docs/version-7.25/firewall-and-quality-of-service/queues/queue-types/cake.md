@@ -7,6 +7,9 @@ tags:
   - 'flow-isolation'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/queues/queue-types/cake
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 CAKE（Common Applications Kept Enhanced）是一种具有整形能力的队列规则，结合了 COBALT 主动队列管理、缺额模式整形器、DRR++ 流隔离、简化的 DiffServ 处理和链路层开销补偿。

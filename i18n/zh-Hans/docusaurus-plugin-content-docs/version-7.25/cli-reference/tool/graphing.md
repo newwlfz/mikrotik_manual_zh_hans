@@ -2,18 +2,14 @@
 title: "graphing"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/graphing
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## tool/graphing 
-**类型：** Settings Directory
+**类型：** 设置目录
 
-通用绘图设置：收集的数据写入系统存储的频率，以及图表网页的刷新频率。绘制哪些内容、哪些用户可以查看，由 [`interface`](/docs/cli-reference/tool/graphing/interface)、[`queue`](/docs/cli-reference/tool/graphing/queue) 和 [`resource`](/docs/cli-reference/tool/graphing/resource) 中的规则决定；路由器默认没有配置任何规则。详情请参阅 [绘图](/docs/diagnostics-monitoring-and-troubleshooting/graphing)。
+通用绘图设置：收集的数据写入系统存储的频率，以及图表网页的刷新频率。绘制哪些内容、哪些用户可以查看，由 [`interface`](./graphing/interface.md)、[`queue`](./graphing/queue.md) 和 [`resource`](./graphing/resource.md) 中的规则决定；路由器默认没有配置任何规则。详情请参阅 [绘图](../../diagnostics-monitoring-and-troubleshooting/graphing.md)。
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="store-every" typ="enum (5min | hour | 24hours) { 5min:1, hour:2, 24hours:3 }">

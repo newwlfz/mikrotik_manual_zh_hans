@@ -4,10 +4,6 @@ sidebar_position: 3
 title: "transceive"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/modbus/transceive
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -27,7 +23,7 @@ translation_source: "llm"
 <ArgTableRow arg="rx-switch-offset" typ="num"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="num"></ArgTableRow>
 <ArgTableRow arg="function" typ="num"></ArgTableRow>
 <ArgTableRow arg="data" typ="string"></ArgTableRow>

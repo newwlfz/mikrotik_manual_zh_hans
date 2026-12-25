@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/interface/wireless/nstreme-dual"
 title: "nstreme-dual"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/nstreme-dual
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -11,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **软件包：** wireless-rep
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="R" typ="running"></ArgTableRow>
 </ArgTable>
@@ -50,6 +53,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="framer-limit" typ="num">最大帧大小。默认值：`2560`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="mac-address" typ="macAddr"></ArgTableRow>
 </ArgTable>

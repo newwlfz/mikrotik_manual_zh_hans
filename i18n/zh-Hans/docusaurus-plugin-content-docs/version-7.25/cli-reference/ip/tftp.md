@@ -2,18 +2,14 @@
 title: "tftp"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/tftp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## ip/tftp 
-**类型：** Directory
+**类型：** 目录
 
-TFTP 服务器的访问规则。只要存在至少一条规则，服务器即运行（`/ip/service` 中 UDP 端口 69 上的动态 `tftpd` 条目）。系统按顺序检查每项请求与规则的匹配情况，第一条与客户端地址和请求文件名匹配的规则决定处理结果；未匹配任何规则的请求将被拒绝，并返回 `permission denied!`。参阅 [TFTP](/docs/system-information-and-utilities/tftp)。
+TFTP 服务器的访问规则。只要存在至少一条规则，服务器即运行（`/ip/service` 中 UDP 端口 69 上的动态 `tftpd` 条目）。系统按顺序检查每项请求与规则的匹配情况，第一条与客户端地址和请求文件名匹配的规则决定处理结果；未匹配任何规则的请求将被拒绝，并返回 `permission denied!`。参阅 [TFTP](../../system-information-and-utilities/tftp.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">该规则已禁用，不会使用。</ArgTableRow>

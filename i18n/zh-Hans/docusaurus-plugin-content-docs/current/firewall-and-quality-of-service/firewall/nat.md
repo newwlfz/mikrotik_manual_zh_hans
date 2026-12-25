@@ -9,6 +9,9 @@ tags:
   - 'destination-nat'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 网络地址转换（NAT）允许本地网络中的主机在内部使用一组 IP 地址，而在外部使用另一组地址。NAT 路由器会重写进出本地网络的数据包的地址。

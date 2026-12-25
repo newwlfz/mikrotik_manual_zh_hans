@@ -2,6 +2,9 @@
 title: "sniffer"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/tool/sniffer
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -9,7 +12,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 ## tool/sniffer 
 **类型：** 设置目录
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="only-headers" typ="bool"></ArgTableRow>
 <ArgTableRow arg="memory-limit" typ="num"></ArgTableRow>
 <ArgTableRow arg="memory-scroll" typ="bool"></ArgTableRow>
@@ -111,6 +114,6 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="quick-show-frame" typ="bool"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="running" typ="bool"></ArgTableRow>
 </ArgTable>

@@ -7,6 +7,9 @@ tags:
   - 'vxlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/vxlan
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 VXLAN（Virtual eXtensible Local Area Network）通过路由式 IP 网络承载二层帧。它使用 UDP 和 24 位 VXLAN Network Identifier（VNI）来区分覆盖网络。更大的标识符空间解决了 IEEE 802.1Q 的 4096 个 VLAN 限制。[RFC 7348](https://www.rfc-editor.org/rfc/rfc7348) 定义了该协议。

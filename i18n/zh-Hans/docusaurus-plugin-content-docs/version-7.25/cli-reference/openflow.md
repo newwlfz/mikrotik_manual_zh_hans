@@ -16,7 +16,7 @@ translation_source: "llm"
 
 此菜单列出 OpenFlow 客户端的配置。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 

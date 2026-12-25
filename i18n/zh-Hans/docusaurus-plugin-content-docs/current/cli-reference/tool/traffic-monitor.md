@@ -4,6 +4,9 @@ sidebar_position: 27
 title: "traffic-monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-monitor
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -13,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 阈值触发：当接口的发送或接收速率越过阈值时，运行[脚本](../../developer-guides/scripting.md)（`on-event`）。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
 </ArgTable>

@@ -6,10 +6,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/firewall/address-lists
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "地址列表"
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-25T02:54:45.496Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_model: "iceman-contributor-free"
+translation_source: "memory"
 ---
 
 以下示例会创建一个动态地址列表，列出连接到路由器 23 端口（telnet）的用户，并在 5 分钟内丢弃来自这些用户的所有后续流量。此外，该地址列表还将包含一条 192.0.34.166/32（[www.example.com](http://www.example.com)）的静态地址列表条目：

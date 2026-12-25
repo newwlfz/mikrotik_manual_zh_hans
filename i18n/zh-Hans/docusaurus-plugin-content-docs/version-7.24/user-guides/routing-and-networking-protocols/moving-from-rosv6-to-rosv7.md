@@ -9,9 +9,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "从 ROSv6 迁移到 ROSv7"
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-25T02:54:45.496Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "iceman-contributor-free"
 translation_source: "memory"
 ---
 

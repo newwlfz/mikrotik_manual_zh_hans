@@ -9,10 +9,6 @@ tags:
   - 'rstp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 Spanning Tree Protocol（STP）可使具有冗余链路的二层网络免于环路。以环状连接的网桥，或使用多条线缆交叉连接的两个网桥，会形成环路，使同一帧的副本泛洪整个网络。STP 通过选举一个根网桥来解决此问题。同一二层域中的所有网桥都会交换网桥协议数据单元（BPDU），其中包含各自到根网桥路径的信息，随后每个网桥决定使用自己的哪些端口到达根网桥。会形成环路的端口将停止转发，而所有网桥仍能相互可达。IEEE 802.1D（STP 和 RSTP）与 IEEE 802.1Q（MSTP）详细描述了这些协议。

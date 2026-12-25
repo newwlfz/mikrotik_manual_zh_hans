@@ -2,18 +2,14 @@
 title: "action"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/system/logging/action
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## system/logging/action 
-**类型：** Directory
+**类型：** 目录
 
-用于存储或发送 [`/system/logging`](/docs/cli-reference/system) 中规则所选消息的动作。默认动作为 `memory`（`/log` 显示的缓冲区）、`disk`（名为 `log` 的文件）、`echo`（已打开的终端会话）和 `remote`（syslog 服务器，未设置地址）。每个 memory 动作都有各自的缓冲区，[`clear`](/docs/cli-reference/system/logging/action/clear) 可清空该缓冲区。详情请参阅 [日志](/docs/diagnostics-monitoring-and-troubleshooting/log)。
+用于存储或发送 [`/system/logging`](/docs/7.25/cli-reference/system) 中规则所选消息的动作。默认动作为 `memory`（`/log` 显示的缓冲区）、`disk`（名为 `log` 的文件）、`echo`（已打开的终端会话）和 `remote`（syslog 服务器，未设置地址）。每个 memory 动作都有各自的缓冲区，[`clear`](./action/clear.md) 可清空该缓冲区。详情请参阅 [日志](../../../diagnostics-monitoring-and-troubleshooting/log.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default">默认操作之一：`memory`、`disk`、`echo` 和 `remote`。</ArgTableRow>
@@ -21,7 +17,7 @@ translation_source: "tm"
 </ArgTable>
 
 <ArgTable c1="参数" c2="类型" c3="描述">
-<ArgTableRow arg="name" typ="string" mandatory="1">操作名称，仅限字母和数字。规则通过该名称引用操作；对于 `target=memory`，它也是 [`/log`](/docs/log) 的 `buffer` 字段中显示的缓冲区名称。</ArgTableRow>
+<ArgTableRow arg="name" typ="string" mandatory="1">操作名称，仅限字母和数字。规则通过该名称引用操作；对于 `target=memory`，它也是 [`/log`](/docs/7.25/log) 的 `buffer` 字段中显示的缓冲区名称。</ArgTableRow>
 <ArgTableRow arg="target" typ="enum (memory | disk | echo | remote | email | script) { memory:0, disk:1, echo:2, remote:3, email:4, script:5 }" mandatory="1">
 消息的去向：
 - `memory` - 将其保留在以该操作命名的内存缓冲区中，可通过 `/log/print` 查看。重启后缓冲区为空。
@@ -32,7 +28,7 @@ translation_source: "tm"
 - `script` - 为每条消息运行脚本（`script`）。
 </ArgTableRow>
 <ArgTableRow arg="memory-lines" typ="num">缓冲区保留的条目数，`1..65535`。缓冲区已满时，每条新条目会丢弃最旧的条目，除非已设置 `memory-stop-on-full`。默认值：1000。</ArgTableRow>
-<ArgTableRow arg="memory-stop-on-full" typ="bool">当为 `yes` 时，缓冲区保留前 `memory-lines` 条条目，并丢弃新条目，直到使用 [`clear`](/docs/cli-reference/system/logging/action/clear) 将其清空。默认值：no。</ArgTableRow>
+<ArgTableRow arg="memory-stop-on-full" typ="bool">当为 `yes` 时，缓冲区保留前 `memory-lines` 条条目，并丢弃新条目，直到使用 [`clear`](./action/clear.md) 将其清空。默认值：no。</ArgTableRow>
 <ArgTableRow arg="disk-file-name" typ="string">日志文件的名称，不带扩展名。该操作写入 `<name>.0.txt`；当该文件已满时，它会变为 `<name>.1.txt`，并开始新的 `<name>.0.txt`。要写入其他磁盘或文件夹，请将其名称放在前面，例如 `usb1/log`。文件夹必须存在，否则该操作会被拒绝并返回 `bad disk file name`。两个磁盘操作不能使用相同的文件名。默认值：log。</ArgTableRow>
 <ArgTableRow arg="disk-lines-per-file" typ="num">在操作开始新文件之前，每个文件中的行数，`1..65535`。默认值：1000。</ArgTableRow>
 <ArgTableRow arg="disk-file-count" typ="num">该操作保留的文件数量，`1..65535`。当开始新文件且达到该数量时，最旧的文件及其条目将被丢弃。默认值：2。</ArgTableRow>
@@ -57,7 +53,7 @@ translation_source: "tm"
 - `tcp` - 一个 TCP 连接。服务器不可达期间记录的日志消息（所有远程动作合计）最多 1000 条会保存在内存中，并在连接恢复后发送；缓冲区已满时，较新的消息会被丢弃。`default` 和 `syslog` 消息在流中没有分隔符；通过 TCP 发送时请使用 `cef`。
 - `tls` - 与 `tcp` 相同，但使用 TLS 加密（`check-certificate`）。
 </ArgTableRow>
-<ArgTableRow arg="check-certificate" typ="bool">对于 `remote-protocol=tls`：是否根据 [`/certificate`](/docs/cli-reference/certificate) 中的受信任证书验证服务器证书。验证失败时，路由器不会发送，并记录 `ssld,error client session, logging, remote IP: <address>, ssl: no trusted CA certificate found`，稍后重试。证书中的名称不会与服务器地址进行比较，因此仅信任日志服务器的 CA。默认：否。</ArgTableRow>
+<ArgTableRow arg="check-certificate" typ="bool">对于 `remote-protocol=tls`：是否根据 [`/certificate`](../../certificate.md) 中的受信任证书验证服务器证书。验证失败时，路由器不会发送，并记录 `ssld,error client session, logging, remote IP: <address>, ssl: no trusted CA certificate found`，稍后重试。证书中的名称不会与服务器地址进行比较，因此仅信任日志服务器的 CA。默认：否。</ArgTableRow>
 <ArgTableRow arg="cef-event-delimiter" typ="string">每条 `cef` 消息末尾添加的字符，通过 UDP 时也如此。默认：`\r\n`。</ArgTableRow>
 <ArgTableRow arg="syslog-time-format" typ="enum (bsd-syslog | iso8601)">
 `syslog` 消息的时间格式：
@@ -93,12 +89,12 @@ translation_source: "tm"
 - `info`（6）- 信息性消息。
 - `debug`（7）- 调试消息。
 </ArgTableRow>
-<ArgTableRow arg="email-to" typ="string">邮件操作发送到的地址。每条匹配的消息都作为独立的邮件发送，其主题和正文为 `<topics> <message>`，并通过 [`/tool/e-mail`](/docs/cli-reference/tool/e-mail) 中设置的 SMTP 服务器、端口、TLS 模式和发件人发送。详情请参阅 [邮件](/docs/system-information-and-utilities/e-mail)。</ArgTableRow>
+<ArgTableRow arg="email-to" typ="string">邮件操作发送到的地址。每条匹配的消息都作为独立的邮件发送，其主题和正文为 `<topics> <message>`，并通过 [`/tool/e-mail`](../../tool/e-mail.md) 中设置的 SMTP 服务器、端口、TLS 模式和发件人发送。详情请参阅 [邮件](../../../system-information-and-utilities/e-mail.md)。</ArgTableRow>
 <ArgTableRow arg="email-cc" typ="multi { array-id, cc: string
  }">电子邮件操作的附加收件人，位于 CC 头中。允许使用多个地址。</ArgTableRow>
-<ArgTableRow arg="email-start-tls" typ="bool">电子邮件操作不使用：STARTTLS 遵循 [`/tool/e-mail`](/docs/cli-reference/tool/e-mail) 中的 `tls` 设置。默认：否。</ArgTableRow>
+<ArgTableRow arg="email-start-tls" typ="bool">电子邮件操作不使用：STARTTLS 遵循 [`/tool/e-mail`](../../tool/e-mail.md) 中的 `tls` 设置。默认：否。</ArgTableRow>
 <ArgTableRow arg="remember" typ="bool">对于 `target=echo`：保留在没有打开终端会话时记录的日志消息，并在下次登录时打印一次。默认：是。</ArgTableRow>
 <ArgTableRow arg="add-topics-string" typ="bool">对于 `remote-log-format=syslog`：将主题放在消息前面，格式为 `<PRI><time> <identity> <topics> <message>`。`default` 格式始终包含主题。默认：否。</ArgTableRow>
-<ArgTableRow arg="script" typ="enum ()">对于 `target=script`：对每条匹配的消息运行 [`/system/script`](/docs/cli-reference/script) 中的脚本。脚本会获得变量 `$topics`（以文本形式表示的主题，例如 `system,error,critical`）和 `$message`。脚本仍在运行时匹配到的消息将被跳过，脚本自身记录的日志消息不会再次触发该脚本。</ArgTableRow>
+<ArgTableRow arg="script" typ="enum ()">对于 `target=script`：对每条匹配的消息运行 [`/system/script`](/docs/7.25/cli-reference/script) 中的脚本。脚本会获得变量 `$topics`（以文本形式表示的主题，例如 `system,error,critical`）和 `$message`。脚本仍在运行时匹配到的消息将被跳过，脚本自身记录的日志消息不会再次触发该脚本。</ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum ()">远程操作发起连接所使用的 VRF。默认值：main。</ArgTableRow>
 </ArgTable>

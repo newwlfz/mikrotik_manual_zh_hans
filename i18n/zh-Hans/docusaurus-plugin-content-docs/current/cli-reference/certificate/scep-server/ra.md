@@ -10,7 +10,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## certificate/scep-server/ra
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="C" typ="smart-card-key">smart-card-key</ArgTableRow>
 </ArgTable>
@@ -27,7 +27,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="on-smart-card" typ="bool">将私钥存储在智能卡上</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="req-fingerprint" typ="string"></ArgTableRow>
 <ArgTableRow arg="ca-fingerprint" typ="string"></ArgTableRow>
 <ArgTableRow arg="status" typ="string"></ArgTableRow>

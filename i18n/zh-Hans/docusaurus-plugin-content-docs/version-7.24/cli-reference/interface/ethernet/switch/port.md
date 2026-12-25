@@ -14,11 +14,11 @@ translation_source: "llm"
 **系统能力：** musicswitch
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="ingress-customer-tpid-override" typ="num"></ArgTableRow>
 <ArgTableRow arg="egress-customer-tpid-override" typ="num"></ArgTableRow>
 <ArgTableRow arg="ingress-service-tpid-override" typ="num"></ArgTableRow>
@@ -87,7 +87,7 @@ translation_source: "llm"
 <ArgTableRow arg="policy-drop-counter-includes" typ="ubit (ingress-policing, ingress-acl, egress-policing, egress-acl)"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="ingress-customer-tpid" typ="num"></ArgTableRow>
 <ArgTableRow arg="egress-customer-tpid" typ="num"></ArgTableRow>
@@ -349,7 +349,7 @@ translation_source: "llm"
 **系统能力：** rbswitch
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="R" typ="running"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
@@ -370,7 +370,7 @@ translation_source: "llm"
 <ArgTableRow arg="l3-hw-offloading" typ="bool" syscap="crs_prestera">三层硬件卸载。通过此端口进行硬件路由。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="switch" typ="enum"></ArgTableRow>
 <ArgTableRow arg="driver-rx-byte" typ="multi { counter: num

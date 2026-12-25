@@ -2,10 +2,6 @@
 title: "acl"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/acl
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -20,7 +16,7 @@ translation_source: "tm"
 受硬件限制，无法在特定端口上匹配广播/多播流量。请使用端口隔离、在入站端口丢弃流量，或使用 VLAN 过滤，以防止转发某些广播/多播流量。
 :::
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
@@ -86,12 +82,12 @@ translation_source: "tm"
 - `mpls-unicast` - MPLS 单播 (0x8847)
 - `mvrp` - 多 VLAN 注册协议 (0x88F5)
 - `non-ip` - 非互联网协议第 4 版（非 0x0800）
-- `packing-compr` - 带压缩 [IP packing](/docs/cli-reference/ip/packing) 的封装数据包 (0x9001)
-- `packing-simple` - 带简单 [IP packing](/docs/cli-reference/ip/packing) 的封装数据包 (0x9000)
+- `packing-compr` - 带压缩 [IP packing](../../../ip/packing.md) 的封装数据包 (0x9001)
+- `packing-simple` - 带简单 [IP packing](../../../ip/packing.md) 的封装数据包 (0x9000)
 - `pppoe` - PPPoE 会话阶段 (0x8864)
 - `pppoe-discovery` - PPPoE 发现阶段 (0x8863)
 - `rarp` - 反向地址解析协议 (0x8035)
-- `romon` - Router Management Overlay Network [RoMON](/docs/management-tools/romon) (0x88BF)
+- `romon` - Router Management Overlay Network [RoMON](../../../../management-tools/romon.md) (0x88BF)
 - `service-vlan` - 运营商桥接 IEEE 802.1ad 和最短路径桥接 IEEE 802.1aq (0x88A8)
 - `vlan` - VLAN 标记帧 IEEE 802.1Q 和具有 NNI 兼容性的最短路径桥接 IEEE 802.1aq (0x8100)
 </ArgTableRow>

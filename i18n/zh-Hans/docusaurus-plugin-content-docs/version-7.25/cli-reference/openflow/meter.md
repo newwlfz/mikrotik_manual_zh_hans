@@ -16,7 +16,7 @@ translation_source: "llm"
 
 子菜单列出控制器安装的流量表。流量表支持在输出前和应用动作指令前进行速率监控。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="inactive"></ArgTableRow>
 </ArgTable>
 

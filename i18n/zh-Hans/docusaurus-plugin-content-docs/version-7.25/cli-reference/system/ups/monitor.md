@@ -2,6 +2,9 @@
 title: "monitor"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/system/ups/monitor
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 **软件包：** ups
 **类型：** 命令
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="on-line" typ="bool"></ArgTableRow>
 <ArgTableRow arg="on-battery" typ="bool"></ArgTableRow>
 <ArgTableRow arg="transfer-cause" typ="string"></ArgTableRow>

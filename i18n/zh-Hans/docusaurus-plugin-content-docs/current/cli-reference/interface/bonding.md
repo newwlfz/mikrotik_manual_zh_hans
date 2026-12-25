@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/interface/bonding"
 title: "bonding"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bonding
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -12,7 +15,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 [Bonding](./bonding.md) 用于高可用性解决方案中。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled.</ArgTableRow>
 <ArgTableRow arg="R" typ="running">running.</ArgTableRow>
 </ArgTable>

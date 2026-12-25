@@ -19,6 +19,6 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }">路径的 AS 号，以逗号分隔，例如 `as-path=1234,5678`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="result" typ="string">`match` or `no match`.</ArgTableRow>
 </ArgTable>

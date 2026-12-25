@@ -4,10 +4,6 @@ sidebar_position: 3
 title: "decode-ad"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/bluetooth/decode-ad
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 -----------

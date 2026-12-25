@@ -14,7 +14,7 @@ translation_source: "llm"
 **系统能力：** musicswitch
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
@@ -27,6 +27,6 @@ translation_source: "llm"
 <ArgTableRow arg="dei-for-red" typ="num">用于红色数据包的 Policer DEI 重映射值。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="priority" typ="num"></ArgTableRow>
 </ArgTable>

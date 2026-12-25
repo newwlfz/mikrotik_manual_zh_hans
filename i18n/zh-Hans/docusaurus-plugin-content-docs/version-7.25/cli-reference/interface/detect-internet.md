@@ -2,10 +2,6 @@
 title: "detect-internet"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/detect-internet
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## interface/detect-internet
 **类型：** 设置目录
 
-Detect Internet 设置会根据接口链路、经由该接口的路由，以及 `cloud.mikrotik.com` 是否通过该接口在 UDP 端口 30000 上响应，为 `detect-interface-list` 中的每个接口确定一个状态（参见 [`state`](/docs/cli-reference/interface/state)），并将这些接口添加到此处设置的 LAN、WAN 和 internet 接口列表中。参见 [检测互联网](../../diagnostics-monitoring-and-troubleshooting/detect-internet.md)。
+Detect Internet 设置会根据接口链路、经由该接口的路由，以及 `cloud.mikrotik.com` 是否通过该接口在 UDP 端口 30000 上响应，为 `detect-interface-list` 中的每个接口确定一个状态（参见 [`state`](/docs/7.25/cli-reference/interface/state)），并将这些接口添加到此处设置的 LAN、WAN 和 internet 接口列表中。参见 [检测互联网](../../diagnostics-monitoring-and-troubleshooting/detect-internet.md)。
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="detect-interface-list" typ="enum">Detect Internet 监听的接口列表。`none` 会关闭 Detect Internet。默认值：none。</ArgTableRow>

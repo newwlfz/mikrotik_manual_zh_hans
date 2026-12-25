@@ -4,6 +4,9 @@ sidebar_position: 2
 title: "interface-template"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/rip/interface-template
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -13,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 接口模板用于选择 RIP 实例运行的接口，并设置 RIP 如何使用这些接口。`/routing/rip/interface` 列出匹配的接口。详情请参阅 [RIP](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 

@@ -2,10 +2,6 @@
 title: "bandwidth-server"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/bandwidth-server
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T02:17:05.621Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -17,7 +13,7 @@ translation_source: "llm"
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="enabled" typ="bool">服务器是否响应测试。默认：yes。</ArgTableRow>
-<ArgTableRow arg="authenticate" typ="bool">客户端是否必须使用其用户组拥有 `test` 和 `winbox` 策略的用户登录（请参阅 [`/user/group`](/docs/user/group)）。设为 `no` 时，任何能访问 TCP 端口 2000 的用户都可以运行会加重路由器及其链路负载的测试；不要让可从互联网访问的路由器关闭此选项。默认：yes。</ArgTableRow>
+<ArgTableRow arg="authenticate" typ="bool">客户端是否必须使用其用户组拥有 `test` 和 `winbox` 策略的用户登录（请参阅 [`/user/group`](/docs/7.25/user/group)）。设为 `no` 时，任何能访问 TCP 端口 2000 的用户都可以运行会加重路由器及其链路负载的测试；不要让可从互联网访问的路由器关闭此选项。默认：yes。</ArgTableRow>
 <ArgTableRow arg="allocate-udp-ports-from" typ="num">UDP 端口范围的起始端口。服务器和客户端从该端口向上分配用于测试数据的 UDP 端口，例如：服务器使用 2192，客户端的 20 个流使用 2448 到 2467；防火墙必须在两个方向上允许 UDP 访问这些端口。范围 `1000..64000`。默认：2000。</ArgTableRow>
 <ArgTableRow arg="max-sessions" typ="num">最大同时测试数。计数的是测试数，而不是其连接数。当运行的测试达到此数量时，新测试将得到 `can not connect`。单个测试使用的连接数也不能超过此值：当 `max-sessions=1` 时，只能运行 `connection-count=1` 的测试。范围 `1..1000`。默认：100。</ArgTableRow>
 <ArgTableRow arg="allowed-addresses4" typ="object { address: ipPrefix

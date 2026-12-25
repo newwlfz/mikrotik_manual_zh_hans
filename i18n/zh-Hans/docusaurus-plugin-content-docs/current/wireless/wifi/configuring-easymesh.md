@@ -11,6 +11,9 @@ tags:
   - 'agent'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-easymesh
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 sidebar_label: "配置 EasyMesh"
 ---
 

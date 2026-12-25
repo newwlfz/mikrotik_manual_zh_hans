@@ -9,6 +9,9 @@ tags:
   - 'queue-types'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/red
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Random Early Drop（RED）是一个用于所有流量的队列，类似于 FIFO 队列。区别在于其丢弃数据包的方式。RED 根据平均队列大小进行处理：

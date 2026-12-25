@@ -3,10 +3,6 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/port
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 ---
 
 -----------
@@ -19,7 +15,7 @@ translation_source: "llm"
 
 默认情况下，所有端口均为 untrusted，并使用默认 QoS 配置文件（Best-Effort，PCP=0，DSCP=0）。在此默认状态下，出向数据包中的优先级字段会被清除。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 <ArgTableRow arg="R" typ="running"></ArgTableRow>
 </ArgTable>

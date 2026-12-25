@@ -7,6 +7,9 @@ tags:
   - 'tls'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/sstp
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Secure Socket Tunneling Protocol（SSTP）将 Point-to-Point Protocol（PPP）流量封装在 Transport Layer Security（TLS）会话中，以便通过互联网提供安全的远程访问。SSTP 在 TCP 端口 443 上使用 HTTPS，使 VPN 流量能够通过大多数防火墙、网络地址转换（NAT）设备和通常允许标准 Web 流量的代理服务器。

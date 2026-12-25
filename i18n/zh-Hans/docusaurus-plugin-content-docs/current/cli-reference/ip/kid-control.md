@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/ip/kid-control"
 title: "kid-control"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/kid-control
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -80,7 +83,7 @@ Kid Control 的 Profiles：每天允许的时间以及孩子设备的速率限�
  }">周六中 `rate-limit` 不适用的时间段（不限制速率的时段）。该设置本身不授予访问权限：在允许的时间段之外，设备仍保持封锁状态。默认值：空。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="pause-left" typ="time"></ArgTableRow>
 <ArgTableRow arg="pause-till" typ="date"></ArgTableRow>
 </ArgTable>

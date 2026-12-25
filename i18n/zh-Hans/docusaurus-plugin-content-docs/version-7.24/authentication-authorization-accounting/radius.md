@@ -7,6 +7,9 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/radius
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 RADIUS（Remote Authentication Dial-In User Service 的缩写）是一种远程服务器，为各种网络设备提供认证和计费功能。RADIUS 认证和计费使 ISP 或网络管理员能够通过一台服务器在整个大型网络中管理 PPP 用户接入和计费。MikroTik RouterOS 具有 RADIUS 客户端，可对[路由器本地](./user.md)[用户](./user.md)、[HotSpot](./hotspot-captive-portal.md)、[PPP](../mobile-networking/ppp.md) 和 ISDN 连接进行认证。从 RADIUS 服务器收到的属性会覆盖默认配置文件中设置的属性，但如果某些参数未收到，则取自相应的默认配置文件。

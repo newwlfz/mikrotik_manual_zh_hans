@@ -2,6 +2,9 @@
 title: "tunnel"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/mpls/traffic-eng/tunnel
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,13 +13,13 @@ captured_at: '2026-12-12T06:36:03.410Z'
 **条件：** !smips
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 <ArgTableRow arg="F" typ="forwarding"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string" mandatory="1"></ArgTableRow>
 <ArgTableRow arg="vrf" typ="enum" unset="1"></ArgTableRow>
 <ArgTableRow arg="from-address" typ="address (flags=46)" unset="1"></ArgTableRow>
@@ -43,7 +46,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="reoptimize-interval" typ="time" unset="1"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="session" typ="string"></ArgTableRow>
 <ArgTableRow arg="forwarding-on" typ="string"></ArgTableRow>
 <ArgTableRow arg="primary" typ="string"></ArgTableRow>

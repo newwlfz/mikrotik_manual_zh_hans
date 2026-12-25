@@ -16,7 +16,7 @@ translation_source: "llm"
 
 将 DSCP 值与 QoS 配置文件进行匹配。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

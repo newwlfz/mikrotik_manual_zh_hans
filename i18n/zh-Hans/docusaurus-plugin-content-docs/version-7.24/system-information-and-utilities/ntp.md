@@ -6,6 +6,9 @@ tags:
   - 'time-synchronization'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/ntp
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 RouterOS 主软件包包含网络时间协议（NTP）客户端与服务器功能，该功能基于 RFC5905。

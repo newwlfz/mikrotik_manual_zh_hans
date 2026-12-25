@@ -7,9 +7,6 @@ captured_at: '2026-12-24T07:50:15.627Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-24T09:31:18.467Z"
-translation_provider: "com"
-translation_model: "Xing4.1-Preview"
 sidebar_label: "文档更新 - 2026 年 9 月 30 日"
 ---
 

@@ -4,6 +4,9 @@ sidebar_position: 14
 title: "netwatch"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/netwatch
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -13,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 使用 simple、ICMP、TCP、HTTP、HTTPS 和 DNS 探测监控网络主机，并在状态变化时运行脚本。请参阅 [Netwatch](./netwatch.md) 指南。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 

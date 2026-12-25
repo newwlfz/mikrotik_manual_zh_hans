@@ -14,7 +14,7 @@ translation_source: "llm"
 **系统能力：** rbswitch 和 crs_prestera
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 <ArgTableRow arg="R" typ="running"></ArgTableRow>
 </ArgTable>
@@ -36,7 +36,7 @@ translation_source: "llm"
 <ArgTableRow arg="egress-rate-queue7" typ="num" syscap="switch-rate"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="switch" typ="enum"></ArgTableRow>
 <ArgTableRow arg="tx-packet" typ="multi { counter: num

@@ -6,6 +6,9 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/flood-ping
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Flood Ping 工具是 RouterOS 中的一款诊断实用工具，用于以尽可能高的速率向目标主机持续发送 ICMP echo 请求流。它主要用于对网络稳定性进行压力测试，并在高流量条件下测量数据包丢失或延迟。

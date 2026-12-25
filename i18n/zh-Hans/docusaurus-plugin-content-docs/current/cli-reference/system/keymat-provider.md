@@ -10,7 +10,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## system/keymat-provider
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 

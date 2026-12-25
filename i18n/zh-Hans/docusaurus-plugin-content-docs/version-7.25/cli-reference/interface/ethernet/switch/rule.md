@@ -2,10 +2,6 @@
 title: "rule"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/rule
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 **系统能力：** rbswitch
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
@@ -23,7 +19,7 @@ translation_source: "tm"
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="switch" typ="enum" mandatory="1">匹配规则适用的交换机组。</ArgTableRow>
 <ArgTableRow arg="ports" typ="multi { array-id, port: enum
- }" syscap="!crs_prestera">匹配规则将应用于入站流量的交换机接口。可选择多个端口和支持 [硬件卸载的绑定](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-feature-support) 接口。注意，无法选择 `switch1-cpu` 端口。如果 `ports` 属性留空，规则将应用于所有交换机接口。</ArgTableRow>
+ }" syscap="!crs_prestera">匹配规则将应用于入站流量的交换机接口。可选择多个端口和支持 [硬件卸载的绑定](../../../../bridging-and-switching/l3-hardware-offloading.md#l3hw-feature-support) 接口。注意，无法选择 `switch1-cpu` 端口。如果 `ports` 属性留空，规则将应用于所有交换机接口。</ArgTableRow>
 <ArgTableRow arg="src-mac-address" typ="super { address: macAddr
 , [mask] /macAddr
  }">匹配源 MAC 地址和掩码。</ArgTableRow>
@@ -73,7 +69,7 @@ translation_source: "tm"
  }">
 按指定内容更改目的端口，允许多个端口，包括交换机 CPU 端口。
 - 如果该设置留空（例如 `new-dst-ports=""`），数据包将被丢弃；
-- 如果指定了端口或[硬件卸载绑定](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding)接口，数据包将被重定向到该端口。仅支持单个端口或绑定接口；
+- 如果指定了端口或[硬件卸载绑定](../../../../bridging-and-switching/marvell-prestera-switch-chip-features.md#bonding)接口，数据包将被重定向到该端口。仅支持单个端口或绑定接口；
 - 如果使用 `all` 参数，数据包将被允许传递到出口处理而不会被丢弃；
 - 如果未使用此参数，数据包将按原样接受。
 </ArgTableRow>
@@ -83,11 +79,11 @@ translation_source: "tm"
 <ArgTableRow arg="keep-qos-fields" typ="bool" syscap="crs_prestera">是否保留 QoS 字段（PCP、DSCP）的原始值（`yes`），还是将其替换为已分配 QoS 配置文件中的值（`no`）？仅在设置了 `new-qos-profile` 时相关。</ArgTableRow>
 <ArgTableRow arg="new-vlan-id" typ="num">将 VLAN ID 更改为指定的值。需要 `vlan-filtering=yes`。</ArgTableRow>
 <ArgTableRow arg="new-vlan-priority" typ="num">更改 VLAN 优先级（优先级代码点）。需要 `vlan-filtering=yes`。</ArgTableRow>
-<ArgTableRow arg="new-vrf" typ="enum" syscap="crs_prestera">将入口流量分配给指定的 VRF。需要交换机芯片支持[硬件卸载 VRF](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-feature-support)。在不支持 VRF 的交换机（98DX3xxx 和 98DX2xxx 系列）上，将 `new-vrf` 设置为 `main` 以外的任何值都将被视为 `redirect-to-cpu=yes`。</ArgTableRow>
+<ArgTableRow arg="new-vrf" typ="enum" syscap="crs_prestera">将入口流量分配给指定的 VRF。需要交换机芯片支持[硬件卸载 VRF](../../../../bridging-and-switching/l3-hardware-offloading.md#l3hw-feature-support)。在不支持 VRF 的交换机（98DX3xxx 和 98DX2xxx 系列）上，将 `new-vrf` 设置为 `main` 以外的任何值都将被视为 `redirect-to-cpu=yes`。</ArgTableRow>
 <ArgTableRow arg="rate" typ="num">为匹配的流量设置入口流量限制（比特每秒）。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="packets" typ="num" syscap="crs_prestera"></ArgTableRow>
 <ArgTableRow arg="bytes" typ="num" syscap="crs_prestera"></ArgTableRow>
 <ArgTableRow arg="internal-priority" typ="num"></ArgTableRow>

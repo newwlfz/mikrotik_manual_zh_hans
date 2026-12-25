@@ -7,6 +7,9 @@ tags:
   - 'qos'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/nv2
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Nv2 是 MikroTik 开发的专有无线协议，用于 Atheros 802.11 无线芯片。它基于 TDMA（时分多址）媒体访问技术，与普通 802.11 设备所用的 CSMA（载波侦听多路访问）技术不同。TDMA 解决了隐藏节点问题并提升媒体利用率，从而带来更好的吞吐量和时延——在 PtMP 网络中尤为明显。

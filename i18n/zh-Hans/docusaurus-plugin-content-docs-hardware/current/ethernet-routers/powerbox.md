@@ -3,6 +3,9 @@ title: "PowerBox"
 slug: /powerbox
 source: https://manual.mikrotik.com/hardware/powerbox
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 本指南可下载为 <a href="/assets/files/powerbox-482000eb90347bc76c3c2f41f1130514.pdf" target="_blank" rel="noopener">PDF 文件</a>。

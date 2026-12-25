@@ -2,18 +2,14 @@
 title: "start"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/sniffer/start
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## tool/sniffer/start 
-**类型：** Command
+**类型：** 命令
 
-使用 [`/tool/sniffer`](/docs/cli-reference/tool) 中的设置启动嗅探器。过滤器参数使用去掉 `filter-` 前缀的 `filter-*` 设置（`interface`、`ip-address`、`port`、`ip-protocol`），`vlan-id` 对应 `filter-vlan`。传入过滤器参数时，本次运行仅使用给定的过滤器；已保存的过滤器不适用，也不会更改。嗅探器运行期间，路由器会关闭 IPv4 快速路径，FastTrack 也随之关闭。执行 [`stop`](/docs/cli-reference/tool/sniffer/stop) 后，捕获的数据包供 [`packet`](/docs/cli-reference/tool/sniffer/packet)、[`protocol`](/docs/cli-reference/tool/sniffer/protocol)、[`host`](/docs/cli-reference/tool/sniffer/host) 和 [`connection`](/docs/cli-reference/tool/sniffer/connection) 使用，在内存中保留 10 分钟或直至下次启动。详情请参阅[数据包嗅探器](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer)。
+使用 [`/tool/sniffer`](/docs/7.25/cli-reference/tool) 中的设置启动嗅探器。过滤器参数使用去掉 `filter-` 前缀的 `filter-*` 设置（`interface`、`ip-address`、`port`、`ip-protocol`），`vlan-id` 对应 `filter-vlan`。传入过滤器参数时，本次运行仅使用给定的过滤器；已保存的过滤器不适用，也不会更改。嗅探器运行期间，路由器会关闭 IPv4 快速路径，FastTrack 也随之关闭。执行 [`stop`](./stop.md) 后，捕获的数据包供 [`packet`](./packet.md)、[`protocol`](./protocol.md)、[`host`](./host.md) 和 [`connection`](./connection.md) 使用，在内存中保留 10 分钟或直至下次启动。详情请参阅[数据包嗅探器](../../../diagnostics-monitoring-and-troubleshooting/packet-sniffer.md)。
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="object { interface: iface_enum

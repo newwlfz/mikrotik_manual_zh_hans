@@ -7,6 +7,9 @@ tags:
   - 'ipsec'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/l2tp
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 本节介绍 L2TP 示例。可用其配置 LAC 与 LNS 场景以及相关的 L2TP 互操作案例。

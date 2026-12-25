@@ -5,6 +5,9 @@ tags:
   - 'ssh'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/ssh
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 RouterOS 提供用于远程管理路由器的 SSH（SSH v2）服务器，以及用于从路由器连接到其他设备的 SSH 客户端。客户端有两个命令：[`/system/ssh`](../cli-reference/system/ssh.md) 用于交互式会话和手动命令，[`/system/ssh-exec`](../cli-reference/system/ssh-exec.md) 用于在脚本和计划任务中非交互式使用。

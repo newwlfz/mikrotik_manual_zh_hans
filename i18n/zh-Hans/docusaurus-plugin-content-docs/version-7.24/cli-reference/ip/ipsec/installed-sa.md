@@ -2,6 +2,9 @@
 title: "installed-sa"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/ip/ipsec/installed-sa
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -9,14 +12,14 @@ captured_at: '2026-12-12T06:36:03.410Z'
 ## ip/ipsec/installed-sa
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="S" typ="seen-traffic">seen-traffic</ArgTableRow>
 <ArgTableRow arg="H" typ="hw-aead">hw-aead</ArgTableRow>
 <ArgTableRow arg="A" typ="AH">AH</ArgTableRow>
 <ArgTableRow arg="E" typ="ESP">ESP</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="spi" typ="num"></ArgTableRow>
 <ArgTableRow arg="state" typ="enum (larval | mature | dying | dead) { larval:0, mature:1, dying:2, dead:3 }"></ArgTableRow>
 <ArgTableRow arg="auth-algorithm" typ="enum (none | md5 | sha1 | sha256 | sha512) { none:0, md5:2, sha1:3, sha256:5, sha512:7 }"></ArgTableRow>
@@ -35,7 +38,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="replay" typ="num"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="src-address" typ="super { src-address: alt { ipv6: ip6Addr
 , ip: ipAddr
  }

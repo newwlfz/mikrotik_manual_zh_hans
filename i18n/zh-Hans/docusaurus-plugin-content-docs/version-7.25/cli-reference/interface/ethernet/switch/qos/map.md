@@ -2,10 +2,6 @@
 title: "map"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/qos/map
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -19,7 +15,7 @@ translation_source: "llm"
 - 基于 **Marvell Prestera **98DX224S, 98DX226S**** 或 ****98DX3236**** 交换芯片型号的设备仅支持一个映射表，即 default。
 - 基于 **Marvell Prestera 98DX8xxx**、**98DX4xxx** 交换芯片或 **98DX325x** 型号的设备最多支持 12 个映射表（默认映射表 + 11 个用户定义映射表）。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 <ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
@@ -30,6 +26,6 @@ translation_source: "llm"
 <ArgTableRow arg="name" typ="string" mandatory="1">映射表的用户自定义名称。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="hw-id" typ="num"></ArgTableRow>
 </ArgTable>

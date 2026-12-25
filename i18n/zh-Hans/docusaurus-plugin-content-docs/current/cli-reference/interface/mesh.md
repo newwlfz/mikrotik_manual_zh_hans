@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/interface/mesh"
 title: "mesh"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/mesh
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -12,7 +15,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 HWMP+ mesh 接口。请参阅 [HWMP+ 网状网络](../../wireless/abgn/hwmpplus-mesh.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="R" typ="running">running</ArgTableRow>
 </ArgTable>
@@ -39,6 +42,6 @@ HWMP+ mesh 接口。请参阅 [HWMP+ 网状网络](../../wireless/abgn/hwmpplus-
 <ArgTableRow arg="reoptimize-paths" typ="bool">是否定期发送 PREQ 消息以询问已知 MAC 地址。如果网络拓扑经常变化，开启此设置很有用。注意，如果重新优化的 PREQ 未收到回复，现有路径仍会保留（直到超时）。默认：`no`。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="mac-address" typ="macAddr"></ArgTableRow>
 </ArgTable>

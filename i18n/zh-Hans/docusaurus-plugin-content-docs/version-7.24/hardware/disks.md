@@ -8,9 +8,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/hardware/disks
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "磁盘"
-translated_at: "2026-12-22T01:43:17.375Z"
+translated_at: "2026-12-25T02:54:45.496Z"
 translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+translation_model: "iceman-contributor-free"
 translation_source: "memory"
 ---
 
@@ -80,7 +80,9 @@ translation_source: "memory"
 
 :::note
 
-### 备注配置 “auto-smb-sharing=yes” 和 “/ip/smb/share enabled=auto” 后，物理插入存储设备时 SMB 服务器即会启用。 {#notes}
+### 备注 {#notes}
+
+配置 “auto-smb-sharing=yes” 和 “/ip/smb/share enabled=auto” 后，物理插入存储设备时 SMB 服务器即会启用。
 
 ## 示例 {#examples}
 

@@ -5,6 +5,9 @@ tags:
   - 'nat-pmp'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/nat-pmp
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 NAT 端口映射协议（NAT-PMP）是一种协议，用于实现个人计算机以及具备网络功能的智能设备或电器的透明点对点网络连接。

@@ -8,6 +8,9 @@ tags:
   - 'nat'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/upnp
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Universal Plug and Play (UPnP) 允许本地网络中的应用程序向路由器请求端口映射。客户端请求映射时，RouterOS 会创建动态目标 NAT 规则，将请求的外部端口转发到该客户端。接受传入连接的应用程序，例如游戏、对等网络客户端以及语音或视频通话，无需手动进行端口转发即可在 NAT 后工作。

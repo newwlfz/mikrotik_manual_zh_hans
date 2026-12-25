@@ -7,6 +7,9 @@ tags:
   - 'mtu'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/pppoe
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 本节介绍 PPPoE 示例。可使用这些示例在 PPP 上配置 IPv6 前缀委派，并在一条或多条链路上配置 MLPPP。

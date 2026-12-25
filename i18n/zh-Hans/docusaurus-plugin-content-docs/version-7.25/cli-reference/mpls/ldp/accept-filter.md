@@ -16,7 +16,7 @@ translation_source: "llm"
 
 应从 LDP 邻居接受的标签绑定列表。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 

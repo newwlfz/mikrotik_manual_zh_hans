@@ -2,16 +2,12 @@
 title: "policy"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/ipsec/policy
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
-## ip/ipsec/policy 
-**类型：** Directory
+## ip/ipsec/policy
+**类型：** 目录
 
 :::info
 策略顺序很重要。其工作方式类似于防火墙过滤器：策略从上到下执行（priority 参数已被移除）。

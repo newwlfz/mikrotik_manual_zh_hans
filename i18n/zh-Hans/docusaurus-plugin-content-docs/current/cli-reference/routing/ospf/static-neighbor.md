@@ -13,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 OSPF 邻居的静态配置。在非广播多路访问网络中为必需项。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>

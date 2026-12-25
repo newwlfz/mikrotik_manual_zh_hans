@@ -3,6 +3,9 @@ title: "SwOS"
 description: "SwOS 是专为管理 MikroTik 交换硬件而构建的轻量级操作系统。它在所有标准以太网帧上提供最大线速的二层转发能力，可无缝处理 IPv4、IPv6 和非 IP 流量。"
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/swos
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 # SwOS 简介 {#introduction-to-swos}

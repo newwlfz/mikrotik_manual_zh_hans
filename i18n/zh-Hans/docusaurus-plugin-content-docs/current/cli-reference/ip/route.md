@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/ip/route"
 title: "route"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/route
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,7 +13,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## ip/route
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
@@ -29,7 +32,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="+" typ="ecmp">ecmp</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="dst-address" typ="address (flags=4/)"></ArgTableRow>
 <ArgTableRow arg="routing-table" typ="enum"></ArgTableRow>
 <ArgTableRow arg="pref-src" typ="address (flags=4)" unset="1"></ArgTableRow>
@@ -43,7 +46,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="suppress-hw-offload" typ="bool" syscap="crs_prestera"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="immediate-gw" typ="multi { gw: address (flags=46i)
  }"></ArgTableRow>
 <ArgTableRow arg="local-address" typ="address (flags=4iv)"></ArgTableRow>

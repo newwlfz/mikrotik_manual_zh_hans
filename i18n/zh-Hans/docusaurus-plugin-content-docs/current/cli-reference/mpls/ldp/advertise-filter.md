@@ -4,6 +4,9 @@ sidebar_position: 2
 title: "advertise-filter"
 source: https://manual.mikrotik.com/docs/cli-reference/mpls/ldp/advertise-filter
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -14,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 决定路由器向 LDP 邻居通告哪些标签绑定的有序规则列表。未匹配任何规则的绑定也会被通告。更改仅在 LDP 实例重启后才会应用于邻居已有的映射。请参阅 [LDP](../../../user-guides/routing-and-networking-protocols.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 </ArgTable>
 

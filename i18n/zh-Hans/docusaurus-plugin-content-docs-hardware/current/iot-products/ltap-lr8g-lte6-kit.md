@@ -3,6 +3,9 @@ title: "LtAP LR8G LTE6 kit"
 slug: /ltap-lr8g-lte6-kit
 source: https://manual.mikrotik.com/hardware/ltap-lr8g-lte6-kit
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 本指南可下载为 <a href="/assets/files/ltap-lr8g-lte6-kit-23522edeb754bc391b59ac9013a88060.pdf" target="_blank" rel="noopener">PDF 文件</a>。

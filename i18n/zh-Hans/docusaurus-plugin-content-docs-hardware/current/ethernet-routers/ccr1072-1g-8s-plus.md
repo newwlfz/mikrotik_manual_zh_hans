@@ -3,6 +3,9 @@ title: "CCR1072-1G-8S+"
 slug: /ccr1072-1g-8s-plus
 source: https://manual.mikrotik.com/hardware/ccr1072-1g-8s-plus
 captured_at: '2026-12-24T07:49:32.659Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 本指南可下载为 <a href="/assets/files/ccr1072-1g-8s-plus-5e1d10c5dc34b805a51c42004d4d9f6d.pdf" target="_blank" rel="noopener">PDF 文件</a>。

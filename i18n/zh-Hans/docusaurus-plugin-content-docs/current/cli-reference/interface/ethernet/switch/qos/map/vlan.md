@@ -4,6 +4,9 @@ sidebar_position: 2
 title: "vlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/map/vlan
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -14,7 +17,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 将 VLAN 优先级（802.1p PCP/DEI 字段）匹配到 QoS 配置文件。默认情况下，所有值都匹配到默认 QoS 配置文件。带有 `automap=yes` 的配置文件会为其 PCP 值添加一条动态条目（`D` 标志）；相同值的静态条目会替换该条目。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="*" typ="default"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>

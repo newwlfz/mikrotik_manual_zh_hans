@@ -3,9 +3,9 @@ sidebar_key: "cli-reference/ipv6/nd/prefix"
 title: "prefix"
 source: https://manual.mikrotik.com/docs/cli-reference/ipv6/nd/prefix
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
+translated_at: "2026-12-25T02:54:45.496Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "iceman-contributor-free"
 translation_source: "tm"
 ---
 
@@ -17,7 +17,7 @@ translation_source: "tm"
 
 路由器通告（RA）消息中发送的前缀信息，用于无状态地址自动配置（[RFC 4862](https://tools.ietf.org/html/rfc4862)）。默认情况下，自动配置仅适用于主机，不适用于路由器。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="invalid">invalid</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>

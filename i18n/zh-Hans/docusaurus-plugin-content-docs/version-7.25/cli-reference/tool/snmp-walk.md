@@ -2,6 +2,9 @@
 title: "snmp-walk"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/snmp-walk
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -9,7 +12,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 ## tool/snmp-walk
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="oid" typ="string"></ArgTableRow>
 <ArgTableRow arg="address" typ="ipAddr"></ArgTableRow>
 <ArgTableRow arg="port" typ="num"></ArgTableRow>
@@ -24,7 +27,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 <ArgTableRow arg="encryption-protocol" typ="enum (DES | AES)"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="oid" typ="string"></ArgTableRow>
 <ArgTableRow arg="type" typ="enum (null | integer | counter | gauge | timeticks | unsigned-integer | octet-string | opaque | object-id | ip-address | counter-64bit | no-such-object | no-such-instance | end-of-mib-view)"></ArgTableRow>
 <ArgTableRow arg="value" typ="string"></ArgTableRow>

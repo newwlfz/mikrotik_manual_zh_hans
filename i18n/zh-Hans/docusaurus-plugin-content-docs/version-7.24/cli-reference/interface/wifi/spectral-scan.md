@@ -2,6 +2,9 @@
 title: "spectral-scan"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/wifi/spectral-scan
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -9,7 +12,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 ## interface/wifi/spectral-scan 
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="resolution" typ="enum (312khz | 625khz | 1.25mhz | 2.5mhz | 5mhz | 10mhz | 20mhz | 40mhz | 80mhz) { 312khz:312, 625khz:625, 1.25mhz:1250, 2.5mhz:2500, 5mhz:5000, 10mhz:10000, 20mhz:20000, 40mhz:40000, 80mhz:80000 }"></ArgTableRow>
 <ArgTableRow arg="data" typ="enum (min | max | avg) { min:0, max:1, avg:2 }"></ArgTableRow>
 <ArgTableRow arg="range" typ="composite { start: num [2400000 .. 7000000]
@@ -20,7 +23,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 <ArgTableRow arg="show-interference" typ="bool"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="freq" typ="num"></ArgTableRow>
 <ArgTableRow arg="magn" typ="num"></ArgTableRow>
 <ArgTableRow arg="peak" typ="num"></ArgTableRow>

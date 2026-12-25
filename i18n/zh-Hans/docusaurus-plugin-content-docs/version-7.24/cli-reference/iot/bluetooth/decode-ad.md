@@ -2,6 +2,9 @@
 title: "decode-ad"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/iot/bluetooth/decode-ad
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -10,12 +13,12 @@ captured_at: '2026-12-12T06:36:03.410Z'
 **软件包：** iot
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="data" typ="string"></ArgTableRow>
 <ArgTableRow arg="key" typ="string"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="type" typ="enum (unknown | mikrotik | ibeacon | eddystone-uid | eddystone-url | eddystone-tlm | eddystone-eid) { unknown:0, mikrotik:1, ibeacon:2, eddystone-uid:3, eddystone-url:4, eddystone-tlm:5, eddystone-eid:6 }"></ArgTableRow>
 <ArgTableRow arg="version" typ="num"></ArgTableRow>
 <ArgTableRow arg="encrypted" typ="bool"></ArgTableRow>

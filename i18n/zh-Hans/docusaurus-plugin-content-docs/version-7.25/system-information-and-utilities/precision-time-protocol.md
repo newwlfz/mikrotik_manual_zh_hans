@@ -7,6 +7,9 @@ tags:
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/precision-time-protocol
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Precision Time Protocol（PTP）由电气电子工程师学会（IEEE）制定，是一种用于在局域网内同步时钟的协议。在电信、金融和工业自动化等对精确计时要求极高的行业和应用中，PTP 不可或缺。PTP 通常可确保亚微秒级的时间精度，但在满足硬件要求时，也可实现纳秒级精度。MikroTik 的 PTP 实现支持 IEEE 1588-2008（PTPv2），并包含硬件时间戳功能，可确保在纳秒范围内实现同步。有关 MikroTik PTP 功能的更多详细信息，请参阅下面的列表。

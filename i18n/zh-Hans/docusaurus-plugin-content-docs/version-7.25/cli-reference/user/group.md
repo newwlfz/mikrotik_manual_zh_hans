@@ -2,10 +2,6 @@
 title: "group"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/user/group
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "tm"
 ## user/group 
 **类型：** Directory
 
-用户组定义授予成员的权限（策略）。内置用户组 `read`、`write` 和 `full` 不可删除。完整指南请参阅 [用户](/docs/authentication-authorization-accounting/user)。
+用户组定义授予成员的权限（策略）。内置用户组 `read`、`write` 和 `full` 不可删除。完整指南请参阅 [用户](../../authentication-authorization-accounting/user.md)。
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string">组名称。</ArgTableRow>

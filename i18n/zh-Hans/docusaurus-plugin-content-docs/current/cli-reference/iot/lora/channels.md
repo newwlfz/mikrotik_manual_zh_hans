@@ -4,6 +4,9 @@ sidebar_position: 1
 title: "channels"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/lora/channels
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -12,11 +15,11 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **软件包：** iot
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="radio" typ="enum (radio0 | radio1 | radio2 | radio3) { radio0:0, radio1:1, radio2:2, radio3:3 }"></ArgTableRow>
 <ArgTableRow arg="freq-off" typ="num"></ArgTableRow>
 <ArgTableRow arg="bandwidth" typ="enum (7.8_kHz | 15.6_kHz | 31.2_kHz | 62.5_kHz | 125_kHz | 250_kHz | 500_kHz | 200_kHz | 400_kHz | 800_kHz | 1600_kHz)"></ArgTableRow>
@@ -24,7 +27,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="datarate" typ="num"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="name" typ="string"></ArgTableRow>
 <ArgTableRow arg="type" typ="enum (MSF | LoRa | FSK)"></ArgTableRow>
 <ArgTableRow arg="freq" typ="num"></ArgTableRow>

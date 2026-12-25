@@ -7,6 +7,9 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/multicast/pim-sm
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 IP 组播是一种可通过互联网将数据高效共享给众多接收者的技术。发送方将数据发送到特定的组播 IP 地址，接收方则表明自己希望接收发送到该地址的数据。随后，网络负责将数据从发送方传送至接收方。

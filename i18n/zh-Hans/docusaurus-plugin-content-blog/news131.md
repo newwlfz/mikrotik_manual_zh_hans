@@ -7,6 +7,9 @@ captured_at: '2026-12-24T07:50:10.006Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 sidebar_label: "新闻简报 2026 年 1 月"
 ---
 

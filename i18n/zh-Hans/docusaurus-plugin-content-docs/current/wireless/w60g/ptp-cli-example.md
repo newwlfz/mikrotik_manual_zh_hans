@@ -9,10 +9,6 @@ tags:
   - 'ptp'
 source: https://manual.mikrotik.com/docs/wireless/w60g/ptp-cli-example
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
 sidebar_label: "PtP CLI 示例"
 ---
 
@@ -20,17 +16,17 @@ sidebar_label: "PtP CLI 示例"
 
 ## 连接到设备 {#connect-to-the-device}
 
-本示例从空配置开始。要删除当前配置，请使用以下命令：
+该示例从空配置开始。要删除当前配置，请使用以下命令：
 
 ```ros
 /system/reset-configuration no-defaults=yes
 ```
 
 :::warning
-此命令会清除设备的配置。如有需要，请先[备份](../../getting-started/configuration-management/backup.md)。
+该命令会清除设备配置。如需保留，请先进行[备份](../../getting-started/configuration-management/backup.md)。
 :::
 
-重置后，设备没有 IP 地址。请使用 WinBox 通过其 MAC 地址连接，或从同一网络中的另一台 RouterOS 设备使用 MAC Telnet 连接：
+执行此重置后，设备没有 IP 地址。请使用 WinBox 通过其 MAC 地址连接，或在同一网络中的另一台 RouterOS 设备上使用 MAC Telnet 连接：
 
 1. 查找设备的 MAC 地址：
 
@@ -38,7 +34,7 @@ sidebar_label: "PtP CLI 示例"
    /ip/neighbor/print
    ```
 
-2. 连接到该地址并登录：
+2. 连接到此地址并登录：
 
    ```ros
    /tool/mac-telnet C4:AD:34:84:EE:5D
@@ -72,10 +68,10 @@ sidebar_label: "PtP CLI 示例"
 /interface/bridge/port/add bridge=bridge interface=ether1
 ```
 
-每个块中的最后一条命令都会桥接 `ether1`。此时会话可能会断开。如果发生这种情况，请重新连接设备。
+每个块的最后一条命令都会将 `ether1` 桥接。此时会话可能会断开。如果发生这种情况，请重新连接设备。
 
 :::warning
-当无线链路已连通时，不要将设备的 Ethernet 端口留在同一网络中。Ethernet 网络与无线链路会形成环路，ping 可能通过网线而不是无线链路传输。
+无线链路处于启用状态时，不要将设备的以太网端口置于同一网络中。以太网与无线链路会形成环路，Ping 可能经网线通过，而不是走无线链路。
 :::
 
 ## 检查链路 {#check-the-link}
@@ -98,4 +94,4 @@ Flags: R - RUNNING
 
 在所有设备上设置管理员密码。
 
-如果链接无法打开，请参阅 W60G 页面的[故障排查部分](/docs/wireless/w60g/docs/wireless/w60g#troubleshoot)。
+如果链路无法正常工作，请参阅 W60G 页面的[故障排除部分](/docs/wireless/w60g/docs/wireless/w60g#troubleshoot)。

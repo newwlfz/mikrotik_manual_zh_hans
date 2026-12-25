@@ -2,18 +2,14 @@
 title: "bandwidth-test"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/tool/bandwidth-test
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## tool/bandwidth-test 
-**类型：** Command
+**类型：** 命令
 
-对另一台 RouterOS 设备的带宽测试服务器运行带宽测试（[`/tool/bandwidth-server`](/docs/cli-reference/tool/bandwidth-server)），每秒打印一次结果，直到 `duration` 结束或手动停止。该测试在单向或双向发送 TCP 或 UDP 流量；服务器必须已启用，且可通过 TCP 端口 2000 和从其 `allocate-udp-ports-from` 开始的 UDP 端口访问，并必须开启 `bandwidth-test` Device mode（参见 [Device mode](/docs/system-information-and-utilities/device-mode)）。服务器在 [`/tool/bandwidth-server/session`](/docs/cli-reference/tool/bandwidth-server/session) 中列出正在运行的测试。如需在一次运行中测量延迟和 TCP 与 UDP 的两个方向，请使用 [`/tool/speed-test`](/docs/cli-reference/tool/speed-test)。参见 [带宽测试](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test)。
+对另一台 RouterOS 设备的带宽测试服务器运行带宽测试（[`/tool/bandwidth-server`](./bandwidth-server.md)），每秒打印一次结果，直到 `duration` 结束或手动停止。该测试在单向或双向发送 TCP 或 UDP 流量；服务器必须已启用，且可通过 TCP 端口 2000 和从其 `allocate-udp-ports-from` 开始的 UDP 端口访问，并必须开启 `bandwidth-test` Device mode（参见 [设备模式](../../system-information-and-utilities/device-mode.md)）。服务器在 [`/tool/bandwidth-server/session`](./bandwidth-server/session.md) 中列出正在运行的测试。如需在一次运行中测量延迟和 TCP 与 UDP 的两个方向，请使用 [`/tool/speed-test`](./speed-test.md)。参见 [带宽测试](../../diagnostics-monitoring-and-troubleshooting/bandwidth-test.md)。
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="address" typ="address (flags=46viD)">服务器的 IPv4 或 IPv6 地址。链路本地 IPv6 地址需要指定接口，例如 `fe80::1%ether1`。</ArgTableRow>
@@ -33,7 +29,7 @@ translation_source: "tm"
 <ArgTableRow arg="connection-count" typ="num">测试使用的 TCP 连接数，或使用各自端口的 UDP 流数量。范围 `1..255`。默认：20；在核心数超过 20 的路由器上，默认值为 CPU 核心数。</ArgTableRow>
 <ArgTableRow arg="local-tx-speed" typ="num">客户端发送的最大速率，单位为比特每秒（支持 `50M` 这类后缀）。如果不设置，客户端会以尽可能快的速度发送：无限制的 UDP 测试会在最初约一秒内泛洪，随后发送量超过接收方报告的数量，因此 `lost-packets` 会保持大于零。</ArgTableRow>
 <ArgTableRow arg="remote-tx-speed" typ="num">服务器发送的最大速率，单位为比特每秒（支持 `50M` 这类后缀）。如果不设置，服务器会以尽可能快的速度发送。</ArgTableRow>
-<ArgTableRow arg="user" typ="string">服务器上的用户名。该用户所属的组需要同时具备 `test` 和 `winbox` 策略（参见 [`/user/group`](/docs/user/group)）。当服务器设置 `authenticate=no` 时不需要此项。</ArgTableRow>
+<ArgTableRow arg="user" typ="string">服务器上的用户名。该用户所属的组需要同时具备 `test` 和 `winbox` 策略（参见 [`/user/group`](/docs/7.25/user/group)）。当服务器设置 `authenticate=no` 时不需要此项。</ArgTableRow>
 <ArgTableRow arg="password" typ="string">服务器上 `user` 的密码。</ArgTableRow>
 <ArgTableRow arg="duration" typ="time">测试运行时长。若未指定，测试将一直运行，直到你手动停止，例如使用 <kbd>Control</kbd>+<kbd>C</kbd>。</ArgTableRow>
 <ArgTableRow arg="random-data" typ="bool">是否用随机的不可压缩数据填充载荷，以免对流量进行压缩的链路显示出高于实际承载速率的速率。这会增加两端的 CPU 开销。默认：否。</ArgTableRow>

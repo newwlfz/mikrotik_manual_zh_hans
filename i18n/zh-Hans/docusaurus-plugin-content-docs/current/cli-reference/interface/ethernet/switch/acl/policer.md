@@ -4,6 +4,9 @@ sidebar_position: 1
 title: "policer"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/acl/policer
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -12,7 +15,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **系统能力：** musicswitch
 **类型：** Directory
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="invalid"></ArgTableRow>
 </ArgTable>
 
@@ -56,7 +59,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
  }">为 red 丢弃优先级数据包设置新的 DSCP。</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="green-counter" typ="num"></ArgTableRow>
 <ArgTableRow arg="yellow-counter" typ="num"></ArgTableRow>
 <ArgTableRow arg="red-counter" typ="num"></ArgTableRow>

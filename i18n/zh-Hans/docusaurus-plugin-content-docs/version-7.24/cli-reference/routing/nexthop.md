@@ -2,6 +2,9 @@
 title: "nexthop"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/routing/nexthop
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -9,12 +12,12 @@ captured_at: '2026-12-12T06:36:03.410Z'
 ## routing/nexthop
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="I" typ="unresolved">unresolved</ArgTableRow>
 <ArgTableRow arg="R" typ="reachable">reachable</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="afi" typ="enum (bad | ip | ipv6 | l2vpn | vpnv4 | vpnv6 | l2vpn-cisco | mip4 | mip6 | link)" unset="1"></ArgTableRow>
 <ArgTableRow arg="address" typ="address (flags=46iv)"></ArgTableRow>
 <ArgTableRow arg="gw-state" typ="enum (unreachable | reachable | recursive | inactive)"></ArgTableRow>

@@ -20,6 +20,6 @@ translation_source: "llm"
  }">始终等待 3 秒</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="output" typ="string"></ArgTableRow>
 </ArgTable>

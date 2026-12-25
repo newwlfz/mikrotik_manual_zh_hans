@@ -2,18 +2,14 @@
 title: "static"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/dns/static
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## ip/dns/static 
-**类型：** Directory
+**类型：** 目录
 
-静态 DNS 条目。路由器自行应答对这些名称的查询，无需向上游服务器查询，也将这些条目应用于上游 CNAME 应答的目标。对于已有静态条目的名称，其他记录类型的查询会发送至上游服务器，路由器转发该应答；当上游服务器无此记录时，路由器以 NOERROR 应答且不包含任何记录。每个名称和记录类型仅创建一个匹配条目：当多个条目匹配时，列表顺序不决定由哪个条目应答。示例请参阅 [DNS](/docs/network-management/dns)。
+静态 DNS 条目。路由器自行应答对这些名称的查询，无需向上游服务器查询，也将这些条目应用于上游 CNAME 应答的目标。对于已有静态条目的名称，其他记录类型的查询会发送至上游服务器，路由器转发该应答；当上游服务器无此记录时，路由器以 NOERROR 应答且不包含任何记录。每个名称和记录类型仅创建一个匹配条目：当多个条目匹配时，列表顺序不决定由哪个条目应答。示例请参阅 [DNS](../../../network-management/dns.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">该条目由另一服务添加，而非用户添加。</ArgTableRow>
@@ -39,7 +35,7 @@ translation_source: "tm"
 , ip: ipAddr
 , ipv6: ip6Addr
 , host: string
- }">路由器将 `FWD` 条目的查询转发到哪里：可以填服务器的 IPv4 或 IPv6 地址，也可以填服务器的 DNS 名称，或 [`/ip/dns/forwarders`](/docs/cli-reference/ip/dns/forwarders) 中某个转发器的名称。如果未指定 `forward-to`，查询会转发到常规服务器（`servers`、`dynamic-servers` 或 DoH 服务器），且该名称不受 adlists 影响。如果服务器在 `query-total-timeout` 内没有应答，客户端会收到 SERVFAIL 应答。</ArgTableRow>
+ }">路由器将 `FWD` 条目的查询转发到哪里：可以填服务器的 IPv4 或 IPv6 地址，也可以填服务器的 DNS 名称，或 [`/ip/dns/forwarders`](./forwarders.md) 中某个转发器的名称。如果未指定 `forward-to`，查询会转发到常规服务器（`servers`、`dynamic-servers` 或 DoH 服务器），且该名称不受 adlists 影响。如果服务器在 `query-total-timeout` 内没有应答，客户端会收到 SERVFAIL 应答。</ArgTableRow>
 <ArgTableRow arg="address" typ="alt { ip: ipAddr
 , ipv6: ip6Addr
  }">`A` 条目的 IPv4 地址，或 `AAAA` 条目的 IPv6 地址。对于带有 `name` 的条目，路由器还会应答该地址的反向（PTR）查询。</ArgTableRow>
@@ -52,7 +48,7 @@ translation_source: "tm"
 <ArgTableRow arg="srv-weight" typ="num">`SRV` 条目在具有相同优先级的条目中的权重。</ArgTableRow>
 <ArgTableRow arg="srv-port" typ="num">`SRV` 条目的服务的 TCP 或 UDP 端口。</ArgTableRow>
 <ArgTableRow arg="srv-target" typ="string">提供 `SRV` 条目所对应服务的主机名。</ArgTableRow>
-<ArgTableRow arg="ttl" typ="time">该条目的应答中的生存时间。 [`/ip/dns`](/docs/cli-reference/ip) 中的 `cache-max-ttl` 不会缩短该时间。默认值：1d。</ArgTableRow>
+<ArgTableRow arg="ttl" typ="time">该条目的应答中的生存时间。 [`/ip/dns`](/docs/7.25/cli-reference/ip) 中的 `cache-max-ttl` 不会缩短该时间。默认值：1d。</ArgTableRow>
 <ArgTableRow arg="match-subdomain" typ="bool">该条目是否还匹配 `name` 下任意深度的所有名称。使用 `yes` 时，针对 `example.com` 的条目也会应答 `www.example.com` 和 `a.b.example.com`。默认值：no。</ArgTableRow>
-<ArgTableRow arg="address-list" typ="string">防火墙地址列表，路由器将应答的地址作为动态条目添加到此列表中，注释为 `created for <name>.`。对于 `FWD` 条目，这些是上游应答中的地址。当应答的 TTL 和 [`/ip/dns`](/docs/cli-reference/ip) 中的 `address-list-extra-time` 均到期后，路由器会移除该条目。</ArgTableRow>
+<ArgTableRow arg="address-list" typ="string">防火墙地址列表，路由器将应答的地址作为动态条目添加到此列表中，注释为 `created for <name>.`。对于 `FWD` 条目，这些是上游应答中的地址。当应答的 TTL 和 [`/ip/dns`](/docs/7.25/cli-reference/ip) 中的 `address-list-extra-time` 均到期后，路由器会移除该条目。</ArgTableRow>
 </ArgTable>

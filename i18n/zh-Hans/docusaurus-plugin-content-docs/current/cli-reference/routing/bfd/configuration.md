@@ -4,6 +4,9 @@ sidebar_position: 2
 title: "configuration"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bfd/configuration
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -13,7 +16,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 
 用于允许或禁止 BFD 会话并设置其计时器的条目。由 BGP、OSPF、RIP 或静态路由发起的会话，仅在某个条目允许时才会运行。条目按顺序检查，由第一个匹配的条目决定。没有任何条目匹配的会话处于非活动状态。请参阅 [BFD](../../../user-guides/routing-and-networking-protocols/unicast.md)。
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
 </ArgTable>

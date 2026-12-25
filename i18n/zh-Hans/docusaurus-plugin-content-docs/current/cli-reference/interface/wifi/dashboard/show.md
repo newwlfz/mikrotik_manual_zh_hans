@@ -4,6 +4,9 @@ sidebar_position: 4
 title: "show"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/dashboard/show
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -11,12 +14,12 @@ captured_at: '2026-12-23T17:12:36.472Z'
 ## interface/wifi/dashboard/show
 **类型：** 命令
 
-<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="multi { array-id, interface: iface_enum
  }" unset="1"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="ifaces" typ="num"></ArgTableRow>
 <ArgTableRow arg="aps-total" typ="num"></ArgTableRow>
 <ArgTableRow arg="aps-run" typ="num"></ArgTableRow>

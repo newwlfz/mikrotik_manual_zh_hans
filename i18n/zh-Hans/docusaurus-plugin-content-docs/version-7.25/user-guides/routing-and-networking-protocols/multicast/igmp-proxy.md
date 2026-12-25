@@ -7,6 +7,9 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/multicast/igmp-proxy
 captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 Internet Group Management Protocol（IGMP）Proxy 可实现组播路由。它转发 IGMP 帧，通常用于无需 PIM 等更高级协议的场景。

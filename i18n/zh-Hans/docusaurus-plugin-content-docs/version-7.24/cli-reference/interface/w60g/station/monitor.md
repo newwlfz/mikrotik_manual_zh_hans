@@ -2,6 +2,9 @@
 title: "monitor"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/w60g/station/monitor
 captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -11,7 +14,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 **软件包：** wireless-rep
 **类型：** Command
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="connected" typ="bool"></ArgTableRow>
 <ArgTableRow arg="remote" typ="macAddr"></ArgTableRow>
 <ArgTableRow arg="tx-mode" typ="enum (dmg | edmg-cb1 | edmg-cb2 | edmg-cb1-long-ldpc | edmg-cb2-long-ldpc) { dmg:0, edmg-cb1:1, edmg-cb2:2, edmg-cb1-long-ldpc:3, edmg-cb2-long-ldpc:4 }"></ArgTableRow>

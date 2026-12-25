@@ -2,10 +2,6 @@
 title: "settings"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ip/cloud/back-to-home-file/settings
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 **系统能力：** cloud-vpn
 **类型：** Settings Directory
 
-File Share 服务状态：DNS 名称、证书以及与中继服务器的连接。该服务在第一个共享项添加到 [`/ip/cloud/back-to-home-file`](/docs/cli-reference/ip/cloud) 时启动，在最后一个共享项被删除时停止。有关说明，请参阅 [File Share 的工作原理](/docs/network-management/cloud/file-share#how-file-share-works)。
+File Share 服务状态：DNS 名称、证书以及与中继服务器的连接。该服务在第一个共享项添加到 [`/ip/cloud/back-to-home-file`](../../cloud.md) 时启动，在最后一个共享项被删除时停止。有关说明，请参阅 [File Share 的工作原理](../../../../network-management/cloud/file-share.md#how-file-share-works)。
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="prefer-relay-code" typ="string">首选中继区域的代码，来自 `relay-regions`，例如 `EUR1`。当该值为空时，路由器根据往返时间（`relay-rtts`）选择中继。默认：空。</ArgTableRow>

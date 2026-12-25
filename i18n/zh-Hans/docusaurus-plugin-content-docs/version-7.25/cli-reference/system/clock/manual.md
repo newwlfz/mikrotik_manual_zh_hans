@@ -2,10 +2,6 @@
 title: "manual"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/system/clock/manual
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## system/clock/manual
 **类型：** 设置目录
 
-手动 GMT 偏移与夏令时设置，在 [`/system/clock`](/docs/cli-reference/system) 中 `time-zone-name` 为 `manual` 时生效。参阅 [时钟](../../../system-information-and-utilities/clock.md) 指南。
+手动 GMT 偏移与夏令时设置，在 [`/system/clock`](/docs/7.25/cli-reference/system) 中 `time-zone-name` 为 `manual` 时生效。参阅 [时钟](../../../system-information-and-utilities/clock.md) 指南。
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="time-zone" typ="timezone">夏令时未生效时的 GMT 偏移量。仅当 `time-zone-name` 为 `manual` 时生效。默认值：+00:00。</ArgTableRow>

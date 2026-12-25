@@ -17,6 +17,6 @@ translation_source: "llm"
 <ArgTableRow arg="input" typ="string">向调制解调器发送命令，并等待任意输出后返回</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="output" typ="string"></ArgTableRow>
 </ArgTable>

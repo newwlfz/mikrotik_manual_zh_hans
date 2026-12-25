@@ -3,6 +3,9 @@ sidebar_key: "cli-reference/caps-man/interface"
 title: "interface"
 source: https://manual.mikrotik.com/docs/cli-reference/caps-man/interface
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T02:54:45.496Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
 ---
 
 -----------
@@ -11,7 +14,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 **软件包：** wireless-rep
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="M" typ="master"></ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
 <ArgTableRow arg="B" typ="bound"></ArgTableRow>
@@ -105,7 +108,7 @@ EAP 方法。
  }" unset="1"></ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="current-state" typ="string"></ArgTableRow>
 <ArgTableRow arg="current-channel" typ="string"></ArgTableRow>
 <ArgTableRow arg="current-rate-set" typ="string"></ArgTableRow>

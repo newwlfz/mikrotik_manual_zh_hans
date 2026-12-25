@@ -2,10 +2,6 @@
 title: "l2tp-ether"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/l2tp-ether
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-22T01:43:17.375Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 ---
 
 -----------
@@ -13,7 +9,7 @@ translation_source: "llm"
 ## interface/l2tp-ether 
 **类型：** 目录
 
-<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
 <ArgTableRow arg="R" typ="running">running</ArgTableRow>
@@ -45,6 +41,6 @@ translation_source: "llm"
 <ArgTableRow arg="unmanaged-mode" typ="bool">启用/禁用非托管（静态）隧道模式</ArgTableRow>
 </ArgTable>
 
-<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="actual-mtu" typ="num"></ArgTableRow>
 </ArgTable>

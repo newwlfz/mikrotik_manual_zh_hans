@@ -2,18 +2,14 @@
 title: "dhcp-client"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/ipv6/dhcp-client
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-23T16:32:16.838Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
 ---
 
 -----------
 
 ## ipv6/dhcp-client 
-**类型：** Directory
+**类型：** 目录
 
-DHCPv6 客户端从 DHCPv6 Server 请求 IPv6 地址、委派前缀（DHCPv6-PD）或其他设置。概述和配置示例请参阅 [DHCPv6 Client](/docs/network-management/dhcp/dhcpv6-client)。如需了解 DHCPv6 与 IPv4 DHCP 的区别，请参阅 [DHCP](/docs/network-management/dhcp)。
+DHCPv6 客户端从 DHCPv6 Server 请求 IPv6 地址、委派前缀（DHCPv6-PD）或其他设置。概述和配置示例请参阅 [DHCPv6 客户端](../../network-management/dhcp/dhcpv6-client.md)。如需了解 DHCPv6 与 IPv4 DHCP 的区别，请参阅 [DHCP](../../network-management/dhcp.md)。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
 <ArgTableRow arg="D" typ="dynamic">DHCPv6 客户端是动态创建的。</ArgTableRow>

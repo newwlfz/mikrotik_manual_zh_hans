@@ -7,9 +7,6 @@ tags:
   - 'flashfig'
 source: https://manual.mikrotik.com/docs/management-tools/flashfig
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-23T17:37:19.641Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
 ---
 
 FlashFig 是一款用于批量配置 MikroTik RouterBOARD 的 Windows 实用工具。它面向 MikroTik 分销商、互联网服务提供商以及其他需要快速向大量设备部署 RouterOS 配置的组织。
