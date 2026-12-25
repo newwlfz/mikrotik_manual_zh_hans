@@ -1,16 +1,17 @@
 ---
 sidebar_key: "developer-guides/scripting"
-title: "Scripting"
-description: 'RouterOS scripting enables automation through user-defined scripts triggered by events like system scheduling or traffic monitoring. Scripts use a command-line syntax with optional prefixes, named parameters, and physical line formatting, supporting both single-line and multi-line execution.'
+title: "脚本"
+description: "RouterOS 脚本功能通过用户定义的脚本实现自动化，这些脚本可由系统调度或流量监控等事件触发。脚本采用命令行语法，支持可选前缀、命名参数和物理行格式，既可单行执行，也可多行执行。"
 tags:
   - 'scripting'
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T04:00:30.262Z"
+translated_at: "2026-12-25T04:19:03.433Z"
 translation_provider: "opencode-go"
 translation_model: "iceman-contributor-free"
 translation_source: "llm"
+sidebar_label: "脚本"
 ---
 
 RouterOS 包含强大的脚本语言，可用于自动化维护任务。创建用户自定义脚本，并将其绑定到事件。
@@ -537,93 +538,93 @@ add name=myLeaseScript policy=\
 
 每个全局命令都应从 **`:`** 符号开始；否则它会被当作变量处理。
 
-| Command         | Syntax     | Description          | Example                |
+| 命令 | 语法 | 说明 | 示例 |
 |:--|:--|:--|:--|
-| **/**           |            | Go to the root menu. |                        |
-| **..**          |            | Go back by one menu level. |                  |
-| **?**           |            | List all available menu commands and brief descriptions. |  |
-| **global**      | `:global <var> [<value>]` | Define a global variable. | `:global myVar "something"; :put $myVar;` |
-| **local**       | `:local <var> [<value>]` | Define the local variable. | `{ :local myLocalVar "I am local"; :put $myLocalVar; }` |
-| **beep**        | `:beep frequency=[num] length=[num]` | Beep the built-in speaker. |  |
-| **convert** | `:convert from=[arg] to=[arg] transform=[arg]` | Converts specified value from one format to another. By default uses an automatically parsed value, if the <code>from</code> format is not specified (for example, "001" becomes "1", "10.1" becomes "10.0.0.1", etc.). <ul><li><strong><code>from</code></strong> - Specifies the format of the value: <em>base32, base64, bit-array-lsb, bit-array-msb, byte-array, hex, num, raw, url</em>. </li><li><strong><code>to</code></strong> - Specifies the format of the output value: <em>base32, base64, bit-array-lsb, bit-array-msb, byte-array, hex, num, raw, url</em>. </li><li><strong><code>transform</code></strong> - Specifies how to transform values: <em>lc (transforms value to be in lowercases), uc (uppercases), lcfirst (first value to lowercase), ucfirst (first value to uppercase), crlf, ed25519-private-to-x25519-private, none, rot13, x25519-private-to-x25519-public, ed25519-private-to-ed25519-public, ed25519-public-to-x25519-public, md5, reverse (reverses text), sha512.</em></li></ul> | <code>:put [:convert 001 to=hex ]</code><br/><code>31</code><br/><code>:put [:convert [/ip dhcp-client/option/get hostname raw-value] from=hex to=raw ]</code><br/><code>MikroTik</code><br/><code>:put [:convert transform=lc "AAA"]</code><br/><code>aaa</code> |
-| **delay**       | `:delay <time>` | Do nothing for a given period of time. |  |
-| **environment** | `:environment print <start>` | Print initialized variable information. | `:global myVar true; :environment print;` |
-| **error**       | `:error <output>` | Generate console error and stop executing the script. |  |
-| **execute** | `:execute <expression>` | Execute the script in the background. The result can be written in the file by setting a <code>file</code> parameter or printed to the CLI by setting <code>as-string</code>. <br/> When using the <code>as-string</code> parameter executed script is blocked (not executed in the background). <br/> Executed scripts cannot be larger than&nbsp;64 kB. | `{ :local j [:execute {/interface print follow where [:log info ~Sname~]}]; :delay 10s; :onerror e {/system script job remove $j}}` |
-| **find**        | `:find <arg> <arg> <start>` | Return position of a substring or array element. | `:put [:find "abc" "a" -1];` |
-| **grep**        | `:grep script=[str] pattern=[expression] after=[num] before=[num] filename=[str]` | Execute provided `script` in the terminal and print the lines matched by a given `pattern`. Parameters `after` and `before` sets how many lines to print additionaly before and after the matched line. Results can be directly saved into a file with `filename` parameter. | `:grep script="/interface print" pattern="ether" after=1 before=1 filename=results.txt` |
-| **jobname**     | :jobname   | Return current script name. | **Limit script execution to single instance**  ` :if ([/system script job print count-only as-value where script=[:jobname] ] > 1) do={  :error "script instance already running"  }`|
-| **len**         | `:len <expression>` | Return the string length or the array element count. | `:put [:len "length=8"];` |
-| **log**         | `:log <topic> <message>` | Write a message to the [system log](/docs/diagnostics-monitoring-and-troubleshooting/log). Available topics are `debug`, `error`, `info` and `warning`. | `:log info "Hello from script";` |
-| **onerror** | `:onerror <var_name> in={<command>} do={<expression>}` | Catch errors and get error details. The <strong><code>do=&#123;...&#125;</code></strong> block is executed, when <strong><code>in=&#123;...&#125;</code></strong> block has an error, &nbsp;and error details are written in <code>&lt;var_name&gt;</code> variable.&nbsp; <br/> Parameter order is important. The <code>error</code> parameter must be set before <code>do</code> block, otherwise <code>do</code> block will not see the local variable. <br/><code>:onerror</code> will return <code>false</code> (if there is no error) and <code>true</code> (if there is an error) unless otherwise specified (with commands such as <code>:return</code> or <code>:error</code>), so it can be used in&nbsp;<strong><code>:if</code></strong> condition statement scripts. | `:onerror errorName in={ :error "failure" } do={ :put "Critical $errorName" }` |
-| **parse**       | `:parse <expression>` | Parse the string and return parsed console commands. Can be used as a function. | `:global myFunc [:parse ":put hello!"]; $myFunc;` |
-| **pick** | `:pick <var> <start> [<end>]` | Return a range of elements or a substring. With three arguments, the element at <code>end</code> is not included, and without <code>end</code> the result is the single element or character at <code>start</code>. <br/><ul><li><code>var</code> - value to pick elements from.</li><li><code>start</code> - element to start picking from (the first element index is 0).</li><li><code>end</code> - terminating index (element at this index is not included).</li></ul> | <code>[admin@MikroTik] &gt; :put [:pick "abcde" 1 3]</code><br/><code>bc</code><br/><code>:put [:pick "abcde" 2]</code><br/><code>c</code> |
-| **put**         | `:put <expression>` | Print the supplied argument to the terminal. | `:put "Hello world"` |
-| **range**       | `:range <var> <var>` | Creates an array from the specified range. | `:put [:range 2 8] 2;3;4;5;6;7;8` |
-| **resolve** | `:resolve <arg> [<domain-name>][<server>][<server-port>][<type>]` | Return the IP address of the given DNS name <br/><ul><li><code>domain-name</code> - DNS name that needs to be resolved.</li><li><code>server</code> - Specific server that will be used to resolve DNS name (returned results will not be cached).</li><li><code>server-port</code> - Server port to connect to.</li><li><code>type</code> - any/any6/ipv4/ipv6:<ul><li><code>any</code> - Try to resolve ipv4, on failure try ipv6.</li><li><code>any6</code> - Try to resolve ipv6, on failure try ipv4.</li><li><code>ipv4</code> - Try to resolve only ipv4.</li><li><code>ipv6</code> - Try to resolve only ipv6.</li></ul></li></ul> | <code>:put [:resolve "www.mikrotik.com"];</code><br/><code>:put [:resolve domain-name="www.mikrotik.com"];</code><br/><code>:put [:resolve domain-name="www.mikrotik.com" server=192.168.88.1 server-port=53];</code><br/><code>:put [:resolve domain-name="www.mikrotik.com" type=ipv6];</code> |
-| **retry**       | `:onerror e {:retry command=<expr> delay=[num] max=[num]} do={<expr>}` | Try to execute the given command `max` amount of times with a given `delay` in seconds between tries. On failure, execute the command in the `do={}` block. | `:onerror e {:retry command={abc} delay=1 max=2} do={:put "got error"}` |
-| **typeof**      | `:typeof <var>` | Return data type of the given variable. | `:put [:typeof 4];` |
-| **rndnum**      | `:rndnum from=[num] to=[num]` | Random number generator. | `:put [:rndnum from=1 to=99];` |
-| **rndstr** | `:rndstr from=[str] length=[num]` | Random string generator. <br/><strong><code>from</code></strong> specifies characters to construct the string from and defaults to all ASCII letters and numerals. <br/><strong><code>length</code></strong> specifies the length of the string to create and defaults to 16. | `:put [:rndstr from="abcdef%^&``" length=33];` |
-| **set**         | `:set <var> [<value>]` | Assign value to a declared variable. | `:global a; :set a true;` |
-| **serialize** | `:serialize [<value>] to=[arg]` | Serialize specified value/array to JSON or dsv (delimiter separated values) format. <br/><strong><code>value</code></strong> specifies which values to process. <br/><strong><code>to</code></strong> specifies the format -&nbsp;<em>json, dsv</em><br/><strong><code>delimiter</code></strong> sets the "separator". <br/><strong><code>order</code></strong> specifies the order for variables. <br/><strong><code>options</code></strong> specifies additional options*:* <br/><ul><li><em>json.pretty</em>&nbsp; - makes the JSON output more visually appealing<em>;</em></li><li><em>json.no-string-conversion</em> - prevents implicit conversions from console string type to json number type;</li><li><em>dsv.wrap-strings</em> - wraps string values inside quotation marks;</li><li><em>dsv.ignore-size -&nbsp;</em>if array values have different sizes, e.g.&nbsp;<code>a=(1,2);b=(3,4);c=(5,6,7)</code>, this option will work around <code>array size mismatch</code> error and set "empty" values in those slots.</li><li><em>dsv.remap</em> - merges array of dictionaries into a single dictionary (useful when working with "<code>print as-value</code>")</li></ul><strong>file-name</strong> enables the option to generate command's output into a file (available for download in the "/files" section). | <code>:put [:serialize value=a,b,c to=json]</code><br/><code>["a","b","c"]</code><br/><br/><code>:local test &#123;a=(1,2,3);b=(4,5,6);c=(7,"text",9)&#125;; :put [ :serialize to=dsv delimiter=";" value=$test order=("c","a","b") ]</code><br/><code>c;a;b</code><br/><code>7;1;4</code><br/><code>text;2;5</code><br/><code>9;3;6</code><br/><br/><code>:global var (&#123; "string"="1234"; "number"=1234 &#125;);:put [ :serialize to=json value=$var ]</code><br/><code>&#123;"number":1234,"string":1234.000000&#125;</code><br/><code>:put [ :serialize to=json value=$var options=json.no-string-conversion ]</code><br/><code>&#123;"number":1234,"string":"1234"&#125;</code><br/><br/><code>:put [:serialize to=dsv options=dsv.remap delimiter="#" [/ip/address/print as-value]]</code><br/><code>.id#address#comment#interface#network</code><br/><code>*1#192.168.88.1/24#defconf#bridge#192.168.88.0</code><br/><code>*2#192.168.69.190/24##ether1#192.168.69.0</code> |
-| **deserialize** | `:deserialize [<value>] from=[arg]` | Deserialize specified value/array from JSON or dsv (delimiter separated values) format. <br/><strong><code>from</code></strong> specifies the format -&nbsp;<em>json, dsv</em><br/><strong><code>delimiter</code></strong> sets the "separator". <br/><strong><code>options</code></strong> specifies additional options*:* <br/><ul><li><em>dsv.plain</em> - deserializes every line as an array (input does not have a header or column names);</li><li><em>dsv.array</em> - expects a header (column names) and will return an array of dictionaries, where values are mapped to column names provided in the header.</li><li><em>json.no-string-conversion</em> - prevents implicit conversions from json string type to console values (number, ip, etc.).</li></ul> | <code>:put [:deserialize from=json value="[\"a\",\"b\",\"c\"]"]</code><br/><code>a;b;c</code><br/><br/><code>:put ([ :deserialize from=dsv delimiter=";" value="a;b;c\n1;findme;3" options=dsv.plain ]-&gt;1-&gt;1)</code><br/><code>findme</code><br/><br/><code>:put ([ :deserialize from=dsv delimiter=";" value="a;b;c\n1;findme;3" options=dsv.plain ]-&gt;0-&gt;1) </code><br/><code>b</code><br/><br/><code>:put ([:deserialize from=dsv "a;b;c\n1;2;3\n4;5;6" delimiter=";" options=dsv.array]-&gt;1-&gt;"b") </code><br/><code>5</code><br/><br/><code>:put ([:deserialize from=dsv "a;b;c\n1;2;3\n4;5;6" delimiter=";" options=dsv.array]-&gt;0-&gt;"c") </code><br/><code>3</code><br/><br/><code>:put [typeof ([:deserialize "&#123; \"str\": \"123\" &#125;" from=json options=json.no-string-conversion]-&gt;"str")]</code><br/><code>str</code><br/><br/><code>:deserialize [/file/get file.json contents] from=json</code> |
-| **time**        | `:time <expression>` | Return interval of time needed to execute the provided expression. | `:put [:time {:for i from=1 to=10 do={ :delay 100ms }}];` |
-| **timestamp** | `:timestamp [use-tz]` | Returns the time since `epoch`, where `epoch` is January 1, 1970 (Thursday), not counting leap seconds. The time is returned in UTC by default. Use the `use-tz` parameter to return the timestamp adjusted for the configured time zone on the router. | <code>[admin@MikroTik] &gt; :put [:timestamp]</code><br/><code>2735w21:41:43.481891543</code><br/>or, on a later day of the week:<br/><code>2735w1d21:41:43.481891543</code> |
-| **toarray**     | `:toarray <var>` | Convert a variable to an array. |       |
-| **tobool**      | `:tobool <var>` | Convert a variable to a boolean. |       |
-| **toid**        | `:toid <var>` | Convert a variable to internal ID. |       |
-| **toip**        | `:toip <var>` | Convert a variable to an IP address. |     |
-| **toip6**       | `:toip6 <var>` | Convert a variable to an IPv6 address. |  |
-| **tonum**       | `:tonum <var>` | Convert a variable to an integer. |       |
-| **tostr**       | `:tostr <var>` | Convert a variable to a string. |         |
-| **totime**      | `:totime <var>` | Convert a variable to time. |            |
-| **tonsec**      | `:tonsec <var>` | Convert a time to a nanoseconds. | `:put [:tonsec value=10:00]                36000000000000` |
-| **tocrlf** | `:tocrlf <var>` | Converts line endings to CRLFs. | <code>:put [:tocrlf "AAA\r\nBBB\r\nCCC" ]</code><br/><code>AAA</code><br/><code>BBB</code><br/><code>CCC</code><br/> |
-| **tolf** | `:tolf <var>` | Converts line endings to LFs. | <code>:put [:tolf "AAA\nBBB\nCCC" ]</code><br/><code>AAA</code><br/><code>BBB</code><br/><code>CCC</code><br/> |
-| **nothing** | `:nothing` | Return a value of nothing (nil). `:put [:nothing]` prints an empty line. In comparisons a nil value sorts below zero: `[:nothing] = 0` and `[:nothing] > 0` return `false`, while `[:nothing] < 0` returns `true`. | <code>:put [:nothing]</code><br/><em>(prints an empty line)</em> |
+| **/**           |            | 转到根菜单。 |                        |
+| **..**          |            | 返回上一级菜单。 |                  |
+| **?**           |            | 列出所有可用的菜单命令及简要说明。 |  |
+| **global**      | `:global <var> [<value>]` | 定义全局变量。 | `:global myVar "something"; :put $myVar;` |
+| **local**       | `:local <var> [<value>]` | 定义局部变量。 | `{ :local myLocalVar "I am local"; :put $myLocalVar; }` |
+| **beep**        | `:beep frequency=[num] length=[num]` | 使内置蜂鸣器发声。 |  |
+| **convert** | `:convert from=[arg] to=[arg] transform=[arg]` | 将指定值从一种格式转换为另一种格式。默认使用自动解析的值，如果未指定 <code>from</code> 格式（例如，“001”会变为“1”，“10.1”会变为“10.0.0.1”等）。 <ul><li><strong><code>from</code></strong> - 指定值的格式：<em>base32, base64, bit-array-lsb, bit-array-msb, byte-array, hex, num, raw, url</em>。 </li><li><strong><code>to</code></strong> - 指定输出值的格式：<em>base32, base64, bit-array-lsb, bit-array-msb, byte-array, hex, num, raw, url</em>。 </li><li><strong><code>transform</code></strong> - 指定值的转换方式：<em>lc（将值转换为小写）、uc（转换为大写）、lcfirst（首个字符转为小写）、ucfirst（首个字符转为大写）、crlf、ed25519-private-to-x25519-private、none、rot13、x25519-private-to-x25519-public、ed25519-private-to-ed25519-public、ed25519-public-to-x25519-public、md5、reverse（反转文本）、sha512。</em></li></ul> | <code>:put [:convert 001 to=hex ]</code><br/><code>31</code><br/><code>:put [:convert [/ip dhcp-client/option/get hostname raw-value] from=hex to=raw ]</code><br/><code>MikroTik</code><br/><code>:put [:convert transform=lc "AAA"]</code><br/><code>aaa</code> |
+| **delay**       | `:delay <time>` | 在指定时间内不执行任何操作。 |  |
+| **environment** | `:environment print <start>` | 打印已初始化变量的信息。 | `:global myVar true; :environment print;` |
+| **error**       | `:error <output>` | 生成控制台错误并停止执行脚本。 |  |
+| **execute** | `:execute <expression>` | 在后台执行脚本。可通过设置 <code>file</code> 参数将结果写入文件，或通过设置 <code>as-string</code> 将结果打印到 CLI。 <br/> 使用 <code>as-string</code> 参数时，执行的脚本会被阻塞（不会在后台执行）。 <br/> 执行的脚本大小不能超过&nbsp;64 kB。 | `{ :local j [:execute {/interface print follow where [:log info ~Sname~]}]; :delay 10s; :onerror e {/system script job remove $j}}` |
+| **find**        | `:find <arg> <arg> <start>` | 返回子字符串或数组元素的位置。 | `:put [:find "abc" "a" -1];` |
+| **grep**        | `:grep script=[str] pattern=[expression] after=[num] before=[num] filename=[str]` | 在终端中执行提供的 `script`，并打印与给定 `pattern` 匹配的行。参数 `after` 和 `before` 设置在匹配行前后额外打印的行数。可通过 `filename` 参数将结果直接保存到文件中。 | `:grep script="/interface print" pattern="ether" after=1 before=1 filename=results.txt` |
+| **jobname**     | :jobname   | 返回当前脚本名称。 | **将脚本执行限制为单个实例**  ` :if ([/system script job print count-only as-value where script=[:jobname] ] > 1) do={  :error "script instance already running"  }`|
+| **len**         | `:len <expression>` | 返回字符串长度或数组元素数量。 | `:put [:len "length=8"];` |
+| **log**         | `:log <topic> <message>` | 将消息写入[系统日志](/docs/diagnostics-monitoring-and-troubleshooting/log)。可用主题为 `debug`、`error`、`info` 和 `warning`。 | `:log info "Hello from script";` |
+| **onerror** | `:onerror <var_name> in={<command>} do={<expression>}` | 捕获错误并获取错误详情。当 <strong><code>in=&#123;...&#125;</code></strong> 块发生错误时，将执行 <strong><code>do=&#123;...&#125;</code></strong> 块，并将错误详情写入 <code>&lt;var_name&gt;</code> 变量。&nbsp; <br/> 参数顺序很重要。<code>error</code> 参数必须在 <code>do</code> 块之前设置，否则 <code>do</code> 块将无法看到该局部变量。 <br/><code>:onerror</code> 将返回 <code>false</code>（无错误时）或 <code>true</code>（有错误时），除非另有指定（例如使用 <code>:return</code> 或 <code>:error</code> 等命令），因此可在&nbsp;<strong><code>:if</code></strong> 条件语句脚本中使用。 | `:onerror errorName in={ :error "failure" } do={ :put "Critical $errorName" }` |
+| **parse**       | `:parse <expression>` | 解析字符串并返回解析后的控制台命令。可用作函数。 | `:global myFunc [:parse ":put hello!"]; $myFunc;` |
+| **pick** | `:pick <var> <start> [<end>]` | 返回元素范围或子字符串。使用三个参数时，不包含 <code>end</code> 处的元素；不指定 <code>end</code> 时，结果为 <code>start</code> 处的单个元素或字符。 <br/><ul><li><code>var</code> - 要从中提取元素的值。</li><li><code>start</code> - 开始提取的元素位置（第一个元素索引为 0）。</li><li><code>end</code> - 结束索引（不包含该索引处的元素）。</li></ul> | <code>[admin@MikroTik] &gt; :put [:pick "abcde" 1 3]</code><br/><code>bc</code><br/><code>:put [:pick "abcde" 2]</code><br/><code>c</code> |
+| **put**         | `:put <expression>` | 将提供的参数打印到终端。 | `:put "Hello world"` |
+| **range**       | `:range <var> <var>` | 根据指定范围创建数组。 | `:put [:range 2 8] 2;3;4;5;6;7;8` |
+| **resolve** | `:resolve <arg> [<domain-name>][<server>][<server-port>][<type>]` | 返回给定 DNS 名称的 IP 地址 <br/><ul><li><code>domain-name</code> - 需要解析的 DNS 名称。</li><li><code>server</code> - 用于解析 DNS 名称的特定服务器（返回结果不会被缓存）。</li><li><code>server-port</code> - 要连接的服务器端口。</li><li><code>type</code> - any/any6/ipv4/ipv6：<ul><li><code>any</code> - 先尝试解析 ipv4，失败后尝试 ipv6。</li><li><code>any6</code> - 先尝试解析 ipv6，失败后尝试 ipv4。</li><li><code>ipv4</code> - 仅尝试解析 ipv4。</li><li><code>ipv6</code> - 仅尝试解析 ipv6。</li></ul></li></ul> | <code>:put [:resolve "www.mikrotik.com"];</code><br/><code>:put [:resolve domain-name="www.mikrotik.com"];</code><br/><code>:put [:resolve domain-name="www.mikrotik.com" server=192.168.88.1 server-port=53];</code><br/><code>:put [:resolve domain-name="www.mikrotik.com" type=ipv6];</code> |
+| **retry**       | `:onerror e {:retry command=<expr> delay=[num] max=[num]} do={<expr>}` | 尝试执行给定命令 `max` 次，每次尝试之间延迟指定的 `delay` 秒。失败时执行 `do={}` 块中的命令。 | `:onerror e {:retry command={abc} delay=1 max=2} do={:put "got error"}` |
+| **typeof**      | `:typeof <var>` | 返回给定变量的数据类型。 | `:put [:typeof 4];` |
+| **rndnum**      | `:rndnum from=[num] to=[num]` | 随机数生成器。 | `:put [:rndnum from=1 to=99];` |
+| **rndstr** | `:rndstr from=[str] length=[num]` | 随机字符串生成器。 <br/><strong><code>from</code></strong> 指定用于构造字符串的字符，默认为所有 ASCII 字母和数字。 <br/><strong><code>length</code></strong> 指定要创建的字符串长度，默认为 16。 | `:put [:rndstr from="abcdef%^&``" length=33];` |
+| **set**         | `:set <var> [<value>]` | 为已声明的变量赋值。 | `:global a; :set a true;` |
+| **serialize** | `:serialize [<value>] to=[arg]` | 将指定的值/数组序列化为 JSON 或 dsv（分隔符分隔值）格式。 <br/><strong><code>value</code></strong> 指定要处理的值。 <br/><strong><code>to</code></strong> 指定格式 -&nbsp;<em>json, dsv</em><br/><strong><code>delimiter</code></strong> 设置“分隔符”。 <br/><strong><code>order</code></strong> 指定变量的顺序。 <br/><strong><code>options</code></strong> 指定附加选项*：* <br/><ul><li><em>json.pretty</em>&nbsp; - 使 JSON 输出更易读<em>；</em></li><li><em>json.no-string-conversion</em> - 防止从控制台字符串类型隐式转换为 json 数字类型；</li><li><em>dsv.wrap-strings</em> - 将字符串值用引号包裹；</li><li><em>dsv.ignore-size -&nbsp;</em>如果数组值大小不同，例如&nbsp;<code>a=(1,2);b=(3,4);c=(5,6,7)</code>，此选项可规避 <code>array size mismatch</code> 错误，并在这些位置填充“空”值。</li><li><em>dsv.remap</em> - 将字典数组合并为单个字典（在使用“<code>print as-value</code>”时很有用）</li></ul><strong>file-name</strong> 启用将命令输出生成到文件的选项（可在“/files”部分下载）。 | <code>:put [:serialize value=a,b,c to=json]</code><br/><code>["a","b","c"]</code><br/><br/><code>:local test &#123;a=(1,2,3);b=(4,5,6);c=(7,"text",9)&#125;; :put [ :serialize to=dsv delimiter=";" value=$test order=("c","a","b") ]</code><br/><code>c;a;b</code><br/><code>7;1;4</code><br/><code>text;2;5</code><br/><code>9;3;6</code><br/><br/><code>:global var (&#123; "string"="1234"; "number"=1234 &#125;);:put [ :serialize to=json value=$var ]</code><br/><code>&#123;"number":1234,"string":1234.000000&#125;</code><br/><code>:put [ :serialize to=json value=$var options=json.no-string-conversion ]</code><br/><code>&#123;"number":1234,"string":"1234"&#125;</code><br/><br/><code>:put [:serialize to=dsv options=dsv.remap delimiter="#" [/ip/address/print as-value]]</code><br/><code>.id#address#comment#interface#network</code><br/><code>*1#192.168.88.1/24#defconf#bridge#192.168.88.0</code><br/><code>*2#192.168.69.190/24##ether1#192.168.69.0</code> |
+| **deserialize** | `:deserialize [<value>] from=[arg]` | 将指定的值/数组从 JSON 或 dsv（分隔符分隔值）格式反序列化。 <br/><strong><code>from</code></strong> 指定格式 -&nbsp;<em>json, dsv</em><br/><strong><code>delimiter</code></strong> 设置“分隔符”。 <br/><strong><code>options</code></strong> 指定附加选项*：* <br/><ul><li><em>dsv.plain</em> - 将每一行反序列化为数组（输入没有表头或列名）；</li><li><em>dsv.array</em> - 需要表头（列名），并返回字典数组，其中值会映射到表头中提供的列名。</li><li><em>json.no-string-conversion</em> - 防止从 json 字符串类型隐式转换为控制台值（数字、ip 等）。</li></ul> | <code>:put [:deserialize from=json value="[\"a\",\"b\",\"c\"]"]</code><br/><code>a;b;c</code><br/><br/><code>:put ([ :deserialize from=dsv delimiter=";" value="a;b;c\n1;findme;3" options=dsv.plain ]-&gt;1-&gt;1)</code><br/><code>findme</code><br/><br/><code>:put ([ :deserialize from=dsv delimiter=";" value="a;b;c\n1;findme;3" options=dsv.plain ]-&gt;0-&gt;1) </code><br/><code>b</code><br/><br/><code>:put ([:deserialize from=dsv "a;b;c\n1;2;3\n4;5;6" delimiter=";" options=dsv.array]-&gt;1-&gt;"b") </code><br/><code>5</code><br/><br/><code>:put ([:deserialize from=dsv "a;b;c\n1;2;3\n4;5;6" delimiter=";" options=dsv.array]-&gt;0-&gt;"c") </code><br/><code>3</code><br/><br/><code>:put [typeof ([:deserialize "&#123; \"str\": \"123\" &#125;" from=json options=json.no-string-conversion]-&gt;"str")]</code><br/><code>str</code><br/><br/><code>:deserialize [/file/get file.json contents] from=json</code> |
+| **time**        | `:time <expression>` | 返回执行提供的表达式所需的时间间隔。 | `:put [:time {:for i from=1 to=10 do={ :delay 100ms }}];` |
+| **timestamp** | `:timestamp [use-tz]` | 返回自 `epoch` 以来的时间，其中 `epoch` 为 1970 年 1 月 1 日（星期四），不计闰秒。默认以 UTC 返回时间。使用 `use-tz` 参数可返回按路由器上配置的时区调整后的时间戳。 | <code>[admin@MikroTik] &gt; :put [:timestamp]</code><br/><code>2735w21:41:43.481891543</code><br/>或在一周中的较晚日期：<br/><code>2735w1d21:41:43.481891543</code> |
+| **toarray**     | `:toarray <var>` | 将变量转换为数组。 |       |
+| **tobool**      | `:tobool <var>` | 将变量转换为布尔值。 |       |
+| **toid**        | `:toid <var>` | 将变量转换为内部 ID。 |       |
+| **toip**        | `:toip <var>` | 将变量转换为 IP 地址。 |     |
+| **toip6**       | `:toip6 <var>` | 将变量转换为 IPv6 地址。 |  |
+| **tonum**       | `:tonum <var>` | 将变量转换为整数。 |       |
+| **tostr**       | `:tostr <var>` | 将变量转换为字符串。 |         |
+| **totime**      | `:totime <var>` | 将变量转换为时间。 |            |
+| **tonsec**      | `:tonsec <var>` | 将时间转换为纳秒。 | `:put [:tonsec value=10:00]                36000000000000` |
+| **tocrlf** | `:tocrlf <var>` | 将换行符转换为 CRLF。 | <code>:put [:tocrlf "AAA\r\nBBB\r\nCCC" ]</code><br/><code>AAA</code><br/><code>BBB</code><br/><code>CCC</code><br/> |
+| **tolf** | `:tolf <var>` | 将换行符转换为 LF。 | <code>:put [:tolf "AAA\nBBB\nCCC" ]</code><br/><code>AAA</code><br/><code>BBB</code><br/><code>CCC</code><br/> |
+| **nothing** | `:nothing` | 返回 nothing（nil）值。`:put [:nothing]` 会打印一个空行。在比较中，nil 值排序在零之前：`[:nothing] = 0` 和 `[:nothing] > 0` 返回 `false`，而 `[:nothing] < 0` 返回 `true`。 | <code>:put [:nothing]</code><br/><em>（打印一个空行）</em> |
 
-If a variable type conversion function cannot apply the new format to the provided data, the output will be empty.
+如果变量类型转换函数无法将新格式应用到提供的数据，则输出为空。
 
-For example, if you run the `:tonum <var>` command on a variable with a non-integer value such as "23.8" or "cow&chicken", the result will be empty, and its data type will be shown as `nil`.
+例如，如果对值为非整数的变量（如 "23.8" 或 "cow&chicken"）运行 `:tonum <var>` 命令，结果将为空，其数据类型将显示为 `nil`。
 
-### Common commands
+### 常用命令 {#common-commands}
 
-The following commands are available from most sub-menus:
+以下命令在大多数子菜单中可用：
 
-| Command     | Syntax                                      | Description      |
+| 命令 | 语法 | 说明 |
 |:--|:--|:--|
-| **add** | `add <param>=<value>..<param>=<value>` | Add new item. This command usually has all the same arguments as <strong>set</strong>, except the item number argument. It adds a new item with the values you have specified, usually at the end of the item list, in places where the order of items is relevant. There are some required properties that you have to supply, such as the interface for a new address, while other properties are set to defaults unless you explicitly specify them. Returns the internal number of the item it has added.<br/>Common parameters:<ul><li><em>copy-from</em> - Copies an existing item. It takes the default values of a new item's properties from another item. If you do not want to make an exact copy, you can specify new values for some properties. When copying items that have names, you will usually have to give a new name to a copy.</li><li><em>place-before</em> - Places a new item before an existing item with a specified position. Thus, you do not need to use the move command after adding an item to the list.</li><li><em>disabled</em> - Controls the disabled/enabled state of the newly added item(-s).</li><li><em>comment</em> - Holds the description of a newly created item.</li></ul> |
-| **remove**  | `remove <id>`                               | Remove selected item. |
-| **enable**  | `enable <id>`                               | Enable selected item. |
-| **disable** | `disable <id>`                              | Disable selected item.  |
-| **set**     | `set <id> <param>=<value>..<param>=<value>` | Change selected items parameter, more than one parameter can be specified at the time. The parameter can be unset by specifying '!' before the parameter.  Example: `/ip firewall filter add chain=blah action=accept protocol=tcp port=123 nth=4,2 print set 0 !port chain=blah2 !nth protocol=udp` |
-| **get**     | `get <id> <param>=<value>`                  | Get the selected item's parameter value. Does not display it in the terminal by default. If used in combination with the :put command, it displays the retrieved value in the terminal, for example: `:put [/system/resource/get version]` will show the version of RouterOS installed on the device. |
-| **print**   | `print <param><param>=[<value>]`            | Print menu items. Output depends on the [print parameters](/docs/developer-guides/scripting#print-parameters) specified. Shows all information accessible from a particular command level. Thus, `/system/clock/print` shows the system date and time, `/ip/route/print` shows all routes, etc. If there's a list of items in the current level and they are not read-only, the print command also assigns numbers used by all commands that operate with items in this list. |
-| **export**  | `export [file=<value>]`                     | Export configuration from the current menu and its sub-menus (if present). If the `file` parameter is specified, then output will be written to the file with the extension '.rsc', otherwise the output will be printed to the terminal. Exported commands can be imported by [import command](/docs/developer-guides/scripting#import). |
-| **edit**    | `edit <id> <param>`                         | Edit selected items property in the built-in text editor. Can be used to edit values of properties that contain a large amount of text, such as scripts, but it works with all editable properties. Depending on the capabilities of the terminal, either a fullscreen editor or a single-line editor is launched. The edit field for console scripts is limited to 30 thousand characters. |
-| **find**    | `find <expression>`                         | Returns a list of internal numbers for items that are matched by a given expression. Has the same arguments as **set**, plus the flag arguments like *disabled* or *active* that take values *yes* or *no* depending on the value of the respective flag. To see all flags and their names, look at the top of the **print** command's output. |
-| **move**    | `move <id> [<id>]`                          | Changes the order of items in the list. The first argument specifies the item(-s) being moved. The second argument specifies the item before which to place all items being moved (placed at the end of the list if the second argument is omitted). |
-| **reset**   | `reset <id> [<param>=<value>]`              | Resets parameters to default values. You can also include parameters with arguments in the same command, allowing you to reset and configure settings at the same time. |
-| **comment** | `comment <id> <value>`                      | Allows you to comment the selected item. |
+| **add** | `add <param>=<value>..<param>=<value>` | 添加新项目。该命令通常具有与 <strong>set</strong> 相同的参数，但不包括项目编号参数。它使用指定的值添加新项目，通常位于项目列表末尾（在项目顺序相关的场合）。某些属性为必填项，例如新地址的接口；其他属性若未显式指定则使用默认值。返回所添加项目的内部编号。<br/>常用参数：<ul><li><em>copy-from</em> - 复制现有项目。它从另一个项目中获取新项目各项属性的默认值。如果不需要完全复制，可以为部分属性指定新值。复制带名称的项目时，通常需要为副本指定新名称。</li><li><em>place-before</em> - 将新项目放置在指定位置的现有项目之前。因此，向列表添加项目后无需再使用 move 命令。</li><li><em>disabled</em> - 控制新添加项目的禁用/启用状态。</li><li><em>comment</em> - 保存新建项目的描述。</li></ul> |
+| **remove**  | `remove <id>`                               | 删除所选项目。 |
+| **enable**  | `enable <id>`                               | 启用所选项目。 |
+| **disable** | `disable <id>`                              | 禁用所选项目。  |
+| **set**     | `set <id> <param>=<value>..<param>=<value>` | 修改所选项目的参数，可同时指定多个参数。在参数前加上 '!' 可取消该参数的设置。示例：`/ip firewall filter add chain=blah action=accept protocol=tcp port=123 nth=4,2 print set 0 !port chain=blah2 !nth protocol=udp` |
+| **get**     | `get <id> <param>=<value>`                  | 获取所选项目的参数值。默认情况下不会在终端中显示。与 :put 命令结合使用时，会在终端中显示获取到的值，例如：`:put [/system/resource/get version]` 将显示设备上安装的 RouterOS 版本。 |
+| **print**   | `print <param><param>=[<value>]`            | 打印菜单项目。输出结果取决于所指定的 [print 参数](/docs/developer-guides/scripting#print-parameters)。显示当前命令级别可访问的所有信息。因此，`/system/clock/print` 显示系统日期和时间，`/ip/route/print` 显示所有路由，依此类推。如果当前级别存在项目列表且这些项目不是只读的，print 命令还会分配供所有操作该列表项目的命令使用的编号。 |
+| **export**  | `export [file=<value>]`                     | 从当前菜单及其子菜单（如果存在）导出配置。如果指定了 `file` 参数，输出将写入扩展名为 '.rsc' 的文件；否则输出将打印到终端。导出的命令可通过 [import 命令](/docs/developer-guides/scripting#import) 导入。 |
+| **edit**    | `edit <id> <param>`                         | 在内置文本编辑器中编辑所选项目的属性。可用于编辑包含大量文本的属性值，例如脚本，但它适用于所有可编辑属性。根据终端的能力，会启动全屏编辑器或单行编辑器。控制台脚本的编辑字段限制为 3 万个字符。 |
+| **find**    | `find <expression>`                         | 返回与给定表达式匹配的项目的内部编号列表。它具有与 **set** 相同的参数，另外还有诸如 *disabled* 或 *active* 之类的标志参数，这些参数根据相应标志的值取 *yes* 或 *no*。要查看所有标志及其名称，请查看 **print** 命令输出的顶部。 |
+| **move**    | `move <id> [<id>]`                          | 更改列表中项目的顺序。第一个参数指定要移动的项目。第二个参数指定将所移动的全部项目放置在该项目之前（若省略第二个参数，则放置在列表末尾）。 |
+| **reset**   | `reset <id> [<param>=<value>]`              | 将参数重置为默认值。也可以在同一命令中同时包含带参数的参数项，从而在重置的同时完成设置。 |
+| **comment** | `comment <id> <value>`                      | 为所选项目添加注释。 |
 
 #### import
 
-The import command is available from the root menu and is used to import configuration from files created by an [export](/docs/developer-guides/scripting#common-commands) command or written manually by hand.
+`import` 命令可从根菜单中使用，用于从由 [export](/docs/developer-guides/scripting#common-commands) 命令创建或手工编写的文件中导入配置。
 
 ```ros
 [admin@admin] > do { import test.rsc } on-error={ :put "Failure" }
 Failure
 ```
 
-Parameter `onerror` can be used to catch the errors:
+参数 `onerror` 可用于捕获错误：
 
 ```ros
 [admin@admin] > onerror e in={ import test.rsc } do={ :put "Failure - $e" }
 Failure - Script Error: bad command name this (line 1 column 1)
 ```
 
-In addition, the *`import`* command has new options in *`verbose`* mode - the *`dry-run`* parameter is designed for debugging and can be used to find errors without changing the configuration.
+此外，*`import`* 命令在 *`verbose`* 模式下新增了选项：*`dry-run`* 参数用于调试，可在不更改配置的情况下查找错误。
 
 ```ros
 [admin@admin] > import test.rsc verbose=yes dry-run
@@ -634,43 +635,43 @@ bad command name this (line 1 column 1)
 Script Error: found 5 error(s) in import file
 ```
 
-#### print parameters
+#### print 参数 {#print-parameters}
 
-Several common parameters are available for `print` command:
+`print` 命令提供了若干常用参数：
 
-| Parameter          | Description          | Example      |
+| 参数               | 描述                                                                                                                                                     | 示例                                                                                                                                                        |
 |:--|:--|:--|
-| **append**         |                      |              |
-| **as-value**       | Print output as an array of parameters and its values. | `:put [/ip address print as-value]`        |
-| **brief**          | Brief output is typically is minimalist and is represented as a table of items with most commonly needed parameters. |  |
-| **detail**         | Print detailed description, the output is not as readable as brief output but may be useful to view all parameters. |  |
-| **count-only**     | Print only count of items in current menu. |  |
-| **file**           | Write output to a file. |  |
-| **follow**         | Print all current entries and track new entries until <kbd>ctrl</kbd>-<kbd>c</kbd> is pressed. Could be used when viewing, for example, log entries. | `/log print follow` |
-| **follow-only**    | Print and track only new entries until <kbd>ctrl</kbd>-<kbd>c</kbd> is pressed. Could be used when, for example, trying to see new log entries. | `/log print follow-only` |
-| **from**           | Print parameters only from a specified item. | `/user print from=admin` |
-| **interval**       | Continuously print output in a selected time interval, useful to track down changes where `follow` is not acceptable | `/interface print interval=2` |
-| **terse**          | Show details in a compact and machine-friendly format. |  |
-| **value-list**     | Data is displayed in a table, where parameters are split by lines and available items are split by columns (can be used for parsing purposes). |  |
-| **order-by** | Sort output by one or more properties. Prefix the property name with `-` for descending order. Up to three sorting fields can be specified. | <code>/ip/arp/print order-by=address</code><br/><code>/interface/print order-by=-link-downs proplist=name,link-downs</code><br/><code>/interface/ethernet/print stats order-by=-driver-rx-packet where running</code> |
-| **without-paging** | If the output does not fit in the console screen then print all information in a single piece without stops. |  |
-| **where**          | Expressions followed by `where` parameters can be used to filter outmatched entries. | `/ip route print where interface="ether1"` |
-| **about**          | Returns entries that have the `about` parameter, such as "managed by CAPsMAN " information or warnings | `/interface wifi print where about` |
-| **!comments**          | Print the entries without their comment banners; the entries themselves are still shown. | `/ip/firewall/filter print !comments` |
+| **append**         |                                                                                                                                                          |                                                                                                                                                             |
+| **as-value**       | 将输出打印为参数及其值的数组。                                                                                                                           | `:put [/ip address print as-value]`                                                                                                                         |
+| **brief**          | 简要输出通常最为精简，以表格形式表示条目，其中包含最常用的参数。                                                                                         |                                                                                                                                                             |
+| **detail**         | 打印详细描述，输出不如简要输出易读，但可用于查看所有参数。                                                                                               |                                                                                                                                                             |
+| **count-only**     | 仅打印当前菜单中的条目数量。                                                                                                                             |                                                                                                                                                             |
+| **file**           | 将输出写入文件。                                                                                                                                         |                                                                                                                                                             |
+| **follow**         | 打印所有当前条目并跟踪新条目，直到按下 <kbd>ctrl</kbd>-<kbd>c</kbd>。可用于查看日志条目等场景。                                                           | `/log print follow`                                                                                                                                         |
+| **follow-only**    | 仅打印并跟踪新条目，直到按下 <kbd>ctrl</kbd>-<kbd>c</kbd>。例如，可用于查看新的日志条目。                                                                 | `/log print follow-only`                                                                                                                                    |
+| **from**           | 仅从指定条目开始打印参数。                                                                                                                               | `/user print from=admin`                                                                                                                                    |
+| **interval**       | 按选定的时间间隔连续打印输出，适用于跟踪 `follow` 不适用的情况下的变化。                                                                                 | `/interface print interval=2`                                                                                                                               |
+| **terse**          | 以紧凑且便于机器处理的格式显示详细信息。                                                                                                                 |                                                                                                                                                             |
+| **value-list**     | 数据以表格形式显示，其中参数按行划分，可用条目按列划分（可用于解析目的）。                                                                               |                                                                                                                                                             |
+| **order-by**       | 按一个或多个属性对输出排序。在属性名称前加 `-` 表示降序。最多可指定三个排序字段。                                                                         | <code>/ip/arp/print order-by=address</code><br/><code>/interface/print order-by=-link-downs proplist=name,link-downs</code><br/><code>/interface/ethernet/print stats order-by=-driver-rx-packet where running</code> |
+| **without-paging** | 如果输出无法在控制台屏幕中完整显示，则一次性打印全部信息而不停顿。                                                                                       |                                                                                                                                                             |
+| **where**          | 后接 `where` 参数的表达式可用于筛选出不匹配的条目。                                                                                                      | `/ip route print where interface="ether1"`                                                                                                                  |
+| **about**          | 返回具有 `about` 参数的条目，例如“managed by CAPsMAN ”信息或警告。                                                                                       | `/interface wifi print where about`                                                                                                                         |
+| **!comments**      | 打印条目时不显示其注释横幅；条目本身仍会显示。                                                                                                           | `/ip/firewall/filter print !comments`                                                                                                                       |
 
-More than one parameter can be specified at a time, for example, `/ip route print count-only interval=1 where interface="ether1"`
+可以同时指定多个参数，例如：`/ip route print count-only interval=1 where interface="ether1"`
 
-## Loops and conditional statements
+## 循环与条件语句 {#loops-and-conditional-statements}
 
 ### Loops
 
-| Command       | Syntax   | Description  |
+| 命令       | 语法   | 说明  |
 |:--|:--|:--|
-| **`do..while`** | `:do { <commands> } while=( <conditions> ); :while ( <conditions> ) do={ <commands> };` | Execute commands until a given condition is met. |
-| **`for`**       | `:for <var> from=<int> to=<int> step=<int> do={ <commands> }` | Execute commands over a given number of iterations |
-| **`foreach`**   | `:foreach <var> in=<array> do={ <commands> };` | Execute commands for each element in a list. |
+| **`do..while`** | `:do { <commands> } while=( <conditions> ); :while ( <conditions> ) do={ <commands> };` | 执行命令，直到满足给定条件。 |
+| **`for`**       | `:for <var> from=<int> to=<int> step=<int> do={ <commands> }` | 按给定的迭代次数执行命令 |
+| **`foreach`**   | `:foreach <var> in=<array> do={ <commands> };` | 为列表中的每个元素执行命令。 |
 
-### Conditional statement
+### 条件语句 {#conditional-statement}
 
 | Command   | Syntax | Description |
 |:--|:--|:--|
@@ -687,12 +688,12 @@ Example:
 
 ## Functions
 
-Functions are defined similar to global variables, with `global` keyword followed by `do=` operator after which body is enclosed in curly braces (`{}`).
+函数的定义方式与全局变量类似：使用 `global` 关键字，后跟 `do=` 运算符，其主体用花括号（`{}`）括起来。
 
-There are two ways to pass arguments:
+传递参数有两种方式：
 
-- Pass arg with a specific name.
-- Pass value without arg name, in such case arg "1", "2" .. "n" is used to reference the value.
+- 使用特定名称传递 arg。
+- 不指定 arg 名称而直接传递值；此时，使用 arg “1”、“2” .. “n” 来引用该值。
 
 ```ros
 #定义函数并运行它
@@ -711,7 +712,7 @@ arg a=this is arg a value
 arg '1'=this is arg1 value
 ```
 
-You can return a function value with the **`:return`** command.
+可以使用 **`:return`** 命令返回函数值。
 
 ```ros
 :global myFunc do={ :return ($a + $b)}
@@ -721,7 +722,7 @@ output:
 8
 ```
 
-You can even clone an existing script from the script environment and use it as a function.
+甚至可以从脚本环境中克隆现有脚本，并将其作为函数使用。
 
 ```ros
 #添加脚本
@@ -734,11 +735,11 @@ output:
 Hello world !
 ```
 
-Scripting language allows to create functions indirectly as well by using `:parse` command.
+脚本语言还允许使用 `:parse` 命令间接创建函数。
 
-If the function contains a defined global variable that names match the name of the passed parameter, then the globally defined variable is ignored, for compatibility with scripts written for older versions. **Avoid using parameters with the same name as global variables.**
+如果函数中包含一个已定义的全局变量，且其名称与传入参数的名称相同，则为兼容为旧版本编写的脚本，将忽略该全局定义的变量。**避免使用与全局变量同名的参数。**
 
-For example:
+例如：
 
 ```ros
 :global my2 "123"
@@ -748,7 +749,7 @@ $myFunc my2=1234
 :put "global value $my2"
 ```
 
-The output will be:
+输出为：
 
 ```text
 1234
@@ -757,7 +758,7 @@ global value 123
 
 ```
 
-To call one function from another (a nested function), refer to it by name. Declaring its name inside the calling function, as you would a variable, is optional, but it makes the dependency explicit:
+要从一个函数调用另一个函数（嵌套函数），请按其名称引用它。在调用函数内部声明其名称是可选的（就像声明变量一样），但这会使依赖关系更明确：
 
 ```ros
 :global funcA do={ :return 5 }
@@ -773,11 +774,11 @@ Output:
 9
 ```
 
-The called function must be defined before the calling function runs: earlier in the same script, or in another script of the same user that has already run. See [Scripting Tips and Tricks](/docs/developer-guides/scripting/scripting-tips-and-tricks).
+被调用的函数必须在调用函数运行之前定义：在同一脚本中更早的位置，或在该用户已运行的另一个脚本中。请参阅 [Scripting Tips and Tricks](/docs/developer-guides/scripting/scripting-tips-and-tricks)。
 
-## Catch run-time errors
+## 捕获运行时错误 {#catch-run-time-errors}
 
-RouterOS scripting allows to catch runtime errors, which otherwise would exit script unexpectedly. For example, the `:resolve` command will throw an error and break the script if failed.
+RouterOS 脚本允许捕获运行时错误，否则脚本会意外退出。例如，如果 `:resolve` 命令失败，它将抛出错误并中断脚本。
 
 ```text
 [admin@MikroTik] > { :put [:resolve www.example.com]; :put "lala";}
@@ -785,7 +786,7 @@ failure: dns name does not exist
 
 ```
 
-You can catch this error and proceed with the script:
+可以捕获该错误并继续执行脚本：
 
 ```ros
 :onerror e {:put [:resolve www.example.com]} do={:put "resolver failed"}
@@ -797,17 +798,17 @@ resolver failed
 print after failure
 ```
 
-## Operations with Arrays
+## 数组操作 {#operations-with-arrays}
 
-If a key name in an array contains any character other than a lowercase character, it should be put in quotes.
-For example:
+如果数组中的键名包含任何非小写字符，则应将其置于引号中。
+例如：
 
 ```ros
 [admin@ce0] > {:local a { "aX"=1; ay=2 }; :put ($a->"aX")}
 1
 ```
 
-`foreach` command can be used to loop through keys and elements:
+可以使用 `foreach` 命令遍历键和元素：
 
 ```ros
 [admin@ce0] > :foreach k,v in={2; "aX"=1; y=2; 5} do={:put ("$k=$v")}
@@ -818,7 +819,7 @@ aX=1
 y=2
 ```
 
-If the `foreach` command is invoked with a single argument, it returns the element value:
+如果以单个参数调用 `foreach` 命令，则返回元素的值：
 
 ```ros
 [admin@ce0] > :foreach v in={2; "aX"=1; y=2; 5} do={:put ("$v")}
@@ -829,9 +830,9 @@ If the `foreach` command is invoked with a single argument, it returns the eleme
 2
 ```
 
-If an array element has a key, those elements are sorted alphabetically; elements without keys are placed before keyed elements and retain their order (as illustrated in the previous example).
+如果数组元素具有键，则这些元素按字母顺序排序；不带键的元素排在带键元素之前，并保持其原有顺序（如上一示例所示）。
 
-It is possible to change the value of the single element using key name:
+可以使用键名更改单个元素的值：
 
 ```text
 [admin@MikroTik] > :global a {x=1; y=2}
@@ -841,14 +842,14 @@ a={x=5; y=2}
 
 ```
 
-## Script permissions
+## 脚本权限 {#script-permissions}
 
-Depending on how a script is called, it may:
+脚本的调用方式不同，其行为可能也会不同：
 
-- Use its own permissions.
-- Inherit caller permissions.
+- 使用脚本自身的权限。
+- 继承调用者的权限。
 
-For example, consider a user with full permissions and a script with no permissions set:
+例如，假设有一个拥有完全权限的用户，以及一个未设置任何权限的脚本：
 
 ```text
 /user/print
@@ -865,7 +866,7 @@ source="/ip dhcp-client add interface=ether2; put \"Added DHCP client on ether2!
 
 ```
 
-Let's see what happens if we run the script with and without the `use-script-permissions` parameter:
+下面看看分别在使用和不使用 `use-script-permissions` 参数运行脚本时会发生什么：
 
 ```ros
 [admin@MikroTik] > system/script/run add-dhcp-no-perms  use-script-permissions
@@ -874,9 +875,9 @@ not enough permissions (9)
 Added DHCP client on ether2!
 ```
 
-The scheduler follows the same rule. A script called by name in `on-event`, or with `/system script run`, runs with the scheduler entry's permissions (its `policy`). Only `use-script-permissions` makes the script run with its own permissions.
+调度器遵循相同规则。在 `on-event` 中按名称调用脚本，或使用 `/system script run` 调用脚本时，脚本以调度器条目的权限（即其 `policy`）运行。仅在设置 `use-script-permissions` 时，脚本才以其自身权限运行。
 
-To compare, create two scheduler entries that run the same script in different ways:
+为进行对比，创建两个调度器条目，以两种不同方式运行同一脚本：
 
 ```ros
 /system scheduler
@@ -884,7 +885,7 @@ add interval=10s name=run-script-use-script-perms on-event="/system script run a
 add interval=10s name=run-script-by-name on-event=add-dhcp-no-perms policy=ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon
 ```
 
-The log shows that the entry with `use-script-permissions` fails, because the script has no permissions. The entry that calls the script by name adds the DHCP client with the scheduler's permissions:
+日志显示，设置了 `use-script-permissions` 的条目执行失败，因为该脚本没有任何权限。按名称调用脚本的条目则使用调度器权限添加 DHCP Client：
 
 ```ros
 /log print
@@ -895,9 +896,9 @@ The log shows that the entry with `use-script-permissions` fails, because the sc
  2026-09-25 17:54:30 system,info dhcp client added by scheduler:run-script-by-name/script:add-dhcp-no-perms (*2 = /ip dhcp-client add interface=ether2)
 ```
 
-A caller cannot run a script whose policy includes permissions the caller does not have: a scheduler entry with `policy=read` that calls a script with `policy=read,write` by name fails with `not enough permissions`. The `use-script-permissions` flag does not override this.
+调用者不能运行权限策略超出调用者自身权限的脚本：`policy=read` 的调度器条目按名称调用 `policy=read,write` 的脚本时，会因 `not enough permissions` 而失败。`use-script-permissions` 标志不会覆盖此限制。
 
-## See also
+## 另请参阅 {#see-also}
 
 - [Scripting Examples](/docs/developer-guides/scripting/scripting-examples)
 - [Scripting Tips and Tricks](/docs/developer-guides/scripting/scripting-tips-and-tricks)

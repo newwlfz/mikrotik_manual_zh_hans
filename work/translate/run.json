@@ -1,20 +1,36 @@
 {
  "schema": 1,
- "started_at": "2026-12-25T04:00:32.462Z",
- "finished_at": "2026-12-25T04:15:55.512Z",
+ "started_at": "2026-12-25T04:19:05.330Z",
+ "finished_at": "2026-12-25T04:32:37.668Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 2472,
- "translated_blocks": 37,
- "translated_titles": 17,
- "translated_sidebar_labels": 10,
+ "translated": 49,
+ "translated_blocks": 4,
+ "translated_titles": 1,
+ "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 37,
- "tm_reused": 2435,
- "pages": 36,
- "block_errors": [],
+ "llm_translated": 4,
+ "tm_reused": 45,
+ "pages": 4,
+ "block_errors": [
+  {
+   "file": "docs-7.24/developer-guides/api.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 查询 | 说明 | |:--|:--| | `?name` | pushes `true` if an item has a value of proper"
+  },
+  {
+   "file": "docs-7.25/developer-guides/api.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 查询 | 说明 | |:--|:--| | `?name` | pushes `true` if an item has a value of proper"
+  },
+  {
+   "file": "docs/developer-guides/api.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 查询 | 说明 | |:--|:--| | `?name` | pushes `true` if an item has a value of proper"
+  }
+ ],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -743,18 +759,18 @@
   ]
  },
  "pending": {
-  "blocks": 49,
-  "titles": 1,
+  "blocks": 3,
+  "titles": 0,
   "labels": 0,
-  "descriptions": 1,
-  "pages": 4,
-  "units": 51,
+  "descriptions": 0,
+  "pages": 3,
+  "units": 3,
   "bySection": {
    "docs": {
-    "blocks": 47,
-    "titles": 1,
+    "blocks": 1,
+    "titles": 0,
     "sidebar_labels": 0,
-    "descriptions": 1
+    "descriptions": 0
    },
    "docs-7.25": {
     "blocks": 1,
@@ -777,14 +793,6 @@
     "title": false,
     "sidebar_label": false,
     "description": false
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/scripting.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
    },
    {
     "section": "docs-7.25",
@@ -839,9 +847,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 78038,
-  "completion": 47397,
-  "calls": 62
+  "prompt": 78847,
+  "completion": 43914,
+  "calls": 53
  },
  "model": "iceman-contributor-free",
  "error": null
