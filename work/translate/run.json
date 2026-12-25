@@ -1,26 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-25T02:54:48.137Z",
- "finished_at": "2026-12-25T03:08:50.173Z",
+ "started_at": "2026-12-25T03:12:13.212Z",
+ "finished_at": "2026-12-25T03:17:39.280Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 313,
- "translated_blocks": 0,
- "translated_titles": 3,
- "translated_sidebar_labels": 481,
+ "translated": 1,
+ "translated_blocks": 1,
+ "translated_titles": 1,
+ "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 0,
- "tm_reused": 313,
- "pages": 490,
- "block_errors": [
-  {
-   "file": "docs-7.24/cli-reference/tool/sniffer/save.md",
-   "reason": "overlay-inflated:score_inflation",
-   "sample": "overlay"
-  }
- ],
+ "llm_translated": 1,
+ "tm_reused": 0,
+ "pages": 1,
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -31,18 +25,18 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 0,
+  "unchanged": 4071,
   "baselined": 0,
   "created": 136,
   "preserved": 0,
-  "stale": 4773,
-  "rechecked": 4772,
-  "rebuilt": 4071,
+  "stale": 702,
+  "rechecked": 701,
+  "rebuilt": 0,
   "blocked": 702,
   "dirty": true,
-  "tmHits": 62636,
-  "reusedOverlay": 13364,
-  "pendingBlocks": 1761,
+  "tmHits": 0,
+  "reusedOverlay": 0,
+  "pendingBlocks": 0,
   "blocked_pages": [
    "versioned_docs/version-7.24/cli-reference/app/settings.md",
    "versioned_docs/version-7.24/cli-reference/app/setup.md",
@@ -749,30 +743,14 @@
   ]
  },
  "pending": {
-  "blocks": 1,
+  "blocks": 0,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 1,
-  "units": 1,
-  "bySection": {
-   "docs-7.24": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   }
-  },
-  "pageList": [
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sniffer/save.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   }
-  ],
+  "pages": 0,
+  "units": 0,
+  "bySection": {},
+  "pageList": [],
   "pageListTruncated": false
  },
  "pending_comments": 0,
@@ -809,9 +787,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 4398,
-  "completion": 591,
-  "calls": 3
+  "prompt": 2675,
+  "completion": 1137,
+  "calls": 2
  },
  "model": "iceman-contributor-free",
  "error": null
