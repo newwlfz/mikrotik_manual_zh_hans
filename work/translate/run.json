@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-25T03:54:32.893Z",
- "finished_at": "2026-12-25T03:56:41.842Z",
+ "started_at": "2026-12-25T04:00:32.462Z",
+ "finished_at": "2026-12-25T04:15:55.512Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 0,
- "translated_blocks": 0,
- "translated_titles": 0,
- "translated_sidebar_labels": 0,
+ "translated": 2472,
+ "translated_blocks": 37,
+ "translated_titles": 17,
+ "translated_sidebar_labels": 10,
  "translated_comments": 0,
- "llm_translated": 0,
- "tm_reused": 0,
- "pages": 0,
+ "llm_translated": 37,
+ "tm_reused": 2435,
+ "pages": 36,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -743,14 +743,66 @@
   ]
  },
  "pending": {
-  "blocks": 0,
-  "titles": 0,
+  "blocks": 49,
+  "titles": 1,
   "labels": 0,
-  "descriptions": 0,
-  "pages": 0,
-  "units": 0,
-  "bySection": {},
-  "pageList": [],
+  "descriptions": 1,
+  "pages": 4,
+  "units": 51,
+  "bySection": {
+   "docs": {
+    "blocks": 47,
+    "titles": 1,
+    "sidebar_labels": 0,
+    "descriptions": 1
+   },
+   "docs-7.25": {
+    "blocks": 1,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "docs-7.24": {
+    "blocks": 1,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   }
+  },
+  "pageList": [
+   {
+    "section": "docs",
+    "path": "developer-guides/api.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "developer-guides/scripting.md",
+    "blocks": 46,
+    "title": true,
+    "sidebar_label": false,
+    "description": true
+   },
+   {
+    "section": "docs-7.25",
+    "path": "developer-guides/api.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "developer-guides/api.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   }
+  ],
   "pageListTruncated": false
  },
  "pending_comments": 0,
@@ -787,9 +839,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 0,
-  "completion": 0,
-  "calls": 0
+  "prompt": 78038,
+  "completion": 47397,
+  "calls": 62
  },
  "model": "iceman-contributor-free",
  "error": null

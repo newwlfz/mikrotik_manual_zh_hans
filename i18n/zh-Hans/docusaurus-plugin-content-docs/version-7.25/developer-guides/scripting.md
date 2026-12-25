@@ -7,17 +7,17 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/developer-guides/scripting
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "脚本"
-translated_at: "2026-12-25T02:54:45.496Z"
+translated_at: "2026-12-25T04:00:30.262Z"
 translation_provider: "opencode-go"
 translation_model: "iceman-contributor-free"
-translation_source: "memory"
+translation_source: "llm"
 ---
 
 RouterOS 包含强大的脚本语言，可用于自动化维护任务。创建用户自定义脚本，并将其绑定到事件。
 
 脚本可存放在脚本存储库中，也可直接在 CLI 中编写。常见触发器包括 System Scheduler、Traffic Monitoring Tool 和 Netwatch Tool 事件。
 
-如果已熟悉 RouterOS 中的脚本编写，可参阅[提示与技巧](./scripting/scripting-tips-and-tricks.md)。
+如果已熟悉 RouterOS 中的脚本编写，可参阅[提示与技巧](/docs/developer-guides/scripting/scripting-tips-and-tricks)。
 
 ## 行结构 {#line-structure}
 
@@ -292,7 +292,7 @@ RouterOS 脚本语言支持以下数据类型：
 
 ```
 
-请提供需要翻译的 RouterOS 文档内容，我会将其翻译为简体中文。
+将输出：
 
 ```
 HELLO
@@ -308,14 +308,14 @@ test
 
 RouterOS 脚本语言支持常见的算术运算符：
 
-| 运算符   | 说明           | 示例                        |
+| Operator   | Description           | Example                        |
 |:--|:--|:--|
-| **`+`**    | 二元加法       | `:put (3+4);`                  |
-| **`-`**    | 二元减法    | `:put (1-6);`                  |
-| **`*`**    | 二元乘法 | `:put (4*5);`                  |
-| **`/`**    | 二元除法       | `:put (10 / 2); :put ((10)/2)` |
-| **`%`**    | 取模运算      | `:put (5 % 3);`                |
-| **`-`**    | 一元取负        | `{ :local a 1; :put (-a); }`   |
+| **`+`**    | binary addition       | `:put (3+4);`                  |
+| **`-`**    | binary subtraction    | `:put (1-6);`                  |
+| **`*`**    | binary multiplication | `:put (4*5);`                  |
+| **`/`**    | binary division       | `:put (10 / 2); :put ((10)/2)` |
+| **`%`**    | modulo operation      | `:put (5 % 3);`                |
+| **`-`**    | unary negation        | `{ :local a 1; :put (-a); }`   |
 
 请注意，为了让除法正常工作，必须在被除数两侧加上花括号或空格，以免它被误认为 IP 地址。
 
@@ -344,11 +344,11 @@ RouterOS 脚本语言支持常见的算术运算符：
 
 ### 逻辑运算符 {#logical-operators}
 
-| 运算符           | 说明          | 示例                              |
+| Operator         | Description   | Example                           |
 |:--|:--|:--|
-| **`!`**          | 逻辑非        | `:put (!true);`                   |
-| **`&&`, `and`**  | 逻辑与        | `:put (true&&true)`               |
-| **`\|\|`, `or`** | 逻辑或        | `:put (true\|\|false);`           |
+| **`!`**          | logical NOT   | `:put (!true);`                   |
+| **`&&`, `and`**  | logical AND   | `:put (true&&true)`               |
+| **`\|\|`, `or`** | logical OR    | `:put (true\|\|false);`           |
 | **`in`**         |               | `:put (1.1.1.1/32 in 1.0.0.0/8);` |
 
 ### 按位运算符 {#bitwise-operators}
@@ -551,7 +551,7 @@ add name=myLeaseScript policy=\
 | **grep**        | `:grep script=[str] pattern=[expression] after=[num] before=[num] filename=[str]` | 在终端中执行所给的 `script`，并打印与给定 `pattern` 匹配的行。参数 `after` 和 `before` 设置额外打印匹配行之前和之后的行数。结果可以通过 `filename` 参数直接保存到文件中。 | `:grep script="/interface print" pattern="ether" after=1 before=1 filename=results.txt` |
 | **jobname**     | :jobname   | 返回当前脚本名称。 | **将脚本执行限制为单个实例**  ` :if ([/system script job print count-only as-value where script=[:jobname] ] > 1) do={  :error "script instance already running"  }`|
 | **len**         | `:len <expression>` | 返回字符串长度或数组元素数量。 | `:put [:len "length=8"];` |
-| **log**         | `:log <topic> <message>` | 将消息写入 [系统日志](../diagnostics-monitoring-and-troubleshooting/log.md)。可用主题为 `debug`、`error`、`info` 和 `warning`。 | `:log info "Hello from script";` |
+| **log**         | `:log <topic> <message>` | 将消息写入 [系统日志](/docs/diagnostics-monitoring-and-troubleshooting/log)。可用主题为 `debug`、`error`、`info` 和 `warning`。 | `:log info "Hello from script";` |
 | **onerror** | `:onerror <var_name> in={<command>} do={<expression>}` | 捕获错误并获取错误详情。当 <strong><code>in=&#123;...&#125;</code></strong> 块出现错误时，会执行 <strong><code>do=&#123;...&#125;</code></strong> 块，并将错误详情写入 <code>&lt;var_name&gt;</code> 变量。 <br/> 参数顺序很重要。<code>error</code> 参数必须在 <code>do</code> 块之前设置，否则 <code>do</code> 块将看不到该局部变量。 <br/><code>:onerror</code> 会返回 <code>false</code>（如果没有错误）或 <code>true</code>（如果有错误），除非另有指定（例如通过 <code>:return</code> 或 <code>:error</code> 命令），因此可用于 <strong><code>:if</code></strong> 条件语句脚本中。 | `:onerror errorName in={ :error "failure" } do={ :put "Critical $errorName" }` |
 | **parse**       | `:parse <expression>` | 解析字符串并返回解析后的控制台命令。可作为函数使用。 | `:global myFunc [:parse ":put hello!"]; $myFunc;` |
 | **pick** | `:pick <var> <start> [<end>]` | 返回元素或子字符串的范围。如果未指定数量，则仅从数组中返回一个元素。 <br/><ul><li><code>var</code> - 要从中提取元素的值。</li><li><code>start</code> - 开始提取的起始元素（第一个元素索引为 0）。</li><li><code>end</code> - 结束索引（不包含该索引处的元素）。</li></ul> | <code>[admin@MikroTik] &gt; :put [:pick "abcde" 1 3]</code><br/><code>bc</code> |
@@ -669,9 +669,9 @@ Script Error: found 5 error(s) in import file
 
 ### 条件语句 {#conditional-statement}
 
-| 命令   | 语法 | 说明 |
+| Command   | Syntax | Description |
 |:--|:--|:--|
-| **`if`**    | `:if (<condition>) do={<commands>} else={<commands>}` | 如果给定条件为 `true`，则执行 `do` 块中的命令，否则执行 `else` 块中的命令（如果已指定）。 |
+| **`if`**    | `:if (<condition>) do={<commands>} else={<commands>}` | If a given condition is `true` then execute commands in the `do` block, otherwise execute commands in the `else` block (if specified). |
 
 Example:
 
@@ -894,5 +894,5 @@ add interval=10s name=run-script-by-name on-event=add-dhcp-no-perms policy=ftp,r
 
 ## 另请参阅 {#see-also}
 
-- [脚本示例](./scripting/scripting-examples.md)
-- [脚本编写技巧与提示](./scripting/scripting-tips-and-tricks.md)
+- [Scripting Examples](/docs/developer-guides/scripting/scripting-examples)
+- [Scripting Tips and Tricks](/docs/developer-guides/scripting/scripting-tips-and-tricks)

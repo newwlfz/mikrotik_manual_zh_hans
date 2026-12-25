@@ -1,7 +1,7 @@
 ---
 sidebar_key: "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard"
 sidebar_position: 1
-title: "使用 MQTT 和 ThingsBoard 实现 Bluetooth 标签跟踪"
+title: "使用 MQTT 和 ThingsBoard 进行蓝牙标签跟踪"
 description: "本页介绍如何使用 MikroTik RouterOS 结合 MQTT 和 ThingsBoard 进行蓝牙标签追踪，详细说明 KNOT 设备如何捕获蓝牙广播数据包、将其处理为 MQTT 消息，并在 ThingsBoard 中可视化，从而跨多个区域追踪资产移动。"
 tags:
   - 'bluetooth'
@@ -9,15 +9,16 @@ tags:
   - 'thingsboard'
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+translated_at: "2026-12-25T04:00:30.262Z"
 translation_provider: "opencode-go"
 translation_model: "iceman-contributor-free"
-sidebar_label: "使用 MQTT 和 ThingsBoard 实现 Bluetooth 标签跟踪"
+translation_source: "llm"
+sidebar_label: "使用 MQTT 和 ThingsBoard 进行蓝牙标签跟踪"
 ---
 
 RouterOS 中的蓝牙接口实现允许设备捕获通过 37、38 和 39 广播信道广播的蓝牙广播数据包。更多信息请参阅[此处指南](/docs/internet-of-things/bluetooth/user-guides/docs/internet-of-things/bluetooth)。
 
-诸如 [TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) 和 [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out) 之类的蓝牙标签正是这样做的。它们通过上述信道发送广播载荷。如需了解载荷中存储的信息类型，请参阅 [MikroTik PDU 载荷结构](../mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md#mikrotik-pdu-payload-structure)。可以（使用 [MikroTik Beacon Manager](https://help.mikrotik.com/docs/display/UM/MikroTik+Beacon+Manager) 应用）配置标签，使其按一定间隔和/或在检测到移动、倾斜或自由落体触发时自动广播载荷。简而言之，标签会定期向周围所有蓝牙扫描器（如 [KNOT](https://mikrotik.com/product/knot)）"告知"（广播）有关自身的信息。
+诸如 [TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) 和 [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out) 之类的蓝牙标签正是这样做的。它们通过上述信道发送广播载荷。如需了解载荷中存储的信息类型，请参阅 [MikroTik PDU 载荷结构](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats#mikrotik-pdu-payload-structure)。可以（使用 [MikroTik Beacon Manager](https://help.mikrotik.com/docs/display/UM/MikroTik+Beacon+Manager) 应用）配置标签，使其按一定间隔和/或在检测到移动、倾斜或自由落体触发时自动广播载荷。简而言之，标签会定期向周围所有蓝牙扫描器（如 [KNOT](https://mikrotik.com/product/knot)）"告知"（广播）有关自身的信息。
 
 当标签广播载荷，且标签处于 KNOT 的蓝牙工作范围内时，KNOT 会在其“scanner”蓝牙接口部分捕获并显示该载荷。效果如下：
 
@@ -35,13 +36,13 @@ Columns: DEVICE, PDU-TYPE, TIME, ADDRESS-TYPE, ADDRESS, RSSI, LENGTH, DATA
 在本地测试 KNOT 能处理多少载荷时，我们取得了以下结果 → 在出厂设置下，300 个标签分散在 KNOT 周围，并使用 Bluetooth 过滤器“keep-newest”（该过滤器会用最新载荷覆盖每个唯一 MAC 地址先前收到的载荷，因此 Bluetooth 列表始终会为每个唯一标签的 MAC 地址显示 1 个载荷）；在这种情况下，全部 300 个 MAC 地址在 30-40 秒后都出现在 KNOT 的范围内。这里需要注意，全部 300 个标签同时在同一信道上广播会造成干扰（接收延迟）。当我们“清空”Bluetooth 载荷列表后，列表每秒新增 20 条记录，约 15 秒后，列表中有 250-290 个载荷。再经过约 15 秒，列表显示了全部 300 个唯一标签载荷。**KNOT 实际能处理的标签数量在很大程度上取决于环境，因此最好在现场进行测试。**
 :::
 
-借助 RouterOS 的[脚本](../../../developer-guides/scripting.md)和[调度](../../../system-information-and-utilities/scheduler.md)，可以让 KNOT 自动定期扫描载荷列表；如果在列表中发现特定载荷或特定标签的 MAC 地址，就可以让 KNOT 根据上面示例中打印的信息构造 MQTT 消息，并通过 [MQTT](../../mqtt.md)、[电子邮件](../../../system-information-and-utilities/e-mail.md)或 [HTTP](../../../system-information-and-utilities/fetch.md) POST 将其发送到已配置的服务器。脚本示例将在本指南后文展示。
+借助 RouterOS 的[脚本](/docs/developer-guides/scripting)和[调度](/docs/system-information-and-utilities/scheduler)，可以让 KNOT 自动定期扫描载荷列表；如果在列表中发现特定载荷或特定标签的 MAC 地址，就可以让 KNOT 根据上面示例中打印的信息构造 MQTT 消息，并通过 [MQTT](/docs/internet-of-things/mqtt)、[电子邮件](/docs/system-information-and-utilities/e-mail)或 [HTTP](/docs/system-information-and-utilities/fetch) POST 将其发送到已配置的服务器。脚本示例将在本指南后文展示。
 
 正如标题所示，目标是实现一套 **Bluetooth 标签跟踪方案**，思路非常简单。**当你有 2 台 KNOT**（KNOT-A 和 KNOT-B），在调度器中运行同一脚本，**并且标签在它们的 Bluetooth 工作范围之间移动时**，**服务器上的数据将表明** **是 KNOT-A 还是 KNOT-B** **发送了该标签的载荷**。这将帮助你判断标签的远近，即标签是在 KNOT-A 区域还是在 KNOT-B 区域广播载荷。
 
 你需要一台用于存储和可视化数据的服务器。本指南将介绍一个名为 [ThingsBoard](https://thingsboard.io/) 的平台，以及如何使用 MQTT 协议与其通信。
 
-ThingsBoard 提供云解决方案以及多种本地安装选项（适用于不同操作系统）。由于已新增 [container](../../../containers.md) 功能，现在也可以在 RouterOS 中运行该平台。为此，你需要一台 RouterOS 设备：至少预留 2 GB RAM，或在最小负载下预留 1 GB RAM，支持扩展存储（例如额外的 USB 端口），并且采用 ARM64 或 AMD64 架构。可以考虑使用 [CHR](../../../getting-started/routeros-licensing/chr.md) 机器，它可能比较合适。
+ThingsBoard 提供云解决方案以及多种本地安装选项（适用于不同操作系统）。由于已新增 [container](/docs/containers) 功能，现在也可以在 RouterOS 中运行该平台。为此，你需要一台 RouterOS 设备：至少预留 2 GB RAM，或在最小负载下预留 1 GB RAM，支持扩展存储（例如额外的 USB 端口），并且采用 ARM64 或 AMD64 架构。可以考虑使用 [CHR](/docs/getting-started/routeros-licensing/chr) 机器，它可能比较合适。
 
 ## 设置要求 {#setup-requirements}
 
@@ -83,12 +84,12 @@ ThingsBoard 提供云解决方案以及多种本地安装选项（适用于不�
 
 ##### ThingsBoard 准备工作 {#thingsboard-preparation}
 
-如需设置 ThingsBoard 和 RouterOS 以进行 MQTT 通信，请参阅 [MQTT 和 ThingsBoard 配置](../../mqtt/mqtt-and-thingsboard-configuration.md)。
+如需设置 ThingsBoard 和 RouterOS 以进行 MQTT 通信，请参阅 [MQTT 和 ThingsBoard 配置](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)。
 
 :::tip
-为简化起见，本示例将展示 [access-token](../../mqtt/mqtt-and-thingsboard-configuration.md#access-token-scenario-1) 场景，但也可以使用其他可用选项。对于生产环境，建议使用 SSL-MQTT，因为非 SSL-MQTT 的数据包很容易被捕获和检查。
+为简化起见，本示例将展示 [access-token](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#access-token-scenario-1) 场景，但也可以使用其他可用选项。对于生产环境，建议使用 SSL-MQTT，因为非 SSL-MQTT 的数据包很容易被捕获和检查。
 
-要了解如何在通过 [container](../../../containers.md) 运行的实例上实现 SSL-MQTT 通信，请参阅 ThingsBoard container 指南中的 [HTTPS 和基于 TLS 的 MQTT](../../../containers/user-guides/container-thingsboard-mqtt-http-server.md#https-and-mqtt-over-tls)。
+要了解如何在通过 [container](/docs/containers) 运行的实例上实现 SSL-MQTT 通信，请参阅 ThingsBoard container 指南中的 [HTTPS 和基于 TLS 的 MQTT](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#https-and-mqtt-over-tls)。
 :::
 
 在 ThingsBoard GUI 中创建 2 个 KNOT，并将其设置为“网关”。
@@ -124,7 +125,7 @@ ThingsBoard 提供云解决方案以及多种本地安装选项（适用于不�
  3 bt1        adv-noconn-ind  2023-03-08 12:35:45 public       2C:C8:1B:4B:BB:0A        -50dBm         22 15ff4f090100e607faffffff03000319f48d2300005d   
 ```
 
-也可以在 IoT>Bluetooth>Advertising reports 选项卡下使用 [Webfig](../../../management-tools/webfig.md) 或 [Winbox](../../../management-tools/winbox.md) 查看。
+也可以在 IoT>Bluetooth>Advertising reports 选项卡下使用 [Webfig](/docs/management-tools/webfig) 或 [Winbox](/docs/management-tools/winbox) 查看。
 
 列表可能比较杂乱。扫描器会捕获周围的所有内容，因此列表中可能出现随机载荷。为帮助精简列表，可以使用标签的 MAC 地址 `/iot/bluetooth/scanners/advertisements/print where address=DC:2C:6E:0F:C0:3D` 进行过滤：
 
@@ -137,7 +138,7 @@ ThingsBoard 提供云解决方案以及多种本地安装选项（适用于不�
  3 bt1       adv-noconn-ind  2023-03-08 12:41:46 public       DC:2C:6E:0F:C0:3D        -43dBm         22 15ff4f090100b88cffffffffffff401709c42c000064   
 ```
 
-要解码载荷，请参阅[用于解码的脚本](../mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md#script-for-decoding)。
+要解码载荷，请参阅[用于解码的脚本](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats#script-for-decoding)。
 
 ###### MQTT broker
 
@@ -256,7 +257,7 @@ Where:
 
 该脚本应显示在“System>Scripts>Script List”选项卡下，名称为“tracking”，也可通过命令 `/system/script/print` 查看。
 
-请把需要处理的脚本行（或整段文档）发给我，并说明希望我怎么处理：翻译成简体中文、保留原样，还是逐行解释。收到内容后我会按文档的块结构原样保留代码行，只翻译其中的说明性文字。
+某些脚本行需要注意。
 
 broker 名称配置行用于输入已设置的 MQTT broker 名称：
 
@@ -282,7 +283,7 @@ MAC 地址过滤选项位于脚本内部。输入 MAC 地址的全部 6 个字�
 :local advertisingDataRegex "15ff4f09"
 ```
 
-RSSI 信号强度过滤选项。该过滤选项已在“[场景说明](./bluetooth-tag-tracking-mqtt-thingsboard.md#scenario-explanation)”一节中提及。此过滤器可忽略 RSSI 弱于配置值的任何载荷。例如，“-40”仅包含信号强度强于 -40dBm 的蓝牙广播：
+RSSI 信号强度过滤选项。该过滤选项已在“[场景说明](/docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard#scenario-explanation)”一节中提及。此过滤器可忽略 RSSI 弱于配置值的任何载荷。例如，“-40”仅包含信号强度强于 -40dBm 的蓝牙广播：
 
 ```ros
 :local rssiThreshold "-40"
@@ -417,12 +418,12 @@ KNOT 标识符行。每个唯一的 KNOT 都需要修改该行。例如，将第
 
 ##### ThingsBoard 准备工作 {#thingsboard-preparation-1}
 
-如需设置 ThingsBoard 和 RouterOS 以进行 MQTT 通信，请参阅 [MQTT 和 ThingsBoard 配置](../../mqtt/mqtt-and-thingsboard-configuration.md)。
+如需设置 ThingsBoard 和 RouterOS 以进行 MQTT 通信，请参阅 [MQTT 和 ThingsBoard 配置](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)。
 
 :::tip
-为简单起见，本示例将展示 [access-token](../../mqtt/mqtt-and-thingsboard-configuration.md#access-token-scenario-1) 场景，但也可以使用其他可用选项。在生产环境中，建议使用 SSL-MQTT，因为非 SSL-MQTT 很容易被数据包捕获并检查。
+为简单起见，本示例将展示 [access-token](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#access-token-scenario-1) 场景，但也可以使用其他可用选项。在生产环境中，建议使用 SSL-MQTT，因为非 SSL-MQTT 很容易被数据包捕获并检查。
 
-要了解如何在使用 [container](../../../containers.md) 运行的实例上实现 SSL-MQTT 通信，请参阅 ThingsBoard Container 指南中的 [HTTPS 和基于 TLS 的 MQTT](../../../containers/user-guides/container-thingsboard-mqtt-http-server.md#https-and-mqtt-over-tls)。
+要了解如何在使用 [container](/docs/containers) 运行的实例上实现 SSL-MQTT 通信，请参阅 ThingsBoard Container 指南中的 [HTTPS 和基于 TLS 的 MQTT](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#https-and-mqtt-over-tls)。
 :::
 
 在 ThingsBoard GUI 中创建 3 个 KNOT，并将它们设为“网关”。
@@ -458,7 +459,7 @@ KNOT 标识符行。每个唯一的 KNOT 都需要修改该行。例如，将第
  3 bt1        adv-noconn-ind  2023-03-08 12:35:45 public       2C:C8:1B:4B:BB:0A        -50dBm         22 15ff4f090100e607faffffff03000319f48d2300005d   
 ```
 
-也可以在 IoT>Bluetooth>Advertising reports 选项卡下使用 [Webfig](../../../management-tools/webfig.md) 或 [Winbox](../../../management-tools/winbox.md) 查看。
+也可以在 IoT>Bluetooth>Advertising reports 选项卡下使用 [Webfig](/docs/management-tools/webfig) 或 [Winbox](/docs/management-tools/winbox) 查看。
 
 列表可能比较杂乱。扫描器会捕获周围的所有内容，因此列表中可能出现随机载荷。为帮助精简列表，可以使用标签的 MAC 地址 `/iot/bluetooth/scanners/advertisements/print where address=DC:2C:6E:0F:C0:3D` 进行过滤：
 
@@ -471,7 +472,7 @@ KNOT 标识符行。每个唯一的 KNOT 都需要修改该行。例如，将第
  3 bt1       adv-noconn-ind  2023-03-08 12:41:46 public       DC:2C:6E:0F:C0:3D        -43dBm         22 15ff4f090100b88cffffffffffff401709c42c000064   
 ```
 
-要解码载荷，请参阅[用于解码的脚本](../mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md#script-for-decoding)。
+要解码载荷，请参阅[用于解码的脚本](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats#script-for-decoding)。
 
 ###### MQTT broker
 
@@ -585,7 +586,7 @@ Where:
 
 该脚本应显示在“System>Scripts>Script List”选项卡下，名称为“tracking”，也可通过命令 `/system/script/print` 查看。
 
-请把需要处理的脚本行（或整段文档）发给我，并说明希望我怎么处理：翻译成简体中文、保留原样，还是逐行解释。收到内容后我会按文档的块结构原样保留代码行，只翻译其中的说明性文字。
+某些脚本行需要特别注意。
 
 Broker 名称配置行，需要在此输入已设置的 MQTT broker 名称：
 
@@ -611,7 +612,7 @@ Broker 名称配置行，需要在此输入已设置的 MQTT broker 名称：
 :local advertisingDataRegex "15ff4f09"
 ```
 
-RSSI 信号强度过滤选项。该过滤选项已在“[场景说明](./bluetooth-tag-tracking-mqtt-thingsboard.md#scenario-explanation)”一节中提及。此过滤器可忽略 RSSI 弱于配置值的任何载荷。例如，“-40”仅包含信号强度强于 -40dBm 的蓝牙广播：
+RSSI 信号强度过滤选项。该过滤选项已在“[场景说明](/docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard#scenario-explanation)”一节中提及。此过滤器可忽略 RSSI 弱于配置值的任何载荷。例如，“-40”仅包含信号强度强于 -40dBm 的蓝牙广播：
 
 ```ros
 :local rssiThreshold "-40"
@@ -1072,7 +1073,7 @@ KNOT 标识符行。每个不同的 KNOT 都需要修改。例如，将第一个
 
 ##### GPS 坐标可视化（可选） {#gps-coordinate-visualization-optional}
 
-根据[包含 GPS 数据的脚本](./bluetooth-tag-tracking-mqtt-thingsboard.md#script-that-includes-gps-data-optional)章节中的脚本，该脚本会发送 2 条 MQTT 消息。每条消息发送到不同的 MQTT 主题。GPS 坐标消息将发布到名为“v1/devices/me/telemetry”的主题，而蓝牙数据将发布到名为“v1/gateway/telemetry”的主题。可在 ThingsBoard 设备列表中的特定网关下查看坐标：
+根据[包含 GPS 数据的脚本](/docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard#script-that-includes-gps-data-optional)章节中的脚本，该脚本会发送 2 条 MQTT 消息。每条消息发送到不同的 MQTT 主题。GPS 坐标消息将发布到名为“v1/devices/me/telemetry”的主题，而蓝牙数据将发布到名为“v1/gateway/telemetry”的主题。可在 ThingsBoard 设备列表中的特定网关下查看坐标：
 
 ![ThingsBoard device KNOT_2, Latest telemetry with the latitude and longitude keys selected](/img/60ce4ad341008aa9.webp)
 

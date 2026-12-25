@@ -3,6 +3,10 @@ sidebar_key: "cli-reference/user-manager/session"
 title: "session"
 source: https://manual.mikrotik.com/docs/cli-reference/user-manager/session
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T04:00:30.262Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
+translation_source: "llm"
 ---
 
 -----------
@@ -14,7 +18,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 用户的活动会话和已结束会话。仅当路由器发送计费信息时，才会列出会话。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
-<ArgTableRow arg="A" typ="active">请提供需要翻译的文档内容。</ArgTableRow>
+<ArgTableRow arg="A" typ="active">活动会话。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="只读参数" c2="类型" c3="描述">

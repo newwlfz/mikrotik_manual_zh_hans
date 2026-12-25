@@ -7,24 +7,25 @@ tags:
   - 'roce'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+translated_at: "2026-12-25T04:00:30.262Z"
 translation_provider: "opencode-go"
 translation_model: "iceman-contributor-free"
+translation_source: "llm"
 sidebar_label: "面向小型团队的 DeepSeek V4.1 Flash"
 ---
 
-四名开发者组成的团队希望有一个在办公室内运行、并将源代码留在办公室的编码助手。位于 [NVIDIA DGX Spark 集群](../nvidia-dgx-spark.md) 某个网络中的四台 DGX Spark 设备为 DeepSeek V4.1 Flash 提供服务，每名开发者将一个编码代理连接到该服务。每名开发者可获得 40 至 75 tok/s，具体取决于同时有多少人活跃。服务器运行在全部四台设备上，每台设备都在其磁盘上保留一份 510 GB 的模型副本。
+四名开发者组成的团队希望有一个在办公室内运行、并将源代码留在办公室的编码助手。位于 [NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark) 某个网络中的四台 DGX Spark 设备为 DeepSeek V4.1 Flash 提供服务，每名开发者将一个编码代理连接到该服务。每名开发者可获得 40 至 75 tok/s，具体取决于同时有多少人活跃。服务器运行在全部四台设备上，每台设备都在其磁盘上保留一份 510 GB 的模型副本。
 
 ## 准备工作 {#what-you-need}
 
-- 四台 DGX Spark 设备，每台通过一根线缆以 100 Gbit/s 连接到 CRS504，或以 200 Gbit/s 连接到 CRS804，并按[以 100 Gbit/s 将四台设备连接到 CRS504](../nvidia-dgx-spark.md#connect-four-units-to-a-crs504-at-100-gbits)或[以 200 Gbit/s 并通过 PFC 将四台设备连接到 CRS804](../nvidia-dgx-spark.md#connect-four-units-to-a-crs804-at-200-gbits-with-pfc)完成连接、配置和检查。
+- 四台 DGX Spark 设备，每台通过一根线缆以 100 Gbit/s 连接到 CRS504，或以 200 Gbit/s 连接到 CRS804，并按[以 100 Gbit/s 将四台设备连接到 CRS504](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#connect-four-units-to-a-crs504-at-100-gbits)或[以 200 Gbit/s 并通过 PFC 将四台设备连接到 CRS804](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#connect-four-units-to-a-crs804-at-200-gbits-with-pfc)完成连接、配置和检查。
 - 每台设备有 540 GB 可用磁盘空间。
 - 这些命令使用 Docker 和 NVIDIA Container Toolkit。DGX OS 已包含它们。你的用户属于 `docker` 组。
 - 你在 1 号设备上的用户可通过 SSH 密钥访问其他设备。
 
 这些步骤使用 vLLM 镜像 `eugr/spark-vllm-b12x:nightly-20261015`、模型检查点 `DeepSeek-V4.1-Flash-1017` 和 Pi 0.87。
 
-模型服务器通过 NVIDIA 的 RDMA all-reduce 在各单元之间交换数据，这要求每个单元通过集群网络与其他每个单元直接通信。交换机通过每个单元一根线缆提供这种连接。服务器在两台交换机上的运行速度相近。CRS504 适用于仅承载模型服务器的网络；CRS804 适用于还承载模型副本和其他批量传输的网络（请参阅[批量传输和文本生成](../nvidia-dgx-spark.md#bulk-transfers-and-text-generation)）。
+模型服务器通过 NVIDIA 的 RDMA all-reduce 在各单元之间交换数据，这要求每个单元通过集群网络与其他每个单元直接通信。交换机通过每个单元一根线缆提供这种连接。服务器在两台交换机上的运行速度相近。CRS504 适用于仅承载模型服务器的网络；CRS804 适用于还承载模型副本和其他批量传输的网络（请参阅[批量传输和文本生成](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#bulk-transfers-and-text-generation)）。
 
 ## 性能预期 {#what-performance-to-expect}
 
@@ -41,7 +42,7 @@ sidebar_label: "面向小型团队的 DeepSeek V4.1 Flash"
 
 首轮耗时更长，因为服务器必须读取新的提示词。对于包含 30,000 个 token 源代码的单用户场景，首个 token 约在 9 到 10 s 后到达。后续轮次复用已缓存的上下文，约 1 s 后即可开始。非常长的提示词耗时更久，并可能拖慢对其他用户的回复。
 
-对于本示例，两种开关配置的结果相近。详情请参阅[示例结果](./deepseek-v4-1-flash.md#example-results)。
+对于本示例，两种开关配置的结果相近。详情请参阅[示例结果](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash#example-results)。
 
 ## 推荐设置 {#recommended-settings}
 
@@ -181,7 +182,7 @@ docker run -d --name vllm --network host --ipc host \
 - `-e VLLM_API_KEY` 将单元 1 的密钥传递给服务器。其他单元没有密钥文件。
 - 单元 1 在其所有地址的 8000 端口上提供 API 服务。该 API 使用明文 HTTP，因此 API 密钥、提示词及其中的源代码会以未加密方式通过网络传输。仅允许你信任的网络访问该端口，或按照“Connect the Pi coding agent”一节的说明通过 SSH 隧道连接。
 
-在 CRS804 配置中，将设置 `NCCL_IB_HCA` 和 `NCCL_IB_ADDR_RANGE` 的两行替换为以下几行。这几行添加了 [标记流量并使用两个接口](../nvidia-dgx-spark.md#mark-the-traffic-and-use-both-interfaces) 的设置，并且地址范围覆盖两个网络。
+在 CRS804 配置中，将设置 `NCCL_IB_HCA` 和 `NCCL_IB_ADDR_RANGE` 的两行替换为以下几行。这几行添加了 [标记流量并使用两个接口](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#mark-the-traffic-and-use-both-interfaces) 的设置，并且地址范围覆盖两个网络。
 
 ```bash
     -e NCCL_IB_HCA=rocep1s0f0,roceP2p1s0f0 -e NCCL_IB_MERGE_NICS=1 \
@@ -208,7 +209,7 @@ done
 
 ## 检查服务器 {#check-the-server}
 
-请说明您要在 unit 1 上询问的具体问题，或提供需要翻译的文档内容。我无法在未说明主题的情况下代为提问。
+在第 1 单元上，关闭思考后提问：
 
 ```bash
 curl -s localhost:8000/v1/chat/completions \
@@ -416,7 +417,7 @@ unit 重启后请预留几分钟用于恢复：CRS504 示例在 4 到 8 分钟�
 
 ## 故障排查 {#troubleshoot}
 
-有关链路、帧大小或 PFC 的问题，请参阅 [在 NVIDIA DGX Spark 集群中排查故障](../nvidia-dgx-spark.md#troubleshoot)。
+有关链路、帧大小或 PFC 的问题，请参阅 [在 NVIDIA DGX Spark 集群中排查故障](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#troubleshoot)。
 
 - **执行 `docker rm -f vllm` 后模型服务器又启动了：** 这是 `vllm-watch` 脚本启动了它。请先用 `sudo systemctl stop vllm-watch` 停止该脚本。
 - **模型服务器首次启动需要半小时：** 服务器在首次启动时会编译并调优其 GPU 代码，并将结果保存在 `~/.cache` 中供后续启动使用。
@@ -428,7 +429,7 @@ unit 重启后请预留几分钟用于恢复：CRS504 示例在 4 到 8 分钟�
 
 ## 技术细节 {#technical-details}
 
-- **精度：** 该检查点是 DeepSeek 自行发布的版本，与发布时一致。路由专家采用 FP4，每 32 个值一个缩放系数；其余权重采用 FP8，少量小张量采用 BF16。本服务器和 [spark-ds41f](./spark-ds41f.md) 均不会对其进一步量化。
+- **精度：** 该检查点是 DeepSeek 自行发布的版本，与发布时一致。路由专家采用 FP4，每 32 个值一个缩放系数；其余权重采用 FP8，少量小张量采用 BF16。本服务器和 [spark-ds41f](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f) 均不会对其进一步量化。
 - **内存：** 每个单元在 GPU 内存中保留 74 GiB 的模型权重。模型的查找表共 203 GB，保留在磁盘上，每个单元都从自己的副本中读取。因此，每个单元都存储整个检查点。
 - **两个单元无法容纳该模型：** 不含查找表时，其权重为 307 GB，超过两个单元合计 256 GB 的容量。
 - **推测解码：** 每一步中，草稿模型提出 5 个 token，模型保留与其一致的 token，平均为 3 到 4 个。单个用户每秒约可完成 23 步。不使用草稿模型时，同一服务器为单个用户生成 44 tok/s。
@@ -437,5 +438,5 @@ unit 重启后请预留几分钟用于恢复：CRS504 示例在 4 到 8 分钟�
 
 ## 阅读更多 {#read-more}
 
-- [NVIDIA DGX Spark 集群](../nvidia-dgx-spark.md)：交换机和单元配置
-- [借助 spark-ds41f 提速的 DeepSeek V4.1 Flash](./spark-ds41f.md)
+- [NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)：交换机和单元配置
+- [借助 spark-ds41f 提速的 DeepSeek V4.1 Flash](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f)

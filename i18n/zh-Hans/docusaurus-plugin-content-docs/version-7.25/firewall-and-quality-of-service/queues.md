@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/queues
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "队列"
-translated_at: "2026-12-25T02:54:45.496Z"
+translated_at: "2026-12-25T04:00:30.262Z"
 translation_provider: "opencode-go"
 translation_model: "iceman-contributor-free"
-translation_source: "memory"
+translation_source: "llm"
 ---
 
 本节介绍 RouterOS 的队列和带宽管理。可使用本节配置 HTB、PCQ、突发行为、队列大小以及用于流量整形的队列类型。
@@ -31,12 +31,12 @@ translation_source: "memory"
 - 应用不同的基于时间的限制。
 - 在用户之间平均共享可用流量，或根据信道负载共享。
 
-MikroTik RouterOS 中的队列实现基于 Hierarchical Token Bucket（HTB）。HTB 允许创建分层队列结构，并确定队列之间的关系。这些分层结构可以挂接到两个不同的位置。[数据包流图](./packet-flow-in-routeros.md) 同时展示了 *input* 和 *postrouting* 两条链。
+MikroTik RouterOS 中的队列实现基于 Hierarchical Token Bucket（HTB）。HTB 允许创建分层队列结构，并确定队列之间的关系。这些分层结构可以挂接到两个不同的位置。[数据包流图](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) 同时展示了 *input* 和 *postrouting* 两条链。
 
 在 RouterOS 中配置队列有两种不同的方式：
 
 - `/queue/simple` 菜单：用于简化简单的日常队列配置任务（例如单个客户端的上传/下载限制、p2p 流量限制等）。
-- `/queue/tree` 菜单：用于实现高级队列任务（例如全局优先级策略以及 `/user/group` 限制）。需要来自 [`/ip/firewall/mangle`](./firewall/mangle.md) 功能的已标记数据包流。
+- `/queue/tree` 菜单：用于实现高级队列任务（例如全局优先级策略以及 `/user/group` 限制）。需要来自 [`/ip/firewall/mangle`](/docs/firewall-and-quality-of-service/firewall/mangle) 功能的已标记数据包流。
 
 RouterOS 支持按 8 个级别配置队列：第一级是来自 `/queue/interface` 菜单的接口队列，其余 7 级是可在 Queue Simple 和/或 Queue Tree 中创建的较低级别队列。
 
@@ -49,7 +49,7 @@ RouterOS 支持按 8 个级别配置队列：第一级是来自 `/queue/interfac
 1. 丢弃所有超过速率限制的数据包 – ***rate-limiting（丢弃器或整形器）*** *（当 queue-size=0 时为 100% 速率限制器）*。
 2. 将超过特定速率限制的数据包在队列中延迟，并在可能时发送 – ***速率均衡（调度器）***（当 *queue-size=unlimited* 时为 100% 速率均衡）。
 
-请把需要翻译的文档块发给我（包含其中的 MDX/HTML 标签、代码片段和链接），我会按简体中文（中国大陆）的技术文档风格翻译，并逐字保留所有标签、代码、路径、URL 和产品名。
+下图说明了*速率限制*和速率*均衡*之间的区别：
 
 ![](/img/d27732f6214ea1c4.webp)
 
@@ -62,7 +62,7 @@ RouterOS 支持按 8 个级别配置队列：第一级是来自 `/queue/interfac
 
 ## 简单队列（Simple Queue） {#simple-queue}
 
-**子菜单：** `/queue/simple`
+**Sub-menu:** `/queue/simple`
 
 简单队列是一种为特定目标限制流量的简便方式。此外，还可以使用简单队列构建高级 QoS 应用。它们具有以下实用的集成功能：
 
@@ -95,7 +95,7 @@ Simple queue 的 target 根据 src 和 dst 地址匹配数据包。如果 src �
   - *download* - 仅限制来自目标的流量。
 - **time**（*TIME-TIME,sun,mon,tue,wed,thu,fri,sat* - *TIME* 为本地时间，所有日期名称均可选；默认值：未设置）：允许指定特定队列生效的时间。路由器必须具有正确的时间设置。
 - **dst-address**（IP 地址/子网掩码）：允许仅对特定流（从目标地址到该目的地址）进行限速，并说明什么是 target、什么是 dst、什么是 upload，以及什么不是。
-- **packet-marks**（以逗号分隔的数据包标记名称列表）：允许使用来自 `/ip/firewall/mangle` 的已标记数据包。请参阅 RouterOS 的[数据包流向图](./packet-flow-in-routeros.md)。必须在简单队列之前（在 *global-in* HTB 队列之前）标记数据包，否则目标的下载限速将无法生效。*global-in* 之前唯一的 mangle 链是 *prerouting*。
+- **packet-marks**（以逗号分隔的数据包标记名称列表）：允许使用来自 `/ip/firewall/mangle` 的已标记数据包。请参阅 RouterOS 的[数据包流向图](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)。必须在简单队列之前（在 *global-in* HTB 队列之前）标记数据包，否则目标的下载限速将无法生效。*global-in* 之前唯一的 mangle 链是 *prerouting*。
 
 #### HTB 属性 {#htb-properties}
 
@@ -164,7 +164,7 @@ add limit-at=5M/5M max-limit=15M/15M name=queue1 target=192.168.88.251/32
 
 ## 队列树 {#queue-tree}
 
-**子菜单：** `/queue/tree`
+**Sub-menu:** `/queue/tree`
 
 队列树只会在其中一个 HTB 中创建单向队列。它也是在独立接口上添加队列的唯一方式。这样可以简化 Mangle 配置：无需为下载和上传分别设置标记，只有上传流量会进入公网接口，只有下载流量会进入私网接口。与简单队列的主要区别在于，队列树不进行排序，所有流量会一并通过它。
 
@@ -222,7 +222,7 @@ Flags: X - disabled, I - invalid
 
 ## 队列类型 {#queue-types}
 
-**子菜单：** `/queue/type`
+**Sub-menu:** `/queue/type`
 
 该子菜单列出默认创建的队列类型，并允许添加新的用户自定义队列类型。
 
@@ -266,7 +266,7 @@ Flags: * - default
 
 队列类型是数据包处理算法。类型决定队列中下一个传输哪个数据包。RouterOS 支持以下队列类型：
 
-- FIFO（BFIFO、PFIFO、MQ PFIFO）
+- FIFO (BFIFO, PFIFO, MQ PFIFO)
 - RED
 - SFQ
 - PCQ
@@ -362,11 +362,11 @@ CoDel - 带受控延迟（CoDel）的公平队列（FQ）使用随机确定的�
 
 CAKE （Common Applications Kept Enhanced） 集成了主动队列管理、流和主机公平性、可选整形器、DiffServ 处理和链路层开销补偿。
 
-有关配置指导、推荐默认值、方向和队列放置位置，以及各项功能的说明，请参阅 [CAKE](./queues/queue-types/cake.md)。有关 RouterOS 属性和可接受值的完整源生成列表，请参阅 [`/queue/type` CLI 参考](../cli-reference/queue/type.md)。
+有关配置指导、推荐默认值、方向和队列放置位置，以及各项功能的说明，请参阅 [CAKE](/docs/firewall-and-quality-of-service/queues/queue-types/cake)。有关 RouterOS 属性和可接受值的完整源生成列表，请参阅 [`/queue/type` CLI 参考](/docs/cli-reference/queue/type)。
 
 ## 接口队列 {#interface-queue}
 
-**子菜单：** `/queue/interface`
+**Sub-menu:** `/queue/interface`
 
 在通过接口发送数据之前，数据会先经过队列处理。Interface Queue 是一种发送（egress）队列，不处理该接口接收的数据包。
 
@@ -399,6 +399,6 @@ Columns: INTERFACE, QUEUE, ACTIVE-QUEUE
 
 |  |  |
 | :-- | :-- |
-| ![](/img/1f52670cd4d93071.png)  | 已使用 max-limit 的 0% - 50% |
-| ![](/img/f8e7c3da41d98ac0.png)  | 已使用 max-limit 的 >50% - 75% |
-| ![](/img/30756a75a5193bf3.png)  | 已使用 max-limit 的 >75% - 100% |
+| ![](/img/1f52670cd4d93071.png)  | 0% - 50% of max-limit used |
+| ![](/img/f8e7c3da41d98ac0.png)  | >50% - 75% of max-limit used |
+| ![](/img/30756a75a5193bf3.png)  | >75% - 100% of max-limit used |

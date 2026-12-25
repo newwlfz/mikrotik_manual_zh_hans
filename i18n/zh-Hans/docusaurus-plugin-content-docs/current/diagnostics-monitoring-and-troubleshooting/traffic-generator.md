@@ -8,9 +8,10 @@ tags:
   - 'packet-generation'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+translated_at: "2026-12-25T04:00:30.262Z"
 translation_provider: "opencode-go"
 translation_model: "iceman-contributor-free"
+translation_source: "llm"
 sidebar_label: "流量生成器"
 ---
 
@@ -18,19 +19,19 @@ Traffic Generator 是一种用于评估 DUT（Device Under Test，被测设备�
 
 该工具可以通过指定端口生成并发送原始数据包，还会收集延迟和抖动值、TX/RX 速率、统计丢失的数据包数量，并检测乱序（OOO）数据包。
 
-Traffic Generator 的用法与 [带宽测试](./bandwidth-test.md) 工具类似，也可用于生成将被路由回数据包生成器的数据包，以实现高级状态收集。
+Traffic Generator 的用法与 [bandwidth test](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test) 工具类似，也可用于生成将被路由回数据包生成器的数据包，以实现高级状态收集。
 
-Traffic Generator 的全部属性和命令请参阅 [`/tool/traffic-generator` CLI 参考](./traffic-generator.md)。
+Traffic Generator 的全部属性和命令请参阅 [`/tool/traffic-generator` CLI 参考](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator)。
 
 :::info
 在生成数据包的设备上，流量生成器生成的数据包无法通过 sniffer 工具、Torch 或出接口上的防火墙捕获。
 
-由于该工具可能被恶意使用，因此在每种 [Device-mode](../system-information-and-utilities/device-mode.md) 下它默认处于禁用状态。当 `traffic-gen` 被禁用时，`quick` 会失败并报错 `not allowed by device-mode`。运行 `/system/device-mode/print` 查看当前值。要启用它，请运行 `/system/device-mode/update traffic-gen=yes`，并在激活超时时间（默认为 5 分钟）内通过对设备的物理操作确认更改：按下 reset 或 mode 按钮，或断开电源。确认后设备会重启；普通重启会取消该更改。详情请参阅 [设备模式](../system-information-and-utilities/device-mode.md#change-device-mode)。
+由于该工具可能被恶意使用，因此在每种 [Device-mode](/docs/system-information-and-utilities/device-mode) 下它默认处于禁用状态。当 `traffic-gen` 被禁用时，`quick` 会失败并报错 `not allowed by device-mode`。运行 `/system/device-mode/print` 查看当前值。要启用它，请运行 `/system/device-mode/update traffic-gen=yes`，并在激活超时时间（默认为 5 分钟）内通过对设备的物理操作确认更改：按下 reset 或 mode 按钮，或断开电源。确认后设备会重启；普通重启会取消该更改。详情请参阅 [Change device-mode](/docs/system-information-and-utilities/device-mode#change-device-mode)。
 :::
 
 ## 常规 {#general}
 
-**子菜单：** `/tool/traffic-generator`
+**Sub-menu:** `/tool/traffic-generator`
 
 此菜单包含流量生成器的整体设置：当前测量会话的 `test-id`、是否测量乱序（OOO）数据包（`measure-out-of-order`）、延迟分布的最大延迟范围（`latency-distribution-max`）以及保留的统计样本数量（`stats-samples-to-keep`）。此菜单还显示生成器是否正在运行（`running`）以及当前的延迟测量范围（`latency-distribution-measure-interval`、`latency-distribution-samples`）。
 
@@ -42,11 +43,11 @@ Traffic Generator 的全部属性和命令请参阅 [`/tool/traffic-generator` C
 | **start** | 在后台启动流量生成器。接受与 **quick** 相同的覆盖参数，但 `entries-to-show` 除外（没有终端输出）。 |
 | **stop** | 停止通过 **start** 命令启动的后台流量生成器。 |
 | **inject** | 将原始数据注入接口。 |
-| **inject-pcap** | 在接口上重放来自 PCAP 或 PCAPNG 文件的数据包。[嗅探工具](./packet-sniffer.md)以 PCAPNG 格式保存捕获文件，流量生成器支持该格式。 |
+| **inject-pcap** | 在接口上重放来自 PCAP 或 PCAPNG 文件的数据包。[嗅探工具](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer)以 PCAPNG 格式保存捕获文件，流量生成器支持该格式。 |
 
 ### 重放捕获 {#replaying-a-capture}
 
-`inject-pcap` 加载存储在路由器上的捕获文件，并按录制时的顺序和时间从所选接口发送其帧。该命令读取[嗅探工具](./packet-sniffer.md)保存的 PCAP 和 PCAPNG 文件。
+`inject-pcap` 加载存储在路由器上的捕获文件，并按录制时的顺序和时间从所选接口发送其帧。该命令读取[嗅探工具](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer)保存的 PCAP 和 PCAPNG 文件。
 
 命令运行时会显示重放进度：
 
@@ -63,9 +64,9 @@ Traffic Generator 的全部属性和命令请参阅 [`/tool/traffic-generator` C
 
 ## 数据包模板 {#packet-template}
 
-**子菜单：** `/tool/traffic-generator/packet-template`
+**Sub-menu:** `/tool/traffic-generator/packet-template`
 
-此子菜单根据包头参数构建流的数据包内容。根据这些参数，可以构建带有 VLAN 标签的 IP 数据包、设置 UDP 或 TCP 端口，或构建 IPv6 数据包。系统会根据提供的参数生成原始数据包模板。完整参数列表请参阅 [packet-template CLI 参考](../cli-reference/tool/traffic-generator/packet-template.md)。
+此子菜单根据包头参数构建流的数据包内容。根据这些参数，可以构建带有 VLAN 标签的 IP 数据包、设置 UDP 或 TCP 端口，或构建 IPv6 数据包。系统会根据提供的参数生成原始数据包模板。完整参数列表请参阅 [packet-template CLI 参考](/docs/cli-reference/tool/traffic-generator/packet-template)。
 
 如需更底层的数据包，或希望充分利用流量生成器，请使用 raw-packet-template 构建器来构建数据包。
 
@@ -81,19 +82,19 @@ Traffic Generator 的全部属性和命令请参阅 [`/tool/traffic-generator` C
 
 ## 端口配置 {#port-configuration}
 
-**子菜单：** `/tool/traffic-generator/port`
+**Sub-menu:** `/tool/traffic-generator/port`
 
 该菜单用于配置将接口绑定到流量生成器的端口，以发送和接收生成的数据包。当数据包模板仅指定一个 `interface` 时，会自动创建端口条目（动态）。`disabled` 标志（见 CLI 参考）用于阻止该端口发送和接收；示例中将其设置为 `disabled=no` 以明确说明。端口的只读属性 `first-header` 显示从该接口发出的数据包建议使用的首个报头：`mac`、`vlan`、`ip`、`udp`、`raw`、`ipv6` 或 `tcp`。所有属性和标志详见 [port CLI reference](/docs/diagnostics-monitoring-and-troubleshooting/docs/cli-reference/tool/traffic-generator/port)。
 
 ## 统计信息 {#stats}
 
-**子菜单：** `/tool/traffic-generator/stats`
+**Sub-menu:** `/tool/traffic-generator/stats`
 
 如果流量生成器未以 **quick** 模式运行，则测试的所有统计信息都存储在此菜单中，不会打印到终端。
 
 ### 延迟分布 {#latency-distribution}
 
-**子菜单：** `/tool/traffic-generator/stats/latency-distribution`
+**Sub-menu:** `/tool/traffic-generator/stats/latency-distribution`
 
 该子菜单显示在特定延迟范围内接收到的数据包数量。延迟范围可按流或按序列查看，例如 `print stream-id=3` 或 `print seq=10`。
 
@@ -169,11 +170,11 @@ Traffic Generator 的全部属性和命令请参阅 [`/tool/traffic-generator` C
 64 0-993us             1 221 523       18.54%
 ```
 
-这些列在 [latency-distribution CLI 参考](../cli-reference/tool/traffic-generator/stats/latency-distribution.md) 中有说明。
+这些列在 [latency-distribution CLI 参考](/docs/cli-reference/tool/traffic-generator/stats/latency-distribution) 中有说明。
 
 ### 流统计 {#stream-stats}
 
-**子菜单：** `/tool/traffic-generator/stats/stream`
+**Sub-menu:** `/tool/traffic-generator/stats/stream`
 
 此子菜单按流存储统计数据。输出与 **quick** 模式相同。
 
@@ -200,7 +201,7 @@ Traffic Generator 的全部属性和命令请参阅 [`/tool/traffic-generator` C
 
 ### 端口统计 {#port-stats}
 
-**子菜单：** `/tool/traffic-generator/stats/port`
+**Sub-menu:** `/tool/traffic-generator/stats/port`
 
 该子菜单按 rx/tx 端口存储统计数据。
 
@@ -220,7 +221,7 @@ Traffic Generator 的全部属性和命令请参阅 [`/tool/traffic-generator` C
 
 ### 原始统计 {#raw-stats}
 
-**子菜单：** `/tool/traffic-generator/stats/raw`
+**Sub-menu:** `/tool/traffic-generator/stats/raw`
 
 该子菜单用于存储原始统计数据。
 
@@ -240,7 +241,7 @@ Traffic Generator 的全部属性和命令请参阅 [`/tool/traffic-generator` C
 10 2      TOT        3          43 544 505.1Mbps        30 449 353.2Mbps        13 095 151.9Mbps
 ```
 
-所有统计列（seq、id、tx/rx 计数器和速率、out-of-order、bad-checksum、lost、latency 和 jitter）均在 [stream](../cli-reference/tool/traffic-generator/stats/stream.md)、[port](../cli-reference/tool/traffic-generator/stats/port.md) 和 [raw](../cli-reference/tool/traffic-generator/stats/raw.md) CLI 参考页面中说明。
+所有统计列（seq、id、tx/rx 计数器和速率、out-of-order、bad-checksum、lost、latency 和 jitter）均在 [stream](/docs/cli-reference/tool/traffic-generator/stats/stream)、[port](/docs/cli-reference/tool/traffic-generator/stats/port) 和 [raw](/docs/cli-reference/tool/traffic-generator/stats/raw) CLI 参考页面中说明。
 
 ## Streams
 
@@ -256,7 +257,7 @@ stream 的 `packet-size` 必须适合端口接口的 L2MTU（包括以太网首�
 
 ### IPsec 隧道性能测试 {#ipsec-tunnel-performance-test}
 
-请提供需要翻译的英文文档内容。当前消息中只有一句“Consider the following test setup:”，没有可供翻译的正文。
+考虑以下测试设置：
 
 ![Traffic generator IPsec test setup](/img/39b1ca74dc2d5663.webp)
 

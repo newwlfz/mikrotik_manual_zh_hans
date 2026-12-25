@@ -7,16 +7,17 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/api
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+translated_at: "2026-12-25T04:00:30.262Z"
 translation_provider: "opencode-go"
 translation_model: "iceman-contributor-free"
+translation_source: "llm"
 ---
 
 **应用程序编程接口（API）** 允许用户创建自定义软件解决方案，以便与 RouterOS 通信，进行信息收集、调整配置和管理路由器。API 的语法与 **命令行接口（CLI）** 高度一致。你可以使用它创建经过转换或自定义的配置工具，从而更轻松地运行和管理 RouterOS 路由器。
 
 尝试建立连接前，必须先启用 API 服务——使用 `/ip/service set api disabled=no` 启用。默认情况下，API 使用 TCP 端口 **8728** 和 **8729**（安全）。
 
-**API-SSL** 服务可在两种模式下运行：配置证书或不配置证书。若未为该服务配置证书，则该服务仅提供匿名 Diffie-Hellman 加密套件，当前 TLS 客户端不接受此类套件，因此连接会因握手错误而失败。若为该服务配置了证书，客户端即可建立常规 TLS 会话。有关服务设置，请参阅 [`ip/service` CLI 参考](../cli-reference/ip/service.md)。
+**API-SSL** 服务可在两种模式下运行：配置证书或不配置证书。若未为该服务配置证书，则该服务仅提供匿名 Diffie-Hellman 加密套件，当前 TLS 客户端不接受此类套件，因此连接会因握手错误而失败。若为该服务配置了证书，客户端即可建立常规 TLS 会话。有关服务设置，请参阅 [`ip/service` CLI 参考](/docs/cli-reference/ip/service)。
 
 ## Protocol
 
@@ -31,7 +32,7 @@ translation_model: "iceman-contributor-free"
 - 客户端在登录前可发送的语句数量和大小有限制。
 - 不要依赖属性单词的顺序，因为 `.proplist` 属性可能会改变顺序和数量。
 
-本次消息中没有包含需要翻译的文档内容，因此没有可输出的译文。请将完整的原文块（包括标题、列表、表格以及 MDX/HTML 标签）随下一条消息一并发送。
+句子结构如下：
 
 - 第一个词必须包含一个 *命令词*。
 - 句子必须包含一个 *零长度词* 才能终止。
@@ -62,7 +63,7 @@ translation_model: "iceman-contributor-free"
 | <code>len &gt;= 0x10000000</code> | 5 | 0xF0 和 len（按四个字节表示） |
 
 通常，*字* 可按如下方式描述：`<encoded-word-length><word-content>`。
-字的内容可分为五个部分：*[命令字](./api.md#command-word)*、*[属性字](./api.md#attribute-word)*、*[API 属性字](./api.md#api-attribute-word)*、*[查询字](./api.md#query-word)*和*[回复字](./api.md#reply-word)*
+字的内容可分为五个部分：*[命令字](/docs/developer-guides/api#command-word)*、*[属性字](/docs/developer-guides/api#attribute-word)*、*[API 属性字](/docs/developer-guides/api#api-attribute-word)*、*[查询字](/docs/developer-guides/api#query-word)*和*[回复字](/docs/developer-guides/api#reply-word)*
 
 #### 命令字 {#command-word}
 
@@ -150,11 +151,11 @@ API 属性字的结构严格遵循以下顺序：
 - 等号（`=`）字符作为名称与值的分隔符
 - 属性值
 
-目前，唯一这样的 API 属性是 [`tag`](./api.md#tags)。
+目前，唯一这样的 API 属性是 [`tag`](/docs/developer-guides/api#tags)。
 
 #### 查询字 {#query-word}
 
-句子可以带有额外的查询参数来限制其范围。详情请参阅[查询章节](./api.md#queries)。
+句子可以带有额外的查询参数来限制其范围。详情请参阅[查询章节](/docs/developer-guides/api#queries)。
 
 - 查询词以 `?` 开头。
 - 目前，只有 `print` 命令处理查询词。
@@ -261,7 +262,7 @@ API 属性字的结构严格遵循以下顺序：
 
 - `print`
   - API `print` 命令与 CLI 对应命令在以下方面有所不同：
-    - 不支持 `where` 参数；可使用[查询词](./api.md#queries)筛选条目。
+    - 不支持 `where` 参数；可使用[查询词](/docs/developer-guides/api#queries)筛选条目。
     - `.proplist` 参数是用逗号分隔的属性名称列表，用于指定返回条目中包含的属性。
       - 返回的条目可能包含其他属性。
       - 返回属性的顺序并不重要，且不可依赖。
@@ -394,7 +395,7 @@ API 属性字的结构严格遵循以下顺序：
 
 返回单条记录而非列表的命令返回一个 JSON 对象而非数组，`/system/resource/print` 即是如此。`monitor-traffic` 同样返回一个对象，而非数组。
 
-[REST API](./rest-api.md) 访问的是同一个控制台 API，因此相同的属性放在请求体中，返回的类型也相同。
+[REST API](/docs/developer-guides/rest-api) 访问的是同一个控制台 API，因此相同的属性放在请求体中，返回的类型也相同。
 
 ### Queries
 
@@ -408,11 +409,11 @@ API 属性字的结构严格遵循以下顺序：
 
 | 查询                            | 说明                                |
 |:--|:--|
-| `?name`                        | 如果项具有属性 `name` 的值，则压入 `true`；否则压入 `false`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `?-name`                       | 如果项不具有属性 `name` 的值，则压入 `true`；否则压入 `false`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `?name=x` | 如果属性 `name` 的值等于 *x*，则压入 `true`；否则压入 `false`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `?<name=x`                   | 如果属性 `name` 的值小于 *x*，则压入 `true`；否则压入 `false`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `?>name=x`                   | 如果属性 `name` 的值大于 *x*，则压入 `true`；否则压入 `false`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `?name`                        | pushes `true` if an item has a value of property `name`, `false` if it does not.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `?-name`                       | pushes `true` if an item does not have a value of property `name`, `false` otherwise.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `?name=x` | pushes `true` if the property `name` has a value equal to *x*, `false` otherwise.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `?<name=x`                   | pushes `true` if the property `name` has a value less than *x*, `false` otherwise.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `?>name=x`                   | pushes `true` if the property `name` has a value greater than *x*, `false` otherwise.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `?#operations` | 对栈中的值执行操作。<ul><li>操作字符串从左到右求值。</li><li>十进制数字序列后跟任意其他字符或词尾时，会被解释为栈索引。栈顶值的索引为 0。</li><li>索引后跟字符时，压入该索引处值的副本。</li><li>索引后跟词尾时，用该索引处的值替换所有值。</li><li><strong><code>!</code></strong> 字符将栈顶值替换为其相反值。</li><li><strong><code>&amp;</code></strong> 弹出两个值，并压入逻辑 <code>and</code> 运算的结果。</li><li><strong><code>&#124;</code></strong> 弹出两个值，并压入逻辑 <code>or</code> 运算的结果。</li><li><strong><code>.</code></strong> 位于索引后时不执行任何操作。</li><li><strong><code>.</code></strong> 位于其他字符后时，压入栈顶值的副本。</li></ul> |
 
 :::info
@@ -718,4 +719,4 @@ Examples:
 
 ## 示例客户端 {#example-client}
 
-一个简单的 [Python3 API 客户端](./api/python3-example.md)，支持两种登录方式，并在终端上打印完整的交互过程。
+一个简单的 [Python3 API 客户端](/docs/developer-guides/api/python3-example)，支持两种登录方式，并在终端上打印完整的交互过程。

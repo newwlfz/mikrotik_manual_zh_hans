@@ -4,11 +4,16 @@ sidebar_position: 3
 title: "download"
 source: https://manual.mikrotik.com/docs/cli-reference/system/package/update/download
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T04:00:30.262Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
+translation_source: "llm"
 ---
 
 -----------
 
-请把需要翻译的文档内容发给我，我会按简体中文的技术文档风格翻译。
+## system/package/update/download
+**类型：** Command
 
 下载最新可用的 RouterOS 软件包而不进行安装。需要手动重启以应用更新。
 

@@ -9,14 +9,15 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/winbox-legacy
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+translated_at: "2026-12-25T04:00:30.262Z"
 translation_provider: "opencode-go"
 translation_model: "iceman-contributor-free"
+translation_source: "llm"
 sidebar_label: "WinBox v3"
 ---
 
 :::warning
-本页介绍旧版 WinBox v3（基于 Wine）应用程序。MikroTik 现已提供 **WinBox v4**，这是一个适用于 Windows、Linux 和 macOS 的原生跨平台应用。当前版本说明请参阅 [WinBox v4 文档](./winbox.md)。
+本页介绍旧版 WinBox v3（基于 Wine）应用程序。MikroTik 现已提供 **WinBox v4**，这是一个适用于 Windows、Linux 和 macOS 的原生跨平台应用。当前版本说明请参阅 [WinBox v4 文档](/docs/management-tools/winbox)。
 :::
 
 WinBox 是一款小型实用工具，通过快速、简洁的图形界面管理 MikroTik RouterOS。它是原生的 Win32/Win64 二进制程序，但可通过 Wine 在 **Linux** 和 **macOS (OSX)** 上运行。WinBox 的所有界面功能都尽可能与控制台功能保持一致，因此手册中没有 WinBox 相关章节。某些高级配置和系统关键配置无法通过 WinBox 完成，例如修改接口的 MAC 地址。
@@ -58,7 +59,7 @@ WinBox loader 可从 [MikroTik 下载页面](https://www.mikrotik.com/download) 
 #### 按钮/复选框及其他字段 {#buttonscheck-boxes-and-other-fields}
 
 - **Connect** - 连接到路由器。
-- **Connect To RoMON** - 连接到 [RoMON](./romon.md) 代理。
+- **Connect To RoMON** - 连接到 [RoMON](/docs/management-tools/romon) 代理。
 - **Add/set** - 保存/编辑 **Managed** 选项卡中的任何已保存路由器条目。
 - **Open In New Window** - 使加载器在后台保持打开，并为每个已建立连接的设备打开新窗口。
 - **Connect To:** - 路由器的目标 IP 或 MAC 地址。
@@ -90,7 +91,7 @@ WinBox loader 可从 [MikroTik 下载页面](https://www.mikrotik.com/download) 
 
 #### 按钮/复选框及其他字段 {#buttonscheck-boxes-and-other-fields-1}
 
-按钮/复选框
+Buttons/check-boxes
 
 - **Browse** - 浏览文件目录以查找特定会话。
 - **Keep Password** - 未勾选时，密码不会保存到列表中。
@@ -150,7 +151,7 @@ WinBox 支持 IPv6 连接。要连接到路由器的 IPv6 地址，必须将该�
 
 连接到链路本地地址时，必须在 % 之后输入接口索引：
 
-请把需要翻译的 RouterOS 文档内容发给我，我会按简体中文（中国大陆）的技术文档风格翻译。
+[0:a00:27ff:fe70::e88c%2]
 
 当需要将 WinBox 连接到非默认端口时，端口号设置在方括号之后：
 
@@ -195,7 +196,7 @@ WinBox 界面经过设计，对大多数用户而言足够直观。界面由以�
 - **安全模式**
 - 当前已加载的会话
 
-有关安全模式和撤销已执行操作的更多信息，请参阅[本文](../getting-started/configuration-management.md)。
+有关安全模式和撤销已执行操作的更多信息，请参阅[本文](/docs/getting-started/configuration-management)。
 
 位于右侧的是：
 

@@ -3,14 +3,17 @@ sidebar_key: "cli-reference/tool/apptraffic/stats"
 title: "stats"
 source: https://manual.mikrotik.com/docs/cli-reference/tool/apptraffic/stats
 captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+translated_at: "2026-12-25T04:00:30.262Z"
 translation_provider: "opencode-go"
 translation_model: "iceman-contributor-free"
+translation_source: "llm"
 ---
 
 -----------
 
-请提供需要翻译的 RouterOS 文档内容，我会将其翻译为简体中文。
+## tool/apptraffic/stats 
+**条件：** !mmips, !powerpc, !smips
+**类型：** 目录
 
 <ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="application" typ="string"></ArgTableRow>

@@ -2,14 +2,17 @@
 title: "default-scan-list"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/wireless/info/default-scan-list
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+translated_at: "2026-12-25T04:00:30.262Z"
 translation_provider: "opencode-go"
 translation_model: "iceman-contributor-free"
+translation_source: "llm"
 ---
 
 -----------
 
-Please send the documentation text you'd like translated into 简体中文（中国大陆）. I'll preserve its structure, tags, code blocks and anchors exactly, and translate only the prose.
+## interface/wireless/info/default-scan-list 
+**软件包：** wireless-rep
+**类型：** 命令
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="interface" typ="iface_enum"></ArgTableRow>

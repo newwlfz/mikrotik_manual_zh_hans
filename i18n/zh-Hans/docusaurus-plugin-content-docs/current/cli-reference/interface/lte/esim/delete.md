@@ -4,11 +4,17 @@ sidebar_position: 3
 title: "delete"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/esim/delete
 captured_at: '2026-12-23T17:12:36.472Z'
+translated_at: "2026-12-25T04:00:30.262Z"
+translation_provider: "opencode-go"
+translation_model: "iceman-contributor-free"
+translation_source: "llm"
 ---
 
 -----------
 
-我还没有收到需要翻译的内容。请把 RouterOS 文档的英文原文（或文件路径）发给我，我会按简体中文（中国大陆）的文档风格翻译，并原样保留代码块、命令、参数名、锚点和 HTML/MDX 标签。
+## interface/lte/esim/delete 
+**条件：** !smips
+**类型：** 命令
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="force-delete" typ="bool">删除前禁用配置文件，默认：否</ArgTableRow>
