@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-25T04:35:29.030Z",
- "finished_at": "2026-12-25T04:43:57.232Z",
+ "started_at": "2026-12-25T05:25:05.854Z",
+ "finished_at": "2026-12-25T05:27:45.086Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 3,
- "translated_blocks": 3,
+ "translated": 0,
+ "translated_blocks": 0,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 3,
+ "llm_translated": 0,
  "tm_reused": 0,
- "pages": 3,
+ "pages": 0,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -787,9 +787,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 21671,
-  "completion": 14480,
-  "calls": 15
+  "prompt": 0,
+  "completion": 0,
+  "calls": 0
  },
  "model": "iceman-contributor-free",
  "error": null

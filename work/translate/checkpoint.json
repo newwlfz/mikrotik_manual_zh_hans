@@ -1,30 +1,22 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261225T043529Z-a7397a",
- "started_at": "2026-12-25T04:35:29.030Z",
- "started_ms": 1798173329030,
+ "run_id": "20261225T052505Z-cb3a99",
+ "started_at": "2026-12-25T05:25:05.854Z",
+ "started_ms": 1798176305854,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1798175129030,
- "deadline": "2026-12-25T05:05:29.030Z",
+ "deadline_ms": 1798178105854,
+ "deadline": "2026-12-25T05:55:05.854Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-25T04:42:36.893Z",
- "stopped_ms": 1798173756893,
- "elapsed_ms": 427863,
- "headroom_ms": 1372137,
- "cursor": {
-  "section": "docs",
-  "file_rel": "developer-guides/api.md",
-  "page_index": 3
- },
- "completed": [
-  "docs-7.24/developer-guides/api.md",
-  "docs-7.25/developer-guides/api.md",
-  "docs/developer-guides/api.md"
- ],
- "completed_pages": 3,
+ "finished_at": "2026-12-25T05:26:53.194Z",
+ "stopped_ms": 1798176413194,
+ "elapsed_ms": 107340,
+ "headroom_ms": 1692660,
+ "cursor": null,
+ "completed": [],
+ "completed_pages": 0,
  "pending": {
   "blocks": 0,
   "titles": 0,
@@ -37,27 +29,27 @@
   "pageListTruncated": false
  },
  "tm": {
-  "baseline_entries": 68350,
+  "baseline_entries": 68353,
   "shard_files": 1941,
   "shard_entries": 70721,
   "merged_entries": 68353
  },
  "counts": {
-  "translated": 3,
-  "llm_translated": 3,
+  "translated": 0,
+  "llm_translated": 0,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261225T041905Z-fbd3e3",
+  "run_id": "20261225T043529Z-a7397a",
   "locale": "zh-Hans",
-  "started_at": "2026-12-25T04:19:05.330Z",
-  "finished_at": "2026-12-25T04:31:46.460Z",
+  "started_at": "2026-12-25T04:35:29.030Z",
+  "finished_at": "2026-12-25T04:42:36.893Z",
   "stopped": "done",
   "limit": null,
-  "translated": 49,
-  "tm_merged_entries": 68350
+  "translated": 3,
+  "tm_merged_entries": 68353
  }
 }
