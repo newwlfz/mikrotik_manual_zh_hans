@@ -1,28 +1,22 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261225T031213Z-67de3c",
- "started_at": "2026-12-25T03:12:13.212Z",
- "started_ms": 1798168333212,
+ "run_id": "20261225T032231Z-dc276c",
+ "started_at": "2026-12-25T03:22:31.818Z",
+ "started_ms": 1798168951818,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1798170133212,
- "deadline": "2026-12-25T03:42:13.212Z",
+ "deadline_ms": 1798170751818,
+ "deadline": "2026-12-25T03:52:31.818Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-25T03:16:40.400Z",
- "stopped_ms": 1798168600400,
- "elapsed_ms": 267188,
- "headroom_ms": 1532812,
- "cursor": {
-  "section": "hardware",
-  "file_rel": "quick-guides/quick-guides.md",
-  "page_index": 1
- },
- "completed": [
-  "hardware/quick-guides/quick-guides.md"
- ],
- "completed_pages": 1,
+ "finished_at": "2026-12-25T03:24:37.991Z",
+ "stopped_ms": 1798169077991,
+ "elapsed_ms": 126173,
+ "headroom_ms": 1673827,
+ "cursor": null,
+ "completed": [],
+ "completed_pages": 0,
  "pending": {
   "blocks": 0,
   "titles": 0,
@@ -35,27 +29,27 @@
   "pageListTruncated": false
  },
  "tm": {
-  "baseline_entries": 68340,
+  "baseline_entries": 68342,
   "shard_files": 1932,
   "shard_entries": 70577,
   "merged_entries": 68342
  },
  "counts": {
-  "translated": 1,
-  "llm_translated": 1,
+  "translated": 0,
+  "llm_translated": 0,
   "tm_reused": 0,
-  "titles": 1,
+  "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261225T025448Z-152a7b",
+  "run_id": "20261225T031213Z-67de3c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-25T02:54:48.137Z",
-  "finished_at": "2026-12-25T03:07:29.288Z",
+  "started_at": "2026-12-25T03:12:13.212Z",
+  "finished_at": "2026-12-25T03:16:40.400Z",
   "stopped": "done",
   "limit": null,
-  "translated": 313,
-  "tm_merged_entries": 68340
+  "translated": 1,
+  "tm_merged_entries": 68342
  }
 }
