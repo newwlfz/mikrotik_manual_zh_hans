@@ -1,108 +1,63 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261225T041905Z-fbd3e3",
- "started_at": "2026-12-25T04:19:05.330Z",
- "started_ms": 1798172345330,
+ "run_id": "20261225T043529Z-a7397a",
+ "started_at": "2026-12-25T04:35:29.030Z",
+ "started_ms": 1798173329030,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1798174145330,
- "deadline": "2026-12-25T04:49:05.330Z",
+ "deadline_ms": 1798175129030,
+ "deadline": "2026-12-25T05:05:29.030Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-25T04:31:46.460Z",
- "stopped_ms": 1798173106460,
- "elapsed_ms": 761130,
- "headroom_ms": 1038870,
+ "finished_at": "2026-12-25T04:42:36.893Z",
+ "stopped_ms": 1798173756893,
+ "elapsed_ms": 427863,
+ "headroom_ms": 1372137,
  "cursor": {
   "section": "docs",
   "file_rel": "developer-guides/api.md",
-  "page_index": 4
+  "page_index": 3
  },
  "completed": [
   "docs-7.24/developer-guides/api.md",
   "docs-7.25/developer-guides/api.md",
-  "docs/developer-guides/scripting.md",
   "docs/developer-guides/api.md"
  ],
- "completed_pages": 4,
+ "completed_pages": 3,
  "pending": {
-  "blocks": 3,
+  "blocks": 0,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 3,
-  "units": 3,
-  "bySection": {
-   "docs": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.25": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.24": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   }
-  },
-  "pageList": [
-   {
-    "section": "docs",
-    "path": "developer-guides/api.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "developer-guides/api.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "developer-guides/api.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   }
-  ],
+  "pages": 0,
+  "units": 0,
+  "bySection": {},
+  "pageList": [],
   "pageListTruncated": false
  },
  "tm": {
-  "baseline_entries": 68347,
-  "shard_files": 1939,
-  "shard_entries": 70718,
-  "merged_entries": 68350
+  "baseline_entries": 68350,
+  "shard_files": 1941,
+  "shard_entries": 70721,
+  "merged_entries": 68353
  },
  "counts": {
-  "translated": 49,
-  "llm_translated": 4,
-  "tm_reused": 45,
-  "titles": 1,
+  "translated": 3,
+  "llm_translated": 3,
+  "tm_reused": 0,
+  "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261225T040032Z-67eeeb",
+  "run_id": "20261225T041905Z-fbd3e3",
   "locale": "zh-Hans",
-  "started_at": "2026-12-25T04:00:32.462Z",
-  "finished_at": "2026-12-25T04:14:53.887Z",
+  "started_at": "2026-12-25T04:19:05.330Z",
+  "finished_at": "2026-12-25T04:31:46.460Z",
   "stopped": "done",
   "limit": null,
-  "translated": 2472,
-  "tm_merged_entries": 68347
+  "translated": 49,
+  "tm_merged_entries": 68350
  }
 }
