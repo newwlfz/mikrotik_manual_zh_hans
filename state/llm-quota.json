@@ -1,7 +1,7 @@
 {
-  "observed_at": "2026-12-24T09:20:36.716Z",
+  "observed_at": "2026-12-26T13:23:07.083Z",
   "status": 429,
-  "retry_after_ms": 5000,
+  "retry_after_ms": 12000,
   "limit": null,
   "remaining": null,
   "reset_epoch": null,
