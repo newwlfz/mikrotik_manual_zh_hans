@@ -6,16 +6,16 @@
   "consecutive_429": 0,
   "consecutive_stalls": 0,
   "last_dispatch": 0,
-  "updated_at": "2026-12-26T13:09:25.064Z",
+  "updated_at": "2026-12-26T13:29:58.368Z",
   "state_recovered": false,
   "llm_error": null,
   "last_outcome": "pass",
   "preflight_failure": null,
   "preflight_retryable": false,
   "quota": {
-    "observed_at": "2026-12-24T09:20:36.716Z",
+    "observed_at": "2026-12-26T13:23:07.083Z",
     "reset_epoch": null,
-    "retry_after_ms": 5000,
+    "retry_after_ms": 12000,
     "status": 429
   },
   "llm_config": {
@@ -24,14 +24,6 @@
     "timeout_ms": 120000
   },
   "history": [
-    {
-      "at": "2026-12-26T03:35:35.291Z",
-      "pending": 0,
-      "llm_error": null,
-      "next_attempt": 0,
-      "preflight_failure": null,
-      "outcome": "pass"
-    },
     {
       "at": "2026-12-26T04:05:35.480Z",
       "pending": 0,
@@ -178,6 +170,14 @@
     },
     {
       "at": "2026-12-26T13:09:25.064Z",
+      "pending": 0,
+      "llm_error": null,
+      "next_attempt": 0,
+      "preflight_failure": null,
+      "outcome": "pass"
+    },
+    {
+      "at": "2026-12-26T13:29:58.368Z",
       "pending": 0,
       "llm_error": null,
       "next_attempt": 0,
