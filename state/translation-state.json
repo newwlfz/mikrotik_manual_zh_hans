@@ -814,7 +814,7 @@
     "reason": "cjk-regression",
     "budget": 270,
     "rebuilt": 256,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/app/setup.md": {
@@ -840,7 +840,7 @@
     "reason": "cjk-regression",
     "budget": 88,
     "rebuilt": 80,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/app/update.md": {
@@ -906,7 +906,7 @@
     "reason": "cjk-regression",
     "budget": 62,
     "rebuilt": 56,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/blink.md": {
@@ -932,7 +932,7 @@
     "reason": "cjk-regression",
     "budget": 45,
     "rebuilt": 39,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/caps-man/aaa.md": {
@@ -1458,7 +1458,7 @@
     "reason": "cjk-regression",
     "budget": 27,
     "rebuilt": 21,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/certificate/add-scep.md": {
@@ -1484,7 +1484,7 @@
     "reason": "cjk-regression",
     "budget": 45,
     "rebuilt": 39,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/certificate/builtin.md": {
@@ -1650,7 +1650,7 @@
     "reason": "cjk-regression",
     "budget": 41,
     "rebuilt": 27,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/certificate/export-certificate.md": {
@@ -1696,7 +1696,7 @@
     "reason": "cjk-regression",
     "budget": 31,
     "rebuilt": 17,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/certificate/issued-revoke.md": {
@@ -1822,7 +1822,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 15,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/certificate/scep-server/requests/grant.md": {
@@ -1908,7 +1908,7 @@
     "reason": "cjk-regression",
     "budget": 39,
     "rebuilt": 33,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/certificate/sign-certificate-request.md": {
@@ -1954,7 +1954,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 29,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/certificate.md": {
@@ -2020,7 +2020,7 @@
     "reason": "cjk-regression",
     "budget": 58,
     "rebuilt": 52,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/container/config.md": {
@@ -3386,7 +3386,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 10,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/file/head.md": {
@@ -3412,7 +3412,7 @@
     "reason": "cjk-regression",
     "budget": 25,
     "rebuilt": 11,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/file/read.md": {
@@ -3518,7 +3518,7 @@
     "reason": "cjk-regression",
     "budget": 25,
     "rebuilt": 11,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/file.md": {
@@ -3544,7 +3544,7 @@
     "reason": "cjk-regression",
     "budget": 34,
     "rebuilt": 14,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/import.md": {
@@ -3570,7 +3570,7 @@
     "reason": "cjk-regression",
     "budget": 27,
     "rebuilt": 21,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/6to4.md": {
@@ -4476,7 +4476,7 @@
     "reason": "cjk-regression",
     "budget": 25,
     "rebuilt": 17,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ethernet/poe/power-cycle.md": {
@@ -4842,7 +4842,7 @@
     "reason": "cjk-regression",
     "budget": 93,
     "rebuilt": 79,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ethernet/switch/mac-based-vlan.md": {
@@ -5008,7 +5008,7 @@
     "reason": "cjk-regression",
     "budget": 77,
     "rebuilt": 37,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ethernet/switch/protocol-based-vlan.md": {
@@ -5074,7 +5074,7 @@
     "reason": "cjk-regression",
     "budget": 33,
     "rebuilt": 21,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ethernet/switch/qos/map.md": {
@@ -5100,7 +5100,7 @@
     "reason": "cjk-regression",
     "budget": 33,
     "rebuilt": 13,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ethernet/switch/qos/monitor.md": {
@@ -5166,7 +5166,7 @@
     "reason": "cjk-regression",
     "budget": 110,
     "rebuilt": 90,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ethernet/switch/qos/priority-flow-control.md": {
@@ -5192,7 +5192,7 @@
     "reason": "cjk-regression",
     "budget": 99,
     "rebuilt": 79,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ethernet/switch/qos/profile.md": {
@@ -5218,7 +5218,7 @@
     "reason": "cjk-regression",
     "budget": 47,
     "rebuilt": 27,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ethernet/switch/qos/settings.md": {
@@ -5264,7 +5264,7 @@
     "reason": "cjk-regression",
     "budget": 130,
     "rebuilt": 110,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ethernet/switch/qos/tx-manager.md": {
@@ -5290,7 +5290,7 @@
     "reason": "cjk-regression",
     "budget": 64,
     "rebuilt": 44,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ethernet/switch/qos-group.md": {
@@ -5396,7 +5396,7 @@
     "reason": "cjk-regression",
     "budget": 90,
     "rebuilt": 70,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ethernet/switch/shaper.md": {
@@ -5542,7 +5542,7 @@
     "reason": "cjk-regression",
     "budget": 71,
     "rebuilt": 37,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ethernet.md": {
@@ -5848,7 +5848,7 @@
     "reason": "cjk-regression",
     "budget": 55,
     "rebuilt": 43,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/lte/at-chat.md": {
@@ -5874,7 +5874,7 @@
     "reason": "cjk-regression",
     "budget": 48,
     "rebuilt": 34,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/lte/cell-monitor.md": {
@@ -5960,7 +5960,7 @@
     "reason": "cjk-regression",
     "budget": 26,
     "rebuilt": 20,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/lte/esim/esim-id.md": {
@@ -6006,7 +6006,7 @@
     "reason": "cjk-regression",
     "budget": 102,
     "rebuilt": 88,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/lte/esim/refresh-profile-list.md": {
@@ -6112,7 +6112,7 @@
     "reason": "cjk-regression",
     "budget": 44,
     "rebuilt": 30,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/lte/monitor.md": {
@@ -6178,7 +6178,7 @@
     "reason": "cjk-regression",
     "budget": 37,
     "rebuilt": 23,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/lte/show-capabilities.md": {
@@ -6224,7 +6224,7 @@
     "reason": "cjk-regression",
     "budget": 76,
     "rebuilt": 56,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/macsec/monitor.md": {
@@ -6310,7 +6310,7 @@
     "reason": "cjk-regression",
     "budget": 52,
     "rebuilt": 32,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/mesh/fdb.md": {
@@ -6436,7 +6436,7 @@
     "reason": "cjk-regression",
     "budget": 51,
     "rebuilt": 37,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ovpn-client/monitor.md": {
@@ -6482,7 +6482,7 @@
     "reason": "cjk-regression",
     "budget": 57,
     "rebuilt": 45,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ovpn-server/monitor.md": {
@@ -6528,7 +6528,7 @@
     "reason": "cjk-regression",
     "budget": 74,
     "rebuilt": 60,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ovpn-server/server.md": {
@@ -6554,7 +6554,7 @@
     "reason": "cjk-regression",
     "budget": 60,
     "rebuilt": 48,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ovpn-server.md": {
@@ -6600,7 +6600,7 @@
     "reason": "cjk-regression",
     "budget": 40,
     "rebuilt": 26,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ppp-client/firmware-upgrade.md": {
@@ -6626,7 +6626,7 @@
     "reason": "cjk-regression",
     "budget": 41,
     "rebuilt": 27,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/ppp-client/info.md": {
@@ -6812,7 +6812,7 @@
     "reason": "cjk-regression",
     "budget": 29,
     "rebuilt": 17,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/pppoe-server/monitor.md": {
@@ -6858,7 +6858,7 @@
     "reason": "cjk-regression",
     "budget": 39,
     "rebuilt": 27,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/pppoe-server.md": {
@@ -7324,7 +7324,7 @@
     "reason": "cjk-regression",
     "budget": 31,
     "rebuilt": 11,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/vpls/monitor.md": {
@@ -7350,7 +7350,7 @@
     "reason": "cjk-regression",
     "budget": 143,
     "rebuilt": 135,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/vpls.md": {
@@ -7396,7 +7396,7 @@
     "reason": "cjk-regression",
     "budget": 91,
     "rebuilt": 71,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/interface/vxlan/fdb.md": {
@@ -9362,7 +9362,7 @@
     "reason": "cjk-regression",
     "budget": 39,
     "rebuilt": 19,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/iot/bluetooth/connections/async-data/clear.md": {
@@ -9628,7 +9628,7 @@
     "reason": "cjk-regression",
     "budget": 32,
     "rebuilt": 18,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/iot/bluetooth/reset-counters.md": {
@@ -9694,7 +9694,7 @@
     "reason": "cjk-regression",
     "budget": 77,
     "rebuilt": 69,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/iot/bluetooth/scanners.md": {
@@ -9720,7 +9720,7 @@
     "reason": "cjk-regression",
     "budget": 55,
     "rebuilt": 35,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/iot/bluetooth/whitelist.md": {
@@ -9946,7 +9946,7 @@
     "reason": "cjk-regression",
     "budget": 59,
     "rebuilt": 53,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/iot/lora/servers/reset-servers.md": {
@@ -10032,7 +10032,7 @@
     "reason": "cjk-regression",
     "budget": 40,
     "rebuilt": 34,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/iot/lora/traffic.md": {
@@ -10418,7 +10418,7 @@
     "reason": "cjk-regression",
     "budget": 28,
     "rebuilt": 20,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/iot/wiliot/clear.md": {
@@ -10544,7 +10544,7 @@
     "reason": "cjk-regression",
     "budget": 31,
     "rebuilt": 25,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/iot/wiliot/servers/defaults.md": {
@@ -10610,7 +10610,7 @@
     "reason": "cjk-regression",
     "budget": 36,
     "rebuilt": 22,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/address.md": {
@@ -10636,7 +10636,7 @@
     "reason": "cjk-regression",
     "budget": 153,
     "rebuilt": 133,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/arp.md": {
@@ -10882,7 +10882,7 @@
     "reason": "cjk-regression",
     "budget": 68,
     "rebuilt": 48,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/dhcp-relay/monitor.md": {
@@ -11088,7 +11088,7 @@
     "reason": "cjk-regression",
     "budget": 92,
     "rebuilt": 72,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/dhcp-server/matcher.md": {
@@ -11114,7 +11114,7 @@
     "reason": "cjk-regression",
     "budget": 59,
     "rebuilt": 47,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/dhcp-server/network.md": {
@@ -11140,7 +11140,7 @@
     "reason": "cjk-regression",
     "budget": 53,
     "rebuilt": 41,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/dhcp-server/option/sets.md": {
@@ -11186,7 +11186,7 @@
     "reason": "cjk-regression",
     "budget": 46,
     "rebuilt": 32,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/dhcp-server/setup.md": {
@@ -11232,7 +11232,7 @@
     "reason": "cjk-regression",
     "budget": 92,
     "rebuilt": 80,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/dns/adlist/pause.md": {
@@ -11618,7 +11618,7 @@
     "reason": "cjk-regression",
     "budget": 45,
     "rebuilt": 39,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/firewall/mangle/reset-counters-all.md": {
@@ -11824,7 +11824,7 @@
     "reason": "cjk-regression",
     "budget": 52,
     "rebuilt": 32,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/hotspot/active/login.md": {
@@ -12250,7 +12250,7 @@
     "reason": "cjk-regression",
     "budget": 94,
     "rebuilt": 82,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/ipsec/installed-sa/flush.md": {
@@ -12456,7 +12456,7 @@
     "reason": "cjk-regression",
     "budget": 75,
     "rebuilt": 55,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/ipsec/policy/group.md": {
@@ -12502,7 +12502,7 @@
     "reason": "cjk-regression",
     "budget": 60,
     "rebuilt": 40,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/ipsec/profile.md": {
@@ -12528,7 +12528,7 @@
     "reason": "cjk-regression",
     "budget": 44,
     "rebuilt": 32,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/ipsec/proposal.md": {
@@ -12574,7 +12574,7 @@
     "reason": "cjk-regression",
     "budget": 17,
     "rebuilt": 11,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/ipsec/statistics.md": {
@@ -12700,7 +12700,7 @@
     "reason": "cjk-regression",
     "budget": 33,
     "rebuilt": 13,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/media/settings.md": {
@@ -12726,7 +12726,7 @@
     "reason": "cjk-regression",
     "budget": 83,
     "rebuilt": 77,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/media.md": {
@@ -12752,7 +12752,7 @@
     "reason": "cjk-regression",
     "budget": 49,
     "rebuilt": 29,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/nat-pmp/interfaces.md": {
@@ -12898,7 +12898,7 @@
     "reason": "cjk-regression",
     "budget": 92,
     "rebuilt": 86,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/pool.md": {
@@ -12984,7 +12984,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 10,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/proxy/cache/reset-counters-all.md": {
@@ -13570,7 +13570,7 @@
     "reason": "cjk-regression",
     "budget": 144,
     "rebuilt": 132,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/ssh/export-host-key.md": {
@@ -13656,7 +13656,7 @@
     "reason": "cjk-regression",
     "budget": 72,
     "rebuilt": 66,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/tftp/settings.md": {
@@ -13682,7 +13682,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 17,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ip/tftp.md": {
@@ -13988,7 +13988,7 @@
     "reason": "cjk-regression",
     "budget": 59,
     "rebuilt": 39,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ipv6/dhcp-relay/reset-counters.md": {
@@ -14034,7 +14034,7 @@
     "reason": "cjk-regression",
     "budget": 17,
     "rebuilt": 9,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ipv6/dhcp-relay.md": {
@@ -14060,7 +14060,7 @@
     "reason": "cjk-regression",
     "budget": 120,
     "rebuilt": 108,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ipv6/dhcp-server/binding/make-static.md": {
@@ -14126,7 +14126,7 @@
     "reason": "cjk-regression",
     "budget": 110,
     "rebuilt": 90,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ipv6/dhcp-server/option/sets.md": {
@@ -14212,7 +14212,7 @@
     "reason": "cjk-regression",
     "budget": 119,
     "rebuilt": 99,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ipv6/firewall/connection.md": {
@@ -14538,7 +14538,7 @@
     "reason": "cjk-regression",
     "budget": 115,
     "rebuilt": 103,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ipv6/nd/settings.md": {
@@ -14564,7 +14564,7 @@
     "reason": "cjk-regression",
     "budget": 100,
     "rebuilt": 94,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ipv6/nd.md": {
@@ -14630,7 +14630,7 @@
     "reason": "cjk-regression",
     "budget": 90,
     "rebuilt": 82,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ipv6/pool.md": {
@@ -14656,7 +14656,7 @@
     "reason": "cjk-regression",
     "budget": 120,
     "rebuilt": 100,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/ipv6/route.md": {
@@ -15002,7 +15002,7 @@
     "reason": "cjk-regression",
     "budget": 91,
     "rebuilt": 79,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/mpls/ldp/advertise-filter.md": {
@@ -15028,7 +15028,7 @@
     "reason": "cjk-regression",
     "budget": 74,
     "rebuilt": 62,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/mpls/ldp/interface.md": {
@@ -15074,7 +15074,7 @@
     "reason": "cjk-regression",
     "budget": 185,
     "rebuilt": 165,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/mpls/ldp/neighbor.md": {
@@ -15100,7 +15100,7 @@
     "reason": "cjk-regression",
     "budget": 253,
     "rebuilt": 233,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/mpls/ldp/remote-mapping.md": {
@@ -15126,7 +15126,7 @@
     "reason": "cjk-regression",
     "budget": 145,
     "rebuilt": 125,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/mpls/ldp.md": {
@@ -16152,7 +16152,7 @@
     "reason": "cjk-regression",
     "budget": 36,
     "rebuilt": 22,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/bgp/advertisements.md": {
@@ -16258,7 +16258,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 74,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/bgp/session/dump-saved-advertisements.md": {
@@ -16284,7 +16284,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 37,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/bgp/session/refresh.md": {
@@ -16310,7 +16310,7 @@
     "reason": "cjk-regression",
     "budget": 60,
     "rebuilt": 54,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/bgp/session/resend.md": {
@@ -16336,7 +16336,7 @@
     "reason": "cjk-regression",
     "budget": 53,
     "rebuilt": 47,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/bgp/session/stop.md": {
@@ -16562,7 +16562,7 @@
     "reason": "cjk-regression",
     "budget": 87,
     "rebuilt": 75,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/filter/community-list.md": {
@@ -16748,7 +16748,7 @@
     "reason": "cjk-regression",
     "budget": 255,
     "rebuilt": 237,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/igmp-proxy/interface.md": {
@@ -16814,7 +16814,7 @@
     "reason": "cjk-regression",
     "budget": 105,
     "rebuilt": 99,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/isis/instance.md": {
@@ -16980,7 +16980,7 @@
     "reason": "cjk-regression",
     "budget": 94,
     "rebuilt": 82,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/ospf/area.md": {
@@ -17086,7 +17086,7 @@
     "reason": "cjk-regression",
     "budget": 75,
     "rebuilt": 61,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/ospf/neighbor.md": {
@@ -17132,7 +17132,7 @@
     "reason": "cjk-regression",
     "budget": 113,
     "rebuilt": 101,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/pimsm/bsr/candidate.md": {
@@ -17338,7 +17338,7 @@
     "reason": "cjk-regression",
     "budget": 94,
     "rebuilt": 82,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/pimsm/uib-g.md": {
@@ -17364,7 +17364,7 @@
     "reason": "cjk-regression",
     "budget": 128,
     "rebuilt": 114,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/pimsm/uib-sg.md": {
@@ -17390,7 +17390,7 @@
     "reason": "cjk-regression",
     "budget": 174,
     "rebuilt": 160,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/pimsm.md": {
@@ -17456,7 +17456,7 @@
     "reason": "cjk-regression",
     "budget": 57,
     "rebuilt": 45,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/rip/interface.md": {
@@ -17502,7 +17502,7 @@
     "reason": "cjk-regression",
     "budget": 106,
     "rebuilt": 94,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/rip/neighbor.md": {
@@ -17528,7 +17528,7 @@
     "reason": "cjk-regression",
     "budget": 131,
     "rebuilt": 117,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/routing/rip/static-neighbor.md": {
@@ -17834,7 +17834,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 31,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/safe-mode.md": {
@@ -17860,7 +17860,7 @@
     "reason": "cjk-regression",
     "budget": 60,
     "rebuilt": 52,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/snmp/community.md": {
@@ -18506,7 +18506,7 @@
     "reason": "cjk-regression",
     "budget": 36,
     "rebuilt": 22,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/keymat-provider/qkd-get-status.md": {
@@ -18532,7 +18532,7 @@
     "reason": "cjk-regression",
     "budget": 29,
     "rebuilt": 15,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/keymat-provider.md": {
@@ -18558,7 +18558,7 @@
     "reason": "cjk-regression",
     "budget": 90,
     "rebuilt": 70,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/leds/settings.md": {
@@ -18604,7 +18604,7 @@
     "reason": "cjk-regression",
     "budget": 19,
     "rebuilt": 7,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/license/generate-new-id.md": {
@@ -18910,7 +18910,7 @@
     "reason": "cjk-regression",
     "budget": 46,
     "rebuilt": 40,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/package/disable.md": {
@@ -18996,7 +18996,7 @@
     "reason": "cjk-regression",
     "budget": 94,
     "rebuilt": 88,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/package/local-update/download.md": {
@@ -19062,7 +19062,7 @@
     "reason": "cjk-regression",
     "budget": 218,
     "rebuilt": 204,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/package/local-update/refresh.md": {
@@ -19108,7 +19108,7 @@
     "reason": "cjk-regression",
     "budget": 73,
     "rebuilt": 67,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/package/local-update.md": {
@@ -19134,7 +19134,7 @@
     "reason": "cjk-regression",
     "budget": 126,
     "rebuilt": 112,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/package/uninstall.md": {
@@ -19220,7 +19220,7 @@
     "reason": "cjk-regression",
     "budget": 50,
     "rebuilt": 36,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/package/update/download.md": {
@@ -19246,7 +19246,7 @@
     "reason": "cjk-regression",
     "budget": 32,
     "rebuilt": 26,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/package/update/install.md": {
@@ -19272,7 +19272,7 @@
     "reason": "cjk-regression",
     "budget": 32,
     "rebuilt": 26,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/package/update.md": {
@@ -19298,7 +19298,7 @@
     "reason": "cjk-regression",
     "budget": 146,
     "rebuilt": 132,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/package.md": {
@@ -19324,7 +19324,7 @@
     "reason": "cjk-regression",
     "budget": 117,
     "rebuilt": 103,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/ptp/monitor.md": {
@@ -19470,7 +19470,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 7,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/resource/cpu.md": {
@@ -19976,7 +19976,7 @@
     "reason": "cjk-regression",
     "budget": 51,
     "rebuilt": 45,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/shutdown.md": {
@@ -20022,7 +20022,7 @@
     "reason": "cjk-regression",
     "budget": 34,
     "rebuilt": 20,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/ssh.md": {
@@ -20048,7 +20048,7 @@
     "reason": "cjk-regression",
     "budget": 32,
     "rebuilt": 26,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/system/sup-output.md": {
@@ -20354,7 +20354,7 @@
     "reason": "cjk-regression",
     "budget": 94,
     "rebuilt": 88,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/task/next.md": {
@@ -20460,7 +20460,7 @@
     "reason": "cjk-regression",
     "budget": 28,
     "rebuilt": 22,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/tool/bandwidth-test.md": {
@@ -20546,7 +20546,7 @@
     "reason": "cjk-regression",
     "budget": 15,
     "rebuilt": 9,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/tool/e-mail.md": {
@@ -20572,7 +20572,7 @@
     "reason": "cjk-regression",
     "budget": 25,
     "rebuilt": 11,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/tool/fetch.md": {
@@ -20698,7 +20698,7 @@
     "reason": "cjk-regression",
     "budget": 27,
     "rebuilt": 21,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/tool/ip-scan.md": {
@@ -20904,7 +20904,7 @@
     "reason": "cjk-regression",
     "budget": 241,
     "rebuilt": 227,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/tool/profile.md": {
@@ -21689,7 +21689,7 @@
     "reason": "cjk-regression",
     "budget": 32,
     "rebuilt": 26,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/tr069-client/reset-tr069-config.md": {
@@ -21935,7 +21935,7 @@
     "reason": "cjk-regression",
     "budget": 27,
     "rebuilt": 13,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/user-manager/advanced.md": {
@@ -22481,7 +22481,7 @@
     "reason": "cjk-regression",
     "budget": 50,
     "rebuilt": 30,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.24/cli-reference/zerotier/controller/member.md": {
@@ -29869,7 +29869,7 @@
     "reason": "cjk-regression",
     "budget": 270,
     "rebuilt": 256,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/app/setup.md": {
@@ -29895,7 +29895,7 @@
     "reason": "cjk-regression",
     "budget": 85,
     "rebuilt": 77,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/app/update.md": {
@@ -29961,7 +29961,7 @@
     "reason": "cjk-regression",
     "budget": 66,
     "rebuilt": 60,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/blink.md": {
@@ -29987,7 +29987,7 @@
     "reason": "cjk-regression",
     "budget": 45,
     "rebuilt": 39,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/caps-man/aaa.md": {
@@ -30513,7 +30513,7 @@
     "reason": "cjk-regression",
     "budget": 27,
     "rebuilt": 21,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/certificate/add-scep.md": {
@@ -30539,7 +30539,7 @@
     "reason": "cjk-regression",
     "budget": 46,
     "rebuilt": 40,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/certificate/builtin.md": {
@@ -30705,7 +30705,7 @@
     "reason": "cjk-regression",
     "budget": 40,
     "rebuilt": 26,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/certificate/export-certificate.md": {
@@ -30751,7 +30751,7 @@
     "reason": "cjk-regression",
     "budget": 31,
     "rebuilt": 17,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/certificate/issued-revoke.md": {
@@ -30877,7 +30877,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 15,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/certificate/scep-server/requests/grant.md": {
@@ -30963,7 +30963,7 @@
     "reason": "cjk-regression",
     "budget": 40,
     "rebuilt": 34,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/certificate/sign-certificate-request.md": {
@@ -31009,7 +31009,7 @@
     "reason": "cjk-regression",
     "budget": 44,
     "rebuilt": 30,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/certificate.md": {
@@ -31075,7 +31075,7 @@
     "reason": "cjk-regression",
     "budget": 62,
     "rebuilt": 56,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/container/config.md": {
@@ -31361,7 +31361,7 @@
     "reason": "cjk-regression",
     "budget": 28,
     "rebuilt": 22,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/disk/btrfs/filesystem/add-device.md": {
@@ -31387,7 +31387,7 @@
     "reason": "cjk-regression",
     "budget": 81,
     "rebuilt": 75,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/disk/btrfs/filesystem/balance-cancel.md": {
@@ -31493,7 +31493,7 @@
     "reason": "cjk-regression",
     "budget": 103,
     "rebuilt": 97,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/disk/btrfs/filesystem/reset-counters.md": {
@@ -31619,7 +31619,7 @@
     "reason": "cjk-regression",
     "budget": 250,
     "rebuilt": 236,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/disk/btrfs.md": {
@@ -31665,7 +31665,7 @@
     "reason": "cjk-regression",
     "budget": 57,
     "rebuilt": 49,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/disk/copy.md": {
@@ -31691,7 +31691,7 @@
     "reason": "cjk-regression",
     "budget": 123,
     "rebuilt": 109,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/disk/eject.md": {
@@ -31737,7 +31737,7 @@
     "reason": "cjk-regression",
     "budget": 126,
     "rebuilt": 112,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/disk/monitor-traffic.md": {
@@ -31783,7 +31783,7 @@
     "reason": "cjk-regression",
     "budget": 89,
     "rebuilt": 75,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/disk/raid-scrub-cancel.md": {
@@ -31849,7 +31849,7 @@
     "reason": "cjk-regression",
     "budget": 39,
     "rebuilt": 31,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/disk/reset-counters.md": {
@@ -31935,7 +31935,7 @@
     "reason": "cjk-regression",
     "budget": 28,
     "rebuilt": 20,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/disk/test.md": {
@@ -32501,7 +32501,7 @@
     "reason": "cjk-regression",
     "budget": 69,
     "rebuilt": 63,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/file/head.md": {
@@ -32527,7 +32527,7 @@
     "reason": "cjk-regression",
     "budget": 105,
     "rebuilt": 91,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/file/read.md": {
@@ -32553,7 +32553,7 @@
     "reason": "cjk-regression",
     "budget": 150,
     "rebuilt": 136,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/file/rsync-daemon.md": {
@@ -32579,7 +32579,7 @@
     "reason": "cjk-regression",
     "budget": 57,
     "rebuilt": 51,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/file/sync/monitor.md": {
@@ -32605,7 +32605,7 @@
     "reason": "cjk-regression",
     "budget": 31,
     "rebuilt": 23,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/file/sync.md": {
@@ -32631,7 +32631,7 @@
     "reason": "cjk-regression",
     "budget": 226,
     "rebuilt": 208,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/file/tail.md": {
@@ -32657,7 +32657,7 @@
     "reason": "cjk-regression",
     "budget": 103,
     "rebuilt": 89,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/file.md": {
@@ -32683,7 +32683,7 @@
     "reason": "cjk-regression",
     "budget": 343,
     "rebuilt": 323,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/import.md": {
@@ -32709,7 +32709,7 @@
     "reason": "cjk-regression",
     "budget": 27,
     "rebuilt": 21,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/6to4.md": {
@@ -32795,7 +32795,7 @@
     "reason": "cjk-regression",
     "budget": 85,
     "rebuilt": 77,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/bonding.md": {
@@ -33001,7 +33001,7 @@
     "reason": "cjk-regression",
     "budget": 136,
     "rebuilt": 128,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/bridge/msti/monitor.md": {
@@ -33527,7 +33527,7 @@
     "reason": "cjk-regression",
     "budget": 25,
     "rebuilt": 17,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ethernet/poe/power-cycle.md": {
@@ -33713,7 +33713,7 @@
     "reason": "cjk-regression",
     "budget": 79,
     "rebuilt": 59,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ethernet/switch/dscp-to-dscp.md": {
@@ -33739,7 +33739,7 @@
     "reason": "cjk-regression",
     "budget": 65,
     "rebuilt": 45,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ethernet/switch/egress-vlan-tag.md": {
@@ -33945,7 +33945,7 @@
     "reason": "cjk-regression",
     "budget": 123,
     "rebuilt": 111,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ethernet/switch/multicast-fdb.md": {
@@ -33991,7 +33991,7 @@
     "reason": "cjk-regression",
     "budget": 116,
     "rebuilt": 104,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ethernet/switch/policer-qos-map.md": {
@@ -34017,7 +34017,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 88,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ethernet/switch/port/reset-counters.md": {
@@ -34143,7 +34143,7 @@
     "reason": "cjk-regression",
     "budget": 86,
     "rebuilt": 74,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ethernet/switch/qos/map/vlan.md": {
@@ -34169,7 +34169,7 @@
     "reason": "cjk-regression",
     "budget": 111,
     "rebuilt": 99,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ethernet/switch/qos/map.md": {
@@ -34615,7 +34615,7 @@
     "reason": "cjk-regression",
     "budget": 218,
     "rebuilt": 194,
-    "at": "2026-12-26T08:32:29+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ethernet/switch.md": {
@@ -34661,7 +34661,7 @@
     "reason": "cjk-regression",
     "budget": 34,
     "rebuilt": 14,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/gre.md": {
@@ -34767,7 +34767,7 @@
     "reason": "cjk-regression",
     "budget": 79,
     "rebuilt": 71,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/l2tp-client.md": {
@@ -34813,7 +34813,7 @@
     "reason": "cjk-regression",
     "budget": 82,
     "rebuilt": 74,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/l2tp-ether.md": {
@@ -34839,7 +34839,7 @@
     "reason": "cjk-regression",
     "budget": 379,
     "rebuilt": 359,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/l2tp-server/monitor.md": {
@@ -34865,7 +34865,7 @@
     "reason": "cjk-regression",
     "budget": 94,
     "rebuilt": 86,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/l2tp-server/server.md": {
@@ -34911,7 +34911,7 @@
     "reason": "cjk-regression",
     "budget": 363,
     "rebuilt": 343,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/list/member.md": {
@@ -34937,7 +34937,7 @@
     "reason": "cjk-regression",
     "budget": 169,
     "rebuilt": 149,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/list.md": {
@@ -34963,7 +34963,7 @@
     "reason": "cjk-regression",
     "budget": 314,
     "rebuilt": 294,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/lte/apn.md": {
@@ -34989,7 +34989,7 @@
     "reason": "cjk-regression",
     "budget": 58,
     "rebuilt": 46,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/lte/at-chat.md": {
@@ -35015,7 +35015,7 @@
     "reason": "cjk-regression",
     "budget": 49,
     "rebuilt": 35,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/lte/cell-monitor.md": {
@@ -35101,7 +35101,7 @@
     "reason": "cjk-regression",
     "budget": 28,
     "rebuilt": 22,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/lte/esim/esim-id.md": {
@@ -35147,7 +35147,7 @@
     "reason": "cjk-regression",
     "budget": 115,
     "rebuilt": 101,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/lte/esim/refresh-profile-list.md": {
@@ -35253,7 +35253,7 @@
     "reason": "cjk-regression",
     "budget": 44,
     "rebuilt": 30,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/lte/monitor.md": {
@@ -35339,7 +35339,7 @@
     "reason": "cjk-regression",
     "budget": 72,
     "rebuilt": 58,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/lte/show-capabilities.md": {
@@ -35385,7 +35385,7 @@
     "reason": "cjk-regression",
     "budget": 75,
     "rebuilt": 55,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/macsec/monitor.md": {
@@ -35471,7 +35471,7 @@
     "reason": "cjk-regression",
     "budget": 61,
     "rebuilt": 41,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/mesh/fdb.md": {
@@ -35597,7 +35597,7 @@
     "reason": "cjk-regression",
     "budget": 107,
     "rebuilt": 93,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ovpn-client/monitor.md": {
@@ -35623,7 +35623,7 @@
     "reason": "cjk-regression",
     "budget": 57,
     "rebuilt": 49,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ovpn-client.md": {
@@ -35669,7 +35669,7 @@
     "reason": "cjk-regression",
     "budget": 73,
     "rebuilt": 65,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ovpn-server/server/export-client-configuration.md": {
@@ -35695,7 +35695,7 @@
     "reason": "cjk-regression",
     "budget": 100,
     "rebuilt": 86,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ovpn-server/server.md": {
@@ -35741,7 +35741,7 @@
     "reason": "cjk-regression",
     "budget": 367,
     "rebuilt": 347,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ppp-client/at-chat.md": {
@@ -35767,7 +35767,7 @@
     "reason": "cjk-regression",
     "budget": 41,
     "rebuilt": 27,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ppp-client/firmware-upgrade.md": {
@@ -35793,7 +35793,7 @@
     "reason": "cjk-regression",
     "budget": 41,
     "rebuilt": 27,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/ppp-client/info.md": {
@@ -35959,7 +35959,7 @@
     "reason": "cjk-regression",
     "budget": 83,
     "rebuilt": 69,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/pppoe-client.md": {
@@ -36005,7 +36005,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 100,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/pppoe-server/server.md": {
@@ -36071,7 +36071,7 @@
     "reason": "cjk-regression",
     "budget": 79,
     "rebuilt": 71,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/pptp-client.md": {
@@ -36117,7 +36117,7 @@
     "reason": "cjk-regression",
     "budget": 94,
     "rebuilt": 86,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/pptp-server/server.md": {
@@ -36163,7 +36163,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 88,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:17+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/pwr-line/blink.md": {
@@ -36349,7 +36349,7 @@
     "reason": "cjk-regression",
     "budget": 39,
     "rebuilt": 19,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/reset-counters.md": {
@@ -36395,7 +36395,7 @@
     "reason": "cjk-regression",
     "budget": 73,
     "rebuilt": 65,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/sstp-client.md": {
@@ -36441,7 +36441,7 @@
     "reason": "cjk-regression",
     "budget": 91,
     "rebuilt": 83,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/sstp-server/server.md": {
@@ -36487,7 +36487,7 @@
     "reason": "cjk-regression",
     "budget": 115,
     "rebuilt": 95,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/veth.md": {
@@ -36533,7 +36533,7 @@
     "reason": "cjk-regression",
     "budget": 40,
     "rebuilt": 20,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/vpls/monitor.md": {
@@ -36559,7 +36559,7 @@
     "reason": "cjk-regression",
     "budget": 143,
     "rebuilt": 135,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/vpls.md": {
@@ -36665,7 +36665,7 @@
     "reason": "cjk-regression",
     "budget": 34,
     "rebuilt": 14,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/w60g/align.md": {
@@ -37591,7 +37591,7 @@
     "reason": "cjk-regression",
     "budget": 69,
     "rebuilt": 5,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/wireguard/peers.md": {
@@ -37657,7 +37657,7 @@
     "reason": "cjk-regression",
     "budget": 44,
     "rebuilt": 38,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/wireguard.md": {
@@ -37683,7 +37683,7 @@
     "reason": "cjk-regression",
     "budget": 181,
     "rebuilt": 161,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface/wireless/access-list.md": {
@@ -38549,7 +38549,7 @@
     "reason": "cjk-regression",
     "budget": 163,
     "rebuilt": 151,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/interface.md": {
@@ -38615,7 +38615,7 @@
     "reason": "cjk-regression",
     "budget": 39,
     "rebuilt": 19,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/iot/bluetooth/connections/async-data/clear.md": {
@@ -38881,7 +38881,7 @@
     "reason": "cjk-regression",
     "budget": 32,
     "rebuilt": 18,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/iot/bluetooth/reset-counters.md": {
@@ -38947,7 +38947,7 @@
     "reason": "cjk-regression",
     "budget": 77,
     "rebuilt": 69,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/iot/bluetooth/scanners.md": {
@@ -38973,7 +38973,7 @@
     "reason": "cjk-regression",
     "budget": 55,
     "rebuilt": 35,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/iot/bluetooth/whitelist.md": {
@@ -39199,7 +39199,7 @@
     "reason": "cjk-regression",
     "budget": 59,
     "rebuilt": 53,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/iot/lora/servers/reset-servers.md": {
@@ -39285,7 +39285,7 @@
     "reason": "cjk-regression",
     "budget": 40,
     "rebuilt": 34,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/iot/lora/traffic.md": {
@@ -39671,7 +39671,7 @@
     "reason": "cjk-regression",
     "budget": 28,
     "rebuilt": 20,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/iot/wiliot/clear.md": {
@@ -39797,7 +39797,7 @@
     "reason": "cjk-regression",
     "budget": 31,
     "rebuilt": 25,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/iot/wiliot/servers/defaults.md": {
@@ -39863,7 +39863,7 @@
     "reason": "cjk-regression",
     "budget": 36,
     "rebuilt": 22,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/address.md": {
@@ -39889,7 +39889,7 @@
     "reason": "cjk-regression",
     "budget": 163,
     "rebuilt": 143,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/arp.md": {
@@ -39935,7 +39935,7 @@
     "reason": "cjk-regression",
     "budget": 89,
     "rebuilt": 83,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate.md": {
@@ -40001,7 +40001,7 @@
     "reason": "cjk-regression",
     "budget": 376,
     "rebuilt": 356,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/cloud/back-to-home-user/show-client-config.md": {
@@ -40027,7 +40027,7 @@
     "reason": "cjk-regression",
     "budget": 158,
     "rebuilt": 150,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/cloud/back-to-home-user.md": {
@@ -40113,7 +40113,7 @@
     "reason": "cjk-regression",
     "budget": 180,
     "rebuilt": 162,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/dhcp-client/release.md": {
@@ -40199,7 +40199,7 @@
     "reason": "cjk-regression",
     "budget": 52,
     "rebuilt": 44,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/dhcp-relay/reset-counters.md": {
@@ -40285,7 +40285,7 @@
     "reason": "cjk-regression",
     "budget": 282,
     "rebuilt": 262,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/dhcp-server/config.md": {
@@ -40451,7 +40451,7 @@
     "reason": "cjk-regression",
     "budget": 64,
     "rebuilt": 58,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/dhcp-server/option.md": {
@@ -40537,7 +40537,7 @@
     "reason": "cjk-regression",
     "budget": 63,
     "rebuilt": 57,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/dns/adlist/reload.md": {
@@ -40603,7 +40603,7 @@
     "reason": "cjk-regression",
     "budget": 257,
     "rebuilt": 243,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/dns/cache/flush.md": {
@@ -40649,7 +40649,7 @@
     "reason": "cjk-regression",
     "budget": 152,
     "rebuilt": 138,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/dns/forwarders.md": {
@@ -40915,7 +40915,7 @@
     "reason": "cjk-regression",
     "budget": 49,
     "rebuilt": 43,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/firewall/mangle/reset-counters-all.md": {
@@ -41121,7 +41121,7 @@
     "reason": "cjk-regression",
     "budget": 52,
     "rebuilt": 32,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/hotspot/active/login.md": {
@@ -41527,7 +41527,7 @@
     "reason": "cjk-regression",
     "budget": 198,
     "rebuilt": 184,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ipsec/identity.md": {
@@ -41593,7 +41593,7 @@
     "reason": "cjk-regression",
     "budget": 230,
     "rebuilt": 212,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ipsec/key/psk/generate.md": {
@@ -41619,7 +41619,7 @@
     "reason": "cjk-regression",
     "budget": 42,
     "rebuilt": 36,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ipsec/key/psk.md": {
@@ -41645,7 +41645,7 @@
     "reason": "cjk-regression",
     "budget": 38,
     "rebuilt": 32,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ipsec/key/rsa/export-pub-key.md": {
@@ -41671,7 +41671,7 @@
     "reason": "cjk-regression",
     "budget": 49,
     "rebuilt": 43,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ipsec/key/rsa/generate-key.md": {
@@ -41697,7 +41697,7 @@
     "reason": "cjk-regression",
     "budget": 61,
     "rebuilt": 55,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ipsec/key/rsa/import.md": {
@@ -41723,7 +41723,7 @@
     "reason": "cjk-regression",
     "budget": 53,
     "rebuilt": 47,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ipsec/key/rsa.md": {
@@ -41749,7 +41749,7 @@
     "reason": "cjk-regression",
     "budget": 58,
     "rebuilt": 38,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ipsec/key.md": {
@@ -41835,7 +41835,7 @@
     "reason": "cjk-regression",
     "budget": 61,
     "rebuilt": 49,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ipsec/policy.md": {
@@ -41901,7 +41901,7 @@
     "reason": "cjk-regression",
     "budget": 97,
     "rebuilt": 85,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ipsec/settings.md": {
@@ -41927,7 +41927,7 @@
     "reason": "cjk-regression",
     "budget": 105,
     "rebuilt": 99,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ipsec/statistics.md": {
@@ -42053,7 +42053,7 @@
     "reason": "cjk-regression",
     "budget": 32,
     "rebuilt": 12,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/media/settings.md": {
@@ -42079,7 +42079,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 37,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/media.md": {
@@ -42145,7 +42145,7 @@
     "reason": "cjk-regression",
     "budget": 76,
     "rebuilt": 70,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/neighbor/discovery-settings.md": {
@@ -42251,7 +42251,7 @@
     "reason": "cjk-regression",
     "budget": 97,
     "rebuilt": 91,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/pool.md": {
@@ -42397,7 +42397,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 100,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/proxy/cache.md": {
@@ -42463,7 +42463,7 @@
     "reason": "cjk-regression",
     "budget": 233,
     "rebuilt": 221,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/proxy/direct/reset-counters-all.md": {
@@ -42549,7 +42549,7 @@
     "reason": "cjk-regression",
     "budget": 66,
     "rebuilt": 58,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/proxy/lookups.md": {
@@ -42575,7 +42575,7 @@
     "reason": "cjk-regression",
     "budget": 129,
     "rebuilt": 121,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/proxy/monitor.md": {
@@ -42621,7 +42621,7 @@
     "reason": "cjk-regression",
     "budget": 133,
     "rebuilt": 125,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/proxy/reset-html.md": {
@@ -42827,7 +42827,7 @@
     "reason": "cjk-regression",
     "budget": 110,
     "rebuilt": 98,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/smb.md": {
@@ -42853,7 +42853,7 @@
     "reason": "cjk-regression",
     "budget": 124,
     "rebuilt": 117,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/socks/access.md": {
@@ -42899,7 +42899,7 @@
     "reason": "cjk-regression",
     "budget": 155,
     "rebuilt": 143,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/socks/users.md": {
@@ -42925,7 +42925,7 @@
     "reason": "cjk-regression",
     "budget": 124,
     "rebuilt": 112,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/socks.md": {
@@ -42991,7 +42991,7 @@
     "reason": "cjk-regression",
     "budget": 99,
     "rebuilt": 93,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ssh/import-host-key.md": {
@@ -43017,7 +43017,7 @@
     "reason": "cjk-regression",
     "budget": 50,
     "rebuilt": 44,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ssh/known-hosts.md": {
@@ -43043,7 +43043,7 @@
     "reason": "cjk-regression",
     "budget": 214,
     "rebuilt": 200,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/ssh/regenerate-host-key.md": {
@@ -43109,7 +43109,7 @@
     "reason": "cjk-regression",
     "budget": 97,
     "rebuilt": 91,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ip/tftp.md": {
@@ -43315,7 +43315,7 @@
     "reason": "cjk-regression",
     "budget": 145,
     "rebuilt": 125,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ipv6/dhcp-client/release.md": {
@@ -43401,7 +43401,7 @@
     "reason": "cjk-regression",
     "budget": 56,
     "rebuilt": 48,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ipv6/dhcp-relay/option.md": {
@@ -43427,7 +43427,7 @@
     "reason": "cjk-regression",
     "budget": 180,
     "rebuilt": 160,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ipv6/dhcp-relay/reset-counters.md": {
@@ -43473,7 +43473,7 @@
     "reason": "cjk-regression",
     "budget": 135,
     "rebuilt": 127,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ipv6/dhcp-relay.md": {
@@ -43579,7 +43579,7 @@
     "reason": "cjk-regression",
     "budget": 44,
     "rebuilt": 38,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ipv6/dhcp-server/option.md": {
@@ -43605,7 +43605,7 @@
     "reason": "cjk-regression",
     "budget": 133,
     "rebuilt": 119,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ipv6/dhcp-server.md": {
@@ -43971,7 +43971,7 @@
     "reason": "cjk-regression",
     "budget": 116,
     "rebuilt": 104,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ipv6/nd/settings.md": {
@@ -43997,7 +43997,7 @@
     "reason": "cjk-regression",
     "budget": 99,
     "rebuilt": 93,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ipv6/nd.md": {
@@ -44063,7 +44063,7 @@
     "reason": "cjk-regression",
     "budget": 92,
     "rebuilt": 84,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ipv6/pool.md": {
@@ -44089,7 +44089,7 @@
     "reason": "cjk-regression",
     "budget": 114,
     "rebuilt": 94,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/ipv6/route.md": {
@@ -44435,7 +44435,7 @@
     "reason": "cjk-regression",
     "budget": 95,
     "rebuilt": 83,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/mpls/ldp/advertise-filter.md": {
@@ -44461,7 +44461,7 @@
     "reason": "cjk-regression",
     "budget": 74,
     "rebuilt": 62,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/mpls/ldp/interface.md": {
@@ -44507,7 +44507,7 @@
     "reason": "cjk-regression",
     "budget": 185,
     "rebuilt": 165,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/mpls/ldp/neighbor.md": {
@@ -44533,7 +44533,7 @@
     "reason": "cjk-regression",
     "budget": 257,
     "rebuilt": 237,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/mpls/ldp/remote-mapping.md": {
@@ -44559,7 +44559,7 @@
     "reason": "cjk-regression",
     "budget": 145,
     "rebuilt": 125,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/mpls/ldp.md": {
@@ -44805,7 +44805,7 @@
     "reason": "cjk-regression",
     "budget": 161,
     "rebuilt": 147,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/openflow/group.md": {
@@ -44831,7 +44831,7 @@
     "reason": "cjk-regression",
     "budget": 133,
     "rebuilt": 119,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/openflow/meter.md": {
@@ -44857,7 +44857,7 @@
     "reason": "cjk-regression",
     "budget": 130,
     "rebuilt": 116,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/openflow/port.md": {
@@ -44883,7 +44883,7 @@
     "reason": "cjk-regression",
     "budget": 123,
     "rebuilt": 103,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/openflow.md": {
@@ -44909,7 +44909,7 @@
     "reason": "cjk-regression",
     "budget": 190,
     "rebuilt": 170,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/partitions/activate.md": {
@@ -45615,7 +45615,7 @@
     "reason": "cjk-regression",
     "budget": 36,
     "rebuilt": 22,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/bgp/advertisements.md": {
@@ -45721,7 +45721,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 74,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/bgp/session/dump-saved-advertisements.md": {
@@ -45747,7 +45747,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 37,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/bgp/session/refresh.md": {
@@ -45773,7 +45773,7 @@
     "reason": "cjk-regression",
     "budget": 61,
     "rebuilt": 55,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/bgp/session/resend.md": {
@@ -45799,7 +45799,7 @@
     "reason": "cjk-regression",
     "budget": 51,
     "rebuilt": 45,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/bgp/session/stop.md": {
@@ -46025,7 +46025,7 @@
     "reason": "cjk-regression",
     "budget": 83,
     "rebuilt": 71,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/filter/community-list.md": {
@@ -46211,7 +46211,7 @@
     "reason": "cjk-regression",
     "budget": 255,
     "rebuilt": 237,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/igmp-proxy/interface.md": {
@@ -46277,7 +46277,7 @@
     "reason": "cjk-regression",
     "budget": 110,
     "rebuilt": 104,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/isis/instance.md": {
@@ -46443,7 +46443,7 @@
     "reason": "cjk-regression",
     "budget": 96,
     "rebuilt": 84,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/ospf/area.md": {
@@ -46549,7 +46549,7 @@
     "reason": "cjk-regression",
     "budget": 75,
     "rebuilt": 61,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/ospf/neighbor.md": {
@@ -46595,7 +46595,7 @@
     "reason": "cjk-regression",
     "budget": 113,
     "rebuilt": 101,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/pimsm/bsr/candidate.md": {
@@ -46701,7 +46701,7 @@
     "reason": "cjk-regression",
     "budget": 131,
     "rebuilt": 119,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/pimsm/instance.md": {
@@ -46787,7 +46787,7 @@
     "reason": "cjk-regression",
     "budget": 217,
     "rebuilt": 203,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/pimsm/static-rp.md": {
@@ -46813,7 +46813,7 @@
     "reason": "cjk-regression",
     "budget": 95,
     "rebuilt": 83,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/pimsm/uib-g.md": {
@@ -46839,7 +46839,7 @@
     "reason": "cjk-regression",
     "budget": 132,
     "rebuilt": 118,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/pimsm/uib-sg.md": {
@@ -46865,7 +46865,7 @@
     "reason": "cjk-regression",
     "budget": 177,
     "rebuilt": 163,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/pimsm.md": {
@@ -46931,7 +46931,7 @@
     "reason": "cjk-regression",
     "budget": 57,
     "rebuilt": 45,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/rip/interface.md": {
@@ -46977,7 +46977,7 @@
     "reason": "cjk-regression",
     "budget": 104,
     "rebuilt": 92,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/rip/neighbor.md": {
@@ -47003,7 +47003,7 @@
     "reason": "cjk-regression",
     "budget": 134,
     "rebuilt": 120,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/routing/rip/static-neighbor.md": {
@@ -47309,7 +47309,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 31,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/safe-mode.md": {
@@ -47335,7 +47335,7 @@
     "reason": "cjk-regression",
     "budget": 60,
     "rebuilt": 52,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/snmp/community.md": {
@@ -47441,7 +47441,7 @@
     "reason": "cjk-regression",
     "budget": 216,
     "rebuilt": 204,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/backup/cloud/remove-file.md": {
@@ -47467,7 +47467,7 @@
     "reason": "cjk-regression",
     "budget": 92,
     "rebuilt": 84,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/backup/cloud/upload-file.md": {
@@ -47533,7 +47533,7 @@
     "reason": "cjk-regression",
     "budget": 75,
     "rebuilt": 69,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/backup/save.md": {
@@ -47999,7 +47999,7 @@
     "reason": "cjk-regression",
     "budget": 39,
     "rebuilt": 25,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/keymat-provider/qkd-get-status.md": {
@@ -48025,7 +48025,7 @@
     "reason": "cjk-regression",
     "budget": 29,
     "rebuilt": 15,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/keymat-provider.md": {
@@ -48051,7 +48051,7 @@
     "reason": "cjk-regression",
     "budget": 90,
     "rebuilt": 70,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/leds/settings.md": {
@@ -48097,7 +48097,7 @@
     "reason": "cjk-regression",
     "budget": 19,
     "rebuilt": 7,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/license/generate-new-id.md": {
@@ -48163,7 +48163,7 @@
     "reason": "cjk-regression",
     "budget": 52,
     "rebuilt": 38,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/license.md": {
@@ -48209,7 +48209,7 @@
     "reason": "cjk-regression",
     "budget": 83,
     "rebuilt": 77,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/logging/action.md": {
@@ -48315,7 +48315,7 @@
     "reason": "cjk-regression",
     "budget": 343,
     "rebuilt": 323,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/ntp/client.md": {
@@ -48361,7 +48361,7 @@
     "reason": "cjk-regression",
     "budget": 105,
     "rebuilt": 99,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/ntp/monitor-peers.md": {
@@ -48427,7 +48427,7 @@
     "reason": "cjk-regression",
     "budget": 46,
     "rebuilt": 40,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/package/disable.md": {
@@ -48513,7 +48513,7 @@
     "reason": "cjk-regression",
     "budget": 94,
     "rebuilt": 88,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/package/local-update/download.md": {
@@ -48579,7 +48579,7 @@
     "reason": "cjk-regression",
     "budget": 218,
     "rebuilt": 204,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/package/local-update/refresh.md": {
@@ -48625,7 +48625,7 @@
     "reason": "cjk-regression",
     "budget": 73,
     "rebuilt": 67,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/package/local-update.md": {
@@ -48651,7 +48651,7 @@
     "reason": "cjk-regression",
     "budget": 126,
     "rebuilt": 112,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/package/uninstall.md": {
@@ -48737,7 +48737,7 @@
     "reason": "cjk-regression",
     "budget": 74,
     "rebuilt": 60,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/package/update/download.md": {
@@ -48763,7 +48763,7 @@
     "reason": "cjk-regression",
     "budget": 61,
     "rebuilt": 55,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/package/update/install.md": {
@@ -48789,7 +48789,7 @@
     "reason": "cjk-regression",
     "budget": 49,
     "rebuilt": 43,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/package/update.md": {
@@ -48815,7 +48815,7 @@
     "reason": "cjk-regression",
     "budget": 155,
     "rebuilt": 141,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/package.md": {
@@ -48841,7 +48841,7 @@
     "reason": "cjk-regression",
     "budget": 123,
     "rebuilt": 109,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/ptp/monitor.md": {
@@ -48987,7 +48987,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 7,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/resource/cpu.md": {
@@ -49193,7 +49193,7 @@
     "reason": "cjk-regression",
     "budget": 78,
     "rebuilt": 72,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/routerboard/reset-button.md": {
@@ -49219,7 +49219,7 @@
     "reason": "cjk-regression",
     "budget": 84,
     "rebuilt": 78,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/routerboard/settings.md": {
@@ -49325,7 +49325,7 @@
     "reason": "cjk-regression",
     "budget": 85,
     "rebuilt": 79,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/routerboard.md": {
@@ -49511,7 +49511,7 @@
     "reason": "cjk-regression",
     "budget": 52,
     "rebuilt": 46,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/shutdown.md": {
@@ -49557,7 +49557,7 @@
     "reason": "cjk-regression",
     "budget": 226,
     "rebuilt": 212,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/ssh.md": {
@@ -49603,7 +49603,7 @@
     "reason": "cjk-regression",
     "budget": 193,
     "rebuilt": 179,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/system/swos/load-config.md": {
@@ -49889,7 +49889,7 @@
     "reason": "cjk-regression",
     "budget": 94,
     "rebuilt": 88,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/task/next.md": {
@@ -50135,7 +50135,7 @@
     "reason": "cjk-regression",
     "budget": 174,
     "rebuilt": 160,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/tool/graphing/interface.md": {
@@ -50261,7 +50261,7 @@
     "reason": "cjk-regression",
     "budget": 172,
     "rebuilt": 158,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/tool/mac-server/mac-winbox.md": {
@@ -50287,7 +50287,7 @@
     "reason": "cjk-regression",
     "budget": 109,
     "rebuilt": 103,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/tool/mac-server/ping.md": {
@@ -50313,7 +50313,7 @@
     "reason": "cjk-regression",
     "budget": 106,
     "rebuilt": 100,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/tool/mac-server/sessions.md": {
@@ -50339,7 +50339,7 @@
     "reason": "cjk-regression",
     "budget": 67,
     "rebuilt": 61,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/tool/mac-server.md": {
@@ -50525,7 +50525,7 @@
     "reason": "cjk-regression",
     "budget": 99,
     "rebuilt": 87,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/tool/romon/ssh.md": {
@@ -50571,7 +50571,7 @@
     "reason": "cjk-regression",
     "budget": 77,
     "rebuilt": 63,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/tool/sms/inbox.md": {
@@ -50637,7 +50637,7 @@
     "reason": "cjk-regression",
     "budget": 122,
     "rebuilt": 108,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/tool/sniffer/connection.md": {
@@ -50663,7 +50663,7 @@
     "reason": "cjk-regression",
     "budget": 159,
     "rebuilt": 145,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/tool/sniffer/host.md": {
@@ -51349,7 +51349,7 @@
     "reason": "cjk-regression",
     "budget": 189,
     "rebuilt": 175,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/user/expire-password.md": {
@@ -51435,7 +51435,7 @@
     "reason": "cjk-regression",
     "budget": 100,
     "rebuilt": 94,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/user/ssh-keys/private/import.md": {
@@ -51461,7 +51461,7 @@
     "reason": "cjk-regression",
     "budget": 119,
     "rebuilt": 113,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/user/ssh-keys/private.md": {
@@ -51487,7 +51487,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 100,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/user/ssh-keys.md": {
@@ -51513,7 +51513,7 @@
     "reason": "cjk-regression",
     "budget": 209,
     "rebuilt": 195,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/user-manager/advanced.md": {
@@ -52079,7 +52079,7 @@
     "reason": "cjk-regression",
     "budget": 148,
     "rebuilt": 128,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/zerotier/controller.md": {
@@ -52105,7 +52105,7 @@
     "reason": "cjk-regression",
     "budget": 182,
     "rebuilt": 170,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/zerotier/interface.md": {
@@ -52131,7 +52131,7 @@
     "reason": "cjk-regression",
     "budget": 204,
     "rebuilt": 184,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/zerotier/peer/hint.md": {
@@ -52157,7 +52157,7 @@
     "reason": "cjk-regression",
     "budget": 51,
     "rebuilt": 39,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/zerotier/peer.md": {
@@ -52183,7 +52183,7 @@
     "reason": "cjk-regression",
     "budget": 138,
     "rebuilt": 124,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference/zerotier.md": {
@@ -52209,7 +52209,7 @@
     "reason": "cjk-regression",
     "budget": 188,
     "rebuilt": 168,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "versioned_docs/version-7.25/cli-reference.md": {
@@ -59656,7 +59656,7 @@
     "reason": "cjk-regression",
     "budget": 192,
     "rebuilt": 172,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/app/remove.md": {
@@ -59762,7 +59762,7 @@
     "reason": "cjk-regression",
     "budget": 101,
     "rebuilt": 93,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/app/update.md": {
@@ -59828,7 +59828,7 @@
     "reason": "cjk-regression",
     "budget": 62,
     "rebuilt": 56,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/blink.md": {
@@ -59854,7 +59854,7 @@
     "reason": "cjk-regression",
     "budget": 45,
     "rebuilt": 39,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/caps-man/aaa.md": {
@@ -60000,7 +60000,7 @@
     "reason": "cjk-regression",
     "budget": 47,
     "rebuilt": 33,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/caps-man/interface/possible-channels.md": {
@@ -60066,7 +60066,7 @@
     "reason": "cjk-regression",
     "budget": 66,
     "rebuilt": 46,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/caps-man/interface.md": {
@@ -60112,7 +60112,7 @@
     "reason": "cjk-regression",
     "budget": 119,
     "rebuilt": 107,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/caps-man/manager.md": {
@@ -60178,7 +60178,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 35,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/caps-man/radio/provision.md": {
@@ -60224,7 +60224,7 @@
     "reason": "cjk-regression",
     "budget": 81,
     "rebuilt": 67,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/caps-man/rates.md": {
@@ -60250,7 +60250,7 @@
     "reason": "cjk-regression",
     "budget": 21,
     "rebuilt": 15,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/caps-man/registration-table.md": {
@@ -60276,7 +60276,7 @@
     "reason": "cjk-regression",
     "budget": 91,
     "rebuilt": 83,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/caps-man/remote-cap/provision.md": {
@@ -60362,7 +60362,7 @@
     "reason": "cjk-regression",
     "budget": 109,
     "rebuilt": 101,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/caps-man/security.md": {
@@ -60428,7 +60428,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 37,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate/add-scep.md": {
@@ -60454,7 +60454,7 @@
     "reason": "cjk-regression",
     "budget": 72,
     "rebuilt": 66,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate/builtin.md": {
@@ -60540,7 +60540,7 @@
     "reason": "cjk-regression",
     "budget": 62,
     "rebuilt": 48,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate/crl/download.md": {
@@ -60606,7 +60606,7 @@
     "reason": "cjk-regression",
     "budget": 56,
     "rebuilt": 36,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate/enable-ssl-certificate.md": {
@@ -60632,7 +60632,7 @@
     "reason": "cjk-regression",
     "budget": 61,
     "rebuilt": 47,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate/export-certificate.md": {
@@ -60678,7 +60678,7 @@
     "reason": "cjk-regression",
     "budget": 116,
     "rebuilt": 102,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate/issued-revoke.md": {
@@ -60744,7 +60744,7 @@
     "reason": "cjk-regression",
     "budget": 42,
     "rebuilt": 28,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate/scep-server/otp.md": {
@@ -60770,7 +60770,7 @@
     "reason": "cjk-regression",
     "budget": 45,
     "rebuilt": 31,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate/scep-server/ra/renew.md": {
@@ -60816,7 +60816,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 15,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate/scep-server/requests/grant.md": {
@@ -60882,7 +60882,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 31,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate/settings.md": {
@@ -60908,7 +60908,7 @@
     "reason": "cjk-regression",
     "budget": 55,
     "rebuilt": 49,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate/sign-certificate-request.md": {
@@ -60934,7 +60934,7 @@
     "reason": "cjk-regression",
     "budget": 29,
     "rebuilt": 23,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate/sign.md": {
@@ -60960,7 +60960,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 29,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/certificate.md": {
@@ -61006,7 +61006,7 @@
     "reason": "cjk-regression",
     "budget": 150,
     "rebuilt": 138,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/alert/test.md": {
@@ -61092,7 +61092,7 @@
     "reason": "cjk-regression",
     "budget": 60,
     "rebuilt": 46,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/client/push-button.md": {
@@ -61118,7 +61118,7 @@
     "reason": "cjk-regression",
     "budget": 99,
     "rebuilt": 85,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/client.md": {
@@ -61164,7 +61164,7 @@
     "reason": "cjk-regression",
     "budget": 71,
     "rebuilt": 65,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/device/dashboard.md": {
@@ -61190,7 +61190,7 @@
     "reason": "cjk-regression",
     "budget": 90,
     "rebuilt": 84,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/device/pair.md": {
@@ -61216,7 +61216,7 @@
     "reason": "cjk-regression",
     "budget": 113,
     "rebuilt": 99,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/device/reboot.md": {
@@ -61242,7 +61242,7 @@
     "reason": "cjk-regression",
     "budget": 96,
     "rebuilt": 90,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/device/run-script.md": {
@@ -61268,7 +61268,7 @@
     "reason": "cjk-regression",
     "budget": 265,
     "rebuilt": 251,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/device/upgrade.md": {
@@ -61354,7 +61354,7 @@
     "reason": "cjk-regression",
     "budget": 102,
     "rebuilt": 96,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/layout/link.md": {
@@ -61380,7 +61380,7 @@
     "reason": "cjk-regression",
     "budget": 112,
     "rebuilt": 98,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/layout/node.md": {
@@ -61446,7 +61446,7 @@
     "reason": "cjk-regression",
     "budget": 69,
     "rebuilt": 63,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/push-button.md": {
@@ -61472,7 +61472,7 @@
     "reason": "cjk-regression",
     "budget": 97,
     "rebuilt": 83,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/upgrade/job/run-next.md": {
@@ -61518,7 +61518,7 @@
     "reason": "cjk-regression",
     "budget": 74,
     "rebuilt": 68,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/upgrade/job.md": {
@@ -61564,7 +61564,7 @@
     "reason": "cjk-regression",
     "budget": 140,
     "rebuilt": 128,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/upgrade/trigger.md": {
@@ -61610,7 +61610,7 @@
     "reason": "cjk-regression",
     "budget": 68,
     "rebuilt": 60,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/cmr/upgrade.md": {
@@ -61776,7 +61776,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 74,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/container/check-update.md": {
@@ -61822,7 +61822,7 @@
     "reason": "cjk-regression",
     "budget": 276,
     "rebuilt": 262,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/container/envs.md": {
@@ -61848,7 +61848,7 @@
     "reason": "cjk-regression",
     "budget": 63,
     "rebuilt": 51,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/container/kill.md": {
@@ -61914,7 +61914,7 @@
     "reason": "cjk-regression",
     "budget": 36,
     "rebuilt": 28,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/container/mounts.md": {
@@ -61940,7 +61940,7 @@
     "reason": "cjk-regression",
     "budget": 110,
     "rebuilt": 98,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/container/repull.md": {
@@ -62106,7 +62106,7 @@
     "reason": "cjk-regression",
     "budget": 28,
     "rebuilt": 22,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/add-device.md": {
@@ -62132,7 +62132,7 @@
     "reason": "cjk-regression",
     "budget": 81,
     "rebuilt": 75,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/balance-cancel.md": {
@@ -62238,7 +62238,7 @@
     "reason": "cjk-regression",
     "budget": 103,
     "rebuilt": 97,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/reset-counters.md": {
@@ -62364,7 +62364,7 @@
     "reason": "cjk-regression",
     "budget": 250,
     "rebuilt": 236,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs.md": {
@@ -62410,7 +62410,7 @@
     "reason": "cjk-regression",
     "budget": 57,
     "rebuilt": 49,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/disk/copy.md": {
@@ -62436,7 +62436,7 @@
     "reason": "cjk-regression",
     "budget": 123,
     "rebuilt": 109,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/disk/eject.md": {
@@ -62482,7 +62482,7 @@
     "reason": "cjk-regression",
     "budget": 126,
     "rebuilt": 112,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/disk/monitor-traffic.md": {
@@ -62528,7 +62528,7 @@
     "reason": "cjk-regression",
     "budget": 89,
     "rebuilt": 75,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/disk/raid-scrub-cancel.md": {
@@ -62594,7 +62594,7 @@
     "reason": "cjk-regression",
     "budget": 39,
     "rebuilt": 31,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/disk/reset-counters.md": {
@@ -62680,7 +62680,7 @@
     "reason": "cjk-regression",
     "budget": 28,
     "rebuilt": 20,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/disk/test.md": {
@@ -62706,7 +62706,7 @@
     "reason": "cjk-regression",
     "budget": 373,
     "rebuilt": 353,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/disk/trim.md": {
@@ -63252,7 +63252,7 @@
     "reason": "cjk-regression",
     "budget": 69,
     "rebuilt": 63,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/file/head.md": {
@@ -63278,7 +63278,7 @@
     "reason": "cjk-regression",
     "budget": 105,
     "rebuilt": 91,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/file/read.md": {
@@ -63304,7 +63304,7 @@
     "reason": "cjk-regression",
     "budget": 150,
     "rebuilt": 136,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/file/rsync-daemon.md": {
@@ -63330,7 +63330,7 @@
     "reason": "cjk-regression",
     "budget": 57,
     "rebuilt": 51,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/file/sync/monitor.md": {
@@ -63356,7 +63356,7 @@
     "reason": "cjk-regression",
     "budget": 31,
     "rebuilt": 23,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/file/sync.md": {
@@ -63382,7 +63382,7 @@
     "reason": "cjk-regression",
     "budget": 228,
     "rebuilt": 208,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/file/tail.md": {
@@ -63408,7 +63408,7 @@
     "reason": "cjk-regression",
     "budget": 103,
     "rebuilt": 89,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/file.md": {
@@ -63434,7 +63434,7 @@
     "reason": "cjk-regression",
     "budget": 343,
     "rebuilt": 323,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/import.md": {
@@ -63520,7 +63520,7 @@
     "reason": "cjk-regression",
     "budget": 254,
     "rebuilt": 234,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/bonding/monitor.md": {
@@ -63546,7 +63546,7 @@
     "reason": "cjk-regression",
     "budget": 90,
     "rebuilt": 82,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/bonding.md": {
@@ -63712,7 +63712,7 @@
     "reason": "cjk-regression",
     "budget": 349,
     "rebuilt": 329,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/mdb.md": {
@@ -63738,7 +63738,7 @@
     "reason": "cjk-regression",
     "budget": 155,
     "rebuilt": 135,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/monitor.md": {
@@ -64004,7 +64004,7 @@
     "reason": "cjk-regression",
     "budget": 349,
     "rebuilt": 329,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/bridge.md": {
@@ -64110,7 +64110,7 @@
     "reason": "cjk-regression",
     "budget": 113,
     "rebuilt": 105,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/dot1x/server/state.md": {
@@ -64136,7 +64136,7 @@
     "reason": "cjk-regression",
     "budget": 66,
     "rebuilt": 58,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/dot1x/server.md": {
@@ -64262,7 +64262,7 @@
     "reason": "cjk-regression",
     "budget": 102,
     "rebuilt": 94,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/monitor.md": {
@@ -64328,7 +64328,7 @@
     "reason": "cjk-regression",
     "budget": 88,
     "rebuilt": 82,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe/settings.md": {
@@ -64514,7 +64514,7 @@
     "reason": "cjk-regression",
     "budget": 79,
     "rebuilt": 59,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/dscp-to-dscp.md": {
@@ -64540,7 +64540,7 @@
     "reason": "cjk-regression",
     "budget": 65,
     "rebuilt": 45,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/egress-vlan-tag.md": {
@@ -64746,7 +64746,7 @@
     "reason": "cjk-regression",
     "budget": 123,
     "rebuilt": 111,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/multicast-fdb.md": {
@@ -64792,7 +64792,7 @@
     "reason": "cjk-regression",
     "budget": 116,
     "rebuilt": 104,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/policer-qos-map.md": {
@@ -64818,7 +64818,7 @@
     "reason": "cjk-regression",
     "budget": 98,
     "rebuilt": 78,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port/reset-counters.md": {
@@ -64944,7 +64944,7 @@
     "reason": "cjk-regression",
     "budget": 125,
     "rebuilt": 113,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md": {
@@ -65570,7 +65570,7 @@
     "reason": "cjk-regression",
     "budget": 79,
     "rebuilt": 71,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/l2tp-client.md": {
@@ -65616,7 +65616,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 72,
-    "at": "2026-12-26T08:32:30+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/l2tp-ether.md": {
@@ -65642,7 +65642,7 @@
     "reason": "cjk-regression",
     "budget": 396,
     "rebuilt": 376,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/l2tp-server/monitor.md": {
@@ -65668,7 +65668,7 @@
     "reason": "cjk-regression",
     "budget": 94,
     "rebuilt": 86,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/l2tp-server/server.md": {
@@ -65714,7 +65714,7 @@
     "reason": "cjk-regression",
     "budget": 365,
     "rebuilt": 345,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/list/member.md": {
@@ -65740,7 +65740,7 @@
     "reason": "cjk-regression",
     "budget": 169,
     "rebuilt": 149,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/list.md": {
@@ -65766,7 +65766,7 @@
     "reason": "cjk-regression",
     "budget": 318,
     "rebuilt": 298,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/lte/apn.md": {
@@ -65792,7 +65792,7 @@
     "reason": "cjk-regression",
     "budget": 55,
     "rebuilt": 43,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/lte/at-chat.md": {
@@ -65818,7 +65818,7 @@
     "reason": "cjk-regression",
     "budget": 48,
     "rebuilt": 34,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/lte/cell-monitor.md": {
@@ -65904,7 +65904,7 @@
     "reason": "cjk-regression",
     "budget": 28,
     "rebuilt": 22,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/lte/esim/esim-id.md": {
@@ -65950,7 +65950,7 @@
     "reason": "cjk-regression",
     "budget": 114,
     "rebuilt": 100,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/lte/esim/refresh-profile-list.md": {
@@ -66056,7 +66056,7 @@
     "reason": "cjk-regression",
     "budget": 44,
     "rebuilt": 30,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/lte/monitor.md": {
@@ -66142,7 +66142,7 @@
     "reason": "cjk-regression",
     "budget": 72,
     "rebuilt": 58,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/lte/show-capabilities.md": {
@@ -66188,7 +66188,7 @@
     "reason": "cjk-regression",
     "budget": 76,
     "rebuilt": 56,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/macsec/monitor.md": {
@@ -66214,7 +66214,7 @@
     "reason": "cjk-regression",
     "budget": 141,
     "rebuilt": 133,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/macsec/profile.md": {
@@ -66240,7 +66240,7 @@
     "reason": "cjk-regression",
     "budget": 390,
     "rebuilt": 370,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/macsec/reset-counters.md": {
@@ -66346,7 +66346,7 @@
     "reason": "cjk-regression",
     "budget": 223,
     "rebuilt": 203,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/mesh/traceroute.md": {
@@ -66412,7 +66412,7 @@
     "reason": "cjk-regression",
     "budget": 185,
     "rebuilt": 171,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ovpn-client/import-ovpn-configuration.md": {
@@ -66438,7 +66438,7 @@
     "reason": "cjk-regression",
     "budget": 103,
     "rebuilt": 89,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ovpn-client/monitor.md": {
@@ -66464,7 +66464,7 @@
     "reason": "cjk-regression",
     "budget": 57,
     "rebuilt": 49,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ovpn-client.md": {
@@ -66510,7 +66510,7 @@
     "reason": "cjk-regression",
     "budget": 73,
     "rebuilt": 65,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ovpn-server/server/export-client-configuration.md": {
@@ -66536,7 +66536,7 @@
     "reason": "cjk-regression",
     "budget": 100,
     "rebuilt": 86,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ovpn-server/server.md": {
@@ -66582,7 +66582,7 @@
     "reason": "cjk-regression",
     "budget": 363,
     "rebuilt": 343,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ppp-client/at-chat.md": {
@@ -66608,7 +66608,7 @@
     "reason": "cjk-regression",
     "budget": 41,
     "rebuilt": 27,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ppp-client/firmware-upgrade.md": {
@@ -66634,7 +66634,7 @@
     "reason": "cjk-regression",
     "budget": 41,
     "rebuilt": 27,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/ppp-client/info.md": {
@@ -66800,7 +66800,7 @@
     "reason": "cjk-regression",
     "budget": 83,
     "rebuilt": 69,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/pppoe-client.md": {
@@ -66846,7 +66846,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 100,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/pppoe-server/server.md": {
@@ -66912,7 +66912,7 @@
     "reason": "cjk-regression",
     "budget": 79,
     "rebuilt": 71,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/pptp-client.md": {
@@ -66958,7 +66958,7 @@
     "reason": "cjk-regression",
     "budget": 94,
     "rebuilt": 86,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/pptp-server/server.md": {
@@ -67004,7 +67004,7 @@
     "reason": "cjk-regression",
     "budget": 234,
     "rebuilt": 214,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/blink.md": {
@@ -67190,7 +67190,7 @@
     "reason": "cjk-regression",
     "budget": 148,
     "rebuilt": 128,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/reset-counters.md": {
@@ -67236,7 +67236,7 @@
     "reason": "cjk-regression",
     "budget": 73,
     "rebuilt": 65,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/sstp-client.md": {
@@ -67282,7 +67282,7 @@
     "reason": "cjk-regression",
     "budget": 88,
     "rebuilt": 80,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/sstp-server/server.md": {
@@ -67328,7 +67328,7 @@
     "reason": "cjk-regression",
     "budget": 110,
     "rebuilt": 90,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/veth.md": {
@@ -67394,7 +67394,7 @@
     "reason": "cjk-regression",
     "budget": 142,
     "rebuilt": 134,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/vpls.md": {
@@ -67460,7 +67460,7 @@
     "reason": "cjk-regression",
     "budget": 114,
     "rebuilt": 106,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/vxlan/vteps.md": {
@@ -67586,7 +67586,7 @@
     "reason": "cjk-regression",
     "budget": 115,
     "rebuilt": 101,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/station/monitor.md": {
@@ -67752,7 +67752,7 @@
     "reason": "cjk-regression",
     "budget": 57,
     "rebuilt": 51,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/capsman/remote-cap/upgrade.md": {
@@ -67798,7 +67798,7 @@
     "reason": "cjk-regression",
     "budget": 118,
     "rebuilt": 110,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/capsman.md": {
@@ -68144,7 +68144,7 @@
     "reason": "cjk-regression",
     "budget": 295,
     "rebuilt": 275,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/interworking.md": {
@@ -68450,7 +68450,7 @@
     "reason": "cjk-regression",
     "budget": 227,
     "rebuilt": 207,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/security/multi-passphrase.md": {
@@ -68616,7 +68616,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 94,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/wps-push-button.md": {
@@ -68682,7 +68682,7 @@
     "reason": "cjk-regression",
     "budget": 69,
     "rebuilt": 5,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/wireguard/peers.md": {
@@ -68748,7 +68748,7 @@
     "reason": "cjk-regression",
     "budget": 44,
     "rebuilt": 38,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/wireguard.md": {
@@ -68774,7 +68774,7 @@
     "reason": "cjk-regression",
     "budget": 183,
     "rebuilt": 163,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/wireless/access-list.md": {
@@ -69120,7 +69120,7 @@
     "reason": "cjk-regression",
     "budget": 36,
     "rebuilt": 22,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface/wireless/monitor.md": {
@@ -69646,7 +69646,7 @@
     "reason": "cjk-regression",
     "budget": 163,
     "rebuilt": 151,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/interface.md": {
@@ -69772,7 +69772,7 @@
     "reason": "cjk-regression",
     "budget": 70,
     "rebuilt": 62,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/bluetooth/connections/connect.md": {
@@ -69798,7 +69798,7 @@
     "reason": "cjk-regression",
     "budget": 95,
     "rebuilt": 89,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/bluetooth/connections/disconnect.md": {
@@ -69824,7 +69824,7 @@
     "reason": "cjk-regression",
     "budget": 45,
     "rebuilt": 39,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/bluetooth/connections/read.md": {
@@ -69850,7 +69850,7 @@
     "reason": "cjk-regression",
     "budget": 73,
     "rebuilt": 59,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/bluetooth/connections/subscribe.md": {
@@ -69876,7 +69876,7 @@
     "reason": "cjk-regression",
     "budget": 70,
     "rebuilt": 64,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/bluetooth/connections/unsubscribe.md": {
@@ -69902,7 +69902,7 @@
     "reason": "cjk-regression",
     "budget": 60,
     "rebuilt": 54,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/bluetooth/connections/write-no-resp.md": {
@@ -69928,7 +69928,7 @@
     "reason": "cjk-regression",
     "budget": 72,
     "rebuilt": 66,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/bluetooth/connections/write.md": {
@@ -69954,7 +69954,7 @@
     "reason": "cjk-regression",
     "budget": 59,
     "rebuilt": 53,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/bluetooth/connections.md": {
@@ -69980,7 +69980,7 @@
     "reason": "cjk-regression",
     "budget": 150,
     "rebuilt": 142,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/bluetooth/decode-ad.md": {
@@ -70126,7 +70126,7 @@
     "reason": "cjk-regression",
     "budget": 216,
     "rebuilt": 204,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/bluetooth.md": {
@@ -70152,7 +70152,7 @@
     "reason": "cjk-regression",
     "budget": 384,
     "rebuilt": 364,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/gpio/analog.md": {
@@ -70178,7 +70178,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 94,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/gpio/digital.md": {
@@ -70204,7 +70204,7 @@
     "reason": "cjk-regression",
     "budget": 157,
     "rebuilt": 137,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/gpio.md": {
@@ -70410,7 +70410,7 @@
     "reason": "cjk-regression",
     "budget": 40,
     "rebuilt": 34,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/lora/traffic.md": {
@@ -70496,7 +70496,7 @@
     "reason": "cjk-regression",
     "budget": 78,
     "rebuilt": 66,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/modbus/transceive.md": {
@@ -70582,7 +70582,7 @@
     "reason": "cjk-regression",
     "budget": 79,
     "rebuilt": 73,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/mqtt/disconnect.md": {
@@ -70608,7 +70608,7 @@
     "reason": "cjk-regression",
     "budget": 71,
     "rebuilt": 65,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/mqtt/publish.md": {
@@ -70674,7 +70674,7 @@
     "reason": "cjk-regression",
     "budget": 73,
     "rebuilt": 65,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/mqtt/subscriptions/recv/clear.md": {
@@ -70720,7 +70720,7 @@
     "reason": "cjk-regression",
     "budget": 100,
     "rebuilt": 92,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/mqtt/subscriptions.md": {
@@ -70766,7 +70766,7 @@
     "reason": "cjk-regression",
     "budget": 78,
     "rebuilt": 72,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/mqtt.md": {
@@ -70832,7 +70832,7 @@
     "reason": "cjk-regression",
     "budget": 28,
     "rebuilt": 20,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/wiliot/clear.md": {
@@ -70958,7 +70958,7 @@
     "reason": "cjk-regression",
     "budget": 48,
     "rebuilt": 42,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/wiliot/servers/defaults.md": {
@@ -71004,7 +71004,7 @@
     "reason": "cjk-regression",
     "budget": 85,
     "rebuilt": 79,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/iot/wiliot.md": {
@@ -71050,7 +71050,7 @@
     "reason": "cjk-regression",
     "budget": 176,
     "rebuilt": 156,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/arp.md": {
@@ -71096,7 +71096,7 @@
     "reason": "cjk-regression",
     "budget": 89,
     "rebuilt": 83,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate.md": {
@@ -71162,7 +71162,7 @@
     "reason": "cjk-regression",
     "budget": 376,
     "rebuilt": 356,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md": {
@@ -71188,7 +71188,7 @@
     "reason": "cjk-regression",
     "budget": 158,
     "rebuilt": 150,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-user.md": {
@@ -71274,7 +71274,7 @@
     "reason": "cjk-regression",
     "budget": 182,
     "rebuilt": 162,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/dhcp-client/release.md": {
@@ -71360,7 +71360,7 @@
     "reason": "cjk-regression",
     "budget": 53,
     "rebuilt": 45,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/dhcp-relay/reset-counters.md": {
@@ -71446,7 +71446,7 @@
     "reason": "cjk-regression",
     "budget": 292,
     "rebuilt": 272,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/dhcp-server/config.md": {
@@ -71612,7 +71612,7 @@
     "reason": "cjk-regression",
     "budget": 64,
     "rebuilt": 58,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/dhcp-server/option.md": {
@@ -71698,7 +71698,7 @@
     "reason": "cjk-regression",
     "budget": 63,
     "rebuilt": 57,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/dns/adlist/reload.md": {
@@ -71764,7 +71764,7 @@
     "reason": "cjk-regression",
     "budget": 257,
     "rebuilt": 243,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/dns/cache/flush.md": {
@@ -71810,7 +71810,7 @@
     "reason": "cjk-regression",
     "budget": 152,
     "rebuilt": 138,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/dns/forwarders.md": {
@@ -72076,7 +72076,7 @@
     "reason": "cjk-regression",
     "budget": 86,
     "rebuilt": 80,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/firewall/mangle/reset-counters-all.md": {
@@ -72282,7 +72282,7 @@
     "reason": "cjk-regression",
     "budget": 52,
     "rebuilt": 32,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/hotspot/active/login.md": {
@@ -72308,7 +72308,7 @@
     "reason": "cjk-regression",
     "budget": 67,
     "rebuilt": 61,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/hotspot/active.md": {
@@ -72354,7 +72354,7 @@
     "reason": "cjk-regression",
     "budget": 93,
     "rebuilt": 79,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/hotspot/host/make-binding.md": {
@@ -72380,7 +72380,7 @@
     "reason": "cjk-regression",
     "budget": 44,
     "rebuilt": 38,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/hotspot/host.md": {
@@ -72426,7 +72426,7 @@
     "reason": "cjk-regression",
     "budget": 162,
     "rebuilt": 150,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/hotspot/profile.md": {
@@ -72492,7 +72492,7 @@
     "reason": "cjk-regression",
     "budget": 63,
     "rebuilt": 43,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:18+00:00"
    }
   },
   "docs/cli-reference/ip/hotspot/setup.md": {
@@ -72598,7 +72598,7 @@
     "reason": "cjk-regression",
     "budget": 218,
     "rebuilt": 206,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/hotspot/walled-garden/reset-counters-all.md": {
@@ -72664,7 +72664,7 @@
     "reason": "cjk-regression",
     "budget": 212,
     "rebuilt": 192,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/hotspot.md": {
@@ -72690,7 +72690,7 @@
     "reason": "cjk-regression",
     "budget": 359,
     "rebuilt": 339,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ipsec/active-peers/kill-connections.md": {
@@ -72736,7 +72736,7 @@
     "reason": "cjk-regression",
     "budget": 198,
     "rebuilt": 184,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ipsec/identity.md": {
@@ -72802,7 +72802,7 @@
     "reason": "cjk-regression",
     "budget": 232,
     "rebuilt": 212,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ipsec/key/psk/generate.md": {
@@ -72828,7 +72828,7 @@
     "reason": "cjk-regression",
     "budget": 42,
     "rebuilt": 36,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ipsec/key/psk.md": {
@@ -72854,7 +72854,7 @@
     "reason": "cjk-regression",
     "budget": 38,
     "rebuilt": 32,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ipsec/key/rsa/export-pub-key.md": {
@@ -72880,7 +72880,7 @@
     "reason": "cjk-regression",
     "budget": 49,
     "rebuilt": 43,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ipsec/key/rsa/generate-key.md": {
@@ -72906,7 +72906,7 @@
     "reason": "cjk-regression",
     "budget": 58,
     "rebuilt": 52,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ipsec/key/rsa/import.md": {
@@ -72932,7 +72932,7 @@
     "reason": "cjk-regression",
     "budget": 53,
     "rebuilt": 47,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ipsec/key/rsa.md": {
@@ -72958,7 +72958,7 @@
     "reason": "cjk-regression",
     "budget": 58,
     "rebuilt": 38,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ipsec/key.md": {
@@ -73044,7 +73044,7 @@
     "reason": "cjk-regression",
     "budget": 61,
     "rebuilt": 49,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ipsec/policy.md": {
@@ -73110,7 +73110,7 @@
     "reason": "cjk-regression",
     "budget": 101,
     "rebuilt": 89,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ipsec/settings.md": {
@@ -73136,7 +73136,7 @@
     "reason": "cjk-regression",
     "budget": 105,
     "rebuilt": 99,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ipsec/statistics.md": {
@@ -73202,7 +73202,7 @@
     "reason": "cjk-regression",
     "budget": 256,
     "rebuilt": 236,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/kid-control/pause.md": {
@@ -73288,7 +73288,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 37,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/media.md": {
@@ -73334,7 +73334,7 @@
     "reason": "cjk-regression",
     "budget": 206,
     "rebuilt": 194,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/nat-pmp.md": {
@@ -73360,7 +73360,7 @@
     "reason": "cjk-regression",
     "budget": 76,
     "rebuilt": 70,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/neighbor/discovery-settings.md": {
@@ -73466,7 +73466,7 @@
     "reason": "cjk-regression",
     "budget": 92,
     "rebuilt": 86,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/pool.md": {
@@ -73612,7 +73612,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 100,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/proxy/cache.md": {
@@ -73678,7 +73678,7 @@
     "reason": "cjk-regression",
     "budget": 235,
     "rebuilt": 221,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/proxy/direct/reset-counters-all.md": {
@@ -73764,7 +73764,7 @@
     "reason": "cjk-regression",
     "budget": 66,
     "rebuilt": 58,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/proxy/lookups.md": {
@@ -73790,7 +73790,7 @@
     "reason": "cjk-regression",
     "budget": 129,
     "rebuilt": 121,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/proxy/monitor.md": {
@@ -73836,7 +73836,7 @@
     "reason": "cjk-regression",
     "budget": 133,
     "rebuilt": 125,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/proxy/reset-html.md": {
@@ -74042,7 +74042,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 96,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/smb.md": {
@@ -74068,7 +74068,7 @@
     "reason": "cjk-regression",
     "budget": 131,
     "rebuilt": 117,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/socks/access.md": {
@@ -74114,7 +74114,7 @@
     "reason": "cjk-regression",
     "budget": 157,
     "rebuilt": 143,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/socks/users.md": {
@@ -74140,7 +74140,7 @@
     "reason": "cjk-regression",
     "budget": 124,
     "rebuilt": 112,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/socks.md": {
@@ -74206,7 +74206,7 @@
     "reason": "cjk-regression",
     "budget": 109,
     "rebuilt": 103,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ssh/import-host-key.md": {
@@ -74232,7 +74232,7 @@
     "reason": "cjk-regression",
     "budget": 65,
     "rebuilt": 59,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/ssh/known-hosts.md": {
@@ -74318,7 +74318,7 @@
     "reason": "cjk-regression",
     "budget": 97,
     "rebuilt": 91,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ip/tftp.md": {
@@ -74524,7 +74524,7 @@
     "reason": "cjk-regression",
     "budget": 145,
     "rebuilt": 125,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ipv6/dhcp-client/release.md": {
@@ -74610,7 +74610,7 @@
     "reason": "cjk-regression",
     "budget": 56,
     "rebuilt": 48,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ipv6/dhcp-relay/option.md": {
@@ -74636,7 +74636,7 @@
     "reason": "cjk-regression",
     "budget": 184,
     "rebuilt": 164,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ipv6/dhcp-relay/reset-counters.md": {
@@ -74682,7 +74682,7 @@
     "reason": "cjk-regression",
     "budget": 135,
     "rebuilt": 127,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ipv6/dhcp-relay.md": {
@@ -74788,7 +74788,7 @@
     "reason": "cjk-regression",
     "budget": 44,
     "rebuilt": 38,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ipv6/dhcp-server/option.md": {
@@ -74814,7 +74814,7 @@
     "reason": "cjk-regression",
     "budget": 181,
     "rebuilt": 167,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ipv6/dhcp-server.md": {
@@ -75140,7 +75140,7 @@
     "reason": "cjk-regression",
     "budget": 83,
     "rebuilt": 77,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ipv6/nd/prefix.md": {
@@ -75186,7 +75186,7 @@
     "reason": "cjk-regression",
     "budget": 115,
     "rebuilt": 103,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ipv6/nd/settings.md": {
@@ -75212,7 +75212,7 @@
     "reason": "cjk-regression",
     "budget": 105,
     "rebuilt": 99,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ipv6/nd.md": {
@@ -75278,7 +75278,7 @@
     "reason": "cjk-regression",
     "budget": 90,
     "rebuilt": 82,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ipv6/pool.md": {
@@ -75364,7 +75364,7 @@
     "reason": "cjk-regression",
     "budget": 82,
     "rebuilt": 76,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/lcd/interface/default-wireless.md": {
@@ -75430,7 +75430,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 68,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/lcd/interface.md": {
@@ -75456,7 +75456,7 @@
     "reason": "cjk-regression",
     "budget": 222,
     "rebuilt": 210,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/lcd/pin.md": {
@@ -75482,7 +75482,7 @@
     "reason": "cjk-regression",
     "budget": 98,
     "rebuilt": 92,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/lcd/recalibrate.md": {
@@ -75528,7 +75528,7 @@
     "reason": "cjk-regression",
     "budget": 126,
     "rebuilt": 106,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/lcd/show.md": {
@@ -75574,7 +75574,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 102,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/lcd.md": {
@@ -75640,7 +75640,7 @@
     "reason": "cjk-regression",
     "budget": 150,
     "rebuilt": 136,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/mpls/interface.md": {
@@ -75686,7 +75686,7 @@
     "reason": "cjk-regression",
     "budget": 91,
     "rebuilt": 79,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/mpls/ldp/advertise-filter.md": {
@@ -75752,7 +75752,7 @@
     "reason": "cjk-regression",
     "budget": 185,
     "rebuilt": 165,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/mpls/ldp/neighbor.md": {
@@ -75798,7 +75798,7 @@
     "reason": "cjk-regression",
     "budget": 144,
     "rebuilt": 124,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/mpls/ldp.md": {
@@ -75884,7 +75884,7 @@
     "reason": "cjk-regression",
     "budget": 221,
     "rebuilt": 201,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/mpls/settings.md": {
@@ -75930,7 +75930,7 @@
     "reason": "cjk-regression",
     "budget": 104,
     "rebuilt": 90,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/mpls/traffic-eng/interface.md": {
@@ -75956,7 +75956,7 @@
     "reason": "cjk-regression",
     "budget": 155,
     "rebuilt": 135,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/mpls/traffic-eng/path.md": {
@@ -76022,7 +76022,7 @@
     "reason": "cjk-regression",
     "budget": 240,
     "rebuilt": 220,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/mpls/traffic-eng.md": {
@@ -76068,7 +76068,7 @@
     "reason": "cjk-regression",
     "budget": 172,
     "rebuilt": 158,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/openflow/group.md": {
@@ -76094,7 +76094,7 @@
     "reason": "cjk-regression",
     "budget": 144,
     "rebuilt": 130,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/openflow/meter.md": {
@@ -76120,7 +76120,7 @@
     "reason": "cjk-regression",
     "budget": 152,
     "rebuilt": 138,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/openflow/port.md": {
@@ -76146,7 +76146,7 @@
     "reason": "cjk-regression",
     "budget": 150,
     "rebuilt": 130,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/openflow.md": {
@@ -76172,7 +76172,7 @@
     "reason": "cjk-regression",
     "budget": 218,
     "rebuilt": 198,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/partitions/activate.md": {
@@ -76238,7 +76238,7 @@
     "reason": "cjk-regression",
     "budget": 67,
     "rebuilt": 61,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/partitions/restore-config-from.md": {
@@ -76404,7 +76404,7 @@
     "reason": "cjk-regression",
     "budget": 184,
     "rebuilt": 170,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ppp/l2tp-secret.md": {
@@ -76430,7 +76430,7 @@
     "reason": "cjk-regression",
     "budget": 78,
     "rebuilt": 72,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/ppp/profile.md": {
@@ -76696,7 +76696,7 @@
     "reason": "cjk-regression",
     "budget": 78,
     "rebuilt": 70,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/radius/incoming/reset-counters.md": {
@@ -76762,7 +76762,7 @@
     "reason": "cjk-regression",
     "budget": 145,
     "rebuilt": 137,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/radius/reset-counters.md": {
@@ -76968,7 +76968,7 @@
     "reason": "cjk-regression",
     "budget": 158,
     "rebuilt": 144,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/bgp/evpn.md": {
@@ -77034,7 +77034,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 74,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/bgp/session/dump-saved-advertisements.md": {
@@ -77060,7 +77060,7 @@
     "reason": "cjk-regression",
     "budget": 67,
     "rebuilt": 61,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/bgp/session/refresh.md": {
@@ -77086,7 +77086,7 @@
     "reason": "cjk-regression",
     "budget": 60,
     "rebuilt": 54,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/bgp/session/resend.md": {
@@ -77112,7 +77112,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 37,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/bgp/session/stop.md": {
@@ -77298,7 +77298,7 @@
     "reason": "cjk-regression",
     "budget": 57,
     "rebuilt": 43,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/filter/community-ext-list.md": {
@@ -77324,7 +77324,7 @@
     "reason": "cjk-regression",
     "budget": 101,
     "rebuilt": 89,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/filter/community-large-list.md": {
@@ -77350,7 +77350,7 @@
     "reason": "cjk-regression",
     "budget": 87,
     "rebuilt": 75,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/filter/community-list.md": {
@@ -77376,7 +77376,7 @@
     "reason": "cjk-regression",
     "budget": 98,
     "rebuilt": 86,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/filter/filter-wizard.md": {
@@ -77422,7 +77422,7 @@
     "reason": "cjk-regression",
     "budget": 89,
     "rebuilt": 77,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/filter/rule.md": {
@@ -77508,7 +77508,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 94,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/gmp.md": {
@@ -77554,7 +77554,7 @@
     "reason": "cjk-regression",
     "budget": 257,
     "rebuilt": 237,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/igmp-proxy/interface.md": {
@@ -77720,7 +77720,7 @@
     "reason": "cjk-regression",
     "budget": 79,
     "rebuilt": 67,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/nexthop/dump-dot.md": {
@@ -77886,7 +77886,7 @@
     "reason": "cjk-regression",
     "budget": 243,
     "rebuilt": 229,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/ospf/neighbor.md": {
@@ -77932,7 +77932,7 @@
     "reason": "cjk-regression",
     "budget": 120,
     "rebuilt": 108,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/pimsm/bsr/candidate.md": {
@@ -77958,7 +77958,7 @@
     "reason": "cjk-regression",
     "budget": 206,
     "rebuilt": 186,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/pimsm/bsr/rp-candidate.md": {
@@ -77984,7 +77984,7 @@
     "reason": "cjk-regression",
     "budget": 200,
     "rebuilt": 188,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/pimsm/bsr/rp-set.md": {
@@ -78010,7 +78010,7 @@
     "reason": "cjk-regression",
     "budget": 117,
     "rebuilt": 109,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/pimsm/bsr.md": {
@@ -78036,7 +78036,7 @@
     "reason": "cjk-regression",
     "budget": 252,
     "rebuilt": 238,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/pimsm/igmp-interface-template.md": {
@@ -78142,7 +78142,7 @@
     "reason": "cjk-regression",
     "budget": 218,
     "rebuilt": 204,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/pimsm/static-rp.md": {
@@ -78168,7 +78168,7 @@
     "reason": "cjk-regression",
     "budget": 110,
     "rebuilt": 98,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/pimsm/uib-g.md": {
@@ -78194,7 +78194,7 @@
     "reason": "cjk-regression",
     "budget": 172,
     "rebuilt": 158,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/pimsm/uib-sg.md": {
@@ -78300,7 +78300,7 @@
     "reason": "cjk-regression",
     "budget": 86,
     "rebuilt": 78,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/rip/keys.md": {
@@ -78346,7 +78346,7 @@
     "reason": "cjk-regression",
     "budget": 175,
     "rebuilt": 161,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/rip/static-neighbor.md": {
@@ -78372,7 +78372,7 @@
     "reason": "cjk-regression",
     "budget": 107,
     "rebuilt": 95,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/route.md": {
@@ -78418,7 +78418,7 @@
     "reason": "cjk-regression",
     "budget": 144,
     "rebuilt": 130,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/rpki/rpki-query.md": {
@@ -78444,7 +78444,7 @@
     "reason": "cjk-regression",
     "budget": 119,
     "rebuilt": 105,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/routing/rpki/session.md": {
@@ -78670,7 +78670,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 31,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/safe-mode.md": {
@@ -78696,7 +78696,7 @@
     "reason": "cjk-regression",
     "budget": 60,
     "rebuilt": 52,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/snmp/community.md": {
@@ -78802,7 +78802,7 @@
     "reason": "cjk-regression",
     "budget": 218,
     "rebuilt": 204,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/backup/cloud/remove-file.md": {
@@ -78828,7 +78828,7 @@
     "reason": "cjk-regression",
     "budget": 92,
     "rebuilt": 84,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/backup/cloud/upload-file.md": {
@@ -78854,7 +78854,7 @@
     "reason": "cjk-regression",
     "budget": 242,
     "rebuilt": 228,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/backup/cloud.md": {
@@ -79100,7 +79100,7 @@
     "reason": "cjk-regression",
     "budget": 75,
     "rebuilt": 67,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/default-configuration/custom-script.md": {
@@ -79126,7 +79126,7 @@
     "reason": "cjk-regression",
     "budget": 127,
     "rebuilt": 119,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/default-configuration/script.md": {
@@ -79152,7 +79152,7 @@
     "reason": "cjk-regression",
     "budget": 89,
     "rebuilt": 81,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/default-configuration/wps-sync-mode-script.md": {
@@ -79338,7 +79338,7 @@
     "reason": "cjk-regression",
     "budget": 383,
     "rebuilt": 361,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/history.md": {
@@ -79424,7 +79424,7 @@
     "reason": "cjk-regression",
     "budget": 36,
     "rebuilt": 22,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/keymat-provider/qkd-get-status.md": {
@@ -79450,7 +79450,7 @@
     "reason": "cjk-regression",
     "budget": 29,
     "rebuilt": 15,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/keymat-provider.md": {
@@ -79476,7 +79476,7 @@
     "reason": "cjk-regression",
     "budget": 90,
     "rebuilt": 70,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/leds/settings.md": {
@@ -79502,7 +79502,7 @@
     "reason": "cjk-regression",
     "budget": 115,
     "rebuilt": 109,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/leds.md": {
@@ -79588,7 +79588,7 @@
     "reason": "cjk-regression",
     "budget": 52,
     "rebuilt": 38,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/license.md": {
@@ -79634,7 +79634,7 @@
     "reason": "cjk-regression",
     "budget": 83,
     "rebuilt": 77,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/logging/action.md": {
@@ -79740,7 +79740,7 @@
     "reason": "cjk-regression",
     "budget": 343,
     "rebuilt": 323,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/ntp/client.md": {
@@ -79786,7 +79786,7 @@
     "reason": "cjk-regression",
     "budget": 105,
     "rebuilt": 99,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/ntp/monitor-peers.md": {
@@ -79852,7 +79852,7 @@
     "reason": "cjk-regression",
     "budget": 46,
     "rebuilt": 40,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/package/disable.md": {
@@ -79938,7 +79938,7 @@
     "reason": "cjk-regression",
     "budget": 113,
     "rebuilt": 107,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/package/local-update/download.md": {
@@ -80004,7 +80004,7 @@
     "reason": "cjk-regression",
     "budget": 258,
     "rebuilt": 244,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/package/local-update/refresh.md": {
@@ -80050,7 +80050,7 @@
     "reason": "cjk-regression",
     "budget": 87,
     "rebuilt": 81,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/package/local-update.md": {
@@ -80076,7 +80076,7 @@
     "reason": "cjk-regression",
     "budget": 126,
     "rebuilt": 112,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/package/uninstall.md": {
@@ -80162,7 +80162,7 @@
     "reason": "cjk-regression",
     "budget": 74,
     "rebuilt": 60,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/package/update/download.md": {
@@ -80188,7 +80188,7 @@
     "reason": "cjk-regression",
     "budget": 59,
     "rebuilt": 55,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/package/update/install.md": {
@@ -80214,7 +80214,7 @@
     "reason": "cjk-regression",
     "budget": 53,
     "rebuilt": 47,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/package/update.md": {
@@ -80240,7 +80240,7 @@
     "reason": "cjk-regression",
     "budget": 155,
     "rebuilt": 141,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/package.md": {
@@ -80266,7 +80266,7 @@
     "reason": "cjk-regression",
     "budget": 184,
     "rebuilt": 170,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/ptp/monitor.md": {
@@ -80332,7 +80332,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 100,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/ptp.md": {
@@ -80438,7 +80438,7 @@
     "reason": "cjk-regression",
     "budget": 64,
     "rebuilt": 56,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/resource/hardware/authorize.md": {
@@ -80464,7 +80464,7 @@
     "reason": "cjk-regression",
     "budget": 51,
     "rebuilt": 45,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/resource/hardware/power-cycle.md": {
@@ -80550,7 +80550,7 @@
     "reason": "cjk-regression",
     "budget": 88,
     "rebuilt": 82,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/resource/hardware/usb-settings.md": {
@@ -80576,7 +80576,7 @@
     "reason": "cjk-regression",
     "budget": 39,
     "rebuilt": 33,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/resource/hardware.md": {
@@ -80602,7 +80602,7 @@
     "reason": "cjk-regression",
     "budget": 232,
     "rebuilt": 218,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/resource/irq/rps.md": {
@@ -80628,7 +80628,7 @@
     "reason": "cjk-regression",
     "budget": 103,
     "rebuilt": 91,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/resource/irq.md": {
@@ -80654,7 +80654,7 @@
     "reason": "cjk-regression",
     "budget": 162,
     "rebuilt": 142,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/resource/monitor.md": {
@@ -80680,7 +80680,7 @@
     "reason": "cjk-regression",
     "budget": 69,
     "rebuilt": 61,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/resource.md": {
@@ -81026,7 +81026,7 @@
     "reason": "cjk-regression",
     "budget": 51,
     "rebuilt": 45,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/shutdown.md": {
@@ -81072,7 +81072,7 @@
     "reason": "cjk-regression",
     "budget": 226,
     "rebuilt": 212,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/ssh.md": {
@@ -81118,7 +81118,7 @@
     "reason": "cjk-regression",
     "budget": 193,
     "rebuilt": 179,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/system/swos/load-config.md": {
@@ -81404,7 +81404,7 @@
     "reason": "cjk-regression",
     "budget": 93,
     "rebuilt": 87,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/task/next.md": {
@@ -81730,7 +81730,7 @@
     "reason": "cjk-regression",
     "budget": 174,
     "rebuilt": 160,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/graphing/interface.md": {
@@ -81856,7 +81856,7 @@
     "reason": "cjk-regression",
     "budget": 169,
     "rebuilt": 155,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/mac-server/mac-winbox.md": {
@@ -81882,7 +81882,7 @@
     "reason": "cjk-regression",
     "budget": 109,
     "rebuilt": 103,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/mac-server/ping.md": {
@@ -81908,7 +81908,7 @@
     "reason": "cjk-regression",
     "budget": 103,
     "rebuilt": 97,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/mac-server/sessions.md": {
@@ -81934,7 +81934,7 @@
     "reason": "cjk-regression",
     "budget": 64,
     "rebuilt": 58,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/mac-server.md": {
@@ -82060,7 +82060,7 @@
     "reason": "cjk-regression",
     "budget": 184,
     "rebuilt": 170,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/romon/discover.md": {
@@ -82106,7 +82106,7 @@
     "reason": "cjk-regression",
     "budget": 158,
     "rebuilt": 144,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/romon/port.md": {
@@ -82152,7 +82152,7 @@
     "reason": "cjk-regression",
     "budget": 103,
     "rebuilt": 97,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/romon.md": {
@@ -82178,7 +82178,7 @@
     "reason": "cjk-regression",
     "budget": 91,
     "rebuilt": 77,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/sms/inbox.md": {
@@ -82264,7 +82264,7 @@
     "reason": "cjk-regression",
     "budget": 164,
     "rebuilt": 150,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/sniffer/host.md": {
@@ -82450,7 +82450,7 @@
     "reason": "cjk-regression",
     "budget": 254,
     "rebuilt": 240,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/snmp-walk.md": {
@@ -82476,7 +82476,7 @@
     "reason": "cjk-regression",
     "budget": 251,
     "rebuilt": 237,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/speed-test.md": {
@@ -82562,7 +82562,7 @@
     "reason": "cjk-regression",
     "budget": 231,
     "rebuilt": 217,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/traffic-generator/inject.md": {
@@ -82588,7 +82588,7 @@
     "reason": "cjk-regression",
     "budget": 115,
     "rebuilt": 109,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/traffic-generator/packet-template.md": {
@@ -82634,7 +82634,7 @@
     "reason": "cjk-regression",
     "budget": 117,
     "rebuilt": 97,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/traffic-generator/quick.md": {
@@ -82720,7 +82720,7 @@
     "reason": "cjk-regression",
     "budget": 153,
     "rebuilt": 139,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/traffic-generator/stats/port.md": {
@@ -82826,7 +82826,7 @@
     "reason": "cjk-regression",
     "budget": 285,
     "rebuilt": 265,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/traffic-generator.md": {
@@ -82852,7 +82852,7 @@
     "reason": "cjk-regression",
     "budget": 208,
     "rebuilt": 194,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/tool/traffic-monitor.md": {
@@ -82978,7 +82978,7 @@
     "reason": "cjk-regression",
     "budget": 189,
     "rebuilt": 175,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user/expire-password.md": {
@@ -83064,7 +83064,7 @@
     "reason": "cjk-regression",
     "budget": 99,
     "rebuilt": 93,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user/ssh-keys/private/import.md": {
@@ -83090,7 +83090,7 @@
     "reason": "cjk-regression",
     "budget": 119,
     "rebuilt": 113,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user/ssh-keys/private.md": {
@@ -83116,7 +83116,7 @@
     "reason": "cjk-regression",
     "budget": 124,
     "rebuilt": 116,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user/ssh-keys.md": {
@@ -83142,7 +83142,7 @@
     "reason": "cjk-regression",
     "budget": 244,
     "rebuilt": 230,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/advanced.md": {
@@ -83188,7 +83188,7 @@
     "reason": "cjk-regression",
     "budget": 179,
     "rebuilt": 159,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/database/load.md": {
@@ -83214,7 +83214,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 37,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/database/migrate-legacy-db.md": {
@@ -83280,7 +83280,7 @@
     "reason": "cjk-regression",
     "budget": 67,
     "rebuilt": 61,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/database.md": {
@@ -83306,7 +83306,7 @@
     "reason": "cjk-regression",
     "budget": 117,
     "rebuilt": 103,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/generate-report.md": {
@@ -83332,7 +83332,7 @@
     "reason": "cjk-regression",
     "budget": 60,
     "rebuilt": 54,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/limitation.md": {
@@ -83378,7 +83378,7 @@
     "reason": "cjk-regression",
     "budget": 38,
     "rebuilt": 30,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/payment.md": {
@@ -83404,7 +83404,7 @@
     "reason": "cjk-regression",
     "budget": 111,
     "rebuilt": 105,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/profile-limitation.md": {
@@ -83430,7 +83430,7 @@
     "reason": "cjk-regression",
     "budget": 118,
     "rebuilt": 112,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/profile.md": {
@@ -83476,7 +83476,7 @@
     "reason": "cjk-regression",
     "budget": 131,
     "rebuilt": 123,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/router/reset-counters.md": {
@@ -83562,7 +83562,7 @@
     "reason": "cjk-regression",
     "budget": 260,
     "rebuilt": 246,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/user/add-batch-users.md": {
@@ -83608,7 +83608,7 @@
     "reason": "cjk-regression",
     "budget": 55,
     "rebuilt": 49,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/user/group.md": {
@@ -83634,7 +83634,7 @@
     "reason": "cjk-regression",
     "budget": 151,
     "rebuilt": 131,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/user/monitor.md": {
@@ -83660,7 +83660,7 @@
     "reason": "cjk-regression",
     "budget": 106,
     "rebuilt": 98,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/user-profile/activate-user-profile.md": {
@@ -83706,7 +83706,7 @@
     "reason": "cjk-regression",
     "budget": 136,
     "rebuilt": 122,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager/user.md": {
@@ -83732,7 +83732,7 @@
     "reason": "cjk-regression",
     "budget": 195,
     "rebuilt": 183,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/user-manager.md": {
@@ -83798,7 +83798,7 @@
     "reason": "cjk-regression",
     "budget": 177,
     "rebuilt": 157,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/zerotier/controller.md": {
@@ -83844,7 +83844,7 @@
     "reason": "cjk-regression",
     "budget": 320,
     "rebuilt": 300,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/zerotier/peer/hint.md": {
@@ -83870,7 +83870,7 @@
     "reason": "cjk-regression",
     "budget": 51,
     "rebuilt": 39,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/zerotier/peer.md": {
@@ -83896,7 +83896,7 @@
     "reason": "cjk-regression",
     "budget": 238,
     "rebuilt": 224,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference/zerotier.md": {
@@ -83922,7 +83922,7 @@
     "reason": "cjk-regression",
     "budget": 257,
     "rebuilt": 237,
-    "at": "2026-12-26T08:32:31+00:00"
+    "at": "2026-12-26T09:02:19+00:00"
    }
   },
   "docs/cli-reference.md": {
@@ -100232,5 +100232,5 @@
    }
   }
  },
- "generated_at": "2026-12-26T08:33:24+00:00"
+ "generated_at": "2026-12-26T09:03:06+00:00"
 }
