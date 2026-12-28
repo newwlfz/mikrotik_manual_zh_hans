@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "next_attempt": 1798453426004,
+  "next_attempt": 1798455256529,
   "pending": 0,
   "halted": false,
   "consecutive_429": 0,
   "consecutive_stalls": 0,
   "last_dispatch": 0,
-  "updated_at": "2026-12-28T10:13:46.004Z",
+  "updated_at": "2026-12-28T10:44:16.529Z",
   "state_recovered": false,
   "llm_error": null,
   "last_outcome": "retryable",
@@ -19,19 +19,11 @@
     "status": 429
   },
   "llm_config": {
-    "model": "nemotron-3.5-super-vl-free",
+    "model": "jev-1.13-free",
     "base_url": "https://opencode.ai/inference/go/v1",
     "timeout_ms": 120000
   },
   "history": [
-    {
-      "at": "2026-12-28T00:46:15.012Z",
-      "pending": 0,
-      "llm_error": null,
-      "next_attempt": 0,
-      "preflight_failure": null,
-      "outcome": "pass"
-    },
     {
       "at": "2026-12-28T01:15:33.313Z",
       "pending": 0,
@@ -181,6 +173,14 @@
       "pending": 0,
       "llm_error": null,
       "next_attempt": 1798453426004,
+      "preflight_failure": "config_error",
+      "outcome": "retryable"
+    },
+    {
+      "at": "2026-12-28T10:44:16.529Z",
+      "pending": 0,
+      "llm_error": null,
+      "next_attempt": 1798455256529,
       "preflight_failure": "config_error",
       "outcome": "retryable"
     }
