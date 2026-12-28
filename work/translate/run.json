@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-28T01:11:28.809Z",
- "finished_at": "2026-12-28T01:14:05.023Z",
+ "started_at": "2026-12-28T15:44:53.730Z",
+ "finished_at": "2026-12-28T15:47:52.943Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -791,6 +791,6 @@
   "completion": 0,
   "calls": 0
  },
- "model": "iceman-contributor-free",
+ "model": "beam-contributor",
  "error": null
 }
