@@ -1,17 +1,17 @@
 {
   "schema": 1,
-  "next_attempt": 0,
+  "next_attempt": 1798422730911,
   "pending": 0,
   "halted": false,
   "consecutive_429": 0,
   "consecutive_stalls": 0,
   "last_dispatch": 0,
-  "updated_at": "2026-12-28T01:15:33.313Z",
+  "updated_at": "2026-12-28T01:42:10.911Z",
   "state_recovered": false,
   "llm_error": null,
-  "last_outcome": "pass",
-  "preflight_failure": null,
-  "preflight_retryable": false,
+  "last_outcome": "retryable",
+  "preflight_failure": "config_error",
+  "preflight_retryable": true,
   "quota": {
     "observed_at": "2026-12-26T15:33:27.059Z",
     "reset_epoch": null,
@@ -19,19 +19,11 @@
     "status": 429
   },
   "llm_config": {
-    "model": "iceman-contributor-free",
+    "model": "muse-ember-1.1-free",
     "base_url": "https://opencode.ai/inference/go/v1",
     "timeout_ms": 120000
   },
   "history": [
-    {
-      "at": "2026-12-27T15:45:11.233Z",
-      "pending": 0,
-      "llm_error": null,
-      "next_attempt": 0,
-      "preflight_failure": null,
-      "outcome": "pass"
-    },
     {
       "at": "2026-12-27T16:15:53.881Z",
       "pending": 0,
@@ -183,6 +175,14 @@
       "next_attempt": 0,
       "preflight_failure": null,
       "outcome": "pass"
+    },
+    {
+      "at": "2026-12-28T01:42:10.911Z",
+      "pending": 0,
+      "llm_error": null,
+      "next_attempt": 1798422730911,
+      "preflight_failure": "config_error",
+      "outcome": "retryable"
     }
   ]
 }
