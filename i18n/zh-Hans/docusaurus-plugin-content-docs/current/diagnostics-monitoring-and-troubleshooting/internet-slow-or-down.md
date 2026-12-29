@@ -3,10 +3,6 @@ sidebar_key: "diagnostics-monitoring-and-troubleshooting/internet-slow-or-down"
 title: "互联网慢或断开"
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down
 captured_at: '2026-12-29T08:34:11.736Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
-translation_source: "llm"
 sidebar_label: "互联网慢或断开"
 ---
 
@@ -34,7 +30,7 @@ sidebar_label: "互联网慢或断开"
 /interface/pppoe-client/monitor pppoe-out1 once
 ```
 
-状态必须为 `connected`。如果不是，请参阅 [PPPoE 页面](/docs/virtual-private-networks/pppoe#troubleshoot)。使用 PPPoE 时，跳过 DHCP Client：即使连接正常，它也可能显示 `searching...`。
+状态必须为 `connected`。如果不是，请参阅 [PPPoE 页面](../virtual-private-networks/pppoe.md#troubleshoot)。使用 PPPoE 时，跳过 DHCP Client：即使连接正常，它也可能显示 `searching...`。
 
 在其他连接中，路由器通常通过 DHCP 获取地址：
 
@@ -61,7 +57,7 @@ Ping 一个会响应 Ping 的互联网地址，例如 `1.1.1.1`：
 ```
 
 - 没有带标志 `A` 的路由：路由器不知道将流量发送到哪里。检查 DHCP 或 PPPoE 客户端的 `add-default-route`。
-- 带标志 `A` 的路由：Ping 其 `GATEWAY` 列中的地址。如果网关有响应而互联网没有，问题很可能出在提供商的网络中。[Traceroute](/docs/diagnostics-monitoring-and-troubleshooting/traceroute#find-where-the-path-breaks) 显示数据包能到达多远。有些网关不响应 Ping。
+- 带标志 `A` 的路由：Ping 其 `GATEWAY` 列中的地址。如果网关有响应而互联网没有，问题很可能出在提供商的网络中。[Traceroute](./traceroute.md#find-where-the-path-breaks) 显示数据包能到达多远。有些网关不响应 Ping。
 
 ### 检查 DNS {#check-dns}
 
@@ -80,7 +76,7 @@ DNS 正常时，第一条命令会输出一个地址。如果失败，请使用 
 /ip/dns/set servers=1.1.1.1,8.8.8.8
 ```
 
-如果路由器能解析名称而设备不能，请参阅 [检查并排查 DNS](/docs/network-management/dns#check-and-troubleshoot)。
+如果路由器能解析名称而设备不能，请参阅 [检查并排查 DNS](../network-management/dns.md#check-and-troubleshoot)。
 
 ### 检查路由器后面的设备 {#check-the-devices-behind-the-router}
 
@@ -90,7 +86,7 @@ DNS 正常时，第一条命令会输出一个地址。如果失败，请使用 
 /ip/firewall/nat/print where chain=srcnat
 ```
 
-请参阅 [首次配置](/docs/getting-started/first-time-configuration) 了解该规则。互联网连接的接口（例如 `pppoe-out1`）必须位于该规则使用的 `WAN` 列表中：使用 `/interface/list/member/print` 检查。
+请参阅 [首次配置](../getting-started/first-time-configuration.md) 了解该规则。互联网连接的接口（例如 `pppoe-out1`）必须位于该规则使用的 `WAN` 列表中：使用 `/interface/list/member/print` 检查。
 
 ## 互联网速度慢 {#the-internet-is-slow}
 
@@ -138,7 +134,7 @@ DNS 正常时，第一条命令会输出一个地址。如果失败，请使用 
 /interface/monitor-traffic ether1
 ```
 
-按 <kbd>Control</kbd>+<kbd>C</kbd> 停止。`rx-bits-per-second` 是下载，`tx-bits-per-second` 是上传。如果其中一项接近你的连接速度，找出使用它的设备。在本地网络的 [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch#find-the-host-that-uses-the-bandwidth) 中，`TX` 是设备下载的内容，`RX` 是设备上传的内容：
+按 <kbd>Control</kbd>+<kbd>C</kbd> 停止。`rx-bits-per-second` 是下载，`tx-bits-per-second` 是上传。如果其中一项接近你的连接速度，找出使用它的设备。在本地网络的 [Torch](./torch.md#find-the-host-that-uses-the-bandwidth) 中，`TX` 是设备下载的内容，`RX` 是设备上传的内容：
 
 ```ros
 /tool/torch bridge src-address=0.0.0.0/0 duration=20s
@@ -146,7 +142,7 @@ DNS 正常时，第一条命令会输出一个地址。如果失败，请使用 
 
 Torch 运行时，路由器会关闭 FastTrack，CPU 负载可能上升。
 
-当链路满载时，为保持连接可用，将流量限制为略低于链路速度，并在设备间共享，参见 [CAKE](/docs/firewall-and-quality-of-service/queues/queue-types/cake)。要限制单个设备，参见 [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue)。简单队列不会限制 FastTracked 连接，因此请先在这些页面上完成 FastTrack 步骤。
+当链路满载时，为保持连接可用，将流量限制为略低于链路速度，并在设备间共享，参见 [CAKE](../firewall-and-quality-of-service/queues/queue-types/cake.md)。要限制单个设备，参见 [简单队列](../firewall-and-quality-of-service/queues/simple-queue.md)。简单队列不会限制 FastTracked 连接，因此请先在这些页面上完成 FastTrack 步骤。
 
 ### 查明路由器是否繁忙 {#find-out-if-the-router-is-busy}
 
@@ -156,7 +152,7 @@ Torch 运行时，路由器会关闭 FastTrack，CPU 负载可能上升。
 /tool/profile cpu=all duration=10
 ```
 
-如果测试期间某个核心接近 100%，则路由器就是瓶颈。[Profiler](/docs/diagnostics-monitoring-and-troubleshooting/profiler) 页面解释列表中的名称。在默认配置中，FastTrack 规则会降低转发流量的 CPU 负载。确认没有人禁用它：
+如果测试期间某个核心接近 100%，则路由器就是瓶颈。[Profiler](./profiler.md) 页面解释列表中的名称。在默认配置中，FastTrack 规则会降低转发流量的 CPU 负载。确认没有人禁用它：
 
 ```ros
 /ip/firewall/filter/print where action=fasttrack-connection
@@ -172,11 +168,11 @@ Torch 运行时，路由器会关闭 FastTrack，CPU 负载可能上升。
 /interface/ethernet/monitor ether1 once
 ```
 
-如果支持 1 Gbps 的端口显示 `100Mbps`，请更换电缆，并检查另一端的设备是否支持更高速度。[Ethernet](/docs/wired-connections/ethernet#detect-cable-problems) 页面说明如何测试电缆。
+如果支持 1 Gbps 的端口显示 `100Mbps`，请更换电缆，并检查另一端的设备是否支持更高速度。[以太网](../wired-connections/ethernet.md#detect-cable-problems) 页面说明如何测试电缆。
 
 ### 某些页面无法打开，或停止加载 {#some-pages-do-not-open-or-stop-loading}
 
-如果 Ping 正常，但只有部分网页失败，原因可能是 MTU：大数据包无法通过路径。这种情况主要发生在 PPPoE 和 VPN 连接中。请参阅 [查找路径 MTU](/docs/diagnostics-monitoring-and-troubleshooting/ping#find-the-path-mtu)。
+如果 Ping 正常，但只有部分网页失败，原因可能是 MTU：大数据包无法通过路径。这种情况主要发生在 PPPoE 和 VPN 连接中。请参阅 [查找路径 MTU](./ping.md#find-the-path-mtu)。
 
 ## 仅 Wi-Fi 速度慢 {#slow-on-wi-fi-only}
 
@@ -188,8 +184,8 @@ Torch 运行时，路由器会关闭 FastTrack，CPU 负载可能上升。
 
 如果 Wi-Fi 接口名为 `wlan1`，使用 `/interface/wireless/registration-table/print`。
 
-信号弱的设备速度低，例如 `-80` 比 `-50` 弱得多。将其移近接入点，或增加另一个接入点。如果信号良好，其他网络可能使用相同信道，参见 [Scan the air](/docs/wireless/wifi#scan-the-air)。频率扫描会断开 Wi-Fi 设备，因此请从有线连接的计算机运行它。
+信号弱的设备速度低，例如 `-80` 比 `-50` 弱得多。将其移近接入点，或增加另一个接入点。如果信号良好，其他网络可能使用相同信道，参见 [Scan the air](../wireless/wifi.md#scan-the-air)。频率扫描会断开 Wi-Fi 设备，因此请从有线连接的计算机运行它。
 
 ## 联系提供商或 MikroTik 支持时 {#when-you-contact-the-provider-or-mikrotik-support}
 
-记录问题发生的时间、是否影响有线连接的设备，以及本页检查的结果。如需联系 MikroTik 支持，请在问题出现时创建 [supout.rif](/docs/getting-started/supout-rif) 文件。
+记录问题发生的时间、是否影响有线连接的设备，以及本页检查的结果。如需联系 MikroTik 支持，请在问题出现时创建 [supout.rif](../getting-started/supout-rif.md) 文件。

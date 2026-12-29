@@ -4,16 +4,12 @@ sidebar_position: 6
 title: "使用 BGP 连接两个提供商"
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers
 captured_at: '2026-12-29T08:34:11.736Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
-translation_source: "llm"
 sidebar_label: "使用 BGP 连接两个提供商"
 ---
 
 拥有自有 AS 号和自有 IP 前缀的网络可以连接到两个互联网提供商，并在其中一个故障时仍可通过相同地址保持可达。本页将提供商 A 设置为主链路，提供商 B 设置为备份。
 
-如果提供商提供它们的地址，你无需使用 BGP：参见 [故障转移](/docs/high-availability-solutions/load-balancing/failover-wan-backup)。
+如果提供商提供它们的地址，你无需使用 BGP：参见 [故障转移](../../../../high-availability-solutions/load-balancing/failover-wan-backup.md)。
 
 在示例中，网络的 AS 为 64500，前缀为 192.0.2.0/24：
 
@@ -30,11 +26,11 @@ graph LR
 
 BGP 路由器会将一个 eBGP 对等体的路由通告给另一个。在有两个提供商且未配置过滤器的情况下，路由器会告诉提供商 B 它可以到达提供商 A 的网络。在未配置过滤器的测试中，提供商 B 随后会将发往提供商 A 的流量经由客户的路由器转发。
 
-本页的输出过滤器可防止这种情况：它们仅允许发出你自己的前缀。角色 `ebgp-customer` 是第二层保护，仅当提供商也使用角色时才生效，参见 [Route Leak Prevention](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention)。即使提供商不使用角色，会话也会建立，因此在所有情况下都要保留输出过滤器。
+本页的输出过滤器可防止这种情况：它们仅允许发出你自己的前缀。角色 `ebgp-customer` 是第二层保护，仅当提供商也使用角色时才生效，参见 [路由泄漏防护](./route-leak-prevention.md)。即使提供商不使用角色，会话也会建立，因此在所有情况下都要保留输出过滤器。
 
 ## 配置路由器 {#configure-the-router}
 
-开始前，要求两家提供商都接受来自你的 AS 号的前缀。许多提供商会在路由注册表或 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) 中检查它，而一个不接受该前缀的备用链路，只会在你需要时才失效。
+开始前，要求两家提供商都接受来自你的 AS 号的前缀。许多提供商会在路由注册表或 [RPKI](../rpki.md) 中检查它，而一个不接受该前缀的备用链路，只会在你需要时才失效。
 
 默认配置下，`ether2` 是 LAN 网桥的一个端口。将其移出并添加到 `WAN` 列表，以便防火墙也保护此链路：
 
@@ -95,7 +91,7 @@ add chain=forward action=accept in-interface-list=WAN \
     place-before=[find comment~"drop all from WAN"]
 ```
 
-还需接受来自提供商的 TCP 179 端口，参见 [允许路由协议](/docs/firewall-and-quality-of-service/firewall/filter#allow-routing-protocols)。
+还需接受来自提供商的 TCP 179 端口，参见 [允许路由协议](../../../../firewall-and-quality-of-service/firewall/filter.md#allow-routing-protocols)。
 
 ## 检查配置 {#check-the-configuration}
 
@@ -105,7 +101,7 @@ add chain=forward action=accept in-interface-list=WAN \
 /routing/bgp/session/print
 ```
 
-如果会话缺失或没有标志，请参阅 [检查和排查会话](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions#check-and-troubleshoot-sessions)。
+如果会话缺失或没有标志，请参阅 [检查和排查会话](./peering-sessions.md#check-and-troubleshoot-sessions)。
 
 然后检查你通告的内容。列表中只能包含你的前缀，每个提供商一行：
 
@@ -158,12 +154,12 @@ DAb 203.0.113.0/24   10.0.14.1  main                 20
 /routing/bgp/connection/set isp-a hold-time=30s
 ```
 
-在使用该值的测试中，网络在约 20 秒后可通过提供商 B 再次可达。BFD 能更快检测到故障。请先与提供商协商一致，因为启用 `use-bfd=yes` 时，BGP 会话仅在 BFD 正常工作时才启动，参见 [Use BFD with BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bfd#use-bfd-with-bgp)。
+在使用该值的测试中，网络在约 20 秒后可通过提供商 B 再次可达。BFD 能更快检测到故障。请先与提供商协商一致，因为启用 `use-bfd=yes` 时，BGP 会话仅在 BFD 正常工作时才启动，参见 [Use BFD with BGP](../bfd.md#use-bfd-with-bgp)。
 
 在真正需要前测试故障转移：在空闲时段禁用 `ether1`，并从外部检查你的地址是否响应。
 
 ## 阅读更多 {#read-more}
 
-- [Peering sessions](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions)
-- [Route selection and filtering](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)
-- [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki)
+- [对等会话](./peering-sessions.md)
+- [路由选择与过滤](../../route-selection-and-filtering.md)
+- [RPKI](../rpki.md)
