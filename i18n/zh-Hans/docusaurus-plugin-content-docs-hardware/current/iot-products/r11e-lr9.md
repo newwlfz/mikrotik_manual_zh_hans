@@ -2,7 +2,10 @@
 title: "R11e-LR9"
 slug: /r11e-lr9
 source: https://manual.mikrotik.com/hardware/r11e-lr9
-captured_at: '2026-12-29T09:59:58.201Z'
+captured_at: '2026-12-29T10:13:35.400Z'
+translated_at: "2026-12-29T10:31:25.693Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 本指南可下载为 <a href="/assets/files/r11e-lr9-43501007f1481be9eb0a4d0e5cd6fec0.pdf" target="_blank" rel="noopener">PDF 文件</a>。

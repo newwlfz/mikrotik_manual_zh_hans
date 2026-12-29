@@ -2,7 +2,10 @@
 title: "硬件指南"
 sidebar_position: 1
 source: https://manual.mikrotik.com/hardware/
-captured_at: '2026-12-29T09:59:58.201Z'
+captured_at: '2026-12-29T10:13:35.400Z'
+translated_at: "2026-12-29T10:31:25.693Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "硬件指南"
 ---
 

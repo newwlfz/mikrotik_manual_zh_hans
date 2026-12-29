@@ -2,7 +2,10 @@
 title: "KNOT LR8 kit"
 slug: /knot-lr8-kit
 source: https://manual.mikrotik.com/hardware/knot-lr8-kit
-captured_at: '2026-12-29T09:59:58.201Z'
+captured_at: '2026-12-29T10:13:35.400Z'
+translated_at: "2026-12-29T10:31:25.693Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 本指南可下载为 <a href="/assets/files/knot-lr8-kit-14575ab2838632fcb5f7fa7175683a56.pdf" target="_blank" rel="noopener">PDF 文件</a>。

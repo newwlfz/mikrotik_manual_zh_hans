@@ -2,10 +2,7 @@
 title: "QRT 2"
 slug: /qrt-2
 source: https://manual.mikrotik.com/hardware/qrt-2
-captured_at: '2026-12-29T09:59:58.201Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-29T10:13:35.400Z'
 ---
 
 QRT 是一款室外 CPE 设备，硬件规格如下：

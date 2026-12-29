@@ -2,7 +2,10 @@
 title: "RBM33G"
 slug: /rbm33g
 source: https://manual.mikrotik.com/hardware/rbm33g
-captured_at: '2026-12-29T09:59:58.201Z'
+captured_at: '2026-12-29T10:13:35.400Z'
+translated_at: "2026-12-29T10:31:25.693Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 ![RBM33G](/img/c3cd190322c3d0c9.jpg)

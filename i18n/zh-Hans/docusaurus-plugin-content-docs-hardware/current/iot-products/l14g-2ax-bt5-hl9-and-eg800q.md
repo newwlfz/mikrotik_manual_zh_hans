@@ -2,10 +2,7 @@
 title: "L14G-2ax-BT5-HL9&EG800Q (KNOT Gateway HL9)"
 slug: /l14g-2ax-bt5-hl9-and-eg800q
 source: https://manual.mikrotik.com/hardware/l14g-2ax-bt5-hl9-and-eg800q
-captured_at: '2026-12-29T09:59:58.201Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-29T10:13:35.400Z'
 ---
 
 本指南可下载为 <a href="/assets/files/l14g-2ax-bt5-hl9-and-eg800q-87762c8938cbe57a3dcfaa63cee67b53.pdf" target="_blank" rel="noopener">PDF 文件</a>。

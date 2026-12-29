@@ -3,13 +3,10 @@ title: "文档更新 - 2026 年 7 月 9 日"
 date: 2026-07-09T00:00:00.000Z
 slug: /changelog-2026-07-09
 source: https://manual.mikrotik.com/changelog/changelog-2026-07-09
-captured_at: '2026-12-29T10:00:47.353Z'
+captured_at: '2026-12-29T10:14:17.118Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
 sidebar_label: "文档更新 - 2026 年 7 月 9 日"
 ---
 

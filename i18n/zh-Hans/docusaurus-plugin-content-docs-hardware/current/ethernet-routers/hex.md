@@ -2,10 +2,7 @@
 title: "hEX"
 slug: /hex
 source: https://manual.mikrotik.com/hardware/hex
-captured_at: '2026-12-29T09:59:58.201Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-29T10:13:35.400Z'
 ---
 
 本指南可下载为 <a href="/assets/files/hex-5ce47cc07e4ed55188b488ead943dbb2.pdf" target="_blank" rel="noopener">PDF 文件</a>。

@@ -1,33 +1,22 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261229T101524Z-720585",
- "started_at": "2026-12-29T10:15:24.252Z",
- "started_ms": 1798539324252,
+ "run_id": "20261229T103127Z-d13412",
+ "started_at": "2026-12-29T10:31:27.745Z",
+ "started_ms": 1798540287745,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1798541124252,
- "deadline": "2026-12-29T10:45:24.252Z",
+ "deadline_ms": 1798542087745,
+ "deadline": "2026-12-29T11:01:27.745Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-29T10:17:41.348Z",
- "stopped_ms": 1798539461348,
- "elapsed_ms": 137096,
- "headroom_ms": 1662904,
- "cursor": {
-  "section": "docs",
-  "file_rel": "diagnostics-monitoring-and-troubleshooting/internet-slow-or-down.md",
-  "page_index": 6
- },
- "completed": [
-  "docs/cli-reference/ipv6/nd/prefix.md",
-  "docs/cli-reference/routing/igmp-proxy/mfc.md",
-  "docs/cli-reference/caps-man/provisioning.md",
-  "docs/management-tools/console.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down.md"
- ],
- "completed_pages": 6,
+ "finished_at": "2026-12-29T10:33:26.042Z",
+ "stopped_ms": 1798540406042,
+ "elapsed_ms": 118297,
+ "headroom_ms": 1681703,
+ "cursor": null,
+ "completed": [],
+ "completed_pages": 0,
  "pending": {
   "blocks": 0,
   "titles": 0,
@@ -40,27 +29,27 @@
   "pageListTruncated": false
  },
  "tm": {
-  "baseline_entries": 68650,
+  "baseline_entries": 68652,
   "shard_files": 1945,
   "shard_entries": 71020,
   "merged_entries": 68652
  },
  "counts": {
-  "translated": 107,
+  "translated": 0,
   "llm_translated": 0,
-  "tm_reused": 107,
-  "titles": 1,
+  "tm_reused": 0,
+  "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261229T094919Z-57d7d9",
+  "run_id": "20261229T101524Z-720585",
   "locale": "zh-Hans",
-  "started_at": "2026-12-29T09:49:19.045Z",
-  "finished_at": "2026-12-29T09:51:10.173Z",
+  "started_at": "2026-12-29T10:15:24.252Z",
+  "finished_at": "2026-12-29T10:17:41.348Z",
   "stopped": "done",
   "limit": null,
-  "translated": 0,
-  "tm_merged_entries": 68650
+  "translated": 107,
+  "tm_merged_entries": 68652
  }
 }
