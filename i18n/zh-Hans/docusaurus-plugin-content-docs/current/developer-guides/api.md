@@ -6,7 +6,10 @@ tags:
   - 'api'
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/api
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 **应用程序编程接口（API）** 允许用户创建自定义软件解决方案，以便与 RouterOS 通信，进行信息收集、调整配置和管理路由器。API 的语法与 **命令行接口（CLI）** 高度一致。你可以使用它创建经过转换或自定义的配置工具，从而更轻松地运行和管理 RouterOS 路由器。

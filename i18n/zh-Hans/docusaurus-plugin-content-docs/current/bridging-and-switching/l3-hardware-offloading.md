@@ -7,11 +7,7 @@ tags:
   - 'l3hw'
   - 'switching'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/l3-hardware-offloading
-captured_at: '2026-12-29T08:34:11.736Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
-translation_source: "llm"
+captured_at: '2026-12-29T09:59:57.775Z'
 sidebar_label: "L3 硬件卸载"
 ---
 

@@ -6,7 +6,10 @@ description: "Dude 是 MikroTik 已停止维护的旧版网络管理工具，现
 tags:
   - 'dude'
 source: https://manual.mikrotik.com/docs/management-tools/dude
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 请注意，Dude 的开发已正式停止，该软件现已被归为旧版（legacy）。软件按“原样”提供，在可预见的未来不再计划任何更新或功能增强。建议用户在使用该软件时自行判断并承担相应风险。

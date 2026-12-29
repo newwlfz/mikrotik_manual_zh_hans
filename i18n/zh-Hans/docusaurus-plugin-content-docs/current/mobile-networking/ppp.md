@@ -6,7 +6,10 @@ description: "RouterOS 中的 PPP 支持点对点协议通信，用于传输多�
 tags:
   - 'ppp'
 source: https://manual.mikrotik.com/docs/mobile-networking/ppp
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 ## 概述 {#overview}

@@ -2,7 +2,10 @@
 title: "CRS518-16XS-2XQ-RM"
 slug: /crs518-16xs-2xq-rm
 source: https://manual.mikrotik.com/hardware/crs518-16xs-2xq-rm
-captured_at: '2026-12-29T08:34:12.101Z'
+captured_at: '2026-12-29T09:59:58.201Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 ![CRS518-16XS-2XQ-RM](/img/6b62c557b4acb370.jpg)

@@ -6,7 +6,10 @@ description: "在四台连接至 MikroTik 交换机的 NVIDIA DGX Spark 设备�
 tags:
   - 'roce'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "面向小型团队的 DeepSeek V4.1 Flash"
 ---
 

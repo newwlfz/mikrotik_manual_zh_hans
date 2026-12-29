@@ -2,8 +2,17 @@
 sidebar_key: "user-guides/routing-and-networking-protocols/unicast/bgp/two-providers"
 sidebar_position: 6
 title: "使用 BGP 连接两个提供商"
+description: "将拥有自有 AS 号和 IPv4 前缀的网络通过 BGP 连接到两个互联网提供商：防止路由器在提供商之间转发流量的过滤器、主链路和备份链路，以及链路故障时会发生什么。"
+tags:
+  - 'bgp'
+  - 'failover'
+  - 'multihoming'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "使用 BGP 连接两个提供商"
 ---
 
@@ -15,10 +24,10 @@ sidebar_label: "使用 BGP 连接两个提供商"
 
 ```mermaid
 graph LR
-    lan["Network192.0.2.0/24"] --- r["RouterAS 64500"]
-    r ---|"ether110.0.12.0/30"| a["Provider AAS 64501, 10.0.12.1"]
-    r ---|"ether210.0.14.0/30"| b["Provider BAS 64502, 10.0.14.1"]
-    a --- net["Internet203.0.113.0/24"]
+    lan["Network<br />192.0.2.0/24"] --- r["<b>Router</b><br />AS 64500"]
+    r ---|"ether1<br />10.0.12.0/30"| a["<b>Provider A</b><br />AS 64501, 10.0.12.1"]
+    r ---|"ether2<br />10.0.14.0/30"| b["<b>Provider B</b><br />AS 64502, 10.0.14.1"]
+    a --- net["Internet<br />203.0.113.0/24"]
     b --- net
 ```
 

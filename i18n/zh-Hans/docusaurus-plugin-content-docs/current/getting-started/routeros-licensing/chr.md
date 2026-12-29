@@ -5,7 +5,10 @@ description: "Cloud Hosted Router（CHR）是适用于 x86_64 和 ARM64 主机�
 tags:
   - 'licensing'
 source: https://manual.mikrotik.com/docs/getting-started/routeros-licensing/chr
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "云托管路由器，CHR"
 ---
 

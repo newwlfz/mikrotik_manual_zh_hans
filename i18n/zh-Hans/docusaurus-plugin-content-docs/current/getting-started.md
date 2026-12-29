@@ -5,11 +5,7 @@ description: "入门：连接到新的 MikroTik 路由器，设置互联网访�
 tags:
   - 'first-time-configuration'
 source: https://manual.mikrotik.com/docs/getting-started
-captured_at: '2026-12-29T08:34:11.736Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
-translation_source: "llm"
+captured_at: '2026-12-29T09:59:57.775Z'
 sidebar_label: "入门"
 ---
 

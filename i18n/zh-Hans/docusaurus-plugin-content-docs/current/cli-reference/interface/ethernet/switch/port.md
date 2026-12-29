@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet/switch/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port
-captured_at: '2026-12-29T08:34:11.736Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
-translation_source: "llm"
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 -----------
@@ -120,7 +116,7 @@ translation_source: "llm"
 <ArgTableRow arg="rx-bytes" typ="multi { counter: num
  }">接收字节总数。</ArgTableRow>
 <ArgTableRow arg="rx-packet" typ="multi { counter: num
- }">已接收数据包总数。</ArgTableRow>
+ }">接收数据包的总数。</ArgTableRow>
 <ArgTableRow arg="rx-too-short" typ="multi { counter: num
  }">接收到的短于最小 64 字节的帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-64" typ="multi { counter: num
@@ -248,15 +244,15 @@ translation_source: "llm"
 <ArgTableRow arg="tx-rx-1519-max" typ="multi { counter: num
  }">发送和接收的 1519 字节或更大帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom0-drop-packet" typ="multi { counter: num
- }">由 `queue-custom-drop-counter0-includes` 选择的丢弃数据包计数。</ArgTableRow>
+ }">由 `queue-custom-drop-counter0-includes` 选定的丢弃数据包计数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom0-drop-byte" typ="multi { counter: num
- }">由 `queue-custom-drop-counter0-includes` 选择的丢弃字节计数。</ArgTableRow>
+ }">由 `queue-custom-drop-counter0-includes` 选定的丢弃字节计数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom1-drop-packet" typ="multi { counter: num
- }">由 `queue-custom-drop-counter1-includes` 选择的丢弃数据包计数。</ArgTableRow>
+ }">由 `queue-custom-drop-counter1-includes` 选定的丢弃数据包计数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom1-drop-byte" typ="multi { counter: num
- }">由 `queue-custom-drop-counter1-includes` 选择的丢弃字节计数。</ArgTableRow>
+ }">由 `queue-custom-drop-counter1-includes` 选定的丢弃字节计数。</ArgTableRow>
 <ArgTableRow arg="policy-drop-packet" typ="multi { counter: num
- }">丢弃数据包计数，由 `policy-drop-counter-includes` 选定。</ArgTableRow>
+ }">丢弃数据包的数量，通过 `policy-drop-counter-includes` 选择。</ArgTableRow>
 <ArgTableRow arg="custom-drop-packet" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="current-learned" typ="multi { counter: num
@@ -338,13 +334,13 @@ translation_source: "llm"
 <ArgTableRow arg="tx-drop-queue2-byte" typ="multi { counter: num
  }">发送队列 2 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue3-packet" typ="multi { counter: num
- }">传输队列 3 上丢弃的数据包总数。</ArgTableRow>
+ }">发送队列 3 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue3-byte" typ="multi { counter: num
- }">传输队列 3 上丢弃的字节总数。</ArgTableRow>
+ }">发送队列 3 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue4-packet" typ="multi { counter: num
- }">传输队列 4 上丢弃的数据包总数。</ArgTableRow>
+ }">发送队列 4 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue4-byte" typ="multi { counter: num
- }">传输队列 4 上丢弃的字节总数。</ArgTableRow>
+ }">发送队列 4 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue5-packet" typ="multi { counter: num
  }">发送队列 5 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue5-byte" typ="multi { counter: num

@@ -2,7 +2,10 @@
 title: "FTC21-ups"
 slug: /ftc21-ups
 source: https://manual.mikrotik.com/hardware/ftc21-ups
-captured_at: '2026-12-29T08:34:12.101Z'
+captured_at: '2026-12-29T09:59:58.201Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 本指南可下载为 <a href="/assets/files/ftc21-ups-e51112449cb810c7cac3a5b08e986bf1.pdf" target="_blank" rel="noopener">PDF 文件</a>。

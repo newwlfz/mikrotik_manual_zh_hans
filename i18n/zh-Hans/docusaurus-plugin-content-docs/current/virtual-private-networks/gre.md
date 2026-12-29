@@ -6,7 +6,10 @@ description: "通用路由封装（GRE）是一种隧道协议，在 RouterOS �
 tags:
   - 'gre'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/gre
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 Generic Routing Encapsulation（GRE）是一种隧道协议，最初由 Cisco 开发，用于在 IP 网络上封装多种网络层协议。它在隧道端点之间创建虚拟点对点链路，使不同协议的流量能够跨路由基础设施传输。

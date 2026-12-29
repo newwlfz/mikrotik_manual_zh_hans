@@ -3,7 +3,10 @@ sidebar_key: "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-blue
 sidebar_position: 3
 title: "MikroTik Bluetooth TG-BT5-XX 标签更新日志"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-bluetooth-tg-bt5-xx-tag
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "MikroTik Bluetooth TG-BT5-XX 标签更新日志"
 ---
 

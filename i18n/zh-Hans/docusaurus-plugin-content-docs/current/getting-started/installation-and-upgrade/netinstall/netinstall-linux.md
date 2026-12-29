@@ -6,7 +6,10 @@ description: "netinstall-cli 是 Netinstall 的 Linux 命令行版本：准备�
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "Netinstall Linux 版"
 ---
 

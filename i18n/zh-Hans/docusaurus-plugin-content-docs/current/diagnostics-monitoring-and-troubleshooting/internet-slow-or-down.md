@@ -1,8 +1,17 @@
 ---
 sidebar_key: "diagnostics-monitoring-and-troubleshooting/internet-slow-or-down"
 title: "互联网慢或断开"
+description: "排查 MikroTik 路由器上网慢或断网的原因：按顺序检查链路、地址、默认路由、DNS 和防火墙，然后查找链路满载、路由器繁忙、Wi-Fi 或网线问题。"
+tags:
+  - 'troubleshooting'
+  - 'internet'
+  - 'slow internet'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "互联网慢或断开"
 ---
 

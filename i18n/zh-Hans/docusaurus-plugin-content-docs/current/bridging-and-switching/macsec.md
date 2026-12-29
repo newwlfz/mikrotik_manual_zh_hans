@@ -6,7 +6,10 @@ description: "在 RouterOS 上配置 MACsec：使用手动 CAK/CKN 密钥，支�
 tags:
   - 'macsec'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/macsec
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 媒体访问控制安全（MACsec）由 IEEE 802.1AE 定义，通过机密性、完整性和真实性保护以太网流量。协商完成后，MACsec 保护第 2 层有效载荷，包括 ARP、DHCP、LLDP 及更高层协议。

@@ -8,7 +8,10 @@ tags:
   - 'ddos'
   - 'syn-flood'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/ddos-protection
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "DDoS 防护"
 ---
 

@@ -5,10 +5,7 @@ description: "本页介绍 MikroTik RouterOS 中的 GPS 配置和监控，涵盖
 tags:
   - 'gps'
 source: https://manual.mikrotik.com/docs/mobile-networking/gps
-captured_at: '2026-12-29T08:34:11.736Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 本节介绍 GPS 跟踪示例。通过这些示例，可将 RouterOS 的 GPS 数据发送到 HTTP 端点、MQTT 代理和 IoT 平台。

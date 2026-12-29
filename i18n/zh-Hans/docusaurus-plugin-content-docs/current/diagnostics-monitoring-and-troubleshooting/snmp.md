@@ -8,7 +8,10 @@ tags:
   - 'monitoring'
   - 'security'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 简单网络管理协议（SNMP）是一种互联网标准协议，用于监控和管理 IP 网络上的设备。RouterOS 运行一个 SNMP 代理，用于回答有关路由器及其接口的查询。诸如 [The Dude](https://mikrotik.com/product/the-dude)、LibreNMS、Zabbix、Cacti 或 MRTG 等工具会使用这些回答来收集、可视化系统数据并将其绘制成图表。

@@ -7,11 +7,7 @@ tags:
   - 'firewall-mangle'
   - 'bonding'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing
-captured_at: '2026-12-29T08:34:11.736Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
-translation_source: "llm"
+captured_at: '2026-12-29T09:59:57.775Z'
 sidebar_label: "负载均衡"
 ---
 
@@ -36,7 +32,7 @@ sidebar_label: "负载均衡"
 | 你想实现的目标 | 参见 |
 | :-- | :-- |
 | 仅在第一条互联网链路故障时使用第二条 | [故障转移（WAN 备份）](./load-balancing/failover-wan-backup.md) |
-| 将自有 IP 前缀连接到两个提供商 | [使用 BGP 连接两个提供商](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers) |
+| 将自有 IP 前缀连接到两个提供商 | [使用 BGP 连接两个提供商](../user-guides/routing-and-networking-protocols/unicast/bgp/two-providers.md) |
 | 同时使用两条互联网链路 | [每连接分类器](./load-balancing/per-connection-classifier.md) |
 | 将两台自有设备之间的多条链路聚合 | [绑定](./bonding.md) |
 | 查看递归路由如何选择下一跳 | [路由决策](../user-guides/routing-and-networking-protocols/routing-decision.md) |

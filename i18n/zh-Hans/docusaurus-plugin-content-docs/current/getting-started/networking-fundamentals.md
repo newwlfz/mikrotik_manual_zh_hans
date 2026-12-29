@@ -9,11 +9,8 @@ tags:
   - 'ip'
   - 'ipv4'
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
 pagination_prev: null
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
 sidebar_label: "网络基础"
 ---
 

@@ -2,10 +2,7 @@
 title: "wsAP ac lite"
 slug: /wsap-ac-lite
 source: https://manual.mikrotik.com/hardware/wsap-ac-lite
-captured_at: '2026-12-29T08:34:12.101Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-29T09:59:58.201Z'
 ---
 
 本指南可下载为 <a href="/assets/files/wsap-ac-lite-3f9a145be3a31603c0b3f520a35e5d55.pdf" target="_blank" rel="noopener">PDF 文件</a>。

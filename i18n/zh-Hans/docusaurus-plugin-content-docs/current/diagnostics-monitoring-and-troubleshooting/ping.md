@@ -7,7 +7,10 @@ tags:
   - 'icmp'
   - 'ping'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/ping
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 Ping 检查主机是否应答，以及应答耗时。路由器向主机发送 Internet Control Message Protocol (ICMP) 回显请求 (type 8)，主机逐一以回显回复 (type 0) 应答。请求与其回复之间的时间即往返时间。若回复未在 `interval` 时间内到达（默认 1 秒），则该请求报告为超时。

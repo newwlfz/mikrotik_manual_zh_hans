@@ -8,7 +8,10 @@ tags:
   - 'queues'
   - 'queue-types'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/pcq
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 Per Connection Queue (PCQ) 将流量划分为多个子流，并为每个子流分配独立的 FIFO 队列。一个 PCQ 类型的队列即可替代为每台设备单独配置的队列。

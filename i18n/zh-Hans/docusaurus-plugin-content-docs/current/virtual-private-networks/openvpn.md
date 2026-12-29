@@ -7,7 +7,10 @@ tags:
   - 'openvpn'
   - 'tls'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/openvpn
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 OpenVPN 是一种使用 TLS 的 VPN 协议。Linux、Windows、macOS 及其他系统均有客户端，因此它是计算机和手机远程访问的常用选择。RouterOS 有自己的 OpenVPN 服务器和客户端实现。

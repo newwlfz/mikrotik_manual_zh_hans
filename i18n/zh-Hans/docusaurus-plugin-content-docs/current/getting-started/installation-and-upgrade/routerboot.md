@@ -8,10 +8,7 @@ tags:
   - 'configuration-management'
   - 'firmware-upgrade'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/routerboot
-captured_at: '2026-12-29T08:34:11.736Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 RouterBOOT 是 MikroTik 硬件（路由器、交换机、接入点及其他设备）的引导加载程序。它用于启动 RouterOS，也可以从网络启动设备以进行 [Netinstall](./netinstall.md)。本页中的 RouterBOARD 一词指所有运行 RouterOS 的 MikroTik 硬件。x86 计算机和 Cloud Hosted Router 不使用 RouterBOOT。

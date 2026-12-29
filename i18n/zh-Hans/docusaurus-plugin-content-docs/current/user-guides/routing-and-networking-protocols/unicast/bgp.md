@@ -6,11 +6,7 @@ tags:
   - 'routing'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp
-captured_at: '2026-12-29T08:34:11.736Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
-translation_source: "llm"
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 RouterOS 为 IPv4 和 IPv6 实现 BGP-4，并为运行在 BGP 之上的 VPN 服务提供多协议扩展。
@@ -18,7 +14,7 @@ RouterOS 为 IPv4 和 IPv6 实现 BGP-4，并为运行在 BGP 之上的 VPN 服�
 
 先从 [了解 BGP](./bgp/understanding-bgp.md) 了解相关概念，再从 [对等会话](./bgp/peering-sessions.md) 了解配置。
 
-要将网络连接到两个互联网提供商，请参阅 [使用 BGP 连接两个提供商](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers)。
+要将网络连接到两个互联网提供商，请参阅 [使用 BGP 连接两个提供商](./bgp/two-providers.md)。
 
 相关页面：[路由选择与过滤](../route-selection-and-filtering.md)（BGP 的路由过滤器）、[RPKI](./rpki.md)（来源和 ASPA 验证）、[EVPN](./evpn.md)、[VRF](../vrf.md)（L3VPN）和 [VPLS](../mpls/vpls.md)。
 

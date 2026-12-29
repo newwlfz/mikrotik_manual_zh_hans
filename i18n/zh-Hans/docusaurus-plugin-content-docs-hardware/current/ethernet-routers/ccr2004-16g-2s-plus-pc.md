@@ -2,7 +2,10 @@
 title: "CCR2004-16G-2S+PC"
 slug: /ccr2004-16g-2s-plus-pc
 source: https://manual.mikrotik.com/hardware/ccr2004-16g-2s-plus-pc
-captured_at: '2026-12-29T08:34:12.101Z'
+captured_at: '2026-12-29T09:59:58.201Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 本指南可下载为 <a href="/assets/files/ccr2004-16g-2s-plus-pc-75eac26336ba8bfb5005e18c1c3fd33f.pdf" target="_blank" rel="noopener">PDF 文件</a>。

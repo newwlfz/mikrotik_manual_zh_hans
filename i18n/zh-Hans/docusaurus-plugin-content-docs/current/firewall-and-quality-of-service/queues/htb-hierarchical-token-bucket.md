@@ -8,7 +8,10 @@ tags:
   - 'queues'
   - 'bandwidth-control'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 HTB (Hierarchical Token Bucket) 是一种用于速率限制和突发处理的有类队列规则。RouterOS 在[简单队列](./simple-queue.md)和[队列树](./queue-tree.md)中使用修改版的 HTB。本页介绍 RouterOS 所实现的 HTB：队列的令牌桶、两个速率限制、优先级，以及队列结构如何共享速率。

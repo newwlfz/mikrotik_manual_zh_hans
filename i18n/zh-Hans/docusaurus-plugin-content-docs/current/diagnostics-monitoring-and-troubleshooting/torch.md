@@ -7,7 +7,10 @@ tags:
   - 'traffic-monitoring'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/torch
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 Torch 显示当前通过某个接口的流量。它将数据包分组为流：地址、协议、端口和 DSCP 值的每种组合对应一行，并显示每个流双向的速率。使用它可了解谁在使用链路、链路上运行哪些协议，或某个连接的数据包是否到达。

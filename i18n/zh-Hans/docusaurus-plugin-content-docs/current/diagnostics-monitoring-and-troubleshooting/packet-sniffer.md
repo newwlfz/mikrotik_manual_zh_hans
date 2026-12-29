@@ -7,11 +7,7 @@ tags:
   - 'packet-sniffer'
   - 'filtering'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer
-captured_at: '2026-12-29T08:34:11.736Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
-translation_source: "llm"
+captured_at: '2026-12-29T09:59:57.775Z'
 sidebar_label: "数据包嗅探器"
 ---
 

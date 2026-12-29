@@ -3,13 +3,10 @@ title: "文档更新 - 2026 年 6 月 17 日"
 date: 2026-06-17T00:00:00.000Z
 slug: /changelog-2026-06-17
 source: https://manual.mikrotik.com/changelog/changelog-2026-06-17
-captured_at: '2026-12-29T08:35:05.854Z'
+captured_at: '2026-12-29T10:00:47.353Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
 sidebar_label: "文档更新 - 2026 年 6 月 17 日"
 ---
 

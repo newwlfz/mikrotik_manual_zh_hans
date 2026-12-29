@@ -7,11 +7,7 @@ tags:
   - 'routing'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions
-captured_at: '2026-12-29T08:34:11.736Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
-translation_source: "llm"
+captured_at: '2026-12-29T09:59:57.775Z'
 sidebar_label: "对等会话"
 ---
 
@@ -71,7 +67,7 @@ Router2:
 [允许路由协议](../../../../firewall-and-quality-of-service/firewall/filter.md#allow-routing-protocols)。
 
 :::warning
-仅凭此配置，不要添加第二个提供商。具有到两个提供商的 eBGP 会话的路由器会将一个提供商的路由传递给另一个，并可能在它们之间转发流量。[使用 BGP 连接两个提供商](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers) 展示了包含必要过滤器的配置。
+仅凭此配置，不要添加第二个提供商。具有到两个提供商的 eBGP 会话的路由器会将一个提供商的路由传递给另一个，并可能在它们之间转发流量。[使用 BGP 连接两个提供商](./two-providers.md) 展示了包含必要过滤器的配置。
 :::
 
 ### 检查会话 {#check-the-session}

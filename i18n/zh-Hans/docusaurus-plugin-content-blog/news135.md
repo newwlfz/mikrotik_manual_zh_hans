@@ -3,10 +3,13 @@ title: "新闻简报 2026 年 9 月"
 date: 2026-09-30T00:00:00.000Z
 slug: /news135
 source: https://manual.mikrotik.com/blog/news135
-captured_at: '2026-12-29T08:34:57.993Z'
+captured_at: '2026-12-29T10:00:40.741Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "新闻简报 2026 年 9 月"
 ---
 

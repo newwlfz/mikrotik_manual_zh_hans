@@ -8,10 +8,7 @@ tags:
   - 'ethernet'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect
-captured_at: '2026-12-29T08:34:11.736Z'
-translated_at: "2026-12-29T09:01:57.171Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-29T09:59:57.775Z'
 ---
 
 Loop protect 用于防止二层环路。启用了 loop protect 的接口会发送 loop protect 数据包；当启用了 loop protect 的接口收到由路由器自身发送的 loop protect 数据包时，loop protect 会禁用该接收接口。为检测这种情况，它会将接收数据包的源 MAC 地址与该路由器上已启用 loop protect 的接口的 MAC 地址进行比较。接口被禁用时，路由器会向日志写入一条警告，并为该接口添加注释。loop protect 可用于网桥接口，也可用于在 RouterBOARD 的 switch chip 中设置为交换模式的以太网接口。

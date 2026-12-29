@@ -7,7 +7,10 @@ tags:
   - 'pptp'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pptp
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 PPTP（Point-to-Point Tunneling Protocol）是一种传统 VPN 协议，用于在客户端与服务器之间承载 PPP 会话。RouterOS 可充当任一端：[`/interface/pptp-client`](../cli-reference/interface/pptp-client.md) 连接到远程服务器，[`/interface/pptp-server`](../cli-reference/interface/pptp-server.md) 接受客户端连接。PPTP 内置于 Windows 和许多较旧的设备中，因此在以兼容性为主要需求的场景中仍在使用。

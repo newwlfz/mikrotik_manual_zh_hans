@@ -9,7 +9,10 @@ tags:
   - 'control-word'
   - 'fragmentation'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word
-captured_at: '2026-12-29T08:34:11.736Z'
+captured_at: '2026-12-29T09:59:57.775Z'
+translated_at: "2026-12-29T10:15:22.251Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 VPLS 通过分组交换网络（PSN）上的伪线（PW）将远程站点连接成一个以太网广播域。VPLS 封装会增加开销，因此标签交换路径上的每个接口都必须能够承载比客户发送的数据包更大的数据包。
