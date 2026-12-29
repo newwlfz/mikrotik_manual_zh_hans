@@ -3,16 +3,19 @@ sidebar_key: "cli-reference/certificate/export-certificate"
 sidebar_position: 10
 title: "export-certificate"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/export-certificate
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 -----------
 
 ## certificate/export-certificate 
 **类型：** 命令
+
+将证书导出到路由器上的文件；若设置了 `export-passphrase`，则同时导出其私钥。
 
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="export-passphrase" typ="string">用于加密所导出私钥的口令。如果不提供该口令，则仅导出证书。</ArgTableRow>

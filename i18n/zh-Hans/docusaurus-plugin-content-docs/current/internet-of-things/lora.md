@@ -7,10 +7,7 @@ tags:
   - 'lorawan'
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 本节介绍 RouterOS 中的 LoRa 和 LoRaWAN 功能。可用于配置 LoRa 网关、通用属性，以及与受支持的 LoRaWAN 网络集成。

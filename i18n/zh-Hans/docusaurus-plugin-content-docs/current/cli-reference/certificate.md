@@ -2,10 +2,11 @@
 sidebar_key: "cli-reference/certificate"
 title: "certificate"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 -----------
@@ -37,11 +38,11 @@ translation_model: "iceman-contributor-free"
 <ArgTableRow arg="digest-algorithm" typ="enum (md5 | sha1 | sha256 | sha384 | sha512)">证书签名的哈希算法。默认：`sha256`。</ArgTableRow>
 <ArgTableRow arg="trusted" typ="bool">服务是否将该证书作为权威机构信任。在路由器上创建的自签名权威机构和导入的证书默认受信任。由路由器上的权威机构签发的证书则不受信任。</ArgTableRow>
 <ArgTableRow arg="common-name" typ="string">主题的通用名称（CN）。</ArgTableRow>
-<ArgTableRow arg="organization" typ="string"></ArgTableRow>
-<ArgTableRow arg="unit" typ="string"></ArgTableRow>
-<ArgTableRow arg="locality" typ="string"></ArgTableRow>
-<ArgTableRow arg="state" typ="string"></ArgTableRow>
-<ArgTableRow arg="country" typ="string"></ArgTableRow>
+<ArgTableRow arg="organization" typ="string">主题的组织（O）。</ArgTableRow>
+<ArgTableRow arg="unit" typ="string">主题的组织单位（OU）。</ArgTableRow>
+<ArgTableRow arg="locality" typ="string">主题的所在地（L），例如城市。</ArgTableRow>
+<ArgTableRow arg="state" typ="string">主题的州或省（ST）。</ArgTableRow>
+<ArgTableRow arg="country" typ="string">主题的国家（C），例如 `LV` 这样的两字母代码。</ArgTableRow>
 <ArgTableRow arg="subject-alt-name" typ="object { alt-name: composite { type: enum (IP | DNS | email)
 , value: alt { ip: alt { ipv6: ip6Addr
 , ip: ipAddr
@@ -59,11 +60,11 @@ translation_model: "iceman-contributor-free"
 <ArgTableRow arg="ca-crl-host" typ="string">该机构发布其证书吊销列表的主机。</ArgTableRow>
 <ArgTableRow arg="ca" typ="enum">在此路由器上签发该证书的机构。</ArgTableRow>
 <ArgTableRow arg="scep-url" typ="string">证书注册来源 SCEP 服务器的 URL。</ArgTableRow>
-<ArgTableRow arg="fingerprint" typ="string"></ArgTableRow>
-<ArgTableRow arg="req-fingerprint" typ="string"></ArgTableRow>
-<ArgTableRow arg="ca-fingerprint" typ="string"></ArgTableRow>
+<ArgTableRow arg="fingerprint" typ="string">证书的 SHA-256 指纹。</ArgTableRow>
+<ArgTableRow arg="req-fingerprint" typ="string">SCEP 客户端发送的证书请求的指纹。SCEP 服务器在 `/certificate/scep-server/requests` 中显示相同的值。</ArgTableRow>
+<ArgTableRow arg="ca-fingerprint" typ="string">从 SCEP 服务器接收的 CA 证书的指纹。</ArgTableRow>
 <ArgTableRow arg="expires-after" typ="time">证书到期前的剩余时间。</ArgTableRow>
-<ArgTableRow arg="challenge-password" typ="string"></ArgTableRow>
+<ArgTableRow arg="challenge-password" typ="string">SCEP 服务器的质询密码。</ArgTableRow>
 <ArgTableRow arg="domain-names" typ="string">ACME 证书的域名。</ArgTableRow>
 <ArgTableRow arg="directory-url" typ="string">ACME 机构的目录 URL。</ArgTableRow>
 <ArgTableRow arg="acme-status" typ="string">ACME 客户端的状态。对于已签发的证书，表示下次续期的时间。</ArgTableRow>

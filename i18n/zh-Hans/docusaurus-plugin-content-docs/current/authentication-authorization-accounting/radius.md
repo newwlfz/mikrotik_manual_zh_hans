@@ -8,10 +8,11 @@ tags:
   - 'authentication'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 RADIUS（Remote Authentication Dial-In User Service）将用户账户集中保存在中央服务器上。RouterOS 的 RADIUS 客户端向服务器询问某用户是否允许连接，应用服务器为该用户返回的设置（地址、速率限制、会话时长），并将会话上报给服务器用于计费。一台服务器可以管理多台路由器的用户。
@@ -230,7 +231,7 @@ Columns: INTERFACE, STATUS
 
 ## 从服务器更改或断开会话 {#change-or-disconnect-a-session-from-the-server}
 
-服务器可以通过 Disconnect-Request 结束会话，并通过 Change of Authorization (CoA) 请求（RFC 5176，早期为 RFC 3576）更改正在运行的会话。在您允许这些请求之前，路由器会忽略它们：
+服务器可通过 Disconnect-Request 结束会话，并通过 Change of Authorization (CoA) 请求更改正在运行的会话（RFC 5176，更早的 RFC 3576）。通过 UDP 时，路由器会忽略这些请求，直到为它们打开端口：
 
 ```ros
 /radius/incoming/set accept=yes
@@ -295,7 +296,7 @@ Received Disconnect-ACK Id 18 from 192.0.2.1:3799 to 192.0.2.10:34758 length 38
 
 某些厂商将 Disconnect-Request 称为 Packet of Disconnect（PoD）。
 
-使用 RadSec 时，请求通过到服务器的 TLS 连接传入，而不是发往 `/radius/incoming` 的 `port`。
+使用 RadSec 时，服务器通过路由器打开的 TLS 连接发送这些请求，且不使用 `/radius/incoming` 的 `port`。即使 `accept=no`，路由器也会接受它们，因为 `accept` 仅打开 UDP 端口。
 
 [用户管理器](./user-manager.md) 会自行发送这些请求，例如当已连接用户的套餐发生变化时。
 
@@ -419,7 +420,8 @@ RadSec 通过 TLS 在 TCP 端口 2083 上承载 RADIUS。当路由器与服务�
 ```
 
 - 使用 RadSec 时，路由器连接到 TCP 端口 2083。不使用 `authentication-port` 和 `accounting-port`。
-- 不使用 `secret`。RFC 6614 将 RadSec 的共享密钥设置为 `radsec`：在要求提供密钥的服务器上配置该密钥。
+- 服务器可通过此连接更改和断开会话，即使 `/radius/incoming` 中 `accept=no` 也是如此。
+- `secret` 不使用。RFC 6614 将 RadSec 的共享密钥设为 `radsec`：在要求提供密钥的服务器上配置此密钥。
 
 当服务器是另一台路由器上的 [用户管理器](./user-manager.md) 时，设置服务器证书，并将路由器条目标记为 RadSec 客户端：
 

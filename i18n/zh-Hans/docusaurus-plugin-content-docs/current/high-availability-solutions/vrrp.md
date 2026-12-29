@@ -7,10 +7,11 @@ tags:
   - 'vrrp'
   - 'routing-redundancy'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 VRRP（Virtual Router Redundancy Protocol）为 LAN 提供冗余的默认网关。两台或更多路由器组成一个虚拟路由器，共享同一个虚拟 IP 地址和虚拟 MAC 地址。其中一台路由器为主路由器，负责转发发往该地址的流量；其余路由器为备份路由器，在主路由器故障时接管。主机始终使用同一个网关地址，因此其配置无需更改。RouterOS 实现 VRRPv2（RFC 3768）和 VRRPv3（RFC 5798）；VRRPv3 支持 IPv4 和 IPv6。
@@ -76,7 +77,20 @@ backup 上的该设置不会改变这一决定。请为所有成员设置相同�
 
 只有 `interface` 参数是必需的。其他设置采用默认值：`vrid=1`、`priority=100`、`interval=1s` 和 `authentication=none`。请显式指定接口名称，因为接口被删除后 RouterOS 不会复用自动分配的名称。
 
-父接口上的真实地址是必需的；缺少该地址时，VRRP 接口将保持无效，状态注释为 `No IPv4 address!`。当虚拟地址与路由器其他接口上的地址属于同一子网时，该虚拟地址需要 `/32` 子网掩码。
+父接口上的真实地址是必需的。没有它，VRRP 接口将保持无效，状态注释为 `No IPv4 address!`。
+
+当虚拟地址与路由器另一接口上的地址属于同一子网时，虚拟地址需要使用 `/32` 子网掩码。RouterOS 为 `/ip/address` 中的每个活动地址添加直连路由，包括 VRRP 接口上的地址。在主节点上，使用子网掩码的虚拟地址（例如 `/24`）会在父接口上真实地址创建的路由旁，为同一子网添加第二条直连路由：
+
+```ros
+[admin@R1] > /ip/route/print where dst-address=192.168.1.0/24
+Flags: D - DYNAMIC; A - ACTIVE; c - CONNECT; + - ECMP
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+#      DST-ADDRESS    GATEWAY  ROUTING-TABLE  DISTANCE
+0 DAc+ 192.168.1.0/24 ether5   main                  0
+1 DAc+ 192.168.1.0/24 vrrp1    main                  0
+```
+
+两条路由的距离均为 0，因此 RouterOS 将它们标记为等价（`+`），并在两个接口之间分发本地生成的流量，例如 Ping 或 DNS 查询。随后，源地址会在虚拟地址和真实地址之间交替。使用 `/32` 子网掩码时，虚拟地址仅添加指向该单个地址的路由，子网通过父接口保持单条直连路由。虚拟地址在主节点上仍作为本地地址可达。
 
 :::note
 启用严格反向路径过滤（`rp-filter=strict`）时，发往虚拟地址的流量可能被丢弃：数据包从父接口进入，但指向虚拟地址的路由指向 VRRP 接口。在必须能够访问该虚拟地址的路由器上设置 `rp-filter=loose`。
@@ -126,7 +140,7 @@ VRRP 接口会自动接收链路本地地址，并将其用于通告。使用 `a
 
 日志显示同步状态，例如在主路由器上：
 
-```text
+```ros
 2026-11-13 14:52:10 vrrp,info vrrp1 now MASTER, master down timer
 2026-11-13 14:52:10 vrrp,info vrrp1 stop CTSYNC
 2026-11-13 14:52:10 vrrp,info vrrp1 starting CTSYNC MASTER

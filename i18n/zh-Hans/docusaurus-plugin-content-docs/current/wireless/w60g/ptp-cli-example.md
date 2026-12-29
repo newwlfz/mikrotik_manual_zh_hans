@@ -8,7 +8,10 @@ tags:
   - 'wireless'
   - 'ptp'
 source: https://manual.mikrotik.com/docs/wireless/w60g/ptp-cli-example
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "PtP CLI 示例"
 ---
 

@@ -3,10 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/https-post-and-azure-conf
 sidebar_position: 3
 title: "HTTPS post 与 Azure 配置"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+captured_at: '2026-12-29T08:34:11.736Z'
 sidebar_label: "HTTPS post 与 Azure 配置"
 ---
 
@@ -206,7 +203,7 @@ Azure 提供许多不同的选项和服务，其中许多选项和服务都有�
     }"
 :log info "$message";
 :put ("[*] Total message size: $[:len $message] bytes")
-/tool fetch http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
+/tool fetch check-certificate=yes http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
 
 :put ("[*] Done")
 ```
@@ -214,7 +211,7 @@ Azure 提供许多不同的选项和服务，其中许多选项和服务都有�
 需要考虑 1 行脚本：
 
 ```ros
-/tool fetch http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
+/tool fetch check-certificate=yes http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
 ```
 
 将 HTTP 头中的 `{sas_token}` 更改为在 SAS Token 部分生成的令牌。

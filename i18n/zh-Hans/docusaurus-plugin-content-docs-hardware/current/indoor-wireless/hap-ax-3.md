@@ -2,10 +2,7 @@
 title: "hAP ax³"
 slug: /hap-ax-3
 source: https://manual.mikrotik.com/hardware/hap-ax-3
-captured_at: '2026-12-24T07:49:32.659Z'
-translated_at: "2026-12-25T02:54:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+captured_at: '2026-12-29T08:34:12.101Z'
 ---
 
 本指南可下载为 <a href="/assets/files/hap-ax-3-12ffd15b8d3b589dbe27a797f2517161.pdf" target="_blank" rel="noopener">PDF 文件</a>。

@@ -2,7 +2,11 @@
 sidebar_key: "cli-reference/interface/ethernet"
 title: "ethernet"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 -----------
@@ -28,18 +32,20 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="auto-negotiation" typ="bool">接口是否根据 `advertise` 中的模式与对端协商链路模式。禁用时（强制模式），接口仅使用 `speed` 中的链路模式和 `fec-mode` 中的 FEC 模式：两端必须设置相同。两端协商的方式取决于接口以及线缆或模块，请参阅[自动协商和强制链路模式](./ethernet.md#auto-negotiation-and-forced-link-mode)。不要只在一端禁用自动协商，否则以太网接口可能无法正常工作。例如，一端强制为 `100M-baseT-full` 时，协商的一端会以半双工运行。自动协商禁用时不支持千兆和 NBASE-T 双绞线链路。默认值：`yes`。</ArgTableRow>
 <ArgTableRow arg="advertise" typ="multi { array-id }">接口在自动协商时提供的链路模式，请参阅[通告](./ethernet.md#advertise)。允许使用多个链路模式。通告比接口支持的更快的链路模式可能导致未定义的行为。</ArgTableRow>
 <ArgTableRow arg="tx-flow-control" typ="enum (off | on | auto) { off:0, on:1, auto:2 }">
-端口是否向对端发送 Pause 帧，以暂时停止其发送。仅当路由器的某个输出接口拥塞且数据包无法发送时，才会发送 Pause 帧。
-- `off`（默认）— 端口不发送 Pause 帧。
-- `on` — 端口发送 Pause 帧。
-- `auto` — 与 `on` 相同，但当 `auto-negotiation=yes` 时除外：此时流控制将结合对端通告的内容来确定。
-在已分配 PFC 配置文件的交换机端口上忽略此项（内置的 `disabled` 配置文件除外），请参阅[基于优先级的流控制（PFC）](../../bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc)。
+端口是否向对端发送暂停帧，以暂时停止其传输。仅当路由器的输出接口拥塞且数据包无法传输时，才会发送暂停帧。
+- `off`（默认）- 端口不发送暂停帧。
+- `on` - 端口发送暂停帧。
+- `auto` - 与 `on` 相同，但当 `auto-negotiation=yes` 时：此时流控会结合对端通告的内容进行协商。
+在分配了 PFC 配置文件的交换机端口上忽略（内置 `disabled` 配置文件除外），参见 [基于优先级的流控（PFC）](../../bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc)。
+在 Marvell-98DX3257 交换芯片的 1 Gbps 以太网接口上不工作（例如 CRS354 系列）。
 </ArgTableRow>
 <ArgTableRow arg="rx-flow-control" typ="enum (off | on | auto) { off:0, on:1, auto:2 }">
-端口是否处理接收到的 pause 帧，并在需要时暂停发送。
-- `off`（默认）- 端口忽略 pause 帧。
-- `on` - 端口处理 pause 帧。
-- `auto` - 与 `on` 相同，但当 `auto-negotiation=yes` 时例外：此时会结合对端通告的内容来确定流控。
-对于已分配 PFC 配置文件的交换机端口，该参数将被忽略（内置的 `disabled` 配置文件除外），详情请参阅[基于优先级的流控（PFC）](../../bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc)。
+端口是否处理接收到的暂停帧，并在需要时暂停其传输。
+- `off`（默认）- 端口忽略暂停帧。
+- `on` - 端口处理暂停帧。
+- `auto` - 与 `on` 相同，但当 `auto-negotiation=yes` 时：流量控制会结合对端通告的内容进行确定。
+在分配了 PFC 配置文件的交换机端口上忽略（内置 `disabled` 配置文件除外），参见 [基于优先级的流量控制（PFC）](../../bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc)。
+在 Marvell-98DX3257 交换芯片的 1 Gbps 以太网接口上不工作（例如 CRS354 系列）。
 </ArgTableRow>
 <ArgTableRow arg="cable-settings" typ="enum (short | standard | default) { short:0, standard:1, default:2 }">电缆长度设置。仅适用于 NS DP83815/6 网卡。默认值：`default`。</ArgTableRow>
 <ArgTableRow arg="mdix-enable" typ="bool">端口是否启用自动 MDI/MDI-X 交叉线纠正。仅部分硬件可更改，例如 RB500 的 ether1；在其他硬件上固定为 `yes`。默认值：`yes`。</ArgTableRow>
@@ -64,7 +70,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 , time-interval: time
  }" syscap="poe">定期对 PoE out 端口执行断电重启：每隔一个间隔，电源关闭 5 秒后再重新开启。与 `power-cycle-ping-enabled` 无关。默认值：`none`。</ArgTableRow>
 <ArgTableRow arg="sfp-rate-select" typ="enum (low | high)">控制 SFP 模块的速率选择引脚。默认值：`high`。</ArgTableRow>
-<ArgTableRow arg="sfp-ignore-rx-los" typ="bool"></ArgTableRow>
+<ArgTableRow arg="sfp-ignore-rx-los" typ="bool">是否忽略 SFP 模块报告的信号丢失（RX LOS）。默认：`no`。</ArgTableRow>
 <ArgTableRow arg="combo-mode" typ="enum (auto | copper | sfp) { auto:0, copper:1, sfp:2 }">
 选择 combo 接口使用哪个端口。
 - `auto`（默认）- 最先连接的端口建立链路。如果该链路发生故障，另一个端口会尝试建立新链路。重启后，任一端口都可能处于工作状态：先建立链路的那个端口。
@@ -127,7 +133,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="rx-bytes" typ="multi { counter: num
  }">接收字节总数。</ArgTableRow>
 <ArgTableRow arg="rx-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">已接收数据包总数。</ArgTableRow>
 <ArgTableRow arg="rx-too-short" typ="multi { counter: num
  }">接收到的短于最小 64 字节的帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-64" typ="multi { counter: num
@@ -173,7 +179,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="rx-jabber" typ="multi { counter: num
  }">接收到的 jabber 帧总数：即发送长度超过最大帧长的帧。</ArgTableRow>
 <ArgTableRow arg="rx-drop" typ="multi { counter: num
- }"></ArgTableRow>
+ }">已丢弃的接收数据包总数。</ArgTableRow>
 <ArgTableRow arg="rx-ip-header-checksum-error" typ="multi { counter: num
  }">接收到的 IP 报头校验和错误帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-tcp-checksum-error" typ="multi { counter: num
@@ -183,7 +189,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="tx-bytes" typ="multi { counter: num
  }">发送的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">已发送数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-too-short" typ="multi { counter: num
  }">发送的长度小于最小 64 字节的数据帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-64" typ="multi { counter: num
@@ -225,7 +231,7 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="tx-late-collision" typ="multi { counter: num
  }">在传输已进行一半后发生冲突的已传输帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-total-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">冲突总数。</ArgTableRow>
 <ArgTableRow arg="tx-pause-honored" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="tx-drop" typ="multi { counter: num
@@ -255,15 +261,15 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="tx-rx-1519-max" typ="multi { counter: num
  }">发送和接收的 1519 字节或更大帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom0-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 [交换机端口](/docs/cli-reference/interface/docs/cli-reference/interface/ethernet/switch/port) 的 `queue-custom-drop-counter0-includes` 选定的丢弃数据包计数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom0-drop-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 [switch port](/docs/cli-reference/interface/docs/cli-reference/interface/ethernet/switch/port) 的 `queue-custom-drop-counter0-includes` 选定的丢弃字节数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom1-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 [switch port](/docs/cli-reference/interface/docs/cli-reference/interface/ethernet/switch/port) 的 `queue-custom-drop-counter1-includes` 选定的丢弃数据包数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom1-drop-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 [switch port](/docs/cli-reference/interface/docs/cli-reference/interface/ethernet/switch/port) 的 `queue-custom-drop-counter1-includes` 选定的丢弃字节数。</ArgTableRow>
 <ArgTableRow arg="policy-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 [switch port](/docs/cli-reference/interface/docs/cli-reference/interface/ethernet/switch/port) 的 `policy-drop-counter-includes` 选定的丢弃数据包数。</ArgTableRow>
 <ArgTableRow arg="custom-drop-packet" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="current-learned" typ="multi { counter: num
@@ -329,39 +335,39 @@ captured_at: '2026-12-23T17:12:36.472Z'
 <ArgTableRow arg="tx-queue7-byte" typ="multi { counter: num
  }">队列 7 上传输的总字节数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输过程中丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输过程中丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue0-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 0 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue0-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 0 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue1-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 1 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue1-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 1 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue2-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 2 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue2-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 2 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue3-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 3 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue3-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 3 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue4-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 4 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue4-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 4 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue5-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 5 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue5-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 5 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue6-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 6 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue6-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 6 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue7-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 7 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue7-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 7 上丢弃的字节总数。</ArgTableRow>
 </ArgTable>

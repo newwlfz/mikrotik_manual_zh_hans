@@ -2,10 +2,7 @@
 title: "nRAY 系列"
 slug: /nray-series
 source: https://manual.mikrotik.com/hardware/nray-series
-captured_at: '2026-12-24T07:49:32.659Z'
-translated_at: "2026-12-25T02:54:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+captured_at: '2026-12-29T08:34:12.101Z'
 sidebar_label: "nRAY 系列"
 ---
 

@@ -4,10 +4,11 @@ sidebar_position: 5
 title: "MQTT 和 Azure 配置"
 description: "将 MikroTik MQTT 数据发布到 Microsoft Azure IoT，涵盖 Azure 账户设置、设备凭据和 MQTT 代理配置。"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "MQTT 和 Azure 配置"
 ---
 
@@ -82,20 +83,20 @@ Azure 提供许多不同的选项和服务，其中许多选项和服务都有�
 
 ### 证书 {#certificates-1}
 
-由于使用 SSL 连接，需要用到之前生成的设备证书及其私钥。同时还将使用 [Baltimore CyberTrust Root 证书](https://learn.microsoft.com/en-us/azure/security/fundamentals/azure-certificate-authority-details?tabs=root-and-subordinate-cas-list)。
+由于我们使用 SSL 连接，需要之前生成的设备证书及其私钥。Azure IoT Hub 使用 *DigiCert Global Root G2* 颁发的证书，Microsoft 还建议信任 *Microsoft RSA Root Certificate Authority 2017*。从 [Azure 证书颁发机构列表](https://learn.microsoft.com/en-us/azure/security/fundamentals/azure-ca-details) 下载这两个根证书。
 
-转到“Files”菜单，并在其中添加以下证书：*Baltimore CyberTrust Root certificate、先前生成的设备证书及其私钥*。
+转到 "Files" 菜单，并在那里添加以下证书 - *两个根证书、之前生成的设备证书及其私钥*。截图显示的是 Baltimore CyberTrust Root 证书，Azure IoT Hub 已不再使用。
 
 ![WinBox File List with the Baltimore CyberTrust root certificate and the device certificate and key files](/img/436f4a58da3dbccc.webp)
 
-转到 System>Certificates 并导入全部 3 个文件（通过“Import”按钮，逐个导入）：
+转到 System>Certificates，通过 "Import" 按钮逐个导入所有文件：
 
 ![WinBox Certificates list with the imported root and device certificates](/img/7063592cc6f64e86.webp)
 
 :::info
 *请再次确认“Common Name”是否与在 Azure 门户上为设备配置的 Device ID 一致。在本例中，Device ID 为“testor”，并且与“Common Name”字段匹配。*
 :::
-确保两个证书均受信任（T），并且私钥（K）已添加到设备证书中。
+确保证书被信任（T），并且私钥（K）已添加到设备证书。
 
 ### MQTT Broker
 
@@ -226,7 +227,9 @@ Azure 提供许多不同的选项和服务，其中许多选项和服务都有�
     }
 }
 
-:set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+:if ($advCount > 0) do={
+    :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
+}
 :put ("[*] Found $advCount new advertisements \
     (processing time: $[([/system clock get time] - $btProcessingStart)])")
 

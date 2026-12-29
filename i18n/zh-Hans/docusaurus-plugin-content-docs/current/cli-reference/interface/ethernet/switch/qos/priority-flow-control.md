@@ -3,10 +3,11 @@ sidebar_key: "cli-reference/interface/ethernet/switch/qos/priority-flow-control"
 sidebar_position: 4
 title: "priority-flow-control"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 -----------
@@ -18,10 +19,10 @@ translation_model: "iceman-contributor-free"
 [PFC](../../../../../bridging-and-switching/quality-of-service.md#priority-based-flow-control-pfc) 配置按配置文件组织。不同交换机端口可分配至不同的 PFC 配置文件。硬件 Tx 管理器的最大数量取决于交换机芯片型号。名为“**disabled**”的内置配置文件无法更改。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
-<ArgTableRow arg="*" typ="default"></ArgTableRow>
-<ArgTableRow arg="X" typ="disabled"></ArgTableRow>
-<ArgTableRow arg="I" typ="inactive"></ArgTableRow>
-<ArgTableRow arg="H" typ="hw-offloaded"></ArgTableRow>
+<ArgTableRow arg="*" typ="default">内置默认条目。</ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">该条目已禁用。</ArgTableRow>
+<ArgTableRow arg="I" typ="inactive">该条目处于非活动状态。</ArgTableRow>
+<ArgTableRow arg="H" typ="hw-offloaded">该条目已卸载到交换芯片。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="参数" c2="类型" c3="描述">
@@ -39,5 +40,5 @@ translation_model: "iceman-contributor-free"
 </ArgTable>
 
 <ArgTable c1="只读参数" c2="类型" c3="描述">
-<ArgTableRow arg="hw-id" typ="num"></ArgTableRow>
+<ArgTableRow arg="hw-id" typ="num">交换芯片中该条目的 ID。</ArgTableRow>
 </ArgTable>

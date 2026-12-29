@@ -7,10 +7,11 @@ tags:
   - 'configuration-profiles'
   - 'access-lists'
 source: https://manual.mikrotik.com/docs/wireless/wifi
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 `/interface/wifi` 菜单用于配置 **Wi-Fi 6 及更高版本**（802.11ax/be）设备的 Wi-Fi 接口、**Wi-Fi HaLow**（802.11ah）接口，以及运行 `wifi-qcom-ac` 驱动包的 Wi-Fi 5（802.11ac）设备的 Wi-Fi 接口。
@@ -79,7 +80,7 @@ Columns: INTERFACE, SSID, MAC-ADDRESS, UPTIME, LAST-ACTIVITY, SIGNAL,
 0 A wifi1  MikroTik  02:00:00:00:02:00  43s  0ms  -18  wpa3-psk   5ghz-ax
 ```
 
-默认配置使用 `/interface/wifi/network` 菜单的设备（如 hAP be³ Media）具有动态接口，无法通过此方式更改。请改为更改网络，参见“网络”。
+由 `/interface/wifi/network` 菜单创建的网络所对应的接口是动态的（标志 `D`），不能以这种方式更改。请改为更改网络，参见网络。
 
 ### 重置接口 {#reset-an-interface}
 
@@ -184,6 +185,10 @@ Flags: M - MASTER; B - BOUND; I - INACTIVE
 
 `/interface/wifi/network` 菜单定义一次 Wi-Fi 网络（包括其 SSID、安全性和数据路径设置），RouterOS 会为该网络适用的每个射频创建接口。每个射频的设置（例如国家/地区）应放入 `/interface/wifi/network/radio`。
 
+:::warning
+网络对已配置接口的无线电无效，例如默认配置。如果 `/interface/wifi/print` 显示已启用的接口没有标志 `D`，请先在此处添加家庭网络，然后按“Converting to/from network-managed Wi-Fi”所述转换无线电。要保留现有 Wi-Fi 并仅添加另一个网络，请改为添加虚拟接口，参见 [为智能家居设备添加网络](./wifi/configuring-standalone-access-point.md#add-a-network-for-smart-home-devices)。
+:::
+
 ```ros
 # 所有射频使用同一个网络，并将其接口加入网桥
 /interface/wifi/network
@@ -213,7 +218,24 @@ Columns: NAME, CONFIGURATION.SSID
 
 网络适用于与其 `labels` 匹配的射频。每个射频都有一个表示其频段的标签（`2ghz`、`5ghz`、`6ghz`），以及一个包含其 MAC 地址的标签，而 `all` 匹配所有射频。标签前的 `-` 会排除具有该标签的射频。`/interface/wifi/network/radio` 中的 `extra-labels` 可向该条目匹配的射频添加自己的标签。射频上的第二个网络会成为该射频上的虚拟接口。
 
-例如，在所有无线电（6 GHz 除外）上配置访客网络，并仅在 2.4 GHz 上为智能家居设备配置网络：
+例如，在除 6 GHz 之外的所有无线电上添加访客网络，并仅在 2.4 GHz 上添加智能家居设备网络。访客将获得拥有各自地址的独立网桥：
+
+```ros
+/interface/bridge
+add name=bridge-guest
+/ip/address
+add address=192.168.89.1/24 interface=bridge-guest
+/ip/pool
+add name=guest ranges=192.168.89.10-192.168.89.254
+/ip/dhcp-server
+add name=guest interface=bridge-guest address-pool=guest
+/ip/dhcp-server/network
+add address=192.168.89.0/24 gateway=192.168.89.1 dns-server=192.168.89.1
+```
+
+仅靠独立网桥无法将访客隔离在本地网络之外，因为路由器会在其网络之间转发流量。在将密码提供给访客之前，请添加 [将访客网络与本地网络隔离](../firewall-and-quality-of-service/firewall/filter.md#keep-a-guest-network-away-from-the-local-network) 中的防火墙规则。这些规则还允许访客使用路由器的 DNS 服务器，而默认防火墙会阻止访客使用它。
+
+然后添加两个 Wi-Fi 网络：
 
 ```ros
 /interface/wifi/network/radio
@@ -221,7 +243,8 @@ add labels=2ghz extra-labels=iot
 /interface/wifi/network
 add ssid=Guest labels=-6ghz \
     security.authentication-types=wpa2-psk,wpa3-psk \
-    security.passphrase="passphrase for guests" datapath.bridge=bridge
+    security.passphrase="passphrase for guests" \
+    datapath.bridge=bridge-guest
 add ssid=Home-IoT labels=iot mlo=no \
     security.authentication-types=wpa2-psk \
     security.passphrase="passphrase for smart home devices" \
@@ -249,6 +272,8 @@ Columns: NAME, MASTER-INTERFACE, CONFIGURATION.SSID
 7 MDB  wifi3                             MikroTik          
 ```
 
+要检查访客网络，将手机连接到该网络。它必须能打开网页，且不能访问本地网络中的设备。
+
 网络菜单中的更改会立即应用于其接口。无法在 `/interface/wifi` 中更改网络的接口：对其执行 `set` 会失败，并提示 `can not change dynamic interface`。
 
 ### 转换为网络管理的 Wi-Fi 及反向转换 {#converting-tofrom-network-managed-wi-fi}
@@ -262,7 +287,7 @@ RouterOS 按以下顺序决定如何处理无线电：
 
 因此，网络只会更改其已管理的射频，以及仅有第 4 步所述禁用接口的射频。如果射频已有自己的已启用接口，或已有由配置规则创建的接口，则添加网络不会在该射频上创建接口。
 
-要让网络管理此类射频，请删除配置规则并重新配置射频：
+要让网络管理这些无线电，先将家庭网络添加到网络菜单。下一步会删除接口的 Wi-Fi 设置，因此请从以太网端口连接的计算机上执行。删除供应规则并重新供应无线电：
 
 ```ros
 /interface/wifi/provisioning/remove [find]

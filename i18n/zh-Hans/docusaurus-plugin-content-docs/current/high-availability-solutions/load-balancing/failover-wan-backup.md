@@ -6,10 +6,11 @@ description: "RouterOS 中的 WAN 故障转移：当第一条互联网链路发�
 tags:
   - 'failover'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "故障转移（WAN 备份）"
 ---
 
@@ -39,7 +40,7 @@ add chain=srcnat action=masquerade out-interface=ether2
 /interface/list/member/add list=WAN interface=ether2
 ```
 
-本页中的路由是静态的，需要每个网关的地址。如果某条链路通过 DHCP 或 PPPoE 客户端获取设置，请在客户端中设置 `add-default-route=no`，以免其自身的默认路由与本页中的路由发生冲突。
+本页的路由为静态路由，需要每个网关的地址。如果链路通过 DHCP 或 PPPoE 客户端获取设置，请参阅本页关于 DHCP 和 PPPoE 链路的部分。
 
 ## 检查网关 {#check-the-gateways}
 
@@ -128,6 +129,106 @@ add distance=2 gateway=208.67.220.220 target-scope=11 \
 ```
 
 距离为 1 的两条路由构成一条 ECMP 路由（标志 `+`），前提是 ISP1 的两台主机均有应答。当其中一台主机停止应答时，ISP1 的另一条路由保持活动状态，流量继续使用 ISP1。只有当 ISP1 的两台主机均不应答时，流量才会通过距离为 2 的活动路由转移到 ISP2。
+
+## 使用 DHCP 和 PPPoE 的链路 {#links-with-dhcp-and-pppoe}
+
+本例中，ISP1 位于 `ether1`，并通过 DHCP 分配地址，与默认配置相同。ISP2 位于 `ether2`，并使用 PPPoE。
+
+### 使用客户端的默认路由 {#use-the-default-routes-of-the-clients}
+
+默认配置下，`ether2` 是 LAN 网桥的一个端口。如果计算机连接到该端口，请将网线移到另一个 LAN 端口。然后将 `ether2` 从网桥中移除：
+
+```ros
+/interface/bridge/port/remove [find interface=ether2]
+```
+
+每个客户端都会添加自己的默认路由。为备份链路的路由设置更高的 distance，并将 PPPoE 接口添加到 `WAN` 列表，因为流量经由该接口离开，而不是经由 `ether2`：
+
+```ros
+/interface/pppoe-client
+add name=pppoe-out1 interface=ether2 user=user1 \
+    password=Example-pass-1 add-default-route=yes \
+    default-route-distance=2 use-peer-dns=yes disabled=no
+/interface/list/member
+add list=WAN interface=pppoe-out1
+```
+
+如果 ISP2 也使用 DHCP，请用 DHCP Client 替代 PPPoE 客户端：
+
+```ros
+/ip/dhcp-client
+add interface=ether2 default-route-distance=2
+/interface/list/member
+add list=WAN interface=ether2
+```
+
+两条路由都在路由表中，且 distance 为 1 的路由处于活动状态：
+
+```ros
+[admin@MikroTik] > /ip/route/print where dst-address=0.0.0.0/0
+Flags: D - DYNAMIC; A - ACTIVE; d - DHCP, v - VPN
+Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
+    DST-ADDRESS  GATEWAY     ROUTING-TABLE  DISTANCE
+DAd 0.0.0.0/0    10.111.0.1  main                  1
+D v 0.0.0.0/0    pppoe-out1  main                  2
+```
+
+当 `ether1` 失去链路时，ISP2 的路由变为活动。
+
+路由器还可以检查 ISP1 的网关是否响应。先 Ping `GATEWAY` 列中的地址。仅当它响应时，才启用检查；否则 ISP1 的路由变为非活动：
+
+```ros
+/ip/dhcp-client/set [find interface=ether1] check-gateway=ping
+```
+
+此设置无法检测网关之后的故障。
+
+### 检查互联网上的主机 {#check-hosts-on-the-internet-1}
+
+要同时检测网关之后的故障，请使用递归路由。DHCP 链路的网关可能变化，因此 DHCP 客户端的脚本会将其写入主机路由。对于 PPPoE 链路，网关就是接口：
+
+```ros
+/ip/route
+add dst-address=8.8.8.8 scope=10 gateway=ether1 comment="ISP1 host"
+add dst-address=8.8.4.4 scope=10 gateway=pppoe-out1
+add distance=1 gateway=8.8.8.8 target-scope=11 check-gateway=ping
+add distance=2 gateway=8.8.4.4 target-scope=11 check-gateway=ping
+/ip/dhcp-client
+set [find interface=ether1] add-default-route=no script={
+    :if ($bound = 1) do={
+        /ip/route/set [find comment="ISP1 host"] \
+            gateway=$"gateway-address"
+    }
+}
+release [find interface=ether1]
+/interface/pppoe-client
+set pppoe-out1 add-default-route=no
+```
+
+脚本在客户端每次获取租约时运行。`release` 会使客户端请求新租约，以便脚本立即运行。通过 ISP1 的连接会短暂中断。
+
+如果 ISP2 也使用 DHCP，其主机路由也需要脚本。使用这些命令替换包含 `pppoe-out1` 的行：
+
+```ros
+/ip/route
+add dst-address=8.8.4.4 scope=10 gateway=ether2 comment="ISP2 host"
+/ip/dhcp-client
+set [find interface=ether2] add-default-route=no script={
+    :if ($bound = 1) do={
+        /ip/route/set [find comment="ISP2 host"] \
+            gateway=$"gateway-address"
+    }
+}
+release [find interface=ether2]
+```
+
+检查主机路由使用的是真实网关，而不是接口 `ether1`：
+
+```ros
+/ip/route/print detail where comment="ISP1 host"
+```
+
+当服务商提供另一个网关时，脚本更新路由。当 ISP1 的网关后方互联网不可用时，流量在约 30 秒内切换到 ISP2。
 
 ## 已打开的连接会怎样 {#what-happens-to-open-connections}
 

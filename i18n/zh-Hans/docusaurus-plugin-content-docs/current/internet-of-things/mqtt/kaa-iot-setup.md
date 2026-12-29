@@ -8,10 +8,7 @@ tags:
   - 'http'
   - 'scripting'
 source: https://manual.mikrotik.com/docs/internet-of-things/mqtt/kaa-iot-setup
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+captured_at: '2026-12-29T08:34:11.736Z'
 sidebar_label: "Kaa IoT 设置"
 ---
 
@@ -88,7 +85,7 @@ b) 在“**Home>Device management>Devices**”下，单击“**Add device**”�
 只需运行以下命令：
 
 ```ros
-/tool/fetch url="https://next.kaaiot.com/kpc/kp1/<app-version>/epmx/<token>/update/keys" http-method=post  http-header-field="Content-Type: application/json" http-data="{\"test\":\"data\"}" output=user mode=https
+/tool/fetch url="https://next.kaaiot.com/kpc/kp1/<app-version>/epmx/<token>/update/keys" http-method=post  http-header-field="Content-Type: application/json" http-data="{\"test\":\"data\"}" output=user mode=https check-certificate=yes
 ```
 
 其中，请将 `<app-version>`（可在“**Home>Device management>Devices>Specific device**”选项卡中查看）和 `<token>`（在平台上创建设备后生成）替换为各自对应的值。
@@ -127,7 +124,7 @@ add dont-require-permissions=no name=systeminfo owner=admin policy=\
     \n:put (\"[*] Sending message...\")\r\
     \n/tool/fetch url=\"https://next.kaaiot.com/kpc/kp1/<app-version>/epmx/<token>/up\
     date/keys\" http-method=post  http-header-field=\"Content-Type: application/json\" http-data=\
-    \"\$message\" output=user mode=https\r\
+    \"\$message\" output=user mode=https check-certificate=yes\r\
     \n:put (\"[*] Done\")"
 ```
 

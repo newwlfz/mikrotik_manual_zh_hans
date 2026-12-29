@@ -8,10 +8,11 @@ tags:
   - 'access-point'
   - 'ssid'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-standalone-access-point
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "配置独立接入点"
 ---
 
@@ -36,7 +37,7 @@ Wi-Fi 路由器是大多数家庭拥有的设备，用于将家庭网络连接�
 - 将计算机连接到接入点的另一个 LAN 端口，然后使用 [WinBox](../../management-tools/winbox.md) 从 **Neighbors** 选项卡通过其 MAC 地址登录。最后一步会移除接入点上的地址 `192.168.88.1`，并且当地址更改时，MAC 连接仍可正常工作。
 - 记下主路由器 Wi-Fi 的网络名称（SSID）和密码短语。
 
-对于默认配置使用 `/interface/wifi/network` 菜单的设备（例如 hAP be³ Media），请在该菜单中设置网络名称、密码短语和任何额外网络，而不是在接口上设置，详情请参阅[使用 hAP be³ Media 的初始步骤](./first-steps-hap-be3-media.md)。
+如果 Wi-Fi 接口在 `/interface/wifi/print` 中带有标志 `D`，则它们由 `/interface/wifi/network` 菜单创建。请在该菜单中设置网络名称、密码短语和任何额外网络，而不是在接口上设置。对于 hAP be³ Media，请参阅 [hAP be³ Media 入门指南](./first-steps-hap-be3-media.md)。
 
 ## 设置 Wi-Fi {#set-up-the-wi-fi}
 

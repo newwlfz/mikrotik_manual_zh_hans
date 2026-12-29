@@ -3,13 +3,10 @@ title: "新闻简报 2025 年 12 月"
 date: 2025-12-04T00:00:00.000Z
 slug: /news130
 source: https://manual.mikrotik.com/blog/news130
-captured_at: '2026-12-24T07:50:10.006Z'
+captured_at: '2026-12-29T08:34:57.993Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter
-translated_at: "2026-12-25T02:54:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
 sidebar_label: "新闻简报 2025 年 12 月"
 ---
 

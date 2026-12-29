@@ -8,7 +8,11 @@ tags:
   - 'route-selection'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "路由选择与过滤"
 ---
 
@@ -294,13 +298,15 @@ Ab afi=ip contribution=active dst-address=192.0.2.0/24 routing-table=main
   - `regexp "<pattern>"` - 删除匹配正则表达式的大团体。
   - `<community-large-list name>` - 删除该列表中的大团体，包括与该列表中 `regexp` 条目匹配的大团体。
 
-多个值之间用逗号分隔。例如，从 `community-ext-list` 中删除所有站点起源值、其他类型的扩展团体和路由目标：
+每个 `delete` 命令只接受一种参数：团体属性值、列表名称、`regexp` 或关键字。可以用逗号分隔提供多个关键字，但不能将关键字与列表名称组合使用。每种类型使用单独的 `delete` 命令。`filter` 命令不支持关键字。
+
+例如，从 `community-ext-list` 中删除所有起源站点值、其他类型的扩展团体属性，以及路由目标：
 
 ```ros
 /routing/filter/community-ext-list
 add list=myRTList communities="rt:1.1.1.1:222"
 /routing/filter/rule
-add chain=myChain rule="delete bgp-ext-communities soo,other,myRTList;"
+add chain=myChain rule="delete bgp-ext-communities soo,other; delete bgp-ext-communities myRTList;"
 ```
 
 删除管理域 65551 的所有大团体，无论另外两部分是什么：

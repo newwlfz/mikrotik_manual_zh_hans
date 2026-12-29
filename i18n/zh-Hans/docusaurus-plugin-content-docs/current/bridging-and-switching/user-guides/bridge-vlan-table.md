@@ -7,7 +7,10 @@ tags:
   - 'bridge-vlan-filtering'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-vlan-table
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "网桥 VLAN 表"
 ---
 

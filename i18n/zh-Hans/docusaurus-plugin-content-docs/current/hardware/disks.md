@@ -7,10 +7,11 @@ tags:
   - 'storage'
   - 'filesystem'
 source: https://manual.mikrotik.com/docs/hardware/disks
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "磁盘"
 ---
 
@@ -18,10 +19,10 @@ sidebar_label: "磁盘"
 
 RouterOS 会检测连接到路由器的存储驱动器（USB、SATA、NVMe 和 microSD 驱动器），并在启动时或插入时自动挂载它们。可使用任意数量的驱动器，上限取决于路由器的支持能力，例如用于 User Manager 数据库、Web Proxy 缓存、Container 存储或日志文件。
 
-本页介绍驱动器本身：如何检测、格式化和管理。网络存储协议（iSCSI、NFS、SMB、NVMe over TCP）、RAID 和高级文件系统属于 [存储](../storage.md) 软件包，相关内容在 [存储](../storage.md) 章节中介绍。
+本页介绍驱动器本身：如何检测、格式化和管理。网络存储协议（iSCSI、NFS、NVMe over TCP）、RAID 和高级文件系统属于 [存储](../storage.md) 软件包，并在 [存储](../storage.md) 章节中介绍。[SMB](../storage/smb.md) 是基础系统的一部分。
 
 :::info
-**Storage 软件包**增加了磁盘监控、RAID、rsync、iSCSI、NVMe over TCP、NFS、SMB 客户端以及 Btrfs 和 XFS 文件系统。详情请参阅 [存储](../storage.md) 章节。
+**存储软件包** 增加了磁盘监控、RAID、rsync、iSCSI、NVMe over TCP、NFS 以及 Btrfs 和 XFS 文件系统。详情请参阅 [存储](../storage.md) 章节。
 :::
 
 :::danger

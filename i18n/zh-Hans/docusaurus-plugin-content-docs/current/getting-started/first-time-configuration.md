@@ -7,10 +7,11 @@ tags:
   - 'dhcp'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/getting-started/first-time-configuration
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "首次配置"
 ---
 
@@ -135,7 +136,7 @@ WinBox 无需安装：
 /user/set admin password="Replace-With-Your-Own-Password"
 ```
 
-在 CLI 中，引号内的 `$` 会开始一个变量名，命令将因语法错误而失败。请在密码中的每个 `$` 前加一个反斜杠，例如 `password="Abc-123\$xyz"` 将密码设置为 `Abc-123$xyz`。
+在 CLI 中，密码中的每个 `$`、`"` 和 `\` 前面都要加反斜杠。例如，`password="Abc-123\$xyz"` 会将密码设置为 `Abc-123$xyz`。不加反斜杠时，`$` 会开始一个变量名。如果后面跟的是字母或数字，路由器会把 `$` 和变量名替换为变量的值（通常为空），并设置一个更短的密码，且不报错。如果后面跟的是其他字符，命令会因语法错误而失败。
 
 或者更改当前登录用户的密码。`/password` 命令会要求输入旧密码，并两次输入新密码：
 
@@ -365,27 +366,39 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 
 ### 端口转发 {#port-forwarding}
 
-有时需要从互联网通过特定端口访问本地设备。为设备配置[静态 DHCP 租约](../network-management/dhcp/server.md#give-a-device-a-fixed-address)，使其地址保持不变。例如，地址为 `192.168.88.254` 的计算机应接受远程桌面（RDP）连接，该连接使用 TCP 端口 3389。目的 NAT 规则会将这些连接转发到该计算机：
+有时，本地设备需要通过互联网上的特定端口访问。
+
+:::warning
+转发的端口对互联网上的所有人开放。只转发加密连接、要求密码且会获得安全更新的服务。不要转发远程桌面、文件共享或设备的管理页面。要从外部访问这些服务，请使用 VPN 连接到你的网络，例如 [Back To Home（远程回家）](../network-management/cloud/back-to-home.md) 或 [WireGuard](../virtual-private-networks/wireguard.md)。
+:::
+
+端口转发需要路由器具有公网地址。在 `/ip/address/print` 中查看互联网接口的地址。如果地址以 `10.`、`192.168.`、`172.16.` 到 `172.31.`，或 `100.64.` 到 `100.127.` 开头，则路由器前面还有另一个 NAT，仅靠这条规则不够。还需要在该设备上转发端口，或向你的提供商申请公网地址。
+
+为设备分配一个[静态 DHCP 租约](../network-management/dhcp/server.md#give-a-device-a-fixed-address)，使其地址不会变化。例如，地址为 `192.168.88.254` 的 Web 服务器应接受 HTTPS 连接，该协议使用 TCP 端口 443。目标 NAT 规则将这些连接转发到该服务器：
 
 ```ros
 /ip/firewall/nat/add chain=dstnat action=dst-nat protocol=tcp \
-    dst-port=3389 in-interface-list=WAN to-addresses=192.168.88.254 \
-    to-ports=3389
+    dst-port=443 in-interface-list=WAN to-addresses=192.168.88.254 \
+    to-ports=443
 ```
 
-`in-interface-list=WAN` 将该规则限制为仅匹配来自互联网的连接。如果没有该条件，规则还会捕获本地设备发往互联网上任何服务器 3389 端口的连接，并将其改为转发到 `192.168.88.254`。如果尚未创建 `WAN` 列表，请使用 `in-interface=ether1`。
+如果只有特定地址需要访问，请在规则中添加 `src-address=`，并填入客户端的地址或网络。
 
-`dst-port` 是路由器公网地址上的端口，`to-ports` 是设备上的端口，因此两者可以不同。例如，设置 `dst-port=13389` 后，互联网上的 RDP 客户端连接端口 13389，即可到达 `192.168.88.254` 的端口 3389。
+`in-interface-list=WAN` 将规则限制为来自互联网的连接。若不设置，规则还会捕获本地设备连接到互联网上任意服务器的 443 端口，并将它们转发到 `192.168.88.254`。默认配置包含 `WAN` 列表。如果路由器没有该列表，请改用互联网接口，例如 `in-interface=ether1` 或 `in-interface=pppoe-out1`。
 
-当互联网上的客户端连接到路由器的端口 3389 时，该规则的计数器会增加：
+`dst-port` 是路由器公网地址上的端口，`to-ports` 是设备上的端口，因此两者可以不同。例如，使用 `dst-port=8443` 时，互联网上的客户端连接到端口 8443，并访问 `192.168.88.254` 上的端口 443。
+
+从网络外部测试该规则，例如使用移动数据的手机：打开 `https://` 后跟路由器的公网地址。当互联网上的客户端连接到路由器的 443 端口时，规则的计数器会增加：
 
 ```ros
 [admin@MikroTik] > /ip/firewall/nat/print stats
 Columns: CHAIN, ACTION, BYTES, PACKETS
 # CHAIN   ACTION      BYTES  PACKETS
-0 srcnat  masquerade     56        1
+0 srcnat  masquerade      0        0
 1 dstnat  dst-nat        60        1
 ```
+
+如果计数器保持为 0，说明连接未到达路由器。如果计数器增加但页面未打开，检查服务器是否运行、是否具有规则中的地址，以及其自身防火墙是否接受该连接。要在本地网络内打开公网地址，还需要一条 [hairpin NAT](../firewall-and-quality-of-service/firewall/nat.md#hairpin-nat) 规则。
 
 :::tip
 如果防火墙默认丢弃转发流量，那么它还必须接受这些转发连接。默认配置会接受由 `dst-nat` 规则转换后的连接。
@@ -518,6 +531,8 @@ Ping 只能告诉你目标**不可达**，而不能说明原因。如果路由�
 4. 如果不能，请检查 DNS：计算机需要可用的 DNS 服务器，或者路由器必须应答 DNS 请求（在 [`/ip/dns`](../cli-reference/ip/dns.md) 中设置 `allow-remote-requests=yes`）。然后检查路由器是否具有源 NAT（masquerade）规则。
 5. 如果 DNS 和 NAT 均正常，计算机能否 Ping 通 ISP 的网关？如果不能，请返回第 2 步。
 6. 如果能，请对目标运行 `/tool/traceroute`。如果跟踪在 ISP 网络中超时，请联系你的 ISP。
+
+更多检查，以及连接可用但速度慢的情况，请参阅 [Internet is slow or down](/docs/diagnostics-monitoring-and-troubleshooting/internet-slow-or-down)。
 
 :::tip
 如果不确定如何配置路由器，MikroTik [顾问](https://mikrotik.com/consultants)可以提供帮助。

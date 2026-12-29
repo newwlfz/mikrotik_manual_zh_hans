@@ -2,10 +2,11 @@
 sidebar_key: "cli-reference/interface/ethernet/switch/port"
 title: "port"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/port
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 -----------
@@ -101,7 +102,7 @@ translation_model: "iceman-contributor-free"
 </ArgTable>
 
 <ArgTable c1="只读参数" c2="类型" c3="描述">
-<ArgTableRow arg="name" typ="string"></ArgTableRow>
+<ArgTableRow arg="name" typ="string">交换机端口的名称。</ArgTableRow>
 <ArgTableRow arg="ingress-customer-tpid" typ="num"></ArgTableRow>
 <ArgTableRow arg="egress-customer-tpid" typ="num"></ArgTableRow>
 <ArgTableRow arg="ingress-service-tpid" typ="num"></ArgTableRow>
@@ -109,153 +110,153 @@ translation_model: "iceman-contributor-free"
 <ArgTableRow arg="learn" typ="bool"></ArgTableRow>
 <ArgTableRow arg="isolation-leakage-profile" typ="num"></ArgTableRow>
 <ArgTableRow arg="driver-rx-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">设备 CPU 接收的总字节数。</ArgTableRow>
 <ArgTableRow arg="driver-rx-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">设备 CPU 接收的总数据包数。</ArgTableRow>
 <ArgTableRow arg="driver-tx-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">设备 CPU 发送的总字节数。</ArgTableRow>
 <ArgTableRow arg="driver-tx-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">设备 CPU 发送的总数据包数。</ArgTableRow>
 <ArgTableRow arg="rx-bytes" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收字节总数。</ArgTableRow>
 <ArgTableRow arg="rx-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">已接收数据包总数。</ArgTableRow>
 <ArgTableRow arg="rx-too-short" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的短于最小 64 字节的帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-64" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的 64 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-65-127" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的 65 至 127 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-128-255" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收的 128 至 255 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-256-511" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收的 256 至 511 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-512-1023" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收的 512 至 1023 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-1024-1518" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收的 1024 至 1518 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-1519-max" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的 1519 字节或更大帧的总数。</ArgTableRow>
 <ArgTableRow arg="rx-too-long" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的超过网络设备支持的最大帧大小的帧总数，请参阅 `/interface` 中的 `max-l2mtu`。</ArgTableRow>
 <ArgTableRow arg="rx-broadcast" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的广播帧的总数。</ArgTableRow>
 <ArgTableRow arg="rx-pause" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的暂停帧的总数。</ArgTableRow>
 <ArgTableRow arg="rx-multicast" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的组播帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-fcs-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的校验和错误的帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-align-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的对齐错误事件总数：位未按八位组边界对齐的帧。</ArgTableRow>
 <ArgTableRow arg="rx-fragment" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的分片帧总数（与 IP 分片无关）。</ArgTableRow>
 <ArgTableRow arg="rx-overflow" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的溢出帧总数，当设备资源不足以接收帧时可能导致该情况。</ArgTableRow>
 <ArgTableRow arg="rx-control" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的控制帧或暂停帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-unknown-op" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的以太网协议未知的帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-length-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的帧长度错误的帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-code-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的代码错误帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-carrier-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的载波侦听错误帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-jabber" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的 jabber 帧总数：即发送长度超过最大帧长的帧。</ArgTableRow>
 <ArgTableRow arg="rx-drop" typ="multi { counter: num
- }"></ArgTableRow>
+ }">被丢弃的接收数据包总数。</ArgTableRow>
 <ArgTableRow arg="rx-ip-header-checksum-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的 IP 报头校验和错误帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-tcp-checksum-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的带有 TCP 首部校验和错误的数据帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-udp-checksum-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的带有 UDP 首部校验和错误的数据帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-bytes" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">已传输数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-too-short" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的长度小于最小 64 字节的数据帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-64" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 64 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-65-127" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 65 到 127 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-128-255" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 128 到 255 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-256-511" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 256 到 511 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-512-1023" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 512 至 1023 字节帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-1024-1518" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 1024 至 1518 字节帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-1519-max" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 1519 字节或更大帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-too-long" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的超过最大帧大小的帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-broadcast" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输的广播帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-pause" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输的暂停帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-multicast" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输的多播帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-underrun" typ="multi { counter: num
- }"></ArgTableRow>
+ }">欠载帧总数，当设备资源不足以传输帧时可能出现。</ArgTableRow>
 <ArgTableRow arg="tx-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发生冲突的已传输帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-excessive-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发生多次冲突且始终未能成功传输的已传输帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-multiple-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发生多次冲突后成功发送的帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-single-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">仅发生一次冲突、随后成功发送的已发送帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-excessive-deferred" typ="multi { counter: num
- }"></ArgTableRow>
+ }">因介质繁忙而被延迟过长时间的发送帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-deferred" typ="multi { counter: num
- }"></ArgTableRow>
+ }">因介质繁忙而在首次传输尝试时被延迟的已传输帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-late-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">在传输已进行一半后发生冲突的已传输帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-total-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">碰撞总数。</ArgTableRow>
 <ArgTableRow arg="tx-pause-honored" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="tx-drop" typ="multi { counter: num
- }"></ArgTableRow>
+ }">因输出队列已满而被丢弃的已传输帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-jabber" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="tx-fcs-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">校验和错误的已发送帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-control" typ="multi { counter: num
- }"></ArgTableRow>
+ }">已发送的控制帧或暂停帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-fragment" typ="multi { counter: num
- }"></ArgTableRow>
+ }">已发送的分片帧总数（与 IP 分片无关）。</ArgTableRow>
 <ArgTableRow arg="tx-carrier-sense-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">载波侦听错误的已发送帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-64" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 64 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-65-127" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 65 至 127 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-128-255" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 128 至 255 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-256-511" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 256 至 511 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-512-1023" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 512 至 1023 字节帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-1024-1518" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 1024 至 1518 字节帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-1519-max" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 1519 字节或更大帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom0-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 `queue-custom-drop-counter0-includes` 选择的丢弃数据包计数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom0-drop-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 `queue-custom-drop-counter0-includes` 选择的丢弃字节计数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom1-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 `queue-custom-drop-counter1-includes` 选择的丢弃数据包计数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom1-drop-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 `queue-custom-drop-counter1-includes` 选择的丢弃字节计数。</ArgTableRow>
 <ArgTableRow arg="policy-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">丢弃数据包计数，由 `policy-drop-counter-includes` 选定。</ArgTableRow>
 <ArgTableRow arg="custom-drop-packet" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="current-learned" typ="multi { counter: num
@@ -263,99 +264,99 @@ translation_model: "iceman-contributor-free"
 <ArgTableRow arg="not-learned" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="rx-unicast" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收的单播帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-unicast" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的单播帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-error-events" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的带有活动错误事件的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-1024-max" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 1024 字节或更大帧的总数。</ArgTableRow>
 <ArgTableRow arg="rx-1024-max" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的 1024 字节或更大帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-1024-max" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输的 1024 字节及以上帧的总数。</ArgTableRow>
 <ArgTableRow arg="rs-fec-codewords" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="rs-fec-corrected" typ="multi { counter: num
- }"></ArgTableRow>
+ }">RS-FEC 已纠正码字的总数。仅在使用 `fec91` 时可用。</ArgTableRow>
 <ArgTableRow arg="rs-fec-uncorrected" typ="multi { counter: num
- }"></ArgTableRow>
+ }">RS-FEC 未纠正码字的总数。仅在使用 `fec91` 时可用。</ArgTableRow>
 <ArgTableRow arg="rs-fec-symbol-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">RS-FEC 符号错误的总数。仅在使用 `fec91` 时可用。</ArgTableRow>
 <ArgTableRow arg="fc-fec-rx-block" typ="multi { counter: num
- }"></ArgTableRow>
+ }">FC-FEC 接收块总数。仅适用于 `fec74`。</ArgTableRow>
 <ArgTableRow arg="fc-fec-block-corrected" typ="multi { counter: num
- }"></ArgTableRow>
+ }">FC-FEC 已纠正块总数。仅适用于 `fec74`。</ArgTableRow>
 <ArgTableRow arg="fc-fec-block-uncorrected" typ="multi { counter: num
- }"></ArgTableRow>
+ }">FC-FEC 未纠正块总数。仅适用于 `fec74`。</ArgTableRow>
 <ArgTableRow arg="tx-queue0-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 0 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue0-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 0 上传输的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue1-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 1 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue1-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 1 上传输的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue2-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 2 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue2-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 2 上传输的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue3-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 3 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue3-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 3 上传输的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue4-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 4 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue4-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 4 上传输的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue5-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 5 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue5-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 5 上传输的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue6-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 6 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue6-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 6 上传输的总字节数。</ArgTableRow>
 <ArgTableRow arg="tx-queue7-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 7 上传输的总帧数。</ArgTableRow>
 <ArgTableRow arg="tx-queue7-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 7 上传输的总字节数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输过程中丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输过程中丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue0-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 0 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue0-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 0 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue1-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 1 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue1-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 1 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue2-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 2 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue2-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 2 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue3-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输队列 3 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue3-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输队列 3 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue4-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输队列 4 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue4-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输队列 4 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue5-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 5 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue5-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 5 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue6-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 6 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue6-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 6 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue7-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 7 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue7-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 7 上丢弃的字节总数。</ArgTableRow>
 </ArgTable>
 
 ## interface/ethernet/switch/port 
@@ -400,153 +401,153 @@ translation_model: "iceman-contributor-free"
 <ArgTableRow arg="name" typ="string">交换机端口的名称。</ArgTableRow>
 <ArgTableRow arg="switch" typ="enum">端口所属的交换机芯片。</ArgTableRow>
 <ArgTableRow arg="driver-rx-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">设备 CPU 接收的总字节数。</ArgTableRow>
 <ArgTableRow arg="driver-rx-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">设备 CPU 接收的总数据包数。</ArgTableRow>
 <ArgTableRow arg="driver-tx-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">设备 CPU 发送的总字节数。</ArgTableRow>
 <ArgTableRow arg="driver-tx-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">设备 CPU 发送的总数据包数。</ArgTableRow>
 <ArgTableRow arg="rx-bytes" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收字节总数。</ArgTableRow>
 <ArgTableRow arg="rx-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收数据包的总数。</ArgTableRow>
 <ArgTableRow arg="rx-too-short" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的短于最小 64 字节的帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-64" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的 64 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-65-127" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的 65 至 127 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-128-255" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收的 128 至 255 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-256-511" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收的 256 至 511 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-512-1023" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收的 512 至 1023 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-1024-1518" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收的 1024 至 1518 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-1519-max" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的 1519 字节或更大帧的总数。</ArgTableRow>
 <ArgTableRow arg="rx-too-long" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的超过网络设备支持的最大帧大小的帧总数，请参阅 `/interface` 中的 `max-l2mtu`。</ArgTableRow>
 <ArgTableRow arg="rx-broadcast" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的广播帧的总数。</ArgTableRow>
 <ArgTableRow arg="rx-pause" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的暂停帧的总数。</ArgTableRow>
 <ArgTableRow arg="rx-multicast" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的组播帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-fcs-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的校验和错误的帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-align-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的对齐错误事件总数：位未按八位组边界对齐的帧。</ArgTableRow>
 <ArgTableRow arg="rx-fragment" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的分片帧总数（与 IP 分片无关）。</ArgTableRow>
 <ArgTableRow arg="rx-overflow" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的溢出帧总数，当设备资源不足以接收帧时可能导致该情况。</ArgTableRow>
 <ArgTableRow arg="rx-control" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的控制帧或暂停帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-unknown-op" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的以太网协议未知的帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-length-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的帧长度错误的帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-code-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的代码错误帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-carrier-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的载波侦听错误帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-jabber" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的 jabber 帧总数：即发送长度超过最大帧长的帧。</ArgTableRow>
 <ArgTableRow arg="rx-drop" typ="multi { counter: num
- }"></ArgTableRow>
+ }">被丢弃的接收数据包总数。</ArgTableRow>
 <ArgTableRow arg="rx-ip-header-checksum-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的 IP 报头校验和错误帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-tcp-checksum-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的带有 TCP 首部校验和错误的数据帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-udp-checksum-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的带有 UDP 首部校验和错误的数据帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-bytes" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">已传输数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-too-short" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的长度小于最小 64 字节的数据帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-64" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 64 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-65-127" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 65 到 127 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-128-255" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 128 到 255 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-256-511" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 256 到 511 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-512-1023" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 512 至 1023 字节帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-1024-1518" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 1024 至 1518 字节帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-1519-max" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的 1519 字节或更大帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-too-long" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的超过最大帧大小的帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-broadcast" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输的广播帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-pause" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输的暂停帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-multicast" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输的多播帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-underrun" typ="multi { counter: num
- }"></ArgTableRow>
+ }">欠载帧总数，当设备资源不足以传输帧时可能出现。</ArgTableRow>
 <ArgTableRow arg="tx-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发生冲突的已传输帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-excessive-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发生多次冲突且始终未能成功传输的已传输帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-multiple-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发生多次冲突后成功发送的帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-single-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">仅发生一次冲突、随后成功发送的已发送帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-excessive-deferred" typ="multi { counter: num
- }"></ArgTableRow>
+ }">因介质繁忙而被延迟过长时间的发送帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-deferred" typ="multi { counter: num
- }"></ArgTableRow>
+ }">因介质繁忙而在首次传输尝试时被延迟的已传输帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-late-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">在传输已进行一半后发生冲突的已传输帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-total-collision" typ="multi { counter: num
- }"></ArgTableRow>
+ }">碰撞总数。</ArgTableRow>
 <ArgTableRow arg="tx-pause-honored" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="tx-drop" typ="multi { counter: num
- }"></ArgTableRow>
+ }">因输出队列已满而被丢弃的已传输帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-jabber" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="tx-fcs-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">校验和错误的已发送帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-control" typ="multi { counter: num
- }"></ArgTableRow>
+ }">已发送的控制帧或暂停帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-fragment" typ="multi { counter: num
- }"></ArgTableRow>
+ }">已发送的分片帧总数（与 IP 分片无关）。</ArgTableRow>
 <ArgTableRow arg="tx-carrier-sense-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">载波侦听错误的已发送帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-64" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 64 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-65-127" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 65 至 127 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-128-255" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 128 至 255 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-256-511" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 256 至 511 字节帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-512-1023" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 512 至 1023 字节帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-1024-1518" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 1024 至 1518 字节帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-1519-max" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 1519 字节或更大帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom0-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 `queue-custom-drop-counter0-includes` 选定的丢弃数据包计数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom0-drop-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 `queue-custom-drop-counter0-includes` 选定的丢弃字节计数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom1-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 `queue-custom-drop-counter1-includes` 选定的丢弃数据包计数。</ArgTableRow>
 <ArgTableRow arg="tx-queue-custom1-drop-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">由 `queue-custom-drop-counter1-includes` 选定的丢弃字节计数。</ArgTableRow>
 <ArgTableRow arg="policy-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">丢弃数据包的数量，通过 `policy-drop-counter-includes` 选择。</ArgTableRow>
 <ArgTableRow arg="custom-drop-packet" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="current-learned" typ="multi { counter: num
@@ -554,97 +555,97 @@ translation_model: "iceman-contributor-free"
 <ArgTableRow arg="not-learned" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="rx-unicast" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收的单播帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-unicast" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送的单播帧总数。</ArgTableRow>
 <ArgTableRow arg="rx-error-events" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的带有活动错误事件的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-rx-1024-max" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送和接收的 1024 字节或更大帧的总数。</ArgTableRow>
 <ArgTableRow arg="rx-1024-max" typ="multi { counter: num
- }"></ArgTableRow>
+ }">接收到的 1024 字节或更大帧的总数。</ArgTableRow>
 <ArgTableRow arg="tx-1024-max" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输的 1024 字节及以上帧的总数。</ArgTableRow>
 <ArgTableRow arg="rs-fec-codewords" typ="multi { counter: num
  }"></ArgTableRow>
 <ArgTableRow arg="rs-fec-corrected" typ="multi { counter: num
- }"></ArgTableRow>
+ }">RS-FEC 已纠正码字的总数。仅在使用 `fec91` 时可用。</ArgTableRow>
 <ArgTableRow arg="rs-fec-uncorrected" typ="multi { counter: num
- }"></ArgTableRow>
+ }">RS-FEC 未纠正码字的总数。仅在使用 `fec91` 时可用。</ArgTableRow>
 <ArgTableRow arg="rs-fec-symbol-error" typ="multi { counter: num
- }"></ArgTableRow>
+ }">RS-FEC 符号错误的总数。仅在使用 `fec91` 时可用。</ArgTableRow>
 <ArgTableRow arg="fc-fec-rx-block" typ="multi { counter: num
- }"></ArgTableRow>
+ }">FC-FEC 接收块总数。仅适用于 `fec74`。</ArgTableRow>
 <ArgTableRow arg="fc-fec-block-corrected" typ="multi { counter: num
- }"></ArgTableRow>
+ }">FC-FEC 已纠正块总数。仅适用于 `fec74`。</ArgTableRow>
 <ArgTableRow arg="fc-fec-block-uncorrected" typ="multi { counter: num
- }"></ArgTableRow>
+ }">FC-FEC 未纠正块总数。仅适用于 `fec74`。</ArgTableRow>
 <ArgTableRow arg="tx-queue0-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 0 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue0-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 0 上传输的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue1-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 1 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue1-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 1 上传输的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue2-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 2 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue2-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 2 上传输的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue3-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 3 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue3-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 3 上传输的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue4-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 4 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue4-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 4 上传输的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue5-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 5 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue5-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 5 上传输的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue6-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 6 上传输的帧总数。</ArgTableRow>
 <ArgTableRow arg="tx-queue6-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 6 上传输的总字节数。</ArgTableRow>
 <ArgTableRow arg="tx-queue7-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 7 上传输的总帧数。</ArgTableRow>
 <ArgTableRow arg="tx-queue7-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">队列 7 上传输的总字节数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输过程中丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">传输过程中丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue0-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 0 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue0-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 0 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue1-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 1 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue1-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 1 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue2-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 2 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue2-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 2 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue3-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 3 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue3-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 3 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue4-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 4 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue4-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 4 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue5-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 5 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue5-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 5 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue6-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 6 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue6-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 6 上丢弃的字节总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue7-packet" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 7 上丢弃的数据包总数。</ArgTableRow>
 <ArgTableRow arg="tx-drop-queue7-byte" typ="multi { counter: num
- }"></ArgTableRow>
+ }">发送队列 7 上丢弃的字节总数。</ArgTableRow>
 </ArgTable>

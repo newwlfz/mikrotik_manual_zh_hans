@@ -6,18 +6,20 @@ description: "本页提供 MikroTik RouterOS 的脚本示例，演示如何使�
 tags:
   - 'scripting'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/scripting-examples
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "脚本示例"
 ---
 
-无法直接创建文件；不过，可以使用以下变通方法：
+## 创建文件 {#create-a-file}
+
+创建一个文件，写入其应包含的文本，或使用空的 `contents`：
 
 ```ros
-/file print file=myFile
-/file set myFile.txt contents=""
+/file/add name=myFile.txt contents=""
 ```
 
 ## 在新行中向文件追加文本 {#append-text-to-a-file-in-a-new-line}
@@ -126,9 +128,7 @@ add address=3.4.5.6 comment=myRad
 
 :for i from=1 to=$fileCount do={
 #创建文件
-   /file print file="stats$i.txt";
-#清空内容
-   /file set [find name="stats$i.txt"] contents="";
+   /file/add name="stats$i.txt" contents="";
 
    :while ($queuesInFile < $entriesPerFile) do={
      :if ($currentQueue < $numQueues) do={
@@ -137,7 +137,7 @@ add address=3.4.5.6 comment=myRad
          /queue simple
          :local internalID [find name~"\\.$currentQueue\$"];
          :put "internalID=$internalID";
-         :set fileContent ($fileContent . [get $internalID target-address] . \
+         :set fileContent ($fileContent . [get $internalID target] . \
            " " . [get $internalID total-bytes] . "\r\n");
      }
      :set queuesInFile ($queuesInFile +1);
@@ -176,23 +176,42 @@ $printA
 
 ## 检查带宽并添加限制 {#check-bandwidth-and-add-limitations}
 
-此脚本检查接口上的下载速度是否超过 512 kbps；如果超过，脚本会添加一个将速度限制为 256 kbps 的队列。
+此脚本在互联网连接繁忙时限制访客网络。它读取接口 `ether1` 的下载速率。超过 80 Mbps 时，启用一个队列，将网络 `192.168.89.0/24` 限制为 20 Mbps；低于 10 Mbps 时，再次禁用该队列。
+
+简单队列不会限制 FastTracked 连接，而默认配置会对已建立的连接进行 FastTrack。请先完成 [简单队列](../../firewall-and-quality-of-service/queues/simple-queue.md#before-you-start-fasttrack) 中的 FastTrack 步骤。
+
+创建队列并将其设为禁用状态。修改脚本中的限速值和阈值，以适应你的连接速度：
 
 ```ros
-:foreach i in=[/interface find] do={
-    /interface monitor-traffic $i once do={
-        :if ($"received-bits-per-second" > 0 ) do={
-            :local tmpIP [/ip address get [/ip address find interface=$i] address] ;
-#            :log warning $tmpIP ;
-            :for j from=( [:len $tmpIP] - 1) to=0 do={
-                :if ( [:pick $tmpIP $j] = "/") do={
-                    /queue simple add name=$i max-limit=256000/256000 dst-address=[:pick $tmpIP 0 $j] ;
-                }
-            }
-        }
+/queue/simple/add name=guest-limit target=192.168.89.0/24 \
+    max-limit=20M/20M disabled=yes
+```
+
+保存脚本并每分钟运行一次：
+
+```ros
+/system/script/add name=guest-limit source={
+    :local traffic [/interface/monitor-traffic ether1 once as-value]
+    :local rate ($traffic->"rx-bits-per-second")
+    :if ($rate > 80000000) do={
+        /queue/simple/enable guest-limit
+    }
+    :if ($rate < 10000000) do={
+        /queue/simple/disable guest-limit
     }
 }
+/system/scheduler/add name=guest-limit interval=1m on-event=guest-limit
 ```
+
+下限阈值必须低于队列的限速值。否则队列本身会将速率压到阈值以下，而脚本会在访客仍在使用连接时将其禁用。
+
+要检查结果，请查看队列。标志 `X` 表示限速已关闭：
+
+```ros
+/queue/simple/print where name=guest-limit
+```
+
+新型家用路由器的设备模式为 `home`，会阻止调度器。要允许它，请参阅 [设备模式](../../system-information-and-utilities/device-mode.md)。
 
 ## 阻止访问特定网站 {#block-access-to-specific-websites}
 
@@ -353,92 +372,13 @@ add action=pppoe topics=pppoe,info,!ppp,!debug
 
 检测到之后，新条目会保存到 `message` 变量中；之后可以解析该变量以获取详细信息，例如 PPPoE 客户端的 MAC 地址。
 
-## 允许 NTP 使用 [ntp.org](http://ntp.org) 池服务 {#allow-use-of-ntporg-pool-service-for-ntp}
+## 使用 ntp.org 池服务器 {#use-the-ntporg-pool-servers}
 
-该脚本解析两个 NTP 服务器的主机名，将结果与当前的 NTP 设置进行比较，如果地址不同则更改地址。由于 RouterOS 不允许在 NTP 配置中使用主机名，因此需要使用该脚本。这里使用了两个脚本：第一个脚本定义系统变量，供执行实际工作的第二个脚本使用：
-
-```ros
-# 系统配置脚本 - "GlobalVars"
-
-:put "Setting system globals";
-
-# 系统名称
-:global SYSname [/system identity get name];
-
-# 接收通知的电子邮件地址
-:global SYSsendemail "mail@my.address";
-
-# 发送通知的电子邮件地址
-:global SYSmyemail "routeros@my.address";
-
-# 要使用的邮件服务器
-:global SYSemailserver "1.2.3.4";
-
-# 要使用的 NTP 池（请查看 www.pool.ntp.org）
-:global SYSntpa "0.uk.pool.ntp.org";
-:global SYSntpb "1.uk.pool.ntp.org";
-```
+NTP 客户端接受主机名，因此无需脚本解析它们：
 
 ```ros
-# 检查并设置 NTP 服务器 - "setntppool"
-
-# 我们需要使用以下全局变量，这些变量必须在此处定义，即使
-# 尽管在调用以设置它们的脚本中也已定义。
-:global SYSname;
-:global SYSsendemail;
-:global SYSmyemail;
-:global SYSemailserver;
-:global SYSntpa;
-:global SYSntpb;
-
-# 用系统默认值加载全局变量
-/system script run GlobalVars
-
-# 解析两个 ntp pool 主机名
-:local ntpipa [:resolve $SYSntpa];
-:local ntpipb [:resolve $SYSntpb];
-
-# 获取当前设置
-:local ntpcura [:pick [/system/ntp/client/get servers] 0];
-:local ntpcurb [:pick [/system/ntp/client/get servers] 1];
-
-# 定义一个变量，以便了解是否有任何更改。
-:local bChange 0;
-
-# 调试输出
-:put ("Old: " . $ntpcura . " New: " . $ntpipa);
-:put ("Old: " . $ntpcurb . " New: " . $ntpipb);
-
-# 根据需要更改服务器
-:if ($ntpipa != $ntpcura || $ntpipb != $ntpcurb) do={
-    :put "Changing NTP servers";
-    /system/ntp/client/set servers="$ntpipa,$ntpipb";
-    :set bChange 1;
-    }
-
-# 如果做了更改，发送一封电子邮件进行通知。
-:if (($bChange = 1)) do={
-    :put "Sending e-mail.";
-    /tool e-mail send \
-        to=$SYSsendemail \
-        subject=($SYSname . " NTP change") \
-        from=$SYSmyemail \
-        server=$SYSemailserver \
-        body=("Your NTP servers have just been changed:\n\nPrimary:\nOld: " . $ntpcura . "\nNew: " \
-          . $ntpipa . "\n\nSecondary\nOld: " . $ntpcurb . "\nNew: " . $ntpipb);
-    }
+/system/ntp/client/set enabled=yes \
+    servers=0.pool.ntp.org,1.pool.ntp.org
 ```
 
-计划任务条目：
-
-```ros
-/system scheduler add \
-  comment="Check and set NTP servers" \
-  disabled=no \
-  interval=12h \
-  name=CheckNTPServers \
-  on-event=setntppool \
-  policy=read,write,test \
-  start-date=1970-01-01 \
-  start-time=16:00:00
-```
+请参阅 [NTP](../../system-information-and-utilities/ntp.md)。

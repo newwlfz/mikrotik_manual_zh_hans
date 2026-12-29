@@ -6,10 +6,7 @@ description: "地址列表将 IP 地址、前缀、范围和 DNS 名称归入同
 tags:
   - 'address-lists'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/address-lists
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+captured_at: '2026-12-29T08:34:11.736Z'
 sidebar_label: "地址列表"
 ---
 

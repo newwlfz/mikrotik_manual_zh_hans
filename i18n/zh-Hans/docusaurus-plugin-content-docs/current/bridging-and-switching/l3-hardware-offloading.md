@@ -7,7 +7,11 @@ tags:
   - 'l3hw'
   - 'switching'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/l3-hardware-offloading
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "L3 硬件卸载"
 ---
 
@@ -424,13 +428,25 @@ add address=10.0.0.17/24 interface=sfp-sfpplus16
 add gateway=10.0.0.1
 
 /ip/firewall/filter
-add action=fasttrack-connection chain=forward \
+add chain=input action=accept connection-state=established,related
+add chain=input action=accept protocol=icmp
+add chain=input action=drop in-interface-list=WAN \
+    comment="drop access to the router from WAN"
+add chain=forward action=fasttrack-connection \
     connection-state=established,related hw-offload=yes
-add action=accept chain=forward connection-state=established,related
+add chain=forward action=accept connection-state=established,related
+add chain=forward action=drop connection-state=invalid
+add chain=forward action=drop connection-state=new \
+    connection-nat-state=!dstnat in-interface-list=WAN \
+    comment="drop new connections from WAN"
+add chain=forward action=drop connection-state=new \
+    out-interface-list=MGMT comment="drop access to the management port"
 
 /ip/firewall/nat
 add action=masquerade chain=srcnat out-interface-list=WAN
 ```
+
+最后一条过滤规则将 VLAN 与管理端口的网络隔离开。VLAN 仍可向路由器自身发起连接：如需禁止，请添加 `input` 规则。
 
 此时，CPU 仍负责所有路由。在交换机芯片上启用硬件路由：
 
@@ -454,10 +470,10 @@ add action=masquerade chain=srcnat out-interface-list=WAN
 
 Results:
 
-- 在同一 VLAN 内（例如 sfp1-sfp4），硬件在二层转发流量 *（L2HW）*。
-- 在不同 VLAN 之间（例如 sfp1-sfp5），硬件在三层路由流量 *（L3HW）*。
-- CPU 和防火墙首先处理来自和发往 WAN 端口的流量。随后，FastTrack 连接被卸载到硬件 *（硬件加速的 L4 有状态防火墙）*。NAT 同时应用于 CPU 处理的数据包和硬件处理的数据包。
-- 防火墙保护发往管理端口的流量。
+- 在同一 VLAN 内（例如 sfp1-sfp4），硬件在第 2 层转发流量 *(L2HW)*。
+- 在不同 VLAN 之间（例如 sfp1-sfp5），硬件在第 3 层路由流量 *(L3HW)*。
+- CPU 和防火墙先处理来自和发往 WAN 端口的流量。然后 FastTrack 连接被卸载到硬件 *(hardware-accelerated L4 stateful firewall)*。NAT 同时适用于 CPU 处理和硬件处理的数据包。
+- 防火墙丢弃从 WAN 端口到路由器和 VLAN 的新连接，以及从 VLAN 到管理端口网络的新连接。它不会看到硬件路由的 VLAN 间流量。
 
 ## 典型错误配置 {#typical-misconfiguration}
 

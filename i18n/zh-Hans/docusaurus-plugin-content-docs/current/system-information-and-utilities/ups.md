@@ -6,10 +6,7 @@ description: "APC UPS 设备的 UPS 监控功能支持串口/USB 连接，可通
 tags:
   - 'ups'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/ups
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 ## 摘要 {#summary}

@@ -3,10 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/email-notification-mikrot
 sidebar_position: 2
 title: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+captured_at: '2026-12-29T08:34:11.736Z'
 sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 ---
 

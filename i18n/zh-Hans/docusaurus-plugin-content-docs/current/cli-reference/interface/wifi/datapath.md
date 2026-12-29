@@ -3,10 +3,11 @@ sidebar_key: "cli-reference/interface/wifi/datapath"
 sidebar_position: 8
 title: "datapath"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/datapath
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "tm"
 ---
 
 -----------
@@ -25,7 +26,7 @@ translation_model: "iceman-contributor-free"
 <ArgTableRow arg="bridge" typ="iface_enum { none }" unset="1">要将接口作为网桥端口添加到的网桥。使用 `traffic-processing=on-cap` 时，为 CAP 的网桥；流量处理位于 CAPsMAN 时，为 CAPsMAN 的网桥。</ArgTableRow>
 <ArgTableRow arg="bridge-cost" typ="num" unset="1">接口的网桥端口开销。默认值：10。</ArgTableRow>
 <ArgTableRow arg="bridge-horizon" typ="num" unset="1">接口的网桥 horizon。默认值：none。</ArgTableRow>
-<ArgTableRow arg="openflow-switch" typ="enum" unset="1" syscap="openflow"></ArgTableRow>
+<ArgTableRow arg="openflow-switch" typ="enum" unset="1" syscap="openflow">将接口作为端口添加到的 OpenFlow 交换机。</ArgTableRow>
 <ArgTableRow arg="client-isolation" typ="bool" unset="1">此接口的客户端之间是否相互隔离。访问列表规则可为单个客户端覆盖此设置。默认值：no。</ArgTableRow>
 <ArgTableRow arg="traffic-processing" typ="enum (on-cap | on-capsman | on-capsman-secure)" unset="1">
 CAP 接口的流量在何处处理。

@@ -8,7 +8,11 @@ tags:
   - 'qkd'
   - 'ppk'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "RouterOS IPsec 中的 QKD 集成（PPK）"
 ---
 
@@ -66,15 +70,11 @@ RouterOS 支持三种 PPK 来源：
 | 服务器 | RouterOS | 托管 IPsec 隧道；提供 QKD/PPK 密钥 |
 | 客户端 | ROS/LibreSwan | 使用 QKD/PPK 连接到服务器 |
 
-RouterOS 服务器可以作为 KME 的 QKD 客户端，因此不需要第三台设备。
+QKD 需要在每个站点有一个密钥管理实体（KME），QKD 链路连接两个 KME。每个路由器向本站点的 KME 请求密钥。在 KME 配置中，请求密钥的设备称为安全应用实体（SAE），因此每个路由器都有一个 SAE ID。
 
-```routeros
-# 向远程对等体推送配置的示例（IPsec）
-/ip ipsec peer
-add address=192.168.88.1/32 name=Server exchange-mode=ike2
-/ip ipsec proposal
-set [ find default=yes ] auth-algorithms=sha256 enc-algorithms=aes-256-gcm
-```
+没有 QKD 设备时，使用一次性 PSK 或静态 PPK。
+
+在使用默认防火墙的路由器上，先接受来自互联网的 IPsec 数据包，参见 [Allow IKE and ESP](./firewall-and-routing.md#allow-ike-and-esp)。默认配置中的 NAT 和 FastTrack 规则必须排除隧道流量，参见 [站点到站点隧道](./site-to-site.md#keep-nat-away-from-the-tunnel-traffic)。
 
 ## 5. 配置对象 {#5-configuration-objects}
 
@@ -85,136 +85,201 @@ QKD 需要：
 - CA 证书（用于验证服务器）。
 - SAE 客户端证书（用于向 QKD 服务器进行身份验证）。
 
+从 KME 运营商获取文件并上传到路由器。服务器命令：
+
 ```ros
 /certificate/import file-name=ca.crt.pem
-/certificate/import file-name=sae-server.crt.pem
-/certificate/import file-name=sae-server.key.pem
-
+/certificate/import file-name=sae-server.crt.pem name=sae-server
+/certificate/import file-name=sae-server.key.pem name=sae-server
 ```
 
-### 5.2 PSK 示例 {#52-psk-example}
+`name` 设置本页其他命令引用证书时使用的名称。客户端拥有自己的证书和密钥：使用 `name=sae-client` 导入它们。
 
-生成用于 PPK 的一次性 PSK：
+### 5.2 QKD 密钥管理器 {#52-qkd-key-manager}
+
+RouterOS 服务器可以作为 QKD 客户端。密钥服务器被配置为密钥材料的提供者：
 
 ```ros
-/ip/ipsec/key/psk/generate count=10 key-size=32
-
+/system/keymat-provider
+add name=kme type=qkd key-size=256 qkd-address=10.2.3.4:8020 \
+    qkd-cache-size=1 qkd-certificate=sae-server \
+    qkd-kme-id=server-kme-id qkd-peer-sae-id=client-sae-id
 ```
 
-- **count** → 要生成的 PSK 数量。
-- **key-size** → 每个密钥的大小，以字节为单位（32 字节 = 256 位）。
+- `key-size` 以比特为单位。
+- `qkd-cache-size` 是路由器预先从 KME 获取的密钥数量。`print detail` 输出中的 `qkd-cache-state` 显示其中有多少可用。
+- `qkd-kme-id` 用于验证 KME 的证书。如果未指定，则不验证 KME 身份。
 
-### 5.3 QKD 密钥管理器 {#53-qkd-key-manager}
+所有参数请参阅 [CLI 参考](../../cli-reference/system/keymat-provider.md)。
 
-RouterOS 服务器可充当 QKD 客户端：
+### 5.3 配置文件与对等体 {#53-profiles-and-peers}
+
+配置文件通过其名称引用提供程序：
 
 ```ros
-/ip/ipsec/key/qkd/set address=10.2.3.4:8020 \
-    cache-size=1 \
-    certificate=sae-server \
-    key-size=32 \
-    kme-id=server-kme-id \
-    peer-sae-id=client-sae-id
-
+/ip/ipsec/profile
+add name=qkd-profile ppk=kme
+/ip/ipsec/peer
+add address=10.2.1.2 exchange-mode=ike2 name=peer-client \
+    profile=qkd-profile
+/ip/ipsec/identity
+add peer=peer-client secret="Replace-With-A-Long-Random-Secret"
 ```
 
-参数说明：
-
-| 参数 | 说明 |
-| :-- | :-- |
-| cache-size | IPsec 将从 QKD 服务器预取的密钥数量。 |
-| cache-state | 当前已缓存且可用的密钥数量。 |
-| key-size | 每个密钥的请求大小，以字节为单位（例如，32 字节 = 256 位）。 |
-| kme-id | 用于证书验证。如果未指定，则不会验证 KME 身份。 |
-| peer-sae-id | 对端 SAE 的标识符。 |
-
-### 5.4 配置文件与对等体 {#54-profiles-and-peers}
-
-```ros
-/ip/ipsec/profile/add name=qkd-profile ppk=qkd
-/ip/ipsec/peer/add address=10.2.1.2 exchange-mode=ike2 \
-    name=peer-client profile=qkd-profile proposal-check=obey
-/ip/ipsec/identity/add peer=peer-client profile=qkd-profile
-
-```
+对等体使用 `secret` 相互认证，该值在两台设备上必须相同。PPK 在此基础上额外使用。
 
 配置文件的 PPK 选项：
 
-| 选项 | 说明 |
+| 选项 | 描述 |
 | :-- | :-- |
 | no | PPK 已禁用。 |
-| psk | 用于 IKE 和 ESP 密钥更新的一次性 PSK。 |
-| psk-ike-initial | 仅用于初始 IKE SA 的 PSK（由 `psk-ike-only` 重命名而来）。 |
-| qkd | 从 QKD 服务器获取的密钥。 |
+| psk | 用于 IKE 和 ESP 重密钥的一次性 PSK。 |
+| psk-ike-initial | 仅用于初始 IKE SA 的 PSK（从 `psk-ike-only` 重命名而来）。 |
+| 提供程序名称 | 来自 `/system/keymat-provider` 中该条目的密钥，例如来自 QKD 服务器。 |
 
-### 5.5 提议 / 策略 {#55-proposal--policy}
+### 5.4 提案 / 策略 {#54-proposal--policy}
+
+AES-GCM 自行对数据包进行认证，因此 `auth-algorithms` 必须为空。路由器会拒绝同时包含两者的提案。
 
 ```ros
-/ip/ipsec/proposal/add name=qkd-proposal auth-algorithms=sha256 \
-    enc-algorithms=aes-256-gcm pfs-group=modp2048
-/ip/ipsec/policy/add src-address=10.1.0.0/24 dst-address=10.2.0.0/24 \
-    peer=peer-client proposal=qkd-proposal tunnel=yes
-
+/ip/ipsec/proposal
+add name=qkd-proposal auth-algorithms="" enc-algorithms=aes-256-gcm \
+    pfs-group=modp2048
+/ip/ipsec/policy
+add src-address=10.1.0.0/24 dst-address=10.2.0.0/24 peer=peer-client \
+    proposal=qkd-proposal tunnel=yes
 ```
+
+要检查隧道，请在两个网络之间发送流量并查看活动对等体。标志 `P` 表示该连接使用 PPK：
+
+```ros
+/ip/ipsec/active-peers/print
+```
+
+该标志不指示 PPK 的来源。`/system/keymat-provider/print detail` 输出中的 `qkd-total-keys-received` 统计从 KME 接收的密钥数量。
+
+### 5.5 使用一次性 PSK 代替 QKD {#55-one-time-psks-instead-of-qkd}
+
+在两台路由器上设置 profile 的 PPK 选项：
+
+```ros
+/ip/ipsec/profile/set qkd-profile ppk=psk
+```
+
+在一台路由器上生成密钥：
+
+```ros
+/ip/ipsec/key/psk/generate peer=peer-client count=10 size=256
+```
+
+- **peer** → 使用这些 PSK 的对端。
+- **count** → 要生成的 PSK 数量。
+- **size** → 每个密钥的大小，单位为字节而非比特，范围为 256 到 1024。
+
+另一台路由器需要相同的密钥和相同的 ID。显示它们：
+
+```ros
+/ip/ipsec/key/psk/print detail show-sensitive
+```
+
+通过安全通道传输输出，并在另一台路由器上使用该处对端的名称添加每个密钥：
+
+```ros
+/ip/ipsec/key/psk/add peer=peer-server id="ID-Of-The-Key" \
+    key="Value-Of-The-Key"
+```
+
+每个已使用的密钥会在两台路由器上删除。当没有剩余密钥时，新连接将失败，日志显示 `ppk: no psk available`，除非该对端具有静态 PPK。
+
+### 5.6 静态 PPK 作为回退 {#56-static-ppk-as-a-fallback}
+
+当 KME 无响应或没有一次性 PSK 可用时，使用静态 PPK。在两台路由器上设置相同的值：
+
+```ros
+/ip/ipsec/peer/set peer-client \
+    ppk-secret="Replace-With-Another-Long-Random-Secret"
+```
+
+在客户端，对端为 `peer-server`。如果配置文件设置了 PPK 选项且没有任何密钥，则不会建立隧道。
 
 ## 6. 行为 {#6-behaviour}
 
-- 动态密钥：从 `/ip/ipsec/key/psk/` 或 QKD 服务器获取，使用一次后即删除。
-- 静态密钥：按对等体配置，可重复使用。
-- 一次性动态密钥可提供最强保护，但需要同步。
-- 静态回退可确保隧道建立，但密钥应足够长（≥256 位熵）。
-- 可选将 PPK 的使用限制为仅 IKE SA（`psk-ike-initial`），以减少密钥消耗。
+- 动态密钥：从 `/ip/ipsec/key/psk/` 或 QKD 服务器拉取，使用一次后删除。
+- 静态密钥：按对端配置，可重复使用。
+- 一次性动态密钥提供最强保护，但需要同步。
+- 静态回退在没有动态密钥可用时保持隧道工作，但应足够长（≥256 位熵）。
+- PPK 用法可选地仅限制为 IKE SA（`psk-ike-initial`），以减少密钥消耗。
 
 ## 7. 调试与故障排查 {#7-debugging-and-troubleshooting}
 
-要验证 QKD 集成和密钥获取，请启用 IPsec 调试日志记录：
+如果 KME 无响应，日志会显示主题为 `ipsec` 的错误：
+
+```text
+2026-12-23 11:30:49 ipsec,error qkd error: timeout connecting
+```
+
+如需查看更多信息，启用 IPsec 调试日志：
 
 ```ros
 /system/logging/add topics=ipsec,debug action=memory
-
 ```
 
-显示 QKD 密钥获取的调试输出示例：
+:::warning
+调试日志包含密钥。请勿共享，完成后移除日志规则。
+:::
 
-```text
-2025-10-11 17:32:38 ipsec,debug,packet POST
-2025-10-11 17:32:38 ipsec,debug,packet Host: 10.2.3.4\r\n
-2025-10-11 17:32:38 ipsec,debug,packet {"number":1,"size":16}
-2025-10-11 17:32:38 ipsec,debug,packet HTTP/1.1 200 OK\r\n
-2025-10-11 17:32:38 ipsec,debug,packet {"keys":[{"key_ID":"37f4c842-dd82-4c49-8dfc-52a3793e5331","key":"m/JIEIUCzAE="}]}
-2025-10-11 17:32:38 ipsec,debug,packet qkd: add to cache key 37f4c842-dd82-4c49-8dfc-52a3793e5331: 9bf24
+```ros
+/system/logging/remove [find topics="ipsec,debug"]
 ```
 
-如果密钥未添加到缓存，请检查与 KME 的网络连通性、证书验证，以及 `kme-id` 和 `peer-sae-id` 配置是否正确。
+如果密钥未被添加到缓存，请检查与 KME 的网络连通性、证书验证，以及 `qkd-kme-id` 和 `qkd-peer-sae-id` 配置是否正确。
 
 ## 8. 导出示例（双设备配置） {#8-example-export-two-device-setup}
+
+先在两台路由器上导入证书。每台路由器都有其所在站点的 KME 地址。
 
 ### RouterOS 服务器 {#routeros-server}
 
 ```ros
-/ip/ipsec/key/qkd
-set address=10.2.3.4:8020 cache-size=1 certificate=sae-server key-size=32 \
-    kme-id=server-kme-id peer-sae-id=client-sae-id
-/ip/ipsec/profile/add name=qkd-profile ppk=qkd
-/ip/ipsec/proposal/add name=qkd-proposal auth-algorithms=sha256 enc-algorithms=aes-256-gcm pfs-group=modp2048
-/ip/ipsec/peer/add address=10.2.1.2 exchange-mode=ike2 name=peer-client profile=qkd-profile proposal-check=obey
-/ip/ipsec/identity/add peer=peer-client profile=qkd-profile
-/ip/ipsec/policy/add src-address=10.1.0.0/24 dst-address=10.2.0.0/24 peer=peer-client proposal=qkd-proposal tunnel=yes
-
+/system/keymat-provider
+add name=kme type=qkd key-size=256 qkd-address=10.2.3.4:8020 \
+    qkd-cache-size=1 qkd-certificate=sae-server \
+    qkd-kme-id=server-kme-id qkd-peer-sae-id=client-sae-id
+/ip/ipsec/profile
+add name=qkd-profile ppk=kme
+/ip/ipsec/proposal
+add name=qkd-proposal auth-algorithms="" enc-algorithms=aes-256-gcm \
+    pfs-group=modp2048
+/ip/ipsec/peer
+add address=10.2.1.2 exchange-mode=ike2 name=peer-client \
+    profile=qkd-profile
+/ip/ipsec/identity
+add peer=peer-client secret="Replace-With-A-Long-Random-Secret"
+/ip/ipsec/policy
+add src-address=10.1.0.0/24 dst-address=10.2.0.0/24 peer=peer-client \
+    proposal=qkd-proposal tunnel=yes
 ```
 
 ### 客户端设备 {#client-device}
 
 ```ros
-/ip/ipsec/key/qkd
-set address=10.2.3.4:8020 cache-size=1 certificate=sae-client key-size=32 \
-    kme-id=client-kme-id peer-sae-id=server-sae-id
-/ip/ipsec/profile/add name=qkd-profile ppk=qkd
-/ip/ipsec/proposal/add name=qkd-proposal auth-algorithms=sha256 enc-algorithms=aes-256-gcm pfs-group=modp2048
-/ip/ipsec/peer/add address=10.2.1.1 exchange-mode=ike2 name=peer-server profile=qkd-profile proposal-check=obey
-/ip/ipsec/identity/add peer=peer-server profile=qkd-profile
-/ip/ipsec/policy/add src-address=10.2.0.0/24 dst-address=10.1.0.0/24 peer=peer-server proposal=qkd-proposal tunnel=yes
-
+/system/keymat-provider
+add name=kme type=qkd key-size=256 qkd-address=10.2.4.4:8020 \
+    qkd-cache-size=1 qkd-certificate=sae-client \
+    qkd-kme-id=client-kme-id qkd-peer-sae-id=server-sae-id
+/ip/ipsec/profile
+add name=qkd-profile ppk=kme
+/ip/ipsec/proposal
+add name=qkd-proposal auth-algorithms="" enc-algorithms=aes-256-gcm \
+    pfs-group=modp2048
+/ip/ipsec/peer
+add address=10.2.1.1 exchange-mode=ike2 name=peer-server \
+    profile=qkd-profile
+/ip/ipsec/identity
+add peer=peer-server secret="Replace-With-A-Long-Random-Secret"
+/ip/ipsec/policy
+add src-address=10.2.0.0/24 dst-address=10.1.0.0/24 peer=peer-server \
+    proposal=qkd-proposal tunnel=yes
 ```
 
 ## 9. 参考资料 {#9-references}
@@ -242,9 +307,9 @@ set address=10.2.3.4:8020 cache-size=1 certificate=sae-client key-size=32 \
 
 ### 运维注意事项 {#operational-considerations}
 
-- **密钥耗尽**：在频繁的密钥重协商（IKE + ESP）过程中，一次性 PSK 会被迅速消耗。QKD 通过持续提供新密钥来避免这一问题。
-- **Hub-and-spoke 拓扑**：动态 PSK 需要与对端关联，以避免各分支节点之间失去同步。
-- **回退行为**：确保在动态密钥不可用时，系统能够平稳切换到静态 PPK。
+- **密钥耗尽**：在激进重密钥（IKE + ESP）过程中，一次性 PSK 会被快速消耗。QKD 通过持续提供新密钥避免此问题。
+- **中心辐射型拓扑**：动态 PSK 需要对等体关联，以避免分支间不同步。
+- **回退行为**：在两台对等体上设置静态 PPK，以便在动态密钥不可用时建立隧道。
 
 ### 兼容性说明 {#compatibility-notes}
 

@@ -8,7 +8,11 @@ tags:
   - 'port-mirroring'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "交换芯片功能"
 ---
 
@@ -158,7 +162,7 @@ VLAN 表保存针对具有特定 802.1Q 标签的数据包的转发规则。这�
 [`/interface/ethernet/switch/vlan`](/docs/bridging-and-switching/docs/cli-reference/interface/ethernet/switch/vlan) 菜单描述了各条目的属性。
 
 :::warning
-采用 **MT7621**、**MT7531**、**EN7523**、**RTL8367**、**88E6393X**、**88E6191X** 和 **88E6190** 交换芯片的设备支持[硬件卸载 VLAN 过滤](../bridging-and-switching.md#bridge-vlan-filtering)。这些设备上不提供 `/interface/ethernet/switch` 菜单中的 VLAN 相关配置。
+使用 **MT7621**、**MT7531**、**EN7523**、**RTL8367**、**88E6393X**、**88E6191X**、**88E6190** 和 **QCA8386** 交换芯片的设备支持 [硬件卸载 VLAN 过滤](../bridging-and-switching.md#bridge-vlan-filtering)。`/interface/ethernet/switch` 菜单中的 VLAN 相关配置在这些设备上不可用。
 :::
 
 #### VLAN 转发 {#vlan-forwarding}
@@ -484,7 +488,7 @@ set ether5 forwarding-override=ether4
 :::
 
 :::warning
-采用 **MT7621**、**MT7531**、**EN7523**、**RTL8367**、**88E6393X**、**88E6191X** 和 **88E6190** 交换芯片的设备支持[硬件卸载 VLAN 过滤](../bridging-and-switching.md#bridge-vlan-filtering)。这些设备上不提供 `/interface/ethernet/switch` 菜单中的 VLAN 相关配置。
+使用 **MT7621**、**MT7531**、**EN7523**、**RTL8367**、**88E6393X**、**88E6191X**、**88E6190** 和 **QCA8386** 交换芯片的设备支持 [硬件卸载 VLAN 过滤](../bridging-and-switching.md#bridge-vlan-filtering)。`/interface/ethernet/switch` 菜单中的 VLAN 相关配置在这些设备上不可用。
 :::
 
 :::warning

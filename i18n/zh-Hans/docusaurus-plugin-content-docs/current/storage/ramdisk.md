@@ -7,10 +7,7 @@ tags:
   - 'storage'
   - 'ramdisk'
 source: https://manual.mikrotik.com/docs/storage/ramdisk
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+captured_at: '2026-12-29T08:34:11.736Z'
 ---
 
 Ramdisk 是位于 RAM 中的块设备。与磁盘类似，它需要文件系统才能存放文件，并且可以作为 RAID 的成员，也可用于任何需要设备的地方。而 [tmpfs](./tmpfs.md) 则是 RAM 中的文件夹：无需格式化即可存放文件，但它不是设备，不能格式化，也不能作为 RAID 成员。

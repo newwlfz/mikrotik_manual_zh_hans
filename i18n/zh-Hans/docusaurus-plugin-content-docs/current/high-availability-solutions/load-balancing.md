@@ -7,10 +7,11 @@ tags:
   - 'firewall-mangle'
   - 'bonding'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "负载均衡"
 ---
 
@@ -32,14 +33,15 @@ sidebar_label: "负载均衡"
 | OSPF |  | **是** | 否 |
 | BGP |  | **是** | 否 |
 
-| 您要 | 参阅 |
+| 你想实现的目标 | 参见 |
 | :-- | :-- |
-| 仅当第一条互联网链路发生故障时才使用第二条互联网链路 | [故障转移（WAN 备份）](./load-balancing/failover-wan-backup.md) |
-| 同时使用两条互联网链路 | [按连接分类器](./load-balancing/per-connection-classifier.md) |
-| 在您自己的两台设备之间聚合多条链路 | [绑定](./bonding.md) |
-| 检查递归路由如何选择下一跳 | [路由决策](../user-guides/routing-and-networking-protocols/routing-decision.md) |
-| 在路由协议的等价路由上进行均衡 | [OSPF](../user-guides/routing-and-networking-protocols/unicast/ospf.md) |
-| 为自定义均衡规则标记数据包和连接 | [Mangle](../firewall-and-quality-of-service/firewall/mangle.md) |
+| 仅在第一条互联网链路故障时使用第二条 | [故障转移（WAN 备份）](./load-balancing/failover-wan-backup.md) |
+| 将自有 IP 前缀连接到两个提供商 | [使用 BGP 连接两个提供商](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers) |
+| 同时使用两条互联网链路 | [每连接分类器](./load-balancing/per-connection-classifier.md) |
+| 将两台自有设备之间的多条链路聚合 | [绑定](./bonding.md) |
+| 查看递归路由如何选择下一跳 | [路由决策](../user-guides/routing-and-networking-protocols/routing-decision.md) |
+| 对路由协议的等价路由进行负载均衡 | [OSPF](../user-guides/routing-and-networking-protocols/unicast/ospf.md) |
+| 为自定义负载均衡规则标记数据包和连接 | [Mangle](../firewall-and-quality-of-service/firewall/mangle.md) |
 
 ## 简单故障切换 {#simple-failover}
 

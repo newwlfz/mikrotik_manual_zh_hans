@@ -8,10 +8,11 @@ tags:
   - 'mac-layer'
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/romon
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 RoMON（Router Management Overlay Network）在路由器之间构建独立的 MAC 层对等发现和数据转发网络。RoMON 数据包使用 EtherType 0x88bf 和目的组播 MAC 01:80:c2:00:88:bf，并且独立于 L2 或 L3 配置进行处理：即使路由器的 IP 配置、路由或防火墙出现故障，仍可通过 RoMON 访问该路由器。这使得 RoMON 成为进入配置错误路由器的恢复路径，每次经过一个覆盖跳。
@@ -19,6 +20,8 @@ RoMON（Router Management Overlay Network）在路由器之间构建独立的 MA
 RoMON 网络上的每台路由器都有一个 RoMON ID，可自动从端口 MAC 地址中选择，也可通过 `id` 配置。
 
 RoMON 协议不对消息加密。加密由运行在其上的应用程序提供，例如 SSH 或安全的 WinBox 连接。
+
+当 [设备模式](../system-information-and-utilities/device-mode.md) 为 `home` 时，RoMON 不可用。
 
 :::info
 除非对组播流量有特定限制，否则 RoMON 数据包可通过网络交换机或网桥转发。使用启用了硬件卸载的 MikroTik 网桥时，这些数据包被视为常规组播数据包，并在网络中泛洪。

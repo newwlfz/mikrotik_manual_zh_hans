@@ -8,14 +8,17 @@ tags:
   - 'smtp'
   - 'tls'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "电子邮件"
 ---
 
 路由器通过 SMTP 服务器发送电子邮件：该服务器可以是电子邮件提供商的服务器，也可以是您自己的邮件服务器。脚本和 [scheduler](./scheduler.md) 使用它发送告警、备份和配置导出文件，而 [watchdog](../diagnostics-monitoring-and-troubleshooting/watchdog.md) 使用它发送支持输出文件。
+
+当 [设备模式](./device-mode.md) 为 `home` 时，Email 不可用。
 
 路由器使用 AUTH PLAIN 登录服务器。加密方面，它从连接建立之初就使用 TLS（`tls=yes`），或者通过 STARTTLS 将明文连接升级（`tls=starttls`）。如果不使用 TLS，用户名和密码会在网络上以未加密方式传输，因此请对所有不在您自己网络中的服务器使用 TLS。
 

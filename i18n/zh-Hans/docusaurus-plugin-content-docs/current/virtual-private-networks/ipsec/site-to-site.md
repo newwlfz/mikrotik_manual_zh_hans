@@ -8,10 +8,11 @@ tags:
   - 'ike'
   - 'site-to-site'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "站点到站点隧道"
 ---
 
@@ -151,7 +152,7 @@ add chain=prerouting action=notrack \
 
 ## 在防火墙中允许 IPsec {#allow-ipsec-in-the-firewall}
 
-默认防火墙会丢弃来自 Internet 的连接。主动发起 IKE 连接的路由器会收到应答，但等待连接的路由器收不到第一个数据包。在两台路由器上，于默认丢弃规则之前接受来自另一台路由器的 IKE（UDP 端口 500；如果路由器之间存在 NAT，还包括 4500）和 ESP：
+默认防火墙会丢弃来自互联网的连接。发起 IKE 连接的路由器会收到应答，但等待连接的路由器收不到第一个数据包。在默认丢弃规则之前，接受来自另一台路由器的 IKE（UDP 端口 500，以及路由器之间存在 NAT 时的 4500）和 ESP。在 Office 1 路由器上：
 
 ```ros
 /ip/firewall/filter
@@ -162,6 +163,8 @@ add chain=input action=accept protocol=ipsec-esp \
     src-address=203.0.113.2 comment="accept IPsec ESP" \
     place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
+
+在 Office 2 路由器上，两条规则中都使用 Office 1 的地址：`src-address=203.0.113.1`。
 
 默认配置已允许进出 IPsec 隧道的转发流量（带有 `ipsec-policy` 的规则）。
 

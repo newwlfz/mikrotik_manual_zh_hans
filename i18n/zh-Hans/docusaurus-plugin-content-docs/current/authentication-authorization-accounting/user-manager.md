@@ -8,7 +8,11 @@ tags:
   - 'authentication'
   - 'authorization'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "用户管理器"
 ---
 
@@ -93,7 +97,7 @@ Flags: A - ACTIVE
 
 User Manager 也可以为其运行所在的路由器提供服务。添加一个路由器条目，并添加一个地址为 127.0.0.1 的 `/radius` 条目。本页末尾附近的 L2TP/IPsec 示例就是此类完整配置。
 
-与 NAS 的连接可通过 RadSec 加密：请参阅 [RADIUS](./radius.md)。使用 RadSec 时，User Manager 在 TLS 连接内发送更改请求和断开请求，并且不使用 `coa-port`。
+到 NAS 的连接可以使用 RadSec 加密：参见 [RADIUS](./radius.md)。使用 RadSec 时，User Manager 在 TLS 连接内发送更改和断开请求，且不使用 `coa-port`。NAS 也接受它们，即使 `/radius/incoming` 中 `accept=no`。
 
 ## 向 NAS 发送 RADIUS 属性 {#send-radius-attributes-to-the-nas}
 
@@ -216,10 +220,10 @@ RouterOS 的 IPsec 服务不施加速率限制。
     uptime-limit=10h
 ```
 
-- 这些限制按用户的所有会话合计计算，而不是按每个会话分别计算。
-- User Manager 在 NAS 发送会话计数器时，以及限制发生变化时检查这些限制。NAS 必须发送带临时更新的计费信息，并且必须接受断开请求（`/radius/incoming/set accept=yes`）。
-- 达到限制且用户没有其他配置文件时，User Manager 会断开该会话。该会话带有 `terminate-cause=um-limits-reached`，后续登录会被拒绝。当用户有其他配置文件时，用户会保持连接并获得该配置文件，如下一节所示。
-- `reset-counters-interval` 会按小时、天、周或月清除用户的计数器，从 `reset-counters-start-time` 起算。
+- 限制会统计用户的所有会话，而不是每个会话。
+- User Manager 在 NAS 发送会话计数器时，以及在限制更改时检查限制。NAS 必须发送带临时更新的计费，并且必须接受断开请求（通过 UDP，`/radius/incoming/set accept=yes`）。
+- 达到限制且用户没有其他配置文件时，User Manager 断开会话。会话的 `terminate-cause=um-limits-reached`，后续登录会被拒绝。当用户有其他配置文件时，用户保持连接并获得该配置文件，如下一节所示。
+- `reset-counters-interval` 每小时、每天、每周或每月清除用户的计数器，从 `reset-counters-start-time` 开始计时。
 
 ### 有效期 {#validity}
 
@@ -253,7 +257,7 @@ RouterOS 的 IPsec 服务不施加速率限制。
 
 ## 在用户已连接时更改套餐 {#change-a-plan-while-the-user-is-connected}
 
-User Manager 通过向 NAS 发送 Change of Authorization（CoA）请求来更改正在运行的会话，而用户保持连接状态。NAS 必须接受这些请求（`/radius/incoming/set accept=yes`）。本节中的示例使用 PPPoE 服务器作为 NAS。
+User Manager 通过向 NAS 发送 Change of Authorization (CoA) 请求来更改正在运行的会话，用户保持连接。NAS 必须接受这些请求（通过 UDP，`/radius/incoming/set accept=yes`）。本节示例使用 PPPoE 服务器作为 NAS。
 
 以下操作会立即将 mario 从 `home` 配置文件切换到更快的配置文件：
 
@@ -350,10 +354,10 @@ NAS 的计数器会累加，因此 `requests` 和 `acks` 各增加 1：
 
 User Manager 每隔五秒发送一次请求，共发送三次。当 NAS 不应答时，更改不会送达用户：用户仍以旧设置保持连接在 NAS 上。`/user-manager/router/monitor` 不会把 ACK 或 NAK 计为该请求的应答。请检查：
 
-- 在 NAS 的 `/radius/incoming` 中配置 `accept=yes`，并确保其中的 `port` 与路由器条目的 `coa-port` 使用同一端口。默认端口为 3799。
-- NAS 的防火墙在该端口上允许来自 User Manager 的 UDP。
-- NAS 在 `/radius` 中配置了 User Manager，其地址为请求的来源地址。NAS 使用第一条 `/radius` 条目的密钥校验请求，该条目的地址为请求的源地址；对于来自其他地址的请求，NAS 不应答。
-- User Manager 从路由为 NAS 选定的地址发送请求。当 User Manager 所在路由器有多个地址时，请确保通往 NAS 的路由使用 NAS 在 `/radius` 中配置的地址。
+- 通过 UDP：NAS 的 `/radius/incoming` 中 `accept=yes`，且其中的 `port` 与路由器条目中的 `coa-port` 相同。默认值为 3799。
+- 通过 UDP：NAS 的防火墙接受 User Manager 发来的该端口。
+- NAS 在 `/radius` 中配置 User Manager，地址为请求来源的地址。NAS 使用第一个 `/radius` 条目的密钥检查请求，该条目的地址为请求的源地址，并且不响应来自其他地址的请求。
+- User Manager 从其路由为 NAS 选择的地址发送请求。当 User Manager 路由器有多个地址时，确保到 NAS 的路由使用 NAS 在 `/radius` 中配置的地址。
 
 然后在 NAS 上断开该用户。PPP 客户端会自动重新连接，HotSpot 用户会在登录页面重新登录。新会话将获得当前设置：
 

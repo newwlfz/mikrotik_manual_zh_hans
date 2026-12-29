@@ -7,7 +7,10 @@ tags:
   - 'zerotier'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/zerotier
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 **软件包：** `zerotier`

@@ -7,14 +7,17 @@ tags:
   - 'packet-sniffer'
   - 'filtering'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "数据包嗅探器"
 ---
 
 数据包嗅探器会捕获路由器接收、发送和转发的数据包。使用该工具可诊断网络问题：设备是否发送了请求并获得响应、哪些数据包到达某个接口，以及某种协议的交互过程是怎样的。可在控制台中实时查看数据包，将数据包保存到文件供 [Wireshark](https://www.wireshark.org/) 使用，或在捕获期间将其流式传输到 PC。
+
+数据包嗅探器在 [设备模式](../system-information-and-utilities/device-mode.md) 为 `home` 时不可用。
 
 该嗅探器将捕获的数据包保存在内存中，默认上限为 100 KiB。由过滤器决定捕获哪些数据包；未设置过滤器时，会捕获每个接口上的所有流量，在负载较高的路由器上会很快占满内存。捕获文件包含用户的流量，请按其他私有数据处理这些文件。
 

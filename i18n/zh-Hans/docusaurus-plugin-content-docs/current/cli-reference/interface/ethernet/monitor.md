@@ -3,10 +3,11 @@ sidebar_key: "cli-reference/interface/ethernet/monitor"
 sidebar_position: 3
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/monitor
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 -----------
@@ -53,17 +54,17 @@ translation_model: "iceman-contributor-free"
 <ArgTableRow arg="sfp-cmis-revision" typ="composite { major: num
 , minor: num
  }">模块的 CMIS 修订号。</ArgTableRow>
-<ArgTableRow arg="sfp-cmis-module-state" typ="enum (low-power | power-up | ready | power-down | fault)"></ArgTableRow>
+<ArgTableRow arg="sfp-cmis-module-state" typ="enum (low-power | power-up | ready | power-down | fault)">CMIS 模块报告的模块状态。</ArgTableRow>
 <ArgTableRow arg="sfp-connector-type" typ="enum (unknown | SC | LC | optical-pigtail | multifiber-parallel-optic-1x12 | multifiber-parallel-optic-1x16 | copper-pigtail | no-separable-connector | RJ45)">模块的连接器类型。</ArgTableRow>
-<ArgTableRow arg="sfp-encoding" typ="enum (unspecified | 8B/10B | 4B/5B | nrz | manchester | sonet | 64B/66B | 256B/257B | pam4)"></ArgTableRow>
+<ArgTableRow arg="sfp-encoding" typ="enum (unspecified | 8B/10B | 4B/5B | nrz | manchester | sonet | 64B/66B | 256B/257B | pam4)">模块在 EEPROM 中报告的线路编码。</ArgTableRow>
 <ArgTableRow arg="sfp-link-length-sm" typ="num">模块在单模光纤上支持的链路长度，单位为千米。</ArgTableRow>
 <ArgTableRow arg="sfp-link-length-om1" typ="num">模块在 62.5/125 µm 多模光纤（OM1）上支持的链路长度，单位为米。</ArgTableRow>
 <ArgTableRow arg="sfp-link-length-om2" typ="num">模块在 50/125 µm 多模光纤（OM2）上支持的链路长度，单位为米。</ArgTableRow>
 <ArgTableRow arg="sfp-link-length-om3" typ="num">模块在多模光纤（OM3）上支持的链路长度，单位为米。</ArgTableRow>
 <ArgTableRow arg="sfp-link-length-om4" typ="num">模块在多模光纤（OM4）上支持的链路长度，单位为米。</ArgTableRow>
 <ArgTableRow arg="sfp-link-length-om5" typ="num">模块在多模光纤（OM5）上支持的链路长度，单位为米。</ArgTableRow>
-<ArgTableRow arg="sfp-link-length-cable-assembly" typ="num"></ArgTableRow>
-<ArgTableRow arg="sfp-link-length-copper-active-om4" typ="num"></ArgTableRow>
+<ArgTableRow arg="sfp-link-length-cable-assembly" typ="num">模块报告的电缆组件长度。</ArgTableRow>
+<ArgTableRow arg="sfp-link-length-copper-active-om4" typ="num">模块报告的铜缆或有源电缆长度，或 OM4 光纤上的支持链路长度。例如，`1m` 表示 1 米的直连电缆。</ArgTableRow>
 <ArgTableRow arg="sfp-vendor-name" typ="string">模块的制造商。</ArgTableRow>
 <ArgTableRow arg="sfp-vendor-part-number" typ="string">模块的部件号。</ArgTableRow>
 <ArgTableRow arg="sfp-vendor-revision" typ="string">模块的修订版本号。</ArgTableRow>

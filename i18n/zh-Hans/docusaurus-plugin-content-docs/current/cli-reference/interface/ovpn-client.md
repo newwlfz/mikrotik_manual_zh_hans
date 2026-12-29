@@ -2,10 +2,11 @@
 sidebar_key: "cli-reference/interface/ovpn-client"
 title: "ovpn-client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ovpn-client
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 -----------
@@ -36,7 +37,7 @@ translation_model: "iceman-contributor-free"
 <ArgTableRow arg="verify-server-certificate" typ="bool">根据 connect-to 参数检查服务器证书的 CN 或 SAN，并启用针对路由器证书存储的信任链验证。IP 或主机名必须存在于服务器证书中。</ArgTableRow>
 <ArgTableRow arg="tls-version" typ="enum (any | only-1.2 | only-1.3 | min-1.2 | min-1.3) { any:0, only-1.2:2, only-1.3:3, min-1.2:4, min-1.3:5 }">指定允许使用的 TLS 版本。</ArgTableRow>
 <ArgTableRow arg="auth" typ="enum (sha1 | md5 | sha256 | sha384 | sha512 | null) { sha1:1, md5:2, sha256:8, sha384:32, sha512:16, null:4 }">允许的认证方法。</ArgTableRow>
-<ArgTableRow arg="cipher" typ="enum (blowfish128 | aes128-cbc | aes192-cbc | aes256-cbc | aes128-gcm | aes192-gcm | aes256-gcm | null) { blowfish128:1, aes128-cbc:2, aes192-cbc:4, aes256-cbc:8, aes128-gcm:16, aes192-gcm:32, aes256-gcm:64, null:128 }">允许的加密套件。要使用 GCM 加密套件，请将 auth 设置为 null，因为 GCM 加密套件也负责身份验证。</ArgTableRow>
+<ArgTableRow arg="cipher" typ="enum (blowfish128 | aes128-cbc | aes192-cbc | aes256-cbc | aes128-gcm | aes192-gcm | aes256-gcm | null) { blowfish128:1, aes128-cbc:2, aes192-cbc:4, aes256-cbc:8, aes128-gcm:16, aes192-gcm:32, aes256-gcm:64, null:128 }">允许的密码算法。使用 GCM 密码算法时，`auth` 可以为 `null`，因为该密码算法本身会对数据包进行认证。</ArgTableRow>
 <ArgTableRow arg="use-peer-dns" typ="enum (no | yes | exclusively) { no:0, yes:1, exclusively:2 }">是否将由 OVPN 服务器提供的 DNS 服务器添加到 IP/DNS 配置中。</ArgTableRow>
 <ArgTableRow arg="add-default-route" typ="bool">是否将 OVPN 远端地址添加为默认路由。</ArgTableRow>
 <ArgTableRow arg="route-nopull" typ="bool">如果启用，客户端不使用服务器推送的路由（包括 def1）。</ArgTableRow>

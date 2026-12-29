@@ -3,10 +3,11 @@ sidebar_key: "cli-reference/interface/pppoe-server/server"
 sidebar_position: 2
 title: "server"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/pppoe-server/server
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 -----------
@@ -22,8 +23,8 @@ translation_model: "iceman-contributor-free"
 <ArgTable c1="参数" c2="类型" c3="描述">
 <ArgTableRow arg="service-name" typ="string">PPPoE 服务名称。服务器接受发送 PADI 消息且其中的服务名称与此设置匹配的客户端，或者 PADI 消息中的 service-name 字段未设置的客户端。</ArgTableRow>
 <ArgTableRow arg="interface" typ="iface_enum { <l2tp>:0xfffffffe }" mandatory="1">客户端所连接的接口。</ArgTableRow>
-<ArgTableRow arg="max-mtu" typ="num">最大传输单元。最佳值为隧道所运行接口的 MTU 减去 20（因此，对于 1500 字节的 Ethernet 链路，将 MTU 设置为 1480，以避免数据包分片）。</ArgTableRow>
-<ArgTableRow arg="max-mru" typ="num">最大接收单元。最佳值为隧道所运行接口的 MTU 减去 20（因此，对于 1500 字节的以太网链路，将 MTU 设置为 1480 以避免数据包分片）。</ArgTableRow>
+<ArgTableRow arg="max-mtu" typ="num">最大传输单元（MTU）。最佳值为隧道所使用的接口的 MTU 减 8（因此，对于 1500 字节的以太网链路，将 MTU 设置为 1492 以避免数据包分片）。</ArgTableRow>
+<ArgTableRow arg="max-mru" typ="num">最大接收单元（MRU）。最佳值为隧道所使用的接口的 MTU 减 8（因此，对于 1500 字节的以太网链路，将 MRU 设置为 1492 以避免数据包分片）。</ArgTableRow>
 <ArgTableRow arg="mrru" typ="num">链路上可接收的最大数据包大小。如果数据包大于隧道 MTU，则会将其拆分为多个数据包，从而支持通过隧道发送全尺寸 IP 或以太网数据包。</ArgTableRow>
 <ArgTableRow arg="authentication" typ="ubit (pap, chap, mschap1, mschap2)">服务器接受的身份验证方法。</ArgTableRow>
 <ArgTableRow arg="keepalive-timeout" typ="enum (disabled) { disabled:0 }">定义时间段（以秒为单位），在该时间段之后，路由器开始每秒发送 keepalive 数据包。如果在两倍 `keepalive-timeout` 时间内没有流量且未收到 keepalive 响应，则断开无响应的客户端。设置为 `disabled` 可关闭 echo 数据包。</ArgTableRow>

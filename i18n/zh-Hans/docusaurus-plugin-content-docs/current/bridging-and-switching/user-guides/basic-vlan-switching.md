@@ -8,10 +8,11 @@ tags:
   - 'switch-chip'
   - 'bridging'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/basic-vlan-switching
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "基础 VLAN 交换"
 ---
 
@@ -21,7 +22,13 @@ sidebar_label: "基础 VLAN 交换"
 
 在所有示例中，**ether1** 是 Trunk 端口，VLAN 20、VLAN 30 和管理 VLAN 99 均带标签；**ether2** 是 VLAN 20 的 Access 端口，**ether3** 是 VLAN 30 的 Access 端口；设备在 VLAN 99 中具有管理地址 192.168.99.1。
 
-## 配备 Marvell Prestera 交换机和 RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531 及 EN7523 交换芯片的 MikroTik 设备 {#mikrotik-devices-with-marvell-prestera-switch-and-rtl8367-88e6393x-88e6191x-88e6190-mt7621-mt7531-and-en7523-switch-chips}
+执行完示例中的最后一条命令后，设备仅通过 trunk 端口在 VLAN 99 中接受管理连接。
+
+:::warning
+你可能会失去对设备的访问权限。确保 trunk 端口上的路由器已配置 VLAN 99，或通过串口连接。进行更改时使用[安全模式](../../getting-started/configuration-management.md#work-safely-with-safe-mode)。
+:::
+
+## 使用 Marvell Prestera 交换机以及 RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531、EN7523 和 QCA8386 交换芯片的 MikroTik 设备 {#mikrotik-devices-with-marvell-prestera-switch-and-rtl8367-88e6393x-88e6191x-88e6190-mt7621-mt7531-en7523-and-qca8386-switch-chips}
 
 ```ros
 /interface/bridge
@@ -49,7 +56,7 @@ Access 端口不需要静态 VLAN 表项：RouterOS 会通过动态表项将每�
 更详细的示例见 [网桥 VLAN 过滤](../../bridging-and-switching.md#bridge-vlan-filtering) 和 [网桥 VLAN 表](./bridge-vlan-table.md) 指南。
 
 :::info
-RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531 和 EN7523 交换芯片支持硬件卸载的 VLAN 过滤。
+RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531、EN7523 和 QCA8386 交换芯片支持硬件卸载的 VLAN 过滤。
 :::
 
 :::warning
@@ -121,9 +128,9 @@ set switch1-cpu vlan-header=leave-as-is vlan-mode=secure
 
 :::warning 硬件限制与配置规则
 
-- **多个交换芯片：** 在具有多个交换芯片的设备上（例如 RB2011、RB3011 和 RB1100），VLAN 流量仅在*同一*芯片的端口之间进行硬件交换。当网桥的端口位于不同芯片上时，VLAN 不会在硬件中过滤。要绕过此限制，可以在芯片之间连接物理线缆，或使用网桥 VLAN 过滤（这会禁用硬件卸载）。
-- **QCA8337 和 Atheros8327 芯片：** 保留默认值 `vlan-header=leave-as-is`。交换芯片使用 `default-vlan-id` 属性（仅在 access 和 hybrid 端口上设置）将未标记的入站流量分配到 VLAN。
-- **RSTP 冲突：** 默认情况下，网桥接口使用 `protocol-mode=rstp`。在某些设备上，这会禁用硬件卸载。有关支持的功能，请参阅[网桥硬件卸载](../../bridging-and-switching.md#bridge-hardware-offloading)一节。
+- **多个交换芯片：** 在具有多个交换芯片的设备上（例如 RB2011、RB3011 和 RB1100），VLAN 流量仅在*同一*芯片的端口之间进行硬件交换。当网桥的端口位于不同芯片上时，VLAN 不会在硬件中过滤。要绕过此限制，可以在芯片之间连接物理电缆，或使用网桥 VLAN 过滤（这会禁用硬件卸载）。
+- **QCA8337 和 Atheros8327 芯片：** 在 `vlan-mode=secure` 下，这些芯片会忽略 `vlan-header`，因此该示例在它们上可用，且可以省略 `vlan-header`。交换芯片使用 `default-vlan-id` 属性（仅在接入端口和混合端口上设置）将未标记的入向流量分配到 VLAN。
+- **RSTP 冲突：** 默认情况下，网桥接口使用 `protocol-mode=rstp`。在某些设备上，这会禁用硬件卸载。有关支持的功能，请参阅 [网桥硬件卸载](../../bridging-and-switching.md#bridge-hardware-offloading) 部分。
 :::
 
 ## 没有内置交换芯片的其他设备 {#other-devices-without-a-built-in-switch-chip}

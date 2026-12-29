@@ -4,10 +4,7 @@ sidebar_position: 6
 title: "MQTT/HTTPS 和 AWS 配置"
 description: "使用基于 HTTPS 的 MQTT 将 MikroTik 蓝牙标签数据转发到 Amazon AWS，涵盖 AWS 账户设置、证书和消息代理配置。"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
-translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+captured_at: '2026-12-29T08:34:11.736Z'
 sidebar_label: "MQTT/HTTPS 和 AWS 配置"
 ---
 
@@ -433,7 +430,7 @@ sidebar_label: "MQTT/HTTPS 和 AWS 配置"
     }"
 :log info "$message";
 :put ("[*] Total message size: $[:len $message] bytes")
-/tool fetch certificate=f79dda4ec5-certificate.pem.crt.txt_0 http-method=post output=user http-header-field="Content-Type:application/json" http-data=$message url="https://xxxxx.iot.us-east-2.amazonaws.com:8443/topics/my/test/topic"
+/tool fetch check-certificate=yes certificate=f79dda4ec5-certificate.pem.crt.txt_0 http-method=post output=user http-header-field="Content-Type:application/json" http-data=$message url="https://xxxxx.iot.us-east-2.amazonaws.com:8443/topics/my/test/topic"
 
 :put ("[*] Done")
 ```
@@ -441,7 +438,7 @@ sidebar_label: "MQTT/HTTPS 和 AWS 配置"
 需要考虑 1 行脚本：
 
 ```ros
-/tool fetch certificate=f79dda4ec5-certificate.pem.crt.txt_0 http-method=post output=user http-header-field="Content-Type:application/json" http-data=$message url="https://xxxxxx.iot.us-east-2.amazonaws.com:8443/topics/my/test/topic"
+/tool fetch check-certificate=yes certificate=f79dda4ec5-certificate.pem.crt.txt_0 http-method=post output=user http-header-field="Content-Type:application/json" http-data=$message url="https://xxxxxx.iot.us-east-2.amazonaws.com:8443/topics/my/test/topic"
 ```
 
 请根据实际情况修改证书名称和 URL：

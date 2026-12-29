@@ -3,10 +3,11 @@ sidebar_key: "cli-reference/interface/ethernet/switch/ingress-vlan-translation"
 sidebar_position: 8
 title: "ingress-vlan-translation"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 -----------
@@ -18,9 +19,9 @@ translation_model: "iceman-contributor-free"
 入方向 VLAN 转换表最多支持每个端口 15 个条目。可以从数据包头部选择一个或多个字段，用于在入方向 VLAN 转换表中查找。第一个匹配条目中配置的 S-VLAN 或 C-VLAN（或两者）将分配给该数据包。
 
 <ArgTable c1="标志" c2="名称" c3="描述">
-<ArgTableRow arg="X" typ="disabled"></ArgTableRow>
-<ArgTableRow arg="I" typ="invalid"></ArgTableRow>
-<ArgTableRow arg="D" typ="dynamic"></ArgTableRow>
+<ArgTableRow arg="X" typ="disabled">该条目已禁用。</ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">Invalid：该条目未被交换芯片使用。</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">该条目已自动创建。</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="参数" c2="类型" c3="描述">

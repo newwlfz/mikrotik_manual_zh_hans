@@ -8,7 +8,11 @@ tags:
   - 'quickset'
   - 'wireless'
 source: https://manual.mikrotik.com/docs/management-tools/quick-set
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "快速设置"
 ---
 
@@ -107,7 +111,7 @@ Quick Set 适用于所有出厂时带有某种默认配置的设备。没有配�
 
 ### VPN
 
-如果需要从互联网访问本地网络（以及路由器），请使用安全的 VPN 隧道。该选项会提供一个可连接的域名，并启用 [PPTP](../virtual-private-networks/pptp.md) 和 [L2TP/IPsec](../virtual-private-networks/l2tp.md)（推荐后者）。用户名为 'vpn'，密码可自行指定。只需在此处启用，然后在笔记本电脑或手机上填写地址、用户名和密码；连接 VPN 后，即可与家庭网络建立安全加密的连接。外出旅行时同样有用：可以通过安全线路浏览互联网，如同从家中连接一样。这也有助于绕过某些国家或地区设置的地理限制。
+如果要从互联网访问本地网络（以及路由器），请使用 VPN 隧道。此选项会提供一个用于连接的域名，并启用 [PPTP](../virtual-private-networks/pptp.md) 和 [L2TP/IPsec](../virtual-private-networks/l2tp.md)。请使用 L2TP/IPsec：PPTP 不安全。可以使用 `/interface/pptp-server/server/set enabled=no` 关闭 PPTP 服务器。用户名为 'vpn'，可自行指定密码。只需在此处启用它，然后在笔记本电脑或手机上提供地址、用户名和密码；使用 L2TP/IPsec 连接后，即可与家庭网络建立加密连接。旅行时也很有用——可以像从家中连接一样，通过安全线路浏览互联网。这也有助于避开某些国家设置的地理限制。
 
 ### 系统 {#system}
 

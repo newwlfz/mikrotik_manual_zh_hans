@@ -2,10 +2,11 @@
 sidebar_key: "cli-reference/interface/ethernet/switch"
 title: "switch"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 -----------
@@ -91,7 +92,7 @@ IPv4 组播桥接的查找模式。
 </ArgTable>
 
 <ArgTable c1="只读参数" c2="类型" c3="描述">
-<ArgTableRow arg="type" typ="enum"></ArgTableRow>
+<ArgTableRow arg="type" typ="enum">交换芯片型号。</ArgTableRow>
 </ArgTable>
 
 ## interface/ethernet/switch 

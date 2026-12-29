@@ -6,10 +6,11 @@ description: "本页介绍 MikroTik RouterOS 的脚本编写技巧，强调应�
 tags:
   - 'scripting'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/scripting-tips-and-tricks
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "脚本编写技巧与提示"
 ---
 
@@ -404,7 +405,7 @@ B - blackhole, U - unreachable, P - prohibit
 
 ## 从类似“monitor”的循环交互式命令中获取值 {#get-values-from-looped-interactive-commands-like-monitor}
 
-一个常见问题是如何在脚本中获取 `monitor` 等交互式命令返回的值。第一个问题是，这些命令会一直运行，直到用户介入，而脚本无法做到这一点。请改用 `once` 参数运行它们，该参数会让命令只执行一次，然后停止。另一个问题是获取返回的变量：没有 `as-value`，也没有 `get`，但有 `do`。它允许你访问该命令返回的变量。例如：
+常见问题是如何在脚本中获取交互式命令（如 `monitor`）返回的值。第一个问题是，这些命令会无限运行，直到用户干预，而脚本无法进行干预。改用 `once` 参数运行它们，该参数单次执行命令后停止。另一个问题是获取返回的变量。`once as-value` 将其作为数组返回，例如 `([/interface/monitor-traffic ether1 once as-value]->"rx-bits-per-second")`。使用 `do` 时，可直接访问变量：
 
 ```ros
 [admin@1p_DUT_wAP ac] /interface> monitor-traffic ether1 once do={:global myBps $"rx-bits-per-second" }

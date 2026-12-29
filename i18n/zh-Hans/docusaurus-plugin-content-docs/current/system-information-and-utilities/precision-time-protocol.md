@@ -8,7 +8,11 @@ tags:
   - 'precision-time-protocol'
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 Precision Time Protocol（PTP，IEEE 1588-2008，也称为 PTPv2）用于在本地网络中同步时钟，这在电信、广播、音频制作和工业自动化中十分重要。MikroTik 的实现具有以下特性：
@@ -185,6 +189,8 @@ RouterOS 在每个配置文件上都接受 -6 到 1 的完整范围，表中显�
 | `master` | 该端口始终为主端口。它发送 Announce、Sync 和 Follow_Up 报文并响应 Delay_Req，即使收到来自更优时钟的 Announce 报文也仍保持为主端口。该端口不使用 BMCA。 |
 | `slave` | 该端口始终为从端口。它与链路上的主端口同步，发送 Delay_Req 且不发送 Announce 报文，即使其自身时钟优于主端口时钟。 |
 
+静态角色适用于所有配置文件。使用 `802.1as` 时，静态角色需要 RouterOS 7.27 或更高版本。使用 `802.1as`（P2P 延迟）时，链路两端交换 Pdelay 消息，而不是 Delay_Req 和 Delay_Resp，无论端口角色如何。
+
 在 ether1 上，将 RouterOS 作为 slave 同步到不运行 BMCA 的 grandmaster：
 
 ```ros
@@ -318,6 +324,18 @@ bonding 接口不能作为 PTP 端口。请改为将 bond 的每个成员端口�
 | `disabled` | 端口无链路。 |
 
 禁用的端口或非活动实例的端口不会出现在 `/system/ptp/status/print` 中。
+
+`as-capable` 列显示 `yes`，表示此端口与链路另一端的时钟可以相互运行 IEEE 802.1AS，且端口仅在为 `yes` 时传输时间。`neigh-freq-drift` 列显示链路另一端时钟相对于此时钟的测量频率差，单位为 ppb。
+
+使用 `802.1as` 时，在链的中间时钟上：
+
+```text
+0  interface=sfp28-1 state="slave" delay=0 ns port-nr=1 as-capable=yes
+   neigh-freq-drift=9326 ppb
+
+1  interface=sfp28-2 state="master" delay=1 ns port-nr=2 as-capable=yes
+   neigh-freq-drift=4499 ppb
+```
 
 然后使用 [`/system/ptp/monitor`](../cli-reference/system/ptp/monitor.md) 监控配置文件实例（通过编号或名称）：
 

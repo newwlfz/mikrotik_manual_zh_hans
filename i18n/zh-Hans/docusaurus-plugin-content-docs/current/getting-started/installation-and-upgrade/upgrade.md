@@ -7,10 +7,11 @@ tags:
   - 'upgrade'
   - 'release-chains'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/upgrade
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "升级"
 ---
 
@@ -84,6 +85,8 @@ RouterOS 版本通过多个“发布链”发布：Long term、Stable、Testing 
 /system/scheduler/add name=auto-upgrade interval=7d \
     start-time=03:00:00 on-event=auto-upgrade
 ```
+
+当 [设备模式](../../system-information-and-utilities/device-mode.md) 为 `home` 时，调度器不工作；这是家用路由器的出厂设置。
 
 该脚本会安装通道提供的任何版本。在运行较新稳定版本的路由器上使用 `long-term` 通道时，它会安装较旧的 long-term 版本。
 

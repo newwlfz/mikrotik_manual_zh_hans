@@ -6,7 +6,11 @@ description: "Device-mode 将 RouterOS 功能限制在可控范围内，以防�
 tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "设备模式"
 ---
 
@@ -182,7 +186,7 @@ Netinstall 和 FlashFig 在配置设备时可以设置 **device-mode**、**prote
 
 ## 可用的 device-mode 模式 {#available-device-mode-modes}
 
-共有四种模式可用（`advanced` 为默认模式），每种模式都会禁用一部分功能。没有任何模式会启用全部功能——即使在 `advanced` 模式下，某些功能也必须显式启用。`rose` 与 `advanced` 类似，面向 RDS 及类似设备，适用于大量使用磁盘且出厂即支持 Container 的场景。下表列出各功能所控制的内容。除非显式启用，否则 **traffic-gen**、**container**、**partitions** 和 **routerboard** 在所有模式下均处于禁用状态。
+四种模式可用，新设备的模式取决于型号。每种模式都会禁用一部分功能。没有任何模式启用全部功能——即使在 `advanced` 模式下，某些功能也必须显式启用。`rose` 与 `advanced` 类似，面向 RDS 及类似设备，具有广泛的磁盘使用和出厂容器支持。下表列出每个功能控制的内容。**traffic-gen**、**partitions** 和 **routerboard** 在所有模式下默认禁用，除非显式启用。**container** 仅在 `rose` 中启用。
 
 | 功能 / 属性 | 相关操作 / 不可用的菜单 | 主页 | 基本 | 高级 | ROSE |
 | :-- | :-- | :-- | :-- | :-- | :-- |

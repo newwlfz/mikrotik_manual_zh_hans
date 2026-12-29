@@ -6,13 +6,16 @@ description: "Fetch 通过 HTTP、HTTPS、FTP、TFTP 和 SFTP 传输文件，并
 tags:
   - 'fetch'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/fetch
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 Fetch 可通过 HTTP、HTTPS、FTP、TFTP 和 SFTP 下载和上传文件，并向远程服务器发起 HTTP 请求（GET、POST、PUT 等）。它可在控制台和脚本中运行，实时打印状态，并将结果保存到文件或返回到脚本变量。
+
+当 [设备模式](./device-mode.md) 为 `home` 时，Fetch 不可用。
 
 在 WinBox 中，从左侧菜单选择 **New Terminal** 以运行本页中的命令。终端会显示传输状态；当命令将结果保存到路由器时，打开 **Files** 即可找到下载的文件。
 

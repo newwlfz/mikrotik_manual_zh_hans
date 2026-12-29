@@ -6,7 +6,10 @@ description: "MikroTik 移动应用为 Android 和 iOS 上的 MikroTik 路由器
 tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/mikrotik-mobile-app
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "MikroTik 移动应用"
 ---
 

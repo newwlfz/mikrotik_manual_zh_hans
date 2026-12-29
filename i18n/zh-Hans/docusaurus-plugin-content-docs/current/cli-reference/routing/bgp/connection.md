@@ -3,10 +3,11 @@ sidebar_key: "cli-reference/routing/bgp/connection"
 sidebar_position: 2
 title: "connection"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/bgp/connection
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 -----------
@@ -33,11 +34,11 @@ BGP 连接。一个连接描述一个对等体，或一组可能连接的对等�
 <ArgTableRow arg="remote.as" typ="super { as: as
 , [sub-as] [ /as]
  }" unset="1">远端 AS 号。如果未指定，BGP 会从对端的 OPEN 消息中获取远端 AS。设置该值后，AS 号不同的对端将被拒绝（日志：`Invalid remote AS (<received>), expected <remote.as>`）。新值在下次会话启动时检查。</ArgTableRow>
-<ArgTableRow arg="remote.ttl" typ="num">可接受的最小 TTL（Time To Live），即此 TCP 连接的跳数限制。来自对端且 TTL 低于该值的数据包将被丢弃，会话无法建立或断开。未设置时，该值默认为 `local.ttl`，因此在默认 `local.ttl=255` 的情况下，只有单跳邻居才能建立连接。对于多跳对端，请将该值设置为低于对端数据包到达时的 TTL，例如 `64`，或不设置 `local.ttl` 以禁用该最小值。此属性仅影响 EBGP 对端。</ArgTableRow>
+<ArgTableRow arg="remote.ttl" typ="num">可接受的最小生存时间（TTL），即此 TCP 连接的跳数限制。来自对端的 TTL 低于此值的数据包将被丢弃，会话无法建立或中断。未设置时，使用已配置的 `local.ttl` 作为最小值：当 `local.ttl=255` 时，位于另一台路由器之后的对端无法建立连接。对于此类多跳对端，将 `remote.ttl` 设置为低于对端数据包到达时的 TTL，例如 `64`，或保持两个属性均未设置。此属性仅影响 EBGP 对端。</ArgTableRow>
 <ArgTableRow arg="remote.allowed-as" typ="enum" unset="1">包含允许连接的远程 AS 号的 num-list 名称。适用于动态对端配置。</ArgTableRow>
 <ArgTableRow arg="local.address" typ="address (flags=46i:)" unset="1">会话的本地地址（其他厂商路由器上的 `update-source`），或用于未编号连接的接口。未设置时，路由器会自动选择一个，并显示在 `local.default-address` 中。对于未启用 `multihop` 的 eBGP，为路由器在对端网络上的地址。对于 iBGP 和多跳 eBGP，为路由器的最高 /32 地址；若没有 /32 地址，则为在对端网络上的地址（当对端不在直连网络上时，为路由器的另一个地址）。该选择会随地址变化而改变，因此在 iBGP 和环回会话上应显式设置。</ArgTableRow>
 <ArgTableRow arg="local.port" typ="num" unset="1"></ArgTableRow>
-<ArgTableRow arg="local.ttl" typ="num">发送的 TCP 数据包中记录的 Time To Live（跳数限制）。默认：255。未设置 `remote.ttl` 时，该值也用作接收数据包可接受的最小 TTL。</ArgTableRow>
+<ArgTableRow arg="local.ttl" typ="num">发送的 TCP 数据包中记录的生存时间（TTL，跳数限制）。默认值：255。未设置 `remote.ttl` 时，此处配置的值也用作接收数据包的可接受最小 TTL。</ArgTableRow>
 <ArgTableRow arg="local.role" typ="enum (ibgp | ibgp-rr | ebgp | ebgp-provider | ebgp-rs | ebgp-rs-client | ebgp-customer | ebgp-peer)" mandatory="1">BGP role of the local router in the session.`ibgp` - iBGP session.`ibgp-rr` - iBGP session in which the router is a route reflector for the peers of this connection.`ebgp` - eBGP session without an RFC 9234 role: no BGP Role capability is sent, so there is no role check and no OTC handling.`ebgp-provider`, `ebgp-customer`, `ebgp-peer`, `ebgp-rs`, `ebgp-rs-client` - eBGP session with an RFC 9234 role (transit provider, transit customer, lateral peer, route server, route server client). The peer's role is checked in the OPEN message, and the Only to Customer attribute is applied.See [路由泄漏防护](../../../user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md) and [RFC 9234](https://datatracker.ietf.org/doc/rfc9234/).</ArgTableRow>
 <ArgTableRow arg="tcp-md5-key" typ="string" unset="1">用于通过 [RFC 2385](https://tools.ietf.org/html/rfc2385) 中描述的 TCP MD5 签名对连接进行身份验证的密钥。留空以禁用身份验证。</ArgTableRow>
 <ArgTableRow arg="connect" typ="bool">是否允许路由器发起连接。</ArgTableRow>

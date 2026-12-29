@@ -3,10 +3,11 @@ sidebar_key: "cli-reference/interface/wifi/access-list"
 sidebar_position: 2
 title: "access-list"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/access-list
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 -----------
@@ -51,5 +52,5 @@ translation_model: "iceman-contributor-free"
 <ArgTable c1="只读参数" c2="类型" c3="描述">
 <ArgTableRow arg="last-logged-in" typ="date" unset="1"></ArgTableRow>
 <ArgTableRow arg="last-logged-out" typ="date" unset="1"></ArgTableRow>
-<ArgTableRow arg="match-count" typ="num" unset="1"></ArgTableRow>
+<ArgTableRow arg="match-count" typ="num" unset="1">规则匹配客户端的次数。</ArgTableRow>
 </ArgTable>

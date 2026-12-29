@@ -7,10 +7,11 @@ tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "邻居关系"
 ---
 
@@ -96,16 +97,16 @@ flowchart LR
   IPH["IP Header"] --> OSPFH["OSPF Header"] --> HDATA
 ```
 
-| Field | 描述 |
+| 字段 | 描述 |
 | :-- | :-- |
-| **Network mask** | 发起方路由器接口 IP 地址的 IP 掩码。 |
-| **Hello interval** | Hello 数据包之间的间隔（默认 10s）。 |
-| **Options** | 用于邻居信息的 OSPF 选项。 |
-| **Router priority** | 一个 8 位值，用于协助选举 DR 和 BDR（在点对点链路中不设置）。 |
-| **Router dead interval** | 在邻居被视为失效之前的时间间隔（默认为 Hello 间隔的四倍）。 |
-| **DR** | 当前 DR 的路由器 ID。 |
-| **BDR** | 当前 BDR 的路由器 ID。 |
-| **Neighbor router IDs** | 发起方路由器所有邻居的路由器 ID 列表。 |
+| **网络掩码** | 发起路由器接口 IP 地址的 IP 掩码。 |
+| **Hello 间隔** | Hello 数据包之间的间隔（默认 10 秒）。 |
+| **选项** | 用于邻居信息的 OSPF 选项。 |
+| **路由器优先级** | 用于辅助选举 DR 和 BDR 的 8 位值（点对点链路中不设置）。 |
+| **路由器死亡间隔** | 邻居被视为不可用前的时间间隔（默认为 Hello 间隔的四倍）。 |
+| **DR** | 当前 DR：在 OSPFv2 中为接口地址，在 OSPFv3 中为路由器 ID。 |
+| **BDR** | 当前 BDR：在 OSPFv2 中为接口地址，在 OSPFv3 中为路由器 ID。 |
+| **邻居路由器 ID** | 发起路由器所有邻居的路由器 ID 列表。 |
 
 在每种类型的网段上，Hello 协议的工作方式略有不同。在点对点网段上，只可能存在一个邻居，无需额外操作。但是，如果该网段上可能存在多个邻居，则会采取额外措施来提高 OSPF 的效率。
 

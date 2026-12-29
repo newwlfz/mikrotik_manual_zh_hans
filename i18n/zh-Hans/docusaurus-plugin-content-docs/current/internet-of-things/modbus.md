@@ -3,7 +3,11 @@ sidebar_key: "internet-of-things/modbus"
 sidebar_position: 4
 title: "Modbus"
 source: https://manual.mikrotik.com/docs/internet-of-things/modbus
-captured_at: '2026-12-23T17:12:36.472Z'
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
+translation_source: "llm"
 ---
 
 ## 简介
@@ -118,15 +122,16 @@ Modbus 安全功能允许设置特定规则，以限制或允许对 Modbus 连�
 要启用该功能，请输入命令：
 
 ```ros
-/iot modbus set disable-security-rules=no
+/iot/modbus/set disable-security-rules=no
 ```
 
 启用该功能后，再添加规则本身。例如：
 
 ```ros
-/iot modbus security-rules add ip-range=0.0.0.0/0 allowed-function-codes=3,6
+/iot/modbus/security-rules/add ip-range=192.168.88.10 \
+    allowed-function-codes=3
 ```
 
-上述规则将允许任意可能的 IP 地址向与 Modbus 相连的设备发送功能码为 3 和 6 的命令。其他所有内容均受限。
+该规则仅允许地址 `192.168.88.10` 读取保持寄存器（功能码 3）。其余全部受限。仅对需要写入设备的地址允许写入类功能码，例如 6（写入单个寄存器）。
 
 `ip-range` 保存规则的地址或网络，`allowed-function-codes` 保存它们可以发送的功能码。请参阅 [`/iot/modbus/security-rules`](../cli-reference/iot/modbus/security-rules.md) 参考文档。

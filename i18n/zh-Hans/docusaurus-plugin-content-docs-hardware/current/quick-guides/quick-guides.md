@@ -2,7 +2,10 @@
 title: "快速指南"
 slug: /quick-guides
 source: https://manual.mikrotik.com/hardware/quick-guides
-captured_at: '2026-12-24T07:49:32.659Z'
+captured_at: '2026-12-29T08:34:12.101Z'
+translated_at: "2026-12-29T09:01:57.171Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "快速指南"
 ---
 

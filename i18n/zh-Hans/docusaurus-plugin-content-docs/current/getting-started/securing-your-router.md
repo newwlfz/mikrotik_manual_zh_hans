@@ -8,10 +8,11 @@ tags:
   - 'vpn'
   - 'security'
 source: https://manual.mikrotik.com/docs/getting-started/securing-your-router
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "保护路由器安全"
 ---
 
@@ -132,9 +133,9 @@ add chain=input action=accept \
 ```
 
 :::warning
-如果公网接口是 PPPoE、LTE 或其他接口类型，应相应地设置 `in-interface`。如果选错接口，可能会失去对设备的访问权限。
+如果公网接口为 PPPoE、LTE 或其他接口类型，应相应设置 `in-interface`。如果选择了错误的接口，可能会失去对设备的访问。
 
-在通过远程连接更改防火墙规则或服务地址之前，请使用 <kbd>Control</kbd>+<kbd>X</kbd> 启用 Safe Mode。如果连接中断，路由器会还原这些更改。
+在远程连接上更改防火墙规则或服务地址之前，使用 <kbd>Control</kbd>+<kbd>X</kbd> 启用安全模式。如果连接断开，路由器在检测到会话消失后会还原更改。这可能需要约 15 分钟，因此在重置路由器前请等待。参见 [安全模式下安全操作](./configuration-management.md#work-safely-with-safe-mode)。
 :::
 
 :::danger[需要额外加固]
@@ -236,10 +237,25 @@ TFTP 服务器提供 `/ip/tftp` 中的条目。除非需要，否则请保持列
 /ip/service/disable telnet,ftp,www,api
 ```
 
-对于 Web 访问和 API，仅使用 TLS 变体 `www-ssl`（443）和 `api-ssl`（8729）。切勿在它们旁边启用 `www`（80）或 `api`（8728），否则同一登录凭据也会以未加密方式传输。TLS 变体默认处于禁用状态且没有证书，因此浏览器无法连接，连接也无法证明路由器身份。导入证书，通过 `certificate=` 设置证书，启用该服务，并仅允许 TLS 1.2 及更高版本：
+:::warning
+`www` 服务是浏览器中的 WebFig。如果使用 WebFig 管理路由器，请先设置 `www-ssl` 或使用 WinBox 连接，然后再禁用 `www`。
+:::
+
+如果没有任何内容使用 API，也禁用 `api-ssl`：
+
+```ros
+/ip/service/disable api-ssl
+```
+
+对于 Web 访问和 API，仅使用 TLS 变体 `www-ssl`（443）和 `api-ssl`（8729）。切勿在它们旁边启用 `www`（80）或 `api`（8728），否则相同的登录信息也会以未加密方式传输。默认情况下，`www-ssl` 禁用，`api-ssl` 启用，且两者都没有证书，因此浏览器无法连接，且连接无法证明路由器身份。创建或导入证书，参见 [启用 HTTPS](../management-tools/webfig.md#enable-https)。使用 `certificate=` 设置它，启用服务，并仅允许 TLS 1.2 及更高版本：
 
 ```ros
 /ip/service/set www-ssl certificate=mycert tls-version=min-1.2 disabled=no
+```
+
+仅在使用 API 时，对 `api-ssl` 执行相同操作：
+
+```ros
 /ip/service/set api-ssl certificate=mycert tls-version=min-1.2 disabled=no
 ```
 

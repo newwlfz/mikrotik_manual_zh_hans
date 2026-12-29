@@ -7,10 +7,11 @@ tags:
   - 'ip-services'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/services
-captured_at: '2026-12-23T17:12:36.472Z'
-translated_at: "2026-12-25T02:54:45.496Z"
+captured_at: '2026-12-29T08:34:11.736Z'
+translated_at: "2026-12-29T09:01:57.171Z"
 translation_provider: "opencode-go"
-translation_model: "iceman-contributor-free"
+translation_model: "beam-contributor"
+translation_source: "llm"
 sidebar_label: "服务"
 ---
 
@@ -94,12 +95,24 @@ Columns: NAME, PORT, AVAILABLE-FROM
 
 ## 在 VRF 中运行管理服务 {#run-management-services-in-a-vrf}
 
-管理 VRF 可将管理访问与路由器所服务的网络隔离开来。若要让 WinBox 和 SSH 仅通过专用的管理端口 `ether5`（该端口具有管理地址，例如 10.99.0.1/24）可用：
+管理 VRF 将管理访问与路由器所服务的网络隔离开。本示例仅通过专用管理端口 `ether5` 提供 WinBox 和 SSH 访问。
+
+在默认配置的路由器上，`ether5` 是网桥的一个端口。网桥端口不能位于 VRF 中，因此将其从网桥中移除。然后将其添加到 `LAN` 列表，因为默认防火墙会丢弃来自不在该列表中的接口的连接。为其分配管理地址：
+
+```ros
+/interface/bridge/port/remove [find interface=ether5]
+/interface/list/member/add list=LAN interface=ether5
+/ip/address/add address=10.99.0.1/24 interface=ether5
+```
+
+然后创建 VRF 并将服务移入其中：
 
 ```ros
 /ip/vrf/add name=mgmt interfaces=ether5
 /ip/service/set winbox,ssh vrf=mgmt
 ```
+
+此端口上没有 DHCP Server：为管理计算机分配同一网络中的地址，例如 10.99.0.2/24。
 
 服务仅在其所属的 VRF 中监听。完成上述更改后，路由器将拒绝通过主路由表中的地址发起的 WinBox 和 SSH 连接，并仅通过 `ether5` 提供这些服务。有关 VRF 的更多信息，请参阅 [VRF](../user-guides/routing-and-networking-protocols/vrf.md)。
 
@@ -151,31 +164,32 @@ Web 服务器为其各部分提供了单独的设置：主页、WebFig、图表�
 
 ### UDP 端口 {#udp-ports}
 
-| 端口 | 使用方 |
+| Port | Used by |
 | :-- | :-- |
-| 53 | [DNS](../network-management/dns.md) 服务器，当 `allow-remote-requests=yes` 时 |
-| 67 | [DHCP Server](../network-management/dhcp/server.md) |
-| 68 | [DHCP Client](../network-management/dhcp/client.md)（客户端端口） |
-| 69 | [TFTP](./tftp.md) 服务器 |
-| 123 | [NTP](./ntp.md) 服务器 |
+| 53 | [DNS](../network-management/dns.md) server, when `allow-remote-requests=yes` |
+| 67 | [DHCP server](../network-management/dhcp/server.md) |
+| 68 | [DHCP client](../network-management/dhcp/client.md) (client port) |
+| 69 | [TFTP](./tftp.md) server |
+| 123 | [NTP](./ntp.md) server |
 | 161 | [SNMP](../diagnostics-monitoring-and-troubleshooting/snmp.md) |
-| 500 | 用于 [IPsec](../virtual-private-networks/ipsec.md) 的 IKE |
+| 500 | IKE for [IPsec](../virtual-private-networks/ipsec.md) |
 | 520 | [RIP](../user-guides/routing-and-networking-protocols/unicast/rip.md) |
 | 521 | RIPng |
-| 546 | [DHCPv6 客户端](../network-management/dhcp/dhcpv6-client.md)（客户端端口） |
-| 547 | [DHCPv6 Server](../network-management/dhcp/dhcpv6-server.md) |
-| 646 | [LDP](../user-guides/routing-and-networking-protocols/mpls/ldp.md) hello 消息 |
+| 546 | [DHCPv6 客户端](../network-management/dhcp/dhcpv6-client.md) (client port) |
+| 547 | [DHCPv6 server](../network-management/dhcp/dhcpv6-server.md) |
+| 646 | [LDP](../user-guides/routing-and-networking-protocols/mpls/ldp.md) hello messages |
+| 1194 | [OpenVPN](../virtual-private-networks/openvpn.md) server with `protocol=udp` |
 | 1701 | [L2TP](../virtual-private-networks/l2tp.md) |
-| 1900 | [UPnP](../firewall-and-quality-of-service/upnp.md) 发现（SSDP），在内部接口上 |
-| 3799 | [RADIUS](../authentication-authorization-accounting/radius.md) 传入请求（CoA 和断开连接） |
-| 4500 | IPsec NAT 穿越 |
-| 5246 | CAPsMAN 控制，用于 [WiFi](../wireless/wifi/capsman.md) 和[传统无线](../wireless/abgn/capsman/ap-controller-capsman.md) |
-| 5247 | CAPsMAN 数据，用于传统无线 |
-| 5248 | 用于 WiFi 的 [CAPsMAN](../wireless/wifi/capsman.md) 数据，当客户端流量在 CAPsMAN 上处理时 |
-| 5350 | [NAT-PMP](../firewall-and-quality-of-service/nat-pmp.md) 通告，路由器将其发送至 224.0.0.1 上的客户端 |
-| 5351 | [NAT-PMP](../firewall-and-quality-of-service/nat-pmp.md) 服务器 |
-| 5678 | MikroTik 邻居发现协议（[MNDP](./neighbor-discovery.md)） |
-| 20561 | MAC Telnet、MAC WinBox 和 MAC ping（[MAC 服务器](../management-tools/mac-server.md)） |
+| 1900 | [UPnP](../firewall-and-quality-of-service/upnp.md) discovery (SSDP), on the internal interfaces |
+| 3799 | [RADIUS](../authentication-authorization-accounting/radius.md) incoming requests (CoA and disconnect) |
+| 4500 | IPsec NAT traversal |
+| 5246 | CAPsMAN control, for [WiFi](../wireless/wifi/capsman.md) and for [legacy wireless](../wireless/abgn/capsman/ap-controller-capsman.md) |
+| 5247 | CAPsMAN data, for legacy wireless |
+| 5248 | [CAPsMAN](../wireless/wifi/capsman.md) data for WiFi, when client traffic is processed on CAPsMAN |
+| 5350 | [NAT-PMP](../firewall-and-quality-of-service/nat-pmp.md) announcements, which the router sends to clients at 224.0.0.1 |
+| 5351 | [NAT-PMP](../firewall-and-quality-of-service/nat-pmp.md) server |
+| 5678 | MikroTik Neighbor Discovery Protocol ([MNDP](./neighbor-discovery.md)) |
+| 20561 | MAC Telnet, MAC WinBox and MAC ping ([MAC 服务器](../management-tools/mac-server.md)) |
 | `listen-port` | [WireGuard](../virtual-private-networks/wireguard.md): the port set on each interface |
 
 :::note
@@ -184,19 +198,20 @@ MAC Telnet、MAC WinBox 和 MAC ping 工作在二层：数据包发往路由器�
 
 ### IP 协议 {#ip-protocols}
 
-| 协议 | 使用方 |
+| Protocol | Used by |
 | :-- | :-- |
 | 1 | ICMP |
-| 2 | IGMP（[IGMP Proxy](../user-guides/routing-and-networking-protocols/multicast/igmp-proxy.md)） |
-| 4 | [IPIP](../virtual-private-networks/ipip.md) 隧道 |
-| 41 | IPv6 封装（[6to4](../virtual-private-networks/6to4.md)） |
-| 46 | 用于 [MPLS 流量工程](../user-guides/routing-and-networking-protocols/mpls/traffic-eng.md) 的 RSVP |
-| 47 | GRE：[PPTP](../virtual-private-networks/pptp.md)、[EoIP](../virtual-private-networks/eoip.md) 和 [GRE](../virtual-private-networks/gre.md) 隧道 |
-| 50 | 用于 [IPsec](../virtual-private-networks/ipsec.md) 的 ESP |
-| 51 | 用于 IPsec 的 AH |
-| 58 | ICMPv6，包括 IPv6 Neighbor Discovery |
+| 2 | IGMP ([IGMP proxy](../user-guides/routing-and-networking-protocols/multicast/igmp-proxy.md)) |
+| 4 | [IPIP](../virtual-private-networks/ipip.md) tunnels |
+| 41 | IPv6 encapsulation ([6to4](../virtual-private-networks/6to4.md)) |
+| 46 | RSVP for [流量工程](../user-guides/routing-and-networking-protocols/mpls/traffic-eng.md) |
+| 47 | GRE: [PPTP](../virtual-private-networks/pptp.md), [EoIP](../virtual-private-networks/eoip.md) and [GRE](../virtual-private-networks/gre.md) tunnels |
+| 50 | ESP for [IPsec](../virtual-private-networks/ipsec.md) |
+| 51 | AH for IPsec |
+| 58 | ICMPv6, including IPv6 Neighbor Discovery |
 | 89 | [OSPF](../user-guides/routing-and-networking-protocols/unicast/ospf.md) |
-| 103 | PIM（[PIM-SM](../user-guides/routing-and-networking-protocols/multicast/pim-sm.md)） |
+| 103 | PIM ([PIM-SM](../user-guides/routing-and-networking-protocols/multicast/pim-sm.md)) |
 | 112 | [VRRP](../high-availability-solutions/vrrp.md) |
+| 115 | L2TPv3 without UDP, see [L2TP](../virtual-private-networks/l2tp.md) |
 
 有关所有属性，请参阅 CLI 参考中的 [`/ip/service`](../cli-reference/ip/service.md) 和 [`/ip/service/webserver`](../cli-reference/ip/service/webserver.md)。
