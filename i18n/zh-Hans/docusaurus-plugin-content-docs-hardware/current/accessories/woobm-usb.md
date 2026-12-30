@@ -2,10 +2,7 @@
 title: "Woobm-USB"
 slug: /woobm-usb
 source: https://manual.mikrotik.com/hardware/woobm-usb
-captured_at: '2026-12-29T10:13:35.400Z'
-translated_at: "2026-12-29T10:31:25.693Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:39.019Z'
 ---
 
 本指南可下载为 <a href="/assets/files/woobm-usb-f3094688c9b43d936a16bfa69180b4a1.pdf" target="_blank" rel="noopener">PDF 文件</a>。

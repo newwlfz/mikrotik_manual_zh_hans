@@ -6,10 +6,7 @@ description: "RouterOS DHCP Server 从 IP 地址池向客户端分配 IPv4 地�
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/server
-captured_at: '2026-12-29T09:59:57.775Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 **Sub-menu:** `/ip/dhcp-server`

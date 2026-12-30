@@ -6,7 +6,10 @@ description: "Device-mode 将 RouterOS 功能限制在可控范围内，以防�
 tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "设备模式"
 ---
 

@@ -7,7 +7,10 @@ tags:
   - 'configuration-profiles'
   - 'access-lists'
 source: https://manual.mikrotik.com/docs/wireless/wifi
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 `/interface/wifi` 菜单用于配置 **Wi-Fi 6 及更高版本**（802.11ax/be）设备的 Wi-Fi 接口、**Wi-Fi HaLow**（802.11ah）接口，以及运行 `wifi-qcom-ac` 驱动包的 Wi-Fi 5（802.11ac）设备的 Wi-Fi 接口。

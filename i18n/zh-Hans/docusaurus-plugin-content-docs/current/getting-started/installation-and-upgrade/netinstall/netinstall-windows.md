@@ -6,10 +6,7 @@ description: "在 Windows 上使用 Netinstall 安装或重新安装 RouterOS：
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows
-captured_at: '2026-12-29T09:59:57.775Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:38.650Z'
 sidebar_label: "Windows 版 Netinstall"
 ---
 

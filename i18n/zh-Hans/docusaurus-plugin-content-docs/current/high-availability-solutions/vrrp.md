@@ -7,7 +7,10 @@ tags:
   - 'vrrp'
   - 'routing-redundancy'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 VRRP（Virtual Router Redundancy Protocol）为 LAN 提供冗余的默认网关。两台或更多路由器组成一个虚拟路由器，共享同一个虚拟 IP 地址和虚拟 MAC 地址。其中一台路由器为主路由器，负责转发发往该地址的流量；其余路由器为备份路由器，在主路由器故障时接管。主机始终使用同一个网关地址，因此其配置无需更改。RouterOS 实现 VRRPv2（RFC 3768）和 VRRPv3（RFC 5798）；VRRPv3 支持 IPv4 和 IPv6。

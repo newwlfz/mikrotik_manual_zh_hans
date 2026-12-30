@@ -2,10 +2,7 @@
 title: "KNOT LR8G 套件"
 slug: /knot-lr8g-kit
 source: https://manual.mikrotik.com/hardware/knot-lr8g-kit
-captured_at: '2026-12-29T10:13:35.400Z'
-translated_at: "2026-12-29T10:31:25.693Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:39.019Z'
 sidebar_label: "KNOT LR8G 套件"
 ---
 

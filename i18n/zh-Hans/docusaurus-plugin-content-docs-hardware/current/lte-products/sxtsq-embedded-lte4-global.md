@@ -2,7 +2,10 @@
 title: "SXTsq 嵌入式 LTE4 全球版"
 slug: /sxtsq-embedded-lte4-global
 source: https://manual.mikrotik.com/hardware/sxtsq-embedded-lte4-global
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "SXTsq 嵌入式 LTE4 全球版"
 ---
 

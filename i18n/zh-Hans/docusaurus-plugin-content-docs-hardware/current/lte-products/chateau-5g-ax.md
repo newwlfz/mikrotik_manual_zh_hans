@@ -2,7 +2,10 @@
 title: "Chateau 5G ax"
 slug: /chateau-5g-ax
 source: https://manual.mikrotik.com/hardware/chateau-5g-ax
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 ![Chateau 5G ax](/img/3b205728dd9cd451.webp)

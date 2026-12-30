@@ -3,10 +3,13 @@ title: "新闻简报 2026 年 4 月"
 date: 2026-04-22T00:00:00.000Z
 slug: /news132
 source: https://manual.mikrotik.com/blog/news132
-captured_at: '2026-12-29T10:14:11.135Z'
+captured_at: '2026-12-30T10:18:06.594Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "新闻简报 2026 年 4 月"
 ---
 

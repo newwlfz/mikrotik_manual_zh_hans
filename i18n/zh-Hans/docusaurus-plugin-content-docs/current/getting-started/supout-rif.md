@@ -7,10 +7,7 @@ tags:
   - 'supout-rif'
   - 'debugging'
 source: https://manual.mikrotik.com/docs/getting-started/supout-rif
-captured_at: '2026-12-29T09:59:57.775Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 支持输出文件（`supout.rif`）是供 MikroTik 支持团队使用的路由器诊断快照。它包含路由器的配置、日志、各进程的状态、监控命令的输出（例如接口状态），以及 RouterOS 崩溃时的崩溃数据。请在问题仍然存在时创建该文件，使其反映路由器当时的状态，并通过 [MikroTik 支持](https://mikrotik.com/support)页面随请求一并发送。

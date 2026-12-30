@@ -8,7 +8,10 @@ tags:
   - 'mld'
   - 'sdvoe'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 IGMP（Internet Group Management Protocol）和 MLD（Multicast Listener Discovery）侦听使网桥能够监听网络中的 IGMP 和 MLD 消息，并利用这些消息转发组播流量。默认情况下，网桥会将所有组播流量泛洪到每个网桥端口，与处理广播流量的方式相同。这并不适合组播视频流或 SDVoE（Software Defined Video over Ethernet）等应用。启用 IGMP/MLD 侦听后，网桥仅将组播流量转发到有订阅客户端的端口，如下图所示。

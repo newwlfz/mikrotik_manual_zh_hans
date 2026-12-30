@@ -2,7 +2,10 @@
 title: "wAP ac"
 slug: /wap-ac
 source: https://manual.mikrotik.com/hardware/wap-ac
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 本指南可下载为 <a href="/assets/files/wap-ac-14ea03c0c0ee0589e4e519c13d3aafff.pdf" target="_blank" rel="noopener">PDF 文件</a>。

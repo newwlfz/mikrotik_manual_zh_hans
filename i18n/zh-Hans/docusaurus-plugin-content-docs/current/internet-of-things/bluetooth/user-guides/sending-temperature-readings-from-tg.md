@@ -3,10 +3,7 @@ sidebar_key: "internet-of-things/bluetooth/user-guides/sending-temperature-readi
 sidebar_position: 7
 title: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg
-captured_at: '2026-12-29T09:59:57.775Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:38.650Z'
 sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 ---
 

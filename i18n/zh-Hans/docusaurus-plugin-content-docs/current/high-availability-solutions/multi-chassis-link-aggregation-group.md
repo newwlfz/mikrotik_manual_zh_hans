@@ -8,7 +8,10 @@ tags:
   - 'bridge-configuration'
   - 'stp'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/multi-chassis-link-aggregation-group
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "多机箱链路聚合组"
 ---
 

@@ -2,7 +2,10 @@
 title: "PWR-LINE AP"
 slug: /pwr-line-ap
 source: https://manual.mikrotik.com/hardware/pwr-line-ap
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 本指南可下载为 <a href="/assets/files/pwr-line-ap-3c17670e0eecf1811a8a7dd456e572ca.pdf" target="_blank" rel="noopener">PDF 文件</a>。

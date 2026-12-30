@@ -2,10 +2,7 @@
 title: "CRS125-24G-1S-series"
 slug: /crs125-24g-1s-series
 source: https://manual.mikrotik.com/hardware/crs125-24g-1s-series
-captured_at: '2026-12-29T10:13:35.400Z'
-translated_at: "2026-12-29T10:31:25.693Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:39.019Z'
 ---
 
 ![CRS125-24G-1S-IN front panel with 24 Ethernet ports and one SFP port](/img/16ae7547ab1e2421.webp) ![CRS125-24G-1S-2HnD-IN front panel with two antennas and 24 Ethernet ports](/img/ede41f114aaf4c55.webp)

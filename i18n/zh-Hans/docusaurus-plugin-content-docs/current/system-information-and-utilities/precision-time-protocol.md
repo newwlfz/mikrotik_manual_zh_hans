@@ -8,7 +8,10 @@ tags:
   - 'precision-time-protocol'
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 Precision Time Protocol（PTP，IEEE 1588-2008，也称为 PTPv2）用于在本地网络中同步时钟，这在电信、广播、音频制作和工业自动化中十分重要。MikroTik 的实现具有以下特性：

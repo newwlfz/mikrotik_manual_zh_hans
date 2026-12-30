@@ -7,7 +7,10 @@ tags:
   - 'ike'
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec
-captured_at: '2026-12-29T09:59:57.775Z'
+captured_at: '2026-12-30T10:17:38.650Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 Internet Protocol Security（IPsec）是互联网工程任务组（IETF）的一套协议，用于在互联网等不受信任的网络上保护 IP 数据包。它对两台路由器之间，或路由器与远程设备之间的流量进行加密和认证，并可与大多数厂商的设备配合使用。

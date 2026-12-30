@@ -2,7 +2,10 @@
 title: "wAP LR2 kit"
 slug: /wap-lr2-kit
 source: https://manual.mikrotik.com/hardware/wap-lr2-kit
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 本指南可下载为 <a href="/assets/files/wap-lr2-kit-fa62f79311e938de232ecbc315ce427d.pdf" target="_blank" rel="noopener">PDF 文件</a>。

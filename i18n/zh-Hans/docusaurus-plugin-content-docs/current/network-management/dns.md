@@ -9,10 +9,7 @@ tags:
   - 'adlist'
   - 'mdns'
 source: https://manual.mikrotik.com/docs/network-management/dns
-captured_at: '2026-12-29T09:59:57.775Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 RouterOS 带有缓存 DNS 解析器。路由器使用它进行自身的查询，它也可以作为网络中设备的 DNS 服务器：它向上游 DNS 服务器（例如 ISP 的 DNS 服务器）发起查询，并将应答保存在缓存中。

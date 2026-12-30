@@ -5,10 +5,7 @@ description: "从 MikroTik RouterOS 无线功能开始：查找适用于您的�
 tags:
   - 'wireless'
 source: https://manual.mikrotik.com/docs/wireless
-captured_at: '2026-12-29T09:59:57.775Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:38.650Z'
 sidebar_label: "无线"
 ---
 

@@ -8,10 +8,7 @@ tags:
   - 'ip-header-modification'
   - 'packet-marking'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle
-captured_at: '2026-12-29T09:59:57.775Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 Mangle 表为数据包打标记，以便后续处理。RouterOS 的其他功能（如队列、NAT 和路由）会根据标记查找数据包并相应地处理。标记有三种：数据包标记、连接标记和路由标记。标记只存在于路由器内部，不会被发送到网络中。

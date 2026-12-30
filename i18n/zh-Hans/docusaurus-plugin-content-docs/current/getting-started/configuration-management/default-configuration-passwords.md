@@ -4,10 +4,7 @@ sidebar_position: 2
 title: "默认配置密码"
 description: "查找刚出厂或完全重置后的 MikroTik RouterOS 设备的默认登录凭据。"
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configuration-passwords
-captured_at: '2026-12-29T09:59:57.775Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:38.650Z'
 sidebar_label: "默认配置密码"
 ---
 

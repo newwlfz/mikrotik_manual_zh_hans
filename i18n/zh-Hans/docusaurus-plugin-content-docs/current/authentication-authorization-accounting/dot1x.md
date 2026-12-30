@@ -8,10 +8,7 @@ tags:
   - 'radius'
   - 'authentication'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/dot1x
-captured_at: '2026-12-29T09:59:57.775Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:38.650Z'
 ---
 
 Dot1X 是 RouterOS 对 IEEE 802.1X（基于端口的网络访问控制）的实现。设备必须先通过身份验证，其连接的以太网端口才会放行该设备的流量。身份验证使用 EAP over LAN（EAPOL）。802.1X 包含三种角色：

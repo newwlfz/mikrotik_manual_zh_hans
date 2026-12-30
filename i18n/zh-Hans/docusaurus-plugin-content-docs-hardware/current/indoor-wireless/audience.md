@@ -2,7 +2,10 @@
 title: "Audience"
 slug: /audience
 source: https://manual.mikrotik.com/hardware/audience
-captured_at: '2026-12-29T10:13:35.400Z'
+captured_at: '2026-12-30T10:17:39.019Z'
+translated_at: "2026-12-30T10:42:25.696Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 本指南可下载为 <a href="/assets/files/audience-de6583aeeb88b7ba6f3171c23bb296e9.pdf" target="_blank" rel="noopener">PDF 文件</a>。

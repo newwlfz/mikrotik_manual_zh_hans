@@ -8,11 +8,7 @@ tags:
   - 'failover'
   - 'multihoming'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/two-providers
-captured_at: '2026-12-29T09:59:57.775Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
-translation_source: "llm"
+captured_at: '2026-12-30T10:17:38.650Z'
 sidebar_label: "使用 BGP 连接两个提供商"
 ---
 

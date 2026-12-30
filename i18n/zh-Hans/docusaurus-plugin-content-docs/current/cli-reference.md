@@ -3,10 +3,7 @@ sidebar_key: "cli-reference"
 title: "CLI 参考"
 description: "CLI 参考文档按控制台路径说明 RouterOS 的命令菜单和属性。使用本节可查阅 RouterOS 功能的命令语法、配置对象和操作命令。"
 source: https://manual.mikrotik.com/docs/cli-reference
-captured_at: '2026-12-29T09:59:57.775Z'
-translated_at: "2026-12-29T10:15:22.251Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-30T10:17:38.650Z'
 sidebar_label: "CLI 参考"
 ---
 
