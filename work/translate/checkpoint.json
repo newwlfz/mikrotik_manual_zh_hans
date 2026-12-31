@@ -1,31 +1,22 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261231T105214Z-ba1de3",
- "started_at": "2026-12-31T10:52:14.642Z",
- "started_ms": 1798714334642,
+ "run_id": "20261231T113101Z-1c51eb",
+ "started_at": "2026-12-31T11:31:01.578Z",
+ "started_ms": 1798716661578,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1798716134642,
- "deadline": "2026-12-31T11:22:14.642Z",
+ "deadline_ms": 1798718461578,
+ "deadline": "2026-12-31T12:01:01.578Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-31T10:55:36.386Z",
- "stopped_ms": 1798714536386,
- "elapsed_ms": 201744,
- "headroom_ms": 1598256,
- "cursor": {
-  "section": "docs",
-  "file_rel": "management-tools/console.md",
-  "page_index": 4
- },
- "completed": [
-  "docs/cli-reference/ipv6/nd/prefix.md",
-  "docs/cli-reference/routing/igmp-proxy/mfc.md",
-  "docs/cli-reference/caps-man/provisioning.md",
-  "docs/management-tools/console.md"
- ],
- "completed_pages": 4,
+ "finished_at": "2026-12-31T11:33:40.788Z",
+ "stopped_ms": 1798716820788,
+ "elapsed_ms": 159210,
+ "headroom_ms": 1640790,
+ "cursor": null,
+ "completed": [],
+ "completed_pages": 0,
  "pending": {
   "blocks": 0,
   "titles": 0,
@@ -44,21 +35,21 @@
   "merged_entries": 68652
  },
  "counts": {
-  "translated": 107,
+  "translated": 0,
   "llm_translated": 0,
-  "tm_reused": 107,
-  "titles": 1,
+  "tm_reused": 0,
+  "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261231T103046Z-c67953",
+  "run_id": "20261231T105214Z-ba1de3",
   "locale": "zh-Hans",
-  "started_at": "2026-12-31T10:30:46.756Z",
-  "finished_at": "2026-12-31T10:32:56.883Z",
+  "started_at": "2026-12-31T10:52:14.642Z",
+  "finished_at": "2026-12-31T10:55:36.386Z",
   "stopped": "done",
   "limit": null,
-  "translated": 0,
+  "translated": 107,
   "tm_merged_entries": 68652
  }
 }
