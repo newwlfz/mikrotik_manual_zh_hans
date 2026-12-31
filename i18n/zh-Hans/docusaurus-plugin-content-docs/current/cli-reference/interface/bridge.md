@@ -2,10 +2,7 @@
 sidebar_key: "cli-reference/interface/bridge"
 title: "bridge"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge
-captured_at: '2026-12-30T10:17:38.650Z'
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 -----------

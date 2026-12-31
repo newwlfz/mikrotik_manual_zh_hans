@@ -4,7 +4,10 @@ sidebar_position: 10
 title: "自加密硬盘（SED）"
 description: "RouterOS 通过 TCG-Opal 标准支持自加密硬盘（Self-Encrypting Drive，SED），需要安装 Storage 软件包。受支持的硬盘会在 `/disk/print` 中显示 `o`（未激活）/ `O`（已激活）标志，并且可使用 `self-encryption-password` 启用加密。"
 source: https://manual.mikrotik.com/docs/storage/self-encrypting-drives
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "自加密硬盘（SED）"
 ---
 

@@ -7,7 +7,10 @@ tags:
   - 'layer7'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/layer7
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 Layer7-protocol 将正则表达式与 IPv4 ICMP、TCP 或 UDP 流的数据包载荷进行匹配。当端口无法可靠地识别协议时（例如应用程序运行在非标准端口上，且载荷中包含可识别的特征），使用该功能。以下示例使用 RDP 和 Telnet，因为两者的载荷都包含独特的字符串。

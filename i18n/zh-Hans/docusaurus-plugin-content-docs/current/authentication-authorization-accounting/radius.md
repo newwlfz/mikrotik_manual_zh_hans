@@ -8,10 +8,7 @@ tags:
   - 'authentication'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius
-captured_at: '2026-12-30T10:17:38.650Z'
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-31T10:10:58.990Z'
 ---
 
 RADIUS（Remote Authentication Dial-In User Service）将用户账户集中保存在中央服务器上。RouterOS 的 RADIUS 客户端向服务器询问某用户是否允许连接，应用服务器为该用户返回的设置（地址、速率限制、会话时长），并将会话上报给服务器用于计费。一台服务器可以管理多台路由器的用户。

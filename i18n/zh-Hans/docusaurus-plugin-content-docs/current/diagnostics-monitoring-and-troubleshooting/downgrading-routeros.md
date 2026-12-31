@@ -4,7 +4,10 @@ sidebar_position: 20
 title: "RouterOS 降级"
 description: "了解如何将 RouterOS 降级到先前的版本，包括降级前检查、架构验证以及分步操作说明。"
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/downgrading-routeros
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "RouterOS 降级"
 ---
 

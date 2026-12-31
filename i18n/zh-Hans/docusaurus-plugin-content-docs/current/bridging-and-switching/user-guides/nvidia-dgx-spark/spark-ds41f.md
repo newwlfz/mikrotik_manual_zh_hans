@@ -6,7 +6,10 @@ description: "在四台连接到 MikroTik 交换机的 NVIDIA DGX Spark 设备�
 tags:
   - 'roce'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "更快的 DeepSeek V4.1 Flash，搭配 spark-ds41f"
 ---
 

@@ -8,7 +8,10 @@ tags:
   - 'wireless'
   - '802-11ac'
 source: https://manual.mikrotik.com/docs/wireless/wifi-ac
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 本节介绍 MikroTik **802.11ac (Wi-Fi 5)** 的 ARM 架构设备。这些产品较为特殊：**同一硬件可通过两个 RouterOS 菜单中的任意一个进行配置**，具体取决于所安装的驱动软件包。请选择与所需功能匹配的菜单。

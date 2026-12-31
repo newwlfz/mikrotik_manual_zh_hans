@@ -7,7 +7,10 @@ tags:
   - 'routing'
   - 'bfd'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bfd
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 双向转发检测（BFD）用于检查通往邻居路由器的路径是否双向转发数据包。两台路由器以较短的间隔互相发送 BFD 控制数据包。如果在检测时间内没有收到数据包，会话就会中断，使用该会话的路由协议会立即做出反应，而无需等待其自身的保持计时器或失效计时器。

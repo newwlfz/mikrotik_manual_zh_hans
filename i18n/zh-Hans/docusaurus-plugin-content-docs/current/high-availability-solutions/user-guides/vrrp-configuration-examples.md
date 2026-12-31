@@ -6,7 +6,10 @@ description: "RouterOS 的基础 VRRP 配置示例：带共享网关的主备对
 tags:
   - 'vrrp'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "VRRP 配置示例"
 ---
 

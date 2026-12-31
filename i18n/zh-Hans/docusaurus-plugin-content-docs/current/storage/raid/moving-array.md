@@ -4,7 +4,10 @@ sidebar_position: 2
 title: "将 RAID 阵列迁移到其他设备"
 description: "本页介绍如何将 RAID 5 阵列从旧设备迁移到新设备：先在新设备上创建 RAID，再从旧设备弹出磁盘，然后将磁盘转移到新设备，RouterOS 会自动识别并挂载该阵列。"
 source: https://manual.mikrotik.com/docs/storage/raid/moving-array
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "将 RAID 阵列迁移到其他设备"
 ---
 

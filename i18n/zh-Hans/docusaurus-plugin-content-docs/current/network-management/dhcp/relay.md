@@ -7,7 +7,10 @@ tags:
   - 'dhcp'
   - 'dhcpv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/relay
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 DHCP Relay 会将某个网络中的 DHCP Client 请求转发到另一个网络中的 DHCP Server，并将回复送回客户端。当一台集中式 DHCP Server 为多个与其并非直接相连的网络提供服务时，可使用 DHCP Relay。关于 DHCP Relay 与 DHCP Server 如何协同工作，请参阅 [DHCP 概念](../dhcp.md)。

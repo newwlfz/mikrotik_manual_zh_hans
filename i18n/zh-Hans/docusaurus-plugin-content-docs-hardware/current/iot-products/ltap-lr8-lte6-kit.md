@@ -2,10 +2,7 @@
 title: "LtAP LR8 LTE6 kit"
 slug: /ltap-lr8-lte6-kit
 source: https://manual.mikrotik.com/hardware/ltap-lr8-lte6-kit
-captured_at: '2026-12-30T10:17:39.019Z'
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-31T10:10:59.399Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ltap-lr8-lte6-kit-71d41280de7103b44c39d02f829e279a.pdf" target="_blank" rel="noopener">PDF 文件</a>。

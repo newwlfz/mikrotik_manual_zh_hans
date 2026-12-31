@@ -2,10 +2,7 @@
 title: "CRS504-4XQ-IN"
 slug: /crs504-4xq-in
 source: https://manual.mikrotik.com/hardware/crs504-4xq-in
-captured_at: '2026-12-30T10:17:39.019Z'
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-31T10:10:59.399Z'
 ---
 
 ![CRS504-4XQ-IN](/img/7bf47cf0c9838e0b.jpg)

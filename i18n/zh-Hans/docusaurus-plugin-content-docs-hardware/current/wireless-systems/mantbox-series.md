@@ -2,7 +2,10 @@
 title: "mANTBox-series"
 slug: /mantbox-series
 source: https://manual.mikrotik.com/hardware/mantbox-series
-captured_at: '2026-12-30T10:17:39.019Z'
+captured_at: '2026-12-31T10:10:59.399Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 :::info[本文涵盖]

@@ -6,7 +6,10 @@ description: "Kid Control 限制孩子设备的互联网访问：每周每天的
 tags:
   - 'kid-control'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/kid-control
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 Kid Control 是一项家长控制功能，用于限制本地网络中设备的互联网访问。为每个孩子创建一个配置文件，设置每天允许访问互联网的时段，并将孩子的设备添加到该配置文件中，路由器会根据该配置文件阻止或限制这些设备。

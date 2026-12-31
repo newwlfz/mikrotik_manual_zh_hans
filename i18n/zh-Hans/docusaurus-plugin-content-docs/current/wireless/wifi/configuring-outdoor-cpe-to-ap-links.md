@@ -7,7 +7,10 @@ tags:
   - 'wifi'
   - 'ap-configuration'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "配置室外 CPE 到 AP 链路"
 ---
 

@@ -9,7 +9,10 @@ tags:
   - 'vxlan'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/evpn
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 以太网虚拟专用网络（EVPN）通过路由 IP 网络在站点或机架之间扩展二层网络。

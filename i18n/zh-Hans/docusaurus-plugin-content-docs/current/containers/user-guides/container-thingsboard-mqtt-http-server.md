@@ -8,7 +8,10 @@ tags:
   - 'thingsboard'
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-thingsboard-mqtt-http-server
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "Container - ThingsBoard MQTT/HTTP 服务器"
 ---
 

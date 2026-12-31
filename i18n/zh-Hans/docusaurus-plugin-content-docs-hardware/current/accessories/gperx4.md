@@ -2,7 +2,10 @@
 title: "GPeRx4"
 slug: /gperx4
 source: https://manual.mikrotik.com/hardware/gperx4
-captured_at: '2026-12-30T10:17:39.019Z'
+captured_at: '2026-12-31T10:10:59.399Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 本指南可下载为 <a href="/assets/files/gperx4-d94eb6a4a4f43c315a48ec3c209cdf44.pdf" target="_blank" rel="noopener">PDF 文件</a>。

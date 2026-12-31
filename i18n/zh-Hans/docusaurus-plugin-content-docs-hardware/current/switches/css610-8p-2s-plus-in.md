@@ -2,10 +2,7 @@
 title: "CSS610-8P-2S+IN"
 slug: /css610-8p-2s-plus-in
 source: https://manual.mikrotik.com/hardware/css610-8p-2s-plus-in
-captured_at: '2026-12-30T10:17:39.019Z'
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-31T10:10:59.399Z'
 ---
 
 ![CSS610-8P-2S+IN](/img/fd085e20cc2dad2e.jpg)

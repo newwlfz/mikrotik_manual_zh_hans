@@ -2,10 +2,7 @@
 title: "mANTBox ax 15s"
 slug: /mantbox-ax-15s
 source: https://manual.mikrotik.com/hardware/mantbox-ax-15s
-captured_at: '2026-12-30T10:17:39.019Z'
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-31T10:10:59.399Z'
 ---
 
 ![mANTBox ax 15s](/img/17a344f4f237e22e.jpg)

@@ -2,7 +2,10 @@
 title: "RB951-series"
 slug: /rb951-series
 source: https://manual.mikrotik.com/hardware/rb951-series
-captured_at: '2026-12-30T10:17:39.019Z'
+captured_at: '2026-12-31T10:10:59.399Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 本指南可下载为 <a href="/assets/files/rb951-series-2b4583c5758dec1752b6db08693ce82e.pdf" target="_blank" rel="noopener">PDF 文件</a>。

@@ -8,7 +8,10 @@ tags:
   - 'port-knocking'
   - 'security'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/port-knocking
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "端口敲门"
 ---
 

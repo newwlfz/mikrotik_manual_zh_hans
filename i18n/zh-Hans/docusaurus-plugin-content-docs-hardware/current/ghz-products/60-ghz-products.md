@@ -2,10 +2,7 @@
 title: "60 GHz 产品"
 slug: /60-ghz-products
 source: https://manual.mikrotik.com/hardware/60-ghz-products
-captured_at: '2026-12-30T10:17:39.019Z'
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-31T10:10:59.399Z'
 sidebar_label: "60 GHz 产品"
 ---
 

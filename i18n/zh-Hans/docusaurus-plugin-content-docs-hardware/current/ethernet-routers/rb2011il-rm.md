@@ -2,10 +2,7 @@
 title: "RB2011iL-RM"
 slug: /rb2011il-rm
 source: https://manual.mikrotik.com/hardware/rb2011il-rm
-captured_at: '2026-12-30T10:17:39.019Z'
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-31T10:10:59.399Z'
 ---
 
 本指南可下载为 <a href="/assets/files/rb2011il-rm-28a4081be856eb022f2a8a315a7be465.pdf" target="_blank" rel="noopener">PDF 文件</a>。

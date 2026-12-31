@@ -2,10 +2,7 @@
 title: "OmniTIK 系列"
 slug: /omnitik-series
 source: https://manual.mikrotik.com/hardware/omnitik-series
-captured_at: '2026-12-30T10:17:39.019Z'
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-31T10:10:59.399Z'
 sidebar_label: "OmniTIK 系列"
 ---
 

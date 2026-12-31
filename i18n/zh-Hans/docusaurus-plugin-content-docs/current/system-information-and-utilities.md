@@ -6,10 +6,7 @@ tags:
   - 'ntp'
   - 'fetch'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities
-captured_at: '2026-12-30T10:17:38.650Z'
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-31T10:10:58.990Z'
 sidebar_label: "系统信息与实用工具"
 ---
 

@@ -7,7 +7,10 @@ tags:
   - 'ppp'
   - 'ipsec'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 第二层隧道协议（L2TP，[RFC 2661](https://tools.ietf.org/html/rfc2661)）通过 IP 网络承载 PPP 链路。RouterOS 以两种方式使用它：

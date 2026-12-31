@@ -6,7 +6,10 @@ description: "为没有默认配置的 MikroTik 路由器设置本地网络：�
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/getting-started/manual-network-setup
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 sidebar_label: "手动网络设置（无默认配置）"
 ---
 

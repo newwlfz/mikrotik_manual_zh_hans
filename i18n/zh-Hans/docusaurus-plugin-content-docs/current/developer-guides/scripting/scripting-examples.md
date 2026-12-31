@@ -6,10 +6,7 @@ description: "本页提供 MikroTik RouterOS 的脚本示例，演示如何使�
 tags:
   - 'scripting'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/scripting-examples
-captured_at: '2026-12-30T10:17:38.650Z'
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-31T10:10:58.990Z'
 sidebar_label: "脚本示例"
 ---
 

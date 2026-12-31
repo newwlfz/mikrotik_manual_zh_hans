@@ -3,7 +3,10 @@ sidebar_key: "cli-reference/system/package/downgrade"
 sidebar_position: 3
 title: "downgrade"
 source: https://manual.mikrotik.com/docs/cli-reference/system/package/downgrade
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 -----------

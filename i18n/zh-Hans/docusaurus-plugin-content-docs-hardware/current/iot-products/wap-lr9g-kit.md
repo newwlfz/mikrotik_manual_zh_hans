@@ -2,10 +2,7 @@
 title: "wAP LR9G 套件"
 slug: /wap-lr9g-kit
 source: https://manual.mikrotik.com/hardware/wap-lr9g-kit
-captured_at: '2026-12-30T10:17:39.019Z'
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
+captured_at: '2026-12-31T10:10:59.399Z'
 sidebar_label: "wAP LR9G 套件"
 ---
 

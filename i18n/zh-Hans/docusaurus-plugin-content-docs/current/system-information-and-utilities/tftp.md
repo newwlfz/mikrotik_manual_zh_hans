@@ -8,7 +8,10 @@ tags:
   - 'ip-addresses'
   - 'settings'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/tftp
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 RouterOS 包含一个 TFTP 服务器。简单文件传输协议（TFTP）是一种基于 UDP 的简单文件传输协议，无需认证，网络设备在启动时使用它：IP 电话和接入点通过它获取配置或固件，网络启动的计算机加载引导程序，交换机上传配置备份。该服务器从路由器的存储中提供文件，并在规则允许时接受上传。

@@ -3,13 +3,10 @@ title: "新闻简报 2026 年 1 月"
 date: 2026-01-13T00:00:00.000Z
 slug: /news131
 source: https://manual.mikrotik.com/blog/news131
-captured_at: '2026-12-30T10:18:06.594Z'
+captured_at: '2026-12-31T10:11:34.061Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter
-translated_at: "2026-12-30T10:42:25.696Z"
-translation_provider: "opencode-go"
-translation_model: "beam-contributor"
 sidebar_label: "新闻简报 2026 年 1 月"
 ---
 

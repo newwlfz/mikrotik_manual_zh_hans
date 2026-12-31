@@ -8,7 +8,10 @@ tags:
   - 'icmp'
   - 'scripting'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/netwatch
-captured_at: '2026-12-30T10:17:38.650Z'
+captured_at: '2026-12-31T10:10:58.990Z'
+translated_at: "2026-12-31T10:52:11.952Z"
+translation_provider: "opencode-go"
+translation_model: "beam-contributor"
 ---
 
 Netwatch 监控网络中主机的状态，并在主机状态发生变化时运行脚本。每个探测项监控一台主机，具有状态（在首次测试完成前为 `unknown`，之后为 `up` 或 `down`）、测试统计信息以及自身的 interval 和 timeout。
